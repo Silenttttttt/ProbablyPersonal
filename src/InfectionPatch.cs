@@ -118,7 +118,14 @@ public static class Infection
         p.FateDay = today;
         People.Record(today, p, c, "killed", false);
 
-        bool exposed = c.isAugScanned || Rng.Next(100) < 40;
+        // Did the people who knew them see it too? The game's own augs are
+        // visibly augmented, so anyone can tell. A hidden takeover only shows
+        // in the tells: the longer someone has been taken, the more people
+        // around them noticed it too (50% on the first day, +8% a day, up to
+        // 90%). The game's Aug Scanner, if you have one, settles it outright.
+        int days = wasTaken ? Math.Max(0, today - p.AugDay) : 0;
+        bool hidden = IsOurs(c);
+        bool exposed = c.isAugScanned || !hidden || Rng.Next(100) < Math.Min(90, 50 + 8 * days);
         if (exposed)
         {
             // The family learns the truth: grief, not a grudge.
@@ -136,13 +143,13 @@ public static class Infection
             int g = People.Gender(p.Sprite, p.Role);
             string them = g > 0 ? "her" : (g < 0 ? "him" : "them");
             News.Add("Aug put down at corridor shop", "A Lower Levels shopkeeper shot an aug wearing the face of " + p.Name + ". The family says the real " + p.Name + " had been gone for " + (gone == 0 ? "a while" : gone == 1 ? "a day" : gone + " days") + ". \"Whatever came home was not " + them + ".\"", 3);
-            Notice.Log(p.Name + Pron.Fill(p, " was an aug, and the people who knew {them} ") + (c.isAugScanned ? "saw the scan." : "found the implants afterwards.") + " They are grieving, not angry with you.", Notice.Good);
+            Notice.Log(p.Name + Pron.Fill(p, " was an aug, and the people who knew {them} ") + (c.isAugScanned ? "saw the scan." : hidden ? "had already noticed the change, and the implants confirmed it." : "could see what it was.") + " They are grieving, not angry with you.", Notice.Good);
             return;
         }
 
         // Nobody could tell: to them, you shot their family.
         Kin.OnFate(p, "killed");
-        Notice.Log("Nobody outside your store saw what " + p.Name + " had become. To the people who knew " + Pron.Fill(p, "{them}") + ", you shot an innocent. Scanning an aug before you shoot proves it.", Notice.Bad);
+        Notice.Log("Nobody outside your store saw what " + p.Name + " had become. To the people who knew " + Pron.Fill(p, "{them}") + ", you shot an innocent. Augs taken longer are easier to prove; an Aug Scanner proves it outright.", Notice.Bad);
     }
 
     // Turned in: held, and spreading nothing, until Security lets them go.

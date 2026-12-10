@@ -1,6 +1,6 @@
 # Feature 6: Wanted-roster depth. New localization entries for
 # WantedDepthPatch.cs, loaded by the real ModLoader.LoadLocalization
-# pipeline (il_full.txt ~978171-978343: scans <ModFolder>/Localization/*.csv,
+# pipeline (it scans <ModFolder>/Localization/*.csv,
 # filename without extension = locale code, "key,value" lines, "#" = comment,
 # quoted values support embedded commas/"" for a literal quote/\n for a
 # newline). Resolved through ModHelper.GetLocalized("local.silent.moreconsequences", key)
@@ -315,7 +315,7 @@ fieldmanual_trust_title,Mentor's Note: On Earning Trust
 fieldmanual_trust_body,"One sale doesn't make a friend. People down here measure you by what you put in their hands: how much, and how good. Sell someone a single cheap tin and they forget your face by the next shift. Keep bringing them real goods, the good stuff, over several visits, and they start calling you by name, telling their family about you, and giving you better terms. Their people notice too. Trust climbs slowly and falls fast: one bad report or a shot fired undoes weeks of it."
 fieldmanual_trust_signature,"-- the previous owner"
 fieldmanual_takeover_title,Mentor's Note: On People Who Aren't Themselves
-fieldmanual_takeover_body,"The augs don't just walk in from nowhere. They take someone, and then they wear them: the face, the name, the walk. It spreads along the people who know each other, family first, then friends and crews, and once in a while it jumps somewhere it shouldn't. Listen for the wrong detail - someone who doesn't sleep, who talks about their sister like she's a stranger. Kill one in front of the scanner and the family knows the truth. Kill one nobody could see, and to them you shot an innocent. Turn one in and it stays in a cell. Let one walk and it spreads faster. You can't stop it. You can prune it."
+fieldmanual_takeover_body,"The augs don't just walk in from nowhere. They take someone, and then they wear them: the face, the name, the walk. It spreads along the people who know each other, family first, then friends and crews, and once in a while it jumps somewhere it shouldn't. Listen for the wrong detail - someone who doesn't sleep, who talks about their sister like she's a stranger. Kill one that's been wrong for a while and the people around them already saw it; they'll grieve, not blame you. Kill one the day it turned, before anyone noticed, and to them you shot an innocent. If you ever get your hands on an aug scanner, use it. Turn one in and it stays in a cell. Let one walk and it spreads faster. You can't stop it. You can prune it."
 fieldmanual_takeover_signature,"-- the previous owner"
 fieldmanual_barter_title,Mentor's Note: On Sellers Who Want Something
 fieldmanual_barter_body,"Some of the people selling to you are short on something themselves. They'll tell you what, and what it's worth to them: every piece of it you hand over takes more off the price of what they're selling, up to a point. The terms are theirs, not mine. A broke scavenger will bend further than a sharp dealer, and someone who trusts you will give more than someone who holds a grudge."

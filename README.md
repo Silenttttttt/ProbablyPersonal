@@ -6,6 +6,8 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 **Get it:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854113311) · [latest release (zip)](https://github.com/Silenttttttt/ProbablyPersonal/releases/latest)
 
+**What's new:** see the [changelog](CHANGELOG.md).
+
 **Free to use, change and share.** The code is MIT licensed, so anyone can use it, change it, ship it in their own mod, or build on it. That includes the game's developers. See [License](#license).
 
 **Bugs, problems or ideas?** Tell me in the [Steam Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3854113311) or [open an issue](https://github.com/Silenttttttt/ProbablyPersonal/issues). Bug reports, balance problems and features you think would be nice are all welcome.
@@ -168,9 +170,10 @@ This is the complete list. Every system, every new character and every kind of n
 
   It spreads twice as fast for 3 days after you let one walk out. Taken people who are dead or in holding don't spread it, and story characters are never taken.
 - **Tells and rumours.** A taken person says small, wrong things about their own life, such as a relative who "doesn't sleep anymore". That's your hint they may be an aug. The information dealer and Wild also pass on "acting strange" rumours, which are mostly true and sometimes paranoia. The paper notices as the outbreak grows.
-- **Check with the Aug Scanner before you shoot.** The Aug Scanner is the game's own counter device (25 energy per scan).
-  - Scanned and then shot: the aug is proven, and the family grieves without blaming you.
-  - Shot without scanning: to the family you killed an innocent person, and they blame you. Sometimes implants are found on the body afterwards (40%), which clears you.
+- **Shooting an aug: does the family believe it?**
+  - **The game's own augs** are visibly augmented, so everyone can see what it was. The family grieves and doesn't blame you.
+  - **Hidden takeovers** look like the person and only give themselves away through their tells. The longer someone has been taken, the more the people around them noticed too: 50% on the first day, +8% a day, up to 90%. Otherwise, to them you shot an innocent, and they blame you.
+  - If you ever get the game's Aug Scanner, a scan proves it outright.
   - A reported aug is held for 21 days.
 - **Smaller penalty for the mod's augs.** Letting one of them walk out raises aug presence by half the usual amount.
 
