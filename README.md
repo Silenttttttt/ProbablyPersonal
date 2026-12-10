@@ -4,6 +4,8 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 ![More Consequences](docs/preview.png)
 
+**Get it:** [Steam Workshop](https://steamcommunity.com/app/4348910/workshop/) · [latest release (zip)](https://github.com/Silenttttttt/MoreConsequences/releases/latest)
+
 **Free to use, change and share.** The code is MIT licensed, so anyone can use it, change it, ship it in their own mod, or build on it. That includes the game's developers. See [License](#license).
 
 **Made with AI.** This mod was designed and tested by its author and written with the help of an AI coding assistant (Claude, by Anthropic).
@@ -27,7 +29,7 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
   - Loyal: trust grows faster.
 - **The trade tablet shows who they are.** Under the name you see their job, faction and trait, any money they owe you, and where you stand. Standings run from "new face" through "seen around", "has dealt with you before" and "a regular who trusts you", down to "you shot them once" and "holds a grudge".
 - **Trust is earned through real business.** Bigger sales and quality or luxury goods count for more. You can earn at most 2 trust a day, so a trusted regular takes about 6. People you've shot, or who hold a grudge, give you half the usual reputation from trades.
-- **Death is permanent.** Someone you kill never comes back. Their face stays off the street for two weeks before someone new wears it.
+- **Death is permanent.** Someone you kill never comes back, and neither does their face: nobody else will ever walk in wearing it.
 - **Arrests take people away for a while.** Ordinary people are held 7–12 days and faction figures 14–21 days, and they come back with a grudge.
 - **Customers stop coming after killings.** Kill 2 or more of one customer type and 40–60% of that type stop showing up.
 - **Story characters are one record across all their visits.**
@@ -60,7 +62,7 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 ### The Trade Board clerk
 - **Her bribes grow.** The Trade Board clerk is one named person. Each bribe you pay raises her next ask by 20%, up to double.
 - **You can report her for extortion.** Once she has taken 2 or more bribes, reporting her gets you 100₵ and +6 with Security, and her replacement charges less.
-- **Shooting her is very expensive.** It brings two weeks of inspections, and her replacement charges more.
+- **Shooting her is very expensive.** It brings two weeks of inspections, and her replacement, a different woman with her own face, charges more.
 
 ### Pleas, gifts and aftermath
 - **New choices for people who come with a need.** The sick child's caretaker, the wounded man, the lover, the addict, the hungry family and others get them:
@@ -154,9 +156,9 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 ## Install
 
-**Steam Workshop:** subscribe, then enable the mod in the game's Mods menu.
+**Steam Workshop:** subscribe on the [Workshop page](https://steamcommunity.com/app/4348910/workshop/), then enable the mod in the game's Mods menu.
 
-**Manual:** copy `manifest.xml`, `MoreConsequencesMod.dll`, `src/` and `Localization/` into `<Steam>/steamapps/common/Probably Stolen/Mods/MoreConsequences/`, then enable it in the Mods menu.
+**Manual:** download the zip from [Releases](https://github.com/Silenttttttt/MoreConsequences/releases/latest) and extract it into `Mods/`, or copy `manifest.xml`, `MoreConsequencesMod.dll`, `src/` and `Localization/` into `<Steam>/steamapps/common/Probably Stolen/Mods/MoreConsequences/`, then enable it in the Mods menu.
 
 ## Build from source
 

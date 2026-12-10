@@ -774,6 +774,11 @@ public static class People
                 return !optional;
             }
 
+            if (back == null)
+            {
+                RetireDeadFace(c);
+            }
+
             person = back ?? PickFromRoster(c, today);
             if (person == null)
             {
@@ -799,12 +804,52 @@ public static class People
         return true;
     }
 
+    private static bool FaceIsDead(string sprite)
+    {
+        string prefix = "f:" + sprite + "#";
+        return State.All.Any(e => e.Key.StartsWith(prefix) && e.Value.Fate == Dead);
+    }
+
+    // Someone you killed is gone for good, face included: a customer drawn
+    // with a dead person's face gets another face from the same pool
+    // (same look and gender: maleScav9 -> another maleScav). If every face in
+    // the pool is dead, the face stays and PickFromRoster sends someone else
+    // who does the same job, or nobody.
+    public static void RetireDeadFace(StoreClient c)
+    {
+        if (c == null || string.IsNullOrEmpty(c.spriteName) || !SingleFace(c) || !FaceIsDead(c.spriteName))
+        {
+            return;
+        }
+
+        string prefix = c.spriteName.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        if (prefix.Length == 0 || prefix == c.spriteName)
+        {
+            return;
+        }
+
+        List<string> pool;
+        try
+        {
+            pool = SpriteDict.GetPool(prefix);
+        }
+        catch (Exception)
+        {
+            return;
+        }
+
+        List<string> alive = pool == null ? new List<string>() : pool.Where(f => !string.IsNullOrEmpty(f) && f != c.spriteName && !FaceIsDead(f)).ToList();
+        if (alive.Count > 0)
+        {
+            c.spriteName = alive[Rng.Next(alive.Count)];
+        }
+    }
+
     private static Person PickFromRoster(StoreClient c, int today)
     {
         List<Person> available = new List<Person>();
         int total = 0;
         int killed = 0;
-        int lastDeath = -1000;
         // Same face, same person: a client whose face is already fixed is
         // filed under that face, so every role that face plays is one person.
         bool faceKeyed = SingleFace(c) && !string.IsNullOrEmpty(c.spriteName);
@@ -822,7 +867,6 @@ public static class People
             if (p.Fate == Dead)
             {
                 killed++;
-                lastDeath = Math.Max(lastDeath, p.FateDay);
             }
             else if (p.Fate == Jailed && today >= p.ReleaseDay)
             {
@@ -845,9 +889,10 @@ public static class People
         bool single = SingleFace(c);
         bool room = total - killed < (single ? 1 : RosterCap);
 
-        // Same face, same person: after one dies, nobody wearing that face
-        // walks in for two weeks, and then it is someone new.
-        if (single && killed > 0 && today - lastDeath < 14)
+        // Same face, same person, and death is final: a face whose person
+        // died never walks in again (Admit gives the customer another face
+        // from the same pool before it gets here).
+        if (single && killed > 0)
         {
             room = false;
         }

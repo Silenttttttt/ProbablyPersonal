@@ -19,7 +19,7 @@ using Newtonsoft.Json;
 //                 with Security and the Upper Levels, brings inspections, and
 //                 her replacement charges 50% more and wants bigger bribes.
 //   Absence       while she is dead or in holding, neither board sends anyone;
-//                 a replacement (new name, same face) arrives after a while.
+//                 a replacement (new name, new face) arrives after a while.
 
 public sealed class ClerkState
 {
@@ -31,6 +31,8 @@ public sealed class ClerkState
     public int LastBribeDay = -1;
     public int PriceMode;     // 0 normal, 1 discounted (she was arrested), 2 hazard (she was killed)
     public int Visits;
+    public string Face;       // the current clerk's face (replacements only)
+    public int FaceGen = -1;  // which clerk that face belongs to
 }
 
 public static class Clerk
@@ -115,6 +117,38 @@ public static class Clerk
     // Name, shootable, and reportable once she is on the take.
     public static void Dress(StoreClient c)
     {
+        // The first clerk wears the game's own "admin" face. Each replacement
+        // is a different woman, so she gets her own face (fixed per clerk).
+        if (State.Generation > 0 && State.FaceGen == State.Generation && !string.IsNullOrEmpty(State.Face))
+        {
+            c.spriteName = State.Face;
+        }
+        else if (State.Generation > 0)
+        {
+            HashSet<string> taken = new HashSet<string>();
+            foreach (Person q in People.State.All.Values)
+            {
+                if (!string.IsNullOrEmpty(q.Sprite))
+                {
+                    taken.Add(q.Sprite);
+                }
+            }
+
+            List<string> all = SpriteDict.GetPool("femaleUpper");
+            List<string> pool = all == null ? null : all.FindAll(f => !taken.Contains(f));
+            if (pool == null || pool.Count == 0)
+            {
+                pool = all;
+            }
+
+            if (pool != null && pool.Count > 0)
+            {
+                c.spriteName = pool[(State.Generation * 7) % pool.Count];
+                State.Face = c.spriteName;
+                State.FaceGen = State.Generation;
+            }
+        }
+
         People.Adopt(c, "o:clerk:" + State.Generation, Name, "official");
         c.nonShootable = false;
         if (Corrupt)

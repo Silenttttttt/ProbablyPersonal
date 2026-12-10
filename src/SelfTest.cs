@@ -546,6 +546,39 @@ public static class SelfTest
             }
         });
 
+        Check("death.final", () =>
+        {
+            List<string> pool = SpriteDict.GetPool("maleScav");
+            if (pool == null || pool.Count < 2)
+            {
+                Pass("death.final", "pool too small to test");
+                return;
+            }
+
+            string face = pool[0];
+            string id = "f:" + face + "#selftest";
+            People.State.All[id] = new Person { Id = id, Name = "Selftest Ghost", Sprite = face, Fate = People.Dead };
+            try
+            {
+                StoreClient c = new StoreClient();
+                c.identifier = "scavGeneral";
+                c.spriteName = face;
+                People.RetireDeadFace(c);
+                if (c.spriteName != face && !string.IsNullOrEmpty(c.spriteName))
+                {
+                    Pass("death.final", "a dead person's face (" + face + ") never walks in again: customer got " + c.spriteName);
+                }
+                else
+                {
+                    Fail("death.final", "customer still wears the dead face " + face);
+                }
+            }
+            finally
+            {
+                People.State.All.Remove(id);
+            }
+        });
+
         Check("names.pronouns", () =>
         {
             string she = Pron.Apply(1, "{They} {are} grateful; {they} {were} kind to {them}.");
