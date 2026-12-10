@@ -16,44 +16,56 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 | ![The morning report](docs/images/03-morning-report.png) | ![Counterfeit sellers](docs/images/04-counterfeit.png) |
 | ![The newspaper](docs/images/05-newspaper.png) | ![Fraud reported](docs/images/06-fraud-report.png) |
 
-## Features
+## Everything in the mod
+
+This is the complete list. Every system, every new character and every kind of new dialogue is here, with the real numbers from the code.
 
 ### People and memory
-- **Every walk-in is a named person.** Each customer type has a small cast (up to 5 people). Each person has a fixed face, a name that fits it, a job, a faction and one trait. The same face is the same person every time.
-- **Traits change how they deal with you:**
-  - Sharp-eyed: reads chemical purity and always notices problems.
-  - Trusting: can't read purity and accepts hazardous-water labels.
-  - Well-off: carries about 40% more money.
-  - Broke: carries about 40% less money.
-  - Well-connected: double reputation effects, and their people retaliate.
-  - Loyal: trust grows faster.
-- **The trade tablet shows who they are.** Under the name you see their job, faction and trait, any money they owe you, and where you stand. Standings run from "new face" through "seen around", "has dealt with you before" and "a regular who trusts you", down to "you shot them once" and "holds a grudge".
-- **Trust is earned through real business.** Bigger sales and quality or luxury goods count for more. You can earn at most 2 trust a day, so a trusted regular takes about 6. People you've shot, or who hold a grudge, give you half the usual reputation from trades.
-- **Death is permanent.** Someone you kill never comes back, and neither does their face: nobody else will ever walk in wearing it.
-- **Arrests take people away for a while.** Ordinary people are held 7–12 days and faction figures 14–21 days, and they come back with a grudge.
-- **Customers stop coming after killings.** Kill 2 or more of one customer type and 40–60% of that type stop showing up.
-- **Story characters are one record across all their visits.**
-- **Customer types remember the shop.** Each shooting cuts the reputation you get from trading with that type by 25%. Repeat business slowly raises it, up to +20%.
-- **Correct pronouns.** Lines say she or he from the person's face or role, and "they" only when neither tells.
+- **Every walk-in is a named person.** Each ordinary customer type gets its own small cast of up to 5 people. Each has a fixed face, a name that fits the face's gender and pool, a job, a faction and one trait. The same face is the same person every time it walks in, whatever job they come in for that day.
+- **Six traits change how a person deals with you:**
+  - **Sharp-eyed:** reads chemical purity, always gives feedback and refuses hazardous-water labels.
+  - **Trusting:** can't read purity and accepts hazardous-water labels.
+  - **Well-off:** carries about 40% more money.
+  - **Broke:** carries about 40% less money.
+  - **Well-connected:** reputation effects are doubled, and their people retaliate if something happens to them.
+  - **Loyal:** trust grows faster.
+- **The trade tablet shows who you're dealing with.** Under the name you see:
+  - their job and faction, and their trait
+  - any fake they owe you for (in red, with "Reportable" once they've denied it) or a tab (in amber)
+  - where you stand: "new face", "seen around", "has dealt with you before", "a regular who trusts you", "you shot them once" or "holds a grudge"
+
+  A short banner also introduces each person as they reach the counter.
+- **Trust is earned by real business.** Bigger sales and quality or luxury goods count more. You can earn at most 2 trust a day, and it takes about 6 to become a trusted regular. People you've shot, or who hold a grudge, give you half the usual reputation from trades.
+- **Death is permanent.** Someone you kill never comes back, and neither does their face: no one else ever walks in wearing it.
+- **Arrests take people away for a while.** Ordinary people are held 7–12 days and faction figures 14–21 days. They come back holding a grudge.
+- **Killing a customer type thins it out.** Once you've killed 2 or more people of one customer type, 40–60% of that type stop coming.
+- **Story characters keep one record across all their visits.** A death or arrest counts in every storyline they appear in.
+- **Customer types remember the shop.** For types you haven't met by name, each shooting cuts the reputation you get from trading with them by 25%, down to a floor of 10%. Repeat business raises it slowly, up to +20%.
+- **Faces fit the role.** Visitors written as a mother or father get a matching face.
+- **Readable notices.** Banners stay up 3–11 seconds depending on length, and every one is also written to the Nightly Report.
+- **Correct pronouns.** Lines say she or he based on the person's face or role, and "they" only when neither tells.
 
 ### New characters
-The corridor is full of people the base game never had, or only had as a nameless job.
-
-- **A cast of named regulars.** Every ordinary customer type gets its own small cast, up to 5 people each, and over a run you meet hundreds of them. Each has a name, face, job, faction, trait and memory of you, and they keep coming back.
+- **A cast of named regulars.** Hundreds of persistent people over a run, each with a name, face, trait and memory of you.
 - **People from their lives.** Relatives, partners, exes, friends, crew and rivals you only heard about in conversation can walk in as themselves.
-- **Family who come to settle a death.** Someone you killed may have a sibling, partner or friend, and they show up later.
-- **People who come back to you.** Someone you gave to for free returns to repay you. A seller whose fake you found returns to pay up or deny it. A regular comes back to settle their tab. A scavenger is sent with food when nobody has brought you any.
-- **Taken people.** Someone an aug has taken over comes back still wearing their own face, and gets stranger each week.
-- **The Trade Board clerk.** One named woman who visits every week and gets greedier with every bribe. If she's jailed or killed, the replacement is a different woman with her own face.
-- **Named Security officers.** The same face is the same officer, and they comment on what's been happening at your counter.
+- **Family who come to settle a death.** Kin of someone you killed come back for it (see Relationships).
+- **People who come back:**
+  - People you gave to for free return to repay you.
+  - A seller whose fake you found comes back to pay up or deny it.
+  - A regular comes back to settle their tab.
+  - A scavenger is sent with food when nobody has brought you any.
+- **Taken people.** Someone an aug has taken over returns still wearing their own face, and gets stronger every week.
+- **The Trade Board clerk.** One named woman sits on both the Trade Board and the Appraiser Board. A replacement is a different woman with her own face.
+- **Named Security officers.** The same face is the same officer every time.
 - **Wanted-poster follow-ups:**
-  - A Revolution contact who tips you off about Arthur Lafleur, and comes back after his capture.
-  - A real Security officer who warns you about the fake inspector Leroy, and follows up after.
+  - A Revolution contact who tips you off about Arthur Lafleur and comes back after his capture.
+  - A real Security officer who warns you about the fake inspector Leroy and follows up afterwards.
   - A Lower Levels neighbour who comes by after James Bailey is caught.
   - A hardened Juan after repeated captures.
-- **Tourists from off-station.** They arrive with names, the tourist faction and off-station faces, never the face of someone who lives here.
+- **Tourists from off-station.** Mostly Upper-style travellers and some backpackers in scav gear. They have names, the tourist faction, small talk and memory. They never wear the face of someone who lives here.
 - **13 cut characters brought back as rare visitors:**
-  - Billy, over three visits: trading for food, buying, then selling, followed by the Security officer who comes asking about him.
+  - Billy, over three visits: trading for food, buying, then selling.
+  - The Security officer who comes asking about Billy.
   - A Revolutionary handing out a manifesto.
   - An addict.
   - A shady organ buyer.
@@ -65,122 +77,305 @@ The corridor is full of people the base game never had, or only had as a nameles
   - A Greytide citizen.
 
 ### Relationships and kin
-- **People know each other.** Many arrive tied to someone on the station: family, a partner, an ex, a friend, crew, a rival, someone who owes them money or someone they owe. Sometimes a relative you've only heard about walks in.
-- **What happens to one person reaches the people tied to them.** Kill or arrest someone and their family, partner, friends and crew turn cold. Their rivals and the people who owed them money think better of you.
-- **Relatives of someone you killed come to settle it.** About a third of the time they wreck the counter, costing 60–159₵, and it makes the paper. Otherwise they trade with you coldly.
-- **Good will spreads too.** When someone starts to trust you, or you really help someone in need, the people close to them warm to you.
-- **Corridor talk.** People's lives move on without you: couples form and split, friends fall out and make up, debts get settled. You'll see this in the morning report.
+- **People know each other.** New people often arrive already tied to someone on the station: family, a partner, an ex, a friend, crew, a rival, someone they owe money to, or someone who owes them.
+- **What happens to one person reaches the people tied to them:**
+  - Kill or arrest someone and their family, partner, friends and crew turn cold. Friends and crew react about half the time after an arrest.
+  - Their rivals, and the people who owed them money, think better of you.
+  - Whoever was owed money by them blames you for losing it.
+- **Relatives of someone you killed come to settle it.** 35% of the time they wreck the counter, costing 60–159₵, and the paper reports it. Otherwise they still trade, coldly, "on their terms".
+- **Good will spreads too.** When someone starts trusting you, or you give a lot to someone in need, the people close to them warm to you.
+- **Lives change without you.** Each morning the report may carry corridor talk: two people get together, split up, fall out, make up, or settle a debt.
 
 ### Shootings and violence
-- **Every shooting costs reputation, more for bigger targets:**
-  - A survivor costs 2 with their faction and remembers it.
-  - An ordinary person costs 3, or 6 once you've shot several recently.
+- **Shooting costs depend on who you shot:**
+  - A survivor costs 2 reputation with their faction and remembers it.
+  - An ordinary person costs 3, or 6 once there have been 3 or more recent shootings. The third body also makes the paper and brings inspections sooner.
   - A one-of-a-kind visitor costs 8, and their faction stays away for 5 days.
-  - A faction figure costs 20, keeps their faction away for 14 days and brings a retaliation.
-- **Vendettas.** During one, 35% of that faction's walk-ins stay away. A retaliation wrecks your storefront 1–3 days later. Keeping the power bill paid stops half of these attacks.
-- **Violence "heat".** Each shooting in the last 10 days brings inspections 1 day sooner, up to 4 days. A harsh station event makes heat last longer, a lenient one shorter.
-- **Shooting Security is costly.** Security loses 6 reputation (12 if the officer dies), and inspections come sooner for 1–2 weeks. The Revolution and the Black Market approve.
+  - A faction figure costs 20 with their faction and moves your Security standing by 6 either way. Their faction stays away for 14 days, and a retaliation follows.
+- **Vendettas and retaliation.** During a vendetta, 35% of that faction's optional walk-ins stay away. A retaliation wrecks your storefront overnight 1–3 days later. With your power service paid, the lights and door camera call off half of these attacks.
+- **Violence "heat" brings inspections sooner.** Each shooting in the last 10 days moves inspections 1 day earlier, up to 4 days. A shooting stays recent for 15 days during a harsh station event and 6 days during a lenient one.
+- **Shooting Security is costly.** You lose 6 Security reputation if the officer lives and 12 if they die. The Revolution and the Black Market approve. Inspections come sooner for 1–2 weeks.
+- **Wanted fugitives keep the game's bounty.** Killing an outlaw still leaves their faction with a vendetta against you.
 
 ### Reporting and Security
-- **Reporting the wrong person backfires.** They're released in 2 days, their faction loses 3 reputation and they hold a grudge.
-- **Revolution sympathizers can be reported.** You get +3 with Security and -6 with the Revolution, and the Revolution starts a vendetta.
-- **Officers have real names, and the same face is the same officer.** They often comment on what's been happening at your counter.
-- **Partial informant warning.** With the informant perk you still get the final "inspection imminent" warning, but not the earlier ones.
+- **Reporting the wrong person backfires.** They're let go in 2 days, their faction loses 3 reputation, and they hold a grudge and know who called it in.
+- **Revolution sympathizers.** Anyone wearing Revolution clothes counts as one. Reporting one gives +3 with Security and −6 with the Revolution, starts a Revolution vendetta, and the reward slip says what really happened.
+- **Reporting fraud.** A counterfeit seller who denied the fake or avoided you can be reported. Security holds them and recovers your money, and the arrest makes the paper.
+- **Named officers with memories.** About 75% of the time an officer comments on your counter: recent killings, good or wasted tips, or remembering you.
+- **Partial informant warning.** With the informant perk you still get the final "inspection imminent" warning, though not the 3-day and 2-day ones.
 
 ### The Trade Board clerk
-- **Her bribes grow.** The Trade Board clerk is one named person. Each bribe you pay raises her next ask by 20%, up to double.
-- **You can report her for extortion.** Once she has taken 2 or more bribes, reporting her gets you 100₵ and +6 with Security, and her replacement charges less.
-- **Shooting her is very expensive.** It brings two weeks of inspections, and her replacement, a different woman with her own face, charges more.
+- **Her bribes grow.** She comes weekly for the business permit or a "donation". Each bribe you pay raises next week's ask by 20%, up to double.
+- **You can report her for extortion.** Once she has taken 2 or more bribes, reporting her pays 100₵ and +6 Security and wipes your bribe debt. Her replacement charges 25% less.
+- **Shooting her is costly.** It costs 15 Security and 10 Upper Levels reputation and brings two weeks of extra inspections, and her replacement charges 50% more. Neither board sends anyone while she's dead or jailed.
 
 ### Pleas, gifts and aftermath
-- **New choices for people who come with a need.** The sick child's caretaker, the wounded man, the lover, the addict, the hungry family and others get them:
-  - "I'll see what I can do": a promise. Keeping it adds +1; breaking it is worse than saying no.
-  - "Tell me more": their story and who they're tied to.
-  - "Not my problem."
-  - Plea-specific answers: pay for the clinic queue, pay for a detox bed, talk the lover down, or call Security on the wounded man.
-- **Outcomes arrive days later and depend on how much you helped.** A sick child can die, hold on, recover, or be saved along with others. The wounded man's crew can drop its grudge. An addict can overdose, resell or check into a clinic.
-- **Turning people away has costs.** Some die and make the news, and a refused addict may rob your till.
-- **What you sell the lover matters.** A weapon can end in a murder-suicide traced to you, pills in an overdose, tools in a break-in.
-- **"Give for free" button.** It appears for people with a real need. A gift earns reputation and trust and tells their family, and the person often comes back days later to repay 1.2–2.2× what you gave.
-- **Generosity is noticed.** Paying well over the going rate, or selling well under it, raises reputation with that customer's faction.
-- **Bad goods come back on you.** Expired or fake medicine sold to clinic staff can sicken patients and get your shop named. Other buyers may find out later and hold a grudge.
-- **Officer Lun's "pain meds".** Selling them delays inspections for 10 days. Refusing brings them sooner.
-- **Corporate waste barrels.** Neighbours complain, inspections come sooner, and Security may trace the barrels to you and fine you 120₵ each.
-- **The power bill matters.** With your power off, some Upper Level, Mid level and tourist customers walk past.
+- **New choices for people who come with a need.** The sick child's caretaker, the wounded man, the desperate lover, the addict, the hungry family and similar visitors get three choice bubbles:
+  - **"I'll see what I can do"** is a promise. Keeping it adds +1; breaking it is worse than a no (−2 Lower Levels).
+  - **"Tell me more"** tells you their story and who they're tied to.
+  - **"Not my problem."**
+  - **Plea-specific answers:** pay the clinic queue (80₵), pay for a detox bed (45% chance they use it), talk the lover down (55% chance it works), or call Security on the wounded man.
+- **Outcomes come the next morning, graded by how much you actually helped.**
+  - A sick child can die, hold on, recover, or be saved along with two other children.
+  - The wounded man can bleed out, get home, or have his crew drop its grudge against you.
+  - An addict can overdose (more doses mean higher risk), resell what you gave, or check into a clinic.
+  - A shopkeeper you armed can fight off robbers, or shoot a customer by mistake.
+  - A hungry family can get a day's relief, get through the month, or tell the whole corridor.
+- **Turning people away has costs.** Refused visitors can die and make the news, and a refused addict may rob your till of 40–99₵.
+- **What you sell the lover matters.** A weapon can end in a murder-suicide traced to your shop, unless you talked them down. Pills can mean an overdose. Tools can mean a break-in that Security traces back to you.
+- **"Give for free" button,** only for visitors with a real need. The gift ignores their budget, earns you nothing and counts as help. It adds +1, +3 or +5 faction reputation (depending on how much of the need it covers) plus trust, and tells their family. A few days later they often come back and repay 1.2–2.2× what you gave. Sometimes they add a reputation bonus or call in a favour that clears your inspection pressure.
+- **Generosity is noticed.** Paying a seller 1.2× the going rate or more, or selling at 0.8× value or less, gives +1 or +2 faction reputation, up to 3 per visit.
+- **Bad goods come back on you.** Expired or fake medicine sold to doctors or clinic staff can sicken patients and get your shop named. Other buyers may find out later (sharp-eyed ones always do) and hold a grudge.
+- **Officer Lun's "pain meds".** Selling them to him delays inspections for 10 days. Refusing brings them sooner for 7 days.
+- **Corporate waste barrels.** The neighbours complain daily and inspections come sooner. After 3 days there's a 15% chance per barrel (up to 90%) that Security traces them, with a 120₵ fine per barrel.
+- **The power bill matters.** With the power service off, 30% of Upper, Mid level and tourist walk-ins pass by.
 
 ### Counterfeits
-- **Who notices a fake depends on the person.** Sharp-eyed buyers notice 90% of the time, trusting ones 5%, everyone else 35%.
-- **Some buyers want fakes.** Black Market and broke buyers shrug at a fake, pay a street price for it, and cost you no reputation.
-- **Fakes you buy are traced to their seller.** Trusted sellers warn you about their own fakes, and first-time cheats sometimes get nervous.
-- **A seller whose fake you uncover owes you the difference.** They come back within a few days and either pay up or deny it. If they deny it or avoid your shop, report them for fraud: Security holds them and gets your money back.
+- **Who notices a fake depends on the person.** Sharp-eyed buyers notice 90% of the time, trusting ones 5%, everyone else 35%. People the mod doesn't track notice as in the base game.
+- **Some buyers want fakes.** Black Market and broke buyers shrug at one, pay a street price for a known fake and cost you no reputation:
+  - stamps: 40% of face value
+  - cigarettes: 80₵
+  - counterfeit injectors: 100₵
+  - expired injectors: 110₵
+- **Fakes are traced to their seller.** Every item you buy remembers who sold it. Trusted or loyal sellers warn you about their own fakes. First-time cheats sometimes show a nervous tell.
+- **A seller whose fake you uncover owes you the difference.** They come back within 1–3 days. Whether they pay or deny it depends on who they are:
+  - loyal: 90% pay
+  - ordinary: 55%
+  - broke: 35%, and only half
+  - Black Market: 30%
+  - lower again if you've shot them or they hold a grudge
+
+  Paying earns a little trust back. Someone who denies it, or avoids your shop for 3 days, can be reported for fraud.
 
 ### Credit (tab)
-- **"On their tab".** When a regular can't afford what's on the counter, you can let them owe you the rest, up to 400₵.
-- **Each person repays in their own way.** Loyal people pay with a tip, broke ones may pay half and ask for more time, and someone who dodges twice or vanishes for about 6 days loses your trust for good.
+- **"On their tab".** A regular who has been in at least twice, holds no grudge and owes you nothing gets a third button when they're short on cash. They take the goods and owe you the rest, up to 400₵, due in 2–4 days.
+- **Repayment depends on the person:**
+  - 75% pay by default: 95% if loyal, 90% if well-off, 45% if broke, less for the Black Market or anyone you've shot.
+  - Loyal people and trusted regulars add a 10% tip "for trusting me".
+  - Broke people may pay half and get one extension.
+  - Missing twice, or not showing up for 6 days past due, writes the debt off. They lose trust and get a grudge.
+  - A tab dies with its debtor.
 
 ### Augs
-- **Augs take over people you know.** They come back wearing that person's face and get stronger every week.
-- **It spreads each morning.** Family and partners are most at risk, then friends and crew. Letting an aug walk out speeds the spread for a few days.
-- **Tells and rumours.** Taken people get small things wrong about their own lives. The information dealer and Wild pass on "acting strange" rumours, which are mostly true and sometimes paranoia.
-- **Scan before you shoot.** If you scanned the aug, the family grieves. If you didn't, you shot "an innocent" as far as they know.
+- **Augs take over real people.** When the game makes a customer an aug, the person behind them is "taken". They come back wearing their own face with aug features, and get stronger every week.
+- **It spreads every morning:**
+  - 20% to family and partners
+  - 12% to friends and crew
+  - 4% to other contacts
+  - 3% to a random stranger
+
+  It spreads twice as fast for 3 days after you let one walk out. Taken people who are dead or in holding don't spread it, and story characters are never taken.
+- **Tells and rumours.** Taken people get one thing wrong about the people in their own lives. The information dealer and Wild pass on "acting strange" rumours, which are mostly true and sometimes paranoia. The paper notices as the outbreak grows.
+- **Scan before you shoot.** If you scanned the aug, or implants are found afterwards (40%), the family grieves rather than blames you. Otherwise, as far as they know, you shot an innocent. A reported aug is held for 21 days.
+- **Smaller penalty for the mod's augs.** Letting one of them walk out raises aug presence by half the usual amount.
 
 ### News and gossip
-- **The newspaper prints what happened in your shop**, once per story: killings, arrests, fraud, plea outcomes, waste fines, aug rumours and world events.
-- **Customers talk about their own lives.** They mention their history with you, their kin (killed, jailed, taken, rivals, debts), vendettas, inspections, the news and the aug scare.
-- **The information dealer's briefing.** Planned attacks on your shop, vendettas, who's about to be released, kin ties, aug rumours and your inspection status.
+- **The mod's own stories go in the newspaper's free slots,** beside the game's events. That covers killings, arrests, fraud, plea outcomes, waste fines, aug rumours and world events. Each story prints in one morning's paper only, and again only if it develops.
+- **Customers talk about what's true for them.** After their usual greeting a customer may add a line about:
+  - their history with you: a grudge, being shot, trusting you, a first visit
+  - their kin: killed by you, jailed, taken, dead, a partner, a rival, money owed either way
+  - vendettas, inspection pressure, the day's headlines and the aug scare
+  - their trait and their faction
+- **The information dealer's briefing.** After business, the dealer adds to the Nightly Report:
+  - planned attacks on your shop and vendettas
+  - who's about to be released
+  - pending waste traces and the armed lover
+  - kin ties and aug rumours
+  - your inspection status
 
 ### World events
-- **Ten station-wide events:** martial law, crackdown, checkpoint, budget cut, budget increase, reduced patrols, extra patrols, surveillance upgrade, emergency lockdown and tactical deployment. They move inspections up to 4 days either way and change how long violence counts against you. They also change which rare customers appear, the mood of what customers say, and how expeditions go.
+- **Ten station-wide events:** martial law, crackdown, checkpoint, budget cut, budget increase, reduced patrols, extra patrols, surveillance upgrade, emergency lockdown and tactical deployment. On any day without one there's a 7% chance an event starts. Each has its own length, with a 5–9 day gap between events, and each is announced and logged.
+- **Events change the station:**
+  - They move inspections earlier or later by up to 4 days.
+  - They change how long a shooting counts as heat.
+  - They change which rare customers appear and the mood of what customers say.
+  - They change expedition success and injuries.
+- **Watch intel.** Finding the revived "Neural Watch" intel report makes harsh events 2.5× more likely for 14 days.
 
 ### Wanted characters
-- **Arthur Lafleur, Juan, Leroy and James Bailey** get tip-off visits, follow-ups after capture, new arrest lines and reminders while they're still at large.
+- **Arthur Lafleur** gets a tip-off visit before his capture, a follow-up after it, a "still at large" reminder every 14 days if you ignore him, and the arrest lines he was missing.
+- **Juan** gets new arrest lines and a one-time "hardened" visit after repeated captures.
+- **Leroy (the fake inspector)** gets a tip-off from a real officer and a follow-up after capture.
+- **James Bailey** gets a follow-up after capture.
 
 ### Food supply and food bank
-- **No more starving for food.** If no food seller has reached your counter for 2 days, word gets round and a scavenger brings food.
-- **Selling food to the food bank feeds the corridor.** Food thieves stay away for 5 days.
+- **Fallback food seller.** From day 4, if no food seller has reached your counter for 2 days, word gets round and a scavenger brings food that day.
+- **The food bank feeds the corridor.** Selling food to the food bank keeps food thieves away for 5 days, and the morning report says so.
 
 ### Wild's network
-- **A new Favors tab.** Make It Go Away ends vendettas and attacks. Clean Papers clears inspection pressure. Spring the Clerk frees the jailed clerk. Ask Around gives you a briefing.
-- **Wild doesn't like snitches.** Reporting Lower Level or Revolution customers costs Favor. Turning in a counterfeiter costs less.
+- **A new Favors tab on Wild's screen.** Favors cost Favor first, then credits, and have cooldowns:
+  - **Make It Go Away (400):** ends all vendettas and planned attacks.
+  - **Clean Papers (300):** clears extra inspection pressure.
+  - **Spring the Clerk (350):** frees the jailed clerk. She owes you, but Security −3.
+  - **Ask Around (120):** a briefing on who's angry, jailed or planning something.
+
+  If there's nothing to fix, Wild refunds the price as Favor.
+- **Wild dislikes snitches.** Reporting Lower Levels or Revolution customers costs up to 80 Favor. Turning in a counterfeiter costs 20.
+- **Fair Favor.** Reputation the mod hands out pays 10 Favor per point instead of the game's 40, so kindness doesn't print Favor.
 
 ### Suppliers
-- **Owning the right machine guarantees the better supplier.** A farm or auto-butcher does it for food, a chem finisher or desequencer for medicine, a furnace or blender for materials.
-- **Display goods unlock household and luxury suppliers.** Stocking 3 or more household goods does it for household supplies. Stocking 3 or more luxury goods makes a cut luxury seller start visiting.
+- **Owning a machine guarantees the better supplier,** instead of the game's reputation coin-flip between the seller and the thief:
+  - food: hydroponic farm or auto-butcher
+  - medicine: chem finisher or desequencer
+  - materials: furnace or blender
+- **Household and luxury suppliers.** Having 3 or more household items on display does the same for household goods. Having 3 or more luxury items makes a luxury seller (cut from the game) start visiting.
 
-### Barter and the tablet
-- **Sellers say what they want in return.** Selling them those items knocks extra off a wholesale deal, 3–8% per item and up to 30%, depending on who they are.
-- **Requests for specific items are listed on the tablet.**
+### Barter and the trade tablet
+- **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.
+- **Requests for specific items** (such as Basewater) are listed on the tablet, the way category requests already were.
 - **Wholesale buys count toward trust.**
 
 ### Chemistry and appraisal
-- **14 new chem-finisher recipes.** Every product gets a "Street-Cut" version and a "Lab-Grade" version.
-- **Batch quality matters.** Selling low-purity batches brings inspections sooner. High-purity batches build trust.
-- **A new appraisal item.** From Senior rank, you can get a street chem sample with random purity.
+- **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
+- **Batch quality matters when you sell.** A batch under 45% purity brings inspections up to 2 days sooner for about 6 days. A batch of 90% purity or more sold to a returning customer type counts as an extra good trade.
+- **New appraisal item.** From Senior rank, appraisers can get a "street chem sample" with a random 5–99% purity. Its correct value is that purity applied to the base price.
 
-### Expeditions
-- **Juan the hireling's expeditions work.** He comes to the counter to be equipped and reports back.
-- **Combat stops.** Expeditions can run into a hostile scavenger camp: a fight of up to 5 rounds, with loot if he wins.
-- **Experience and injuries count.** Veterans take less damage. Lab-Grade injectors and pills help on a trip.
-- **Docking during ship travel counts as a raid,** so combat turns can't be skipped.
+### Expeditions and docking
+- **Expeditions work.** Juan the hireling visits the counter to be equipped and to report back. Putting an item in his expedition box sends him out the next day. Owning one of the revived spaceship parts also unlocks expeditions.
+- **A combat stop.** Expeditions can include a "Hostile Scavenger Camp", a fight of up to 5 rounds using his traits, with loot if he wins. If he comes back badly hurt, it counts as violence heat for your shop.
+- **Experience matters.** A veteran takes up to 25% less damage; one who has nearly died takes up to 35% more. Harsh station events make expeditions harder and lenient ones easier.
+- **Lab supplies.** A Lab-Grade Nomore Injector in the box heals him 25 before he leaves. A Lab-Grade Caffeine Pill adds +8% scavenge success for that trip. Both are used up.
+- **Docking fix.** Docking at a station during ship travel now counts as being in a raid, so combat turns can no longer be skipped. A message explains it the first time.
 
 ### Cut content brought back
-- **The 13 cut characters above** show up about 4% of days from day 5 on. Some keep weekly or streaky visiting patterns, and criminal ones come more often when Security is lax.
-- **About 70 cut items turn up in scrap pulls.** Among them are 9 spaceship-system parts, 6 antique gun receivers, two finished cut guns, 10 readable faction intel reports and cut mentor notes.
+- **The 13 cut characters** (listed under New characters) show up as a rare extra visitor: 4% a day from day 5, at least 5 days apart.
+  - Criminal ones come more when Security is lax or after shootings, Security-linked ones during crackdowns.
+  - Some keep patterns: Billy comes 2–3 days running then vanishes for weeks, some come on fixed weekdays, and others come more after good trades or less after a shooting.
+- **About 70 cut items** turn up in dumping-ground scrap pulls:
+  - lootboxes, pouches, backpacks, medicine bottles, tools and antiques
+  - 9 spaceship-system parts and 6 antique gun receivers
+  - two finished cut guns: a short tactical revolver and the Ironcraft 10S suppressed pistol
+  - 10 readable faction intel reports
+  - two cut mentor notes (rent, marketplace requests) and a to-do list
 
 ### Portraits
-- **About 220 extra customer faces** made from the game's own art, with matching aug versions.
-- **Faces fit roles.** Mothers and fathers get matching faces, and tourists get off-station faces.
+- **About 220 extra customer faces** made from the game's own art (heads and bodies recombined within the same pool, with hair, skin and clothes recoloured). They're mixed into the random face pools, and each has a matching aug version for when a person is taken.
 
 ### Warnings and notes
-- **Rent and mortgage warning** when a payment is due within 2 days and you can't cover it.
-- **"Previous owner" notes** in your inventory explain each new system the first time you run into it.
+- **Rent and mortgage warning** once a day when a payment is due within 2 days and you can't cover it.
+- **"Previous owner" notes** appear in your inventory the first time you run into each system. They cover rent, violence, heat, the informant, suppliers, regulars, world events, trust, takeovers, barter and favors.
 
-### Dialogue
-- **The Merchant, the Junker and the charity volunteer have several greetings each.** Which one you get depends on your history with them, recent violence and station events.
+### Dialogue and writing
+The mod adds roughly **910 new lines across about 150 situations**. Names, amounts and pronouns are filled in as each line appears. Here is all of it.
 
-### Safety
-- **Every patch fails safe.** If something in the mod breaks, that feature switches off and the game carries on.
-- **Existing saves work.** Mod state is stored inside your save slot.
+**Small talk when customers walk in.** About 80% of visits get 1–2 lines after the greeting, picked from what's true for that person:
+- **Their history with you:**
+  - holds a grudge (10 lines): *"Let's keep this short. I haven't forgotten."*
+  - you shot them (7): *"Still got the scar from your counter."*
+  - trusted regular (10): *"There's my favourite shopkeeper."*
+  - returning (9) and first visit (8)
+- **Their people:**
+  - someone close you killed (6): *"Every time I see this counter I see {name} on the floor."*
+  - jailed because of you (4)
+  - died some other way (4)
+  - jailed for something else (3)
+  - taken by an aug (5): *"{name} came home with new eyes."*
+  - partner (5), ex (4), family (6), friend or crewmate (4), rival (4)
+  - money they owe (3), money owed to them (3)
+  - glad someone is gone (3)
+- **The station:**
+  - their faction's vendetta against you (4)
+  - Security pressure (4)
+  - repeating a headline (4 templates)
+  - aug fear (5): *"I check people's eyes now. Did you check mine?"*
+- **Their trait:** sharp (4), trusting (4), well-off (3), broke (4), connected (3), loyal (3).
+- **Their faction:** Lower Levels (7), Upper Levels (5), Black Market (5), Revolution (5), tourists (10), Security (4).
+- **General chatter (14):** *"Saw a rat the size of a cat on the way here. Named it."*
+
+**Pleas.**
+- **Opening asks:**
+  - 4 each for the sick child's caretaker, the wounded man, the desperate lover and the addict
+  - 3 for the family mother
+  - 2 each for the hungry spacer, the thirsty spacer and the sick resident
+  - 3 for anyone else in need
+- **7 choice bubbles** ("I'll see what I can do.", "Tell me more.", "I'll pay her clinic queue fee.", "Sit down. Talk to me first."…) with their replies.
+- **17 backstories** for "Tell me more", and a closing line naming who they're tied to.
+- **9 notices and 2 news stories** for how each choice played out.
+
+**What happens afterwards.** Morning report notices and newspaper stories for every plea outcome:
+- sick child: 5 outcomes
+- wounded man: 4
+- addict: 5
+- panicked shopkeeper: 4
+- lover: 5 later fates
+- other needs: 10 graded versions
+- refusals: about 17 more
+
+Plus generosity, bad medicine (3 and a headline), the dark shop with the power off, officers shot in your shop, Officer Lun, the waste barrels (4 and a headline), and the information dealer's briefing (8 templates): *"That lover you armed is asking where a certain someone sleeps…"*
+
+**People repaying a gift.** 19 three-line return speeches (57 lines) across 7 kinds of need, plus a repayment notice and the headline *"Corridor shop's quiet kindness"*: *"I'm clean. Eleven days."*
+
+**Security officers.**
+- Remarks for 3 or more bodies (3), a recent killing (4), an arrest you caused (4) and a wasted tip (3)
+- 5 for meeting again, 4 introductions and 8 lines of small talk: *"Coffee up here tastes like coolant. Down here it IS coolant."*
+- 3 reward slips that say what really happened (corrupt official, fraudster, Revolution sympathizer)
+
+**Shootings and arrests.** 7 kill or wound notices, 6 arrest and release notices, the overnight revenge attack (2), and 8 headlines such as *"Third body this week"*. When someone walks in, a profile banner explains their temperament (6) and standing (5).
+
+**The Trade Board clerk.** 6 notices and 3 headlines (*"Trade Board official arrested for extortion"*), plus 5 rotating names for her and her replacements.
+
+**Wild's network.**
+- The Favors tab: 4 favors, live status text, 4 results and 2 headlines
+- The Ask Around report
+- His reaction to snitching (2): *"He does not like snitches."*
+
+**Augs.**
+- 12 general tells: *"Food tastes of nothing now. It's very efficient."*
+- 5 about relatives
+- notices for shooting or jailing an aug (3, plus a headline)
+- 4 rumour templates, plus the headline *"Residents report relatives 'not themselves'"*
+
+**Relationships.**
+- 9 corridor-talk lines: *"… and … buried the hatchet."*
+- 5 kin reactions: *"…knows who killed her. Expect a visit."*
+- 2 lines for trust spreading
+- the vendetta visit (2, plus a headline)
+- 9 relation words for banners and the dealer
+
+**Counterfeits.**
+- buyers who shrug a fake off (4): *"Fake? Don't care. Nobody I sell to will check."*
+- honest sellers (3) and nervous sellers (3)
+- 5 notices for paying, denying, avoiding and recovery: *"Never sold you nothing."*
+- the headline *"Fraud arrest on the Lower Levels"*
+
+**Tabs.** About 10 lines for the offer, payment, the tip, half payment, "What tab?", an extension, never coming back and dying in debt: *"Next week. Things are tight."*
+
+**Barter.** 10 ways sellers ask for goods in return (*"Credits are fine. … is better."*), plus the discount notice.
+
+**Greeting variations.** 7 common customer types get 30 greetings each, 5 for each of 6 moods: normal, good history, bad history, recent trouble, harsh station event and lenient one. That's 210 lines.
+- Merchant: *"My supervisor asked why I flinch every time I pass this stall."*
+- Junker
+- Upper Levels charity volunteer
+- Thief: *"Quality stuff, questionable paperwork."*
+- Supply runner
+- Food thief
+- Shopping thief
+
+**Wanted posters.**
+- Lafleur's arrest lines, a Revolution contact's warning and a follow-up: *"You think a cage changes what I believe?"*
+- Juan's arrest lines and hardened visit
+- A real officer's warning about fake inspector Leroy, and a follow-up: *"Guy really committed to the bit, I'll give him that."*
+- A neighbour's follow-up after Bailey
+
+**Notes from the previous owner.** 10 field-manual notes, each with a title, one or two paragraphs and the signature "-- the previous owner". Topics: rent, violence, heat, the informant, suppliers, regulars, world events, trust, people who aren't themselves, barter and Wild's favors. Plus 10 toasts that hand them out.
+
+**Everything else:**
+- rent and mortgage warnings (4)
+- food bank and food scavenger notices (2)
+- world event start and end notices, and the "… is over" headline
+- supplier unlocks (3)
+- expedition notices (4)
+- the expedition combat report (7 lines) and the Hostile Scavenger Camp
+- the docking notice
+- rare-visitor notices (3)
+- 2 new chem descriptions and 7 new item names
+
+The 10 revived intel reports, the mentor notes and the to-do list use the game's own unused text, restored as written.
+
+### Safety and compatibility
+- **The game keeps running if the mod fails.** Every patch is wrapped, so an error only switches off that one feature.
+- **Existing saves work.** Mod state is stored inside your save slot through the game's own mod data.
+- **No doubled effects.** Patches are applied once only, so daily rolls and reports aren't doubled. Each random source has its own seed, so customers drawn together don't get the same names and lines.
 
 ## Install
 
