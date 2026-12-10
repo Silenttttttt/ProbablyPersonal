@@ -4,7 +4,7 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 ![More Consequences](docs/preview.png)
 
-**Get it:** [Steam Workshop](https://steamcommunity.com/app/4348910/workshop/) · [latest release (zip)](https://github.com/Silenttttttt/MoreConsequences/releases/latest)
+**Get it:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854113311) · [latest release (zip)](https://github.com/Silenttttttt/MoreConsequences/releases/latest)
 
 **Free to use, change and share.** The code is MIT licensed, so anyone can use it, change it, ship it in their own mod, or build on it. That includes the game's developers. See [License](#license).
 
@@ -379,7 +379,7 @@ The 10 revived intel reports, the mentor notes and the to-do list use the game's
 
 ## Install
 
-**Steam Workshop:** subscribe on the [Workshop page](https://steamcommunity.com/app/4348910/workshop/), then enable the mod in the game's Mods menu.
+**Steam Workshop:** subscribe on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3854113311), then enable the mod in the game's Mods menu.
 
 **Manual:** download the zip from [Releases](https://github.com/Silenttttttt/MoreConsequences/releases/latest) and extract it into `Mods/`, or copy `manifest.xml`, `MoreConsequencesMod.dll`, `src/` and `Localization/` into `<Steam>/steamapps/common/Probably Stolen/Mods/MoreConsequences/`, then enable it in the Mods menu.
 
