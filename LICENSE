@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-Scope
-
-This license covers the mod's own work: the C# source in src/, the text in
-Localization/, manifest.xml and the build script.
-
-The portraits in faces/ (and embedded in the built DLL) are recombined and
-recoloured from Probably Stolen's own character art. That art belongs to
-Questing Goose Studio and is not covered by this license. Questing Goose
-Studio may use these portraits however they like.
-
-Probably Stolen and its assets are the property of Questing Goose Studio.
-This is an unofficial fan mod.

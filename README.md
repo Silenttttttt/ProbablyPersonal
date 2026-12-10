@@ -170,7 +170,7 @@ You need Mono (`mcs`) and your own copy of the game:
 
 ## License
 
-MIT (see `LICENSE`). You can use, change, share and sell this mod's code and text, including inside the game itself. The only condition is keeping the copyright notice.
+MIT (see `LICENSE`; `NOTICE` covers the portraits). You can use, change, share and sell this mod's code and text, including inside the game itself. The only condition is keeping the copyright notice.
 
 The portraits in `faces/` are recombined from Probably Stolen's own art. They belong to Questing Goose Studio and are not covered by the MIT license, and Questing Goose Studio is free to use them.
 
