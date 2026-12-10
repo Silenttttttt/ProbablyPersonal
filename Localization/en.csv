@@ -1,0 +1,325 @@
+# Feature 6: Wanted-roster depth. New localization entries for
+# WantedDepthPatch.cs, loaded by the real ModLoader.LoadLocalization
+# pipeline (il_full.txt ~978171-978343: scans <ModFolder>/Localization/*.csv,
+# filename without extension = locale code, "key,value" lines, "#" = comment,
+# quoted values support embedded commas/"" for a literal quote/\n for a
+# newline). Resolved through ModHelper.GetLocalized("local.silent.moreconsequences", key)
+# at StoreClient-creation time, fed into Dialogue.SetText(name, resolvedText) -
+# the exact same call shape the base game's own wanted-roster factories use
+# with LocHelper.GetLocalizedDialogue instead. This is the real, confirmed
+# mod-facing text-registration API (ModHelper.GetLocalized / Localization/<locale>.csv);
+# there is no way for a mod to add new keys to LocHelper's own pipeline, which
+# reads from Unity's Localization package StringDatabase (real Addressable
+# String Table assets, not reachable from a Harmony mod).
+
+# --- Arthur Lafleur (wanted3, FACTION_REVOLUTION) ---
+wantedDepth_name_revolution_contact,Revolution Contact
+wantedDepth_lafleur_arrest_client,"Go ahead. You think a cage changes what I believe? Somebody else is already doing my job by now."
+wantedDepth_lafleur_arrest_sec,"Spare us the speech. Move."
+wantedDepth_lafleur_tipoff_1,"You're the one dealing with Lafleur's name on a poster. Word of advice: whatever you heard about him, keep it to yourself and keep moving product. Nobody needs to know you ever heard it from anyone."
+wantedDepth_lafleur_tipoff_2,"Just... think it over before you do anything permanent. That's all I came to say."
+wantedDepth_lafleur_followup_1,"The account's settled. Lafleur's shipments go through someone else now. No hard feelings, this was business as much as it ever was for him. Don't expect a second visit."
+
+# --- Juan (wanted7, FACTION_LOWER_LEVEL, recurring) ---
+wantedDepth_name_juan_hardened,Juan
+wantedDepth_juan_arrest_client,"Again? Come on, I didn't even take much this time. You know how it is down here."
+wantedDepth_juan_arrest_sec,"That's the one. Same file as last time - and the time before that."
+wantedDepth_juan_hardened_1,"You again. Yeah, I know, I know - here we go again, right? Except this time I'm not asking nice."
+wantedDepth_juan_hardened_2,"Pleading never changed anything for me down here, so I stopped bothering. Take what you're going to take."
+
+# --- Leroy (wanted9, FACTION_LOWER_LEVEL, SEC_VIP impostor) ---
+wantedDepth_name_real_security_officer,Security Officer
+wantedDepth_leroy_tipoff_1,"Quick heads-up since you run a storefront here: there's no VIP inspection on today's schedule. None. If somebody flashes a badge and says otherwise, that's not one of ours."
+wantedDepth_leroy_tipoff_2,"Just figured you'd rather hear it from an actual officer than find out the hard way."
+wantedDepth_leroy_followup_1,"That impostor who tried the 'routine VIP inspection' act on you? Caught. Third storefront he tried that line on this month. Guy really committed to the bit, I'll give him that."
+
+# --- James Bailey (wanted1, FACTION_LOWER_LEVEL) ---
+wantedDepth_name_lower_levels_neighbor,Lower Levels Neighbor
+wantedDepth_bailey_followup_1,"You're the one who turned Bailey in, right? Figured I'd mention it - his unit's cleared out already. Landlord didn't waste any time."
+wantedDepth_bailey_followup_2,"Nothing personal meant by telling you. Just figured you'd want to know it's done and over with."
+
+# --- Feature 8: Dialogue variation (DialogueVariationPatch.cs) ---
+# Pools for the three targeted generic archetypes' greeting lines, resolved
+# through ModHelper.GetLocalized (same real mod-facing text API as the Wanted
+# Depth entries above) instead of LocHelper's own pipeline - see
+# DialogueVariationPatch.cs for the full key->archetype table and the
+# BadHistory > ActiveEvent(Harsh/Lenient) > Heat > GoodHistory > Normal
+# priority this file's lines are grouped by.
+
+# --- merchant (BUY, FACTION_LOWER_LEVEL, dialog_merchant_1) ---
+varDlg_merchant_normal_1,"Another day, another ledger to balance. Show me what you've got, I'm buying."
+varDlg_merchant_normal_2,"Didn't expect to be back here so soon, but here I am. Business is business."
+varDlg_merchant_normal_3,"You keep the shelves stocked, I'll keep the cash moving. Let's see what you've got."
+varDlg_merchant_normal_4,"No small talk today, I've got three more stops before my shift's done. What's on offer?"
+varDlg_merchant_normal_5,"Prices everywhere else are a joke lately. At least you're straight with me."
+varDlg_merchant_good_1,"You again - good. I've stopped bothering with the other storefronts, honestly. This is my stop now."
+varDlg_merchant_good_2,"Figured I'd come straight to you this time. You've never once tried to shortchange me, and that's rarer than it should be."
+varDlg_merchant_good_3,"My budget's bigger than it used to be, and most of it's ending up with you. Keep that in mind."
+varDlg_merchant_good_4,"I tell the other buyers on my route about this place. Don't let it go to your head."
+varDlg_merchant_good_5,"Same deal as always, right? I trust your numbers more than my own calculator at this point."
+varDlg_merchant_bad_1,"Let's keep this quick and civil. I haven't forgotten what happened here last time."
+varDlg_merchant_bad_2,"I'm only back because my route doesn't give me a choice. Keep your hands where I can see them."
+varDlg_merchant_bad_3,"No sudden moves, alright? I've heard stories about this storefront, and I've lived at least one of them."
+varDlg_merchant_bad_4,"I used to not think twice walking in here. That's changed. Let's just get this over with."
+varDlg_merchant_bad_5,"My supervisor asked why I flinch every time I pass this stall. I didn't have a good answer for her."
+varDlg_merchant_heat_1,"Word travels fast down these corridors. People are jumpy lately, and for good reason it sounds like."
+varDlg_merchant_heat_2,"I heard there's been trouble around here recently. Didn't stop me coming, but it's on my mind."
+varDlg_merchant_heat_3,"Everyone on my route's been talking about how rough things have gotten lately. Hope that's not catching up to you."
+varDlg_merchant_heat_4,"I'll admit I checked the exits on my way in. Can't be too careful with how things have been."
+varDlg_merchant_heat_5,"Business as usual, I guess, even with all the recent trouble. Let's not add to it."
+varDlg_merchant_eventharsh_1,"Security's been crawling all over the corridors lately. Made my whole route twice as long today."
+varDlg_merchant_eventharsh_2,"Guess you've noticed the extra patrols too. Makes buying and selling feel like a chore."
+varDlg_merchant_eventharsh_3,"Hard to get anywhere these days without getting stopped and checked. At least you're a quick visit."
+varDlg_merchant_eventharsh_4,"Everyone's on edge with security cracking down the way they have. Let's not keep each other waiting."
+varDlg_merchant_eventharsh_5,"I almost didn't make it here - checkpoints everywhere. Let's make this worth the trip."
+varDlg_merchant_eventlenient_1,"Barely saw a single patrol on the way over. Nice change of pace, not that I'm complaining."
+varDlg_merchant_eventlenient_2,"Security's stretched thin lately, from what I hear. Good for business, bad for everyone else I guess."
+varDlg_merchant_eventlenient_3,"Fewer checkpoints means I can actually make my rounds on schedule for once."
+varDlg_merchant_eventlenient_4,"Things have eased up around here lately. Makes deals like this a lot less stressful."
+varDlg_merchant_eventlenient_5,"Not that I mind the quiet, but it does make me wonder what's not getting watched."
+
+# --- junker (SELL/SELLNBUY, scav faction, dialog_junker_1) ---
+varDlg_junker_normal_1,"Got a haul of scrap that's more trouble than it's worth to haul any further. You buying?"
+varDlg_junker_normal_2,"Don't ask where it came from. Ask what it's worth."
+varDlg_junker_normal_3,"I dig through what everyone else throws away. Some of it's actually worth something, believe it or not."
+varDlg_junker_normal_4,"Junk's junk until somebody pays for it. Let's see if today's that day."
+varDlg_junker_normal_5,"Been crawling through the lower tunnels all week. Got the scrap to prove it."
+varDlg_junker_good_1,"You're one of the only ones who doesn't lowball me on principle. I remember that."
+varDlg_junker_good_2,"Been saving the good stuff for your stall specifically. Figured you'd actually pay fair."
+varDlg_junker_good_3,"Word in the tunnels is you're decent to deal with. About time somebody said it out loud to your face."
+varDlg_junker_good_4,"I don't trust many storefronts with my hauls. Yours has earned it, so far."
+varDlg_junker_good_5,"Back again, same as always. You know I only come back where the deals don't stink."
+varDlg_junker_bad_1,"I'll make this fast. Last time I was in a place like this, somebody pulled a gun. Not keen on repeats."
+varDlg_junker_bad_2,"No funny business, alright? I've seen what can happen in storefronts like this one."
+varDlg_junker_bad_3,"Keep your hands visible and we'll both get through this fine."
+varDlg_junker_bad_4,"I only came back because the scrap's worth more than my nerves right now. Don't test that math."
+varDlg_junker_bad_5,"Heard what happened here. Figured I'd see for myself if it was still true. Let's just trade and I'll go."
+varDlg_junker_heat_1,"Tunnels are buzzing about trouble up top. Makes a scav nervous carrying anything valuable."
+varDlg_junker_heat_2,"Lot of talk lately about shops getting rough with customers. Hope that's exaggerated."
+varDlg_junker_heat_3,"Picked a bad week to be hauling scrap through the open, from what I'm hearing."
+varDlg_junker_heat_4,"Everybody down below's on edge. Guess it's spreading up here too."
+varDlg_junker_heat_5,"I'll trade quick and get back underground. Rather not be caught out with all this tension around."
+varDlg_junker_eventharsh_1,"Security's been sweeping the lower levels hard lately. Had to take the long way just to get here."
+varDlg_junker_eventharsh_2,"Can't move a cart of scrap without getting stopped twice these days. Ridiculous."
+varDlg_junker_eventharsh_3,"Heard they're cracking down everywhere. Figures - right when I've got a full haul."
+varDlg_junker_eventharsh_4,"Patrols are thick on the ground right now. Let's not linger."
+varDlg_junker_eventharsh_5,"Everyone down below's keeping their heads down with all the extra security around. Smart, probably."
+varDlg_junker_eventlenient_1,"Patrols have thinned right out lately. Haven't had this easy a run in weeks."
+varDlg_junker_eventlenient_2,"Guess security's got bigger problems than one junk dealer right now. Fine by me."
+varDlg_junker_eventlenient_3,"Nobody's checking carts like they used to. Good timing on my end."
+varDlg_junker_eventlenient_4,"Things have gone quiet up top. Makes hauling easier, if nothing else."
+varDlg_junker_eventlenient_5,"Not complaining about the lighter patrols, but it does make you wonder what they're not watching."
+
+# --- upperLevelCharity (DIALOGUE-only, shortage-reactive volunteer, dialog_upper_charity_1) ---
+varDlg_charity_normal_1,"Prices have been climbing again. Figured a storefront like this could use a hand keeping shelves stocked."
+varDlg_charity_normal_2,"I volunteer my time where it's needed most these days. Seems that's here, for now."
+varDlg_charity_normal_3,"Somebody has to make sure the lower levels aren't left with nothing on the shelves. Might as well be me."
+varDlg_charity_normal_4,"Don't mind me - just dropping off what I can and I'll be on my way."
+varDlg_charity_normal_5,"I know it's a small gesture in the grand scheme of things. Still feels better than doing nothing."
+varDlg_charity_good_1,"I always feel better knowing what I bring by actually reaches people, here of all places."
+varDlg_charity_good_2,"You run an honest shop. That matters more to me than you probably realize."
+varDlg_charity_good_3,"I've recommended this place to a few people in my circle. Figured they should know where the good is actually done."
+varDlg_charity_good_4,"Every time I come by, I'm reminded why I keep choosing this storefront over the others."
+varDlg_charity_good_5,"Trust is rare these days. You've earned mine, for whatever that's worth."
+varDlg_charity_bad_1,"I heard what happened here. I'll admit, I almost didn't come. But people still need help, regardless."
+varDlg_charity_bad_2,"I won't pretend I'm entirely comfortable here, given what I've heard. Still, the shelves don't fill themselves."
+varDlg_charity_bad_3,"I'm trusting that whatever happened before was an isolated thing. For everyone's sake, I hope so."
+varDlg_charity_bad_4,"A friend warned me about this place. I came anyway. Let's just say I'm keeping this brief."
+varDlg_charity_bad_5,"I'll be honest, I hesitated outside before walking in. The need outweighed my nerves, barely."
+varDlg_charity_heat_1,"There's a real tension in the air lately, don't you think? All the more reason people need the basics covered."
+varDlg_charity_heat_2,"I've heard troubling things about recent unrest around here. It's part of why I keep making these rounds."
+varDlg_charity_heat_3,"Everyone seems on edge lately. I figure the least I can do is make sure nobody's also going without."
+varDlg_charity_heat_4,"Things feel tenser than usual on the lower levels. I hope that's not spreading up here too."
+varDlg_charity_heat_5,"With everything going on recently, I thought it was more important than ever to stop by."
+varDlg_charity_eventharsh_1,"Security's cracking down hard everywhere I look lately. Even getting here took some doing."
+varDlg_charity_eventharsh_2,"With all these checkpoints, I almost turned back. But people still need what I'm bringing."
+varDlg_charity_eventharsh_3,"It's a strange time to be walking around with supplies, given how tight security's gotten."
+varDlg_charity_eventharsh_4,"I had to explain myself to three separate officers just getting to this level. Worth it, I think."
+varDlg_charity_eventharsh_5,"Everyone's a little on edge with all this security presence. I hope a full shelf helps, even a little."
+varDlg_charity_eventlenient_1,"Security's been remarkably hands-off lately. Makes these rounds a lot easier, at least."
+varDlg_charity_eventlenient_2,"Fewer patrols means I can actually focus on getting supplies where they're needed, for once."
+varDlg_charity_eventlenient_3,"It's quieter out there than it's been in a while. I'll take the calm while it lasts."
+varDlg_charity_eventlenient_4,"Nobody's stopped me once on the way here. Small mercies, I suppose."
+varDlg_charity_eventlenient_5,"Things have eased up enough that I could make an extra stop today. Lucky timing, I'd say."
+
+# --- Coverage-expansion pass: 4 more generic archetypes, same mechanism ---
+
+# --- thief (SELL, FACTION_BLACK_MARKET, dialog_thief_1) ---
+varDlg_thief_normal_1,"Got some merchandise that fell off the back of a cargo hauler, if you catch my meaning. You interested?"
+varDlg_thief_normal_2,"No questions about where it came from, and I won't ask what you do with it. Deal?"
+varDlg_thief_normal_3,"Moving fast today, got somewhere to be. What'll you give me for this?"
+varDlg_thief_normal_4,"Half the station's buying from people like me whether they admit it or not. You're no different."
+varDlg_thief_normal_5,"Quality stuff, questionable paperwork. You know how this goes by now."
+varDlg_thief_good_1,"You've never once asked me the wrong questions. That's worth coming back for."
+varDlg_thief_good_2,"Figured I'd bring you the good stuff first this time. You've earned that much."
+varDlg_thief_good_3,"Other fences nickel-and-dime me. You don't. I remember who treats me fair."
+varDlg_thief_good_4,"Back again. At this point you're basically my regular buyer, and I don't say that about many places."
+varDlg_thief_good_5,"I don't trust easy, but I trust you with this stuff. Make it quick, same as always."
+varDlg_thief_bad_1,"Let's not repeat last time. Fast trade, no trouble, and I'm gone."
+varDlg_thief_bad_2,"I heard what happened here. Only came back because the price is still better than anywhere else."
+varDlg_thief_bad_3,"Keep that gun where I can see it staying put. We both know why I'm saying that."
+varDlg_thief_bad_4,"I don't scare easy, but this place gives me a reason to. Let's just get this done."
+varDlg_thief_bad_5,"My contacts told me to steer clear of this stall. I came anyway, against my better judgment."
+varDlg_thief_heat_1,"Word on the street is this whole station's gotten jumpy lately. Good time to move merchandise fast and quiet."
+varDlg_thief_heat_2,"Heard there's been trouble around here. All the more reason to make this quick."
+varDlg_thief_heat_3,"Everybody's on edge right now, which usually means better prices for people like me."
+varDlg_thief_heat_4,"Tense times are good for business, if you know where to sell. Figured that's here."
+varDlg_thief_heat_5,"Lot of nervous energy in the air lately. Let's not add to it - just the trade, then I'm out."
+varDlg_thief_eventharsh_1,"Security's been crawling everywhere lately. Had to take three different routes just to get here clean."
+varDlg_thief_eventharsh_2,"Rough time to be carrying merchandise like this, with patrols the way they are. Let's be quick."
+varDlg_thief_eventharsh_3,"Everyone's laying low with security cracking down this hard. Smart move, honestly."
+varDlg_thief_eventharsh_4,"Checkpoints everywhere right now. I'm taking a real risk just standing here."
+varDlg_thief_eventharsh_5,"Heard they're really tightening the screws lately. Figures I'd have a full load right now."
+varDlg_thief_eventlenient_1,"Security's practically looking the other way lately. Good time to be in my line of work."
+varDlg_thief_eventlenient_2,"Patrols have thinned right out. Haven't had this easy a run in a while."
+varDlg_thief_eventlenient_3,"Nobody's checking much of anything these days. Works out well for both of us."
+varDlg_thief_eventlenient_4,"Things have gone quiet up top, which means business picks up down here."
+varDlg_thief_eventlenient_5,"Not complaining about the lighter security, but it makes you wonder what's slipping through."
+
+# --- supplier (SELL, FACTION_LOWER_LEVEL, dialog_supplier_1) ---
+varDlg_supplier_normal_1,"Got a fresh run of supplies, straight off the lower-level routes. You buying today?"
+varDlg_supplier_normal_2,"Been hauling this load half the day. Make it worth the trip and we'll both walk away happy."
+varDlg_supplier_normal_3,"Same reliable delivery as always. What do you need restocked?"
+varDlg_supplier_normal_4,"Running my usual circuit. Figured your shelves could use a top-up."
+varDlg_supplier_normal_5,"Honest supply, honest prices. Let's see what you need."
+varDlg_supplier_good_1,"You're one of the easiest stops on my whole route. Appreciate a shopkeeper who doesn't haggle me into the ground."
+varDlg_supplier_good_2,"Saved you first pick of the good batch this time. You've earned that much by now."
+varDlg_supplier_good_3,"I tell the other runners this is a reliable stop. Don't make a liar out of me."
+varDlg_supplier_good_4,"Back again, same time as usual. You can set a clock by this delivery by now."
+varDlg_supplier_good_5,"Trust goes both ways on my route, and you've more than earned yours."
+varDlg_supplier_bad_1,"Keeping this delivery short today. Heard enough about this place to want to be quick about it."
+varDlg_supplier_bad_2,"I almost rerouted around this stop after what I heard. Let's just get the supplies moved."
+varDlg_supplier_bad_3,"No trouble today, alright? I've got a whole route left to run."
+varDlg_supplier_bad_4,"My supervisor flagged this storefront after what happened here. I'm still coming, but I'm watching myself."
+varDlg_supplier_bad_5,"Word travels on my route faster than you'd think. Let's just handle the delivery."
+varDlg_supplier_heat_1,"Heard there's been real trouble around here lately. Doesn't change the delivery schedule, but it's on my mind."
+varDlg_supplier_heat_2,"Everyone on my route's been talking about how rough things have gotten. Stay safe out there."
+varDlg_supplier_heat_3,"Tense week all around, from what I'm hearing. Let's just get this delivery done."
+varDlg_supplier_heat_4,"I'll admit I double-checked the manifest before coming here, given the recent talk."
+varDlg_supplier_heat_5,"Things feel a little heavier than usual lately. Hope that's not catching up to your storefront."
+varDlg_supplier_eventharsh_1,"Security's been stopping every cart on my route lately. Made this delivery twice as long."
+varDlg_supplier_eventharsh_2,"Had to show my manifest to three separate checkpoints just to get here. Ridiculous, honestly."
+varDlg_supplier_eventharsh_3,"Everyone's route is getting squeezed with security cracking down like this. Let's not linger."
+varDlg_supplier_eventharsh_4,"Patrols are thick on the ground right now. At least you're a quick, easy stop."
+varDlg_supplier_eventharsh_5,"Supply runs are a nightmare with all these checkpoints lately. Let's make this one count."
+varDlg_supplier_eventlenient_1,"Barely got stopped once on the whole route today. Nice change of pace."
+varDlg_supplier_eventlenient_2,"Security's eased off lately, from what I've seen. Good for my delivery times, at least."
+varDlg_supplier_eventlenient_3,"Fewer checkpoints means I can actually run my full route on schedule for once."
+varDlg_supplier_eventlenient_4,"Things have gone quiet lately. Makes deliveries like this a lot less stressful."
+varDlg_supplier_eventlenient_5,"Can't remember the last time my route was this easy. I'll take it while it lasts."
+
+# --- foodThief (SELL, FACTION_BLACK_MARKET, dialog_food_thief_1) ---
+varDlg_foodthief_normal_1,"Got food that fell off someone else's shipment manifest. Nobody's going to miss it. Buying?"
+varDlg_foodthief_normal_2,"Rations don't ask where they came from, and neither should you. Good price, no questions."
+varDlg_foodthief_normal_3,"Lifted this off a supply run that won't be reporting it missing. Interested?"
+varDlg_foodthief_normal_4,"Plenty of mouths to feed down here, and plenty of supply trucks that don't lock their cargo right."
+varDlg_foodthief_normal_5,"Fresh enough, and cheaper than it should be. You know why."
+varDlg_foodthief_good_1,"You never ask the questions that'd make this awkward. I appreciate that more than you'd think."
+varDlg_foodthief_good_2,"Brought you the better haul this time. You've never shorted me, so I'm not shorting you."
+varDlg_foodthief_good_3,"Most storefronts pretend they don't know where this comes from. You just buy it. Respect."
+varDlg_foodthief_good_4,"Back again - figured this was the easiest stop on my whole route by now."
+varDlg_foodthief_good_5,"I don't trust many people with this line of work. You've made the short list."
+varDlg_foodthief_bad_1,"Quick trade, no trouble. I remember what happened here, even if you'd rather I didn't."
+varDlg_foodthief_bad_2,"Only came back because the price difference is worth the risk. Barely."
+varDlg_foodthief_bad_3,"Keep this fast. I've heard enough about this storefront to want to be gone already."
+varDlg_foodthief_bad_4,"I don't usually get nervous moving food, but this place is the exception."
+varDlg_foodthief_bad_5,"My contacts warned me off this stop. Here I am anyway, against better judgment."
+varDlg_foodthief_heat_1,"Whole station's jumpy lately, from what I hear. Good cover for moving stuff like this, honestly."
+varDlg_foodthief_heat_2,"Heard there's been trouble around here recently. Let's just make this quick."
+varDlg_foodthief_heat_3,"Everyone's on edge, which means fewer questions asked. Silver lining, I guess."
+varDlg_foodthief_heat_4,"Tense week all around. Even easier to move supplies nobody's tracking closely right now."
+varDlg_foodthief_heat_5,"Lot of nervous energy lately. Let's trade and I'll be on my way."
+varDlg_foodthief_eventharsh_1,"Security's checking every cart on the lower levels lately. Had to reroute twice just to get here."
+varDlg_foodthief_eventharsh_2,"Rough time to be hauling unmarked supplies, with security cracking down like this."
+varDlg_foodthief_eventharsh_3,"Everyone's laying low with all these checkpoints. Smart, honestly, given what I'm carrying."
+varDlg_foodthief_eventharsh_4,"Patrols are thick right now. Let's not linger longer than we have to."
+varDlg_foodthief_eventharsh_5,"Figures I'd have a full haul right when they decided to tighten everything up."
+varDlg_foodthief_eventlenient_1,"Security's barely looking twice at supply carts lately. Good timing for this kind of trade."
+varDlg_foodthief_eventlenient_2,"Patrols have thinned out. Easiest run I've had in weeks."
+varDlg_foodthief_eventlenient_3,"Nobody's checking manifests like they used to. Works out well for me."
+varDlg_foodthief_eventlenient_4,"Things have gone quiet up top, which makes moving supplies a lot less stressful."
+varDlg_foodthief_eventlenient_5,"Can't complain about the lighter security, even if it makes you wonder what's slipping through."
+
+# --- criminalBuyerThief (BUY, dialog_criminal_thief_1) ---
+varDlg_criminalthief_normal_1,"I've got a list, and not a lot of time. What've you got that I actually need?"
+varDlg_criminalthief_normal_2,"Don't worry about what it's for. Just show me what's on the shelf."
+varDlg_criminalthief_normal_3,"In and out, same as always. What's worth my money here today?"
+varDlg_criminalthief_normal_4,"Picking up supplies for a job. The less you know, the better for both of us."
+varDlg_criminalthief_normal_5,"Cash in hand, questions left at the door. Show me what you've got."
+varDlg_criminalthief_good_1,"You've never once asked what I need this stuff for. That's exactly why I keep coming back."
+varDlg_criminalthief_good_2,"This is still the easiest stop on my list. No hassle, no questions, every time."
+varDlg_criminalthief_good_3,"Figured I'd come straight here first. You've never once let me down."
+varDlg_criminalthief_good_4,"Same arrangement as always, right? You know I only deal where it's worth my while."
+varDlg_criminalthief_good_5,"I don't trust many storefronts with what I buy. This one's earned it."
+varDlg_criminalthief_bad_1,"Let's keep this fast and quiet. I remember what happened here, even if you'd rather I didn't."
+varDlg_criminalthief_bad_2,"No sudden moves. I've heard the stories about this place, and I believe them now."
+varDlg_criminalthief_bad_3,"Only here because my list says so. Let's not make this complicated."
+varDlg_criminalthief_bad_4,"I used to not think twice walking in here. That's changed. Let's just finish this."
+varDlg_criminalthief_bad_5,"Heard what happened here. Figured I'd see for myself. Make this quick."
+varDlg_criminalthief_heat_1,"Whole station's on edge lately, from what I hear. Works in my favor - nobody's watching close."
+varDlg_criminalthief_heat_2,"Heard there's been real trouble around here. Didn't stop me coming, but it's noted."
+varDlg_criminalthief_heat_3,"Everyone's jumpy right now. Good. Means fewer people paying attention to what I'm buying."
+varDlg_criminalthief_heat_4,"Tense week all around. Let's just get this transaction over with."
+varDlg_criminalthief_heat_5,"Lot of nervous energy in the air. Doesn't change my list, just my pace."
+varDlg_criminalthief_eventharsh_1,"Security's been stopping everyone on sight lately. Had to plan a longer route just to get here."
+varDlg_criminalthief_eventharsh_2,"Rough time to be buying what I'm buying, with security cracking down like this."
+varDlg_criminalthief_eventharsh_3,"Checkpoints everywhere right now. Let's make this fast before I'm noticed."
+varDlg_criminalthief_eventharsh_4,"Patrols are thick on the ground. I'd rather not be seen loitering here."
+varDlg_criminalthief_eventharsh_5,"Figures they'd tighten everything up right when I actually need supplies."
+varDlg_criminalthief_eventlenient_1,"Security's barely paying attention lately. Good timing for my kind of shopping list."
+varDlg_criminalthief_eventlenient_2,"Patrols have thinned right out. Easiest I've had it in weeks."
+varDlg_criminalthief_eventlenient_3,"Nobody's checking much of anything these days. Works out well for me."
+varDlg_criminalthief_eventlenient_4,"Things have gone quiet lately. Makes a list like mine a lot easier to fill."
+varDlg_criminalthief_eventlenient_5,"Can't complain about the lighter security, though it makes you wonder what else is getting through."
+
+# --- Feature 9: Field manual (FieldManualHelper.cs) ---
+# Seven short in-character notes, built via the real, currently-shipped
+# IntelHelper.InitTutorialPage(item, title, body, signature) pipeline (the
+# same one every real IntelHelper.CreateMentorNoteXxx() factory uses) and
+# delivered through the real PlayerStore.AddDirectSellingItemToTable call the
+# base game's own MentorIntroDialog already uses for its own first mentor
+# note - see FieldManualHelper.cs for the full citation trail. All seven are
+# signed by the same consistent in-world voice (the shop's previous owner),
+# so the set reads as one person's scattered notes, not generic patch text.
+# "\n" below becomes a real newline (ModLoader.ParseCsvValue, confirmed in
+# WantedDepthPatch.cs/DialogueVariationPatch.cs's own header comments).
+
+fieldmanual_rent_title,Mentor's Note: Rent and the Vultures
+fieldmanual_rent_body,"Whatever you're paying - rent to a landlord, or the weekly bite from a mortgage - it's the same clock. One number counts down every single day, no matter which of the two you're on.\n\nMiss it once while you can't cover it and you'll hear about it from whoever comes to collect. Miss it when you genuinely can't pay, and that's how a run actually ends - not a bullet, a missed payment. Keep an eye on what's due before it's due, not after."
+fieldmanual_rent_signature,"-- the previous owner"
+
+fieldmanual_violence_title,Mentor's Note: On Violence
+fieldmanual_violence_body,"Shooting a customer - dead or just winged - was never going to be free. Their people hear about it, and your standing with them drops the moment it happens.\n\nOnce, in isolation, it stings and that's the end of it. Make a habit of it in the same stretch of time, though, and each one after the first lands harder than the last - the street doesn't forgive a pattern the way it forgives a single bad night. Wanted names with a poster on them are a different book entirely, kept by different people - this is about everyone else who walks in off the floor."
+fieldmanual_violence_signature,"-- the previous owner"
+
+fieldmanual_heat_title,Mentor's Note: On the Streets Getting Hot
+fieldmanual_heat_body,"Here's the part most people never connect: a recent run of trouble in the shop doesn't just cost you standing - it shortens how long you've actually got before the next inspection walks in. The more of it, recently, the sooner they show.\n\nIt stacks with whatever the news is already saying about security too (see the other note on that) - a shooting during an actual crackdown is worse than either one alone. Keep your hands off the trigger for a stretch and it does fade - this isn't a debt you carry forever, just one you're paying right now."
+fieldmanual_heat_signature,"-- the previous owner"
+
+fieldmanual_informant_title,Mentor's Note: On the Informant Racket
+fieldmanual_informant_body,"Paying into that 'informant' contact used to mean inspections stopped existing as far as you were concerned - no warning needed because there was nothing left to warn you about, as far as you knew.\n\nThat's not how it works anymore. You'll still get the early heads-up pulled out from under you - the days-ahead warning that used to give you time to prepare is gone. But the last one, the one that says it's actually happening, still gets through. Real reduced risk. Not the same as none."
+fieldmanual_informant_signature,"-- the previous owner"
+
+fieldmanual_suppliers_title,Mentor's Note: On Suppliers
+fieldmanual_suppliers_body,"For food, medicine, and raw materials, the supplier you get each day used to be a coin flip, weighted by how the gangs feel about you - sometimes the honest one, sometimes the one who'll rob you blind on price.\n\nGet the right piece of equipment actually running in the back, and that gamble stops - you start getting the better source, reliably, no more flip. Household goods and luxury goods don't work that way - there's no machine to buy for either. You earn those by actually running real stock of that kind out on the shelves, not by purchasing your way in."
+fieldmanual_suppliers_signature,"-- the previous owner"
+
+fieldmanual_regulars_title,Mentor's Note: On Regulars and Grudges
+fieldmanual_regulars_body,"People remember, in their own blunt way. Shoot the type of person who walks through that door, and the next one of their kind who shows up trades with you like they already know - worse prices, less trust, every time, until it's practically not worth dealing with them at all.\n\nTreat the same kind of customer fair, trade after trade, and the opposite happens, slowly - a little warmer each visit. It never runs away from you in either direction, but it's real, and it's remembered."
+fieldmanual_regulars_signature,"-- the previous owner"
+
+fieldmanual_worldevents_title,Mentor's Note: On Watching the News
+fieldmanual_worldevents_body,"The station has moods, same as people do. Martial law, a crackdown, a budget cut that sends half the patrols home, a checkpoint on every level - it's all real, and it all passes through here eventually, one at a time.\n\nHarsher news tightens how soon the next inspection shows up. Easier news loosens it right back up. None of it lasts forever - give it time and it moves on to the next thing, same as it always does. Worth paying attention to, not just living through."
+fieldmanual_worldevents_signature,"-- the previous owner"
+fieldmanual_trust_title,Mentor's Note: On Earning Trust
+fieldmanual_trust_body,"One sale doesn't make a friend. People down here measure you by what you put in their hands: how much, and how good. Sell someone a single cheap tin and they forget your face by the next shift. Keep bringing them real goods, the good stuff, over several visits, and they start calling you by name, telling their family about you, and giving you better terms. Their people notice too. Trust climbs slowly and falls fast: one bad report or a shot fired undoes weeks of it."
+fieldmanual_trust_signature,"-- the previous owner"
+fieldmanual_takeover_title,Mentor's Note: On People Who Aren't Themselves
+fieldmanual_takeover_body,"The augs don't just walk in from nowhere. They take someone, and then they wear them: the face, the name, the walk. It spreads along the people who know each other, family first, then friends and crews, and once in a while it jumps somewhere it shouldn't. Listen for the wrong detail - someone who doesn't sleep, who talks about their sister like she's a stranger. Kill one in front of the scanner and the family knows the truth. Kill one nobody could see, and to them you shot an innocent. Turn one in and it stays in a cell. Let one walk and it spreads faster. You can't stop it. You can prune it."
+fieldmanual_takeover_signature,"-- the previous owner"
+fieldmanual_barter_title,Mentor's Note: On Sellers Who Want Something
+fieldmanual_barter_body,"Some of the people selling to you are short on something themselves. They'll tell you what, and what it's worth to them: every piece of it you hand over takes more off the price of what they're selling, up to a point. The terms are theirs, not mine. A broke scavenger will bend further than a sharp dealer, and someone who trusts you will give more than someone who holds a grudge."
+fieldmanual_barter_signature,"-- the previous owner"
+fieldmanual_favors_title,Mentor's Note: On Wild's Favors
+fieldmanual_favors_body,"Wild fixes things that money can't, if you have the favour banked. He can make a vendetta go away, lose some paperwork at Security, get someone out of holding, or just tell you who's angry at you. He doesn't like snitches, though. Hand his people to Security and your favour with him drains fast."
+fieldmanual_favors_signature,"-- the previous owner"

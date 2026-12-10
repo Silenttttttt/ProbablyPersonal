@@ -1,0 +1,2303 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using Newtonsoft.Json;
+
+// People: every customer is a persistent individual.
+//
+// Vanilla has no notion of a person. A walk-in is a fresh copy of a template
+// ("Lower Level Citizen") with a random portrait, and only a handful of
+// hard-coded characters (Lou, Officer Lun, the Butcher...) remember being shot
+// or arrested. This file gives each template a small roster of named people
+// with a fixed face and one trait, tracks what the player did to each of them,
+// and makes death and arrest stick:
+//   - a dead person never comes back; an arrested one is gone for their
+//     sentence and returns holding a grudge;
+//   - killing or arresting a named faction figure costs real standing with
+//     that faction, starts a vendetta (fewer of their people visit) and brings
+//     a retaliation against the storefront.
+public sealed class Person
+{
+    public string Id;
+    public string Archetype;
+    public string Name;
+    public string Role;
+    public string Sprite;
+    public string Faction;
+    public string Trait;
+    public bool Unique;
+    public bool Grudge;
+    public int Visits;
+    public int Shot;
+    public int GoodTrades;
+    public int Fate;        // 0 alive, 1 dead, 2 jailed
+    public int FateDay;
+    public int ReleaseDay;
+    public List<Link> Links = new List<Link>();
+    public string BloodFor;
+    public bool Settled;
+    public string FavorFor;
+    public bool OffScreen;  // mentioned by someone, never walked in (yet)
+    public int AugDay = -1; // day an aug took them over; -1 = still themselves
+    public int AugBoostUntil;
+    public double TrustXp;  // progress toward the next point of trust
+    public int TrustDay = -1;
+    public int TrustToday;  // points of trust earned on TrustDay
+    public int FakeDebt;    // credits owed for fakes they sold you (FakeTrade)
+    public int FakeCount;   // fakes of theirs you found out
+    public bool FakeDenied; // denied it to your face: reportable as fraud
+    public string FakeWhat;
+    public int FakeDueDay = -1; // day they are due back at the counter about the fake
+    public int TabDebt;         // credits they owe on tab (Tab)
+    public int TabDueDay = -1;  // day they are due back to settle it
+    public int TabMisses;       // times they came back without paying
+}
+
+public sealed class FateEvent
+{
+    public int Day;
+    public string Name;
+    public string Role;
+    public string Faction;
+    public string Kind;     // "killed", "arrested", "wrongly reported", "released"
+    public bool Figure;
+}
+
+public sealed class PeopleState
+{
+    public int TrustVersion;
+    public Dictionary<string, Person> All = new Dictionary<string, Person>();
+    public List<FateEvent> Ledger = new List<FateEvent>();
+    public Dictionary<string, int> VendettaUntil = new Dictionary<string, int>();
+    public Dictionary<string, int> RetaliationDay = new Dictionary<string, int>();
+}
+
+public sealed class PersonTag
+{
+    public Person Who;
+    public bool Announced;
+}
+
+public static class People
+{
+    public const int Alive = 0;
+    public const int Dead = 1;
+    public const int Jailed = 2;
+
+    private const string SaveKey = "MoreConsequences.People";
+    private const int RosterCap = 5;
+
+    public static PeopleState State = new PeopleState();
+    private static readonly ConditionalWeakTable<StoreClient, PersonTag> ByClient = new ConditionalWeakTable<StoreClient, PersonTag>();
+    private static readonly Random Rng = ModRandom.New();
+
+    private static readonly string[] FemaleNames =
+    {
+        "Mara", "Ines", "Yuki", "Selin", "Anya", "Leila", "Nadia", "Petra", "Sora", "Irina", "Hana", "Amara",
+        "Noor", "Elke", "Mei", "Freya", "Lena", "Zara", "Rosa", "Ada", "Sunita", "Thandi", "Yara", "Vera",
+        "Odette", "Kalinda", "Marisol", "Ngozi", "Tove", "Aiko", "Beatriz", "Daria", "Esme", "Fatou", "Greta", "Hollis",
+        "Ilse", "Jovana", "Kemi", "Lucia", "Magda", "Nell", "Oona", "Priya", "Quinn", "Rhea", "Sabine", "Tamsin",
+        "Ulla", "Valka", "Wren", "Ximena", "Yetunde", "Zofia", "Alba", "Brigid", "Celeste", "Dunya", "Edda", "Femi",
+        "Gisela", "Hira", "Ivy", "Juno", "Keziah", "Lior", "Mina", "Nalani", "Orla", "Paz", "Ronja", "Signe"
+    };
+
+    private static readonly string[] MaleNames =
+    {
+        "Dov", "Tomas", "Bram", "Kofi", "Rui", "Oskar", "Jun", "Emeka", "Matteo", "Dario", "Luc", "Viktor",
+        "Caio", "Tariq", "Joao", "Idris", "Paolo", "Henk", "Kenji", "Milan", "Gus", "Rafael", "Nils", "Chidi",
+        "Anselm", "Bao", "Cosmin", "Desmond", "Eitan", "Faisal", "Goran", "Hamid", "Ivo", "Jasper", "Kwame", "Lazlo",
+        "Marek", "Nando", "Obi", "Pim", "Quentin", "Radu", "Sefu", "Teodor", "Ulrich", "Vasco", "Wim", "Xavi",
+        "Yusuf", "Zoltan", "Abel", "Bastian", "Cyrus", "Dmitri", "Elias", "Fergus", "Gideon", "Hector", "Ilya", "Jonah",
+        "Kasimir", "Leif", "Mosi", "Nestor", "Orrin", "Piet", "Roald", "Silas", "Taro", "Uriel", "Vik", "Wendell"
+    };
+
+    // The game names every face "male..." or "female...".
+    private static readonly string[] FemaleWords = { "female", "woman", "women", "girl", "mother", "mom", "lady", "wife", "sister", "daughter", "grandma", "granny", "widow", "aunt", "madam", "queen", "nun" };
+    private static readonly string[] MaleWords = { "man", "men", "boy", "father", "dad", "husband", "brother", "son", "grandpa", "uncle", "king", "monk", "sir", "gentleman" };
+
+    private static bool HasWord(string text, string[] words)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return false;
+        }
+
+        string t = " " + System.Text.RegularExpressions.Regex.Replace(text, "([a-z])([A-Z])", "$1 $2").ToLowerInvariant().Replace('_', ' ') + " ";
+        foreach (string w in words)
+        {
+            if (t.Contains(" " + w + " ") || t.Contains(" " + w + "s "))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // +1 a woman, -1 a man, 0 can't tell. The face decides first (the game
+    // names faces "male..." / "female..."), then what the role says.
+    public static int Gender(string sprite, string role)
+    {
+        if (!string.IsNullOrEmpty(sprite))
+        {
+            if (sprite.StartsWith("female", StringComparison.OrdinalIgnoreCase) || HasWord(sprite, FemaleWords))
+            {
+                return 1;
+            }
+
+            if (sprite.StartsWith("male", StringComparison.OrdinalIgnoreCase) || HasWord(sprite, MaleWords))
+            {
+                return -1;
+            }
+        }
+
+        if (HasWord(role, FemaleWords))
+        {
+            return 1;
+        }
+
+        return HasWord(role, MaleWords) ? -1 : 0;
+    }
+
+    private static string[] NamesFor(string sprite, string role = null)
+    {
+        int g = Gender(sprite, role);
+        if (g > 0)
+        {
+            return FemaleNames;
+        }
+
+        if (g < 0)
+        {
+            return MaleNames;
+        }
+
+        return Rng.Next(2) == 0 ? FemaleNames : MaleNames;
+    }
+
+    // Same seed, same name: used to give a face a name that never changes.
+    public static string StableFirst(bool female, uint seed)
+    {
+        string[] pool = female ? FemaleNames : MaleNames;
+        return pool[(int)(seed % (uint)pool.Length)];
+    }
+
+    public static string StableLast(uint seed)
+    {
+        return LastNames[(int)((seed / 7u) % (uint)LastNames.Length)];
+    }
+
+    public static string RandomName(bool female, string surname)
+    {
+        return FreshName(LeastUsed(female ? FemaleNames : MaleNames), surname);
+    }
+
+    private static string PickFirst(string sprite, string role = null)
+    {
+        return LeastUsed(NamesFor(sprite, role));
+    }
+
+    // A first name few people on the station already have, so the same name
+    // doesn't keep walking in.
+    private static string LeastUsed(string[] pool)
+    {
+        Dictionary<string, int> used = new Dictionary<string, int>();
+        foreach (Person q in State.All.Values)
+        {
+            if (string.IsNullOrEmpty(q.Name))
+            {
+                continue;
+            }
+
+            int sp = q.Name.IndexOf(' ');
+            string f = sp > 0 ? q.Name.Substring(0, sp) : q.Name;
+            int n;
+            used.TryGetValue(f, out n);
+            used[f] = n + 1;
+        }
+
+        int best = int.MaxValue;
+        List<string> picks = new List<string>();
+        foreach (string f in pool)
+        {
+            int n;
+            used.TryGetValue(f, out n);
+            if (n < best)
+            {
+                best = n;
+                picks.Clear();
+            }
+
+            if (n == best)
+            {
+                picks.Add(f);
+            }
+        }
+
+        return picks[Rng.Next(picks.Count)];
+    }
+
+    private static bool NameTaken(string full)
+    {
+        foreach (Person q in State.All.Values)
+        {
+            if (q.Name == full)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // A full name nobody on the station has yet.
+    private static string FreshName(string first, string surname)
+    {
+        string full = first + " " + (string.IsNullOrEmpty(surname) ? LastNames[Rng.Next(LastNames.Length)] : surname);
+        for (int i = 0; i < 30 && NameTaken(full); i++)
+        {
+            full = first + " " + (string.IsNullOrEmpty(surname) ? LastNames[Rng.Next(LastNames.Length)] : surname);
+            if (!string.IsNullOrEmpty(surname) && NameTaken(full))
+            {
+                first = LeastUsed(first != null && Array.IndexOf(FemaleNames, first) >= 0 ? FemaleNames : MaleNames);
+                full = first + " " + surname;
+            }
+        }
+
+        return full;
+    }
+
+    // Saves from before names were kept unique: two people with the exact
+    // same name. The one the player has seen less gets a new first name.
+    public static void FixDuplicateNames()
+    {
+        Dictionary<string, Person> seen = new Dictionary<string, Person>();
+        foreach (Person p in new List<Person>(State.All.Values))
+        {
+            if (p.Unique || string.IsNullOrEmpty(p.Name) || p.Name.IndexOf(' ') < 0)
+            {
+                continue;
+            }
+
+            Person other;
+            if (!seen.TryGetValue(p.Name, out other))
+            {
+                seen[p.Name] = p;
+                continue;
+            }
+
+            Person rename = p.Visits <= other.Visits ? p : other;
+            string surname = rename.Name.Substring(rename.Name.IndexOf(' ') + 1);
+            bool female = !string.IsNullOrEmpty(rename.Sprite) ? rename.Sprite.StartsWith("female", StringComparison.OrdinalIgnoreCase) : Array.IndexOf(FemaleNames, rename.Name.Substring(0, rename.Name.IndexOf(' '))) >= 0;
+            rename.Name = FreshName(LeastUsed(female ? FemaleNames : MaleNames), surname);
+            seen[rename.Name] = rename;
+            if (rename != p)
+            {
+                seen[p.Name] = p;
+            }
+        }
+    }
+
+    // Older saves named people before their face was known; fix a first name
+    // that does not match the face, keeping the surname.
+    private static void MatchNameToFace(Person p)
+    {
+        if (string.IsNullOrEmpty(p.Name) || p.Unique)
+        {
+            return;
+        }
+
+        int g = Gender(p.Sprite, p.Role);
+        bool female = g > 0;
+        bool male = g < 0;
+        if (!female && !male)
+        {
+            return;
+        }
+
+        int space = p.Name.IndexOf(' ');
+        string first = space > 0 ? p.Name.Substring(0, space) : p.Name;
+        string[] wanted = female ? FemaleNames : MaleNames;
+        if (Array.IndexOf(wanted, first) >= 0)
+        {
+            return;
+        }
+
+        string[] other = female ? MaleNames : FemaleNames;
+        if (Array.IndexOf(other, first) < 0)
+        {
+            return;
+        }
+
+        p.Name = wanted[Rng.Next(wanted.Length)] + (space > 0 ? p.Name.Substring(space) : "");
+    }
+
+    private static readonly string[] LastNames =
+    {
+        "Voss", "Okafor", "Lindqvist", "Tanaka", "Moreau", "Haddad", "Petrov", "Santos", "Kim", "Baumann",
+        "Nwosu", "Ferrari", "Novak", "Rahman", "Castillo", "Jensen", "Mbeki", "Ito", "Kowalski", "Duarte",
+        "Aydin", "Sokolov", "Brandt", "Chen", "Oyelaran", "Marchetti", "Halloran", "Reyes", "Vance", "Koroma",
+        "Lund", "Abara", "Ribeiro", "Szabo", "Qureshi", "Thorne", "Demir", "Achebe", "Varga", "Nakamura",
+        "Adeyemi", "Bergstrom", "Cardoso", "Dragomir", "Esposito", "Falk", "Grigoryan", "Hollis", "Iwu", "Jovanovic",
+        "Kaminski", "Laine", "Mensah", "Nakashima", "Olsen", "Pereira", "Quaye", "Rasmussen", "Salo", "Takeda",
+        "Ulloa", "Vidal", "Wojcik", "Xu", "Yilmaz", "Zielinski", "Asante", "Brennan", "Coelho", "Dubois",
+        "Ekwueme", "Fontaine", "Gallo", "Horvat", "Ibarra", "Juarez", "Kovac", "Lozano", "Maalouf", "Nyberg",
+        "Obradovic", "Palmer", "Rinaldi", "Sato", "Toivonen", "Ueda", "Vega", "Whitlock", "Yamada", "Zayed"
+    };
+
+    // Each trait changes something the player can feel.
+    //   sharp     reads chemical purity and always notices what they were sold
+    //   gullible  cannot read purity and accepts hazardous-water labels
+    //   flush     carries about 40% more money
+    //   broke     carries about 40% less money
+    //   connected what happens to them spreads: double reputation effect, and
+    //             their people retaliate if they are killed or arrested
+    //   loyal     every good trade counts twice toward their trust
+    private static readonly string[] Traits = { "sharp", "gullible", "flush", "broke", "connected", "loyal" };
+
+    public static int Today()
+    {
+        StoreStation station = StoreStation.Instance;
+        return station != null ? station.dayCounter : 0;
+    }
+
+    // A visitor the mod sends on purpose (someone coming back about a debt)
+    // is that one person, not whoever the roster would pick for the face.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, Person> Pins = new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, Person>();
+
+    public static void Pin(StoreClient c, Person p)
+    {
+        Person old;
+        if (c != null && p != null && !Pins.TryGetValue(c, out old))
+        {
+            Pins.Add(c, p);
+        }
+    }
+
+    public static Person Of(StoreClient client)
+    {
+        if (client == null)
+        {
+            return null;
+        }
+
+        PersonTag tag;
+        if (!ByClient.TryGetValue(client, out tag))
+        {
+            return null;
+        }
+
+        // State can be reloaded under a client that is already in the shop
+        // (loading, the self-test): always answer with the live record.
+        Person live;
+        if (tag.Who != null && tag.Who.Id != null && State.All.TryGetValue(tag.Who.Id, out live) && !ReferenceEquals(live, tag.Who))
+        {
+            tag.Who = live;
+        }
+
+        return tag.Who;
+    }
+
+    public static Person Current()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null)
+        {
+            return null;
+        }
+
+        StoreClientInstance instance = store.currentClientInstance ?? store.lastVisitedClient;
+        return instance != null ? Of(instance.GetClientBlueprint()) : null;
+    }
+
+    private static bool IsTracked(StoreClient c)
+    {
+        return c != null
+            && !string.IsNullOrEmpty(c.identifier)
+            && !c.identifier.StartsWith("md_")
+            && !c.isSecurity
+            && !c.isSentenceOfficer
+            && c.hirelingData == null;
+    }
+
+    // Story characters who already have a real name keep it; everyone else
+    // (including one-face types like the Upper Level Pharmacist) gets one.
+    private static readonly HashSet<string> ProperNames = new HashSet<string>
+    {
+        "Georgio", "Sawyer", "Lou", "Joe", "Dale", "Eleanor", "Juan", "Odin", "Serpico", "Nellis", "Caulson",
+        "Ashish", "Leroy", "James Bailey", "Arthur Lafleur", "Lafleur", "Grandpa Cheng", "Li Bei Wen", "John Smith",
+        "The Butcher", "The Mentor", "The Landlord", "Lun", "Officer Lun", "Billy", "Mob Leader"
+    };
+
+    // The game's own keys for named story characters (as opposed to jobs like
+    // "Spacer"). Read through the game's localization so it works in every
+    // language.
+    private static readonly string[] CharacterKeys =
+    {
+        "name_dr._jackson", "name_arthur_lafleur", "name_ashish", "name_eleanor", "name_georgio", "name_grandpa_cheng",
+        "name_james_bailey", "name_joe", "name_joe_wild", "name_john_smith", "name_juan", "name_leroy", "name_li_bei_wen",
+        "name_lou", "name_lun", "name_mob_leader", "name_nellis", "name_odin", "name_officer_lun", "name_sawyer",
+        "name_serpico", "name_the_butcher", "name_the_landlord", "name_the_mentor", "name_mentor", "name_landlord"
+    };
+
+    private static HashSet<string> _characters;
+
+    private static bool IsCharacterName(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return false;
+        }
+
+        if (_characters == null || _characters.Count <= ProperNames.Count)
+        {
+            HashSet<string> set = new HashSet<string>(ProperNames);
+            foreach (string key in CharacterKeys)
+            {
+                try
+                {
+                    string local = LocHelper.GetLocalizedClientName(key);
+                    if (!string.IsNullOrEmpty(local) && local != key)
+                    {
+                        set.Add(local.Trim());
+                    }
+                }
+                catch (Exception)
+                {
+                }
+            }
+
+            _characters = set;
+        }
+
+        return _characters.Contains(name.Trim()) || name.StartsWith("Dr. ", StringComparison.Ordinal);
+    }
+
+    private static bool IsUnique(StoreClient c)
+    {
+        return KeyToken(c) != null || IsCharacterName(c.displayName);
+    }
+
+    private static bool SingleFace(StoreClient c)
+    {
+        return c.possibleSprites == null || c.possibleSprites.Count <= 1;
+    }
+
+    private static readonly string[] TraitLabels = { "sharp", "Sharp-eyed", "gullible", "Trusting", "flush", "Well-off", "broke", "Broke", "connected", "Well-connected", "loyal", "Loyal" };
+
+    public static string TraitLabel(string trait)
+    {
+        for (int i = 0; i + 1 < TraitLabels.Length; i += 2)
+        {
+            if (TraitLabels[i] == trait)
+            {
+                return TraitLabels[i + 1];
+            }
+        }
+
+        return trait;
+    }
+
+    public static string TraitMeaning(string trait)
+    {
+        switch (trait)
+        {
+            case "sharp": return "almost always spots fakes and expired goods";
+            case "gullible": return "almost never spots fakes or expired goods";
+            case "flush": return "carries more cash than most";
+            case "broke": return "carries little cash, happy to buy fakes cheap";
+            case "connected": return "what you do to them counts double";
+            case "loyal": return "warms up to you twice as fast";
+            default: return "";
+        }
+    }
+
+    // The game spawns one named character under many client identifiers
+    // (Georgio alone has about ten). These tokens fold them into one person,
+    // so a death or an arrest holds across every one of their storylines.
+    private static readonly string[] KeyTokens =
+    {
+        "georgio", "lafleur", "ashish", "caulson", "eleanor", "cheng", "bailey", "leroy", "nellis",
+        "sawyer", "serpico", "butcher", "mobleader", "mob_leader", "appraisalboard", "appraiser", "juan", "odin", "jackson", "inventor"
+    };
+
+    public static string KeyToken(StoreClient c)
+    {
+        if (c == null || string.IsNullOrEmpty(c.identifier))
+        {
+            return null;
+        }
+
+        string id = c.identifier.ToLowerInvariant();
+        foreach (string token in KeyTokens)
+        {
+            if (id.Contains(token))
+            {
+                return token;
+            }
+        }
+
+        return null;
+    }
+
+    // 2 = key character or wanted figure, 1 = one-of-a-kind visitor, 0 = one of many.
+    public static int Stature(StoreClient c, Person p)
+    {
+        if (c == null)
+        {
+            return 0;
+        }
+
+        if (!string.IsNullOrEmpty(c.wantedPosterId) || KeyToken(c) != null)
+        {
+            return 2;
+        }
+
+        return p != null && p.Unique ? 1 : 0;
+    }
+
+    public static string FactionOf(StoreClient c)
+    {
+        if (c == null)
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrEmpty(c.clientFaction))
+        {
+            return c.clientFaction;
+        }
+
+        string token = KeyToken(c);
+        if (token == "appraisalboard" || token == "appraiser")
+        {
+            return "FACTION_UPPER_LEVEL";
+        }
+
+        return c.isSecurity ? StoreClient.FACTION_SECURITY : null;
+    }
+
+    // The game dresses Revolution members in their own outfits ("maleRev...",
+    // "femaleRev..."). Whoever wears one is a sympathizer, whatever their
+    // listed faction, and Security will take them in on your word.
+    public static bool IsRebel(StoreClient c)
+    {
+        if (c == null || c.isSecurity)
+        {
+            return false;
+        }
+
+        if (c.clientFaction == "FACTION_REVOLUTION")
+        {
+            return true;
+        }
+
+        string sprite = c.spriteName ?? "";
+        return sprite.StartsWith("maleRev", StringComparison.OrdinalIgnoreCase) || sprite.StartsWith("femaleRev", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static StoreClient ReportingRebel;
+
+    public static bool IsVendetta(string faction)
+    {
+        int until;
+        return !string.IsNullOrEmpty(faction) && State.VendettaUntil.TryGetValue(faction, out until) && Today() <= until;
+    }
+
+    // Returns false when this client must not be queued (dead, in holding, or
+    // staying away during a vendetta).
+    // Give a story client a persistent name and a registry entry.
+    public static Person Adopt(StoreClient c, string id, string name, string trait)
+    {
+        Person p;
+        if (!State.All.TryGetValue(id, out p))
+        {
+            p = new Person { Id = id, Archetype = c.identifier, Faction = c.clientFaction, Trait = trait };
+            State.All[id] = p;
+        }
+
+        p.Name = name;
+        p.Role = c.displayName;
+        p.Visits++;
+        PersonTag tag;
+        if (!ByClient.TryGetValue(c, out tag))
+        {
+            ByClient.Add(c, new PersonTag { Who = p });
+        }
+
+        c.displayName = name;
+        return p;
+    }
+
+    // A visitor written as a mother (or father) gets a face to match: the
+    // game picks any face from the pool for them.
+    private static void MatchFaceToRole(StoreClient c)
+    {
+        if (c == null || string.IsNullOrEmpty(c.identifier) || string.IsNullOrEmpty(c.spriteName))
+        {
+            return;
+        }
+
+        string id = c.identifier.ToLowerInvariant();
+        bool mother = id.Contains("mother");
+        bool father = id.Contains("father");
+        string sp = c.spriteName;
+        if (mother && sp.StartsWith("male", StringComparison.Ordinal))
+        {
+            c.spriteName = sp.StartsWith("maleScav") ? SpriteDict.GetRandomScavFemaleSpriteName()
+                : sp.StartsWith("maleUpper") ? SpriteDict.GetRandomUpperFemaleSpriteName()
+                : SpriteDict.GetRandomLowerFemaleSpriteName();
+        }
+        else if (father && sp.StartsWith("female", StringComparison.Ordinal))
+        {
+            c.spriteName = sp.StartsWith("femaleScav") ? SpriteDict.GetRandomScavSpriteName() : SpriteDict.GetRandomLowerLevelSpriteName();
+        }
+    }
+
+    // Debug: why the last client was kept out (null when admitted).
+    public static string LastRefusal;
+
+    public static bool Admit(StoreClient c)
+    {
+        LastRefusal = null;
+        ModSafety.Try("People.MatchFaceToRole", () => MatchFaceToRole(c));
+        if (!Clerk.Admit(c))
+        {
+            LastRefusal = "if (!Clerk.Admit(c))";
+            return false;
+        }
+
+        if (c != null && c.identifier == "foodThief" && Aftermath.State.FoodBankUntil >= Today())
+        {
+            LastRefusal = "food bank fed the corridor (FoodBankUntil)";
+            return false;
+        }
+
+        if (!IsTracked(c))
+        {
+            return true;
+        }
+
+        PersonTag existing;
+        if (ByClient.TryGetValue(c, out existing))
+        {
+            Person live = Of(c);
+            return live == null || live.Fate == Alive;
+        }
+
+        int today = Today();
+        bool wanted = !string.IsNullOrEmpty(c.wantedPosterId);
+        Person person;
+
+        if (IsUnique(c) || wanted)
+        {
+            // A story character's record is shared by every visit that shows
+            // their name. Others in their story (Eleanor's Uncle, a bail
+            // officer, a letter carrier) are people of their own.
+            string token = KeyToken(c);
+            Person tokenRecord;
+            bool isThem = token != null && (IsCharacterName(c.displayName)
+                || (State.All.TryGetValue("u:" + token, out tokenRecord) && tokenRecord.Name == c.displayName));
+            string id = "u:" + (isThem ? token : c.identifier);
+            // One character can arrive as several client types (the Landlord
+            // collects rent and also sells wholesale): keep a single record.
+            if (!State.All.TryGetValue(id, out person) && !string.IsNullOrEmpty(c.displayName))
+            {
+                person = State.All.Values.FirstOrDefault(q => q.Unique && q.Name == c.displayName);
+            }
+
+            if (person == null)
+            {
+                person = new Person
+                {
+                    Id = id,
+                    Archetype = c.identifier,
+                    Name = c.displayName,
+                    Role = c.displayName,
+                    Faction = FactionOf(c),
+                    Unique = true,
+                    Trait = "connected"
+                };
+                State.All[id] = person;
+            }
+
+            // Vanilla owns the capture state of wanted characters.
+            if (!wanted)
+            {
+                if (person.Fate == Dead)
+                {
+                    LastRefusal = "if (person.Fate == Dead)";
+                    return false;
+                }
+
+                if (person.Fate == Jailed)
+                {
+                    if (today < person.ReleaseDay)
+                    {
+                        LastRefusal = "if (today < person.ReleaseDay)";
+                        return false;
+                    }
+
+                    Release(person, today);
+                }
+            }
+        }
+        else
+        {
+            // Visitors the game needs (rent, loans, inspections, story beats)
+            // always come in; only optional walk-ins can be kept away.
+            bool optional = c.dismissable;
+            if (optional && IsVendetta(c.clientFaction) && Rng.Next(100) < 35)
+            {
+                LastRefusal = "if (optional && IsVendetta(c.clientFaction) && Rng.Next(100) < 35)";
+                return false;
+            }
+
+            if (optional && Aftermath.TurnedAwayByDarkShop(c))
+            {
+                LastRefusal = "if (optional && Aftermath.TurnedAwayByDarkShop(c))";
+                return false;
+            }
+
+            // Some visitors come back as themselves: vanilla rebuilds them
+            // from a past sale under the name they had then (a chemicals
+            // customer coming back about what you sold them). That is the
+            // same person, not a new one.
+            Person pinned;
+            Pins.TryGetValue(c, out pinned);
+            Person back = pinned ?? (string.IsNullOrEmpty(c.displayName) ? null : State.All.Values.FirstOrDefault(q => !q.Unique && q.Name == c.displayName));
+            if (back != null && back.Fate != Alive)
+            {
+                LastRefusal = "if (back != null && back.Fate != Alive)";
+                return !optional;
+            }
+
+            person = back ?? PickFromRoster(c, today);
+            if (person == null)
+            {
+                LastRefusal = "if (person == null)";
+                return !optional;
+            }
+
+            if (pinned == null && !Kin.Arrival(person) && optional)
+            {
+                LastRefusal = "if (!Kin.Arrival(person) && optional)";
+                return false;
+            }
+
+            ApplyIdentity(c, person);
+            ModSafety.Try("Infection.OnAdmit", () => Infection.OnAdmit(c, person));
+        }
+
+        person.Visits++;
+        ApplyMemory(c, person);
+        Person speaker = person;
+        ModSafety.Try("Talk.Add", () => Talk.Add(c, speaker));
+        ByClient.Add(c, new PersonTag { Who = person });
+        return true;
+    }
+
+    private static Person PickFromRoster(StoreClient c, int today)
+    {
+        List<Person> available = new List<Person>();
+        int total = 0;
+        int killed = 0;
+        int lastDeath = -1000;
+        // Same face, same person: a client whose face is already fixed is
+        // filed under that face, so every role that face plays is one person.
+        bool faceKeyed = SingleFace(c) && !string.IsNullOrEmpty(c.spriteName);
+        string prefix = faceKeyed ? "f:" + c.spriteName + "#" : "g:" + c.identifier + "#";
+
+        foreach (KeyValuePair<string, Person> entry in State.All)
+        {
+            if (!entry.Key.StartsWith(prefix))
+            {
+                continue;
+            }
+
+            Person p = entry.Value;
+            total++;
+            if (p.Fate == Dead)
+            {
+                killed++;
+                lastDeath = Math.Max(lastDeath, p.FateDay);
+            }
+            else if (p.Fate == Jailed && today >= p.ReleaseDay)
+            {
+                Release(p, today);
+                available.Add(p);
+            }
+            else if (p.Fate == Alive)
+            {
+                available.Add(p);
+            }
+        }
+
+        // Word gets around: once the player has killed two or more of a kind,
+        // fewer of them risk the trip at all.
+        if (killed >= 2 && Rng.Next(100) < Math.Min(60, 20 * killed))
+        {
+            return null;
+        }
+
+        bool single = SingleFace(c);
+        bool room = total - killed < (single ? 1 : RosterCap);
+
+        // Same face, same person: after one dies, nobody wearing that face
+        // walks in for two weeks, and then it is someone new.
+        if (single && killed > 0 && today - lastDeath < 14)
+        {
+            room = false;
+        }
+
+        if (available.Count == 0)
+        {
+            if (room)
+            {
+                return CreatePerson(c, prefix + total);
+            }
+
+            // This face is spoken for (its person died recently): someone
+            // else who does the same job comes instead, wearing their own
+            // face. Jobs with only a couple of faces (miners) would otherwise
+            // stop coming at all.
+            if (faceKeyed)
+            {
+                List<Person> sameJob = State.All.Values
+                    .Where(q => q.Archetype == c.identifier && q.Fate == Alive && !q.Unique && !string.IsNullOrEmpty(q.Sprite) && q.Sprite != c.spriteName)
+                    .ToList();
+                if (sameJob.Count > 0)
+                {
+                    return sameJob[Rng.Next(sameJob.Count)];
+                }
+            }
+
+            return null;
+        }
+
+        if (room && Rng.Next(available.Count + 1) == 0)
+        {
+            return CreatePerson(c, prefix + total);
+        }
+
+        return available[Rng.Next(available.Count)];
+    }
+
+    private static Person CreatePerson(StoreClient c, string id)
+    {
+        string sprite = c.spriteName;
+        if (string.IsNullOrEmpty(sprite) && c.possibleSprites != null && c.possibleSprites.Count > 0)
+        {
+            sprite = c.possibleSprites[Rng.Next(c.possibleSprites.Count)];
+        }
+
+        Person person = new Person
+        {
+            Id = id,
+            Archetype = c.identifier,
+            Name = FreshName(PickFirst(sprite, c.displayName), null),
+            Role = c.displayName,
+            Sprite = sprite,
+            Faction = c.clientFaction,
+            Trait = Traits[Rng.Next(Traits.Length)]
+        };
+        State.All[id] = person;
+        Kin.OnCreated(person);
+        return person;
+    }
+
+    private static void ApplyIdentity(StoreClient c, Person p)
+    {
+        if (!string.IsNullOrEmpty(p.Sprite))
+        {
+            c.spriteName = p.Sprite;
+        }
+
+        MatchNameToFace(p);
+        string generic = c.displayName;
+        if (!string.IsNullOrEmpty(generic) && generic != p.Name)
+        {
+            p.Role = generic;
+        }
+        c.realName = p.Name;
+        c.displayName = p.Name;
+
+        // Many customers are built with their job baked in as the speaker of
+        // every line ("Spacer: ..."); those lines are theirs, by name.
+        if (!string.IsNullOrEmpty(generic) && generic != p.Name)
+        {
+            Names.Retitle(c.mainDialogue, generic, p.Name);
+        }
+
+        switch (p.Trait)
+        {
+            case "sharp":
+                c.CanExposeChem = true;
+                c.alwaysFeedback = true;
+                c.refusesHazardousWaterLabel = true;
+                break;
+            case "gullible":
+                c.CanExposeChem = false;
+                c.refusesHazardousWaterLabel = false;
+                break;
+            case "flush":
+                c.clientCash = (int)(c.clientCash * 1.4);
+                break;
+            case "broke":
+                c.clientCash = (int)(c.clientCash * 0.6);
+                break;
+            case "connected":
+                c.tradeReputationMultiplier *= 2.0;
+                break;
+        }
+    }
+
+    // Per-person trust: a wounded or wronged person deals coldly, a regular
+    // warms up slowly (same saturating curve the archetype-level memory uses).
+    private static void ApplyMemory(StoreClient c, Person p)
+    {
+        double multiplier = 1.0;
+        if (p.Shot > 0 || p.Grudge)
+        {
+            multiplier = 0.5;
+        }
+        else if (p.GoodTrades > 0)
+        {
+            multiplier = 1.0 + 0.25 * p.GoodTrades / (p.GoodTrades + 6.0);
+        }
+
+        if (multiplier != 1.0)
+        {
+            c.sellTradeRepMultiplierOverride = multiplier;
+            c.buyTradeRepMultiplierOverride = multiplier;
+        }
+    }
+
+    public static string Standing(Person p)
+    {
+        if (p.Grudge)
+        {
+            return "holds a grudge";
+        }
+
+        if (p.Shot > 0)
+        {
+            return "you shot them once";
+        }
+
+        if (p.Visits == 0)
+        {
+            return p.GoodTrades > 0 ? "has heard good things about you" : "never met you";
+        }
+
+        if (p.GoodTrades >= 6)
+        {
+            return "a regular who trusts you";
+        }
+
+        if (p.GoodTrades >= 2)
+        {
+            return "has dealt with you before";
+        }
+
+        return p.Visits <= 1 ? "new face" : "seen around";
+    }
+
+    // Trust is earned by real business: how much changes hands and how good
+    // it is. One cheap item barely moves it; a big sale of quality goods does.
+    // At most two points a day, so a regular takes several good visits.
+    public static void OnTrade(StoreClient c, bool playerSold, GameItem item, int value)
+    {
+        Person p = Of(c);
+        value = Math.Abs(value);
+        if (p == null || value == 0 || c == Gift.GiftTo)
+        {
+            return;
+        }
+
+        double xp = value / 140.0;
+        if (item != null && (item.IsTag("HIGH_QUALITY") || item.IsTag("LUXURY_ITEM") || (item.identifier != null && (item.identifier.Contains("premium") || item.identifier.Contains("pure") || item.identifier.Contains("luxury")))))
+        {
+            xp *= 1.6;
+        }
+
+        if (!playerSold)
+        {
+            xp *= 0.5;
+        }
+
+        if (p.Trait == "loyal")
+        {
+            xp *= 1.4;
+        }
+
+        int today = Today();
+        if (p.TrustDay != today)
+        {
+            p.TrustDay = today;
+            p.TrustToday = 0;
+        }
+
+        p.TrustXp += xp;
+        int before = p.GoodTrades;
+        while (p.TrustXp >= 1.0 && p.TrustToday < 2)
+        {
+            p.TrustXp -= 1.0;
+            p.TrustToday++;
+            p.GoodTrades++;
+        }
+
+        if (p.TrustToday >= 2)
+        {
+            p.TrustXp = Math.Min(p.TrustXp, 0.99);
+        }
+
+        if (before < 2 && p.GoodTrades >= 2)
+        {
+            ModSafety.Try("Teach.trust", () => FieldManualHelper.Teach("trust", p.Name + " is starting to know you."));
+        }
+
+        if (before < 6 && p.GoodTrades >= 6)
+        {
+            Kin.OnTrusted(p);
+        }
+    }
+
+    // Called from ViolenceConsequencesPatch for every shot the player fires at
+    // a customer. Returns nothing; applies the whole consequence itself.
+    public static void OnShot(StoreClient c, bool survived)
+    {
+        if (c != null && c.isAug)
+        {
+            Infection.OnAugShot(c, Of(c), survived);
+            return;
+        }
+
+        if (c == null)
+        {
+            return;
+        }
+
+        if (Clerk.OnShot(c, survived))
+        {
+            return;
+        }
+
+        Aftermath.PleaClosed(c);
+        Person p = Of(c);
+        int today = Today();
+        bool wanted = !string.IsNullOrEmpty(c.wantedPosterId);
+        string faction = FactionOf(c);
+        string label = p != null ? Describe(p) : c.displayName;
+
+        if (c.isSecurity || c.isSentenceOfficer)
+        {
+            Aftermath.OnSecurityShot(c, survived);
+            return;
+        }
+
+        if (survived)
+        {
+            if (p != null)
+            {
+                p.Shot++;
+            }
+
+            ModRep(faction, -2);
+            Notice.Log(label + Pron.Fill(p, " took a bullet in your store and lived. {They} will not forget it."), Notice.Bad);
+            return;
+        }
+
+        if (p != null)
+        {
+            p.Fate = Dead;
+            p.FateDay = today;
+        }
+
+        // The people close to them react after the news of the death itself.
+        try
+        {
+
+        int stature = Stature(c, p);
+        bool figure = stature == 2;
+        Record(today, p, c, "killed", figure);
+
+        if (wanted)
+        {
+            // Vanilla pays the bounty and handles Security's reaction. The
+            // dead man's own side still answers for him.
+            if (IsOutlawFaction(faction))
+            {
+                StartVendetta(faction, today, 10, true);
+                Notice.Log(label + " is dead. " + FactionName(faction) + " will want an answer for it.", Notice.Bad);
+            }
+
+            News.Add("Wanted fugitive shot dead", label + " was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. " + (IsOutlawFaction(faction) ? FactionName(faction) + " has promised the shopkeeper will hear from them." : "No further comment was given."), 4);
+
+            return;
+        }
+
+        if (figure)
+        {
+            ModRep(faction, -20);
+            ModRep(StoreClient.FACTION_SECURITY, IsOutlawFaction(faction) ? 6 : -6);
+            StartVendetta(faction, today, 14, true);
+            News.Add(label + " killed in shop", label + " was shot dead at a shop counter on the Lower Levels. " + FactionName(faction) + " is said to be keeping its people away from the shop, and few expect the matter to end there.", 6);
+            Notice.Post(label + " is dead. " + FactionName(faction) + " knows it was you.",
+                label + " is dead. " + FactionName(faction) + " knows it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
+                Notice.Bad);
+            return;
+        }
+
+        if (stature == 1)
+        {
+            ModRep(faction, -8);
+            StartVendetta(faction, today, 5, false);
+            News.Add("Shooting at corridor shop", label + " was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.", 3);
+            Notice.Post(label + " is dead. People noticed.", label + " is dead and will not be back. " + FactionName(faction) + " will keep away from the shop for a few days.", Notice.Bad);
+            return;
+        }
+
+        int hit = ViolenceHeatHelper.GetRecentIncidentCount() >= 3 ? -6 : -3;
+        ModRep(faction, hit);
+        if (ViolenceHeatHelper.GetRecentIncidentCount() >= 3)
+        {
+            News.Add("Third body this week", "Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.", 3);
+            Aftermath.AddInspectionPressure(5);
+        }
+        if (p != null && p.Trait == "connected")
+        {
+            StartVendetta(faction, today, 5, true);
+            Notice.Log(label + Pron.Fill(p, " is dead, and {they} knew people. ") + FactionName(faction) + " will answer it.", Notice.Bad);
+        }
+        else
+        {
+            Notice.Log(label + Pron.Fill(p, " is dead. {They} will not be back."), Notice.Bad);
+        }
+        }
+        finally
+        {
+            if (p != null)
+            {
+                Kin.OnFate(p, "killed");
+            }
+        }
+    }
+
+    public static void OnReported(StoreClient c)
+    {
+        if (c != null && c.reported && c.isAug)
+        {
+            Infection.OnAugReported(c, Of(c));
+            return;
+        }
+
+        if (c == null || !c.reported)
+        {
+            return;
+        }
+
+        if (Clerk.OnReported(c))
+        {
+            return;
+        }
+
+        Aftermath.PleaClosed(c);
+        Person p = Of(c);
+        if (p == null || !string.IsNullOrEmpty(c.wantedPosterId))
+        {
+            return;
+        }
+
+        int today = Today();
+        bool rebel = IsRebel(c) && !c.isWanted;
+        bool fraud = FakeTrade.Reportable(p);
+        bool guilty = c.isWanted || rebel || fraud || c.IsSellingContraband() || c.IsSellingStolen();
+        if (fraud)
+        {
+            FakeTrade.OnFraudReported(p);
+        }
+        if (rebel)
+        {
+            ModRep(StoreClient.FACTION_SECURITY, 3);
+            ModRep("FACTION_REVOLUTION", -6);
+
+            StartVendetta("FACTION_REVOLUTION", today, 5, true);
+            News.Add("Revolution sympathizer detained", Describe(p) + " was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.", 3);
+            Notice.Post("Security took the tip. The Revolution knows.",
+                Describe(p) + " was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.",
+                Notice.Neutral);
+        }
+
+        string label = Describe(p);
+
+        p.Fate = Jailed;
+        p.FateDay = today;
+        p.Grudge = true;
+
+        if (guilty)
+        {
+            Kin.OnFate(p, "arrested");
+        }
+
+        if (!guilty)
+        {
+            p.ReleaseDay = today + 2;
+            Record(today, p, c, "wrongly reported", p.Unique);
+            ModRep(p.Faction, -3);
+            Notice.Log(label + Pron.Fill(p, " was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in."), Notice.Bad);
+            return;
+        }
+
+        int stature = Stature(c, p);
+        if (stature == 1)
+        {
+            p.ReleaseDay = today + 10 + Rng.Next(5);
+            Record(today, p, c, "arrested", false);
+            ModRep(p.Faction, -4);
+            ModRep(StoreClient.FACTION_SECURITY, 2);
+            News.Add("Arrest at corridor shop", label + " was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.", 2);
+            Notice.Post(label + " is in holding for about " + (p.ReleaseDay - today) + " days.", label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days.", Notice.Neutral);
+            return;
+        }
+
+        if (stature == 2)
+        {
+            p.ReleaseDay = today + 14 + Rng.Next(8);
+            News.Add(label + " arrested", label + " was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold " + Pron.Fill(p, "{them}") + " for " + (p.ReleaseDay - today) + " days. " + FactionName(p.Faction) + " has not taken it well.", 5);
+            Record(today, p, c, "arrested", true);
+            ModRep(p.Faction, -10);
+            ModRep(StoreClient.FACTION_SECURITY, 5);
+            StartVendetta(p.Faction, today, 7, p.Trait == "connected");
+            Notice.Post(label + " is in holding for about " + (p.ReleaseDay - today) + " days.",
+                label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days. " + FactionName(p.Faction) + " will keep their distance for a week.",
+                Notice.Bad);
+            return;
+        }
+
+        p.ReleaseDay = today + 7 + Rng.Next(6);
+        Record(today, p, c, "arrested", false);
+        if (!rebel)
+        {
+            Notice.Log(label + " was arrested on your report. " + Pron.Fill(p, "Expect {them} back in about ") + (p.ReleaseDay - today) + " days, and not friendly.", Notice.Neutral);
+        }
+    }
+
+    private static void Release(Person p, int today)
+    {
+        p.Fate = Alive;
+        State.Ledger.Add(new FateEvent { Day = today, Name = p.Name, Role = p.Role, Faction = p.Faction, Kind = "released", Figure = p.Unique });
+        Notice.Log(Describe(p) + " is out of holding and back on the station. They remember who put them there.", Notice.Bad);
+        if (p.Unique)
+        {
+            News.Add(p.Name + " released", p.Name + " walked out of Security holding this morning. " + Pron.Fill(p, "Asked about the shopkeeper who reported {them}, {they} declined to comment."), 2);
+        }
+    }
+
+    public static void Record(int today, Person p, StoreClient c, string kind, bool figure)
+    {
+        State.Ledger.Add(new FateEvent
+        {
+            Day = today,
+            Name = p != null ? p.Name : c.displayName,
+            Role = p != null ? p.Role : c.displayName,
+            Faction = c.clientFaction,
+            Kind = kind,
+            Figure = figure
+        });
+
+        if (State.Ledger.Count > 200)
+        {
+            State.Ledger.RemoveRange(0, State.Ledger.Count - 200);
+        }
+    }
+
+    private static void StartVendetta(string faction, int today, int days, bool retaliate)
+    {
+        if (string.IsNullOrEmpty(faction) || faction == StoreClient.FACTION_SECURITY)
+        {
+            return;
+        }
+
+        int until;
+        State.VendettaUntil.TryGetValue(faction, out until);
+        State.VendettaUntil[faction] = Math.Max(until, today + days);
+
+        if (retaliate && !State.RetaliationDay.ContainsKey(faction))
+        {
+            State.RetaliationDay[faction] = today + 1 + Rng.Next(3);
+        }
+    }
+
+    // Runs once each morning: carries out any retaliation that has come due.
+    public static void OnDayStart(PlayerStore store)
+    {
+        if (store == null)
+        {
+            return;
+        }
+
+        int today = Today();
+        List<string> due = new List<string>();
+        foreach (KeyValuePair<string, int> entry in State.RetaliationDay)
+        {
+            if (today >= entry.Value)
+            {
+                due.Add(entry.Key);
+            }
+        }
+
+        foreach (string faction in due)
+        {
+            State.RetaliationDay.Remove(faction);
+            if (Aftermath.PowerOn() && Rng.Next(100) < 50)
+            {
+                Notice.Log(FactionName(faction) + " sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.", Notice.Good);
+                continue;
+            }
+
+            store.isVandalized = true;
+            store.daySinceLastVandalism = 0;
+            News.Add("Shop wrecked overnight", "A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: " + FactionName(faction) + " lost one of their own there.", 3);
+            Notice.Log(Capital(FactionName(faction)) + " answered for their own overnight: the storefront has been wrecked." + (Aftermath.PowerOn() ? "" : " The shop was dark; a paid power service keeps the lights and door camera on."), Notice.Bad);
+        }
+    }
+
+    public static bool HasRecentFate(string faction, int withinDays)
+    {
+        int today = Today();
+        foreach (FateEvent e in State.Ledger)
+        {
+            if (e.Faction == faction && e.Kind != "released" && today - e.Day <= withinDays)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static void ModRep(string faction, int amount)
+    {
+        if (!string.IsNullOrEmpty(faction) && amount != 0)
+        {
+            Rep.Mod(faction, amount, false);
+        }
+    }
+
+    private static bool IsOutlawFaction(string faction)
+    {
+        return faction == StoreClient.FACTION_CRIME || faction == "FACTION_REVOLUTION";
+    }
+
+    public static string FactionName(string faction)
+    {
+        switch (faction)
+        {
+            case "FACTION_LOWER_LEVEL": return "the Lower Levels";
+            case "FACTION_UPPER_LEVEL": return "the Upper Levels";
+            case "FACTION_MIDDLE": return "the Mid Levels";
+            case "FACTION_SECURITY": return "Security";
+            case "FACTION_BLACK_MARKET": return "the Black Market";
+            case "FACTION_REVOLUTION": return "the Revolution";
+            case "FACTION_TOURIST": return "the tourists";
+            default: return "their people";
+        }
+    }
+
+    public static string Describe(Person p)
+    {
+        return p.Unique || p.Name == p.Role ? p.Name : p.Name + " (" + p.Role + ")";
+    }
+
+    // Shown once when a person's conversation starts, so the player can learn
+    // who is at the counter.
+    public static void AnnounceCurrent()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.currentClientInstance == null)
+        {
+            return;
+        }
+
+        StoreClient c = store.currentClientInstance.GetClientBlueprint();
+        PersonTag tag;
+        if (c == null || !ByClient.TryGetValue(c, out tag) || tag.Announced || tag.Who.Unique)
+        {
+            return;
+        }
+
+        if (Clerk.IsClerk(c))
+        {
+            tag.Announced = true;
+            Notice.Toast(Clerk.Announce());
+            return;
+        }
+
+        tag.Announced = true;
+        Person p = tag.Who;
+        string meaning = TraitMeaning(p.Trait);
+        Notice.Toast(p.Name + ", " + p.Role + ". " + TraitLabel(p.Trait) + (meaning.Length > 0 ? ": " + meaning : "") + ". " + Capital(Standing(p)) + "." + Kin.Summary(p));
+    }
+
+    public static string Capital(string text)
+    {
+        return string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0]) + text.Substring(1);
+    }
+
+    // Second line of the trade window: profession and status.
+    public static string Subtitle(StoreClient c)
+    {
+        Person p = Of(c);
+        if (p == null)
+        {
+            // Story and one-off visitors: at least say who they are with.
+            if (c == null || (string.IsNullOrEmpty(c.clientFaction) && Names.RoleOf(c) == null))
+            {
+                return null;
+            }
+
+            string own = FactionName(c.clientFaction);
+            if (own != null && own.StartsWith("the "))
+            {
+                own = Capital(own.Substring(4));
+            }
+
+            string role = Names.RoleOf(c);
+            if (!string.IsNullOrEmpty(role))
+            {
+                return string.IsNullOrEmpty(own) ? role : role + " · " + own;
+            }
+
+            return string.IsNullOrEmpty(own) ? null : own;
+        }
+
+        List<string> parts = new List<string>();
+        if (!p.Unique && !string.IsNullOrEmpty(p.Role))
+        {
+            parts.Add(p.Role);
+        }
+
+        string faction = FactionName(p.Faction);
+        if (faction != null && faction.StartsWith("the "))
+        {
+            faction = Capital(faction.Substring(4));
+        }
+        if (!string.IsNullOrEmpty(p.Faction) && !string.IsNullOrEmpty(faction))
+        {
+            parts.Add(faction);
+        }
+        else if (!p.Unique)
+        {
+            parts.Add("Independent");
+        }
+
+        if (IsRebel(c) && p.Faction != "FACTION_REVOLUTION")
+        {
+            parts.Add("Revolution sympathizer");
+        }
+
+        if (Clerk.IsClerk(c))
+        {
+            parts.Add(Clerk.Status());
+            return string.Join(" · ", parts.ToArray());
+        }
+
+        if (!p.Unique)
+        {
+            parts.Add(TraitLabel(p.Trait));
+        }
+
+        string fake = FakeTrade.Status(p);
+        if (fake != null)
+        {
+            parts.Add(fake);
+        }
+
+        string tab = Tab.Status(p);
+        if (tab != null)
+        {
+            parts.Add(tab);
+        }
+
+        parts.Add(Capital(Standing(p)));
+        return string.Join(" · ", parts.ToArray());
+    }
+
+    public static void Save(Dictionary<string, string> modData)
+    {
+        modData[SaveKey] = JsonConvert.SerializeObject(State);
+    }
+
+    public static void Load(Dictionary<string, string> modData)
+    {
+        State = new PeopleState();
+        string json;
+        if (modData.TryGetValue(SaveKey, out json) && !string.IsNullOrEmpty(json))
+        {
+            PeopleState restored = JsonConvert.DeserializeObject<PeopleState>(json);
+            if (restored != null)
+            {
+                State = restored;
+            }
+        }
+
+        ModSafety.Try("People.FixDuplicateNames", FixDuplicateNames);
+        ModSafety.Try("People.MigrateTrust", MigrateTrust);
+        ModSafety.Try("People.RestoreCharacters", RestoreCharacters);
+        ModSafety.Try("People.MergeCharacters", MergeCharacters);
+        ModSafety.Try("People.MergeReturning", MergeReturning);
+    }
+
+    // Saves from before returning visitors were recognised: a chemicals
+    // customer coming back as "Sefu Okafor" was filed as a new person whose
+    // job was "Sefu Okafor". Fold that record into the real Sefu Okafor.
+    private static void MergeReturning()
+    {
+        Dictionary<string, Person> byName = new Dictionary<string, Person>();
+        foreach (Person q in State.All.Values)
+        {
+            if (!q.Unique && !string.IsNullOrEmpty(q.Name) && !byName.ContainsKey(q.Name))
+            {
+                byName[q.Name] = q;
+            }
+        }
+
+        foreach (Person ghost in State.All.Values.ToList())
+        {
+            Person real;
+            if (ghost.Unique || string.IsNullOrEmpty(ghost.Role) || !byName.TryGetValue(ghost.Role, out real) || ReferenceEquals(real, ghost))
+            {
+                continue;
+            }
+
+            real.Visits += ghost.Visits;
+            real.TrustXp += ghost.TrustXp;
+            real.GoodTrades += ghost.GoodTrades;
+            while (real.TrustXp >= 1.0)
+            {
+                real.TrustXp -= 1.0;
+                real.GoodTrades++;
+            }
+
+            foreach (Person other in State.All.Values)
+            {
+                if (other.Links != null)
+                {
+                    other.Links.RemoveAll(l => l.To == ghost.Id);
+                }
+            }
+
+            State.All.Remove(ghost.Id);
+        }
+
+        // The same bug could also rename the real person: their own name
+        // ended up as their job and a made-up one as their name. Give the
+        // name back, and take the job from others of the same kind.
+        foreach (Person q in State.All.Values)
+        {
+            if (q.Unique || q.Role == q.Name || !IsGeneratedName(q.Role) || State.All.Values.Any(o => o.Name == q.Role))
+            {
+                continue;
+            }
+
+            string job = State.All.Values
+                .Where(o => o != q && o.Archetype == q.Archetype && !string.IsNullOrEmpty(o.Role) && o.Role != o.Name && !IsGeneratedName(o.Role))
+                .GroupBy(o => o.Role)
+                .OrderByDescending(g => g.Count())
+                .Select(g => g.Key)
+                .FirstOrDefault();
+            q.Name = q.Role;
+            q.Role = job ?? q.Role;
+        }
+    }
+
+    public static bool IsGeneratedName(string s)
+    {
+        if (string.IsNullOrEmpty(s))
+        {
+            return false;
+        }
+
+        string[] parts = s.Split(' ');
+        return parts.Length == 2 && (Array.IndexOf(FemaleNames, parts[0]) >= 0 || Array.IndexOf(MaleNames, parts[0]) >= 0) && Array.IndexOf(LastNames, parts[1]) >= 0;
+    }
+
+    // Older saves could hold one story character twice (one record per client
+    // type). Fold the copies into the record with the most history.
+    private static void MergeCharacters()
+    {
+        List<IGrouping<string, Person>> groups = State.All.Values
+            .Where(q => q.Unique && !string.IsNullOrEmpty(q.Name) && IsCharacterName(q.Name))
+            .GroupBy(q => q.Name)
+            .Where(g => g.Count() > 1)
+            .ToList();
+        foreach (IGrouping<string, Person> g in groups)
+        {
+            List<Person> copies = g.OrderByDescending(q => q.Visits).ThenBy(q => q.Id).ToList();
+            Person keep = copies[0];
+            foreach (Person dup in copies.Skip(1))
+            {
+                keep.Visits += dup.Visits;
+                keep.Shot += dup.Shot;
+                keep.GoodTrades = Math.Max(keep.GoodTrades, dup.GoodTrades);
+                keep.TrustXp = Math.Max(keep.TrustXp, dup.TrustXp);
+                keep.Grudge = keep.Grudge || dup.Grudge;
+                if (keep.Fate == Alive && dup.Fate != Alive)
+                {
+                    keep.Fate = dup.Fate;
+                    keep.FateDay = dup.FateDay;
+                    keep.ReleaseDay = dup.ReleaseDay;
+                }
+
+                foreach (Person other in State.All.Values)
+                {
+                    if (other.Links == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (Link l in other.Links)
+                    {
+                        if (l.To == dup.Id)
+                        {
+                            l.To = keep.Id;
+                        }
+                    }
+
+                    other.Links.RemoveAll(l => l.To == other.Id);
+                }
+
+                if (dup.Links != null)
+                {
+                    if (keep.Links == null)
+                    {
+                        keep.Links = new List<Link>();
+                    }
+
+                    foreach (Link l in dup.Links)
+                    {
+                        if (l.To != keep.Id && !keep.Links.Any(k => k.To == l.To))
+                        {
+                            keep.Links.Add(l);
+                        }
+                    }
+                }
+
+                State.All.Remove(dup.Id);
+            }
+        }
+    }
+
+    // Saves from before story characters were recognised by the game's keys:
+    // a character (Dr. Jackson) filed as an ordinary person with a made-up
+    // name and the character's name as their job. Give them their name back.
+    private static void RestoreCharacters()
+    {
+        foreach (Person p in State.All.Values)
+        {
+            if (!p.Unique && IsCharacterName(p.Role))
+            {
+                p.Name = p.Role;
+                p.Unique = true;
+                continue;
+            }
+
+            // Filed as one-of-a-kind by an older version although only a job.
+            string arch = (p.Archetype ?? "").ToLowerInvariant();
+            if (p.Unique && p.Name == p.Role && !IsCharacterName(p.Name) && arch.IndexOf("wanted", StringComparison.Ordinal) < 0 && !KeyTokens.Any(t => arch.Contains(t)))
+            {
+                p.Unique = false;
+            }
+
+            // Old records that never got a real name ("Scavenger").
+            if (!p.Unique && !string.IsNullOrEmpty(p.Name) && (p.Name == p.Role || p.Name.IndexOf(' ') < 0) && !IsCharacterName(p.Name))
+            {
+                p.Name = FreshName(PickFirst(p.Sprite, p.Role), null);
+            }
+        }
+    }
+
+    // Saves from before trust was earned by value: every item sold counted,
+    // so one visit could make a "regular". Bring those back to what their
+    // visits could have earned (gifts and family word kept a little room).
+    private static void MigrateTrust()
+    {
+        if (State.TrustVersion >= 2)
+        {
+            return;
+        }
+
+        State.TrustVersion = 2;
+        foreach (Person p in State.All.Values)
+        {
+            int cap = p.Visits * 2 + 2;
+            if (p.Visits < 3)
+            {
+                cap = Math.Min(cap, 5);
+            }
+
+            if (p.GoodTrades > cap)
+            {
+                p.GoodTrades = cap;
+            }
+        }
+    }
+
+    public static void Reset()
+    {
+        State = new PeopleState();
+    }
+}
+
+// Short toast on screen, full text in the Nightly Report, so nothing the mod
+// says is lost when the banner fades.
+public static class Notice
+{
+    public const string Bad = "d9534f";
+    public const string Good = "5cb85c";
+    public const string Neutral = "c8a24a";
+
+    // Set while the self-test runs: nothing it does reaches the player.
+    public static bool Muted;
+
+    public static void Toast(string text)
+    {
+        if (Muted)
+        {
+            return;
+        }
+
+        StoreUIManager ui = StoreUIManager.Instance;
+        if (ui != null && !string.IsNullOrEmpty(text))
+        {
+            ui.Notify(text, "default");
+        }
+    }
+
+    // The same line twice in one day's report is never news.
+    private static readonly HashSet<string> LoggedToday = new HashSet<string>();
+    private static int _loggedDay = -1;
+
+    public static void Log(string text, string hex)
+    {
+        if (Muted)
+        {
+            return;
+        }
+
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || string.IsNullOrEmpty(text))
+        {
+            return;
+        }
+
+        int today = People.Today();
+        if (today != _loggedDay)
+        {
+            _loggedDay = today;
+            LoggedToday.Clear();
+        }
+
+        if (LoggedToday.Add(text))
+        {
+            store.AddNightLog(text, hex);
+        }
+    }
+
+    public static void Post(string toast, string log, string hex)
+    {
+        Toast(toast);
+        Log(log, hex);
+    }
+
+    // First sentence only, for banners built from long vanilla descriptions.
+    public static string Shorten(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return text;
+        }
+
+        int cut = text.IndexOf(". ");
+        int colon = text.IndexOf(": ");
+        if (colon > 0 && colon < 40)
+        {
+            return text.Substring(0, colon) + ".";
+        }
+
+        return cut > 0 && cut < 110 ? text.Substring(0, cut + 1) : (text.Length > 110 ? text.Substring(0, 107) + "..." : text);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddClient")]
+[HarmonyLib.HarmonyPriority(HarmonyLib.Priority.First)]
+public static class PeopleAdmitPatch
+{
+    public static bool Prefix(StoreClient storeClient)
+    {
+        return ModSafety.TryGet("PeopleAdmitPatch.Prefix", () => People.Admit(storeClient), true);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
+public static class PeopleTradePatch
+{
+    public static void Prefix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem, int value)
+    {
+        ModSafety.Try("PeopleTradePatch.Prefix", () => People.OnTrade(storeClient, isPlayerSold, gameItem, value));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "OnCustomerReported")]
+public static class PeopleReportPatch
+{
+    public static void Prefix(PlayerStore __instance, out StoreClient __state)
+    {
+        __state = null;
+        try
+        {
+            if (__instance != null && __instance.currentClientInstance != null)
+            {
+                __state = __instance.currentClientInstance.GetClientBlueprint();
+                if (__state != null && __state.reported)
+                {
+                    // A second report call for the same customer: already handled.
+                    __state = null;
+                    return;
+                }
+
+                People.ReportingRebel = (People.IsRebel(__state) && !__state.isWanted) || (Clerk.IsClerk(__state) && Clerk.Corrupt) || FakeTrade.Reportable(People.Of(__state)) ? __state : null;
+            }
+        }
+        catch (Exception)
+        {
+            __state = null;
+        }
+    }
+
+    public static void Postfix(StoreClient __state)
+    {
+        People.ReportingRebel = null;
+        ModSafety.Try("PeopleReportPatch.Postfix", () => People.OnReported(__state));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class PeopleDayPatch
+{
+    public static void Postfix(PlayerStore __instance)
+    {
+        ModSafety.Try("PeopleDayPatch.Postfix", () => People.OnDayStart(__instance));
+    }
+}
+
+// Speech bubbles and the recorder show the person's name instead of the
+// template's role name.
+[HarmonyLib.HarmonyPatch(typeof(DialogUIManager), "DisplayLine")]
+public static class PeopleDialogueNamePatch
+{
+    public static void Prefix(Dialogue line)
+    {
+        ModSafety.Try("PeopleDialogueNamePatch.Prefix", () =>
+        {
+            if (line == null || string.IsNullOrEmpty(line.title))
+            {
+                return;
+            }
+
+            Person p = People.Current();
+            if (p != null && !p.Unique && line.title == p.Role)
+            {
+                line.title = p.Name;
+            }
+
+            People.AnnounceCurrent();
+            PlayerStore st = PlayerStore.Instance;
+            if (st != null && st.currentClientInstance != null)
+            {
+                FakeTrade.OnSpeaks(st.currentClientInstance.GetClientBlueprint());
+                FoodSupply.OnAtCounter(st.currentClientInstance.GetClientBlueprint());
+            }
+        });
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "RefreshClientHeader")]
+public static class PeopleHeaderPatch
+{
+    public static void Postfix(StoreClient storeClient, NegotiationTabletFrame ___frame)
+    {
+        ModSafety.Try("PeopleHeaderPatch.Postfix", () =>
+        {
+            if (storeClient == null || ___frame == null || ___frame.clientSubtitle == null)
+            {
+                return;
+            }
+
+            // What a seller wants in return is shown as a row in the tablet
+            // itself (BuyListPatch), not here: a third header line did not fit.
+            string line = People.Subtitle(storeClient);
+            if (string.IsNullOrEmpty(line))
+            {
+                return;
+            }
+
+            TMPro.TextMeshProUGUI sub = ___frame.clientSubtitle;
+            string existing = sub.text ?? "";
+            bool vanillaShown = sub.gameObject.activeSelf;
+
+            // Keep only the game's own part (the "Attracted By" line), and only
+            // when the game itself is showing it. A zero-width marker ends our
+            // block so a second refresh never stacks it twice.
+            const string Marker = "​";
+            int cut = existing.IndexOf(Marker, StringComparison.Ordinal);
+            string vanilla = cut >= 0 ? existing.Substring(cut + 1) : existing;
+            vanilla = vanilla.Trim('\n');
+            if (vanilla.StartsWith("<size=85%>"))
+            {
+                vanilla = "";
+            }
+            if (!vanillaShown)
+            {
+                vanilla = "";
+            }
+
+            // The game's own "Attracted By: ..." line becomes one short tag
+            // next to the others, so the header stays at three lines.
+            if (vanilla.Length > 0 && !string.IsNullOrEmpty(line) && line.Split(new[] { " · " }, StringSplitOptions.None).Length >= 2)
+            {
+                string prefix = LocHelper.GetLocalizedUI("nego_ui_attracted_by") ?? "";
+                string reason = vanilla;
+                if (prefix.Length > 0 && reason.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    reason = reason.Substring(prefix.Length);
+                }
+
+                reason = reason.Trim().TrimStart(':').Trim();
+                if (reason.Length > 0)
+                {
+                    line += " · Came for " + char.ToLowerInvariant(reason[0]) + reason.Substring(1);
+                    vanilla = "";
+                }
+            }
+
+            string head = string.IsNullOrEmpty(line) ? "" : Styled(line);
+
+            sub.text = head + Marker + (vanilla.Length > 0 ? "\n<size=85%><color=#5E5A52>" + vanilla + "</color></size>" : "");
+
+            Layout(___frame, sub);
+        });
+    }
+
+    // A bigger name, then the details directly under it, all fitted above the
+    // section bar. Measured from the bar itself, so extra lines push the name
+    // up instead of spilling over it. Base sizes are remembered so repeated
+    // refreshes do not compound.
+    private static void Layout(NegotiationTabletFrame frame, TMPro.TextMeshProUGUI sub)
+    {
+        TMPro.TextMeshProUGUI name = frame.clientName;
+        if (name == null || frame.sectionHeader == null)
+        {
+            return;
+        }
+
+        float[] remembered;
+        if (!BaseSize.TryGetValue(name, out remembered))
+        {
+            remembered = new[] { name.fontSize };
+            BaseSize.Add(name, remembered);
+        }
+
+        float nameBase = remembered[0] > 0f ? remembered[0] : 20f;
+        name.enableAutoSizing = false;
+        name.fontSize = nameBase * 1.4f;
+        name.fontStyle = TMPro.FontStyles.Bold;
+        float nameH = nameBase * 1.4f * 1.3f;
+
+        // Where the section bar starts, measured in the name's parent (the
+        // units the game itself lays the name out in).
+        UnityEngine.Vector3[] corners = new UnityEngine.Vector3[4];
+        frame.sectionHeader.rectTransform.GetWorldCorners(corners);
+        UnityEngine.Vector3 barTop = corners[1];
+        float bottom = FromTop(name.rectTransform, barTop) - 12f;
+        if (bottom < 100f || bottom > 260f)
+        {
+            bottom = 128f;
+        }
+
+        sub.enableAutoSizing = false;
+        sub.enableWordWrapping = true;
+        sub.overflowMode = TMPro.TextOverflowModes.Overflow;
+        sub.alignment = TMPro.TextAlignmentOptions.Top;
+        sub.margin = UnityEngine.Vector4.zero;
+        sub.fontSize = nameBase * 0.8f;
+        // Measure at the width the details will really get: the tablet can be
+        // shown smaller, and text measured wider than it renders wraps into
+        // more lines than planned and runs under the section bar.
+        float Width = 500f;
+        WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, 530f, nameH);
+        UnityEngine.RectTransform measureParent = sub.rectTransform.parent as UnityEngine.RectTransform;
+        if (measureParent != null)
+        {
+            UnityEngine.Vector3[] mc = new UnityEngine.Vector3[4];
+            name.rectTransform.GetWorldCorners(mc);
+            float realW = measureParent.InverseTransformPoint(mc[3]).x - measureParent.InverseTransformPoint(mc[0]).x;
+            if (realW > 50f)
+            {
+                Width = Math.Min(Width, realW);
+            }
+        }
+
+        float subH = sub.GetPreferredValues(sub.text, Width, 0f).y;
+
+        // The name never goes above this (the game's own top is 70; higher
+        // than about 58 and the tablet's top frame cuts the letters off).
+        const float TopLimit = 58f;
+        const float Gap = 7f;
+        float room = bottom - TopLimit - nameH - Gap;
+        if (subH > room)
+        {
+            // Tight: a slightly smaller name leaves the details more room.
+            name.fontSize = nameBase * 1.2f;
+            nameH = nameBase * 1.2f * 1.3f;
+            WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, 530f, nameH);
+            room = bottom - TopLimit - nameH - Gap;
+        }
+        if (subH > room && room > 20f)
+        {
+            sub.fontSize = Math.Max(nameBase * 0.6f, sub.fontSize * room / subH);
+            subH = Math.Min(room, sub.GetPreferredValues(sub.text, Width, 0f).y);
+        }
+
+        float nameTop = Math.Max(TopLimit, Math.Min(70f, bottom - subH - Gap - nameH));
+        float subTop = nameTop + nameH + Gap;
+        WildNetworkUI.SetRect(name.rectTransform, 48f, nameTop, 530f, nameH);
+
+        // Put the details right under the name, in the subtitle's own parent.
+        UnityEngine.Vector3[] nc = new UnityEngine.Vector3[4];
+        name.rectTransform.GetWorldCorners(nc);
+        UnityEngine.RectTransform subParent = sub.rectTransform.parent as UnityEngine.RectTransform;
+        if (subParent == null)
+        {
+            return;
+        }
+
+        UnityEngine.Vector3 left = subParent.InverseTransformPoint(nc[0]);
+        UnityEngine.Vector3 right = subParent.InverseTransformPoint(nc[3]);
+        float x = left.x - subParent.rect.xMin;
+        float w = right.x - left.x;
+        float y = subParent.rect.yMax - left.y + Gap;
+        float pad = (w - Width) * 0.5f;
+        WildNetworkUI.SetRect(sub.rectTransform, x + Math.Max(0f, pad), y, Math.Min(w, Width), Math.Max(subH, bottom - subTop));
+        sub.gameObject.SetActive(true);
+    }
+
+    // Distance from the top edge of rect's parent down to a world point, in
+    // the parent's units (what WildNetworkUI.SetRect's y means).
+    private static float FromTop(UnityEngine.RectTransform rect, UnityEngine.Vector3 world)
+    {
+        UnityEngine.RectTransform parent = rect.parent as UnityEngine.RectTransform;
+        if (parent == null)
+        {
+            return 130f;
+        }
+
+        UnityEngine.Vector3 local = parent.InverseTransformPoint(world);
+        return parent.rect.yMax - local.y;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<TMPro.TextMeshProUGUI, float[]> BaseSize =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<TMPro.TextMeshProUGUI, float[]>();
+
+    // Line 1: what they do (bold) and who they belong to. Line 2: what
+    // matters about them, each tag coloured by meaning.
+    private static string Styled(string line)
+    {
+        string[] parts = line.Split(new[] { " · " }, StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0)
+        {
+            return line;
+        }
+
+        string head = "<size=112%><b><color=#2B2F3A>" + parts[0] + "</color></b>";
+        if (parts.Length > 1)
+        {
+            head += "  <color=#7A5A2A><b>" + parts[1] + "</b></color>";
+        }
+        head += "</size>";
+
+        if (parts.Length <= 2)
+        {
+            return head;
+        }
+
+        List<string> tags = new List<string>();
+        for (int i = 2; i < parts.Length; i++)
+        {
+            string t = parts[i];
+            string lower = t.ToLowerInvariant();
+            string color = "#2F6B5E";
+            if (lower.Contains("revolution") || lower.Contains("grudge") || lower.Contains("wanted") || lower.Contains("hostile") || lower.Contains("corrupt") || lower.Contains("lost") || lower.Contains("bitter"))
+            {
+                color = "#A23B2A";
+            }
+            else if (lower.Contains("fake") || lower.Contains("reportable"))
+            {
+                color = "#A23B2A";
+            }
+            else if (lower.Contains("on tab"))
+            {
+                color = "#8A6A1E";
+            }
+            else if (lower.Contains("new face") || lower.Contains("stranger"))
+            {
+                color = "#5E5A52";
+            }
+            tags.Add("<color=" + color + "><b>" + t + "</b></color>");
+        }
+
+        return head + "\n" + string.Join("  ·  ", tags.ToArray());
+    }
+}
+
+// Banners stay up long enough to read: three seconds plus reading time, up to
+// eleven seconds.
+[HarmonyLib.HarmonyPatch(typeof(ReputationUIManager), "Notify")]
+public static class NoticeDurationPatch
+{
+    public static void Postfix(ReputationUIManager __instance, string message)
+    {
+        ModSafety.Try("NoticeDurationPatch.Postfix", () =>
+        {
+            if (__instance == null || string.IsNullOrEmpty(message))
+            {
+                return;
+            }
+
+            float wanted = Math.Min(11f, 3f + message.Length / 16f);
+            if (__instance.notifierTimer < wanted)
+            {
+                __instance.notifierTimer = wanted;
+            }
+        });
+    }
+}
+
+// While a sympathizer is being reported, the game's own verdict counts them as
+// guilty (it accepts contraband sellers), so the report goes through as correct.
+[HarmonyLib.HarmonyPatch(typeof(StoreClient), "IsSellingContraband")]
+public static class RebelReportVerdictPatch
+{
+    public static void Postfix(StoreClient __instance, ref bool __result)
+    {
+        if (!__result && __instance != null && __instance == People.ReportingRebel)
+        {
+            __result = true;
+        }
+    }
+}
+
+// The game also queues some customers at the front of the line; they get the
+// same identity, memory and talk as everyone else.
+[HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddNextClient")]
+[HarmonyLib.HarmonyPriority(HarmonyLib.Priority.First)]
+public static class PeopleAdmitNextPatch
+{
+    public static bool Prefix(StoreClient storeClient)
+    {
+        return ModSafety.TryGet("PeopleAdmitNextPatch.Prefix", () => People.Admit(storeClient), true);
+    }
+
+    public static void Postfix(StoreClient storeClient)
+    {
+        ModSafety.Try("PeopleAdmitNextPatch.Postfix", () =>
+        {
+            Aftermath.OnAdmitted(storeClient);
+            Barter.OnAdmitted(storeClient);
+        });
+    }
+}
+
+// Turning in a Revolution sympathizer (or a corrupt clerk) goes through the
+// game's "correct report" path, whose slip says a thief or contraband seller
+// was caught. Say what actually happened instead.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "CreateStolenReportReward")]
+public static class RebelReportSlipPatch
+{
+    public static string SlipKind;
+
+    public static void Postfix(StoreClient storeClient, ref Action __result)
+    {
+        if (__result == null || storeClient == null || storeClient != People.ReportingRebel)
+        {
+            return;
+        }
+
+        string kind = Clerk.IsClerk(storeClient) ? "clerk" : (People.IsRebel(storeClient) ? "rebel" : "fraud");
+        Action original = __result;
+        __result = () =>
+        {
+            SlipKind = kind;
+            try
+            {
+                original();
+            }
+            finally
+            {
+                SlipKind = null;
+            }
+        };
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(LocHelper), "GetLocalizedMechanic")]
+public static class RebelReportSlipTextPatch
+{
+    public static void Postfix(string key, object[] arguments, ref string __result)
+    {
+        if (RebelReportSlipPatch.SlipKind == null || (key != "mech_report_thief_body" && key != "mech_report_contraband_body"))
+        {
+            return;
+        }
+
+        object amount = arguments != null && arguments.Length > 0 ? arguments[0] : "some";
+        __result = RebelReportSlipPatch.SlipKind == "clerk"
+            ? amount + " Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance."
+            : RebelReportSlipPatch.SlipKind == "fraud"
+                ? amount + " Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance."
+                : amount + " Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.";
+    }
+}
+
+// A wholesale purchase never reaches the game's per-item trade hook (the
+// items are moved into your stock before the loop that reports them), so it
+// earned no trust at all. Credit what was actually paid.
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "OnWholesaleClick")]
+public static class PeopleWholesalePatch
+{
+    public static void Prefix(out int __state)
+    {
+        __state = PlayerStore.Instance != null ? PlayerStore.Instance.playerCash : int.MinValue;
+    }
+
+    public static void Postfix(int __state)
+    {
+        ModSafety.Try("PeopleWholesalePatch.Postfix", () =>
+        {
+            PlayerStore store = PlayerStore.Instance;
+            if (store == null || __state == int.MinValue || store.currentClientInstance == null)
+            {
+                return;
+            }
+
+            int paid = __state - store.playerCash;
+            if (paid > 0)
+            {
+                People.OnTrade(store.currentClientInstance.GetClientBlueprint(), false, null, paid);
+            }
+        });
+    }
+}

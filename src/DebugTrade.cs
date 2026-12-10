@@ -1,0 +1,358 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+
+// Debug channel trade commands. They press the trade tablet's own buttons
+// (sell, buy, wholesale, accept, give), so every hook a real trade fires
+// (reputation, trust, barter, gifts) runs the same way.
+public static class DebugTrade
+{
+    public static string Run(string verb, string rest)
+    {
+        switch (verb)
+        {
+            case "stock":
+                return Stock(rest);
+            case "counter":
+                return Counter();
+            case "put":
+                return Put(rest);
+            case "sell":
+                return Press("OnSellAllClick");
+            case "buy":
+            {
+                // The player drags a seller's goods from the front counter to the back before buying.
+                foreach (GameItem it in EmporiumEntry.Instance.GetAllNonOwnedItem())
+                {
+                    if (!EmporiumEntry.Instance.GetBackInvItems().Contains(it))
+                    {
+                        GraphUtils.TryAcceptAll(EmporiumEntry.Instance.backInvinvElement, it);
+                    }
+                }
+
+                return Press("OnBuyAllClick");
+            }
+            case "wholesale":
+                return Press("OnWholesaleClick");
+            case "accept":
+                return Press("OnOfferAcceptClick");
+            case "give":
+            {
+                StoreClient c = Client();
+                if (c == null)
+                {
+                    return "nobody at the counter";
+                }
+
+                Gift.Start(NegociationUIManager.Instance, c);
+                return "gift started; " + Counter();
+            }
+            case "tablet":
+                return Tablet();
+            case "shoot":
+            {
+                StoreClient c = Client();
+                if (c == null)
+                {
+                    return "nobody at the counter";
+                }
+
+                Person p = People.Of(c);
+                StoreUIManager.Instance.Shoot();
+                return "shot " + c.displayName + " (" + c.identifier + ", survives " + c.survivesShot + ", aug " + c.isAug + ")" + (p != null ? " = " + People.Describe(p) : "");
+            }
+            case "wild":
+                return WildCmd(rest);
+            case "redeem":
+            {
+                // Double-click every food stamp you own, like the player does.
+                int before = PlayerStore.Instance.commissaryData.redeemedCredit;
+                CommissaryData.RedeemAllStampInInventory();
+                return "redeemed credit " + before + " -> " + PlayerStore.Instance.commissaryData.redeemedCredit + "\n" + Stock("stamp");
+            }
+            case "fakes":
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (GameItem it in Owned().Concat(EmporiumEntry.Instance.frontInvinvElement.childItems))
+                {
+                    if (it.IsTag(FakeTrade.SellerTag) || FakeTrade.HiddenBad(it) != null || FakeTrade.IsKnownFake(it))
+                    {
+                        sb.AppendLine(it.GetDisplayName() + " value " + (int)it.GetNegociatedValue() + " | hidden fake " + (FakeTrade.HiddenBad(it) != null) + " | known fake " + FakeTrade.IsKnownFake(it)
+                            + " | seller " + (it.IsTag(FakeTrade.SellerTag) ? it.GetTagReadonly(FakeTrade.SellerTag).GetString() : "-")
+                            + " | paid " + (it.IsTag(FakeTrade.PaidTag) ? it.GetTagReadonly(FakeTrade.PaidTag).GetInt().ToString() : "-")
+                            + (it.IsTag(FakeTrade.FoundTag) ? " | FOUND" : "")
+                            + (it.FindItemFeatureByID("mcStreetDemand") != null ? " | street demand" : ""));
+                    }
+                }
+
+                return sb.Length == 0 ? "no fakes or tracked items" : sb.ToString();
+            }
+            case "owe":
+            {
+                // owe <name> <credits> [deny]: give someone a fake debt due today.
+                string[] a = rest.Split(' ');
+                int n;
+                Person p = a.Length >= 2 && int.TryParse(a[a.Length - (a[a.Length - 1] == "deny" ? 2 : 1)], out n)
+                    ? People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(a[0], StringComparison.OrdinalIgnoreCase))
+                    : null;
+                if (p == null)
+                {
+                    return "usage: owe <first name> <credits> [deny]";
+                }
+
+                int.TryParse(a[a.Length - (a[a.Length - 1] == "deny" ? 2 : 1)], out n);
+                p.FakeDebt = n;
+                p.FakeCount = Math.Max(1, p.FakeCount);
+                p.FakeDenied = a[a.Length - 1] == "deny";
+                p.FakeDueDay = People.Today();
+                p.FakeWhat = p.FakeWhat ?? "a fake";
+                return People.Describe(p) + " owes " + n + (p.FakeDenied ? ", denied (reportable)" : ", due today");
+            }
+            case "news":
+                NewsUIManager.Instance.ToggleUI();
+                return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            case "tabwhy":
+                return Tab.LastWhy + (Client() != null ? "\nnow: " + Tab.Why(Client()) : "");
+            case "tab":
+            {
+                // tab <first name> <credits>: put credits on someone's tab, due today.
+                string[] a = rest.Split(' ');
+                int n;
+                Person p = a.Length == 2 && int.TryParse(a[1], out n) ? People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(a[0], StringComparison.OrdinalIgnoreCase)) : null;
+                if (p == null)
+                {
+                    return "usage: tab <first name> <credits>";
+                }
+
+                int.TryParse(a[1], out n);
+                p.TabDebt = n;
+                p.TabDueDay = People.Today();
+                return People.Describe(p) + " owes " + n + " on tab, due today (trait " + p.Trait + ")";
+            }
+            case "spawn":
+                return DebugItems.Spawn(rest);
+            case "spawnwant":
+            {
+                int n;
+                return DebugItems.SpawnWanted(int.TryParse(rest, out n) ? n : 2);
+            }
+            case "cash":
+            {
+                int n;
+                if (int.TryParse(rest, out n))
+                {
+                    PlayerStore.Instance.playerCash = n;
+                }
+
+                return "cash " + PlayerStore.Instance.playerCash;
+            }
+            default:
+                return null;
+        }
+    }
+
+    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news";
+
+    private static StoreClient Client()
+    {
+        PlayerStore s = PlayerStore.Instance;
+        return s != null && s.currentClientInstance != null ? s.currentClientInstance.GetClientBlueprint() : null;
+    }
+
+    private static List<GameItem> Owned()
+    {
+        List<GameItem> all = EmporiumEntry.Instance.GetAllOwnedItemsShallow();
+        return all ?? new List<GameItem>();
+    }
+
+    private static string Wants(StoreClient c, GameItem item)
+    {
+        if (c == null)
+        {
+            return "";
+        }
+
+        try
+        {
+            if (!c.IsClientBuyingThisItem(item))
+            {
+                return "";
+            }
+
+            return PlayerStore.Instance.CanSellThisItem(item, true) || !EmporiumEntry.Instance.GetBackInvItems().Contains(item) ? "  WANTS" : "  wants (refused: " + NegociationUIManager.Instance.GetNotBuyingReason(item) + ")";
+        }
+        catch (Exception)
+        {
+            return "";
+        }
+    }
+
+    private static string Stock(string filter)
+    {
+        StoreClient c = Client();
+        List<GameItem> owned = Owned();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < owned.Count; i++)
+        {
+            GameItem it = owned[i];
+            string name = it.GetDisplayName();
+            if (filter.Length > 0 && name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 && it.identifier.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                continue;
+            }
+
+            bool onCounter = EmporiumEntry.Instance.GetBackInvItems().Contains(it);
+            sb.AppendLine("#" + i + " " + name + " [" + it.identifier + "] x" + it.unitCount + " value " + (int)it.GetNegociatedValue() + (onCounter ? "  ON COUNTER" : "") + Wants(c, it));
+        }
+
+        return sb.Length == 0 ? "no stock matches" : sb.ToString();
+    }
+
+    private static string Counter()
+    {
+        StringBuilder sb = new StringBuilder();
+        foreach (GameItem it in EmporiumEntry.Instance.GetBackInvItems())
+        {
+            sb.AppendLine((GeneralHelper.IsItemOwned(it) ? "yours  " : "theirs ") + it.GetDisplayName() + " [" + it.identifier + "] value " + (int)it.GetNegociatedValue());
+        }
+
+        foreach (GameItem it in EmporiumEntry.Instance.frontInvinvElement.childItems)
+        {
+            sb.AppendLine((GeneralHelper.IsItemOwned(it) ? "yours  " : "theirs ") + it.GetDisplayName() + " [" + it.identifier + "] value " + (int)it.GetNegociatedValue() + " (front)");
+        }
+
+        return "cash " + PlayerStore.Instance.playerCash + "\n" + (sb.Length == 0 ? "counter empty" : sb.ToString());
+    }
+
+    private static string Put(string what)
+    {
+        List<GameItem> owned = Owned();
+        StringBuilder sb = new StringBuilder();
+        foreach (string raw in what.Split(','))
+        {
+            string key = raw.Trim();
+            GameItem item = null;
+            int idx;
+            if (key.StartsWith("#") && int.TryParse(key.Substring(1), out idx))
+            {
+                item = idx >= 0 && idx < owned.Count ? owned[idx] : null;
+            }
+            else if (key.Length > 0)
+            {
+                item = owned.FirstOrDefault(i => !EmporiumEntry.Instance.GetBackInvItems().Contains(i) && (i.GetDisplayName().IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0 || i.identifier.IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0));
+            }
+
+            if (item == null)
+            {
+                sb.AppendLine("no stock item '" + key + "'");
+                continue;
+            }
+
+            int left = GraphUtils.TryAcceptAll(EmporiumEntry.Instance.backInvinvElement, item);
+            bool ok = EmporiumEntry.Instance.GetBackInvItems().Contains(item);
+            if (ok)
+            {
+                PlayerStore.Instance.AddedItemToClientArea(item);
+            }
+
+            sb.AppendLine((ok ? "put " : "could not put ") + item.GetDisplayName() + " (left " + left + ")");
+        }
+
+        if (NegociationUIManager.Instance != null)
+        {
+            NegociationUIManager.Instance.RefreshUI();
+        }
+
+        return sb + Counter();
+    }
+
+    private static string Press(string method)
+    {
+        NegociationUIManager ui = NegociationUIManager.Instance;
+        if (ui == null || Client() == null)
+        {
+            return "nobody at the counter";
+        }
+
+        int before = PlayerStore.Instance.playerCash;
+        HarmonyLib.AccessTools.Method(typeof(NegociationUIManager), method).Invoke(ui, null);
+        return "pressed " + method + ", cash " + before + " -> " + PlayerStore.Instance.playerCash + "\n" + Counter();
+    }
+
+    // Wild's Network: list the mod's favors, or buy one exactly as his screen does.
+    private static string WildCmd(string id)
+    {
+        PlayerStore s = PlayerStore.Instance;
+        StringBuilder sb = new StringBuilder();
+        if (string.IsNullOrEmpty(id))
+        {
+            foreach (KeyValuePair<string, NetworkUpgrade> e in s.networkUpgrade)
+            {
+                if (e.Key.StartsWith("MC_"))
+                {
+                    NetworkUpgrade u = e.Value;
+                    sb.AppendLine(e.Key + ": " + u.GetLocalizedTitle() + " | cost " + u.GetCost() + " | ready " + u.IsReady() + " | unlocked " + u.IsUnlocked());
+                    sb.AppendLine("   " + u.GetLocalizedDescription().Replace("\n", " ").Replace("\n", " "));
+                }
+            }
+
+            return "favor " + s.wildFavor + ", cash " + s.playerCash + "\n" + (sb.Length == 0 ? "no mod favors registered" : sb.ToString());
+        }
+
+        NetworkUpgrade up;
+        if (!s.networkUpgrade.TryGetValue(id, out up))
+        {
+            return "no upgrade " + id;
+        }
+
+        if (!up.IsReady() || up.IsUnlocked())
+        {
+            return id + " not available (ready " + up.IsReady() + ", unlocked " + up.IsUnlocked() + ")";
+        }
+
+        int cost = up.GetCost();
+        int favor = s.wildFavor;
+        int cash = s.playerCash;
+        if (s.wildFavor >= cost)
+        {
+            s.wildFavor -= cost;
+        }
+        else
+        {
+            s.playerCash -= cost - s.wildFavor;
+            s.wildFavor = 0;
+        }
+
+        up.Unlock();
+        return "bought " + id + " for " + cost + ": favor " + favor + " -> " + s.wildFavor + ", cash " + cash + " -> " + s.playerCash + "\nnight log now:\n" + string.Join("\n", s.nightLogs.ToArray());
+    }
+
+    private static string Tablet()
+    {
+        NegociationUIManager ui = NegociationUIManager.Instance;
+        if (ui == null)
+        {
+            return "no tablet";
+        }
+
+        ui.RefreshUI();
+        NegotiationTabletFrame frame = HarmonyLib.AccessTools.Field(typeof(NegociationUIManager), "frame").GetValue(ui) as NegotiationTabletFrame;
+        if (frame == null)
+        {
+            return "tablet not built (open it first)";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        foreach (TMPro.TMP_Text t in frame.GetComponentsInChildren<TMPro.TMP_Text>(false))
+        {
+            if (!string.IsNullOrEmpty(t.text))
+            {
+                sb.AppendLine(t.text.Replace("\n", " | "));
+            }
+        }
+
+        return sb.ToString();
+    }
+}

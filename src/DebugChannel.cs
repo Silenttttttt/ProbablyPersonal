@@ -1,0 +1,428 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+// Testing channel, off unless switched on. It uses only the game's own mod
+// data folder (ModHelper's sanctioned file helpers), so the mod needs no
+// extra permissions:
+//
+//   <game data>/ModData/<mod>/debug.on      present = channel on
+//   <game data>/ModData/<mod>/cmd.txt       "<id>\n<command>"
+//   <game data>/ModData/<mod>/out.txt       "<id>\n<result>"
+//   <game data>/ModData/<mod>/shot_<name>.png  screenshots
+//
+// Commands run on the game's main thread. Delete debug.on to switch it off.
+public static class DebugChannel
+{
+    public const string ModId = "local.silent.moreconsequences";
+    private static GameObject _host;
+
+    public static void Start()
+    {
+        if (_host != null)
+        {
+            return;
+        }
+
+        _host = new GameObject("MoreConsequencesDebug");
+        UnityEngine.Object.DontDestroyOnLoad(_host);
+        _host.AddComponent<DebugChannelPump>();
+    }
+
+    public static void Stop()
+    {
+        if (_host != null)
+        {
+            UnityEngine.Object.Destroy(_host);
+            _host = null;
+        }
+    }
+
+    // True once a save is loaded. Reads the game's own singleton field: the
+    // Instance getter would try to build a store in the main menu and throw.
+    public static bool Loaded()
+    {
+        return HarmonyLib.AccessTools.Field(typeof(PlayerStore), "instance").GetValue(null) != null;
+    }
+
+    public static string Run(string command, DebugChannelPump pump)
+    {
+        string[] parts = command.Split(new[] { ' ' }, 2);
+        string verb = parts[0].Trim().ToLowerInvariant();
+        string rest = parts.Length > 1 ? parts[1].Trim() : "";
+        bool menuSafe = verb == "ping" || verb == "ui" || verb == "click" || verb == "screenshot";
+        if (!menuSafe && !Loaded())
+        {
+            return "no save loaded (scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ")";
+        }
+
+        switch (verb)
+        {
+            case "ping":
+                return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
+            case "selftest":
+                return SelfTest.Run();
+            case "state":
+                return State();
+            case "dialog":
+                return DialogNow();
+            case "ui":
+                return ListUi(rest);
+            case "click":
+                return Click(rest);
+            case "queue":
+                return Queue(rest);
+            case "people":
+                return PeopleDump(rest);
+            case "night":
+                return NightLog();
+            case "report":
+                PlayerStore.Instance.OnCustomerReported();
+                return "reported; " + State();
+            case "dismiss":
+                PlayerStore.Instance.DismissCurrentClient(true);
+                return "dismissed";
+            case "advance":
+            {
+                int times = 1;
+                int.TryParse(rest, out times);
+                for (int i = 0; i < Math.Max(1, times); i++)
+                {
+                    DialogUIManager.Instance.OnAdvancePressed();
+                }
+
+                return DialogNow();
+            }
+            case "choose":
+                DialogUIManager.Instance.SelectChoice(int.Parse(rest));
+                return DialogNow();
+            case "choices":
+            {
+                Dialogue d = DialogUIManager.Instance.GetCurrentDialog();
+                StringBuilder sb = new StringBuilder();
+                for (Dialogue cur = d; cur != null; cur = cur.nextDialogue)
+                {
+                    if (cur.choices != null && cur.choices.Count > 0)
+                    {
+                        for (int i = 0; i < cur.choices.Count; i++)
+                        {
+                            GameItem it = cur.choices[i].Item1;
+                            sb.AppendLine(i + ": " + (it != null ? it.GetDisplayName() : "?") + (cur.choices[i].Item2 != null ? " -> " + cur.choices[i].Item2.plainText : ""));
+                        }
+
+                        break;
+                    }
+                }
+
+                return sb.Length == 0 ? "no choices ahead" : sb.ToString();
+            }
+            case "recorder":
+            {
+                int n = 25;
+                int.TryParse(rest, out n);
+                string[] lines = PlayerStore.Instance.dialogHistory.ToArray();
+                return string.Join("\n", lines.Skip(Math.Max(0, lines.Length - n)).ToArray());
+            }
+            case "screenshot":
+                pump.PendingShot = string.IsNullOrEmpty(rest) ? "now" : rest;
+                return "capturing shot_" + (string.IsNullOrEmpty(rest) ? "now" : rest) + ".png at the end of this frame";
+            default:
+                string traded = DebugTrade.Run(verb, rest);
+                if (traded != null)
+                {
+                    return traded;
+                }
+
+                return DebugTrade.Help + "\ncommands: ping | selftest | state | dialog | advance [n] | choices | choose <i> | recorder [n] | ui [filter] | click <text or /path> | queue <" + string.Join("|", Creators.Keys.ToArray()) + "> | people [name] | night | screenshot <name>";
+        }
+    }
+
+    private static string State()
+    {
+        PlayerStore s = PlayerStore.Instance;
+        if (s == null)
+        {
+            return "no game loaded";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.AppendLine("day " + (StoreStation.Instance != null ? StoreStation.Instance.dayCounter : -1) + ", cash " + s.playerCash + ", wild favor " + s.wildFavor + ", people " + People.State.All.Count + ", aug presence " + s.augPresence);
+        StoreClient cur = s.currentClientInstance != null ? s.currentClientInstance.GetClientBlueprint() : null;
+        if (cur != null)
+        {
+            Person p = People.Of(cur);
+            sb.AppendLine("at the counter: " + cur.displayName + " (" + cur.identifier + ", " + cur.clientIntent + (cur.isAug ? ", AUG" + (Infection.IsOurs(cur) ? " from the infection" : "") : "") + ")" + (p != null ? " = " + People.Describe(p) + ", " + People.Standing(p) + ", trust " + p.GoodTrades : ""));
+        }
+
+        if (s.storeClientManager != null && s.storeClientManager.clientStack != null)
+        {
+            sb.AppendLine("queue (" + s.storeClientManager.clientStack.Count + "):");
+            foreach (StoreClient c in s.storeClientManager.clientStack)
+            {
+                if (c != null)
+                {
+                    sb.AppendLine("  " + c.displayName + " (" + c.identifier + ")");
+                }
+            }
+        }
+
+        return sb.ToString();
+    }
+
+    private static string DialogNow()
+    {
+        Dialogue d = DialogUIManager.Instance != null ? DialogUIManager.Instance.GetCurrentDialog() : null;
+        if (d == null)
+        {
+            return "no dialog";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        for (Dialogue cur = d; cur != null && n < 40; cur = cur.nextDialogue, n++)
+        {
+            sb.AppendLine(cur.title + ": " + cur.plainText + (cur.choices != null && cur.choices.Count > 0 ? "  [" + cur.choices.Count + " choices]" : ""));
+        }
+
+        return sb.ToString();
+    }
+
+    private static readonly Dictionary<string, Func<StoreClient>> Creators = new Dictionary<string, Func<StoreClient>>
+    {
+        { "officer", StoreClientListSecurity.CreateSecurityOfficer },
+        { "foodseller", StoreClientListSupplier.CreateScavFoodSeller },
+        { "medseller", StoreClientListSupplier.CreateScavMedSeller },
+        { "spacer", StoreClientList.CreateSpacerClientFood },
+        { "farmer", StoreClientList.CreateFarmerClientStandard },
+        { "thief", StoreClientList.CreateThief },
+        { "rebel", StoreClientListRev.CreateRevolutionaryBuyer },
+        { "sickchild", StoreClientListTier.CreateSickChildCaretaker },
+        { "miner", StoreClientList.CreateMiner },
+        { "lover", StoreClientListMinor.CreateLover },
+        { "addict", StoreClientListTierSubstance.CreateDesperateAddict },
+        { "wounded", StoreClientListMinor.CreateWounded },
+        { "stamp", StoreClientList.CreateStampSeller },
+        { "foodbank", StoreClientList.CreateFoodBankBuyer },
+        { "blackmarket", StoreClientList.CreateCriminalBuyerThief }
+    };
+
+    private static string Queue(string what)
+    {
+        Func<StoreClient> make;
+        if (what.StartsWith("as "))
+        {
+            // queue as <name>: bring that known person back to the front of the line.
+            string name = what.Substring(3).Trim();
+            Person p = People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(name, StringComparison.OrdinalIgnoreCase) && q.Fate == People.Alive);
+            StoreClient b = FakeTrade.Bring(p, true);
+            return b == null ? "can't bring '" + name + "'" : (PlayerStore.Instance.storeClientManager.clientStack.Contains(b) ? "queued next: " : "kept out: ") + b.displayName + " (" + b.identifier + ")";
+        }
+
+        if (!Creators.TryGetValue(what, out make))
+        {
+            return "unknown; one of: " + string.Join(", ", Creators.Keys.ToArray());
+        }
+
+        StoreClient c = make();
+        PlayerStore.Instance.storeClientManager.AddNextClient(c);
+        bool inQueue = PlayerStore.Instance.storeClientManager.clientStack.Contains(c);
+        return (inQueue ? "queued next: " : "kept out: ") + c.displayName + " (" + c.identifier + ")" + (inQueue ? "" : ", because " + (People.LastRefusal ?? "the game refused it"));
+    }
+
+    private static string PeopleDump(string name)
+    {
+        IEnumerable<Person> all = People.State.All.Values;
+        if (!string.IsNullOrEmpty(name))
+        {
+            all = all.Where(p => p.Name != null && p.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        StringBuilder sb = new StringBuilder();
+        foreach (Person p in all.Take(80))
+        {
+            sb.AppendLine(People.Describe(p) + " | " + p.Sprite + " | visits " + p.Visits + " trust " + p.GoodTrades + " (" + Math.Round(p.TrustXp, 2) + ") | " + People.Standing(p) + " | fate " + p.Fate + (p.AugDay >= 0 ? " | TAKEN day " + p.AugDay : "") + (p.FakeCount > 0 ? " | fakes " + p.FakeCount + " owes " + p.FakeDebt + (p.FakeDenied ? " DENIED" : "") : "") + (p.TabDebt > 0 ? " | tab " + p.TabDebt + " due " + p.TabDueDay + " misses " + p.TabMisses : "") + " | links " + (p.Links != null ? p.Links.Count : 0));
+        }
+
+        return sb.Length == 0 ? "nobody" : sb.ToString();
+    }
+
+    private static string NightLog()
+    {
+        PlayerStore s = PlayerStore.Instance;
+        return s == null || s.nightLogs == null ? "no game loaded" : string.Join("\n", s.nightLogs.ToArray());
+    }
+
+    private static string PathOf(Transform t)
+    {
+        string p = t.name;
+        while (t.parent != null)
+        {
+            t = t.parent;
+            p = t.name + "/" + p;
+        }
+
+        return "/" + p;
+    }
+
+    private static string TextOf(GameObject go)
+    {
+        StringBuilder sb = new StringBuilder();
+        foreach (TMPro.TMP_Text t in go.GetComponentsInChildren<TMPro.TMP_Text>(false))
+        {
+            if (!string.IsNullOrEmpty(t.text))
+            {
+                sb.Append(t.text.Replace("\n", " ")).Append(' ');
+            }
+        }
+
+        return sb.ToString().Trim();
+    }
+
+    private static List<GameObject> Clickables()
+    {
+        List<GameObject> found = new List<GameObject>();
+        foreach (MonoBehaviour mb in UnityEngine.Object.FindObjectsOfType<MonoBehaviour>())
+        {
+            if (mb is IPointerClickHandler && mb.isActiveAndEnabled && !found.Contains(mb.gameObject))
+            {
+                found.Add(mb.gameObject);
+            }
+        }
+
+        return found;
+    }
+
+    private static string ListUi(string filter)
+    {
+        StringBuilder sb = new StringBuilder();
+        List<GameObject> all = Clickables();
+        for (int i = 0; i < all.Count; i++)
+        {
+            GameObject go = all[i];
+            string text = TextOf(go);
+            string path = PathOf(go.transform);
+            if (filter.Length > 0 && path.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 && text.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                continue;
+            }
+
+            sb.AppendLine("#" + i + " " + path + "  \"" + (text.Length > 120 ? text.Substring(0, 120) + "..." : text) + "\"");
+        }
+
+        return sb.Length == 0 ? "nothing clickable matches" : sb.ToString();
+    }
+
+    private static string Click(string what)
+    {
+        List<GameObject> all = Clickables();
+        GameObject target;
+        int index;
+        if (what.StartsWith("#") && int.TryParse(what.Substring(1), out index))
+        {
+            target = index >= 0 && index < all.Count ? all[index] : null;
+        }
+        else if (what.StartsWith("/"))
+        {
+            target = all.FirstOrDefault(g => PathOf(g.transform) == what);
+        }
+        else
+        {
+            // Exact text first, then the most specific element containing it.
+            target = all.FirstOrDefault(g => string.Equals(TextOf(g), what, StringComparison.OrdinalIgnoreCase))
+                ?? all.Where(g => TextOf(g).IndexOf(what, StringComparison.OrdinalIgnoreCase) >= 0).OrderBy(g => TextOf(g).Length).FirstOrDefault();
+        }
+        if (target == null)
+        {
+            return "nothing clickable matches '" + what + "'";
+        }
+
+        PointerEventData data = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };
+        ExecuteEvents.Execute(target, data, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(target, data, ExecuteEvents.pointerUpHandler);
+        ExecuteEvents.Execute(target, data, ExecuteEvents.pointerClickHandler);
+        return "clicked " + PathOf(target.transform) + " \"" + TextOf(target) + "\"";
+    }
+}
+
+public class DebugChannelPump : MonoBehaviour
+{
+    private float _next;
+    private string _lastId;
+    public string PendingShot;
+
+    // Reads the finished frame off the screen and saves it in the data folder.
+    private IEnumerator Shot(string name)
+    {
+        yield return new WaitForEndOfFrame();
+        Texture2D tex = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+        tex.Apply();
+        byte[] png = tex.EncodeToPNG();
+        Destroy(tex);
+        ModHelper.WriteModDataFileBytes(DebugChannel.ModId, "shot_" + name + ".png", png);
+    }
+
+    private void Update()
+    {
+        if (PendingShot != null)
+        {
+            string shot = PendingShot;
+            PendingShot = null;
+            StartCoroutine(Shot(shot));
+        }
+
+        if (Time.unscaledTime < _next)
+        {
+            return;
+        }
+
+        _next = Time.unscaledTime + 0.4f;
+        try
+        {
+            if (!ModHelper.ModDataFileExists(DebugChannel.ModId, "debug.on") || !ModHelper.ModDataFileExists(DebugChannel.ModId, "cmd.txt"))
+            {
+                return;
+            }
+
+            string raw = ModHelper.ReadModDataFileText(DebugChannel.ModId, "cmd.txt");
+            if (string.IsNullOrEmpty(raw))
+            {
+                return;
+            }
+
+            int nl = raw.IndexOf('\n');
+            string id = nl > 0 ? raw.Substring(0, nl).Trim() : raw.Trim();
+            if (id == _lastId)
+            {
+                return;
+            }
+
+            _lastId = id;
+            string command = nl > 0 ? raw.Substring(nl + 1).Trim() : "ping";
+            string result;
+            try
+            {
+                result = DebugChannel.Run(command, this);
+            }
+            catch (Exception e)
+            {
+                Exception inner = e;
+                while (inner.InnerException != null)
+                {
+                    inner = inner.InnerException;
+                }
+
+                result = "ERROR " + inner.GetType().Name + ": " + inner.Message + "\n" + inner.StackTrace;
+            }
+
+            ModHelper.WriteModDataFileText(DebugChannel.ModId, "out.txt", id + "\n" + result);
+        }
+        catch (Exception)
+        {
+        }
+    }
+}

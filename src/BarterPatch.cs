@@ -1,0 +1,287 @@
+using System;
+using System.Collections.Generic;
+
+// Customers who sell some things and buy others.
+//
+//  - The trade window only lists what a customer buys while they are in
+//    buying mode, so someone who opens by selling (blood for food and water)
+//    never shows what they want in return. The header now says it.
+//  - A wholesale seller who also wants something (Gus: "do you have alcohol
+//    or cigarettes?") knocks 3-8% more off the wholesale price (by their trait) for each item of
+//    that kind you sell them, up to 30% extra. The header says so up front.
+public static class Barter
+{
+    // Every seller sets their own terms: how much each wanted item is worth to
+    // them and how far they will go. Broke and desperate sellers bend more;
+    // well-off and sharp ones less.
+    private sealed class Terms
+    {
+        public int Step;
+        public int Cap;
+        public int Start;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, Terms> Deal =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, Terms>();
+
+    private static Terms TermsFor(StoreClient c)
+    {
+        Terms t;
+        if (Deal.TryGetValue(c, out t))
+        {
+            return t;
+        }
+
+        System.Random rng = ModRandom.New();
+        int step = 3 + rng.Next(6);      // 3-8% per item
+        int cap = step * (2 + rng.Next(3)); // two to four items' worth
+        Person p = People.Of(c);
+        if (p != null)
+        {
+            switch (p.Trait)
+            {
+                case "broke": step += 2; cap += 6; break;
+                case "flush": step = Math.Max(2, step - 2); cap = Math.Max(step, cap - 5); break;
+                case "sharp": cap = Math.Max(step, cap - 4); break;
+                case "loyal": if (p.GoodTrades >= 3) { cap += 5; } break;
+            }
+
+            if (p.Grudge)
+            {
+                step = Math.Max(2, step / 2);
+                cap = Math.Max(step, cap / 2);
+            }
+        }
+
+        t = new Terms { Step = step, Cap = Math.Min(30, cap), Start = c.wholesaleDiscount };
+        Deal.Add(c, t);
+        return t;
+    }
+
+
+    private static List<string> Wants(StoreClient c)
+    {
+        List<string> tags = new List<string>();
+        if (c == null || c.clientBuyingTagList == null)
+        {
+            return tags;
+        }
+
+        foreach (string t in c.clientBuyingTagList)
+        {
+            if (!string.IsNullOrEmpty(t))
+            {
+                tags.Add(t);
+            }
+        }
+
+        return tags;
+    }
+
+    private static string Label(string tag)
+    {
+        try
+        {
+            string name = TypeHelper.GetTypeDisplayName(tag == "ALL_TYPE_EXCEPT_CONTRABAND" ? "ALL_TYPE" : tag);
+            return string.IsNullOrEmpty(name) ? tag : name;
+        }
+        catch (Exception)
+        {
+            return tag;
+        }
+    }
+
+    private static bool Sells(StoreClient c)
+    {
+        return c.isOfferWholesale && c.wholesaleDiscount < 0;
+    }
+
+    private static string Capital(string s)
+    {
+        return string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
+    }
+
+    public static string Hint(StoreClient c)
+    {
+        if (c == null)
+        {
+            return null;
+        }
+
+        List<string> tags = Wants(c);
+        if (tags.Count == 0)
+        {
+            return null;
+        }
+
+        bool buyingNow = false;
+        try
+        {
+            buyingNow = c.IsClientBuying();
+        }
+        catch (Exception)
+        {
+        }
+
+        if (buyingNow && !Sells(c))
+        {
+            return null;
+        }
+
+        List<string> names = new List<string>();
+        foreach (string t in tags)
+        {
+            names.Add(Label(t));
+        }
+
+        string text = "Wants: " + string.Join(", ", names.ToArray());
+        if (Sells(c))
+        {
+            Terms t = TermsFor(c);
+            text += "  (+" + t.Step + "% off each, max " + t.Cap + "%)";
+        }
+
+        return text;
+    }
+
+    private static bool Matches(StoreClient c, GameItem item)
+    {
+        List<string> tags = Wants(c);
+        if (tags.Count == 0 || item == null)
+        {
+            return false;
+        }
+
+        if (tags.Contains("ALL_TYPE") || tags.Contains("ALL_TYPE_EXCEPT_CONTRABAND"))
+        {
+            return true;
+        }
+
+        List<string> types = item.GetGameItemType();
+        if (types == null)
+        {
+            return false;
+        }
+
+        foreach (string t in types)
+        {
+            if (tags.Contains(t))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Dialogue, object> Offered =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<Dialogue, object>();
+    private static readonly Random Rng = ModRandom.New();
+
+    // The seller says the deal out loud, right after their wholesale offer.
+    public static void OnAdmitted(StoreClient c)
+    {
+        if (c == null || c.mainDialogue == null || !Sells(c))
+        {
+            return;
+        }
+
+        List<string> tags = Wants(c);
+        if (tags.Count == 0)
+        {
+            return;
+        }
+
+        object seen;
+        if (Offered.TryGetValue(c.mainDialogue, out seen))
+        {
+            return;
+        }
+
+        Offered.Add(c.mainDialogue, new object());
+
+        List<string> names = new List<string>();
+        foreach (string t in tags)
+        {
+            names.Add(Label(t).ToLowerInvariant());
+        }
+
+        string what = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " or " + names[names.Count - 1];
+        Terms deal = TermsFor(c);
+        int StepPercent = deal.Step;
+        int MaxExtra = deal.Cap;
+        string[] offers =
+        {
+            "Got any " + what + "? Each one you bring me, I knock another " + StepPercent + "% off. Up to " + MaxExtra + "% more.",
+            "Tell you what: sell me some " + what + " and the discount gets better. " + StepPercent + "% per piece, " + MaxExtra + "% at most.",
+            "I'm short on " + what + ". Help me out and I'll sweeten the deal, " + StepPercent + "% a piece.",
+            "Trade me " + what + " and I'll go lower. Every piece is another " + StepPercent + "% off, up to " + MaxExtra + "%.",
+            "Here's the thing. I need " + what + ". You've got " + what + "? Then we both win: " + StepPercent + "% off for each, stops at " + MaxExtra + "%.",
+            "Price is the price. Unless you've got " + what + " back there. Then it drops " + StepPercent + "% a piece. Not past " + MaxExtra + "%, don't get greedy.",
+            "My people are short on " + what + ". Bring some to the counter and I'll take " + StepPercent + "% off per piece, as far as " + MaxExtra + "%.",
+            "I'd rather trade than haggle. " + Capital(what) + " for a better price: " + StepPercent + "% each, " + MaxExtra + "% tops.",
+            "Credits are fine. " + Capital(what) + " is better. Every one knocks " + StepPercent + "% off what I'm selling, up to " + MaxExtra + "%.",
+            "You want a discount? Everyone does. Give me " + what + " and you'll get one: " + StepPercent + "% for each piece, capped at " + MaxExtra + "%."
+        };
+
+        // Find the line where they offer the wholesale discount.
+        Dialogue at = c.mainDialogue;
+        Dialogue d = c.mainDialogue;
+        int guard = 0;
+        while (d != null && guard++ < 60)
+        {
+            if (d.choices != null && d.choices.Count > 0)
+            {
+                break;
+            }
+
+            if (!string.IsNullOrEmpty(d.plainText) && d.plainText.Contains("%"))
+            {
+                at = d;
+                break;
+            }
+
+            at = d;
+            if (d.nextDialogue == null)
+            {
+                break;
+            }
+
+            d = d.nextDialogue;
+        }
+
+        Dialogue line = new Dialogue();
+        line.SetText(c.displayName, offers[Rng.Next(offers.Length)]);
+        line.nextDialogue = at.nextDialogue;
+        at.nextDialogue = line;
+    }
+
+    public static void OnTrade(StoreClient c, bool playerSold, GameItem item)
+    {
+        if (c == null || !playerSold || !Sells(c) || !Matches(c, item))
+        {
+            return;
+        }
+
+        Terms t = TermsFor(c);
+        int floor = t.Start - t.Cap;
+        if (c.wholesaleDiscount <= floor)
+        {
+            return;
+        }
+
+        c.wholesaleDiscount = Math.Max(floor, c.wholesaleDiscount - t.Step);
+        Person p = People.Of(c);
+        string who = p != null ? p.Name : c.displayName;
+        Notice.Toast(who + " is pleased: wholesale discount now " + Math.Abs(c.wholesaleDiscount) + "%.");
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
+public static class BarterTradePatch
+{
+    public static void Postfix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem)
+    {
+        ModSafety.Try("BarterTradePatch.Postfix", () => Barter.OnTrade(storeClient, isPlayerSold, gameItem));
+    }
+}

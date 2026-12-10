@@ -1,0 +1,626 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+
+// Fakes are a market, not a dead end.
+//
+// Vanilla: nearly every buyer spots a counterfeit (or an expired / bad item),
+// calls you out and costs you 4 reputation. So buying a fake was always a loss.
+//
+// Now, who notices depends on the person:
+//   Sharp-eyed  notices 90% of the time
+//   Trusting     5%
+//   everyone else 35%
+// Black market buyers, and broke customers, often want a fake on purpose: they
+// spot it, shrug, and pay the knock-off price with no reputation loss.
+// A fake that goes unnoticed can still be found out later (see Aftermath).
+
+public static class Fakes
+{
+    private static readonly Random Rng = ModRandom.New();
+    private static readonly ConditionalWeakTable<StoreClient, Dictionary<ItemFeature, bool>> Rolls = new ConditionalWeakTable<StoreClient, Dictionary<ItemFeature, bool>>();
+
+    public static int NoticeChance(StoreClient c)
+    {
+        Person p = People.Of(c);
+        if (p == null)
+        {
+            return 100;
+        }
+
+        switch (p.Trait)
+        {
+            case "sharp": return 90;
+            case "gullible": return 5;
+            default: return 35;
+        }
+    }
+
+    public static bool Notices(StoreClient c, ItemFeature feature)
+    {
+        Dictionary<ItemFeature, bool> seen = Rolls.GetValue(c, k => new Dictionary<ItemFeature, bool>());
+        bool result;
+        if (!seen.TryGetValue(feature, out result))
+        {
+            result = Rng.Next(100) < NoticeChance(c);
+            seen[feature] = result;
+        }
+
+        return result;
+    }
+
+    public static bool KnowingBuyer(StoreClient c)
+    {
+        if (c == null || c.isAug)
+        {
+            return false;
+        }
+
+        if (c.clientFaction == "FACTION_BLACK_MARKET")
+        {
+            return true;
+        }
+
+        Person p = People.Of(c);
+        return p != null && p.Trait == "broke";
+    }
+
+    private static readonly string[] Shrugs =
+    {
+        "Knock-off. Course it is. I'll pay knock-off prices, then.",
+        "Fake? Don't care. Nobody I sell to will check.",
+        "It's a copy. Good copy, though. Price it like one.",
+        "I know what this is. That's why I'm here."
+    };
+
+    // Returns true when the buyer took the fake knowingly (and the game's
+    // call-out should be skipped).
+    public static bool TryShrug(StoreClient c, GameItem item)
+    {
+        if (!KnowingBuyer(c) || item == null || item.itemFeatures == null)
+        {
+            return false;
+        }
+
+        bool any = false;
+        foreach (ItemFeature feature in item.itemFeatures)
+        {
+            if (c.CanClientExposeThisFeature(feature))
+            {
+                feature.ExposeFeature(true, true);
+                any = true;
+            }
+        }
+
+        if (!any)
+        {
+            return false;
+        }
+
+        FakeTrade.AddStreetDemand(item);
+        Person p = People.Of(c);
+        string who = p != null ? p.Name : c.displayName;
+        Notice.Toast(who + ": \"" + Shrugs[Rng.Next(Shrugs.Length)] + "\"");
+        return true;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClient), "CanClientExposeThisFeature")]
+public static class FakesNoticePatch
+{
+    public static void Postfix(StoreClient __instance, ItemFeature itemFeature, ref bool __result)
+    {
+        if (!__result || itemFeature == null || !itemFeature.useCondition)
+        {
+            return;
+        }
+
+        bool keep = true;
+        ModSafety.Try("FakesNoticePatch.Postfix", () =>
+        {
+            if (!Fakes.KnowingBuyer(__instance))
+            {
+                keep = Fakes.Notices(__instance, itemFeature);
+            }
+        });
+        __result = keep;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClient), "ClientExposeFeature")]
+public static class FakesShrugPatch
+{
+    public static bool Prefix(StoreClient __instance, GameItem gameItem)
+    {
+        return ModSafety.TryGet("FakesShrugPatch.Prefix", () => !Fakes.TryShrug(__instance, gameItem), true);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Buying fakes (2026-12-10 rework).
+//
+// Vanilla: a quarter of stamp sellers' stamps (and some cigarettes and
+// injectors) are fakes priced as genuine. Only the magnifier mini-game catches
+// them, and once you paid, nothing ever happens to the seller. Now:
+//   * The seller of every item is remembered on the item (saved with it).
+//   * Sellers who trust you (or are loyal) tell you up front when something is
+//     a knock-off. Strangers sometimes give a nervous tell.
+//   * When a fake you bought is found out (inspection, the Commissary, a
+//     customer calling it out) the seller owes you the difference.
+//   * Next visit they either pay it back or deny it. Deny it and a report is
+//     a correct report: Security recovers the money and holds them.
+//   * Black market and broke buyers pay a street price for known fakes, so
+//     spotting one and buying it cheap is a real deal, not a dead end.
+// ---------------------------------------------------------------------------
+public static class FakeTrade
+{
+    public const string SellerTag = "MC_FAKE_SELLER";
+    public const string PaidTag = "MC_FAKE_PAID";
+    public const string FoundTag = "MC_FAKE_FOUND";
+
+    private static readonly Random Rng = ModRandom.New();
+    private static readonly HashSet<string> Bad = new HashSet<string>
+    {
+        "counterfeitStamp", "counterfeitCigarette", "counterfeitInjector", "expiredInjector", "unusableInjector"
+    };
+
+    private static readonly ConditionalWeakTable<StoreClient, object> Told = new ConditionalWeakTable<StoreClient, object>();
+    private static readonly ConditionalWeakTable<StoreClient, object> Settled = new ConditionalWeakTable<StoreClient, object>();
+
+    private static readonly string[] Honest =
+    {
+        "That one's a knock-off, by the way. Priced it like one.",
+        "Won't lie to you: that one's a copy.",
+        "Heads up, that one isn't real. You've been straight with me."
+    };
+
+    private static readonly string[] Nervous =
+    {
+        "No need to look at it too close. It's good.",
+        "Got it off a friend. Totally legit.",
+        "You buying or inspecting? I haven't got all day."
+    };
+
+    public static ItemFeature HiddenBad(GameItem item)
+    {
+        if (item == null || item.itemFeatures == null)
+        {
+            return null;
+        }
+
+        foreach (ItemFeature f in item.itemFeatures)
+        {
+            if (f != null && f.useCondition && !f.IsExposed() && f.realCondition != null && Bad.Contains(f.realCondition.identifier ?? ""))
+            {
+                return f;
+            }
+        }
+
+        return null;
+    }
+
+    public static bool IsKnownFake(GameItem item)
+    {
+        if (item == null || item.itemFeatures == null)
+        {
+            return false;
+        }
+
+        foreach (ItemFeature f in item.itemFeatures)
+        {
+            if (f != null && f.useCondition && f.IsExposed() && f.realCondition != null && Bad.Contains(f.realCondition.identifier ?? "") && f.realCondition.identifier != "unusableInjector")
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // A seller puts an item on the counter.
+    public static void OnOffered(GameItem item, bool owned)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (owned || item == null || store == null || store.currentClientInstance == null)
+        {
+            return;
+        }
+
+        StoreClient c = store.currentClientInstance.GetClientBlueprint();
+        Person p = People.Of(c);
+        if (p != null)
+        {
+            item.ModifyTag(SellerTag, s => s.Enable().SetString(p.Id), false);
+        }
+
+        ItemFeature bad = HiddenBad(item);
+        if (bad == null || c == null)
+        {
+            return;
+        }
+
+        object seen;
+        bool trusted = p != null && (p.GoodTrades >= 4 || (p.Trait == "loyal" && p.GoodTrades >= 2));
+        string who = p != null ? p.Name : c.displayName;
+        if (trusted)
+        {
+            bad.ExposeFeature(true);
+            if (!Told.TryGetValue(c, out seen))
+            {
+                Told.Add(c, new object());
+                Notice.Toast(who + ": \"" + Honest[Rng.Next(Honest.Length)] + "\"");
+            }
+
+            return;
+        }
+
+        // A first-time cheat gets nervous; someone who has cheated you before is practised.
+        if (!Told.TryGetValue(c, out seen) && (p == null || p.FakeCount == 0) && Rng.Next(100) < 40)
+        {
+            Told.Add(c, new object());
+            Notice.Toast(who + ": \"" + Nervous[Rng.Next(Nervous.Length)] + "\"");
+        }
+    }
+
+    // The player bought something: remember what was paid for it.
+    public static void OnBought(GameItem item, int paid)
+    {
+        if (item == null || paid <= 0 || !item.IsTag(SellerTag))
+        {
+            return;
+        }
+
+        item.ModifyTag(PaidTag, s => s.Enable().SetInt(paid), false);
+    }
+
+    // A feature was just exposed: if it shows a fake the player paid full price for, the seller owes the difference.
+    public static void OnExposed(ItemFeature f)
+    {
+        if (f == null || !f.useCondition || !f.IsExposed() || f.realCondition == null || !Bad.Contains(f.realCondition.identifier ?? ""))
+        {
+            return;
+        }
+
+        GameItem item = f.GetParentItem();
+        if (item == null || item.IsTag(FoundTag) || !item.IsTag(PaidTag) || !item.IsTag(SellerTag) || !GeneralHelper.IsItemOwned(item))
+        {
+            return;
+        }
+
+        item.EnableTag(FoundTag, false);
+        int paid = item.GetTagReadonly(PaidTag).GetInt();
+        int worth = (int)Math.Max(0L, item.unitValue);
+        int owed = paid - worth;
+        Person p;
+        if (owed <= 0 || !People.State.All.TryGetValue(item.GetTagReadonly(SellerTag).GetString() ?? "", out p))
+        {
+            return;
+        }
+
+        p.FakeDebt += owed;
+        p.FakeCount++;
+        p.FakeDenied = false;
+        p.FakeWhat = item.GetDisplayName();
+        if (p.FakeDueDay < 0)
+        {
+            p.FakeDueDay = People.Today() + 1 + Rng.Next(3);
+        }
+
+        p.GoodTrades = Math.Max(0, p.GoodTrades - 3);
+        p.TrustXp = 0;
+        Notice.Post(p.Name + " sold you a fake and owes you " + owed + "₵.",
+            p.Name + " sold you " + p.FakeWhat + " for " + paid + "₵. It's worth " + worth + "₵. " + Pron.Fill(p, "Trust in {them} drops. {They}'ll be back within a few days to pay back the ") + p.FakeDebt + Pron.Fill(p, "₵, or deny it, and then you can turn {them} in."),
+            Notice.Bad);
+    }
+
+    // The seller is back at the counter with a debt.
+    public static void OnSpeaks(StoreClient c)
+    {
+        Person p = People.Of(c);
+        object done;
+        if (p == null || p.FakeDebt <= 0 || p.FakeDenied || Settled.TryGetValue(c, out done))
+        {
+            return;
+        }
+
+        Settled.Add(c, new object());
+        p.FakeDueDay = -1;
+        int chance = 55;
+        if (p.Trait == "loyal") chance = 90;
+        else if (p.Trait == "broke") chance = 35;
+        else if (p.Faction == "FACTION_BLACK_MARKET") chance = 30;
+        if (p.Shot > 0 || p.Grudge) chance -= 25;
+
+        if (Rng.Next(100) < chance)
+        {
+            int pay = p.Trait == "broke" ? Math.Max(1, p.FakeDebt / 2) : p.FakeDebt;
+            PlayerStore.Instance.playerCash += pay;
+            Notice.Post(p.Name + " pays you back " + pay + "₵.",
+                p.Name + " slid " + pay + "₵ across the counter for " + (p.FakeWhat ?? "the fake") + ": \"" + (pay < p.FakeDebt ? "It's all I've got. We're square, yeah?" : "Didn't know it was bad. We're square.") + "\"",
+                Notice.Good);
+            p.FakeDebt = 0;
+            p.GoodTrades += 1;
+            return;
+        }
+
+        p.FakeDenied = true;
+        Notice.Post(p.Name + Pron.Fill(p, " denies selling you a fake. You can report {them}."),
+            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ": \"Never sold you nothing.\" " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + p.FakeDebt + "₵ back.",
+            Notice.Bad);
+    }
+
+    private static bool CanReturn(Person p)
+    {
+        return p != null && p.FakeDebt > 0 && p.FakeDueDay >= 0 && p.Fate == People.Alive && p.AugDay < 0
+            && !string.IsNullOrEmpty(p.Archetype) && !string.IsNullOrEmpty(p.Sprite) && StoreClientListDict.storeClientDict.ContainsKey(p.Archetype);
+    }
+
+    // Each morning: a debtor who keeps not turning up (you closed early, sent
+    // them off, or the line was too long) is avoiding you, which counts as a denial.
+    public static void OnDayStart()
+    {
+        int today = People.Today();
+        foreach (Person p in People.State.All.Values)
+        {
+            // Debts found before returns existed get a visit too.
+            if (p.FakeDebt > 0 && p.FakeDueDay < 0 && !p.FakeDenied)
+            {
+                p.FakeDueDay = today;
+            }
+
+            if (!CanReturn(p) || p.FakeDenied || today - p.FakeDueDay < 3)
+            {
+                continue;
+            }
+
+            p.FakeDenied = true;
+            Notice.Log(p.Name + Pron.Fill(p, " has been avoiding your shop since you found the fake. If {they} show{s} up again, you can report {them} for fraud and get your ") + p.FakeDebt + "₵ back.", Notice.Bad);
+        }
+    }
+
+    // When the day's line is drawn, anyone due back about a fake joins it as themselves.
+    public static void OnGenerate()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.storeClientManager == null)
+        {
+            return;
+        }
+
+        int today = People.Today();
+        foreach (Person p in People.State.All.Values.ToList())
+        {
+            if (p.FakeDebt > 0 && p.FakeDueDay < 0 && !p.FakeDenied)
+            {
+                p.FakeDueDay = today;
+            }
+
+            int due = CanReturn(p) ? p.FakeDueDay : Tab.CanReturn(p) ? p.TabDueDay : -1;
+            if (due < 0 || due > today)
+            {
+                continue;
+            }
+
+            bool already = store.storeClientManager.clientStack.Any(q => q != null && q.identifier == p.Archetype && q.spriteName == p.Sprite);
+            if (already)
+            {
+                continue;
+            }
+
+            Bring(p, false);
+        }
+    }
+
+    // Send one known person into the line as themselves (their own job and face).
+    public static StoreClient Bring(Person p, bool next)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (p == null || store == null || string.IsNullOrEmpty(p.Archetype) || !StoreClientListDict.storeClientDict.ContainsKey(p.Archetype))
+        {
+            return null;
+        }
+
+        StoreClient c = StoreClientListDict.CreateStoreClient(p.Archetype);
+        if (c == null || c.identifier != p.Archetype)
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrEmpty(p.Sprite))
+        {
+            c.spriteName = p.Sprite;
+        }
+
+        People.Pin(c, p);
+        if (next)
+        {
+            store.storeClientManager.AddNextClient(c);
+        }
+        else
+        {
+            store.storeClientManager.AddClient(c);
+        }
+
+        return c;
+    }
+
+    public static bool Reportable(Person p)
+    {
+        return p != null && p.FakeDebt > 0 && p.FakeDenied;
+    }
+
+    // Report of a denying fraudster went through (Security already paid its usual reward).
+    public static Person LastFraud;
+
+    public static void OnFraudReported(Person p)
+    {
+        LastFraud = p;
+        int debt = p.FakeDebt;
+        PlayerStore.Instance.playerCash += debt;
+        p.FakeDebt = 0;
+        p.FakeDenied = false;
+        Rep.Mod(StoreClient.FACTION_SECURITY, 1);
+        News.Add("Fraud arrest on the Lower Levels", People.Describe(p) + " was detained for selling forged goods after a shopkeeper pressed charges.", 2);
+        Notice.Log("Security recovered the " + debt + "₵ " + p.Name + " owed you for " + (p.FakeWhat ?? "the fake") + ".", Notice.Good);
+    }
+
+    public static string Status(Person p)
+    {
+        if (p == null || p.FakeCount == 0)
+        {
+            return null;
+        }
+
+        if (p.FakeDebt > 0)
+        {
+            return "Owes you " + p.FakeDebt + "₵ for a fake" + (p.FakeDenied ? " · Reportable" : "");
+        }
+
+        return "Sold you a fake before";
+    }
+
+    // Street price a knowing buyer pays for a fake that's out in the open.
+    public static int StreetPrice(GameItem item)
+    {
+        foreach (ItemFeature f in item.itemFeatures)
+        {
+            if (f == null || !f.useCondition || f.realCondition == null)
+            {
+                continue;
+            }
+
+            switch (f.realCondition.identifier)
+            {
+                case "counterfeitStamp":
+                    return (int)(0.4 * item.GetTagReadonly("STAMP_AMOUNT").GetInt());
+                case "counterfeitCigarette":
+                    return 80;
+                case "counterfeitInjector":
+                    return 100;
+                case "expiredInjector":
+                    return 110;
+            }
+        }
+
+        return 0;
+    }
+
+    public static void AddStreetDemand(GameItem item)
+    {
+        if (item == null || item.FindItemFeatureByID("mcStreetDemand") != null)
+        {
+            return;
+        }
+
+        int street = StreetPrice(item);
+        long now = item.GetNegociatedValue();
+        if (street <= 0 || now <= 0 || street <= now)
+        {
+            return;
+        }
+
+        int pct = (int)Math.Round((street / (double)now - 1.0) * 100.0);
+        ItemFeature f = new ItemFeature(ItemFeature.FeatureType.TemporaryBuying);
+        f.identifier = "mcStreetDemand";
+        f.category = "mcStreetDemand";
+        f.valueStage = ItemFeature.ValueStage.Market;
+        f.SetPublicDisplay("Street demand for knock-offs");
+        f.SetActualDisplay("Street demand for knock-offs");
+        f.isFeatureMatch = true;
+        f.SetPreExposedValueMod(pct);
+        item.AddItemFeature(f);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "TryAddDirectSellingItemToTable", new Type[] { typeof(GameItem), typeof(bool), typeof(bool), typeof(bool), typeof(int) })]
+public static class FakeOfferedPatch
+{
+    public static void Postfix(GameItem gameItem, bool isOwend, bool __result)
+    {
+        if (__result)
+        {
+            ModSafety.Try("FakeOfferedPatch.Postfix", () => FakeTrade.OnOffered(gameItem, isOwend));
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
+public static class FakeBoughtPatch
+{
+    public static void Postfix(bool isPlayerSold, GameItem gameItem, int originalValue)
+    {
+        if (!isPlayerSold)
+        {
+            ModSafety.Try("FakeBoughtPatch.Postfix", () => FakeTrade.OnBought(gameItem, originalValue));
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
+public static class FakeReturnGeneratePatch
+{
+    public static void Postfix()
+    {
+        ModSafety.Try("FakeReturnGeneratePatch.Postfix", FakeTrade.OnGenerate);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class FakeReturnDayPatch
+{
+    public static void Postfix()
+    {
+        ModSafety.Try("FakeReturnDayPatch.Postfix", FakeTrade.OnDayStart);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(ItemFeature), "SetExposed")]
+public static class FakeExposedPatch
+{
+    public static void Postfix(ItemFeature __instance, bool value)
+    {
+        if (value)
+        {
+            ModSafety.Try("FakeExposedPatch.Postfix", () => FakeTrade.OnExposed(__instance));
+        }
+    }
+}
+
+// A knowing buyer (black market, broke) looking at a fake that's already out in the open pays street price.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "AddedItemToClientArea")]
+public static class FakeStreetPricePatch
+{
+    public static void Postfix(GameItem gameItem)
+    {
+        ModSafety.Try("FakeStreetPricePatch.Postfix", () =>
+        {
+            PlayerStore s = PlayerStore.Instance;
+            StoreClient c = s != null && s.currentClientInstance != null ? s.currentClientInstance.GetClientBlueprint() : null;
+            if (c != null && Fakes.KnowingBuyer(c) && GeneralHelper.IsItemOwned(gameItem) && FakeTrade.IsKnownFake(gameItem))
+            {
+                FakeTrade.AddStreetDemand(gameItem);
+            }
+        });
+    }
+}
+
+// A customer reaches the counter. Many sellers say nothing at all, so the
+// debt talk (and the food seller count) can't wait for a line of dialogue.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "GetNextClient")]
+public static class CounterArrivalPatch
+{
+    public static void Postfix(PlayerStore __instance)
+    {
+        ModSafety.Try("CounterArrivalPatch.Postfix", () =>
+        {
+            StoreClient c = __instance.currentClientInstance != null ? __instance.currentClientInstance.GetClientBlueprint() : null;
+            if (c != null)
+            {
+                FakeTrade.OnSpeaks(c);
+                Tab.OnArrive(c, People.Of(c));
+                FoodSupply.OnAtCounter(c);
+            }
+        });
+    }
+}

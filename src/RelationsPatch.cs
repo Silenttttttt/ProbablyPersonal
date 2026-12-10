@@ -1,0 +1,571 @@
+using System;
+using System.Collections.Generic;
+
+// Relations: the people in the registry know each other.
+//
+// Every named walk-in can be tied to others already on the station: family,
+// a partner, a friend, someone they work with, a rival, or a debt. Named
+// faction figures collect followers the same way. What happens to one person
+// travels along those ties:
+//
+//   kill or arrest someone  -> family, partner, friends and crew hold it
+//                              against you; some come to settle it in person
+//                           -> their rivals, and people who owed them money,
+//                              think better of you
+//   become someone's trusted regular -> the people close to them warm to you
+//
+// One hop only. Chains still form on their own: shoot the brother who came
+// for his sister and his own friends are next.
+
+public sealed class Link
+{
+    public string To;
+    public string Kind;
+}
+
+public static class Kin
+{
+    private static readonly Random Rng = ModRandom.New();
+
+    private static List<Link> LinksOf(Person p)
+    {
+        return p.Links ?? (p.Links = new List<Link>());
+    }
+
+    private static string Phrase(string kind)
+    {
+        switch (kind)
+        {
+            case "family": return "family of";
+            case "partner": return "partner of";
+            case "friend": return "friend of";
+            case "crew": return "works with";
+            case "follows": return "follows";
+            case "leads": return "looks after";
+            case "rival": return "rival of";
+            case "owes": return "owes money to";
+            case "owed": return "is owed money by";
+            case "ex": return "ex-partner of";
+            default: return "knows";
+        }
+    }
+
+    private static string Inverse(string kind)
+    {
+        switch (kind)
+        {
+            case "owes": return "owed";
+            case "owed": return "owes";
+            case "follows": return "leads";
+            case "leads": return "follows";
+            default: return kind;
+        }
+    }
+
+    private static bool IsClose(string kind)
+    {
+        return kind == "family" || kind == "partner" || kind == "friend" || kind == "crew" || kind == "follows" || kind == "leads";
+    }
+
+    private static void Connect(Person a, Person b, string kind)
+    {
+        foreach (Link existing in LinksOf(a))
+        {
+            if (existing.To == b.Id)
+            {
+                return;
+            }
+        }
+
+        LinksOf(a).Add(new Link { To = b.Id, Kind = kind });
+        LinksOf(b).Add(new Link { To = a.Id, Kind = Inverse(kind) });
+    }
+
+    private static string LastName(string name)
+    {
+        int space = name.LastIndexOf(' ');
+        return space > 0 ? name.Substring(space + 1) : name;
+    }
+
+    // A new face arrives on the station already tied to people who are here.
+    public static void OnCreated(Person p)
+    {
+        if (TryBecomeMentioned(p))
+        {
+            return;
+        }
+
+        MaybeMention(p);
+        List<Person> sameFaction = new List<Person>();
+        List<Person> others = new List<Person>();
+        List<Person> figures = new List<Person>();
+
+        foreach (Person q in People.State.All.Values)
+        {
+            if (q.Id == p.Id || q.Fate == People.Dead || q.OffScreen || LinksOf(q).Count >= 4)
+            {
+                continue;
+            }
+
+            if (q.Unique)
+            {
+                if (q.Faction == p.Faction && !string.IsNullOrEmpty(q.Faction) && q.Name != q.Role)
+                {
+                    figures.Add(q);
+                }
+
+                continue;
+            }
+
+            if (q.Faction == p.Faction)
+            {
+                sameFaction.Add(q);
+            }
+            else
+            {
+                others.Add(q);
+            }
+        }
+
+        if (sameFaction.Count > 0 && Rng.Next(100) < 35)
+        {
+            Person q = sameFaction[Rng.Next(sameFaction.Count)];
+            int roll = Rng.Next(100);
+            if (roll < 25)
+            {
+                int space = p.Name.LastIndexOf(' ');
+                if (space > 0)
+                {
+                    p.Name = p.Name.Substring(0, space + 1) + LastName(q.Name);
+                }
+
+                Connect(p, q, "family");
+            }
+            else if (roll < 40)
+            {
+                Connect(p, q, "partner");
+            }
+            else if (roll < 65)
+            {
+                Connect(p, q, "friend");
+            }
+            else if (roll < 85)
+            {
+                Connect(p, q, "crew");
+            }
+            else
+            {
+                Connect(p, q, "rival");
+            }
+        }
+
+        if (others.Count > 0 && Rng.Next(100) < 15)
+        {
+            Person q = others[Rng.Next(others.Count)];
+            int roll = Rng.Next(100);
+            Connect(p, q, roll < 40 ? "rival" : (roll < 70 ? "owes" : (roll < 85 ? "owed" : "friend")));
+        }
+
+        if (figures.Count > 0 && Rng.Next(100) < 20)
+        {
+            Connect(p, figures[Rng.Next(figures.Count)], "follows");
+        }
+    }
+
+    // ----- people you have not met yet -----------------------------------
+
+    private static int _seq;
+
+    // Most people arrive with someone in their life you have never seen: a
+    // sister, an ex, a crewmate, someone they owe. Those people exist in the
+    // registry off-screen and may walk in one day as themselves.
+    private static void MaybeMention(Person p)
+    {
+        if (Rng.Next(100) >= 50)
+        {
+            return;
+        }
+
+        int off = 0;
+        foreach (Person q in People.State.All.Values)
+        {
+            if (q.OffScreen)
+            {
+                off++;
+            }
+        }
+
+        if (off >= 160)
+        {
+            return;
+        }
+
+        int roll = Rng.Next(100);
+        string kind = roll < 30 ? "family" : roll < 45 ? "partner" : roll < 55 ? "ex" : roll < 70 ? "friend" : roll < 82 ? "crew" : roll < 92 ? "rival" : "owes";
+        string surname = kind == "family" ? LastName(p.Name) : null;
+        Person m = new Person
+        {
+            Id = "o:" + People.Today() + ":" + (++_seq) + ":" + Rng.Next(100000),
+            Name = People.RandomName(Rng.Next(2) == 0, surname),
+            Role = "",
+            Faction = kind == "rival" || kind == "owes" ? null : p.Faction,
+            OffScreen = true
+        };
+        People.State.All[m.Id] = m;
+        Connect(p, m, kind);
+    }
+
+    // A new walk-in sometimes turns out to be someone already mentioned: the
+    // brother of the man you shot, the partner of your regular.
+    private static bool TryBecomeMentioned(Person p)
+    {
+        if (Rng.Next(100) >= 30)
+        {
+            return false;
+        }
+
+        List<Person> pool = new List<Person>();
+        foreach (Person q in People.State.All.Values)
+        {
+            if (q.OffScreen && q.Fate == People.Alive && (q.Faction == null || q.Faction == p.Faction) && LinksOf(q).Count > 0)
+            {
+                pool.Add(q);
+            }
+        }
+
+        if (pool.Count == 0)
+        {
+            return false;
+        }
+
+        Person m = pool[Rng.Next(pool.Count)];
+        string first = p.Name.IndexOf(' ') > 0 ? p.Name.Substring(0, p.Name.IndexOf(' ')) : p.Name;
+        p.Name = first + " " + LastName(m.Name);
+        foreach (Link link in LinksOf(m))
+        {
+            Person other;
+            if (!People.State.All.TryGetValue(link.To, out other))
+            {
+                continue;
+            }
+
+            foreach (Link back in LinksOf(other))
+            {
+                if (back.To == m.Id)
+                {
+                    back.To = p.Id;
+                }
+            }
+
+            LinksOf(p).Add(new Link { To = other.Id, Kind = link.Kind });
+        }
+
+        if (!string.IsNullOrEmpty(m.BloodFor))
+        {
+            p.BloodFor = m.BloodFor;
+        }
+
+        if (!string.IsNullOrEmpty(m.FavorFor))
+        {
+            p.FavorFor = m.FavorFor;
+        }
+
+        p.Grudge = p.Grudge || m.Grudge;
+        People.State.All.Remove(m.Id);
+        return true;
+    }
+
+    // ----- lives go on without you ---------------------------------------
+
+    // Each morning, maybe one thing changes between people you know of.
+    public static void Drift()
+    {
+        if (Rng.Next(100) >= 35)
+        {
+            return;
+        }
+
+        List<Person> met = new List<Person>();
+        foreach (Person q in People.State.All.Values)
+        {
+            if (!q.OffScreen && q.Fate == People.Alive && q.Visits > 0)
+            {
+                met.Add(q);
+            }
+        }
+
+        if (met.Count == 0)
+        {
+            return;
+        }
+
+        Person a = met[Rng.Next(met.Count)];
+        List<Link> links = LinksOf(a);
+
+        // Two people you know who have nothing to do with each other may meet.
+        if (links.Count == 0 || Rng.Next(100) < 30)
+        {
+            Person b = met[Rng.Next(met.Count)];
+            if (b.Id == a.Id || LinksOf(b).Count >= 5)
+            {
+                return;
+            }
+
+            foreach (Link l in links)
+            {
+                if (l.To == b.Id)
+                {
+                    return;
+                }
+            }
+
+            int r = Rng.Next(100);
+            string kind = a.Faction == b.Faction ? (r < 40 ? "partner" : r < 75 ? "friend" : "rival") : (r < 50 ? "rival" : r < 80 ? "owes" : "friend");
+            Connect(a, b, kind);
+            Notice.Log("Corridor talk: " + a.Name + " " + (kind == "partner" ? "and " + b.Name + " are seeing each other." : kind == "friend" ? "and " + b.Name + " have become friends." : kind == "owes" ? "borrowed money from " + b.Name + "." : "and " + b.Name + " can't stand each other."), Notice.Neutral);
+            return;
+        }
+
+        Link link = links[Rng.Next(links.Count)];
+        Person o;
+        if (!People.State.All.TryGetValue(link.To, out o) || o.Fate != People.Alive)
+        {
+            return;
+        }
+
+        string next = null;
+        string line = null;
+        switch (link.Kind)
+        {
+            case "partner":
+                if (Rng.Next(100) < 50) { next = "ex"; line = a.Name + " and " + o.Name + " split up."; }
+                break;
+            case "friend":
+                if (Rng.Next(100) < 40) { next = "rival"; line = a.Name + " and " + o.Name + " had a falling-out."; }
+                break;
+            case "rival":
+                if (Rng.Next(100) < 35) { next = "friend"; line = a.Name + " and " + o.Name + " buried the hatchet."; }
+                break;
+            case "ex":
+                if (Rng.Next(100) < 20) { next = "partner"; line = a.Name + " and " + o.Name + " are back together."; }
+                break;
+            case "owes":
+            case "owed":
+                if (Rng.Next(100) < 50) { next = ""; line = a.Name + " and " + o.Name + " settled their debt."; }
+                break;
+        }
+
+        if (next == null)
+        {
+            return;
+        }
+
+        links.Remove(link);
+        LinksOf(o).RemoveAll(l => l.To == a.Id);
+        if (next.Length > 0)
+        {
+            Connect(a, o, next);
+        }
+
+        Notice.Log("Corridor talk: " + line, Notice.Neutral);
+    }
+
+    // What happened to p reaches everyone tied to them.
+    public static void OnFate(Person p, string what)
+    {
+        if (p == null)
+        {
+            return;
+        }
+
+        bool killed = what == "killed";
+        foreach (Link link in LinksOf(p))
+        {
+            Person q;
+            if (!People.State.All.TryGetValue(link.To, out q) || q.Fate == People.Dead)
+            {
+                continue;
+            }
+
+            // link.Kind reads "p <kind> q"; from q's side it is the inverse.
+            string theirs = Inverse(link.Kind);
+            string tie = q.Name + " (" + Phrase(theirs) + " " + p.Name + ")";
+
+            if (IsClose(link.Kind))
+            {
+                bool distant = link.Kind == "friend" || link.Kind == "crew" || link.Kind == "follows" || link.Kind == "leads";
+                if (!killed && distant && Rng.Next(100) < 50)
+                {
+                    continue;
+                }
+
+                q.Grudge = true;
+                if (killed)
+                {
+                    q.BloodFor = p.Name;
+                    q.Settled = false;
+                    Notice.Log(tie + Pron.Fill(p, " knows who killed {them}. Expect a visit."), Notice.Bad);
+                }
+                else if (what == "died")
+                {
+                    Notice.Log(tie + Pron.Fill(p, " knows what {they} bought from you,") + " and will deal with you coldly from now on.", Notice.Bad);
+                }
+                else
+                {
+                    Notice.Log(tie + Pron.Fill(p, " heard you had {them} arrested,") + " and will deal with you coldly from now on.", Notice.Bad);
+                }
+            }
+            else if ((link.Kind == "rival" || link.Kind == "owed") && what != "died")
+            {
+                // q was p's rival, or q owed p money: either way q is better off.
+                q.GoodTrades += 4;
+                q.FavorFor = p.Name;
+                Notice.Log(tie + Pron.Fill(p, " is better off with {them} gone,") + " and knows who to thank.", Notice.Good);
+            }
+            else if (link.Kind == "owes" && killed)
+            {
+                // p owed q money that will now never be paid.
+                q.Grudge = true;
+                Notice.Log(tie + " will never see that money now, and blames you.", Notice.Bad);
+            }
+        }
+    }
+
+    // Becoming someone's trusted regular is noticed by the people close to them.
+    public static void OnTrusted(Person p)
+    {
+        foreach (Link link in LinksOf(p))
+        {
+            Person q;
+            if (IsClose(link.Kind) && People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive && !q.Grudge)
+            {
+                q.GoodTrades += 2;
+            }
+        }
+
+        if (LinksOf(p).Count > 0)
+        {
+            Notice.Log(p.Name + Pron.Fill(p, " trusts you now and says so to the people close to {them}."), Notice.Good);
+        }
+    }
+
+    // A gift to someone in need reaches their family and friends.
+    public static void OnGift(Person p)
+    {
+        List<string> names = new List<string>();
+        foreach (Link link in LinksOf(p))
+        {
+            Person q;
+            if (IsClose(link.Kind) && People.State.All.TryGetValue(link.To, out q) && q.Fate != People.Dead)
+            {
+                q.GoodTrades += 3;
+                q.Grudge = false;
+                names.Add(q.Name);
+            }
+        }
+
+        if (names.Count > 0)
+        {
+            Notice.Log(string.Join(", ", names.ToArray()) + " heard what you did for " + p.Name + ", and think better of you for it.", Notice.Good);
+        }
+    }
+
+    // Called when a roster person is about to be queued. Returns false when
+    // they came to settle a death instead of to trade.
+    public static bool Arrival(Person p)
+    {
+        if (string.IsNullOrEmpty(p.BloodFor) || p.Settled)
+        {
+            return true;
+        }
+
+        p.Settled = true;
+        PlayerStore store = PlayerStore.Instance;
+        if (store != null && Rng.Next(100) < 35)
+        {
+            int cost = 60 + Rng.Next(100);
+            store.ModCash(-cost, true);
+            Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
+                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + cost + " credits of damage. " + Pron.Fill(p, "{They} consider it settled; {they} will still not trade kindly.").Replace("She consider", "She considers").Replace("He consider", "He considers"),
+                Notice.Bad);
+            News.Add("Scene at corridor shop", "A relative of " + p.BloodFor + ", who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.", 2);
+            return false;
+        }
+
+        Notice.Post(p.Name + " is here. You killed " + p.BloodFor + ".",
+            p.Name + " came into the store for the first time since you killed " + p.BloodFor + ". " + Pron.Fill(p, "{They} chose to do business, on {their} terms."),
+            Notice.Bad);
+        return true;
+    }
+
+    // Short line for the walk-in banner.
+    public static string Summary(Person p)
+    {
+        List<string> parts = new List<string>();
+        foreach (Link link in LinksOf(p))
+        {
+            Person q;
+            if (parts.Count >= 2 || !People.State.All.TryGetValue(link.To, out q))
+            {
+                continue;
+            }
+
+            string state = q.Fate == People.Dead ? " (dead)" : (q.Fate == People.Jailed ? " (in holding)" : "");
+            parts.Add(Phrase(link.Kind) + " " + q.Name + state);
+        }
+
+        if (!string.IsNullOrEmpty(p.FavorFor))
+        {
+            parts.Add("glad " + p.FavorFor + " is gone");
+        }
+
+        return parts.Count == 0 ? "" : " " + char.ToUpper(parts[0][0]) + string.Join(", ", parts.ToArray()).Substring(1) + ".";
+    }
+
+    // Lines for the Information Dealer: who is tied to whom around the
+    // people the player has hurt or helped.
+    public static List<string> DealerLines()
+    {
+        List<string> lines = new List<string>();
+        foreach (Person p in People.State.All.Values)
+        {
+            if (lines.Count >= 4)
+            {
+                break;
+            }
+
+            if (p.Fate == People.Alive && !string.IsNullOrEmpty(p.BloodFor) && !p.Settled)
+            {
+                lines.Add(p.Name + " has not come to see you yet about " + p.BloodFor + ". " + Pron.Fill(p, "{They} will."));
+            }
+        }
+
+        foreach (Person p in People.State.All.Values)
+        {
+            if (lines.Count >= 6)
+            {
+                break;
+            }
+
+            if (p.Unique && p.Fate == People.Alive && p.Name != p.Role)
+            {
+                List<string> names = new List<string>();
+                foreach (Link link in LinksOf(p))
+                {
+                    Person q;
+                    if (link.Kind == "leads" && People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive)
+                    {
+                        names.Add(q.Name);
+                    }
+                }
+
+                if (names.Count > 0)
+                {
+                    lines.Add("Touch " + p.Name + " and you answer to " + string.Join(", ", names.ToArray()) + ".");
+                }
+            }
+        }
+
+        return lines;
+    }
+}

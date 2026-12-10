@@ -1,0 +1,222 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEngine;
+
+// More faces. The game's random customer faces come from numbered pools
+// (maleLower1, maleLower2, ...): SpriteDict.GetPool counts up from 1 until a
+// key is missing. This mod carries ~220 extra portraits made from the game's
+// own art (heads and bodies recombined within the same pool, hair, skin and
+// clothes recoloured) packed into the DLL as one resource, "mc_faces".
+// They are appended after each pool's last number, so every random draw can
+// now land on them, and everything that reads a face's pool (names by gender,
+// roles, people keyed by face) treats them like the originals.
+public static class Faces
+{
+    private static bool _added;
+    private static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
+
+    private static Sprite Make(byte[] png, Sprite like, string name)
+    {
+        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        if (!ImageConversion.LoadImage(tex, png))
+        {
+            return null;
+        }
+
+        tex.filterMode = FilterMode.Point;
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.name = name;
+        Vector2 pivot = like != null && like.rect.width > 0
+            ? new Vector2(like.pivot.x / like.rect.width, like.pivot.y / like.rect.height)
+            : new Vector2(0.5f, 0.5f);
+        float ppu = like != null ? like.pixelsPerUnit : 100f;
+        Sprite sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, ppu, 0, SpriteMeshType.FullRect);
+        sprite.name = name;
+        return sprite;
+    }
+
+    // The same face, taken over by an aug. Returns the sprite key to use, or
+    // null when this face has no aug version (masks, hoods).
+    public static string AugKey(string key)
+    {
+        SpriteDict dict = SpriteDict.Instance;
+        if (dict == null || dict.spriteDictionary == null || string.IsNullOrEmpty(key))
+        {
+            return null;
+        }
+
+        Dictionary<string, Sprite> d = dict.spriteDictionary;
+        string augKey = key + "_aug";
+        if (d.ContainsKey(augKey))
+        {
+            return augKey;
+        }
+
+        Sprite plain;
+        byte[] png;
+        if (!d.TryGetValue(key, out plain) || plain == null)
+        {
+            return null;
+        }
+
+        if (!AugPng.TryGetValue(plain.name, out png) && !AugPng.TryGetValue(key, out png))
+        {
+            return null;
+        }
+
+        Sprite aug = Make(png, plain, augKey);
+        if (aug == null)
+        {
+            return null;
+        }
+
+        d[augKey] = aug;
+        return augKey;
+    }
+
+    public static void AddTo(SpriteDict dict)
+    {
+        if (_added || dict == null || dict.spriteDictionary == null || dict.spriteDictionary.Count == 0)
+        {
+            return;
+        }
+
+        Assembly asm = typeof(Faces).Assembly;
+        List<string> names = new List<string>();
+        foreach (string n in asm.GetManifestResourceNames())
+        {
+            if (n.StartsWith("mcf.", StringComparison.Ordinal) && n.EndsWith(".png", StringComparison.Ordinal))
+            {
+                names.Add(n);
+            }
+        }
+
+        if (names.Count == 0)
+        {
+            return;
+        }
+
+        names.Sort(StringComparer.Ordinal);
+        _added = true;
+        Dictionary<string, Sprite> d = dict.spriteDictionary;
+        Dictionary<string, int> next = new Dictionary<string, int>();
+        Dictionary<string, Sprite> model = new Dictionary<string, Sprite>();
+        int added = 0;
+        string lastFace = null;
+
+        // mcf.<order>.<kind>.<key>.png, one portrait per resource.
+        foreach (string res in names)
+        {
+            string[] parts = res.Split('.');
+            if (parts.Length < 5)
+            {
+                continue;
+            }
+
+            string kind = parts[2];
+            string pool = string.Join(".", parts, 3, parts.Length - 4);
+            byte[] png;
+            using (Stream s = asm.GetManifestResourceStream(res))
+            {
+                if (s == null)
+                {
+                    continue;
+                }
+
+                png = new byte[s.Length];
+                int read = 0;
+                while (read < png.Length)
+                {
+                    int got = s.Read(png, read, png.Length - read);
+                    if (got <= 0)
+                    {
+                        break;
+                    }
+
+                    read += got;
+                }
+            }
+
+            if (kind == "aug")
+            {
+                AugPng[pool] = png;
+                continue;
+            }
+
+            if (kind == "faceaug")
+            {
+                if (lastFace != null)
+                {
+                    AugPng[lastFace] = png;
+                }
+
+                continue;
+            }
+
+            lastFace = null;
+            int n;
+            if (!next.TryGetValue(pool, out n))
+            {
+                n = 1;
+                while (d.ContainsKey(pool + n))
+                {
+                    n++;
+                }
+
+                if (n == 1)
+                {
+                    next[pool] = -1;
+                    continue;
+                }
+
+                model[pool] = d[pool + "1"];
+            }
+
+            if (n < 0)
+            {
+                continue;
+            }
+
+            Sprite sprite = Make(png, model[pool], pool + n);
+            if (sprite == null)
+            {
+                continue;
+            }
+
+            d[pool + n] = sprite;
+            next[pool] = n + 1;
+            lastFace = pool + n;
+            added++;
+        }
+
+        // Pools already built from the old numbers must be rebuilt.
+        FieldInfo cache = typeof(SpriteDict).GetField("poolCache", BindingFlags.NonPublic | BindingFlags.Static);
+        System.Collections.IDictionary pools = cache != null ? cache.GetValue(null) as System.Collections.IDictionary : null;
+        if (pools != null)
+        {
+            pools.Clear();
+        }
+
+        UnityEngine.Debug.Log("[MoreConsequences] added " + added + " extra customer faces");
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(SpriteDict), "InitializeDictionary")]
+public static class FacesInitPatch
+{
+    public static void Postfix(SpriteDict __instance)
+    {
+        ModSafety.Try("FacesInitPatch.Postfix", () => Faces.AddTo(__instance));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class FacesDayPatch
+{
+    public static void Prefix()
+    {
+        ModSafety.Try("FacesDayPatch.Prefix", () => Faces.AddTo(SpriteDict.Instance));
+    }
+}

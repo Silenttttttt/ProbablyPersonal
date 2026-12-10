@@ -1,0 +1,433 @@
+using System;
+using System.Collections.Generic;
+
+// Augs as an infection that takes over real people.
+//
+// When the game turns a queued customer into a disguised aug, the person
+// behind that customer is taken over: from then on they are an aug. They walk
+// in wearing their own face with aug features (glowing eyes, an implant), and
+// the game's aug systems (tells, scanner, threatening, shooting) apply to them.
+//
+// Each morning it spreads along the people the infected know: family and
+// partners most, friends and crew less, anyone else they know a little, and
+// sometimes it jumps to someone with no tie at all (another tree). The longer
+// someone has been taken, the stronger they are. An infected person who is
+// dead or in holding spreads nothing. One you let walk out spreads harder for
+// a few days.
+//
+// The player never sees a list. The information dealer and Wild pass on who
+// has been "acting strange" (mostly right, sometimes not), and the paper
+// notices when it grows. Story characters are never taken.
+public static class Infection
+{
+    private static readonly Random Rng = ModRandom.New();
+
+    // Aug visits this mod adds (a taken person walking in) on top of the
+    // game's own. Letting one walk out raises the game's aug presence by half
+    // the usual amount: the infection matters without doubling how fast the
+    // run ends for a player who has not learned the tells yet.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> MadeByUs =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
+
+    public static bool IsOurs(StoreClient c)
+    {
+        object mark;
+        return c != null && MadeByUs.TryGetValue(c, out mark);
+    }
+
+    // Augs only exist once the game has introduced them and handed you the
+    // shotgun, and stop when Security declares the all-clear.
+    public static bool Active()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        return store != null && store.isAugIntroduced && store.isShootingUnlocked && !store.isAugEnded;
+    }
+
+    public static bool Taken(Person p)
+    {
+        return p != null && p.AugDay >= 0 && p.Fate == People.Alive;
+    }
+
+    private static bool Eligible(Person p)
+    {
+        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0;
+    }
+
+    // A tracked customer is being queued with person p behind them.
+    public static void OnAdmit(StoreClient c, Person p)
+    {
+        if (c == null || p == null || p.Unique || !Active())
+        {
+            return;
+        }
+
+        int today = People.Today();
+
+        // The game picked this customer to be an aug: the person is taken.
+        if (c.isAug && p.AugDay < 0)
+        {
+            p.AugDay = today;
+        }
+
+        if (!Taken(p))
+        {
+            return;
+        }
+
+        if (!c.isAug)
+        {
+            int tier = Math.Min(3, 1 + (today - p.AugDay) / 7);
+            AugHelper.MakeDisguisedAug(c, tier);
+            object mark;
+            if (!MadeByUs.TryGetValue(c, out mark))
+            {
+                MadeByUs.Add(c, new object());
+            }
+        }
+
+        // Their own face, taken over.
+        string augFace = Faces.AugKey(p.Sprite);
+        if (augFace != null)
+        {
+            c.spriteName = augFace;
+        }
+        else if (!string.IsNullOrEmpty(p.Sprite))
+        {
+            c.spriteName = p.Sprite;
+        }
+
+        c.displayName = p.Name;
+        c.realName = p.Name;
+        AddTell(c, p);
+        ModSafety.Try("Teach.takeover", () => FieldManualHelper.Teach("takeover", "Something about " + p.Name + " is off today."));
+    }
+
+    // Killed in the store. Whether the people close to them blame you depends
+    // on whether anyone could see it was no longer them.
+    public static void OnAugShot(StoreClient c, Person p, bool survived)
+    {
+        if (p == null || survived)
+        {
+            return;
+        }
+
+        int today = People.Today();
+        bool wasTaken = p.AugDay >= 0;
+        p.AugDay = Math.Max(p.AugDay, today);
+        p.Fate = People.Dead;
+        p.FateDay = today;
+        People.Record(today, p, c, "killed", false);
+
+        bool exposed = c.isAugScanned || Rng.Next(100) < 40;
+        if (exposed)
+        {
+            // The family learns the truth: grief, not a grudge.
+            foreach (Link link in p.Links ?? new List<Link>())
+            {
+                Person q;
+                if (People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive && (link.Kind == "family" || link.Kind == "partner" || link.Kind == "friend"))
+                {
+                    q.GoodTrades += 2;
+                }
+            }
+
+            Rep.Mod(p.Faction ?? "FACTION_LOWER_LEVEL", 1, false);
+            int gone = wasTaken ? Math.Max(1, today - p.AugDay) : 0;
+            int g = People.Gender(p.Sprite, p.Role);
+            string them = g > 0 ? "her" : (g < 0 ? "him" : "them");
+            News.Add("Aug put down at corridor shop", "A Lower Levels shopkeeper shot an aug wearing the face of " + p.Name + ". The family says the real " + p.Name + " had been gone for " + (gone == 0 ? "a while" : gone == 1 ? "a day" : gone + " days") + ". \"Whatever came home was not " + them + ".\"", 3);
+            Notice.Log(p.Name + Pron.Fill(p, " was an aug, and the people who knew {them} ") + (c.isAugScanned ? "saw the scan." : "found the implants afterwards.") + " They are grieving, not angry with you.", Notice.Good);
+            return;
+        }
+
+        // Nobody could tell: to them, you shot their family.
+        Kin.OnFate(p, "killed");
+        Notice.Log("Nobody outside your store saw what " + p.Name + " had become. To the people who knew " + Pron.Fill(p, "{them}") + ", you shot an innocent. Scanning an aug before you shoot proves it.", Notice.Bad);
+    }
+
+    // Turned in: held, and spreading nothing, until Security lets them go.
+    public static void OnAugReported(StoreClient c, Person p)
+    {
+        if (p == null)
+        {
+            return;
+        }
+
+        int today = People.Today();
+        p.AugDay = Math.Max(0, p.AugDay < 0 ? today : p.AugDay);
+        p.Fate = People.Jailed;
+        p.FateDay = today;
+        p.ReleaseDay = today + 21;
+        People.Record(today, p, c, "arrested", false);
+        Notice.Log(p.Name + Pron.Fill(p, " is in Security holding as an aug. Whatever came in with {them} stays in the cell, for now."), Notice.Good);
+    }
+
+    // What the thing wearing them says. Taken people get one line wrong about
+    // the people in their life.
+    public static void AddTell(StoreClient c, Person p)
+    {
+        if (c == null || c.mainDialogue == null || p == null || Rng.Next(100) >= 65)
+        {
+            return;
+        }
+
+        Dialogue last = c.mainDialogue;
+        int guard = 0;
+        while (last.nextDialogue != null && guard++ < 60)
+        {
+            last = last.nextDialogue;
+        }
+
+        if (last.choices != null && last.choices.Count > 0)
+        {
+            return;
+        }
+
+        string line = null;
+        foreach (Link link in p.Links ?? new List<Link>())
+        {
+            Person q;
+            if (!People.State.All.TryGetValue(link.To, out q))
+            {
+                continue;
+            }
+
+            string first = q.Name.IndexOf(' ') > 0 ? q.Name.Substring(0, q.Name.IndexOf(' ')) : q.Name;
+            if (Taken(q))
+            {
+                string[] both =
+                {
+                    "You should meet " + first + ". " + first + " is... better now. Like me.",
+                    first + " and I talk every night now. We don't need words for it.",
+                    first + " sends regards. " + first + " is very happy. We are all very happy."
+                };
+                line = both[Rng.Next(both.Length)];
+                break;
+            }
+
+            if (link.Kind == "family" || link.Kind == "partner")
+            {
+                line = q.Fate == People.Dead
+                    ? "Have you seen " + first + "? No. That's right. " + first + " is gone. I forget these things now."
+                    : "My " + (link.Kind == "partner" ? "partner" : "family") + ", " + first + "... asks why I don't sleep anymore. I don't need to.";
+                break;
+            }
+        }
+
+        if (line == null)
+        {
+            string[] generic =
+            {
+                "I used to come here, didn't I. I remember the shelves. I remember being... someone who wanted things.",
+                "Funny. My hands don't shake anymore.",
+                "Everyone on my deck is so tired. They'll feel better soon.",
+                "I don't need to sleep. Did you know you don't need to either?",
+                "You have a nice shop. It would be nicer with fewer... worries.",
+                "The light in here is very bright. I can see everything now.",
+                "My name? It's on my card. Yes. That's my name.",
+                "I'm the same as before. Everybody keeps asking. I'm the same.",
+                "We should talk more. All of us. Together.",
+                "Food tastes of nothing now. It's very efficient.",
+                "Your eyes are tired. I could fix that.",
+                "I remember what I liked to buy. I'll buy it. That is what I'd do."
+            };
+            line = generic[Rng.Next(generic.Length)];
+        }
+
+        last.NextDialogue().SetText(c.displayName, line);
+    }
+
+    // Shot, arrested, or let go: who they were matters to the spread.
+    public static void OnLeftAlive(StoreClient c)
+    {
+        Person p = People.Of(c);
+        if (Taken(p))
+        {
+            p.AugBoostUntil = People.Today() + 3;
+        }
+    }
+
+    private static int Chance(string kind)
+    {
+        switch (kind)
+        {
+            case "family":
+            case "partner":
+                return 20;
+            case "friend":
+            case "crew":
+                return 12;
+            case "follows":
+            case "leads":
+                return 10;
+            default:
+                return 4;
+        }
+    }
+
+    // Each morning.
+    public static void Spread()
+    {
+        if (!Active())
+        {
+            return;
+        }
+
+        int today = People.Today();
+        List<Person> taken = new List<Person>();
+        List<Person> pool = new List<Person>();
+        foreach (Person p in People.State.All.Values)
+        {
+            if (Taken(p))
+            {
+                taken.Add(p);
+            }
+            else if (Eligible(p))
+            {
+                pool.Add(p);
+            }
+        }
+
+        if (taken.Count == 0)
+        {
+            return;
+        }
+
+        int newly = 0;
+        foreach (Person p in taken)
+        {
+            int boost = today <= p.AugBoostUntil ? 2 : 1;
+            if (p.Links != null)
+            {
+                foreach (Link link in p.Links)
+                {
+                    Person q;
+                    if (!People.State.All.TryGetValue(link.To, out q) || !Eligible(q))
+                    {
+                        continue;
+                    }
+
+                    if (Rng.Next(100) < Chance(link.Kind) * boost)
+                    {
+                        q.AugDay = today;
+                        newly++;
+                    }
+                }
+            }
+
+            // Now and then it reaches someone with no tie to them at all.
+            if (pool.Count > 0 && Rng.Next(100) < 3 * boost)
+            {
+                Person q = pool[Rng.Next(pool.Count)];
+                if (Eligible(q))
+                {
+                    q.AugDay = today;
+                    newly++;
+                }
+            }
+        }
+
+        int total = taken.Count + newly;
+        if (newly > 0 && (total == 3 || total == 6 || total == 10 || total == 15))
+        {
+            News.Add("Residents report relatives \"not themselves\"",
+                "Several Lower Levels families have come to Security saying a husband, a sister, a friend is suddenly not the person they knew. Security says it has no comment on augmentation rumours.",
+                3);
+        }
+    }
+
+    // Rumours for the information dealer and Wild: mostly true, never a list.
+    public static List<string> Rumours()
+    {
+        List<string> lines = new List<string>();
+        List<Person> known = new List<Person>();
+        List<Person> clean = new List<Person>();
+        foreach (Person p in People.State.All.Values)
+        {
+            if (p.Unique || p.Fate != People.Alive || p.OffScreen)
+            {
+                continue;
+            }
+
+            if (p.AugDay >= 0)
+            {
+                known.Add(p);
+            }
+            else if (p.Visits > 0)
+            {
+                clean.Add(p);
+            }
+        }
+
+        List<string> strange = new List<string>();
+        foreach (Person p in known)
+        {
+            if (strange.Count >= 2 || Rng.Next(100) >= 60)
+            {
+                continue;
+            }
+
+            strange.Add(p.Name);
+        }
+
+        if (strange.Count == 1)
+        {
+            lines.Add(strange[0] + " has been acting strange lately. People who know them say they are not the same.");
+        }
+        else if (strange.Count > 1)
+        {
+            lines.Add(string.Join(" and ", strange.ToArray()) + " have been acting strange lately. People who know them say they are not the same.");
+        }
+
+        // Paranoia spreads too.
+        if (clean.Count > 0 && known.Count > 0 && Rng.Next(100) < 30)
+        {
+            Person p = clean[Rng.Next(clean.Count)];
+            lines.Add("Someone swears " + p.Name + " has changed. Could be nothing.");
+        }
+
+        if (known.Count >= 3)
+        {
+            lines.Add("Whatever is taking people over is moving through families. Watch the relatives of anyone who turned.");
+        }
+
+        return lines;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(AugHelper), "OnAugLeftAlive")]
+public static class InfectionLeftAlivePatch
+{
+    public static bool Prepare()
+    {
+        return HarmonyLib.AccessTools.Method(typeof(AugHelper), "OnAugLeftAlive") != null;
+    }
+
+    public static void Prefix(out int __state)
+    {
+        int before = PlayerStore.Instance != null ? PlayerStore.Instance.augPresence : 0;
+        __state = before;
+        ModSafety.Try("InfectionLeftAlivePatch.Prefix", () =>
+        {
+            PlayerStore store = PlayerStore.Instance;
+            if (store != null && store.currentClientInstance != null)
+            {
+                Infection.OnLeftAlive(store.currentClientInstance.GetClientBlueprint());
+            }
+        });
+    }
+
+    public static void Postfix(int __state)
+    {
+        ModSafety.Try("InfectionLeftAlivePatch.Postfix", () =>
+        {
+            PlayerStore store = PlayerStore.Instance;
+            StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
+            int rise = store != null ? store.augPresence - __state : 0;
+            if (rise > 0 && Infection.IsOurs(c))
+            {
+                store.augPresence -= rise / 2;
+            }
+        });
+    }
+}

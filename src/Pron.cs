@@ -1,0 +1,40 @@
+using System.Linq;
+
+// Pronouns for one person: lines about someone use their face (or role) to
+// say she / he, and "they" only when neither tells.
+// Tokens: {They} {they} {them} {their} {are} {were} {is}
+public static class Pron
+{
+    public static string Fill(Person p, string text)
+    {
+        int g = p != null ? People.Gender(p.Sprite, p.Role) : 0;
+        return Apply(g, text);
+    }
+
+    public static string Fill(string name, string text)
+    {
+        Person p = string.IsNullOrEmpty(name) ? null : People.State.All.Values.FirstOrDefault(q => q.Name == name);
+        return Fill(p, text);
+    }
+
+    public static string Apply(int g, string text)
+    {
+        if (string.IsNullOrEmpty(text) || text.IndexOf('{') < 0)
+        {
+            return text;
+        }
+
+        bool one = g != 0;
+        return text
+            .Replace("{They're}", g > 0 ? "She's" : g < 0 ? "He's" : "They're")
+            .Replace("{they're}", g > 0 ? "she's" : g < 0 ? "he's" : "they're")
+            .Replace("{They}", g > 0 ? "She" : g < 0 ? "He" : "They")
+            .Replace("{they}", g > 0 ? "she" : g < 0 ? "he" : "they")
+            .Replace("{them}", g > 0 ? "her" : g < 0 ? "him" : "them")
+            .Replace("{their}", g > 0 ? "her" : g < 0 ? "his" : "their")
+            .Replace("{are}", one ? "is" : "are")
+            .Replace("{were}", one ? "was" : "were")
+            .Replace("{is}", one ? "is" : "are")
+            .Replace("{s}", one ? "s" : "");
+    }
+}

@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+
+// The trade tablet lists what a customer is interested in only when they ask
+// for a whole category (food, medical...). Customers who ask for particular
+// items (Basewater, High-Quality water...) showed nothing at all. List those
+// items too, the same way.
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "BuildInfoBlock")]
+public static class BuyListPatch
+{
+    public static void Postfix(StoreClient storeClient, NegotiationTabletFrame ___frame, ref float __result)
+    {
+        try
+        {
+            if (storeClient == null || ___frame == null || ___frame.infoHost == null)
+            {
+                return;
+            }
+
+            // A seller who also wants something: what, and what it is worth.
+            string barter = Barter.Hint(storeClient);
+            if (!string.IsNullOrEmpty(barter))
+            {
+                ModSafety.Try("Teach.barter", () => FieldManualHelper.Teach("barter", "This seller wants something in return, and will cut the price for it."));
+                // While the game's own Interests row is showing, it already
+                // names what they want: this row only adds the deal.
+                bool interestsShown = storeClient.IsClientBuying();
+                List<TabletUI.TagSpec> wants = new List<TabletUI.TagSpec>();
+                string[] parts = barter.Replace("Wants: ", "").Split(new[] { "  (" }, StringSplitOptions.None);
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    string text = parts[i].TrimEnd(')').Trim();
+                    if (text.Length > 0 && !(i == 0 && interestsShown && parts.Length > 1))
+                    {
+                        wants.Add(new TabletUI.TagSpec(text, TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                    }
+                }
+
+                float by = __result > 0f ? __result + 8f : 0f;
+                __result = by + TabletUI.InfoRow(___frame, ___frame.infoHost, by, interestsShown && parts.Length > 1 ? "Deal" : "Wants", wants);
+            }
+
+            if (!storeClient.IsClientBuying())
+            {
+                return;
+            }
+
+            List<string> ids = storeClient.clientBuyingIdList ?? new List<string>();
+
+            bool hasTypes = false;
+            if (storeClient.clientBuyingTagList != null)
+            {
+                foreach (string t in storeClient.clientBuyingTagList)
+                {
+                    if (TypeHelper.ALL_TYPES_LIST.Contains(t))
+                    {
+                        hasTypes = true;
+                        break;
+                    }
+                }
+            }
+
+            List<TabletUI.TagSpec> tags = new List<TabletUI.TagSpec>();
+            HashSet<string> seen = new HashSet<string>();
+            foreach (string id in ids)
+            {
+                if (tags.Count >= 6 || string.IsNullOrEmpty(id))
+                {
+                    continue;
+                }
+
+                string label = GeneralHelper.GetDisplayNameFromID(id);
+                if (string.IsNullOrEmpty(label) || !seen.Add(label))
+                {
+                    continue;
+                }
+
+                tags.Add(new TabletUI.TagSpec(label, TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+            }
+
+            string rowLabel = hasTypes ? "Also" : LocHelper.GetLocalizedUI("ui_nego_interests");
+
+            // Customers who decide item by item (no list at all): ask that same
+            // check about what you have in stock.
+            if (tags.Count == 0 && !hasTypes)
+            {
+                EmporiumEntry stock = EmporiumEntry.Instance;
+                List<GameItem> owned = stock != null ? stock.GetAllOwnedItemsShallow() : null;
+                if (owned != null)
+                {
+                    foreach (GameItem item in owned)
+                    {
+                        if (tags.Count >= 6 || item == null)
+                        {
+                            continue;
+                        }
+
+                        string name = item.GetDisplayName();
+                        if (string.IsNullOrEmpty(name) || seen.Contains(name))
+                        {
+                            continue;
+                        }
+
+                        bool wants;
+                        try
+                        {
+                            wants = storeClient.IsClientBuyingThisItem(item);
+                        }
+                        catch (Exception)
+                        {
+                            wants = false;
+                        }
+
+                        if (wants)
+                        {
+                            seen.Add(name);
+                            tags.Add(new TabletUI.TagSpec(name, TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                        }
+                    }
+                }
+
+                rowLabel = "Would buy";
+                if (tags.Count == 0)
+                {
+                    tags.Add(new TabletUI.TagSpec("nothing you have right now", TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                }
+            }
+
+            if (tags.Count == 0)
+            {
+                return;
+            }
+
+            float y = __result > 0f ? __result + 8f : 0f;
+            float h = TabletUI.InfoRow(___frame, ___frame.infoHost, y, rowLabel, tags);
+            __result = y + h;
+        }
+        catch (Exception e)
+        {
+            ModSafety.Try("BuyListPatch.Log", () => UnityEngine.Debug.Log("[MoreConsequences] BuyListPatch: " + e.Message));
+        }
+    }
+}
