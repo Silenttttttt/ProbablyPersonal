@@ -1,6 +1,6 @@
 # Probably Personal
 
-*Formerly "More Consequences".* A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at your counter remember you, and makes what you do to them matter days later.
+A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at your counter remember you, and makes what you do to them matter days later.
 
 ![Probably Personal](docs/preview.png)
 
