@@ -8,6 +8,8 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 **Free to use, change and share.** The code is MIT licensed, so anyone can use it, change it, ship it in their own mod, or build on it. That includes the game's developers. See [License](#license).
 
+**Bugs, problems or ideas?** Tell me in the [Steam Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3854113311) or [open an issue](https://github.com/Silenttttttt/ProbablyPersonal/issues). Bug reports, balance problems and features you think would be nice are all welcome.
+
 **Made with AI.** This mod was designed and tested by its author, [Silent](https://steamcommunity.com/id/S1L3nTt/), and written with the help of an AI coding assistant (Claude, by Anthropic).
 
 | | |
