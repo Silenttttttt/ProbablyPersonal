@@ -49,7 +49,7 @@ public class MoreConsequencesMod : IMod
         ModSafety.Try("DebugChannel.Start", DebugChannel.Start);
 
         // Self-test, from the game's own debug panel.
-        ModSafety.Try("SelfTest.Register", () => ModHelper.AddDebugFunction("local.silent.moreconsequences", "More Consequences", "Run self-test", () => ModSafety.Try("SelfTest.Run", () => SelfTest.Run())));
+        ModSafety.Try("SelfTest.Register", () => ModHelper.AddDebugFunction("local.silent.moreconsequences", "Probably Personal", "Run self-test", () => ModSafety.Try("SelfTest.Run", () => SelfTest.Run())));
 
         // Wild's Network "Favors" tab.
         ModSafety.Try("Wild.Register", Wild.Register);

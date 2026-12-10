@@ -69,7 +69,7 @@ public static class SelfTest
         Notice.Muted = true;
         try
         {
-            Line("More Consequences self-test, day " + People.Today() + ", " + People.State.All.Count + " people known");
+            Line("Probably Personal self-test, day " + People.Today() + ", " + People.State.All.Count + " people known");
             Faces();
             NamesChecks();
             Trust();
