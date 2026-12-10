@@ -1,6 +1,6 @@
 More Consequences - notice
 
-This license covers the mod's own work: the C# source in src/, the text in
+The MIT license in LICENSE covers the mod's own work: the C# source in src/, the text in
 Localization/, manifest.xml and the build script.
 
 The portraits in faces/ (and embedded in the built DLL) are recombined and
