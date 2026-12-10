@@ -167,8 +167,11 @@ This is the complete list. Every system, every new character and every kind of n
   - 3% to a random stranger
 
   It spreads twice as fast for 3 days after you let one walk out. Taken people who are dead or in holding don't spread it, and story characters are never taken.
-- **Tells and rumours.** Taken people get one thing wrong about the people in their own lives. The information dealer and Wild pass on "acting strange" rumours, which are mostly true and sometimes paranoia. The paper notices as the outbreak grows.
-- **Scan before you shoot.** If you scanned the aug, or implants are found afterwards (40%), the family grieves rather than blames you. Otherwise, as far as they know, you shot an innocent. A reported aug is held for 21 days.
+- **Tells and rumours.** A taken person says small, wrong things about their own life, such as a relative who "doesn't sleep anymore". That's your hint they may be an aug. The information dealer and Wild also pass on "acting strange" rumours, which are mostly true and sometimes paranoia. The paper notices as the outbreak grows.
+- **Check with the Aug Scanner before you shoot.** The Aug Scanner is the game's own counter device (25 energy per scan).
+  - Scanned and then shot: the aug is proven, and the family grieves without blaming you.
+  - Shot without scanning: to the family you killed an innocent person, and they blame you. Sometimes implants are found on the body afterwards (40%), which clears you.
+  - A reported aug is held for 21 days.
 - **Smaller penalty for the mod's augs.** Letting one of them walk out raises aug presence by half the usual amount.
 
 ### News and gossip
