@@ -289,6 +289,12 @@ public static class DebugTrade
                 StoreClient cl = Client();
                 return string.Join("\n", EmporiumEntry.Instance.backInvinvElement.childItems.Select(i => i.identifier + " owned=" + GeneralHelper.IsItemOwned(i) + " buys=" + (cl != null && cl.IsClientBuyingThisItem(i)) + " value=" + i.unitValue + " features=" + string.Join(",", (i.itemFeatures ?? new List<ItemFeature>()).Select(f => f.identifier).ToArray())).ToArray());
             }
+            case "budget":
+            {
+                StoreClient cl = Client();
+                Person who = People.Of(cl);
+                return cl == null ? "nobody at the counter" : cl.identifier + " budget " + cl.GetBudget() + " (uses budget " + cl.useClientBudget + "), trust " + (who != null ? who.GoodTrades : -1) + ", tier " + Supplier.Tier(who);
+            }
             case "supply":
             {
                 // supply <TYPE> <sold days ago|-1> <seen days ago>: fake the history, run the morning check.
@@ -382,7 +388,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
+    public const string Help = "budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
 
     private static StoreClient Client()
     {

@@ -241,6 +241,7 @@ This is the complete list. Every system, every new character and every kind of n
   - materials: furnace or blender
 - **Household and luxury suppliers.** Having 3 or more household items on display does the same for household goods. Having 3 or more luxury items makes a luxury seller (cut from the game) start visiting.
 - **Trusted sellers bring better goods.** Each item a seller brings is sometimes the best of a few picks from the same kind of goods: 15% of items (best of 2) from someone who has dealt with you before (2+ good trades), 30% from a regular (6+), 45% (best of 3) from a long-time supplier (12+). A supplier also keeps an extra find back for you on 1 visit in 4. Better goods cost more, so this widens what you can buy. Nothing extra from anyone with a grudge or whom you've shot.
+- **Regular buyers bring more money.** Buyers bring 10% more budget once they've dealt with you before (2+ good trades), 20% as regulars (6+) and 30% as long-time customers (12+). Over budget the game only takes what they have left, so this is real extra income. Nothing extra from anyone with a grudge or whom you've shot.
 
 ### Barter and the trade tablet
 - **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.

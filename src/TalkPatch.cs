@@ -49,6 +49,16 @@ public static class Talk
         "You ever think about the people you shoot? I think about you."
     };
 
+    // A regular buyer who came with more to spend (Supplier.OnArrive).
+    private static readonly string[] RegularBuyer =
+    {
+        "Brought more than usual. You've never cheated me.",
+        "Got paid this week. Thought I'd spend it somewhere I like.",
+        "I skip the other counters now. Don't tell them.",
+        "Saved up for this visit. Show me the good stuff.",
+        "I always bring a bit extra when I'm coming here."
+    };
+
     private static readonly string[] Trusted =
     {
         "There's my favourite shopkeeper.",
@@ -522,6 +532,10 @@ public static class Talk
         if (!p.Grudge && p.GoodTrades >= 6)
         {
             Add(o, 30, Trusted, me);
+            if (Supplier.BringsMore(c, p))
+            {
+                Add(o, 45, RegularBuyer, me);
+            }
         }
         else if (p.Visits >= 2)
         {

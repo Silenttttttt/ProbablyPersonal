@@ -15,7 +15,8 @@ using System.Collections.Generic;
 //
 // A supplier also sometimes saves one extra find for you (25% a visit).
 // Better goods cost more, so this widens what you can buy, not what you earn
-// for free. Anyone with a grudge, or who you have shot, brings nothing extra.
+// for free. Buyers who trust you bring 10/20/30% more money to spend.
+// Anyone with a grudge, or who you have shot, brings nothing extra.
 public static class Supplier
 {
     private static readonly Random Rng = new Random();
@@ -147,6 +148,31 @@ public static class Supplier
         {
             _rolling = false;
         }
+    }
+
+    // The buying side of the same trust: a regular who buys from you brings
+    // more to spend (10%, 20% or 30% more budget by tier). Over budget the
+    // game only takes what they have left, so this is real extra money.
+    private static int BudgetBonus(int tier)
+    {
+        return tier == 3 ? 30 : tier == 2 ? 20 : tier == 1 ? 10 : 0;
+    }
+
+    public static bool BringsMore(StoreClient c, Person p)
+    {
+        return c != null && c.useClientBudget && c.GetBudget() > 0 && Tier(p) > 0
+            && (c.clientIntent == StoreClient.ClientIntent.BUY || c.clientIntent == StoreClient.ClientIntent.SELLNBUY);
+    }
+
+    public static void OnArrive(StoreClient c, Person p)
+    {
+        if (!BringsMore(c, p))
+        {
+            return;
+        }
+
+        int budget = c.GetBudget();
+        c.OverrideBudget(budget + budget * BudgetBonus(Tier(p)) / 100);
     }
 
     // Before the offer opens: a supplier may add one find they kept for you.

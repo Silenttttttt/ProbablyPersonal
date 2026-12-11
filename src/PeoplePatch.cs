@@ -819,6 +819,7 @@ public static class People
         ApplyMemory(c, person);
         Person speaker = person;
         ModSafety.Try("Street.OnArrive", () => Street.OnArrive(c, speaker));
+        ModSafety.Try("Supplier.OnArrive", () => Supplier.OnArrive(c, speaker));
         ModSafety.Try("Talk.Add", () => Talk.Add(c, speaker));
         ByClient.Add(c, new PersonTag { Who = person });
         return true;

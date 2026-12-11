@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.10
+- **Regular buyers bring more money.** The trust you build with someone now works both ways: a buyer who has dealt with you before brings 10% more to spend, a regular 20% more and a long-time customer (12+ good trades) 30% more, and some of them mention it at the counter ("I skip the other counters now. Don't tell them."). The game only takes what a customer has left when you sell over their budget, so this is real extra money from good business. Nobody holding a grudge, or whom you've shot, brings extra.
+
 ## 1.0.9
 - **The underworld remembers how you treat it.** Thieves, the black market and wanted people keep track of whether you're a fence or a rat. Buying from them, buying stolen goods and selling to criminal buyers builds your standing (at most +3 a day); calling Security on people costs it (more when it's one of theirs), and so does turning in a wanted fugitive or shooting a thief. It drifts back toward neutral over time, and you're told when it changes.
   - **Known as a fence:** thieves sell to you at a friends' price (10% off, shown on each item), criminal buyers bring more money, and they say so at the counter.
