@@ -13,6 +13,7 @@ using System.Linq;
 public static class Feuds
 {
     private static readonly Random Rng = ModRandom.New();
+    public static bool ForceNext; // debug: the next person with a foe asks, and acts that night
 
     private static IEnumerable<Person> Foes(Person p)
     {
@@ -39,7 +40,7 @@ public static class Feuds
     public static void OnAdmitted(StoreClient c)
     {
         Person p = People.Of(c);
-        if (c == null || p == null || p.Unique || p.Fate != People.Alive || c.mainDialogue == null
+        if (c == null || p == null || c.isAug || p.Unique || p.Fate != People.Alive || c.mainDialogue == null
             || (c.clientIntent != StoreClient.ClientIntent.BUY && c.clientIntent != StoreClient.ClientIntent.SELLNBUY)
             || p.FeudAskDay == People.Today() || p.ArmedDay >= 0 && People.Today() - p.ArmedDay < 7)
         {
@@ -47,7 +48,7 @@ public static class Feuds
         }
 
         List<Person> foes = Foes(p).ToList();
-        if (foes.Count == 0 || Rng.Next(100) >= 25)
+        if (foes.Count == 0 || (!ForceNext && Rng.Next(100) >= 25))
         {
             return;
         }
@@ -134,10 +135,11 @@ public static class Feuds
                 continue;
             }
 
-            if (Rng.Next(100) < (p.ArmedGun ? 35 : 22))
+            if (ForceNext || Rng.Next(100) < (p.ArmedGun ? 35 : 22))
             {
-                Clash(p, foe, true, p.ArmedGun ? 60 : 30);
+                Clash(p, foe, true, ForceNext ? 100 : p.ArmedGun ? 60 : 30);
                 Disarm(p);
+                ForceNext = false;
             }
         }
 

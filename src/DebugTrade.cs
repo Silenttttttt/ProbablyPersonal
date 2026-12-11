@@ -354,6 +354,14 @@ public static class DebugTrade
                 StartOfDayUIManager.Instance.OpenUI();
                 return "report lines " + logs.Count;
             }
+            case "foes":
+                return string.Join("; ", People.State.All.Values.Where(q => q.Fate == People.Alive && !q.Unique && q.Visits > 0 && q.AugDay < 0
+                    && (q.Links ?? new List<Link>()).Any(l => l.Kind == "rival" && People.State.All.ContainsKey(l.To) && People.State.All[l.To].Fate == People.Alive))
+                    .Take(12).Select(q => q.Name + " (" + q.Archetype + ")").ToArray());
+            case "feud":
+                Feuds.ForceNext = true;
+                if (rest.Trim() == "night") { Feuds.Night(); return "night run"; }
+                return "next person with a foe asks for a weapon; their night is lethal";
             case "facesupply":
                 return People.FaceSupply();
             case "disguised":
