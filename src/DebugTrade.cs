@@ -289,6 +289,28 @@ public static class DebugTrade
                 StoreClient cl = Client();
                 return string.Join("\n", EmporiumEntry.Instance.backInvinvElement.childItems.Select(i => i.identifier + " owned=" + GeneralHelper.IsItemOwned(i) + " buys=" + (cl != null && cl.IsClientBuyingThisItem(i)) + " value=" + i.unitValue + " features=" + string.Join(",", (i.itemFeatures ?? new List<ItemFeature>()).Select(f => f.identifier).ToArray())).ToArray());
             }
+            case "bargain":
+            {
+                // bargain <discount|markup|buymarkup|buydiscount|blackmail|threaten> [percent]: press the game's bargain button.
+                string[] a = rest.Split(' ');
+                int pct = a.Length > 1 ? int.Parse(a[1]) : 25;
+                BargainUIManager b = BargainUIManager.Instance;
+                if (b == null) return "no bargain panel";
+                switch (a[0])
+                {
+                    case "discount": b.OfferDiscount(pct); break;
+                    case "markup": b.OfferMarkup(pct); break;
+                    case "buymarkup": b.OfferBuyingMarkup(pct); break;
+                    case "buydiscount": b.DemandBuyingDiscount(pct); break;
+                    case "blackmail": b.Blackmail(); break;
+                    case "threaten": b.ThreatenAug(); break;
+                    default: return "unknown bargain";
+                }
+
+                StoreClient cl = Client();
+                Person who = People.Of(cl);
+                return cl == null ? "nobody" : cl.displayName + ": intent " + cl.clientIntent + (who != null ? ", trust " + who.GoodTrades + " (" + Math.Round(who.TrustXp, 2) + "), favoured " + who.Favoured + ", squeezed " + who.Squeezed + ", grudge " + who.Grudge : "") + ", street " + Street.Cred;
+            }
             case "facevariety":
                 return People.FaceVariety(20);
             case "nameaudit":

@@ -206,6 +206,13 @@ This is the complete list. Every system, every new character and every kind of n
   - They change which rare customers appear and the mood of what customers say.
 - **Watch intel.** Finding the revived "Neural Watch" intel report makes harsh events 2.5× more likely for 14 days.
 
+### Bargains
+- **People remember how you bargained with them.** The game's bargain panel settles faction reputation; the person keeps their own memory of it.
+- **A discount for a buyer, or paying a seller more,** builds their trust like extra business, and they mention it next time.
+- **A markup they swallowed, or a discount squeezed out of a seller,** costs their trust. A big one (50%+), the third time, or anyone sharp-eyed holds a grudge. Half of those who walk out over your price hold one too.
+- **Blackmail or a false aug accusation** leaves a grudge. Shaking down a wanted fugitive also costs you street standing.
+- **Trust counts what an item is worth,** not what a bargain made it cost, so a markup never earns extra trust.
+
 ### Street standing
 - **Fence or rat.** Thieves, the black market and wanted people track how you treat them. Buying from them, buying stolen goods and selling to criminal buyers raises your standing (+1 each, at most +3 a day). Reporting someone lowers it (-4, or -12 for a thief, black-market trader or anyone selling stolen goods or contraband); turning in a wanted fugitive -15, shooting one -6, shooting a thief -5. It drifts 1 point toward neutral every other day.
 - **Fence (30+):** thieves' items show a "Friends' price" (-10%), criminal buyers bring 25% more money, and they mention it.
@@ -273,7 +280,7 @@ This is the complete list. Every system, every new character and every kind of n
   - two cut mentor notes (rent, marketplace requests) and a to-do list
 
 ### Portraits
-- **45 extra customer faces** made from the game's own art (heads and bodies recombined within the same pool, with hair, skin and clothes recoloured). They're mixed into the random face pools, and each has a matching aug version for when a person is taken.
+- **83 extra customer faces** made from the game's own art (heads and bodies recombined, with hair, skin and clothes recoloured), including new scientists, medics and engineers so the lab-coat and engineering jobs don't keep sending the same one or two people. They're mixed into the random face pools, and each has an aug version with the game's own implant for when a person is taken.
 
 ### Warnings and notes
 - **Rent and mortgage warning** once a day when a payment is due within 2 days and you can't cover it.

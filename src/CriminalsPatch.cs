@@ -160,6 +160,12 @@ public static class Street
         }
     }
 
+    // Blackmailing a wanted fugitive: the street hears you shake down one of theirs.
+    public static void OnShakedown()
+    {
+        Change(-6);
+    }
+
     public static void OnShot(StoreClient c)
     {
         if (IsCriminal(c) && string.IsNullOrEmpty(c.wantedPosterId))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.17
+- **People remember how you bargained with them.** The bargain panel's discounts, markups, squeezing a seller, blackmail and aug accusations now stick to the person, not just the faction. A good price builds their trust and they mention it next visit; a markup they swallowed or a discount squeezed out of them costs trust, and a big one, the third time, or anyone sharp-eyed turns into a grudge ("Same prices as last time? Or are you feeling greedy again?"). Walking out over your price, blackmail, or calling a human an aug leaves a grudge; shaking down a wanted fugitive also costs you street standing. Trust from a sale now counts what the item is worth, not the marked-up price, so overcharging never earned extra trust.
+- **38 new faces for scientists, medics and engineers.** Made from the game's own portraits (other people's heads on lab coats, scrubs and overalls, with the clothing recoloured), so nurses, doctors, pharmacists, chemists and inventors are no longer the same one or two people. 83 extra faces in all.
+- **The aug implant now matches the game's.** People taken by augs show the game's own small temple chip, pixel for pixel (green, sometimes pink), instead of the mod's larger one.
+
 ## 1.0.16
 - **More different people in the jobs that kept repeating.** Every nurse, doctor, pharmacist and chemist shared the game's two or so scientist faces, the Lower Level Inventor had a single face and miners were limited to two, so you kept meeting the same one or two people in those jobs. They now also draw from the closest matching art: medic faces for the lab-coat jobs, engineer faces for the inventor and every scavenger face for miners. In testing, eight miners brought six different people instead of two.
 

@@ -55,6 +55,8 @@ public sealed class Person
     public int TabDebt;         // credits they owe on tab (Tab)
     public int TabDueDay = -1;  // day they are due back to settle it
     public int TabMisses;       // times they came back without paying
+    public int Favoured;        // bargains in their favour (discounts, paid more)
+    public int Squeezed;        // markups they swallowed, discounts squeezed out of them
 }
 
 public sealed class FateEvent
@@ -1233,6 +1235,8 @@ public static class People
             return;
         }
 
+        // The item's worth, not what a bargain made it cost: a markup earns no extra trust.
+        value = Bargains.PreBargain(item, value);
         double xp = value / 140.0;
         if (item != null && (item.IsTag("HIGH_QUALITY") || item.IsTag("LUXURY_ITEM") || (item.identifier != null && (item.identifier.Contains("premium") || item.identifier.Contains("pure") || item.identifier.Contains("luxury")))))
         {
@@ -1249,11 +1253,31 @@ public static class People
             xp *= 1.4;
         }
 
+        AddTrust(p, xp);
+    }
+
+    // Trust from business (or a bargain): at most 2 points gained a day;
+    // a negative amount takes trust away.
+    public static void AddTrust(Person p, double xp)
+    {
         int today = Today();
         if (p.TrustDay != today)
         {
             p.TrustDay = today;
             p.TrustToday = 0;
+        }
+
+        if (xp < 0)
+        {
+            p.TrustXp += xp;
+            while (p.TrustXp < 0 && p.GoodTrades > 0)
+            {
+                p.TrustXp += 1.0;
+                p.GoodTrades--;
+            }
+
+            p.TrustXp = Math.Max(0, p.TrustXp);
+            return;
         }
 
         p.TrustXp += xp;

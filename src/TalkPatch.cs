@@ -49,6 +49,24 @@ public static class Talk
         "You ever think about the people you shoot? I think about you."
     };
 
+    // Someone you overcharged, or squeezed on their own goods.
+    private static readonly string[] Squeezed =
+    {
+        "Same prices as last time? Or are you feeling greedy again?",
+        "I checked what you charged me last time. I know what that stuff's worth.",
+        "Let's keep it honest today. I still remember the last deal.",
+        "You squeezed me last time. I'm only here because the next shop's worse."
+    };
+
+    // Someone you gave a good price.
+    private static readonly string[] Favoured =
+    {
+        "You gave me a good price last time. I haven't forgotten.",
+        "I told my people you were fair with me. Don't prove me wrong.",
+        "Came back because you treated me right last time.",
+        "Last time you went easy on me. Least I can do is buy here again."
+    };
+
     // A regular buyer who came with more to spend (Supplier.OnArrive).
     private static readonly string[] RegularBuyer =
     {
@@ -638,6 +656,16 @@ public static class Talk
         if (p.Shot > 0)
         {
             Add(o, 40, WasShot, me);
+        }
+
+        // Bargains they remember (BargainPatch).
+        if (p.Squeezed > 0)
+        {
+            Add(o, 35, Squeezed, me);
+        }
+        else if (p.Favoured > 0 && !p.Grudge)
+        {
+            Add(o, 25, Favoured, me);
         }
 
         if (!p.Grudge && p.GoodTrades >= 6)

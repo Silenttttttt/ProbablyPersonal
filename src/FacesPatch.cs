@@ -6,8 +6,8 @@ using UnityEngine;
 
 // More faces. The game's random customer faces come from numbered pools
 // (maleLower1, maleLower2, ...): SpriteDict.GetPool counts up from 1 until a
-// key is missing. This mod carries 45 extra portraits made from the game's
-// own art (heads and bodies recombined within the same pool, hair, skin and
+// key is missing. This mod carries 83 extra portraits made from the game's
+// own art (heads and bodies recombined, hair, skin and
 // clothes recoloured) packed into the DLL as one resource, "mc_faces".
 // They are appended after each pool's last number, so every random draw can
 // now land on them, and everything that reads a face's pool (names by gender,
@@ -37,7 +37,7 @@ public static class Faces
         {
             ModConfig cfg = ModConfig.For("local.silent.moreconsequences");
             _extraSetting = cfg.Define("extra_faces", true, "Faces", () => "Extra customer faces",
-                () => "45 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.", true);
+                () => "83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.", true);
             _augSetting = cfg.Define("aug_faces", true, "Faces", () => "Implant on taken faces",
                 () => "Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.");
         }
