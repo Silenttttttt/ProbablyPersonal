@@ -59,6 +59,9 @@ public sealed class Person
     public int Squeezed;        // markups they swallowed, discounts squeezed out of them
     public int FirstDay = -1;   // day they first walked in (tracked since 1.0.26)
     public int LastDay = -1;    // day they last walked in
+    public string PleaWord;     // what they remember of your answer to a plea (PleaTalk.Recall)
+    public string PleaWordFrom; // whose plea it was, when they only heard about it
+    public bool PleaWordTold;   // already brought it up at the counter
 }
 
 public sealed class FateEvent
@@ -2154,6 +2157,7 @@ public static class People
         Person p = tag.Who;
         string meaning = TraitMeaning(p.Trait);
         Notice.Toast(p.Name + ", " + p.Role + ". " + TraitLabel(p.Trait) + (meaning.Length > 0 ? ": " + meaning : "") + ". " + Capital(Standing(p)) + "." + Kin.Summary(p));
+        ModSafety.Try("PleaTalk.Recall", () => PleaTalk.Recall(p));
     }
 
     public static string Capital(string text)

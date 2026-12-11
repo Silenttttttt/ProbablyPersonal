@@ -58,6 +58,7 @@ public sealed class AidRecord
     public string Stance;
     public bool KeptWord;   // promised to help and did: said once, in their outcome line
     public bool WordSaid;
+    public int Matching = -1; // your items they'd take when they asked (-1 unknown)
 
     // 0 token, 1 partial, 2 covered, 3 generous.
     public int Tier(int need)
@@ -571,7 +572,7 @@ public static class Aftermath
     // Whose story the next outcome lines tell (pronoun tokens in the log text).
     private static Person _pron;
 
-    private static Person PersonFor(AidRecord rec)
+    public static Person PersonFor(AidRecord rec)
     {
         Person p = null;
         if (rec != null && rec.PersonId != null && People.State.All.TryGetValue(rec.PersonId, out p))
@@ -587,7 +588,9 @@ public static class Aftermath
         log = Pron.Fill(_pron, log);
         for (int i = 0; i + 1 < reps.Length; i += 2)
         {
-            ModRep((string)reps[i], (int)reps[i + 1]);
+            // What you said to them scales it (PleaTalk.Tone).
+            int amount = (int)reps[i + 1];
+            ModRep((string)reps[i], amount * (amount > 0 ? _gainPct : _lossPct) / 100);
         }
 
         if (title != null)
@@ -598,8 +601,14 @@ public static class Aftermath
         if (_kept != null)
         {
             // A promise to help that still ended badly: you tried, as you said.
-            log += good ? _kept : " At least you tried, as you promised (+1).";
+            log += good ? _kept : " At least you tried, as you promised (+" + PleaTalk.KeptRep + ").";
             _kept = null;
+        }
+
+        if (_tail != null)
+        {
+            log += Pron.Fill(_pron, _tail);
+            _tail = null;
         }
 
         Notice.Log(log, good ? Notice.Good : Notice.Bad);
@@ -609,6 +618,25 @@ public static class Aftermath
     // line also says you kept your word (instead of a line of its own).
     private static string _kept;
 
+    // Set while settling a plea: how your answer scales their outcome's
+    // reputation, and the line that says why.
+    private static int _gainPct = 100;
+    private static int _lossPct = 100;
+    private static string _tail;
+
+    private static void SetTone(AidRecord aid, bool helped)
+    {
+        PleaTalk.Tone(aid, helped, out _gainPct, out _lossPct, out _tail);
+    }
+
+    private static void ClearTone()
+    {
+        _gainPct = 100;
+        _lossPct = 100;
+        _tail = null;
+        _kept = null;
+    }
+
     private static bool Roll(int percent)
     {
         return Rng.Next(100) < percent;
@@ -617,6 +645,11 @@ public static class Aftermath
     // ----- graded help ----------------------------------------------------
 
     // Roughly what it takes, in credits of goods, to actually solve their problem.
+    public static int NeedFor(string id)
+    {
+        return Need(id);
+    }
+
     private static int Need(string id)
     {
         switch (id)
@@ -743,7 +776,7 @@ public static class Aftermath
         }
 
         string kept = aid.KeptWord ? "You kept your word to " + aid.Name + ", and word of what you gave (" : "Word of what you gave " + aid.Name + " (";
-        int shown = aid.KeptWord ? rep + 1 : rep;
+        int shown = aid.KeptWord ? rep + PleaTalk.KeptRep : rep;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
         Notice.Log(kept + aid.Given + " credits' worth, free) got around: " + People.FactionName(aid.Faction) + " reputation +" + shown + (share >= 0.75 ? ", and the people close to them heard about it." : "."), Notice.Good);
     }
@@ -807,7 +840,7 @@ public static class Aftermath
         int tier = aid.Tier(Need(id));
         string who = string.IsNullOrEmpty(aid.Name) ? "They" : aid.Name;
         _pron = PersonFor(aid);
-        _kept = aid.KeptWord && !aid.WordSaid ? " You kept your word, too (+1)." : null;
+        _kept = aid.KeptWord && !aid.WordSaid ? Vary(" You kept your word, too (+" + PleaTalk.KeptRep + ").", " You said you'd see what you could do, and you did (+" + PleaTalk.KeptRep + ").", " Your promise held (+" + PleaTalk.KeptRep + ").", " People noticed you kept your word (+" + PleaTalk.KeptRep + ").") : null;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
         string how = Kind(aid);
         int o;
@@ -967,14 +1000,18 @@ public static class Aftermath
         }
     }
 
-    private static void ResolvePlea(PlayerStore store, string id, bool helped)
+    private static void ResolvePlea(PlayerStore store, string id, bool helped, AidRecord rec)
     {
         const string Lower = "FACTION_LOWER_LEVEL";
         const string Market = "FACTION_BLACK_MARKET";
         string Sec = StoreClient.FACTION_SECURITY;
 
-        AidRecord rec;
-        string who = State.Aid.TryGetValue(id, out rec) && rec != null && !string.IsNullOrEmpty(rec.Name) ? rec.Name : null;
+        if (rec == null)
+        {
+            State.Aid.TryGetValue(id, out rec);
+        }
+
+        string who = rec != null && !string.IsNullOrEmpty(rec.Name) ? rec.Name : null;
         string pid = rec != null ? rec.PersonId : null;
         _pron = PersonFor(rec);
         switch (id)
@@ -1270,7 +1307,8 @@ public static class Aftermath
                 State.Aid.Remove(id);
                 if (!handled)
                 {
-                    Queue("refuse:" + id, Rng.Next(2), 0);
+                    // Keep who it was and what you said for the outcome line.
+                    State.Queue.Add(new PendingOutcome { Day = today + Rng.Next(2), Kind = "refuse:" + id, Aid = aid });
                 }
             }
         }
@@ -1437,14 +1475,31 @@ public static class Aftermath
         if (pending.Kind.StartsWith("help:"))
         {
             AidRecord aid = pending.Aid ?? new AidRecord { Items = 1, Paid = 60 };
-            ResolveHelp(store, pending.Kind.Substring(5), aid);
-            _kept = null;
+            SetTone(aid, true);
+            try
+            {
+                ResolveHelp(store, pending.Kind.Substring(5), aid);
+            }
+            finally
+            {
+                ClearTone();
+            }
+
             return;
         }
 
         if (pending.Kind.StartsWith("refuse:"))
         {
-            ResolvePlea(store, pending.Kind.Substring(7), false);
+            SetTone(pending.Aid, false);
+            try
+            {
+                ResolvePlea(store, pending.Kind.Substring(7), false, pending.Aid);
+            }
+            finally
+            {
+                ClearTone();
+            }
+
             return;
         }
 

@@ -114,6 +114,22 @@ public static class Kin
         }
     }
 
+    // The living people close to them: who hears what you said to them.
+    public static List<Person> Close(Person p)
+    {
+        List<Person> close = new List<Person>();
+        foreach (Link link in LinksOf(p))
+        {
+            Person q;
+            if (IsClose(link.Kind) && People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive)
+            {
+                close.Add(q);
+            }
+        }
+
+        return close;
+    }
+
     private static bool IsClose(string kind)
     {
         return kind == "family" || kind == "partner" || kind == "friend" || kind == "crew" || kind == "follows" || kind == "leads";

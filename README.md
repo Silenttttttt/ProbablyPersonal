@@ -113,12 +113,13 @@ This is the complete list. Every system, every new character and every kind of n
 - **Shooting her is costly.** It costs 15 Security and 10 Upper Levels reputation and brings two weeks of extra inspections, and her replacement charges 50% more. Neither board sends anyone while she's dead or jailed.
 
 ### Pleas, gifts and aftermath
-- **New choices for people who come with a need.** The sick child's caretaker, the wounded man, the desperate lover, the addict, the hungry family and similar visitors get three choice bubbles:
-  - **"I'll see what I can do"** is a promise. Keeping it adds +1; breaking it is worse than a no (−2 Lower Levels).
+- **New choices for people who come with a need.** The sick child's caretaker, the wounded man, the desperate lover, the addict, the hungry family and similar visitors get up to five answers (fewer when the dialogue box has fewer bubbles: "Tell me more" goes first):
+  - **"I'll see what I can do"** is a promise. Keep it (at least about a third of what they need) for +2 Lower Levels and their trust; a token is −1 and costs trust; nothing at all is −3 (−5 if they're well-connected), a grudge, and the people close to them think less of you. They bring it up next visit.
+  - **"I've got nothing for you today." / "I can't help today."** is an honest no. With nothing they'd take in stock it costs nothing, and whatever happens to them isn't blamed on you; with stock it halves the blame.
+  - **"Not my problem."** Their faction hears it (−2, −4 if well-connected, −1 if well-off), they hold a grudge and their people hear. Help given afterwards earns half. The black market respects a straight no (+1).
   - **"Tell me more"** tells you their story and who they're tied to.
-  - **"Not my problem."**
-  - **Plea-specific answers:** pay the clinic queue (80₵), pay for a detox bed (45% chance they use it), talk the lover down (55% chance it works), or call Security on the wounded man.
-  - **"At cost for you":** hungry and thirsty spacers and the sick of the Lower Levels can be offered food, water or medicine at 40% off for that visit. It counts as keeping a promise.
+  - **Plea-specific answers:** pay the clinic queue (80₵, +1 Security), pay for a detox bed (45% chance they use it: +3; if not, 30% chance of a 30₵ refund), talk the lover down (55% chance it works), or call Security on the wounded man (his people turn on you).
+  - **"At cost for you":** hungry and thirsty spacers and the sick of the Lower Levels can be offered food, water or medicine at 40% off for that visit (+1 if they buy).
 - **Outcomes come the next morning, graded by how much you actually helped.**
   - A sick child can die, hold on, recover, or be saved along with two other children.
   - The wounded man can bleed out, get home, or have his crew drop its grudge against you.
