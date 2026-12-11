@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.23
+- **The Revolution contact looks the part.** The contact who warns you about Arthur Lafleur (and comes back after) wore a random Lower Levels face; they now get one of the game's Revolution portraits.
+
 ## 1.0.22
 - **You can feed Billy.** Billy, one of the customers the game cut and the mod brings back, asks for food, but the game never finished him: both of his answers were refusals, and the food offer only opened behind "Sorry, can't help", which sent him away. He now gets a third answer, "Let me see what I have.", that opens the offer. Put anything to eat or drink on the counter (food, snacks, soda, water; not alcohol) and accept to give it to him.
 - **Sellers who ask for something now actually take it.** Some of the game's sellers carry a wish list but can only sell. The ice miner wants substance, for example, and the mod has him say so ("I'm short on substance... 4% a piece"), but the trade window never let you sell him any. They now buy as well as sell: hand them what they asked for, then take the better wholesale price.

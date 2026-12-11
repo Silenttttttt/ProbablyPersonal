@@ -141,7 +141,7 @@ public static class WantedDepthHelper
         StoreClient client = new StoreClient();
         client.identifier = "md_lafleur_tipoff";
         client.displayName = L("wantedDepth_name_revolution_contact");
-        client.spriteName = SpriteDict.GetRandomLowerLevelSpriteName();
+        client.spriteName = SpriteDict.GetRandomRevSpriteName();
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
         client.nonShootable = true;
@@ -159,7 +159,7 @@ public static class WantedDepthHelper
         StoreClient client = new StoreClient();
         client.identifier = "md_lafleur_followup";
         client.displayName = L("wantedDepth_name_revolution_contact");
-        client.spriteName = SpriteDict.GetRandomLowerLevelSpriteName();
+        client.spriteName = SpriteDict.GetRandomRevSpriteName();
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
         client.nonShootable = true;
