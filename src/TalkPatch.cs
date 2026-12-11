@@ -10,7 +10,7 @@ using System.Linq;
 // own tells (InfectionPatch.cs).
 //
 // Placeholders: {me} their first name, {kin} the other person's first name,
-// {rel} what that person is to them, {fac} their faction, {news} a headline.
+// {rel} what that person is to them, {fac} their faction.
 public static class Talk
 {
     private static readonly Random Rng = ModRandom.New();
@@ -224,12 +224,123 @@ public static class Talk
         "They searched my bag twice on the way here."
     };
 
-    private static readonly string[] NewsTalk =
+    // What people say about the news. Nobody reads a headline out loud: they
+    // pass on what they heard, and most of the mod's stories happened at
+    // your counter, so they know who they're talking to. Keyed by the
+    // headline (the mod's own stories) or the world event id.
+    private static readonly Dictionary<string, string[]> NewsTalk = new Dictionary<string, string[]>
     {
-        "You see the paper? \"{news}\". Everyone's talking about it.",
-        "\"{news}\". Unbelievable, right?",
-        "My whole block is arguing about \"{news}\".",
-        "Did you hear? {news}. The station gets stranger every week."
+        { "Shopkeeper pulls a shotgun over a debt", new[] {
+            "Heard you pulled the shotgun on someone over a tab. Half the corridor says good for you. The other half's counting what they owe.",
+            "People are saying you'll point a gun at a debtor now. I always pay, just so you know." } },
+        { "Fugitive turned in at shop counter", new[] {
+            "Someone handed a fugitive to Security at a counter around here. People are asking whose counter.",
+            "My whole block's arguing about that fugitive getting turned in. Some call it civic duty. Some call it something else." } },
+        { "Fraud arrest on the Lower Levels", new[] {
+            "That forger got picked up. Heard a shopkeeper pressed charges. Good. Fakes make everyone look bad.",
+            "One less fake-seller on the deck, I hear. Wonder who finally reported them." } },
+        { "Corridor shop's quiet kindness", new[] {
+            "Someone's been telling everyone a shopkeeper helped them out when they were broke. Sounded like you.",
+            "Heard a story about a shop that gave somebody what they needed on credit, and they came back and paid. Doesn't happen much down here." } },
+        { "Aug put down at corridor shop", new[] {
+            "They say an aug walked into a shop wearing someone's face, and the shopkeeper shot it. The family thanked them. Can you imagine thanking someone for that?",
+            "That aug that got shot in a shop around here... the family says it hadn't been him for days. I keep looking at my neighbours now." } },
+        { "Residents report relatives \"not themselves\"", new[] {
+            "People keep saying their relatives come home wrong. Smiling too much. I don't sleep well anymore.",
+            "Everyone's got a cousin who's \"not themselves\" lately. It's not funny anymore." } },
+        { "Officer shot on duty", new[] {
+            "An officer got shot in a shop on this corridor. Security's been in a mood ever since.",
+            "Heard a Security officer took a bullet at a counter around here. Expect a lot more uniforms." } },
+        { "Officer killed in shop", new[] {
+            "An officer died in a shop around here. Somebody painted thanks on the wall on Deck 3. Security scrubbed it off twice.",
+            "Security lost one of theirs at a counter on this deck. They're going to make the whole corridor pay for it." } },
+        { "Patients sickened at Lower Levels clinic", new[] {
+            "The clinic made people sick. Bad supplies from some corridor shop, they're saying. Check your stock, will you?",
+            "Heard patients got worse at the clinic, not better. Somebody sold them bad goods." } },
+        { "Overdose on Deck 4", new[] {
+            "Someone on Deck 4 took too much of something. Bought it at a shop, they say. Heartbroken, poor thing.",
+            "There was a funeral on Deck 4. Pills from a corridor shop. Nobody's saying which." } },
+        { "Neighbours pull together", new[] {
+            "Deck 4 looked after one of their own this week. A shop sent supplies, I heard. Nice to hear something good.",
+            "Somebody was in a bad way and the whole block nursed them through it. That's the corridor at its best." } },
+        { "Break-in on Deck 4", new[] {
+            "Someone broke down a door on Deck 4 to get at an ex. Tools came from a shop the day before, they say.",
+            "Heard about the break-in? Love makes people stupid. And somebody sold them the crowbar." } },
+        { "Radioactive barrels found in shop", new[] {
+            "Security found corporate waste in a shop on this corridor. Glowing barrels, right where people buy food.",
+            "Is it true about the barrels? The ones Security dug out of a shop around here? I'm keeping my distance from your back room." } },
+        { "Board official wounded in shop", new[] {
+            "Somebody shot the Trade Board woman. She lived. She'll remember, too.",
+            "Heard the Board official got shot doing her rounds. Nobody's crying about it, but nobody's saying it out loud either." } },
+        { "Trade Board official killed", new[] {
+            "The Board official's dead. Shot at a counter around here. They're sending someone new, and they say she'll be worse.",
+            "Somebody finally shot the Trade Board woman. Half the shopkeepers on the deck are pretending to be sad." } },
+        { "Trade Board official arrested for extortion", new[] {
+            "The Board woman got arrested for shaking down shops. Took a shopkeeper with nerve to report her.",
+            "Heard someone reported the Board official for all those \"donations\". About time." } },
+        { "Shouting match turns into brawl on Deck 4", new[] {
+            "There was a fight on Deck 4. Someone's ex, someone's new partner. Both in the clinic now.",
+            "Deck 4 had a brawl over a breakup. Everyone was watching. Nobody stepped in." } },
+        { "Addict checks into clinic", new[] {
+            "Someone paid for an addict's clinic bed. A shopkeeper, they say. Was that you?",
+            "Heard an addict from around here is clean and in the clinic. Somebody paid the fee for them." } },
+        { "Wanted fugitive shot dead", new[] {
+            "A wanted face got shot dead in a shop around here. Bounty paid. Their friends weren't happy.",
+            "They say a fugitive died at a counter on this corridor. Security's pleased. Their crew isn't." } },
+        { "Shooting at corridor shop", new[] {
+            "Somebody got shot at a shop around here. Neighbours say the shopkeeper fired first. I'm just telling you what they say.",
+            "Heard about the shooting? People are nervous to walk into counters on this corridor." } },
+        { "Third body this week", new[] {
+            "Three bodies in one shop in a week, people are saying. My mother told me not to come here.",
+            "They're counting the dead at a shop on this corridor. I came anyway. Don't make me regret it." } },
+        { "Revolution sympathizer detained", new[] {
+            "Security took a Revolution kid from a shop around here. The Revolution's calling the shopkeeper a collaborator.",
+            "Heard a shopkeeper called Security on a Revolution sympathizer. That kind of thing gets remembered." } },
+        { "Arrest at corridor shop", new[] {
+            "Somebody got led out of a shop in cuffs. The shopkeeper raised the alarm, they say.",
+            "Saw Security marching someone out of a shop on this corridor. People are watching what they say at counters now." } },
+        { "Shop wrecked overnight", new[] {
+            "A shop around here got smashed up overnight. Everyone knows why. Nobody's saying.",
+            "Heard a shop got wrecked last night. Somebody's crew settling a score." } },
+        { "Scene at corridor shop", new[] {
+            "Someone tore a shop counter apart over a dead relative. Nobody called Security. Says a lot.",
+            "Heard about the scene at that shop? Grief does that to people." } },
+        { "Corridor feud quietly ends", new[] {
+            "That feud with the crews just stopped. No shots, nothing. Somebody paid somebody.",
+            "The crews have gone quiet about that shop they hated. Wild's work, I'd bet." } },
+        { "Extortion charges against Trade Board official dropped", new[] {
+            "The Board woman's out. Witnesses changed their minds. Funny how that happens.",
+            "They let the Trade Board official go. Procedural matter, Security says. Sure." } },
+        { "martial_law", new[] {
+            "Martial law. I got stopped three times on the way here.",
+            "Soldiers on every deck. Keep your head down and your receipts handy." } },
+        { "security_crackdown", new[] {
+            "Security's cracking down. They took my neighbour's whole stash and half his furniture.",
+            "With this crackdown, I wouldn't keep anything interesting on the shelves." } },
+        { "security_checkpoint", new[] {
+            "There's a new checkpoint on the lift. They went through my whole bag.",
+            "Took me twice as long to get here. Checkpoints everywhere." } },
+        { "security_budget_cut", new[] {
+            "Security's broke, I hear. Fewer patrols. Thieves are celebrating.",
+            "With the budget cut there's barely a uniform on the deck. Lock your door at night." } },
+        { "security_budget_increase", new[] {
+            "Security got more money. New uniforms, new guns, same attitude.",
+            "Bigger Security budget. That means more patrols, and more questions." } },
+        { "reduced_patrol", new[] {
+            "Patrols are thin this week. Good for some business, bad for others.",
+            "Hardly saw a patrol on the way. People are getting bold." } },
+        { "extra_patrol", new[] {
+            "Patrols everywhere. You can't sneeze without an officer asking what you ate.",
+            "Extra patrols this week. Careful what you sell." } },
+        { "surveillance_upgrade", new[] {
+            "New cameras on every corner. Smile.",
+            "They put cameras in the lift. Watch what you say, the walls have eyes now." } },
+        { "emergency_lockdown", new[] {
+            "The lockdown nearly kept me home. Half the decks are sealed.",
+            "Lockdown. I had to talk my way past two doors to get here." } },
+        { "tactical_deployment", new[] {
+            "Armored teams on the lower decks. Someone's in serious trouble.",
+            "Did you see the tactical teams? Rifles and everything. Nobody's saying what for." } },
     };
 
     private static readonly string[] AugFear =
@@ -641,7 +752,11 @@ public static class Talk
         if (news.Count > 0)
         {
             Headline h = news[Rng.Next(news.Count)];
-            Add(o, 12, NewsTalk, new Dictionary<string, string> { { "news", h.Title } });
+            string[] said;
+            if (NewsTalk.TryGetValue(h.Key ?? h.Title ?? "", out said))
+            {
+                Add(o, 12, said, me);
+            }
         }
 
         int taken = 0;

@@ -19,6 +19,7 @@ public sealed class Headline
     public int Day;
     public int Until;
     public string Title;
+    public string Key;     // what talk about it is filed under (world events); null: Title
     public string Body;
     public bool Countdown;
     public int Printed = -1;   // the one morning paper it ran in (stories run once; gossip keeps them longer)

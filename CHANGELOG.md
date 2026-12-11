@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.13
+- **Customers talk about the news like people.** They used to read headlines out word for word ("My whole block is arguing about \"Fugitive turned in at shop counter\"."). Every story the mod puts in the paper, and every station-wide event, now has its own lines in plain speech, and since most of those stories happened at your counter, customers talk to you knowing that: "Someone handed a fugitive to Security at a counter around here. People are asking whose counter." / "Martial law. I got stopped three times on the way here."
+
 ## 1.0.12
 - **Works with the Junker update (1.0.1.5).** Tested on the new version: everything loads and the self-checks pass.
 - **Revived lore items are real items again.** The intel reports, mentor notes, ship systems and antique gun receivers the mod adds to scrap pulls came out as blank placeholders with no name or value, because newer game versions load the game's own copy of the directory those items are added to and refused the mod's. They now go into the game's copy and spawn properly (for example "Intel Report on Neural Church #1", 200₵).

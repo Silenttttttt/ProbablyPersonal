@@ -281,7 +281,7 @@ public static class WorldEventsState
         }
 
         int today = People.Today();
-        return new Headline { Day = today, Until = today + Math.Max(0, _daysRemaining - 1), Title = status.displayName, Body = body, Countdown = true };
+        return new Headline { Day = today, Until = today + Math.Max(0, _daysRemaining - 1), Title = status.displayName, Key = status.identifier, Body = body, Countdown = true };
     }
     private static int _cooldownDaysRemaining { get { return Aftermath.State.WorldEventCooldown; } set { Aftermath.State.WorldEventCooldown = value; } }
 
