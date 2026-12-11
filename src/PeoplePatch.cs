@@ -2863,11 +2863,22 @@ public static class PeopleHeaderPatch
                 }
             }
 
-            string head = string.IsNullOrEmpty(line) ? "" : Styled(line);
+            string tail = Marker + (vanilla.Length > 0 ? "\n<size=85%><color=#5E5A52>" + vanilla + "</color></size>" : "");
 
-            sub.text = head + Marker + (vanilla.Length > 0 ? "\n<size=85%><color=#5E5A52>" + vanilla + "</color></size>" : "");
+            // Too many tags for the room above the section bar: drop the least
+            // telling ones before shrinking the text.
+            List<string> parts = line.Split(new[] { " · " }, StringSplitOptions.None).ToList();
+            while (true)
+            {
+                sub.text = Styled(string.Join(" · ", parts.ToArray())) + tail;
+                int drop = parts.Count > 3 ? Expendable(parts) : -1;
+                if (Layout(___frame, sub, drop < 0) || drop < 0)
+                {
+                    break;
+                }
 
-            Layout(___frame, sub);
+                parts.RemoveAt(drop);
+            }
         });
     }
 
@@ -2875,12 +2886,29 @@ public static class PeopleHeaderPatch
     // section bar. Measured from the bar itself, so extra lines push the name
     // up instead of spilling over it. Base sizes are remembered so repeated
     // refreshes do not compound.
-    private static void Layout(NegotiationTabletFrame frame, TMPro.TextMeshProUGUI sub)
+    // Which tag to give up first: why they came, then "New face", then the last one.
+    private static int Expendable(List<string> parts)
+    {
+        for (int i = parts.Count - 1; i >= 2; i--)
+        {
+            if (parts[i].StartsWith("Came for", StringComparison.Ordinal))
+            {
+                return i;
+            }
+        }
+
+        int fresh = parts.FindIndex(2, t => t.ToLowerInvariant().Contains("new face"));
+        return fresh >= 0 ? fresh : parts.Count - 1;
+    }
+
+    // Returns false when the details don't fit at full size and shrinking
+    // wasn't allowed (the caller then drops a tag and tries again).
+    private static bool Layout(NegotiationTabletFrame frame, TMPro.TextMeshProUGUI sub, bool shrink)
     {
         TMPro.TextMeshProUGUI name = frame.clientName;
         if (name == null || frame.sectionHeader == null)
         {
-            return;
+            return true;
         }
 
         float[] remembered;
@@ -2945,6 +2973,19 @@ public static class PeopleHeaderPatch
             WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, 530f, nameH);
             room = bottom - TopLimit - nameH - Gap;
         }
+        if (!shrink)
+        {
+            // Each line stays one row, with some slack: a tag row that wraps is
+            // what ran under the section bar, even when the measured room said
+            // it fit (the tablet can be drawn narrower than measured).
+            float oneRow = sub.GetPreferredValues(sub.text, 100000f, 0f).y;
+            float atWidth = sub.GetPreferredValues(sub.text, Width * 0.9f, 0f).y;
+            if (subH > room || atWidth > oneRow + 2f)
+            {
+                return false;
+            }
+        }
+
         if (subH > room && room > 20f)
         {
             sub.fontSize = Math.Max(nameBase * 0.6f, sub.fontSize * room / subH);
@@ -2961,7 +3002,7 @@ public static class PeopleHeaderPatch
         UnityEngine.RectTransform subParent = sub.rectTransform.parent as UnityEngine.RectTransform;
         if (subParent == null)
         {
-            return;
+            return true;
         }
 
         UnityEngine.Vector3 left = subParent.InverseTransformPoint(nc[0]);
@@ -2972,6 +3013,7 @@ public static class PeopleHeaderPatch
         float pad = (w - Width) * 0.5f;
         WildNetworkUI.SetRect(sub.rectTransform, x + Math.Max(0f, pad), y, Math.Min(w, Width), Math.Max(subH, bottom - subTop));
         sub.gameObject.SetActive(true);
+        return true;
     }
 
     // Distance from the top edge of rect's parent down to a world point, in
