@@ -112,6 +112,17 @@ public static class GunPartsRevivalHelper
             return;
         }
 
+        ArtCheck.DropMissingArt(entries);
+
+        if (entries.Count == 0)
+
+        {
+
+            return;
+
+        }
+
+
         LootRegistry.RegisterTable(ModId, TableId, entries);
 
         float groupWeight = DetermineGroupWeight();

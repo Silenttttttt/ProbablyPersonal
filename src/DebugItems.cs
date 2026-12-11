@@ -159,6 +159,18 @@ public static class DebugSprites
         UnityEngine.Object.Destroy(tex);
     }
 
+    // itemart <id>: save an item's picture and report its size.
+    public static string ItemArt(string id)
+    {
+        GameItem item = DirectoryMaster.Create<GameItem>(id);
+        if (item == null) return "no item " + id;
+        Sprite s = RenderHandler.LoadFromAtlas(item.spriteAtlasPath, item.spritePath);
+        string info = item.spriteAtlasPath + "/" + item.spritePath + " rect " + s.textureRect + " unknown " + (s == RenderHandler.unknownSprite);
+        Save(s, "item_" + id + ".png");
+        item.Destroy();
+        return info;
+    }
+
     public static string Dump(string keys)
     {
         List<string> done = new List<string>();

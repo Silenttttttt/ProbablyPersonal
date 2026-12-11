@@ -272,6 +272,16 @@ public static class DebugTrade
             }
             case "dumpaugbase":
                 return DebugSprites.DumpAugBases();
+            case "wastetrace":
+            {
+                // wastetrace <n> [add]: optionally take a barrel the way the game hands it over, then trace n.
+                string[] a = rest.Split(' ');
+                int n;
+                string added = a.Contains("add") ? "added " + PlayerStore.Instance.TryAddDirectSellingItemToTable("nuclear_waste", true) + "; " : "";
+                return added + Aftermath.DebugWasteTrace(int.TryParse(a[0], out n) ? n : 1);
+            }
+            case "itemart":
+                return DebugSprites.ItemArt(rest.Trim());
             case "dumpsprite":
                 return DebugSprites.Dump(rest);
             case "slips":

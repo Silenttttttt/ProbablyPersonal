@@ -1069,7 +1069,7 @@ public static class Aftermath
         State.WasteUntil = Math.Min(today + 14, Math.Max(State.WasteUntil, today) + 2 * barrels);
         Queue("waste_trace", 3, barrels);
         Notice.Post("Hazardous waste on the premises.",
-            "You took " + barrels + " barrel(s) of corporate waste. Until day " + State.WasteUntil + " the neighbours will notice (Lower Levels reputation drops a little each morning) and inspections come sooner. In 3 days there is a " + Math.Min(90, 15 * barrels) + "% chance Security traces the barrels to you: a fine of " + (WasteFinePerBarrel * barrels) + " credits.",
+            "You took " + barrels + " barrel(s) of corporate waste. Get rid of them within 3 days: on day " + (today + 3) + " Security may trace any still in your shop (" + Math.Min(90, 15 * barrels) + "% chance, a fine of " + WasteFinePerBarrel + " credits per barrel). Either way the neighbours smell it until day " + State.WasteUntil + " (Lower Levels reputation drops a little each morning) and inspections come sooner.",
             Notice.Bad);
     }
 
@@ -1121,7 +1121,7 @@ public static class Aftermath
         {
             if (pending.Kind == "waste_trace")
             {
-                lines.Add("Security is tracing those waste barrels. You will know in " + Math.Max(0, pending.Day - today) + " day(s).");
+                lines.Add("Security is tracing waste barrels. Any still in your shop in " + Math.Max(0, pending.Day - today) + " day(s) can be found.");
             }
             else if (pending.Kind == "lover_weapon")
             {
@@ -1302,6 +1302,36 @@ public static class Aftermath
             who + (melee ? " hurt" : " shot") + " an innocent customer with the " + WeaponOf(aid) + " you sold. Security traced it: reputation down.", sec, -3, lower, -2);
     }
 
+    // Debug: run a waste trace for n barrels now and report what it said.
+    public static string DebugWasteTrace(int barrels)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        int logs = store.nightLogs.Count, cash = store.playerCash;
+        int held = WasteOnPremises();
+        Resolve(store, new PendingOutcome { Kind = "waste_trace", Amount = barrels });
+        return "held " + held + ", cash " + (store.playerCash - cash) + ": " + string.Join(" / ", store.nightLogs.Skip(logs).ToArray());
+    }
+
+    private static int WasteOnPremises()
+    {
+        int n = 0;
+        EmporiumEntry e = EmporiumEntry.Instance;
+        if (e == null)
+        {
+            return 0;
+        }
+
+        foreach (GameItem item in e.GetAllOwnedItems())
+        {
+            if (item != null && item.identifier == "nuclear_waste")
+            {
+                n++;
+            }
+        }
+
+        return n;
+    }
+
     private static void LoverDied(AidRecord aid)
     {
         MarkDied(aid != null ? aid.PersonId : null, "died");
@@ -1404,16 +1434,25 @@ public static class Aftermath
                 break;
 
             case "waste_trace":
-                int chance = Math.Min(90, 15 * pending.Amount);
+                // Only barrels still in the shop can be traced: dumping them
+                // in time is the job you were paid for.
+                int held = Math.Min(pending.Amount, WasteOnPremises());
+                if (held <= 0)
+                {
+                    Notice.Log("Security came sniffing around about waste barrels, but there was nothing in your shop to find.", Notice.Good);
+                    break;
+                }
+
+                int chance = Math.Min(90, 15 * held);
                 if (Rng.Next(100) < chance)
                 {
-                    int fine = WasteFinePerBarrel * pending.Amount;
+                    int fine = WasteFinePerBarrel * held;
                     store.ModCash(-fine, true);
                     ModRep(StoreClient.FACTION_SECURITY, -5);
                     ModRep("FACTION_LOWER_LEVEL", -3);
                     AddInspectionPressure(6);
-                    News.Add("Radioactive barrels found in shop", "Security traced " + pending.Amount + " barrel(s) of unlicensed corporate waste to a Lower Levels shop. The shopkeeper was fined " + fine + " credits. The company that produced the waste was not named.", 4);
-                    Notice.Log("Security traced the waste barrels to you: fined " + fine + " credits, Security and Lower Levels reputation down, inspections sooner for 6 days.", Notice.Bad);
+                    News.Add("Radioactive barrels found in shop", "Security traced " + held + " barrel(s) of unlicensed corporate waste to a Lower Levels shop. The shopkeeper was fined " + fine + " credits. The company that produced the waste was not named.", 4);
+                    Notice.Log("Security found " + held + " waste barrel(s) still in your shop: fined " + fine + " credits, Security and Lower Levels reputation down, inspections sooner for 6 days.", Notice.Bad);
                 }
                 else
                 {

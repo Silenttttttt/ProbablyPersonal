@@ -242,6 +242,12 @@ public static class RevivedLoreAndScrapHelper
         // equally-supported entry points (ModHelper's own version just calls
         // ToEntries() then this same method), this form just avoids an
         // unrelated mcs ValueTuple type-identity quirk across assemblies.
+        ArtCheck.DropMissingArt(entries);
+        if (entries.Count == 0)
+        {
+            return;
+        }
+
         LootRegistry.RegisterTable(ModId, RevivedTableId, entries);
 
         float groupWeight = DetermineGroupWeight();
