@@ -438,3 +438,23 @@ public static class InfectionLeftAlivePatch
         });
     }
 }
+
+// The game's "seizure" tell (an aug shaking sideways at the counter) reads as
+// a screen glitch at full strength. Same speed, about 40% of the movement:
+// still visible if you look, no longer jarring.
+[HarmonyLib.HarmonyPatch(typeof(StoreClientMono), "PlayIdleForCurrentClient")]
+public static class AugShakePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(IdleAnimator ___idleAnimator)
+    {
+        ModSafety.Try("AugShakePatch.Postfix", () =>
+        {
+            if (___idleAnimator != null && ___idleAnimator.axis == UnityEngine.Vector3.right && ___idleAnimator.amplitude > 0.02f && ___idleAnimator.amplitude < 0.05f)
+            {
+                ___idleAnimator.amplitude = 0.014f;
+            }
+        });
+    }
+}

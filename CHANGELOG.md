@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.18
+- **Gentler aug shake.** The game's "seizure" tell, an aug shaking sideways at the counter, moves about 40% as far now: still visible if you're watching, no longer jarring.
+
 ## 1.0.17
 - **People remember how you bargained with them.** The bargain panel's discounts, markups, squeezing a seller, blackmail and aug accusations now stick to the person, not just the faction. A good price builds their trust and they mention it next visit; a markup they swallowed or a discount squeezed out of them costs trust, and a big one, the third time, or anyone sharp-eyed turns into a grudge ("Same prices as last time? Or are you feeling greedy again?"). Walking out over your price, blackmail, or calling a human an aug leaves a grudge; shaking down a wanted fugitive also costs you street standing. Trust from a sale now counts what the item is worth, not the marked-up price, so overcharging never earned extra trust.
 - **38 new faces for scientists, medics and engineers.** Made from the game's own portraits (other people's heads on lab coats, scrubs and overalls, with the clothing recoloured), so nurses, doctors, pharmacists, chemists and inventors are no longer the same one or two people. 83 extra faces in all.
