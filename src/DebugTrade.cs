@@ -328,6 +328,58 @@ public static class DebugTrade
                 }
                 return "cleared " + gone;
             }
+            case "res":
+            {
+                string[] wh = rest.Trim().Split(' ');
+                int rw, rh;
+                if (wh.Length < 2 || !int.TryParse(wh[0], out rw) || !int.TryParse(wh[1], out rh)) return "usage: res <w> <h>";
+                Screen.SetResolution(rw, rh, false);
+                return "resolution " + rw + "x" + rh;
+            }
+            case "scavnudge":
+            {
+                // Test: push the Scavenge box left over the windows, to see it move back up.
+                Transform nb = MapUIManager.Instance.UIScavengingPanel.transform.Find("Panel");
+                RectTransform nrt = (RectTransform)nb;
+                nrt.anchoredPosition += new Vector2(-350f, 0f);
+                return "nudged";
+            }
+            case "scavrects":
+            {
+                GameObject pn = MapUIManager.Instance != null ? MapUIManager.Instance.UIScavengingPanel : null;
+                GameObject wn = GameObject.Find("WindowUICanvas/WindowRootObject/Node/Window (Ground) Node");
+                System.Func<GameObject, string> r = go =>
+                {
+                    if (go == null) return "none";
+                    Vector3[] c = new Vector3[4];
+                    ((RectTransform)go.transform).GetWorldCorners(c);
+                    return c[0].x.ToString("0") + "," + c[0].y.ToString("0") + " - " + c[2].x.ToString("0") + "," + c[2].y.ToString("0");
+                };
+                Transform bx = pn != null ? pn.transform.Find("Panel") : null;
+                return "screen " + Screen.width + "x" + Screen.height + " | box " + r(bx != null ? bx.gameObject : null);
+            }
+            case "scavenge":
+            {
+                // Test saves: leave for the dumping grounds with the first backpack (as the pick does).
+                List<GameItem> packs = EmporiumEntry.Instance.GetAllOwnedItemsByTag("BACKPACK_TAG");
+                if (rest.Trim().StartsWith("big"))
+                {
+                    GameItem bigPack = ModHelper.SpawnItem("backpack_large_military");
+                    GeneralHelper.SetItemOwned(bigPack, true);
+                    packs.Insert(0, bigPack);
+                    rest = "0";
+                }
+                int pick;
+                if (!int.TryParse(rest.Trim(), out pick)) pick = 0;
+                pick = Math.Max(0, Math.Min(pick, packs.Count - 1));
+                if (packs.Count > 0) EmporiumEntry.Instance.selectedBackpack = packs[pick];
+                EmporiumEntry.Instance.HideResponseWindow();
+                MapUIManager.Instance.OpenUI();
+                AfterhourLocation dump = AfterhourLocation.GetAll().FirstOrDefault(l => l is DumpingGroundLocation);
+                if (dump == null) return "no dumping ground";
+                MapUIManager.Instance.Travel(dump);
+                return "travelling with " + (packs.Count > 0 ? packs[pick].name : "no backpack") + " (" + packs.Count + " packs: " + string.Join(", ", packs.Select(x => x.name).ToArray()) + ")";
+            }
             case "lockstate":
                 return "waiting " + PleaTalk.Waiting() + " | locked " + NegociationUIManager.IsTradeLocked() + " | current " + (DialogUIManager.Instance != null && DialogUIManager.Instance.GetCurrentDialog() != null ? DialogUIManager.Instance.GetCurrentDialog().GetHashCode().ToString() : "none");
             case "oneitem":

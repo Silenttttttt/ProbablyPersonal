@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // Billy (cut content the mod brings back) comes asking for food, but the game
 // never finished him: both his answers are refusals, and the food offer only
 // opened behind "Sorry, can't help", which then sends him away. So nobody
@@ -14,6 +15,41 @@ public static class BillyPatch
     }
 
     private static readonly string[] Edible = { "FOOD", "PROCESSED_FOOD", "TREAT", "BREVAGE", "WATER", "WATER_RATION" };
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BarterOffer, object> Offers =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<BarterOffer, object>();
+
+    public static bool IsBillys(BarterOffer offer)
+    {
+        object seen;
+        return offer != null && Offers.TryGetValue(offer, out seen);
+    }
+
+    // What changes hands: only what he can eat or drink. The game's own
+    // accept hands over everything on your side of the counter.
+    public static List<GameItem> EdibleOnCounter()
+    {
+        List<GameItem> give = new List<GameItem>();
+        EmporiumEntry e = EmporiumEntry.Instance;
+        if (e == null)
+        {
+            return give;
+        }
+
+        foreach (GameItem it in e.GetOwnedItemsBack())
+        {
+            foreach (string tag in Edible)
+            {
+                if (it != null && it.IsGameItemType(tag))
+                {
+                    give.Add(it);
+                    break;
+                }
+            }
+        }
+
+        return give;
+    }
 
     private static bool HasEdible()
     {
@@ -77,8 +113,29 @@ public static class BillyPatch
             }
         }
 
+        Offers.Add(c.barterOffer, new object());
         c.barterOffer.getBarterResult = () => HasEdible()
             ? new BarterResult { isAccepted = true, response = "That looks good!" }
             : new BarterResult { isAccepted = false, response = "Can you spare some food?" };
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(BarterOffer), "OnBarterAccepted")]
+public static class BillyGivesOnlyFoodPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(BarterOffer __instance)
+    {
+        return ModSafety.TryGet("BillyGivesOnlyFood", () =>
+        {
+            if (!BillyPatch.IsBillys(__instance))
+            {
+                return true;
+            }
+
+            PlayerStore.Instance.OnItemsSold(BillyPatch.EdibleOnCounter());
+            return false;
+        }, true);
     }
 }

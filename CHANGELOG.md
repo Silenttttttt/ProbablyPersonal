@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.24
+- **Giving Billy food doesn't give away your counter.** The game hands a barter customer everything on your side of the counter; for Billy that meant anything else you'd left out went with the food. Now only food and drink change hands.
+- **The Scavenge panel no longer covers your pockets.** With a big backpack or at some resolutions the Ground / Pocket / Backpack windows reached under the game's Scavenge panel and hid Pocket #2. The panel now moves up above them when they overlap.
+- **A broken engineer face is replaced.** One of the mod's engineer faces (seen as Freya Vidal) used a head with face lines and a scarf that threw off the neck, so the collar cut across the mouth. It's a clean face now.
+
 ## 1.0.23
 - **Arthur Lafleur's contact stops nagging.** While Lafleur's poster stays up, a Revolution contact came back every two weeks for the rest of the game, even right after Arthur had been in himself. They now come back at most twice, and the notice says he's still wanted rather than still out there.
 - **Some buyers only want one thing.** Besides buyers who take everything and the game's "Variety" buyers (one of each), about 15% of ordinary walk-ins (30% of broke ones) now buy a single item and are done. Their tablet shows "Limit: One item".
