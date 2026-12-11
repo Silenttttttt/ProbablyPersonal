@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.16
+- **More different people in the jobs that kept repeating.** Every nurse, doctor, pharmacist and chemist shared the game's two or so scientist faces, the Lower Level Inventor had a single face and miners were limited to two, so you kept meeting the same one or two people in those jobs. They now also draw from the closest matching art: medic faces for the lab-coat jobs, engineer faces for the inventor and every scavenger face for miners. In testing, eight miners brought six different people instead of two.
+
 ## 1.0.15
 - **Different jobs that share a face are different people.** The game reuses the same portrait for several jobs (one face is the nurse, the pharmacist, the chemist and the Lower Level Inventor). The mod's "same face, same person" rule made them one person, so your regular chemist also turned up to buy modules as an inventor. A face is now one person per job: a character the game splits across several visits under one job title (the Loan Shark, the Cartel Handler, the couriers) is still one person, and a death still retires that face for good. Existing records keep their history.
 

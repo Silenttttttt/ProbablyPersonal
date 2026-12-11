@@ -565,6 +565,44 @@ public static class People
         return sb.ToString();
     }
 
+    // Debug: how many different faces (so people) each customer type can have.
+    public static string FaceVariety(int samples)
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        foreach (KeyValuePair<string, Func<StoreClient>> e in StoreClientListDict.storeClientDict)
+        {
+            HashSet<string> faces = new HashSet<string>();
+            string role = null;
+            bool tracked = true;
+            for (int i = 0; i < samples; i++)
+            {
+                try
+                {
+                    StoreClient c = e.Value();
+                    if (c == null)
+                    {
+                        break;
+                    }
+
+                    role = c.displayName;
+                    tracked = IsTracked(c) && !IsUnique(c);
+                    faces.Add(c.GetSprite());
+                }
+                catch (Exception)
+                {
+                    break;
+                }
+            }
+
+            if (role != null && tracked)
+            {
+                sb.AppendLine(faces.Count + "\t" + e.Key + "\t" + role);
+            }
+        }
+
+        return sb.ToString();
+    }
+
     public static string KeyToken(StoreClient c)
     {
         if (c == null || string.IsNullOrEmpty(c.identifier))
@@ -813,6 +851,8 @@ public static class People
                 return false;
             }
 
+            WidenFaces(c);
+
             // Some visitors come back as themselves: vanilla rebuilds them
             // from a past sale under the name they had then (a chemicals
             // customer coming back about what you sold them). That is the
@@ -896,6 +936,49 @@ public static class People
         if (alive.Count > 0)
         {
             c.spriteName = alive[Rng.Next(alive.Count)];
+        }
+    }
+
+    // A few common jobs draw from tiny face pools (every nurse, doctor,
+    // pharmacist and chemist shares the game's 2+2 scientist faces; miners
+    // are capped at 2), so with one person per face you kept meeting the
+    // same one or two of them. They also draw from the closest related art:
+    // medics for the lab-coat jobs, engineers for the inventor, every
+    // scavenger face for miners.
+    private static readonly string[] LabCoat = { "maleSci", "femaleSci", "maleMed", "femaleMed" };
+
+    private static readonly Dictionary<string, string[]> WiderFaces = new Dictionary<string, string[]>
+    {
+        { "nurseMinor", LabCoat },
+        { "nurseMinor2", LabCoat },
+        { "clinicNurse", LabCoat },
+        { "lowLevelDoctor", LabCoat },
+        { "pharmacist", LabCoat },
+        { "rareLowerLevelChemist", LabCoat },
+        { "shadyPharma", LabCoat },
+        { "lowerLevelChemist", LabCoat },
+        { "lowerInventor", new[] { "femaleSci", "femaleEng" } },
+        { "miner", new[] { "maleScav" } },
+        { "minerMinor", new[] { "maleScav" } },
+    };
+
+    private static void WidenFaces(StoreClient c)
+    {
+        string[] pools;
+        if (c == null || c.identifier == null || !WiderFaces.TryGetValue(c.identifier, out pools))
+        {
+            return;
+        }
+
+        List<string> all = new List<string>();
+        foreach (string pool in pools)
+        {
+            all.AddRange(SpriteDict.GetPool(pool));
+        }
+
+        if (all.Count > 1)
+        {
+            c.spriteName = all[Rng.Next(all.Count)];
         }
     }
 
