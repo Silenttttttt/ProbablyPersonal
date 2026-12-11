@@ -2,24 +2,24 @@
 
 | ID | Task | Priority | Depends On | Status | Added | Notes |
 |----|------|----------|------------|--------|-------|-------|
-| P1 | Rebuild HeadTwins from live sprite dumps (1.0.25 table had shifted mod-face keys) incl. job faces' donor heads | High | - | done (verify in game) | 12-11 | live dumps in scratchpad/live; rule iou>=0.96 & corr>=0.72; job donors iou=1,corr=1 with shift |
-| P2 | Met people with no face (Priya Palmer, Bram Moreau, Goran Maalouf, Keziah Reyes, Leif Sokolov, Orrin Rasmussen) | High | - | todo | 12-11 | likely mentioned (off-screen) people who later walked in; sprite never stored |
-| P3 | Grid labels: no "(dead)/(jailed)" suffix (overflows); dead name red, jailed amber | High | - | todo | 12-11 | |
-| P4 | Clerk duplicate "Appraiser Board Member" (u: record, same admin face) | Med | - | todo | 12-11 | |
-| P5 | Search bar on People tab | Med | - | todo | 12-11 | TMP_InputField |
-| P6 | Chat #13: item from scavenge (imgur 04aKC8l) | Med | - | todo | 12-11 | |
-| P7 | Chat #14: wish-discount sellers lack budget for the wished items | Med | - | todo | 12-11 | budget should cover the wished count |
-| P8 | Release 1.0.26 (P1-P7 + earlier 1.0.26 work), reply on Workshop | High | P1-P7 | todo | 12-11 | |
+| P1 | Rebuild HeadTwins from live sprite dumps (1.0.25 table had shifted mod-face keys) incl. job faces' donor heads | High | - | done 1.0.26 | 12-11 | live dumps in scratchpad/live; rule iou>=0.96 & corr>=0.72; job donors iou=1,corr=1 with shift |
+| P2 | Met people with no face (Priya Palmer, Bram Moreau, Goran Maalouf, Keziah Reyes, Leif Sokolov, Orrin Rasmussen) | High | - | done 1.0.26 | 12-11 | likely mentioned (off-screen) people who later walked in; sprite never stored |
+| P3 | Grid labels: no "(dead)/(jailed)" suffix (overflows); dead name red, jailed amber | High | - | done 1.0.26 | 12-11 | |
+| P4 | Clerk duplicate "Appraiser Board Member" (u: record, same admin face) | Med | - | done 1.0.26 | 12-11 | |
+| P5 | Search bar on People tab | Med | - | done 1.0.26 | 12-11 | TMP_InputField |
+| P6 | Chat #13: item from scavenge (imgur 04aKC8l) | Med | - | done 1.0.26 | 12-11 | |
+| P7 | Chat #14: wish-discount sellers lack budget for the wished items | Med | - | done 1.0.26 | 12-11 | budget should cover the wished count |
+| P8 | Release 1.0.26 (P1-P7 + earlier 1.0.26 work), reply on Workshop | High | P1-P7 | GitHub done; Workshop upload pending (Muni) | 12-11 | |
 | P9 | Specific relations: wife/husband/girlfriend/boyfriend, sister/brother/parent/child; same surname must mean related (or different surnames) | Med | - | todo | 12-11 | |
 | P10 | Player knowledge: NPC fates/events only known once heard (paper, someone tells you); card says how and by whom ("You shot him", "killed by X, in the paper") | High | - | todo | 12-11 | |
 | P11 | NPCs act on each other: grudge -> asks you for a weapon -> may kill rival -> jailed; news reports; your part matters | High | P10 | todo | 12-11 | |
 | P12 | Kin of criminals react (jailed/wanted/killed criminals' people) | Med | P10 | todo | 12-11 | |
 | P13 | Gun-pointing: "do you think I'm an aug" then they run off; wanted the intimidation logic discussed earlier | High | - | todo | 12-11 | find earlier design in transcript |
-| P14 | Neck seam on the blonde lab-coat face (femaleSci8, Freya Kowalski) | Med | - | todo | 12-11 | fix that PNG by hand; regenerating would shift keys |
+| P14 | Neck seam on the blonde lab-coat face (femaleSci8, Freya Kowalski) | Med | - | done 1.0.26 | 12-11 | fix that PNG by hand; regenerating would shift keys |
 | P15 | Answer: the Butcher holds a grudge + blood for Hector; what else should follow from killing a criminal's crew | Low | - | todo | 12-11 | |
 | P16 | Security confiscates the shotgun depending on what you did; back once investigation < 20% (now they say they need you to take out augs) | Med | - | todo | 12-11 | |
 | P17 | Officer lines after you kill a non-aug are always the same: vary them (and tie to P16 confiscation) | Med | P16 | todo | 12-11 | |
 | P18 | Player choice lines missing from the dialogue log (only NPC lines show) | Med | - | todo | 12-11 | |
 | P19 | Plea answers are pointless: always "I'll see what I can do"; refusal/honesty should matter (and when you have nothing) | High | - | todo | 12-11 | |
-| P20 | Nightly report text gets tiny when there are many lines (mod adds a line per death/tie) | High | - | todo | 12-11 | group lines (deaths, who blames you) and/or keep a readable size |
+| P20 | Nightly report text gets tiny when there are many lines (mod adds a line per death/tie) | High | - | done 1.0.26 | 12-11 | group lines (deaths, who blames you) and/or keep a readable size |
 | P21 | Killing depends on who: Upper Levels (crackdown, investigation), Security (severe), Revolution (rev retaliation / security shrugs), etc. | High | P10 | todo | 12-11 | build on existing faction costs |
