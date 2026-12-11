@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 // Nobody selling you what your shop runs on for days (bad luck in the game's
 // random customer draw) stalls your trade. For each kind of goods (food,
@@ -172,7 +174,9 @@ public static class FoodSupply
                 continue;
             }
 
-            if (today - seen < 2)
+            // Two full days with none: seen on day N, nothing on N+1 and N+2,
+            // the scavenger comes on N+3.
+            if (today - seen < 3)
             {
                 continue;
             }
@@ -258,5 +262,38 @@ public static class FoodSupplyGeneratePatch
     public static void Postfix()
     {
         ModSafety.Try("FoodSupplyGeneratePatch.Postfix", FoodSupply.OnGenerate);
+    }
+}
+
+// Barter skips the game's trade hook, so food (or anything) you take in a
+// barter is counted here.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "AcceptBarter")]
+public static class FoodSupplyBarterPatch
+{
+    public static void Prefix(out List<GameItem> __state)
+    {
+        List<GameItem> got = null;
+        ModSafety.Try("FoodSupplyBarterPatch.Prefix", () =>
+        {
+            EmporiumEntry e = EmporiumEntry.Instance;
+            got = e != null && e.frontInvinvElement != null ? e.frontInvinvElement.childItems.Where(i => i != null && !GeneralHelper.IsItemOwned(i)).ToList() : null;
+        });
+        __state = got;
+    }
+
+    public static void Postfix(List<GameItem> __state)
+    {
+        if (__state == null)
+        {
+            return;
+        }
+
+        ModSafety.Try("FoodSupplyBarterPatch.Postfix", () =>
+        {
+            foreach (GameItem i in __state)
+            {
+                FoodSupply.OnPlayerBought(i);
+            }
+        });
     }
 }

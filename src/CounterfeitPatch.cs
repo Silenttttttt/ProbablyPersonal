@@ -341,21 +341,43 @@ public static class FakeTrade
 
         if (Rng.Next(100) < chance)
         {
-            int pay = p.Trait == "broke" ? Math.Max(1, p.FakeDebt / 2) : p.FakeDebt;
-            PlayerStore.Instance.playerCash += pay;
-            Notice.Post(p.Name + " pays you back " + pay + "₵.",
-                p.Name + " slid " + pay + "₵ across the counter for " + (p.FakeWhat ?? "the fake") + ": \"" + (pay < p.FakeDebt ? "It's all I've got. We're square, yeah?" : "Didn't know it was bad. We're square.") + "\"",
-                Notice.Good);
-            Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + pay + "₵ for " + (p.FakeWhat ?? "the fake") + "." + (pay < p.FakeDebt ? " That was all " + Pron.Fill(p, "{they} had") + "; the rest (" + (p.FakeDebt - pay) + "₵) is written off." : " The debt is settled.")));
-            p.FakeDebt = 0;
-            p.GoodTrades += 1;
+            PayBack(p);
             return;
         }
 
         p.FakeDenied = true;
         Notice.Post(p.Name + Pron.Fill(p, " denies selling you a fake. You can report {them}."),
-            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ": \"Never sold you nothing.\" " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + p.FakeDebt + "₵ back.",
+            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ": \"Never sold you nothing.\" " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + DebtCollect.Owed(p) + "₵ back.",
             Notice.Bad);
+    }
+
+    // They pay up, in full or (broke, first time) in part.
+    public static void PayBack(Person p)
+    {
+        // Broke sellers pay what they can the first time and owe the rest,
+        // the same way a tab works; the second time they pay it all.
+        string what = p.FakeWhat ?? "the fake";
+        bool part = p.Trait == "broke" && p.FakeMisses == 0 && p.FakeDebt >= 4;
+        int pay = part ? p.FakeDebt / 2 : p.FakeDebt;
+        PlayerStore.Instance.playerCash += pay;
+        p.FakeDebt -= pay;
+        if (part)
+        {
+            p.FakeMisses++;
+            p.FakeDueDay = People.Today() + 2 + Rng.Next(3);
+            Notice.Post(p.Name + " paid part of what " + Pron.Fill(p, "{they} owe{s}") + ".",
+                p.Name + " slid " + pay + "₵ across the counter for " + what + ": \"It's all I've got. The rest soon, I swear.\" Still owed: " + p.FakeDebt + "₵.",
+                Notice.Neutral);
+            Slip.Give("Fake: part payment", Slip.Dated(p.Name + " paid " + pay + "₵ toward " + what + ". Still owed: " + p.FakeDebt + "₵, due by day " + p.FakeDueDay + "."));
+            return;
+        }
+
+        p.FakeMisses = 0;
+        Notice.Post(p.Name + " pays you back " + pay + "₵.",
+            p.Name + " slid " + pay + "₵ across the counter for " + what + ": \"Didn't know it was bad. We're square.\"",
+            Notice.Good);
+        Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + pay + "₵ for " + what + "." + DebtCollect.Left(p)));
+        p.GoodTrades += 1;
     }
 
     private static bool CanReturn(Person p)
@@ -464,28 +486,24 @@ public static class FakeTrade
     public static void OnFraudReported(Person p)
     {
         LastFraud = p;
-        int tab = Tab.Dodged(p) ? p.TabDebt : 0;
-        int fake = p.FakeDenied ? p.FakeDebt : 0;
+        // Once they're held, Security takes everything they owe you: tab and fakes alike.
+        int tab = Math.Max(0, p.TabDebt);
+        int fake = Math.Max(0, p.FakeDebt);
+        bool fraud = p.FakeDenied && fake > 0;
         PlayerStore.Instance.playerCash += fake + tab;
-        if (tab > 0)
+        DebtCollect.Clear(p);
+        if (!fraud)
         {
-            p.TabDebt = 0;
-            Notice.Log("Security recovered the " + tab + "₵ tab " + p.Name + " dodged.", Notice.Good);
-            Slip.Give("Debt recovered", Slip.Dated("Security recovered " + tab + "₵ from " + p.Name + " for the tab " + Pron.Fill(p, "{they}") + " refused to pay. Added to your account."));
-        }
-
-        if (fake <= 0)
-        {
+            Notice.Log("Security recovered the " + (tab + fake) + "₵ " + p.Name + " owed you.", Notice.Good);
+            Slip.Give("Debt recovered", Slip.Dated("Security recovered " + (tab + fake) + "₵ from " + p.Name + (tab > 0 ? " for the tab " + Pron.Fill(p, "{they}") + " refused to pay" : "") + (fake > 0 ? (tab > 0 ? " and " : " for ") + (p.FakeWhat ?? "a fake") : "") + ". Added to your account."));
             return;
         }
 
-        int debt = fake;
-        p.FakeDebt = 0;
-        p.FakeDenied = false;
+        int debt = fake + tab;
         Rep.Mod(StoreClient.FACTION_SECURITY, 1);
         News.Add("Fraud arrest on the Lower Levels", People.Describe(p) + " was detained for selling forged goods after a shopkeeper pressed charges.", 2);
-        Notice.Log("Security recovered the " + debt + "₵ " + p.Name + " owed you for " + (p.FakeWhat ?? "the fake") + ".", Notice.Good);
-        Slip.Give("Fraud: money recovered", Slip.Dated("Security recovered " + debt + "₵ from " + p.Name + " for " + (p.FakeWhat ?? "the fake") + ". Added to your account."));
+        Notice.Log("Security recovered the " + debt + "₵ " + p.Name + " owed you for " + (p.FakeWhat ?? "the fake") + (tab > 0 ? " and " + Pron.Fill(p, "{their}") + " tab" : "") + ".", Notice.Good);
+        Slip.Give("Fraud: money recovered", Slip.Dated("Security recovered " + debt + "₵ from " + p.Name + " for " + (p.FakeWhat ?? "the fake") + (tab > 0 ? " (" + fake + "₵) and " + Pron.Fill(p, "{their}") + " unpaid tab (" + tab + "₵)" : "") + ". Added to your account."));
     }
 
     public static string Status(Person p)

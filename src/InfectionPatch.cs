@@ -5,7 +5,7 @@ using System.Collections.Generic;
 //
 // When the game turns a queued customer into a disguised aug, the person
 // behind that customer is taken over: from then on they are an aug. They walk
-// in wearing their own face with aug features (glowing eyes, an implant), and
+// in wearing their own face with the green aug implant by the ear the game uses, and
 // the game's aug systems (tells, scanner, threatening, shooting) apply to them.
 //
 // Each morning it spreads along the people the infected know: family and

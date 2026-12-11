@@ -50,6 +50,7 @@ public sealed class Person
     public bool FakeDenied; // denied it to your face: reportable as fraud
     public string FakeWhat;
     public int FakeDueDay = -1; // day they are due back at the counter about the fake
+    public int FakeMisses;      // came back and paid only part of it
     public int TabDebt;         // credits they owe on tab (Tab)
     public int TabDueDay = -1;  // day they are due back to settle it
     public int TabMisses;       // times they came back without paying

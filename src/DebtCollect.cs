@@ -34,13 +34,43 @@ public static class DebtCollect
         return tabLate || fakeLate;
     }
 
-    private static void Clear(Person p)
+    public static void Clear(Person p)
+    {
+        ClearTab(p);
+        ClearFake(p);
+    }
+
+    private static void ClearTab(Person p)
     {
         p.TabDebt = 0;
         p.TabDueDay = -1;
+        p.TabMisses = 0;
+    }
+
+    private static void ClearFake(Person p)
+    {
         p.FakeDebt = 0;
         p.FakeDenied = false;
         p.FakeDueDay = -1;
+        p.FakeMisses = 0;
+    }
+
+    // Money handed over toward what they owe: the tab first, then fakes.
+    // Whatever is left stays owed, with whatever status it already had.
+    public static void Take(Person p, int amount)
+    {
+        int tab = Math.Min(Math.Max(0, p.TabDebt), amount);
+        p.TabDebt -= tab;
+        p.FakeDebt -= amount - tab;
+        if (p.TabDebt <= 0) ClearTab(p);
+        if (p.FakeDebt <= 0) ClearFake(p);
+    }
+
+    // "Still owed" line for slips and notices.
+    public static string Left(Person p)
+    {
+        int left = Owed(p);
+        return left > 0 ? " Still owed: " + left + "₵." : " Nothing is owed.";
     }
 
     // The player picked up the shotgun.
@@ -71,7 +101,7 @@ public static class DebtCollect
 
         int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
         store.playerCash += paid;
-        Clear(p);
+        Take(p, paid);
         p.Grudge = true;
         p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
         p.TrustXp = 0;
@@ -81,9 +111,9 @@ public static class DebtCollect
         }
 
         News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
-        Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had; the rest (") + (owed - paid) + "₵) is gone." : " Nothing is owed.")));
+        Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had.") : "") + Left(p)));
         Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
-            p.Name + Pron.Fill(p, " emptied {their} pockets the moment the shotgun came up: \"Okay! Okay! Take it!\" ") + paid + "₵ collected" + (paid < owed ? " of " + owed + "₵" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
+            p.Name + Pron.Fill(p, " emptied {their} pockets the moment the shotgun came up: \"Okay! Okay! Take it!\" ") + paid + "₵ collected" + (paid < owed ? " of " + owed + "₵, the rest still owed" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
             Notice.Neutral);
     }
 

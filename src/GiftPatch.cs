@@ -57,13 +57,16 @@ public static class Gift
         }
 
         GiftTo = c;
-        if (c.useClientBudget && c.GetBudget() < total)
+        // The sale spends their budget; a gift must not, so it is put back afterwards.
+        int budget = c.GetBudget();
+        if (c.useClientBudget && budget < total)
         {
             c.OverrideBudget(total);
         }
 
         int before = PlayerStore.Instance.playerCash;
         HarmonyLib.AccessTools.Method(typeof(NegociationUIManager), "OnSellAllClick").Invoke(ui, null);
+        c.OverrideBudget(budget);
 
         // Whatever happened inside the sale, a gift never earns money.
         int gained = PlayerStore.Instance.playerCash - before;

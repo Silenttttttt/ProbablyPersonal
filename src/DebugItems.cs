@@ -1,3 +1,5 @@
+using Random = System.Random;
+using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -117,5 +119,61 @@ public static class DebugItems
         }
 
         return sb.Length == 0 ? "found nothing they want in " + tried + " tries" : sb.ToString();
+    }
+}
+
+// Debug: save sprites as PNGs in the mod data folder (dumpsprite <key> [key...]).
+public static class DebugSprites
+{
+    // The plain face behind every aug portrait the mod carries, saved as base_<name>.png.
+    public static string DumpAugBases()
+    {
+        int n = 0;
+        foreach (KeyValuePair<string, Sprite> kv in new List<KeyValuePair<string, Sprite>>(SpriteDict.Instance.spriteDictionary))
+        {
+            if (kv.Value == null) continue;
+            // Every portrait-sized sprite, so each aug can be matched to its real face.
+            if ((int)kv.Value.textureRect.width != 288 || (int)kv.Value.textureRect.height != 211) continue;
+            string name = kv.Value.name;
+            Save(kv.Value, "base_" + name + "__" + kv.Key + ".png");
+            n++;
+        }
+
+        return n + " of " + Faces.AugPng.Count + " bases saved";
+    }
+
+    private static void Save(Sprite s, string file)
+    {
+        Rect r = s.textureRect;
+        RenderTexture rt = RenderTexture.GetTemporary(s.texture.width, s.texture.height);
+        Graphics.Blit(s.texture, rt);
+        RenderTexture prev = RenderTexture.active;
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false);
+        tex.ReadPixels(new Rect(r.x, s.texture.height - r.y - r.height, r.width, r.height), 0, 0);
+        tex.Apply();
+        RenderTexture.active = prev;
+        RenderTexture.ReleaseTemporary(rt);
+        ModHelper.WriteModDataFileBytes(DebugChannel.ModId, file, tex.EncodeToPNG());
+        UnityEngine.Object.Destroy(tex);
+    }
+
+    public static string Dump(string keys)
+    {
+        List<string> done = new List<string>();
+        foreach (string key in keys.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            Sprite s;
+            if (SpriteDict.Instance == null || !SpriteDict.Instance.spriteDictionary.TryGetValue(key, out s) || s == null)
+            {
+                done.Add(key + ": missing");
+                continue;
+            }
+
+            Save(s, "sprite_" + key + ".png");
+            done.Add(key + ": ok");
+        }
+
+        return string.Join(", ", done.ToArray());
     }
 }

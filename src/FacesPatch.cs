@@ -15,7 +15,7 @@ using UnityEngine;
 public static class Faces
 {
     private static bool _added;
-    private static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
+    internal static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
 
     private static Sprite Make(byte[] png, Sprite like, string name)
     {

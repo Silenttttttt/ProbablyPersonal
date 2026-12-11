@@ -168,7 +168,7 @@ This is the complete list. Every system, every new character and every kind of n
   - A tab dies with its debtor.
 
 ### Augs
-- **Augs take over real people.** When the game makes a customer an aug, the person behind them is "taken". They come back wearing their own face with aug features, and get stronger every week.
+- **Augs take over real people.** When the game makes a customer an aug, the person behind them is "taken". They come back wearing their own face with the green aug implant by the ear (the same tell the game uses), and get stronger every week.
 - **It spreads every morning:**
   - 20% to family and partners
   - 12% to friends and crew

@@ -245,6 +245,35 @@ public static class DebugTrade
             }
             case "weaponstory":
                 return Aftermath.DebugWeaponStory(rest.Trim());
+            case "debt":
+            {
+                // debt <first name> <tab> <fake> [broke] [pay|gun|report]: set both debts, then run one way of settling.
+                string[] a = rest.Split(' ');
+                // "here" means whoever is at the counter.
+                StoreClient here = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                Person p = a[0] == "here" ? People.Of(here) : People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(a[0], StringComparison.OrdinalIgnoreCase));
+                if (p == null || a.Length < 3)
+                {
+                    return "usage: debt <first name|here> <tab> <fake> [broke] [pay|gun|report]";
+                }
+
+                p.TabDebt = int.Parse(a[1]);
+                p.TabMisses = p.TabDebt > 0 ? 2 : 0;
+                p.FakeDebt = int.Parse(a[2]);
+                p.FakeDenied = a.Contains("report");
+                p.FakeDueDay = People.Today();
+                p.FakeWhat = p.FakeWhat ?? "a fake";
+                if (a.Contains("broke")) p.Trait = "broke";
+                int cash = PlayerStore.Instance.playerCash;
+                if (a.Contains("pay")) FakeTrade.PayBack(p);
+                if (a.Contains("gun")) DebtCollect.OnGunRaised();
+                if (a.Contains("report")) FakeTrade.OnFraudReported(p);
+                return People.Describe(p) + ": got " + (PlayerStore.Instance.playerCash - cash) + "; now tab " + p.TabDebt + " fake " + p.FakeDebt + " misses " + p.FakeMisses + " due " + p.FakeDueDay + " denied " + p.FakeDenied + "; status " + Tab.Status(p);
+            }
+            case "dumpaugbase":
+                return DebugSprites.DumpAugBases();
+            case "dumpsprite":
+                return DebugSprites.Dump(rest);
             case "slips":
                 return string.Join("\n---\n", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i.IsTag("SLIP_TITLE")).Select(i => i.GetTagReadonly("SLIP_TITLE").GetString() + ": " + i.GetTagReadonly("SLIP_BODY").GetString()).ToArray());
             case "spawn":
