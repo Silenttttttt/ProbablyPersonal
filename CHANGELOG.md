@@ -1,8 +1,9 @@
 # Changelog
 
 ## 1.0.7
+- **Works on game version 100 again.** Its mod scanner refused 1.0.6 ("reaches into engine internals through reflection") because the mod looked up a newer game feature, stock pages, by name. The mod now calls it directly and simply skips it on versions that don't have it.
 - **Tabs and fake debts are one debt.** A seller who pays back only part of a fake no longer has the rest written off: it stays owed, with a new due date, like a tab, and the next visit they pay it all or deny it. The shotgun no longer wipes what a broke person couldn't pay. Reporting someone recovers everything they owe you, tab and fakes together, and slips show the total still owed.
-- **Taken-over augs carry the game's aug tell.** People taken over by augs now show the small green implant by the ear that the game's own augs have, instead of cyan marks on the brows and cheek. Every regular's face now has a taken version, including faces that had none before.
+- **Taken-over augs carry the game's aug tell.** People taken over by augs now show a green implant at the temple, in the colours of the game's own aug implant and large enough to spot, instead of cyan marks on the brows and cheek. Every regular's face now has a taken version, including faces that had none before.
 - **The fallback food seller waits two full days.** It came after one day without food. Food you get in a barter now counts as food brought in (barter skipped the check before).
 - **Giving for free no longer spends the customer's budget.** A gift used to come out of what they had left to buy with.
 
