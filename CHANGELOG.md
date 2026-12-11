@@ -2,7 +2,7 @@
 
 ## 1.0.23
 - **The Revolution contact looks the part.** The contact who warns you about Arthur Lafleur (and comes back after) wore a random Lower Levels face; they now get one of the game's Revolution portraits.
-- **No blame for fakes sold as fakes.** If an item is sold under its true name ("Immunivax Injector (Counterfeit)", or expired or unusable), the buyer knew what they were getting. A clinic that uses it anyway, or a buyer who finds it doesn't work, no longer blames your shop.
+- **Fakes sold as fakes: the buyer can't blame you, but patients still can.** An item sold under its true name ("Immunivax Injector (Counterfeit)", or expired or unusable), noticed at the counter, or bought knowingly no longer sets the buyer against you. A clinic that knowingly uses fake or expired medicine still hurts patients, though: it goes wrong half as often as a fake passed off as genuine, the clinic takes most of the blame, and your shop loses about half the Lower Levels reputation.
 
 ## 1.0.22
 - **You can feed Billy.** Billy, one of the customers the game cut and the mod brings back, asks for food, but the game never finished him: both of his answers were refusals, and the food offer only opened behind "Sorry, can't help", which sent him away. He now gets a third answer, "Let me see what I have.", that opens the offer. Put anything to eat or drink on the counter (food, snacks, soda, water; not alcohol) and accept to give it to him.

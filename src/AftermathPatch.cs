@@ -451,27 +451,23 @@ public static class Aftermath
             return;
         }
 
-        // Noticed at the counter and bought anyway, or bought knowingly: no
-        // surprise later.
-        if (Fakes.KnowingBuyer(c))
-        {
-            return;
-        }
-
-        if (item.itemFeatures != null)
+        // Noticed at the counter, sold under its true name ("Immunivax
+        // Injector (Counterfeit)"), or bought knowingly: the buyer can't blame
+        // you. A clinic's patients didn't choose, though (below).
+        bool knew = Fakes.KnowingBuyer(c) || Labelled(item);
+        if (!knew && item.itemFeatures != null)
         {
             foreach (ItemFeature feature in item.itemFeatures)
             {
                 if (feature.IsExposed())
                 {
-                    return;
+                    knew = true;
+                    break;
                 }
             }
         }
 
-        // Sold under its true name ("Immunivax Injector (Counterfeit)"): they
-        // knew what they were buying, so it is on them, not you.
-        if (Labelled(item))
+        if (knew && !IsMedicalBuyer(c))
         {
             return;
         }
@@ -481,7 +477,7 @@ public static class Aftermath
         string what = (expired ? "expired " : "fake ") + item.GetDisplayName();
         if (IsMedicalBuyer(c))
         {
-            State.Queue.Add(new PendingOutcome { Day = People.Today() + 1 + Rng.Next(3), Kind = "badmed:" + who + "|" + what + "|" + (p != null ? p.Id : ""), Amount = fake ? 2 : 1 });
+            State.Queue.Add(new PendingOutcome { Day = People.Today() + 1 + Rng.Next(3), Kind = "badmed:" + who + "|" + what + "|" + (p != null ? p.Id : "") + "|" + (knew ? "knew" : ""), Amount = fake ? 2 : 1 });
             return;
         }
 
@@ -1411,19 +1407,25 @@ public static class Aftermath
             string[] parts = pending.Kind.Substring(7).Split('|');
             string who = parts[0];
             string what = parts.Length > 1 ? parts[1] : "bad medicine";
+            // They bought it knowing what it was: they share the blame, so it
+            // goes wrong half as often and costs half as much, and they don't
+            // hold it against you. The patients still didn't choose.
+            bool knew = parts.Length > 3 && parts[3] == "knew";
             Person doctor;
-            if (parts.Length > 2 && People.State.All.TryGetValue(parts[2], out doctor))
+            if (!knew && parts.Length > 2 && People.State.All.TryGetValue(parts[2], out doctor))
             {
                 doctor.Grudge = true;
             }
 
-            if (Rng.Next(100) < 40 + 20 * pending.Amount)
+            if (Rng.Next(100) < (40 + 20 * pending.Amount) / (knew ? 2 : 1))
             {
-                ModRep("FACTION_LOWER_LEVEL", -2 - 2 * pending.Amount);
+                ModRep("FACTION_LOWER_LEVEL", knew ? -1 - pending.Amount / 2 : -2 - 2 * pending.Amount);
                 News.Add("Patients sickened at Lower Levels clinic", "Several patients fell ill after treatment at a Lower Levels clinic. The " + what + " used on them was bought from a corridor shop.", 3);
-                Notice.Log(who + " used the " + what + " you sold on patients, and some got worse. The clinic is naming your shop: Lower Levels reputation down, and " + who + " will not trust you again.", Notice.Bad);
+                Notice.Log(knew
+                    ? who + " used the " + what + " on patients knowing what it was, and some got worse. The clinic takes most of the blame, but your shop is named too: Lower Levels reputation down."
+                    : who + " used the " + what + " you sold on patients, and some got worse. The clinic is naming your shop: Lower Levels reputation down, and " + who + " will not trust you again.", Notice.Bad);
             }
-            else
+            else if (!knew)
             {
                 Notice.Log(who + " threw out the " + what + " you sold before using it. No one was hurt, but " + who + " will not trust you again.", Notice.Bad);
             }
