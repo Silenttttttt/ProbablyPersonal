@@ -267,6 +267,21 @@ public static class RevivedLoreAndScrapHelper
     {
         try
         {
+            // Newer game versions load their own UnusedDirectory. The game
+            // refuses a second one, so anything added to ours would never
+            // spawn (a blank placeholder). Add to the game's instead.
+            if (DirectoryMaster.Has<GameItem>("lootbox_small"))
+            {
+                foreach (UnusedDirectory live in Resources.FindObjectsOfTypeAll<UnusedDirectory>())
+                {
+                    // Refused copies (ours, scratch ones) stay empty.
+                    if (live != null && live.Has("lootbox_small"))
+                    {
+                        return live;
+                    }
+                }
+            }
+
             GameObject host = new GameObject("MoreConsequences_RevivedDirectory");
             UnityEngine.Object.DontDestroyOnLoad(host);
             return host.AddComponent<UnusedDirectory>();

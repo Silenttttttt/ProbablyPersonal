@@ -50,6 +50,60 @@ public static class ArtCheck
         return missing;
     }
 
+    // A game update can remove an item outright (the 1.0.1.5 update took the
+    // Titanite armor plates out again). The check above keeps ids it can't
+    // find yet, so this catches them when rolled: a roll from one of the mod's
+    // own tables that names an item the game doesn't have is rolled again,
+    // instead of handing you the game's blank placeholder.
+    private static bool _rerolling;
+
+    public static void Register()
+    {
+        ModHook.OnLootRolled += OnLootRolled;
+    }
+
+    public static void Unregister()
+    {
+        ModHook.OnLootRolled -= OnLootRolled;
+    }
+
+    public static bool Exists(string id)
+    {
+        return id != null && (PreBuiltItemHelper.preBuiltItems.ContainsKey(id) || DirectoryMaster.Has<GameItem>(id));
+    }
+
+    private static void OnLootRolled(LootRollContext ctx)
+    {
+        if (_rerolling || ctx == null || ctx.tableId == null || !ctx.tableId.StartsWith("moreconsequences_", StringComparison.Ordinal) || Exists(ctx.itemId))
+        {
+            return;
+        }
+
+        ModSafety.Try("ArtCheck.OnLootRolled", () =>
+        {
+            string gone = ctx.itemId;
+            _rerolling = true;
+            try
+            {
+                for (int i = 0; i < 8 && !Exists(ctx.itemId); i++)
+                {
+                    ctx.itemId = ModHelper.RollLootTable(ctx.tableId);
+                }
+            }
+            finally
+            {
+                _rerolling = false;
+            }
+
+            if (!Exists(ctx.itemId))
+            {
+                ctx.itemId = "junk";
+            }
+
+            Debug.LogWarning("[MoreConsequences] '" + gone + "' no longer exists in this game version; rolled " + ctx.itemId + " instead.");
+        });
+    }
+
     // Unfinished art: the slice exists but is almost empty (the cut
     // revolvers are a few stray pixels). Item sheets are readable; the game
     // reads them the same way to build item shapes.

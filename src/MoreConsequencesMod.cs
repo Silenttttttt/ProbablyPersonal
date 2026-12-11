@@ -39,6 +39,7 @@ public class MoreConsequencesMod : IMod
         // Wild's Network "Favors" tab.
         ModSafety.Try("Wild.Register", Wild.Register);
         ModSafety.Try("Supplier.Register", Supplier.Register);
+        ModSafety.Try("ArtCheck.Register", ArtCheck.Register);
 
         // Extra faces, in case the sprite dictionary was built before the mod loaded.
         ModSafety.Try("Faces.AddTo", () => Faces.AddTo(SpriteDict.Instance));
@@ -49,6 +50,7 @@ public class MoreConsequencesMod : IMod
         ModHook.OnNewGameStarted -= ModDataPersistence.ResetInMemoryState;
         ModSafety.Try("Wild.Unregister", Wild.Unregister);
         ModSafety.Try("Supplier.Unregister", Supplier.Unregister);
+        ModSafety.Try("ArtCheck.Unregister", ArtCheck.Unregister);
         ModSafety.Try("DebugChannel.Stop", DebugChannel.Stop);
         ModSafety.Try("SelfTest.Unregister", () => ModHelper.RemoveDebugFunctions("local.silent.moreconsequences"));
 

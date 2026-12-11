@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.12
+- **Works with the Junker update (1.0.1.5).** Tested on the new version: everything loads and the self-checks pass.
+- **Revived lore items are real items again.** The intel reports, mentor notes, ship systems and antique gun receivers the mod adds to scrap pulls came out as blank placeholders with no name or value, because newer game versions load the game's own copy of the directory those items are added to and refused the mod's. They now go into the game's copy and spawn properly (for example "Intel Report on Neural Church #1", 200₵).
+- **No placeholder items from removed content.** The Junker update took the Titanite armor plates out of the game again (armor is going back to the beta first). The mod's scrap pulls still listed them; now any item the game no longer has is skipped and something else is rolled instead, so a future update removing items can't hand you a blank one either.
+
 ## 1.0.11
 - **Stock page 2 is no longer empty.** When a seller brings more than fits and your own things fill the front counter, the game moves their goods to a second stock page, but turning to it showed nothing: the goods had nowhere to go, stayed out of sight and were gone when the seller left. The counter now grows a few rows to lay the page out, and shrinks back once they're gone. (This is a bug in the game's own stock pages; the mod works around it.)
 - **The tap's tooltip no longer promises water you don't have.** Before a water line is connected it said "6 of 6 bottles' worth left"; now it only shows the game's own "No water" text.
