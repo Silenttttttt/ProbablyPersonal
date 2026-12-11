@@ -754,13 +754,23 @@ public static class WantedResurfaceHelper
             return;
         }
 
+        // Twice at most: after that the reminder is just noise (he may well
+        // have been in and gone already; the poster stays up either way).
+        string key = !WantedDepthHelper.ShownOnce.Contains("lafleur_resurface_1") ? "lafleur_resurface_1"
+            : !WantedDepthHelper.ShownOnce.Contains("lafleur_resurface_2") ? "lafleur_resurface_2" : null;
+        if (key == null)
+        {
+            return;
+        }
+
+        WantedDepthHelper.ShownOnce.Add(key);
         manager.AddClient(WantedDepthHelper.CreateLafleurTipOff());
         state.LastAppearDay = today;
 
         StoreUIManager ui = StoreUIManager.Instance;
         if (ui != null)
         {
-            ui.Notify("Arthur Lafleur, the Revolution man on your wanted posters, is still at large. One of his people is coming by today.", "default");
+            ui.Notify("Arthur Lafleur, the Revolution man on your wanted posters, is still wanted. One of his people is coming by today.", "default");
         }
     }
 }

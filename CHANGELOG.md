@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.23
+- **Arthur Lafleur's contact stops nagging.** While Lafleur's poster stays up, a Revolution contact came back every two weeks for the rest of the game, even right after Arthur had been in himself. They now come back at most twice, and the notice says he's still wanted rather than still out there.
 - **Some buyers only want one thing.** Besides buyers who take everything and the game's "Variety" buyers (one of each), about 15% of ordinary walk-ins (30% of broke ones) now buy a single item and are done. Their tablet shows "Limit: One item".
 - **Answer a plea before you trade.** While someone in need is waiting for your answer, Sell and Give for free stay locked, so the promise, the question and the cold refusal always count.
 - **Couriers and booked visitors always arrive.** A courier bringing free samples or an order, the retired specialists and other visitors the game books for a set day could be turned away by the mod's grudges and rumours (Dale's free samples could go missing). They now always come.
