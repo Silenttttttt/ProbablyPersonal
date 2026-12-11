@@ -266,6 +266,8 @@ public static class Gift
 [HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "BuildBuying")]
 public static class GiftButtonPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(NegociationUIManager __instance, StoreClient storeClient, bool locked, NegotiationTabletFrame ___frame, TabletButton ___primaryButton)
     {
         ModSafety.Try("GiftButtonPatch.Postfix", () =>
@@ -300,6 +302,8 @@ public static class GiftButtonPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class GiftTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     // originalValue is what the customer paid. (The game rewrites "value"
     // into a reputation amount inside this method, so a postfix must not
     // read it.)
@@ -315,6 +319,8 @@ public static class GiftTradePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class GiftDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("GiftDayPatch.Postfix", () => Gift.OnDayStart(PlayerStore.Instance));

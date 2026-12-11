@@ -51,6 +51,7 @@ public sealed class Person
     public string FakeWhat;
     public int FakeDueDay = -1; // day they are due back at the counter about the fake
     public int FakeMisses;      // came back and paid only part of it
+    public string FromMod;      // a character another mod added (its mod id)
     public int TabDebt;         // credits they owe on tab (Tab)
     public int TabDueDay = -1;  // day they are due back to settle it
     public int TabMisses;       // times they came back without paying
@@ -478,7 +479,17 @@ public static class People
 
     private static bool IsUnique(StoreClient c)
     {
-        return KeyToken(c) != null || IsCharacterName(c.displayName);
+        return KeyToken(c) != null || IsCharacterName(c.displayName) || ModCharacter(c);
+    }
+
+    // A one-face character another mod added (it tags its clients with
+    // ModHelper.SetClientSource) is somebody in that mod's story: they keep
+    // the name it gave them and are one person across visits, like the game's
+    // own characters. Its many-faced walk-ins are treated like the game's.
+    private static bool ModCharacter(StoreClient c)
+    {
+        return !string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences"
+            && SingleFace(c) && !string.IsNullOrEmpty(c.displayName);
     }
 
     private static bool SingleFace(StoreClient c)
@@ -719,7 +730,8 @@ public static class People
                     Role = c.displayName,
                     Faction = FactionOf(c),
                     Unique = true,
-                    Trait = "connected"
+                    Trait = "connected",
+                    FromMod = ModCharacter(c) ? c.sourceModId : null
                 };
                 State.All[id] = person;
             }
@@ -958,7 +970,16 @@ public static class People
     {
         if (!string.IsNullOrEmpty(p.Sprite))
         {
-            c.spriteName = p.Sprite;
+            // A face that is gone (extra faces turned off, a portrait mod
+            // removed) is swapped for the one the game just drew for them.
+            if (Faces.Exists(p.Sprite) || string.IsNullOrEmpty(c.spriteName))
+            {
+                c.spriteName = p.Sprite;
+            }
+            else
+            {
+                p.Sprite = c.spriteName;
+            }
         }
 
         MatchNameToFace(p);
@@ -1767,6 +1788,12 @@ public static class People
     {
         foreach (Person p in State.All.Values)
         {
+            // Another mod's characters are named by that mod.
+            if (!string.IsNullOrEmpty(p.FromMod))
+            {
+                continue;
+            }
+
             if (!p.Unique && IsCharacterName(p.Role))
             {
                 p.Name = p.Role;
@@ -1905,6 +1932,8 @@ public static class Notice
 [HarmonyLib.HarmonyPriority(HarmonyLib.Priority.First)]
 public static class PeopleAdmitPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(StoreClient storeClient)
     {
         return ModSafety.TryGet("PeopleAdmitPatch.Prefix", () => People.Admit(storeClient), true);
@@ -1914,6 +1943,8 @@ public static class PeopleAdmitPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class PeopleTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem, int value)
     {
         ModSafety.Try("PeopleTradePatch.Prefix", () => People.OnTrade(storeClient, isPlayerSold, gameItem, value));
@@ -1923,6 +1954,8 @@ public static class PeopleTradePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "OnCustomerReported")]
 public static class PeopleReportPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(PlayerStore __instance, out StoreClient __state)
     {
         __state = null;
@@ -1957,6 +1990,8 @@ public static class PeopleReportPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class PeopleDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("PeopleDayPatch.Postfix", () => People.OnDayStart(__instance));
@@ -1968,6 +2003,8 @@ public static class PeopleDayPatch
 [HarmonyLib.HarmonyPatch(typeof(DialogUIManager), "DisplayLine")]
 public static class PeopleDialogueNamePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(Dialogue line)
     {
         ModSafety.Try("PeopleDialogueNamePatch.Prefix", () =>
@@ -1997,6 +2034,8 @@ public static class PeopleDialogueNamePatch
 [HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "RefreshClientHeader")]
 public static class PeopleHeaderPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient storeClient, NegotiationTabletFrame ___frame)
     {
         ModSafety.Try("PeopleHeaderPatch.Postfix", () =>
@@ -2237,6 +2276,8 @@ public static class PeopleHeaderPatch
 [HarmonyLib.HarmonyPatch(typeof(ReputationUIManager), "Notify")]
 public static class NoticeDurationPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ReputationUIManager __instance, string message)
     {
         ModSafety.Try("NoticeDurationPatch.Postfix", () =>
@@ -2260,6 +2301,8 @@ public static class NoticeDurationPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClient), "IsSellingContraband")]
 public static class RebelReportVerdictPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __instance, ref bool __result)
     {
         if (!__result && __instance != null && __instance == People.ReportingRebel)
@@ -2275,6 +2318,8 @@ public static class RebelReportVerdictPatch
 [HarmonyLib.HarmonyPriority(HarmonyLib.Priority.First)]
 public static class PeopleAdmitNextPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(StoreClient storeClient)
     {
         return ModSafety.TryGet("PeopleAdmitNextPatch.Prefix", () => People.Admit(storeClient), true);
@@ -2296,6 +2341,8 @@ public static class PeopleAdmitNextPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "CreateStolenReportReward")]
 public static class RebelReportSlipPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static string SlipKind;
 
     public static void Postfix(StoreClient storeClient, ref Action __result)
@@ -2325,6 +2372,8 @@ public static class RebelReportSlipPatch
 [HarmonyLib.HarmonyPatch(typeof(LocHelper), "GetLocalizedMechanic")]
 public static class RebelReportSlipTextPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(string key, object[] arguments, ref string __result)
     {
         if (RebelReportSlipPatch.SlipKind == null || (key != "mech_report_thief_body" && key != "mech_report_contraband_body"))
@@ -2347,6 +2396,8 @@ public static class RebelReportSlipTextPatch
 [HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "OnWholesaleClick")]
 public static class PeopleWholesalePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(out int __state)
     {
         __state = PlayerStore.Instance != null ? PlayerStore.Instance.playerCash : int.MinValue;

@@ -144,6 +144,8 @@ public static class AppraisalDepthHelper
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnLootTablesLoaded")]
 public static class AppraisalDepthBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("AppraisalDepthBootstrapPatch.Postfix", AppraisalDepthHelper.InitializeOnce);

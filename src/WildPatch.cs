@@ -350,6 +350,8 @@ public static class Wild
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "OnCustomerReported")]
 public static class WildReportPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(PlayerStore __instance, out StoreClient __state)
     {
         __state = null;
@@ -381,6 +383,8 @@ public static class WildReportPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class WildRegisterDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix()
     {
         ModSafety.Try("WildRegisterDayPatch.Prefix", Wild.Register);

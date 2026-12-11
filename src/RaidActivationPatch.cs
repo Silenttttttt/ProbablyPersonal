@@ -161,6 +161,8 @@ using HarmonyLib;
 [HarmonyPatch(typeof(GameMaster), nameof(GameMaster.InRaid))]
 public static class GameMasterInRaidFixPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(GameMaster __instance, ref bool __result)
     {
         bool computed = false;
@@ -200,6 +202,8 @@ public static class GameMasterInRaidFixPatch
 [HarmonyPatch(typeof(ShipManager), "Dock")]
 public static class ShipDockNotifyPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static bool _hasNotifiedThisSession;
 
     public static void Postfix()

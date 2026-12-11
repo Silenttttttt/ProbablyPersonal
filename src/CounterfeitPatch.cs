@@ -109,6 +109,8 @@ public static class Fakes
 [HarmonyLib.HarmonyPatch(typeof(StoreClient), "CanClientExposeThisFeature")]
 public static class FakesNoticePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __instance, ItemFeature itemFeature, ref bool __result)
     {
         if (!__result || itemFeature == null || !itemFeature.useCondition || !FakeTrade.IsFakeFeature(itemFeature))
@@ -131,6 +133,8 @@ public static class FakesNoticePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClient), "ClientExposeFeature")]
 public static class FakesShrugPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(StoreClient __instance, GameItem gameItem)
     {
         return ModSafety.TryGet("FakesShrugPatch.Prefix", () => !Fakes.TryShrug(__instance, gameItem), true);
@@ -577,6 +581,8 @@ public static class FakeTrade
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "TryAddDirectSellingItemToTable", new Type[] { typeof(GameItem), typeof(bool), typeof(bool), typeof(bool), typeof(int) })]
 public static class FakeOfferedPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(GameItem gameItem, bool isOwend, bool __result)
     {
         if (__result)
@@ -589,6 +595,8 @@ public static class FakeOfferedPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class FakeBoughtPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(bool isPlayerSold, GameItem gameItem, int originalValue)
     {
         if (!isPlayerSold)
@@ -601,6 +609,8 @@ public static class FakeBoughtPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class FakeReturnGeneratePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FakeReturnGeneratePatch.Postfix", FakeTrade.OnGenerate);
@@ -610,6 +620,8 @@ public static class FakeReturnGeneratePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class FakeReturnDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FakeReturnDayPatch.Postfix", FakeTrade.OnDayStart);
@@ -619,6 +631,8 @@ public static class FakeReturnDayPatch
 [HarmonyLib.HarmonyPatch(typeof(ItemFeature), "SetExposed")]
 public static class FakeExposedPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ItemFeature __instance, bool value)
     {
         if (value)
@@ -632,6 +646,8 @@ public static class FakeExposedPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "AddedItemToClientArea")]
 public static class FakeStreetPricePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(GameItem gameItem)
     {
         ModSafety.Try("FakeStreetPricePatch.Postfix", () =>
@@ -651,6 +667,8 @@ public static class FakeStreetPricePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "GetNextClient")]
 public static class CounterArrivalPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("CounterArrivalPatch.Postfix", () =>

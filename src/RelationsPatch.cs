@@ -483,10 +483,9 @@ public static class Kin
         PlayerStore store = PlayerStore.Instance;
         if (store != null && Rng.Next(100) < 35)
         {
-            int cost = 60 + Rng.Next(100);
-            store.ModCash(-cost, true);
+            int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
-                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + cost + " credits of damage. " + Pron.Fill(p, "{They} consider it settled; {they} will still not trade kindly.").Replace("She consider", "She considers").Replace("He consider", "He considers"),
+                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + (cost > 0 ? cost + " credits of damage. " : "there was nothing in the till to pay for it. ") + Pron.Fill(p, "{They} consider it settled; {they} will still not trade kindly.").Replace("She consider", "She considers").Replace("He consider", "He considers"),
                 Notice.Bad);
             News.Add("Scene at corridor shop", "A relative of " + p.BloodFor + ", who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.", 2);
             return false;

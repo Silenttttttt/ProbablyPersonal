@@ -100,6 +100,8 @@ using HarmonyLib;
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class WorldEventsDayTickPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         WorldEventsState.Tick();
@@ -109,6 +111,8 @@ public static class WorldEventsDayTickPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "ComputeInspectionCooldownRange")]
 public static class WorldEventsInspectionCadencePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int min, ref int max)
     {
         FactionStatus active = WorldEventsState.ActiveStatus;

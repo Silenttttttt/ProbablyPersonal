@@ -261,6 +261,8 @@ public static class Tab
 [HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "OpenConfirmPanel")]
 public static class TabConfirmPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(NegociationUIManager __instance, NegotiationTabletFrame ___frame)
     {
         ModSafety.Try("TabConfirmPatch.Postfix", () => Tab.OnConfirmPanel(__instance, ___frame));
@@ -270,6 +272,8 @@ public static class TabConfirmPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class TabDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("TabDayPatch.Postfix", Tab.OnDayStart);

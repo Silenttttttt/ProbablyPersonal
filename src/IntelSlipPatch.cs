@@ -9,6 +9,8 @@ using System;
 [HarmonyLib.HarmonyPatch(typeof(StoreEvent), "BuildSlipBody")]
 public static class IntelSlipPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreEvent __instance, ref string __result)
     {
         string extra = "";

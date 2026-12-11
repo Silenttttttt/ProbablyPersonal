@@ -1,11 +1,11 @@
+using System;
+using System.Collections.Generic;
 using HarmonyLib;
 
 // Mod entry point. Same pattern as the reference mod UnlockOrganDealerMod:
 // OnEnable/OnDisable drive a Harmony instance keyed by the mod id.
 public class MoreConsequencesMod : IMod
 {
-    private Harmony _harmony;
-
     // IMod.Init signature: `void Init(ModManifest manifest)`.
     //
     // This is the one place IMod hands us the real
@@ -18,25 +18,10 @@ public class MoreConsequencesMod : IMod
         ModSafety.Init(new ModLog(manifest));
     }
 
-    private static bool LoaderPatched()
-    {
-        System.Reflection.MethodBase probe = AccessTools.Method(typeof(PlayerStore), "BeginDay");
-        Patches info = probe != null ? Harmony.GetPatchInfo(probe) : null;
-        return info != null && info.Owners.Contains("mod.local.silent.moreconsequences");
-    }
-
     public void OnEnable()
     {
-        // The game's mod loader already applies every [HarmonyPatch] in this
-        // assembly (as "mod.<ID>") before calling OnEnable. Patching again
-        // here ran every patch twice: double reports, double trust, double
-        // daily rolls. Only patch ourselves if the loader's patches are not
-        // there (an older loader, or re-enabled after it removed them).
-        if (!LoaderPatched())
-        {
-            _harmony = new Harmony("local.silent.moreconsequences");
-            _harmony.PatchAll(typeof(MoreConsequencesMod).Assembly);
-        }
+        ModPatches.Apply();
+        ModSafety.Try("Faces.DefineSettings", Faces.DefineSettings);
 
         // See ModDataPersistence.cs: a brand new game never runs through
         // PlayerStore.LoadGame(), so this mod's static in-memory dictionaries
@@ -53,6 +38,7 @@ public class MoreConsequencesMod : IMod
 
         // Wild's Network "Favors" tab.
         ModSafety.Try("Wild.Register", Wild.Register);
+        ModSafety.Try("Supplier.Register", Supplier.Register);
 
         // Extra faces, in case the sprite dictionary was built before the mod loaded.
         ModSafety.Try("Faces.AddTo", () => Faces.AddTo(SpriteDict.Instance));
@@ -62,12 +48,71 @@ public class MoreConsequencesMod : IMod
     {
         ModHook.OnNewGameStarted -= ModDataPersistence.ResetInMemoryState;
         ModSafety.Try("Wild.Unregister", Wild.Unregister);
+        ModSafety.Try("Supplier.Unregister", Supplier.Unregister);
         ModSafety.Try("DebugChannel.Stop", DebugChannel.Stop);
         ModSafety.Try("SelfTest.Unregister", () => ModHelper.RemoveDebugFunctions("local.silent.moreconsequences"));
 
+        ModPatches.Remove();
+    }
+}
+
+// Every patch is applied on its own, so a clash with another mod costs one
+// feature instead of the whole mod.
+//
+// The game's loader applies a mod's patches with one PatchAll: if any single
+// patch throws (another mod already rewrote that method, a game update renamed
+// it), it removes them all and the mod shows "Init failed". So every patch
+// class here has Prepare() { return ModPatches.Open; }: the loader's pass
+// applies nothing, then Apply() patches class by class, logs any that fail and
+// carries on. The owner id is the loader's own ("mod.<ID>"), so the game still
+// knows these patches are ours and removes them when the mod is turned off.
+public static class ModPatches
+{
+    public const string Owner = "mod.local.silent.moreconsequences";
+    public static bool Open;
+    public static readonly List<string> Failed = new List<string>();
+    private static Harmony _harmony;
+
+    public static void Apply()
+    {
         if (_harmony != null)
         {
-            _harmony.UnpatchAll("local.silent.moreconsequences");
+            return;
+        }
+
+        _harmony = new Harmony(Owner);
+        Open = true;
+        Failed.Clear();
+        int classes = 0;
+        foreach (Type t in AccessTools.GetTypesFromAssembly(typeof(ModPatches).Assembly))
+        {
+            if (HarmonyMethodExtensions.GetFromType(t).Count == 0)
+            {
+                continue;
+            }
+
+            try
+            {
+                _harmony.CreateClassProcessor(t).Patch();
+                classes++;
+            }
+            catch (Exception ex)
+            {
+                Failed.Add(t.Name);
+                Exception inner = ex.InnerException ?? ex;
+                UnityEngine.Debug.LogWarning("[MoreConsequences] " + t.Name + " could not be applied (another mod, or this game version, changed what it patches); that feature is off, the rest of the mod runs. " + inner.GetType().Name + ": " + inner.Message);
+            }
+        }
+
+        UnityEngine.Debug.Log("[MoreConsequences] applied " + classes + " patch classes" + (Failed.Count > 0 ? ", " + Failed.Count + " skipped: " + string.Join(", ", Failed.ToArray()) : ""));
+    }
+
+    public static void Remove()
+    {
+        Open = false;
+        if (_harmony != null)
+        {
+            _harmony.UnpatchAll(Owner);
             _harmony = null;
         }
     }

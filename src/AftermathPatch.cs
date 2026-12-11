@@ -184,6 +184,21 @@ public static class Aftermath
     private const string SaveKey = "MoreConsequences.Aftermath";
     private const int WasteFinePerBarrel = 120;
 
+    // Fines, theft and damage take what is in the till, never more: the game
+    // won't end a day on negative funds, so going below zero would strand a
+    // broke player (a Rock Bottom start) with no way forward.
+    public static int TakeCash(int want)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        int took = store == null ? 0 : Math.Min(Math.Max(0, want), Math.Max(0, store.playerCash));
+        if (took > 0)
+        {
+            store.ModCash(-took, true);
+        }
+
+        return took;
+    }
+
     public static AftermathState State = new AftermathState();
     private static readonly Random Rng = ModRandom.New();
     private static readonly ConditionalWeakTable<StoreClient, object> Briefed = new ConditionalWeakTable<StoreClient, object>();
@@ -997,9 +1012,9 @@ public static class Aftermath
                 }
                 else if (Roll(35))
                 {
-                    int taken = 40 + Rng.Next(60);
-                    store.ModCash(-taken, true);
-                    Outcome(false, null, null, 0, (who ?? "The Desperate Addict") + " you turned away came back at night and forced the till: " + taken + " credits gone.");
+                    int taken = TakeCash(40 + Rng.Next(60));
+                    Outcome(false, null, null, 0, (who ?? "The Desperate Addict") + " you turned away came back at night and forced the till: "
+                        + (taken > 0 ? taken + " credits gone." : "it was empty, so they left with nothing."));
                 }
 
                 break;
@@ -1447,12 +1462,15 @@ public static class Aftermath
                 if (Rng.Next(100) < chance)
                 {
                     int fine = WasteFinePerBarrel * held;
-                    store.ModCash(-fine, true);
-                    ModRep(StoreClient.FACTION_SECURITY, -5);
+                    int paid = TakeCash(fine);
+                    // What you can't pay, Security takes out of your standing.
+                    ModRep(StoreClient.FACTION_SECURITY, paid < fine ? -8 : -5);
                     ModRep("FACTION_LOWER_LEVEL", -3);
                     AddInspectionPressure(6);
                     News.Add("Radioactive barrels found in shop", "Security traced " + held + " barrel(s) of unlicensed corporate waste to a Lower Levels shop. The shopkeeper was fined " + fine + " credits. The company that produced the waste was not named.", 4);
-                    Notice.Log("Security found " + held + " waste barrel(s) still in your shop: fined " + fine + " credits, Security and Lower Levels reputation down, inspections sooner for 6 days.", Notice.Bad);
+                    Notice.Log("Security found " + held + " waste barrel(s) still in your shop: fined " + fine + " credits"
+                        + (paid < fine ? " (you could pay " + paid + "; the rest went on your record, Security reputation down further)" : "")
+                        + ", Security and Lower Levels reputation down, inspections sooner for 6 days.", Notice.Bad);
                 }
                 else
                 {
@@ -1467,6 +1485,8 @@ public static class Aftermath
 [HarmonyLib.HarmonyPatch(typeof(NewsUIManager), "SelectLayout")]
 public static class NewsPaperHeadlinesPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(List<StoreEvent> storeEvents)
     {
         ModSafety.Try("NewsPaperHeadlinesPatch.Prefix", () =>
@@ -1521,6 +1541,8 @@ public static class NewsPaperHeadlinesPatch
 [HarmonyLib.HarmonyPatch(typeof(NewsUIManager), "SelectLayout")]
 public static class NewsPaperOverflowPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(NewsUIManager __instance, List<StoreEvent> storeEvents)
     {
         ModSafety.Try("NewsPaperOverflowPatch.Postfix", () =>
@@ -1574,6 +1596,8 @@ public static class NewsPaperOverflowPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class AftermathTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem, int value)
     {
         ModSafety.Try("AftermathTradePatch.Prefix", () => Aftermath.OnTrade(storeClient, isPlayerSold, gameItem, value));
@@ -1583,6 +1607,8 @@ public static class AftermathTradePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientListMinor), "TakeNuclearWaste")]
 public static class AftermathWastePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(int barrels)
     {
         ModSafety.Try("AftermathWastePatch.Postfix", () => Aftermath.OnWasteTaken(barrels));
@@ -1592,6 +1618,8 @@ public static class AftermathWastePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClient), "CompleteBusiness")]
 public static class AftermathDealerPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __instance)
     {
         ModSafety.Try("AftermathDealerPatch.Postfix", () => Aftermath.OnBusinessCompleted(__instance));
@@ -1601,6 +1629,8 @@ public static class AftermathDealerPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddClient")]
 public static class AftermathAdmitPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient storeClient)
     {
         ModSafety.Try("AftermathAdmitPatch.Postfix", () => Aftermath.OnAdmitted(storeClient));
@@ -1611,6 +1641,8 @@ public static class AftermathAdmitPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class AftermathDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("AftermathDayPatch.Postfix", () => Aftermath.OnDayStart(__instance));
@@ -1620,6 +1652,8 @@ public static class AftermathDayPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "ComputeInspectionCooldownRange")]
 public static class AftermathInspectionCadencePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int min, ref int max)
     {
         int shift = 0;

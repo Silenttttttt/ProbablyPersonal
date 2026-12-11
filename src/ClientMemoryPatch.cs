@@ -123,6 +123,8 @@ public static class ClientMemoryStore
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class ClientMemoryTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> Counted =
         new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
 
@@ -174,6 +176,8 @@ public static class ClientMemoryTradePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddClient")]
 public static class ClientMemoryBiasPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private const double GoodTradeBonusCap = 0.20;
     private const double GoodTradeBonusHalfLife = 6.0;
 

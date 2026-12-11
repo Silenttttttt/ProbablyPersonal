@@ -243,6 +243,8 @@ public static class ViolenceHeatHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "ComputeInspectionCooldownRange")]
 public static class ViolenceHeatInspectionCadencePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int min, ref int max)
     {
         int shift = 0;
@@ -272,6 +274,8 @@ public static class ViolenceHeatInspectionCadencePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "ShootSurvivor")]
 public static class ViolenceConsequencesSurvivorPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(StoreClient target)
     {
         ModSafety.Try("ViolenceConsequencesSurvivorPatch.Prefix", () => ViolenceConsequencesHelper.ApplyShotPenalty(target));
@@ -281,6 +285,8 @@ public static class ViolenceConsequencesSurvivorPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "Shoot")]
 public static class ViolenceConsequencesShootPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix()
     {
         ModSafety.Try("ViolenceConsequencesShootPatch.Prefix", RunPrefix);

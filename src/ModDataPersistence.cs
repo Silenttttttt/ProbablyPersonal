@@ -211,6 +211,8 @@ public static class ModDataPersistence
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "SaveGame")]
 public static class PlayerStoreSaveGamePersistPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(PlayerStore __instance)
     {
         ModSafety.Try("PlayerStoreSaveGamePersistPatch.Prefix", () => ModDataPersistence.BeforeSave(__instance));
@@ -220,6 +222,8 @@ public static class PlayerStoreSaveGamePersistPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "LoadGame")]
 public static class PlayerStoreLoadGamePersistPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("PlayerStoreLoadGamePersistPatch.Postfix", () => ModDataPersistence.AfterLoad(__instance));

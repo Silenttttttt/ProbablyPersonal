@@ -146,6 +146,8 @@ public static class ChemBatchConsequenceHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class ChemBatchConsequenceTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(bool isPlayerSold, StoreClient storeClient, GameItem gameItem)
     {
         ModSafety.Try("ChemBatchConsequenceTradePatch.Prefix", () => ChemBatchConsequenceHelper.OnItemTraded(isPlayerSold, storeClient, gameItem));
@@ -157,6 +159,8 @@ public static class ChemBatchConsequenceTradePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "ComputeInspectionCooldownRange")]
 public static class ChemBatchRiskInspectionCadencePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int min, ref int max)
     {
         int shift = 0;

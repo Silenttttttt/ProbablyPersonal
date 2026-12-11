@@ -234,6 +234,7 @@ This is the complete list. Every system, every new character and every kind of n
   - medicine: chem finisher or desequencer
   - materials: furnace or blender
 - **Household and luxury suppliers.** Having 3 or more household items on display does the same for household goods. Having 3 or more luxury items makes a luxury seller (cut from the game) start visiting.
+- **Trusted sellers bring better goods.** Each item a seller brings is sometimes the best of a few picks from the same kind of goods: 15% of items (best of 2) from someone who has dealt with you before (2+ good trades), 30% from a regular (6+), 45% (best of 3) from a long-time supplier (12+). A supplier also keeps an extra find back for you on 1 visit in 4. Better goods cost more, so this widens what you can buy. Nothing extra from anyone with a grudge or whom you've shot.
 
 ### Barter and the trade tablet
 - **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.
@@ -265,7 +266,7 @@ This is the complete list. Every system, every new character and every kind of n
   - two cut mentor notes (rent, marketplace requests) and a to-do list
 
 ### Portraits
-- **About 220 extra customer faces** made from the game's own art (heads and bodies recombined within the same pool, with hair, skin and clothes recoloured). They're mixed into the random face pools, and each has a matching aug version for when a person is taken.
+- **45 extra customer faces** made from the game's own art (heads and bodies recombined within the same pool, with hair, skin and clothes recoloured). They're mixed into the random face pools, and each has a matching aug version for when a person is taken.
 
 ### Warnings and notes
 - **Rent and mortgage warning** once a day when a payment is due within 2 days and you can't cover it.
@@ -388,6 +389,8 @@ The 10 revived intel reports, the mentor notes and the to-do list use the game's
 
 ### Safety and compatibility
 - **The game keeps running if the mod fails.** Every patch is wrapped, so an error only switches off that one feature.
+- **Other mods.** Patches are applied one at a time: if another mod (or a game update) changes something this mod hooks, only that feature is switched off and the log says which; the rest of the mod keeps running. Named characters other mods add keep their names and are tracked as one person. Portrait mods: turn off **Extra customer faces** and **Implant on taken faces** in the mod's settings (gear in the Mods menu); both also step aside on their own when another mod has replaced the game's portraits.
+- **Never charges more than you have.** Fines, theft and damage from the mod only take what's in the till, so a broke shop (Rock Bottom) is never pushed below zero.
 - **Existing saves work, with or without the mod.** Mod state is stored inside your save slot through the game's own mod data. A save that never had the mod loads fine and starts with nobody remembered. You can also remove the mod: the game plays and saves normally and keeps the mod's data in the save, so turning it back on picks up where you left off. (Tested both ways.)
 - **No doubled effects.** Patches are applied once only, so daily rolls and reports aren't doubled. Each random source has its own seed, so customers drawn together don't get the same names and lines.
 

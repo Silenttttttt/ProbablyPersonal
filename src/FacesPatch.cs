@@ -6,16 +6,69 @@ using UnityEngine;
 
 // More faces. The game's random customer faces come from numbered pools
 // (maleLower1, maleLower2, ...): SpriteDict.GetPool counts up from 1 until a
-// key is missing. This mod carries ~220 extra portraits made from the game's
+// key is missing. This mod carries 45 extra portraits made from the game's
 // own art (heads and bodies recombined within the same pool, hair, skin and
 // clothes recoloured) packed into the DLL as one resource, "mc_faces".
 // They are appended after each pool's last number, so every random draw can
 // now land on them, and everything that reads a face's pool (names by gender,
 // roles, people keyed by face) treats them like the originals.
+//
+// Portrait mods: both kinds of face can be turned off in the mod's settings,
+// and both step aside on their own when another mod has replaced the game's
+// portraits, so its art is never mixed with ours.
 public static class Faces
 {
     private static bool _added;
     internal static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
+    private static readonly HashSet<Sprite> Ours = new HashSet<Sprite>();
+    private static ConfigEntry<bool> _extraSetting;
+    private static ConfigEntry<bool> _augSetting;
+
+    // Called from OnEnable. Nothing here runs while the game builds its
+    // sprites: that happens inside the first frame, where blocking freezes the game.
+    public static void DefineSettings()
+    {
+        if (_extraSetting != null)
+        {
+            return;
+        }
+
+        try
+        {
+            ModConfig cfg = ModConfig.For("local.silent.moreconsequences");
+            _extraSetting = cfg.Define("extra_faces", true, "Faces", () => "Extra customer faces",
+                () => "45 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.", true);
+            _augSetting = cfg.Define("aug_faces", true, "Faces", () => "Implant on taken faces",
+                () => "Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.");
+        }
+        catch (Exception ex)
+        {
+            UnityEngine.Debug.LogWarning("[MoreConsequences] face settings unavailable: " + ex.Message);
+        }
+    }
+
+    private static bool ExtraOn
+    {
+        get { return _extraSetting == null || _extraSetting.Value; }
+    }
+
+    private static bool AugOn
+    {
+        get { return _augSetting == null || _augSetting.Value; }
+    }
+
+    public static bool Exists(string key)
+    {
+        SpriteDict dict = SpriteDict.Instance;
+        return dict == null || dict.spriteDictionary == null || dict.spriteDictionary.ContainsKey(key);
+    }
+
+    // The game's own portraits sit ten to a sheet. A portrait mod's are
+    // usually one picture per texture: that face is theirs, not the game's.
+    private static bool Replaced(Sprite s)
+    {
+        return s != null && s.texture != null && !Ours.Contains(s) && s.texture.width < s.rect.width * 2;
+    }
 
     private static Sprite Make(byte[] png, Sprite like, string name)
     {
@@ -56,7 +109,7 @@ public static class Faces
 
         Sprite plain;
         byte[] png;
-        if (!d.TryGetValue(key, out plain) || plain == null)
+        if (!AugOn || !d.TryGetValue(key, out plain) || plain == null || Replaced(plain))
         {
             return null;
         }
@@ -72,6 +125,7 @@ public static class Faces
             return null;
         }
 
+        Ours.Add(aug);
         d[augKey] = aug;
         return augKey;
     }
@@ -100,6 +154,12 @@ public static class Faces
 
         names.Sort(StringComparer.Ordinal);
         _added = true;
+        bool extra = ExtraOn;
+        if (!extra)
+        {
+            UnityEngine.Debug.Log("[MoreConsequences] extra faces off (turned off in settings)");
+        }
+
         Dictionary<string, Sprite> d = dict.spriteDictionary;
         Dictionary<string, int> next = new Dictionary<string, int>();
         Dictionary<string, Sprite> model = new Dictionary<string, Sprite>();
@@ -156,6 +216,11 @@ public static class Faces
             }
 
             lastFace = null;
+            if (!extra)
+            {
+                continue;
+            }
+
             int n;
             if (!next.TryGetValue(pool, out n))
             {
@@ -165,7 +230,7 @@ public static class Faces
                     n++;
                 }
 
-                if (n == 1)
+                if (n == 1 || Replaced(d[pool + "1"]))
                 {
                     next[pool] = -1;
                     continue;
@@ -185,6 +250,7 @@ public static class Faces
                 continue;
             }
 
+            Ours.Add(sprite);
             d[pool + n] = sprite;
             next[pool] = n + 1;
             lastFace = pool + n;
@@ -206,6 +272,8 @@ public static class Faces
 [HarmonyLib.HarmonyPatch(typeof(SpriteDict), "InitializeDictionary")]
 public static class FacesInitPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(SpriteDict __instance)
     {
         ModSafety.Try("FacesInitPatch.Postfix", () => Faces.AddTo(__instance));
@@ -215,6 +283,8 @@ public static class FacesInitPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class FacesDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix()
     {
         ModSafety.Try("FacesDayPatch.Prefix", () => Faces.AddTo(SpriteDict.Instance));

@@ -168,6 +168,8 @@ public static class DebtCollect
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "EnterShootingMode")]
 public static class DebtThreatenPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("DebtThreatenPatch.Postfix", DebtCollect.OnGunRaised);

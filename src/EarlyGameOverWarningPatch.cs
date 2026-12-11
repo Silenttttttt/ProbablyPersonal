@@ -73,6 +73,8 @@ using HarmonyLib;
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class EarlyGameOverWarningPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private const int WarningDaysThreshold = 2;
     private static int _lastWarnedDayCounter = -1;
 

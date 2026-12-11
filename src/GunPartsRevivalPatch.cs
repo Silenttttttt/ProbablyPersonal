@@ -233,6 +233,8 @@ public static class GunPartsRevivalHelper
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnLootTablesLoaded")]
 public static class GunPartsRevivalBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("GunPartsRevivalBootstrapPatch.Postfix", GunPartsRevivalHelper.InitializeOnce);

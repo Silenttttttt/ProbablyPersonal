@@ -86,6 +86,8 @@ public static class Tourists
 [HarmonyLib.HarmonyPatch]
 public static class TouristDressPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static IEnumerable<System.Reflection.MethodBase> TargetMethods()
     {
         foreach (string name in new[] { "CreateCluelessTouristBuyer", "CreateTouristJunkSouvenirBuyer", "CreateTouristWeaponSouvenirBuyer" })

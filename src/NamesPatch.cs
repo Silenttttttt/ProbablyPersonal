@@ -303,6 +303,8 @@ public static class Names
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddClient")]
 public static class NamesAddPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(StoreClient storeClient)
     {
         ModSafety.Try("NamesAddPatch.Prefix", () => Names.Apply(storeClient));
@@ -312,6 +314,8 @@ public static class NamesAddPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddNextClient")]
 public static class NamesAddNextPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(StoreClient storeClient)
     {
         ModSafety.Try("NamesAddNextPatch.Prefix", () => Names.Apply(storeClient));
@@ -321,6 +325,8 @@ public static class NamesAddNextPatch
 [HarmonyLib.HarmonyPatch(typeof(DialogUIManager), "DisplaySecText")]
 public static class NamesSecLinePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix()
     {
         Names.InSecLine = true;
@@ -335,6 +341,8 @@ public static class NamesSecLinePatch
 [HarmonyLib.HarmonyPatch(typeof(LocHelper), "GetLocalizedClientName")]
 public static class NamesSecTitlePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(string key, ref string __result)
     {
         if (Names.InSecLine && key == "name_security_officer")

@@ -425,6 +425,8 @@ public static class RevivedCustomersHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class RevivedCustomersBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static bool _subscribed;
 
     public static void Prefix()

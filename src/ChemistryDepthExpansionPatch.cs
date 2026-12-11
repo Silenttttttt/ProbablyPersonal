@@ -375,6 +375,8 @@ public static class ChemRecipeEnsure
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnNewGameStarted")]
 public static class ChemRecipeEnsureNewGamePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("ChemRecipeEnsureNewGamePatch.Postfix", ChemRecipeEnsure.EnsureAdded);
@@ -384,6 +386,8 @@ public static class ChemRecipeEnsureNewGamePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class ChemRecipeEnsureBeginDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("ChemRecipeEnsureBeginDayPatch.Postfix", ChemRecipeEnsure.EnsureAdded);
@@ -395,6 +399,8 @@ public static class ChemRecipeEnsureBeginDayPatch
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnGameLoadedLate")]
 public static class ChemRecipeEnsureGameLoadedPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("ChemRecipeEnsureGameLoadedPatch.Postfix", ChemRecipeEnsure.EnsureAdded);
@@ -411,6 +417,8 @@ public static class ChemRecipeEnsureGameLoadedPatch
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnLootTablesLoaded")]
 public static class ChemistryDepthExpansionBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("ChemistryDepthExpansionBootstrapPatch.Postfix", ChemistryDepthExpansionHelper.InitializeOnce);

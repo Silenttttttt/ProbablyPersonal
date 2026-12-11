@@ -158,6 +158,8 @@ public static class CounterRoom
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "TryAddDirectSellingItemToTable", new Type[] { typeof(string), typeof(bool), typeof(bool), typeof(bool), typeof(int) })]
 public static class CounterRoomIdPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(bool isOwend)
     {
         if (isOwend)
@@ -180,6 +182,8 @@ public static class CounterRoomIdPatch
 [HarmonyLib.HarmonyPatch(typeof(GraphUtils), "DestroyIfUnplaced")]
 public static class CounterRoomRescuePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(GameItem item, string context, ref bool __result)
     {
         if (context == null || context.IndexOf("front counter full", StringComparison.Ordinal) < 0)
@@ -202,6 +206,8 @@ public static class CounterRoomRescuePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "RemovedItemToClientArea")]
 public static class CounterRoomShrinkPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("CounterRoomShrinkPatch.Postfix", CounterRoom.ShrinkIfEmptyTop);
@@ -211,6 +217,8 @@ public static class CounterRoomShrinkPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class CounterRoomDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("CounterRoomDayPatch.Postfix", CounterRoom.ShrinkIfEmptyTop);

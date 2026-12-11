@@ -577,6 +577,8 @@ public static class RevivedLoreAndScrapHelper
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnLootTablesLoaded")]
 public static class RevivedLoreAndScrapBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("RevivedLoreAndScrapBootstrapPatch.Postfix", RevivedLoreAndScrapHelper.InitializeOnce);

@@ -467,6 +467,8 @@ internal static class RevivedPoolReflection
 [HarmonyLib.HarmonyPatch(typeof(RevivedCustomersHelper), "BuildWeights")]
 public static class RevivedCustomersScheduleWeightPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int[] __result)
     {
         // __result is a `ref` parameter - it can't be captured by the
@@ -509,6 +511,8 @@ public static class RevivedCustomersScheduleWeightPatch
 [HarmonyLib.HarmonyPatch(typeof(RevivedCustomersHelper), "PickWeightedIndex")]
 public static class RevivedCustomersScheduleNaturalPickPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(int __result)
     {
         ModSafety.Try("RevivedCustomersScheduleNaturalPickPatch.Postfix", () =>
@@ -529,6 +533,8 @@ public static class RevivedCustomersScheduleNaturalPickPatch
 [HarmonyLib.HarmonyPatch(typeof(RevivedCustomersHelper), "MaybeSpawn")]
 public static class RevivedCustomersScheduleForcePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(StoreClientManager manager)
     {
         return ModSafety.TryGet("RevivedCustomersScheduleForcePatch.Prefix", () =>
@@ -651,6 +657,8 @@ public static class NpcSchedulePersistence
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "SaveGame")]
 public static class NpcSchedulePersistSaveGamePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(PlayerStore __instance)
     {
         ModSafety.Try("NpcSchedulePersistSaveGamePatch.Prefix", () => NpcSchedulePersistence.BeforeSave(__instance));
@@ -660,6 +668,8 @@ public static class NpcSchedulePersistSaveGamePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "LoadGame")]
 public static class NpcSchedulePersistLoadGamePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("NpcSchedulePersistLoadGamePatch.Postfix", () => NpcSchedulePersistence.AfterLoad(__instance));
@@ -675,6 +685,8 @@ public static class NpcSchedulePersistLoadGamePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class NpcScheduleNewGameBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static bool _subscribed;
 
     public static void Prefix()
@@ -757,6 +769,8 @@ public static class WantedResurfaceHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class NpcScheduleWantedResurfacePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("NpcScheduleWantedResurfacePatch.Postfix", () => WantedResurfaceHelper.MaybeResurfaceLafleur(PlayerStore.Instance));

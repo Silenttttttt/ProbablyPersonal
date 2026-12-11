@@ -7,13 +7,16 @@ using System.Linq;
 // medical supplies, materials, household goods): if you've been selling it in
 // the last few days (or, for food, keep animals to feed) and no seller of it
 // has reached your counter in two full days, word gets round and a scavenger
-// brings some. Trades you don't deal in never trigger it.
+// may bring some: at most one a day, likelier the better the Lower Levels see
+// you. Trades you don't deal in never trigger it.
 public static class FoodSupply
 {
     private sealed class Trade
     {
         public string Type, Id, Key, Words;
     }
+
+    private static readonly Random Rng = ModRandom.New();
 
     private static readonly Trade[] Trades =
     {
@@ -164,6 +167,10 @@ public static class FoodSupply
             return;
         }
 
+        // At most one scavenger a day: the trade that has waited longest
+        // (food first on a tie). The others keep their place for the next days.
+        Trade due = null;
+        int dueSeen = int.MaxValue;
         foreach (Trade t in Trades)
         {
             int seen = SeenDay(t);
@@ -176,14 +183,40 @@ public static class FoodSupply
 
             // Two full days with none: seen on day N, nothing on N+1 and N+2,
             // the scavenger comes on N+3.
-            if (today - seen < 3)
+            if (today - seen >= 3 && seen < dueSeen)
             {
-                continue;
+                due = t;
+                dueSeen = seen;
+            }
+        }
+
+        // Whether a scavenger bothers depends on how the Lower Levels (where
+        // scavengers come from) see you: likely when they like you, rare when
+        // they don't, and half as likely while they hold a vendetta. Each extra
+        // day of waiting makes it likelier, so it comes in the end.
+        if (due != null)
+        {
+            int rep = StoreReputation.GetLLReputation();
+            int chance = Math.Max(10, Math.Min(90, 40 + rep + 15 * (today - dueSeen - 3)));
+            if (People.IsVendetta("FACTION_LOWER_LEVEL"))
+            {
+                chance /= 2;
             }
 
-            SetPromised(t, today);
-            SetSeen(t, today);
-            Notice.Log("Word got round that nobody has brought you " + t.Words + " in days. A scavenger with a bag of " + (t.Type == "FOOD" ? "it" : "them") + " is coming today.", Notice.Neutral);
+            if (Rng.Next(100) >= chance)
+            {
+                return;
+            }
+
+            SetPromised(due, today);
+            SetSeen(due, today);
+            string bag = "a bag of " + (due.Type == "FOOD" ? "it" : "them");
+            Notice.Log(rep >= 30
+                ? "Word got round you're short of " + due.Words + ". A scavenger who likes your shop is bringing " + bag + " today."
+                : rep < 0
+                    ? "Nobody has brought you " + due.Words + " in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with " + bag + "."
+                    : "Word got round that nobody has brought you " + due.Words + " in days. A scavenger with " + bag + " is coming today.",
+                Notice.Neutral);
         }
     }
 
@@ -226,6 +259,8 @@ public static class FoodSupply
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class FoodSupplyTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(bool isPlayerSold, GameItem gameItem, StoreClient storeClient, int originalValue)
     {
         ModSafety.Try("FoodSupplyTradePatch.Postfix", () =>
@@ -250,6 +285,8 @@ public static class FoodSupplyTradePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class FoodSupplyDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("FoodSupplyDayPatch.Postfix", () => FoodSupply.OnDayStart(__instance));
@@ -259,6 +296,8 @@ public static class FoodSupplyDayPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class FoodSupplyGeneratePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FoodSupplyGeneratePatch.Postfix", FoodSupply.OnGenerate);
@@ -270,6 +309,8 @@ public static class FoodSupplyGeneratePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "AcceptBarter")]
 public static class FoodSupplyBarterPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(out List<GameItem> __state)
     {
         List<GameItem> got = null;

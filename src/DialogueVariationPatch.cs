@@ -458,6 +458,8 @@ public static class DialogueVariationHelper
 [HarmonyLib.HarmonyPatch(typeof(LocHelper), "GetLocalizedDialogue")]
 public static class DialogueVariationPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     // bool Prefix + ref __result: HarmonyLib's documented way to replace a
     // method's return value and skip its original body (return false) -
     // used here instead of every other patch's void Prefix/Postfix shape

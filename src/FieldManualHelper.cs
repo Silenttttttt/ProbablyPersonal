@@ -361,6 +361,8 @@ public static class FieldManualHelper
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "SaveGame")]
 public static class FieldManualPersistSavePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Prefix(PlayerStore __instance)
     {
         ModSafety.Try("FieldManualPersistSavePatch.Prefix", () => FieldManualHelper.BeforeSave(__instance));
@@ -370,6 +372,8 @@ public static class FieldManualPersistSavePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "LoadGame")]
 public static class FieldManualPersistLoadPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("FieldManualPersistLoadPatch.Postfix", () => FieldManualHelper.AfterLoad(__instance));
@@ -383,6 +387,8 @@ public static class FieldManualPersistLoadPatch
 [HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnLootTablesLoaded")]
 public static class FieldManualBootstrapPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static bool _subscribed;
 
     public static void Postfix()
@@ -404,6 +410,8 @@ public static class FieldManualBootstrapPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class FieldManualDayTickPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("FieldManualDayTickPatch.Postfix", () => RunPostfix(__instance));
@@ -442,6 +450,8 @@ public static class FieldManualDayTickPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "ShootSurvivor")]
 public static class FieldManualViolenceSurvivorPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient target)
     {
         ModSafety.Try("FieldManualViolenceSurvivorPatch.Postfix", FieldManualViolenceHelper.CheckAfterShot);
@@ -451,6 +461,8 @@ public static class FieldManualViolenceSurvivorPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "Shoot")]
 public static class FieldManualViolenceShootPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualViolenceShootPatch.Postfix", FieldManualViolenceHelper.CheckAfterShot);
@@ -489,6 +501,8 @@ public static class FieldManualViolenceHelper
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "HandleInspectionEarlyWarning")]
 public static class FieldManualInformantPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("FieldManualInformantPatch.Postfix", () => RunPostfix(__instance));
@@ -538,6 +552,8 @@ public static class FieldManualInformantPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetFoodSupplierId")]
 public static class FieldManualFoodSupplierPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualFoodSupplierPatch.Postfix", () => FieldManualSupplierHelper.CheckUnlock("FOOD_TRADER"));
@@ -547,6 +563,8 @@ public static class FieldManualFoodSupplierPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetMedSupplierId")]
 public static class FieldManualMedSupplierPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualMedSupplierPatch.Postfix", () => FieldManualSupplierHelper.CheckUnlock("MED_TRADER"));
@@ -556,6 +574,8 @@ public static class FieldManualMedSupplierPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetMaterialSupplierId")]
 public static class FieldManualMaterialSupplierPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualMaterialSupplierPatch.Postfix", () => FieldManualSupplierHelper.CheckUnlock("MATERIAL_TRADER"));
@@ -565,6 +585,8 @@ public static class FieldManualMaterialSupplierPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetHouseholdSupplierId")]
 public static class FieldManualHouseholdSupplierPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualHouseholdSupplierPatch.Postfix", () => FieldManualSupplierHelper.CheckUnlock("HOUSEHOLD_TRADER"));
@@ -574,6 +596,8 @@ public static class FieldManualHouseholdSupplierPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetLuxurySupplierId")]
 public static class FieldManualLuxurySupplierPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FieldManualLuxurySupplierPatch.Postfix", () => FieldManualSupplierHelper.CheckUnlock("LUXURY_TRADER"));
@@ -606,6 +630,8 @@ public static class FieldManualSupplierHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "AddClient")]
 public static class FieldManualRegularsPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient storeClient)
     {
         ModSafety.Try("FieldManualRegularsPatch.Postfix", () => RunPostfix(storeClient));

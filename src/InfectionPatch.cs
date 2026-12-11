@@ -407,7 +407,7 @@ public static class InfectionLeftAlivePatch
 {
     public static bool Prepare()
     {
-        return HarmonyLib.AccessTools.Method(typeof(AugHelper), "OnAugLeftAlive") != null;
+        return ModPatches.Open && HarmonyLib.AccessTools.Method(typeof(AugHelper), "OnAugLeftAlive") != null;
     }
 
     public static void Prefix(out int __state)

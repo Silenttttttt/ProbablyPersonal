@@ -8,6 +8,8 @@ using System.Collections.Generic;
 [HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "BuildInfoBlock")]
 public static class BuyListPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient storeClient, NegotiationTabletFrame ___frame, ref float __result)
     {
         try

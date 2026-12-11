@@ -261,6 +261,8 @@ public static class WantedDepthHelper
 [HarmonyLib.HarmonyPatch(typeof(StoreClientListWanted), "CreateWanted3")]
 public static class LafleurArrestDialoguePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __result)
     {
         if (__result == null || __result.customOnArrestDialogue != null)
@@ -281,6 +283,8 @@ public static class LafleurArrestDialoguePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientListWanted), "CreateWanted7")]
 public static class JuanArrestDialoguePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __result)
     {
         if (__result == null || __result.customOnArrestDialogue != null)
@@ -308,6 +312,8 @@ public static class JuanArrestDialoguePatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "GrantWantedCaptureReward")]
 public static class WantedDepthCapturePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private static readonly HashSet<string> Tracked = new HashSet<string>
     {
         "wanted1", "wanted3", "wanted7", "wanted9"
@@ -349,6 +355,8 @@ public static class WantedDepthCapturePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientManager), "GenerateClient")]
 public static class WantedDepthSchedulePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         PlayerStore __instance = PlayerStore.Instance;

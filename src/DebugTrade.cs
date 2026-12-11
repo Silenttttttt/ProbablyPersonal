@@ -35,6 +35,12 @@ public static class DebugTrade
                 return Press("OnBuyAllClick");
             }
             case "wholesale":
+                // The game greys the button out when you can't pay; so does this.
+                if (PlayerStore.Instance.GetWholesalePrice() > PlayerStore.Instance.playerCash)
+                {
+                    return "can't afford wholesale (" + PlayerStore.Instance.GetWholesalePrice() + " > " + PlayerStore.Instance.playerCash + ")";
+                }
+
                 return Press("OnWholesaleClick");
             case "accept":
                 return Press("OnOfferAcceptClick");
@@ -139,8 +145,31 @@ public static class DebugTrade
 
                 return "put " + n + " of your items on the front counter; can take more: " + front.CanTakeAnything() + "; extra rows: " + CounterRoom.ExtraRows;
             }
+            case "supplierwhy":
+                return Supplier.Why + " | hooked " + Supplier.Hooked;
+            case "rolltable":
+            {
+                string got = ModHelper.RollLootTable(rest.Trim());
+                return "rolled " + (got ?? "(null)") + " | " + Supplier.Why;
+            }
             case "tabwhy":
                 return Tab.LastWhy + (Client() != null ? "\nnow: " + Tab.Why(Client()) : "");
+            case "trustall":
+            {
+                // trustall <good trades>: everyone trusts you that much (tests Supplier tiers).
+                int n;
+                if (!int.TryParse(rest.Trim(), out n))
+                {
+                    return "usage: trustall <good trades>";
+                }
+
+                foreach (Person q in People.State.All.Values)
+                {
+                    q.GoodTrades = n;
+                }
+
+                return People.State.All.Count + " people now at " + n + " good trades (supplier tier " + Supplier.Tier(new Person { GoodTrades = n }) + ")";
+            }
             case "tab":
             {
                 // tab <first name> <credits>: put credits on someone's tab, due today.

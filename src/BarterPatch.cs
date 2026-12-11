@@ -280,6 +280,8 @@ public static class Barter
 [HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class BarterTradePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem)
     {
         ModSafety.Try("BarterTradePatch.Postfix", () => Barter.OnTrade(storeClient, isPlayerSold, gameItem));

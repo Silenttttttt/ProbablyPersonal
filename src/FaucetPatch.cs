@@ -125,6 +125,8 @@ public static class Faucet
 [HarmonyLib.HarmonyPatch(typeof(WaterHelper), "AddWater")]
 public static class FaucetLimitPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(GameItem waterContainer, ref int addAmount, out int __state)
     {
         __state = -1;
@@ -177,7 +179,7 @@ public static class FaucetTooltipPatch
     // Only on game versions that have it.
     public static bool Prepare()
     {
-        return Faucet.RefreshM != null;
+        return ModPatches.Open && Faucet.RefreshM != null;
     }
 
     public static void Postfix()
@@ -196,6 +198,8 @@ public static class FaucetTooltipPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
 public static class FaucetDayPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix()
     {
         ModSafety.Try("FaucetDayPatch.Postfix", Faucet.UpdateTooltip);

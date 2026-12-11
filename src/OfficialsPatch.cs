@@ -295,6 +295,8 @@ public static class Clerk
 [HarmonyLib.HarmonyPatch(typeof(StoreClientList), "CreateBusinessPermit")]
 public static class ClerkPermitDressPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __result)
     {
         ModSafety.Try("ClerkPermitDressPatch.Postfix", () => Clerk.Dress(__result));
@@ -304,6 +306,8 @@ public static class ClerkPermitDressPatch
 [HarmonyLib.HarmonyPatch]
 public static class ClerkBoardDressPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static IEnumerable<MethodBase> TargetMethods()
     {
         yield return HarmonyLib.AccessTools.Method(typeof(StoreClientListStory), "CreateStoryAppraisalBoard");
@@ -324,6 +328,8 @@ public static class ClerkBoardDressPatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientList), "CreateBusinessPermit")]
 public static class ClerkBribePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(StoreClient __result)
     {
         if (__result == null || __result.onItemBought == null)
@@ -343,6 +349,8 @@ public static class ClerkBribePatch
 [HarmonyLib.HarmonyPatch(typeof(StoreClientList), "GetBribeAmount")]
 public static class ClerkGreedPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int __result)
     {
         int pct = 100;
@@ -354,6 +362,8 @@ public static class ClerkGreedPatch
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "GetBusinessPermitPrice")]
 public static class ClerkPermitPricePatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref int __result)
     {
         int pct = 100;

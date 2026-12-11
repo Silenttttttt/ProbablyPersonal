@@ -198,6 +198,8 @@ public static class MachineTraderUnlocks
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetFoodSupplierId")]
 public static class FoodTraderUnlockPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref string __result)
     {
         bool unlocked = ModSafety.TryGet(
@@ -214,6 +216,8 @@ public static class FoodTraderUnlockPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetMedSupplierId")]
 public static class MedTraderUnlockPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref string __result)
     {
         bool unlocked = ModSafety.TryGet(
@@ -230,6 +234,8 @@ public static class MedTraderUnlockPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetMaterialSupplierId")]
 public static class MaterialTraderUnlockPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static void Postfix(ref string __result)
     {
         bool unlocked = ModSafety.TryGet(
@@ -263,6 +269,8 @@ public static class MaterialTraderUnlockPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetHouseholdSupplierId")]
 public static class HouseholdTraderUnlockPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     // Food/Med/Material's gate is binary (you either bought the one machine
     // or you didn't). Showcase slots are a renewable, visible, costed
     // resource instead - stock sitting on display not selling is lost
@@ -337,6 +345,8 @@ public static class HouseholdTraderUnlockPatch
 [HarmonyLib.HarmonyPatch(typeof(ShowcaseHelper), "GetLuxurySupplierId")]
 public static class LuxuryTraderUnlockPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     private const int LuxuryStockThreshold = 3;
     private static bool _sellerRegistered;
 

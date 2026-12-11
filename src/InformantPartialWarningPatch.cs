@@ -33,6 +33,8 @@ using HarmonyLib;
 [HarmonyLib.HarmonyPatch(typeof(PlayerStore), "HandleInspectionEarlyWarning")]
 public static class InformantPartialWarningPatch
 {
+    public static bool Prepare() { return ModPatches.Open; }
+
     public static bool Prefix(PlayerStore __instance)
     {
         return ModSafety.TryGet("InformantPartialWarningPatch.Prefix", () => RunPrefix(__instance), true);
