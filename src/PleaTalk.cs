@@ -84,6 +84,11 @@ public static class PleaTalk
             case "woundedMan":
                 AddOption(ask, "cancel", "I'm calling Security.", Reply(id, "sec"), () => CallSecurity(c, id));
                 break;
+            case "hungrySpacer":
+            case "thirstySpacer":
+            case "sickLowers":
+                AddOption(ask, "coin", KindLabel(id), Reply(id, "kind"), () => KindPrice(c, id));
+                break;
         }
 
         AddOption(ask, "cancel", "Not my problem.", Reply(id, "cold"), () => Set(id, "cold"));
@@ -195,6 +200,8 @@ public static class PleaTalk
                 return Line("Take this to the clinic. Tell them it covers her place in the queue.", "You'd do that? For someone you don't know? I... thank you.");
             case "bed":
                 return Line("I'll pay for a bed at the clinic. Detox, not a fix.", "A bed. Yeah. Maybe. I'll... I'll think about it.");
+            case "kind":
+                return Line(id == "sickLowers" ? "Medicine's at cost for you today." : id == "thirstySpacer" ? "Water's at cost for you today." : "Food's at cost for you today.", One("At cost? ...Thank you. I mean it.", "You're not having me on? Thanks.", "That's decent of you. Really."));
             case "talk":
                 return Line("Sit down a minute. Tell me what actually happened.", "...");
             case "sec":
@@ -202,6 +209,42 @@ public static class PleaTalk
             default:
                 return Line("Go on.", "...");
         }
+    }
+
+    public const int KindPercent = 40;
+
+    private static string KindLabel(string id)
+    {
+        return (id == "sickLowers" ? "Medicine" : id == "thirstySpacer" ? "Water" : "Food") + " at cost for you. (-" + KindPercent + "%)";
+    }
+
+    // What they came for is 40% off for this visit: the game's own price
+    // modifier, put on each of your items they'd buy.
+    private static void KindPrice(StoreClient c, string id)
+    {
+        Set(id, "promise");
+        // Whatever they'd buy (the game's own check), so it matches their needs exactly.
+        Action<GameItem> mark = item =>
+        {
+            if (item != null && GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID("mc_kind_price") == null && c.IsClientBuyingThisItem(item))
+            {
+                ItemFeature f = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+                f.identifier = "mc_kind_price";
+                f.category = "mc_kind_price";
+                f.valueStage = ItemFeature.ValueStage.Final;
+                f.SetPublicDisplay("Kind price (-" + KindPercent + "%)");
+                f.SetActualDisplay("Kind price (-" + KindPercent + "%)");
+                f.isFeatureMatch = true;
+                f.SetPreExposedValueMod(-KindPercent);
+                item.AddItemFeature(f);
+            }
+        };
+        foreach (GameItem item in EmporiumEntry.Instance.backInvinvElement.childItems)
+        {
+            mark(item);
+        }
+
+        c.onItemAddedToWeighted = (Action<GameItem>)Delegate.Combine(c.onItemAddedToWeighted, mark);
     }
 
     private static Dialogue MoreAbout(StoreClient c)

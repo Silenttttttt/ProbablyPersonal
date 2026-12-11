@@ -204,6 +204,8 @@ public static class DebugChannel
         { "miner", StoreClientList.CreateMiner },
         { "lover", StoreClientListMinor.CreateLover },
         { "addict", StoreClientListTierSubstance.CreateDesperateAddict },
+        { "hungry", StoreClientListTier.CreateHungrySpacer },
+        { "thirsty", StoreClientListTier.CreateThirstySpacer },
         { "wounded", StoreClientListMinor.CreateWounded },
         { "stamp", StoreClientList.CreateStampSeller },
         { "foodbank", StoreClientList.CreateFoodBankBuyer },

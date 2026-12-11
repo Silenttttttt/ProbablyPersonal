@@ -19,6 +19,7 @@ using System.Linq;
 public static class Tab
 {
     public const int MaxTab = 250;
+    public const int MinTab = 10; // smaller shortfalls aren't worth a tab
     private static readonly Random Rng = ModRandom.New();
 
     // Set while the tab sale goes through, so the sale isn't also counted as generosity.
@@ -74,6 +75,12 @@ public static class Tab
         if (shortfall <= 0)
         {
             LastWhy = "no shortfall (" + shortfall + ")";
+            return;
+        }
+
+        if (shortfall < MinTab)
+        {
+            LastWhy = "too small for a tab (" + shortfall + ")";
             return;
         }
 
@@ -137,6 +144,13 @@ public static class Tab
         return Math.Max(5, Math.Min(85, chance));
     }
 
+    // Said "What tab?" or skipped town: the debt is still theirs, and you can
+    // report it, threaten them, or have Wild collect it (see DebtCollect).
+    public static bool Dodged(Person p)
+    {
+        return p != null && p.TabDebt > 0 && p.TabMisses >= 2;
+    }
+
     public static bool CanReturn(Person p)
     {
         return p != null && p.TabDebt > 0 && p.TabDueDay >= 0 && p.Fate == People.Alive && p.AugDay < 0
@@ -148,6 +162,12 @@ public static class Tab
     {
         if (p == null || p.TabDebt <= 0)
         {
+            return;
+        }
+
+        if (Dodged(p))
+        {
+            Notice.Toast(p.Name + Pron.Fill(p, " still owes you " + p.TabDebt + "₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect."));
             return;
         }
 
@@ -163,6 +183,7 @@ public static class Tab
             p.TabDebt = 0;
             p.TabMisses = 0;
             p.GoodTrades += 1;
+            Slip.Give("Tab settled", Slip.Dated(p.Name + " paid off " + Pron.Fill(p, "{their}") + " tab: " + debt + "₵" + (extra > 0 ? ", plus " + extra + "₵ \"for trusting me\"" : "") + ". Nothing is owed."));
             Notice.Post(p.Name + " settled the tab: " + (debt + extra) + "₵.",
                 p.Name + " paid off the " + debt + "₵ tab" + (extra > 0 ? " and put " + extra + "₵ on top: \"For trusting me.\"" : ": \"Told you I was good for it.\""),
                 Notice.Good);
@@ -177,6 +198,7 @@ public static class Tab
             p.TabDebt -= part;
             p.TabMisses++;
             p.TabDueDay = today + 3 + Rng.Next(3);
+            Slip.Give("Tab: part payment", Slip.Dated(p.Name + " paid " + part + "₵ toward " + Pron.Fill(p, "{their}") + " tab. Still owed: " + p.TabDebt + "₵, due by day " + p.TabDueDay + "."));
             Notice.Post(p.Name + " paid part of the tab.",
                 p.Name + " counted out " + part + "₵ in small change: \"It's all I've got this week. The rest soon, I swear.\" Still owed: " + p.TabDebt + "₵.",
                 Notice.Neutral);
@@ -186,7 +208,7 @@ public static class Tab
         p.TabMisses++;
         if (p.TabMisses >= 2)
         {
-            Default(p, Pron.Fill(p, " shrugged when you brought up the tab: \"What tab?\" ") + "The " + p.TabDebt + "₵ is gone, and so is your trust in " + Pron.Fill(p, "{them}."));
+            Default(p, Pron.Fill(p, " shrugged when you brought up the tab: \"What tab?\" ") + "Your trust in " + Pron.Fill(p, "{them} is gone, but the ") + p.TabDebt + Pron.Fill(p, "₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect."));
             return;
         }
 
@@ -198,7 +220,6 @@ public static class Tab
 
     private static void Default(Person p, string what)
     {
-        p.TabDebt = 0;
         p.TabDueDay = -1;
         p.TabMisses = 2;
         p.GoodTrades = Math.Max(0, p.GoodTrades - 3);
@@ -215,7 +236,7 @@ public static class Tab
         {
             if (p.TabDebt > 0 && p.TabDueDay >= 0 && today - p.TabDueDay >= 6)
             {
-                Default(p, " never came back to settle " + Pron.Fill(p, "{their}") + " tab. The " + p.TabDebt + "₵ is written off, and you won't extend " + Pron.Fill(p, "{them}") + " credit again.");
+                Default(p, " never came back to settle " + Pron.Fill(p, "{their}") + " tab. You won't extend " + Pron.Fill(p, "{them}") + " credit again, but the " + p.TabDebt + Pron.Fill(p, "₵ is still owed: report {them} if {they} show{s} up, or have Wild collect."));
             }
             else if (p.TabDebt > 0 && p.Fate != People.Alive)
             {
@@ -228,6 +249,11 @@ public static class Tab
 
     public static string Status(Person p)
     {
+        if (Dodged(p))
+        {
+            return "Dodged a " + p.TabDebt + "₵ tab · Reportable";
+        }
+
         return p != null && p.TabDebt > 0 ? "Owes " + p.TabDebt + "₵ on tab" : null;
     }
 }

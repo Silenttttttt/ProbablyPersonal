@@ -1555,19 +1555,42 @@ public static class People
             parts.Add(TraitLabel(p.Trait));
         }
 
-        string fake = FakeTrade.Status(p);
-        if (fake != null)
+        // Debts first, one "Reportable" for all of them. When someone owes you,
+        // that matters more than how well you know them, and leaving the
+        // standing out keeps the line from wrapping into the section bar.
+        bool reportable = false;
+        int debts = 0;
+        foreach (string status in new[] { FakeTrade.Status(p), Tab.Status(p) })
         {
-            parts.Add(fake);
+            if (status == null)
+            {
+                continue;
+            }
+
+            foreach (string piece in status.Split(new[] { " · " }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (piece == "Reportable")
+                {
+                    reportable = true;
+                }
+                else
+                {
+                    parts.Add(piece);
+                    debts++;
+                }
+            }
         }
 
-        string tab = Tab.Status(p);
-        if (tab != null)
+        if (reportable)
         {
-            parts.Add(tab);
+            parts.Add("Reportable");
         }
 
-        parts.Add(Capital(Standing(p)));
+        if (debts == 0)
+        {
+            parts.Add(Capital(Standing(p)));
+        }
+
         return string.Join(" · ", parts.ToArray());
     }
 
@@ -2189,7 +2212,7 @@ public static class PeopleHeaderPatch
             {
                 color = "#A23B2A";
             }
-            else if (lower.Contains("fake") || lower.Contains("reportable"))
+            else if (lower.Contains("fake") || lower.Contains("reportable") || lower.Contains("dodged"))
             {
                 color = "#A23B2A";
             }

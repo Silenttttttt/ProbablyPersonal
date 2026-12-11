@@ -25,6 +25,30 @@ public static class CounterRoom
         }
     }
 
+    // The December game update pages a seller's overflow onto "stock pages"
+    // itself. When it does, the counter stays as it is; growing it there only
+    // leaves an empty page. Looked up by name so the mod still runs on game
+    // versions without paging.
+    private static readonly System.Reflection.MethodInfo PagingFor =
+        HarmonyLib.AccessTools.Method(HarmonyLib.AccessTools.TypeByName("StockPageHelper"), "IsPagingFor", new[] { typeof(bool) });
+
+    public static bool GamePages(bool owned)
+    {
+        if (PagingFor == null)
+        {
+            return false;
+        }
+
+        try
+        {
+            return (bool)PagingFor.Invoke(null, new object[] { owned });
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     private static GameGridInventory Front()
     {
         EmporiumEntry e = EmporiumEntry.Instance;
@@ -136,7 +160,7 @@ public static class CounterRoomIdPatch
         ModSafety.Try("CounterRoomIdPatch.Prefix", () =>
         {
             EmporiumEntry e = EmporiumEntry.Instance;
-            if (e != null && e.frontInvinvElement != null && !e.frontInvinvElement.CanTakeAnything())
+            if (e != null && e.frontInvinvElement != null && !e.frontInvinvElement.CanTakeAnything() && !CounterRoom.GamePages(false))
             {
                 CounterRoom.Grow();
             }

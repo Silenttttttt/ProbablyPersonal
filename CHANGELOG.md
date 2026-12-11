@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.5
+- **Works with the game's December update** (VERSION 101, on the open beta now). Tested on both the beta and the current release, on saves with and without the mod.
+- **The mod's own expedition features are retired.** The update removes the game's old, unfinished expedition code that they were built on, and the game is adding its own official Expeditions. Gone: Juan's expeditions, the Hostile Scavenger Camp fight, veteran/near-death damage, lab supplies for the trip, and world events changing expedition odds. Old expedition data in your save is simply ignored.
+- The docking fix stays: docking during ship travel still counts as a raid.
+- The manifest now lists game version 1.0.1, so the new game's mod list shows the mod as made for this version.
+- **Collecting debts.** A tab someone dodges ("What tab?" or never coming back) no longer disappears: the debt stays theirs and they're marked "Reportable". Report them and Security recovers it; raise the shotgun while they're at the counter and most pay on the spot (some call your bluff, and it costs goodwill and Lower Levels reputation); or buy Wild's new **Collect Debts** favor (200), which collects from everyone late or dodging, minus a 30% cut. Shortfalls under 10₵ no longer offer a tab.
+- **Slips for money that comes back.** Repaid gifts, settled or partly paid tabs, repaid fakes, recovered fraud and collected debts leave a paper slip on the counter.
+- **"At cost for you".** Hungry and thirsty spacers and sick Lower Levels visitors can be offered food, water or medicine at 40% off for that visit.
+- **The water tap has a daily allowance** (6 bottles' worth on gutterflow, 10 on rustwater) and gives nothing while the treatment plant is down. The tooltip shows what's left. It was endless free water before.
+- **Dirty water is always noticed again.** The mod's "who notices a fake" rules were also applied to contaminated water, so most buyers missed it and some shrugged at it as a "knock-off". They now apply to counterfeits and bad injectors only.
+- **Stock pages:** on the new game version the mod no longer grows the counter while the game is paging a seller's goods, which could leave an empty "Stock page 2/2".
+- **Fallback sellers follow your trade.** The "nobody has brought you food in days" scavenger now only comes if you actually deal in food (sold some in the last 5 days, or keep caged animals), and the same rule now covers medical supplies, materials and household goods.
+- **Intel slips say what the event does:** the price changes while it lasts (e.g. +50% Water), not just its name and timing.
+- **Tablet header no longer runs into the section bar** when someone owes you money: debts come first with one "Reportable", and the "has dealt with you before" tag is left out to keep it to one line. Dodged tabs show in red.
+- Clearer text: the wanted-poster follow-ups now say who Arthur Lafleur and James Bailey are; the rent warning no longer says "another payment" when you've never missed one; the gift notice is shorter.
+
 ## 1.0.4
 - **Works on the game's open beta.** The beta (VERSION 101) refuses mods that declare the old "dynamic-code" capability, and this mod declared it without needing it: it never generates code at runtime. The declaration is gone, so the mod loads on both the beta and the current release. No gameplay changes.
 

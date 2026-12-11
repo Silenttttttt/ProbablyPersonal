@@ -748,7 +748,7 @@ public static class WantedResurfaceHelper
         StoreUIManager ui = StoreUIManager.Instance;
         if (ui != null)
         {
-            ui.Notify("Arthur Lafleur is still out there somewhere - security hasn't caught up to him yet.", "default");
+            ui.Notify("Arthur Lafleur, the Revolution man on your wanted posters, is still at large. One of his people is coming by today.", "default");
         }
     }
 }

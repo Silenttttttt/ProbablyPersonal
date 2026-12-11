@@ -25,6 +25,7 @@ public static class Wild
     private const string Clean = "MC_CLEAN_PAPERS";
     private const string Spring = "MC_SPRING_CLERK";
     private const string Ask = "MC_ASK_AROUND";
+    private const string Collect = "MC_COLLECT_DEBTS";
 
     public static void Register()
     {
@@ -53,6 +54,12 @@ public static class Wild
             () => "Wild tells you who on the station is angry at you, who is in holding, and what is planned against your shop. The answer goes to the Nightly Report.",
             () => Do(Ask, () => true, DoAsk),
             Tab, "WILD_FIXER", null, 3));
+
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Collect, 200, "People",
+            () => "Collect Debts",
+            () => "Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps " + DebtCollect.WildCutPercent + "%, and every one of them holds it against you.\n\nRight now: " + DebtCollect.Status(),
+            () => Do(Collect, () => DebtCollect.Debtors().Count > 0, DebtCollect.Collect),
+            Tab, "CRIMINEL_NETWORK", null, 5));
     }
 
     // At mod start the game has no store yet: the definition registers, then
@@ -331,7 +338,7 @@ public static class Wild
         store.wildFavor -= loss;
         if (fraud)
         {
-            Notice.Log("Wild heard you turned in " + People.Describe(p) + " over a fake. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -" + loss + ".", Notice.Neutral);
+            Notice.Log("Wild heard you turned in " + People.Describe(p) + " over money owed. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -" + loss + ".", Notice.Neutral);
             return;
         }
 

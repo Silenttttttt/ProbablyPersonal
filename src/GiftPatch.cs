@@ -104,7 +104,7 @@ public static class Gift
             return;
         }
 
-        Notice.Toast("You gave " + who + " the " + what + " for free. How much you give decides what it changes for them.");
+        Notice.Toast("You gave " + who + " the " + what + " for free.");
     }
 
     public static void OnClientChanged(StoreClient c)
@@ -256,6 +256,7 @@ public static class Gift
         store.ModCash(cash, true);
         News.Add("Corridor shop's quiet kindness", r.Name + Pron.Fill(r.Name, " says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt."), 2);
         Notice.Post(r.Name + " came back and paid you " + cash + " credits.", r.Name + " came back to repay your gift: " + cash + " credits." + Pron.Fill(r.Name, extra), Notice.Good);
+        Slip.Give("Gift repaid", Slip.Dated(r.Name + " paid you back " + cash + "₵ for what you gave " + Pron.Fill(r.Name, "{them}") + " when " + Pron.Fill(r.Name, "{they} could not pay.") + Pron.Fill(r.Name, extra)));
     }
 }
 

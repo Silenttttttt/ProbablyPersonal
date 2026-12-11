@@ -1,0 +1,145 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+
+// Getting your money back from people who owe you.
+//
+// A dodged tab or a denied fake used to be a marker on a name. Now:
+//   - Report them to Security (TabPatch/CounterfeitPatch: they're reportable).
+//   - Raise the shotgun while they're at the counter: most pay up on the spot,
+//     but it costs you their goodwill and the corridor hears about it.
+//   - Pay Wild to collect from everyone who owes you. His people keep a cut.
+public static class DebtCollect
+{
+    private static readonly Random Rng = ModRandom.New();
+    private static readonly ConditionalWeakTable<StoreClient, object> Threatened = new ConditionalWeakTable<StoreClient, object>();
+    public const int WildCutPercent = 30;
+
+    public static int Owed(Person p)
+    {
+        return p == null ? 0 : Math.Max(0, p.TabDebt) + Math.Max(0, p.FakeDebt);
+    }
+
+    // Owes you and is late, dodging or denying: fair game for collectors.
+    public static bool Overdue(Person p, int today)
+    {
+        if (p == null || p.Fate != People.Alive || Owed(p) <= 0)
+        {
+            return false;
+        }
+
+        bool tabLate = p.TabDebt > 0 && (Tab.Dodged(p) || (p.TabDueDay >= 0 && p.TabDueDay < today) || p.TabMisses > 0);
+        bool fakeLate = p.FakeDebt > 0 && (p.FakeDenied || (p.FakeDueDay >= 0 && p.FakeDueDay < today));
+        return tabLate || fakeLate;
+    }
+
+    private static void Clear(Person p)
+    {
+        p.TabDebt = 0;
+        p.TabDueDay = -1;
+        p.FakeDebt = 0;
+        p.FakeDenied = false;
+        p.FakeDueDay = -1;
+    }
+
+    // The player picked up the shotgun.
+    public static void OnGunRaised()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
+        Person p = People.Of(c);
+        int owed = Owed(p);
+        object seen;
+        if (c == null || owed <= 0 || p.Fate != People.Alive || Threatened.TryGetValue(c, out seen))
+        {
+            return;
+        }
+
+        Threatened.Add(c, new object());
+
+        // Hard cases call the bluff.
+        int stand = p.Faction == "FACTION_BLACK_MARKET" ? 35 : p.Trait == "sharp" ? 20 : 5;
+        if (Rng.Next(100) < stand)
+        {
+            p.Grudge = true;
+            Notice.Post(p.Name + ": \"Go on, then.\"",
+                p.Name + Pron.Fill(p, " looked down the barrel and didn't move: \"You won't. Not over ") + owed + "₵.\" Still owed: " + owed + "₵.",
+                Notice.Bad);
+            return;
+        }
+
+        int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
+        store.playerCash += paid;
+        Clear(p);
+        p.Grudge = true;
+        p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
+        p.TrustXp = 0;
+        if (c.clientFaction == "FACTION_LOWER_LEVEL")
+        {
+            Rep.Mod("FACTION_LOWER_LEVEL", -2);
+        }
+
+        News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
+        Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had; the rest (") + (owed - paid) + "₵) is gone." : " Nothing is owed.")));
+        Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
+            p.Name + Pron.Fill(p, " emptied {their} pockets the moment the shotgun came up: \"Okay! Okay! Take it!\" ") + paid + "₵ collected" + (paid < owed ? " of " + owed + "₵" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
+            Notice.Neutral);
+    }
+
+    // Wild's "Collect Debts" favor: everyone overdue pays, minus Wild's cut.
+    public static List<Person> Debtors()
+    {
+        int today = People.Today();
+        return People.State.All.Values.Where(p => Overdue(p, today)).ToList();
+    }
+
+    public static string Status()
+    {
+        List<Person> d = Debtors();
+        if (d.Count == 0)
+        {
+            return "nobody owes you money that's overdue. Wild would refund you.";
+        }
+
+        int total = d.Sum(Owed);
+        return d.Count + (d.Count == 1 ? " person owes" : " people owe") + " you " + total + "₵ that's overdue: " + string.Join(", ", d.Take(4).Select(p => p.Name + " (" + Owed(p) + "₵)").ToArray()) + (d.Count > 4 ? ", ..." : "") + ". You'd get about " + (total * (100 - WildCutPercent) / 100) + "₵.";
+    }
+
+    public static void Collect()
+    {
+        List<Person> d = Debtors();
+        int total = 0;
+        foreach (Person p in d)
+        {
+            int owed = Owed(p);
+            total += owed;
+            Clear(p);
+            p.Grudge = true;
+            p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
+            Notice.Log("Wild's people visited " + p.Name + " about the " + owed + "₵ " + Pron.Fill(p, "{they} owed you. {They} paid.") , Notice.Neutral);
+        }
+
+        int yours = total * (100 - WildCutPercent) / 100;
+        PlayerStore.Instance.playerCash += yours;
+        int lost = Math.Min(3, d.Count(p => p.Faction == "FACTION_LOWER_LEVEL"));
+        if (lost > 0)
+        {
+            Rep.Mod("FACTION_LOWER_LEVEL", -lost);
+        }
+
+        Slip.Give("Wild: debts collected", Slip.Dated("Collected " + total + "₵ from " + d.Count + (d.Count == 1 ? " person" : " people") + ". Wild's cut: " + (total - yours) + "₵. Paid to you: " + yours + "₵." + (lost > 0 ? "\n\nWord travels: Lower Levels reputation -" + lost + "." : "")));
+        Notice.Post("Wild collected " + yours + "₵ you were owed.",
+            "Wild's people collected " + total + "₵ from " + d.Count + (d.Count == 1 ? " person" : " people") + " who owed you and kept " + (total - yours) + "₵. They all hold it against you now." + (lost > 0 ? " Lower Levels reputation -" + lost + "." : ""),
+            Notice.Good);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "EnterShootingMode")]
+public static class DebtThreatenPatch
+{
+    public static void Postfix()
+    {
+        ModSafety.Try("DebtThreatenPatch.Postfix", DebtCollect.OnGunRaised);
+    }
+}

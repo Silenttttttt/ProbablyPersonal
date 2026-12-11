@@ -119,6 +119,7 @@ This is the complete list. Every system, every new character and every kind of n
   - **"Tell me more"** tells you their story and who they're tied to.
   - **"Not my problem."**
   - **Plea-specific answers:** pay the clinic queue (80₵), pay for a detox bed (45% chance they use it), talk the lover down (55% chance it works), or call Security on the wounded man.
+  - **"At cost for you":** hungry and thirsty spacers and the sick of the Lower Levels can be offered food, water or medicine at 40% off for that visit. It counts as keeping a promise.
 - **Outcomes come the next morning, graded by how much you actually helped.**
   - A sick child can die, hold on, recover, or be saved along with two other children.
   - The wounded man can bleed out, get home, or have his crew drop its grudge against you.
@@ -127,7 +128,7 @@ This is the complete list. Every system, every new character and every kind of n
   - A hungry family can get a day's relief, get through the month, or tell the whole corridor.
 - **Turning people away has costs.** Refused visitors can die and make the news, and a refused addict may rob your till of 40–99₵.
 - **What you sell the lover matters.** A weapon can end in a murder-suicide traced to your shop, unless you talked them down. Pills can mean an overdose. Tools can mean a break-in that Security traces back to you.
-- **"Give for free" button,** only for visitors with a real need. The gift ignores their budget, earns you nothing and counts as help. It adds +1, +3 or +5 faction reputation (depending on how much of the need it covers) plus trust, and tells their family. A few days later they often come back and repay 1.2–2.2× what you gave. Sometimes they add a reputation bonus or call in a favour that clears your inspection pressure.
+- **"Give for free" button,** only for visitors with a real need. The gift ignores their budget, earns you nothing and counts as help. It adds +1, +3 or +5 faction reputation (depending on how much of the need it covers) plus trust, and tells their family. A few days later they often come back and repay 1.2–2.2× what you gave, and leave a slip on the counter saying so. Sometimes they add a reputation bonus or call in a favour that clears your inspection pressure.
 - **Generosity is noticed.** Paying a seller 1.2× the going rate or more, or selling at 0.8× value or less, gives +1 or +2 faction reputation, up to 3 per visit.
 - **Bad goods come back on you.** Expired or fake medicine sold to doctors or clinic staff can sicken patients and get your shop named. Other buyers may find out later (sharp-eyed ones always do) and hold a grudge.
 - **Officer Lun's "pain meds".** Selling them to him delays inspections for 10 days. Refusing brings them sooner for 7 days.
@@ -135,7 +136,7 @@ This is the complete list. Every system, every new character and every kind of n
 - **The power bill matters.** With the power service off, 30% of Upper, Mid level and tourist walk-ins pass by.
 
 ### Counterfeits
-- **Who notices a fake depends on the person.** Sharp-eyed buyers notice 90% of the time, trusting ones 5%, everyone else 35%. People the mod doesn't track notice as in the base game.
+- **Who notices a fake depends on the person.** Sharp-eyed buyers notice 90% of the time, trusting ones 5%, everyone else 35%. People the mod doesn't track notice as in the base game. This applies to counterfeits and bad injectors only: dirty water and other bad conditions are always noticed, as in the base game.
 - **Some buyers want fakes.** Black Market and broke buyers shrug at one, pay a street price for a known fake and cost you no reputation:
   - stamps: 40% of face value
   - cigarettes: 80₵
@@ -152,12 +153,17 @@ This is the complete list. Every system, every new character and every kind of n
   Paying earns a little trust back. Someone who denies it, or avoids your shop for 3 days, can be reported for fraud.
 
 ### Credit (tab)
-- **"On their tab".** A regular you've traded well with at least once, who holds no grudge and owes you nothing, gets a third button when they're short on cash. They take the goods and owe you the rest, due in 2–4 days. One tab at a time: they must clear it before buying on credit again.
+- **"On their tab".** A regular you've traded well with at least once, who holds no grudge and owes you nothing, gets a third button when they're short on cash. They take the goods and owe you the rest, due in 2–4 days. Shortfalls under 10₵ aren't worth a tab. One tab at a time: they must clear it before buying on credit again.
 - **Credit limits.** Each person can owe you only so much: 40₵ plus 12₵ per good trade (counting up to 15), so 40–220₵. Well-off people get 1.5× that, loyal ones 1.25×, broke ones half and the Black Market ¾. Nobody goes over 250₵. If the shortfall is bigger, the tablet says so and there's no tab button.
 - **Credit is a real risk.** When they come back:
   - The chance they clear it all is 55% by default, 75% if loyal, 70% if well-off and 30% if broke. It drops 15 for the Black Market and 30 if you've shot them, and drops 10 if they were already late. Big debts are harder to clear (up to −15), and trust adds up to +10. It never goes above 85% or below 5%.
   - Some who can't pay it all hand over 30–70% first (70% of broke people do, 45% of others). That counts as their one extension.
-  - Otherwise they get one extension. Missing again, or not showing up for 6 days past due, writes the debt off. They lose trust and get a grudge.
+  - Otherwise they get one extension. Missing again ("What tab?"), or not showing up for 6 days past due, means they're dodging it: they lose trust and get a grudge, but the debt stays theirs.
+  - Every payment leaves a slip on the counter.
+- **Collecting a dodged debt.** The tablet marks them "Dodged a … tab · Reportable". Three ways to get your money:
+  - **Report them** like a fraudster: Security recovers the full amount.
+  - **Raise the shotgun** while they're at the counter: most empty their pockets (broke ones hand over 50–100%), some call your bluff (35% of the Black Market, 20% of sharp ones). They hold a grudge, Lower Levels reputation −2, and it makes the paper. Works on anyone who owes you money, tab or fake.
+  - **Wild's "Collect Debts" favor** (200): his people visit everyone who's late or dodging and collect; Wild keeps 30%. Each of them holds a grudge, and up to −3 Lower Levels reputation.
   - Loyal people sometimes add a small tip "for trusting me".
   - A tab dies with its debtor.
 
@@ -198,7 +204,6 @@ This is the complete list. Every system, every new character and every kind of n
   - They move inspections earlier or later by up to 4 days.
   - They change how long a shooting counts as heat.
   - They change which rare customers appear and the mood of what customers say.
-  - They change expedition success and injuries.
 - **Watch intel.** Finding the revived "Neural Watch" intel report makes harsh events 2.5× more likely for 14 days.
 
 ### Wanted characters
@@ -207,8 +212,8 @@ This is the complete list. Every system, every new character and every kind of n
 - **Leroy (the fake inspector)** gets a tip-off from a real officer and a follow-up after capture.
 - **James Bailey** gets a follow-up after capture.
 
-### Food supply and food bank
-- **Fallback food seller.** From day 4, if no food seller has reached your counter for 2 days, word gets round and a scavenger brings food that day.
+### Supplies and food bank
+- **Fallback sellers for what your shop runs on.** For food, medical supplies, materials and household goods: if you've sold that kind of goods in the last 5 days (or, for food, keep animals in cages) and no seller of it has reached your counter for 2 days, word gets round and a scavenger brings some that day. Trades you don't deal in never trigger it. Starts from day 4.
 - **The food bank feeds the corridor.** Selling food to the food bank keeps food thieves away for 5 days, and the morning report says so.
 
 ### Wild's network
@@ -217,9 +222,10 @@ This is the complete list. Every system, every new character and every kind of n
   - **Clean Papers (300):** clears extra inspection pressure.
   - **Spring the Clerk (350):** frees the jailed clerk. She owes you, but Security −3.
   - **Ask Around (120):** a briefing on who's angry, jailed or planning something.
+  - **Collect Debts (200):** collects every late or dodged tab and unpaid fake; Wild keeps 30%.
 
   If there's nothing to fix, Wild refunds the price as Favor.
-- **Wild dislikes snitches.** Reporting Lower Levels or Revolution customers costs up to 80 Favor. Turning in a counterfeiter costs 20.
+- **Wild dislikes snitches.** Reporting Lower Levels or Revolution customers costs up to 80 Favor. Turning in a counterfeiter or a tab dodger costs 20.
 - **Fair Favor.** Reputation the mod hands out pays 10 Favor per point instead of the game's 40, so kindness doesn't print Favor.
 
 ### Suppliers
@@ -233,18 +239,18 @@ This is the complete list. Every system, every new character and every kind of n
 - **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.
 - **Requests for specific items** (such as Basewater) are listed on the tablet, the way category requests already were.
 - **Wholesale buys count toward trust.**
-- **A full counter never eats a seller's goods.** In the base game, whatever a seller brings that doesn't fit on the front counter is deleted, so things you left there cost you part of their offer. Now the counter grows upward, a row at a time, until everything fits. Nothing you left there moves. Once the top row is empty again, it shrinks back to normal.
+- **A full counter never eats a seller's goods.** (Since the December update the game pages a seller's overflow onto stock pages itself; the mod then leaves the counter alone and only grows it where the game would still delete goods, such as barter.) In the base game, whatever a seller brings that doesn't fit on the front counter is deleted, so things you left there cost you part of their offer. Now the counter grows upward, a row at a time, until everything fits. Nothing you left there moves. Once the top row is empty again, it shrinks back to normal.
+
+### Intel and water tap
+- **The intel slip lists what the event does.** An informant's slip used to say only "Water Supply Crisis in 3 days, lasts for 3 days". It now also lists the price changes while it lasts (e.g. +50% Water, +40% Water Purification Supply), or what the event is when it doesn't change prices.
+- **The tap isn't a free water mine.** The faucet gives a daily allowance: 6 standard bottles' worth on the gutterflow line, 10 on the rustwater line. Its tooltip shows what's left today. Nothing comes out while the treatment plant is broken down or under maintenance.
 
 ### Chemistry and appraisal
 - **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
 - **Batch quality matters when you sell.** A batch under 45% purity brings inspections up to 2 days sooner for about 6 days. A batch of 90% purity or more sold to a returning customer type counts as an extra good trade.
 - **New appraisal item.** From Senior rank, appraisers can get a "street chem sample" with a random 5–99% purity. Its correct value is that purity applied to the base price.
 
-### Expeditions and docking
-- **Expeditions work.** Juan the hireling visits the counter to be equipped and to report back. Putting an item in his expedition box sends him out the next day. Owning one of the revived spaceship parts also unlocks expeditions.
-- **A combat stop.** Expeditions can include a "Hostile Scavenger Camp", a fight of up to 5 rounds using his traits, with loot if he wins. If he comes back badly hurt, it counts as violence heat for your shop.
-- **Experience matters.** A veteran takes up to 25% less damage; one who has nearly died takes up to 35% more. Harsh station events make expeditions harder and lenient ones easier.
-- **Lab supplies.** A Lab-Grade Nomore Injector in the box heals him 25 before he leaves. A Lab-Grade Caffeine Pill adds +8% scavenge success for that trip. Both are used up.
+### Docking
 - **Docking fix.** Docking at a station during ship travel now counts as being in a raid, so combat turns can no longer be skipped. A message explains it the first time.
 
 ### Cut content brought back
@@ -374,8 +380,6 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 - food bank and food scavenger notices (2)
 - world event start and end notices, and the "… is over" headline
 - supplier unlocks (3)
-- expedition notices (4)
-- the expedition combat report (7 lines) and the Hostile Scavenger Camp
 - the docking notice
 - rare-visitor notices (3)
 - 2 new chem descriptions and 7 new item names

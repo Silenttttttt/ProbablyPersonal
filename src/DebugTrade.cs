@@ -157,6 +157,94 @@ public static class DebugTrade
                 p.TabDueDay = People.Today();
                 return People.Describe(p) + " owes " + n + " on tab, due today (trait " + p.Trait + ")";
             }
+            case "dodge":
+            {
+                // dodge <first name> <credits>: they owe that much on a tab they dodged.
+                string[] a = rest.Split(' ');
+                int n;
+                Person p = a.Length == 2 && int.TryParse(a[1], out n) ? People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(a[0], StringComparison.OrdinalIgnoreCase)) : null;
+                if (p == null)
+                {
+                    return "usage: dodge <first name> <credits>";
+                }
+
+                int.TryParse(a[1], out n);
+                p.TabDebt = n;
+                p.TabMisses = 2;
+                p.TabDueDay = -1;
+                return People.Describe(p) + " dodged a " + n + " tab; reportable " + FakeTrade.Reportable(p) + "; status " + Tab.Status(p);
+            }
+            case "tap":
+            {
+                // tap [n]: fill n empty pitchers at the faucet, as the player would.
+                int n;
+                if (!int.TryParse(rest, out n)) n = 1;
+                GameItem faucet = EmporiumEntry.Instance.faucet;
+                List<string> got = new List<string>();
+                for (int i = 0; i < n; i++)
+                {
+                    GameItem jug = ModHelper.SpawnItem("water_pitcher");
+                    int before = WaterHelper.GetTotalVolume(jug);
+                    if (jug.onThisTargetItemFunc != null)
+                    {
+                        jug.onThisTargetItemFunc(jug, faucet);
+                    }
+
+                    got.Add((WaterHelper.GetTotalVolume(jug) - before).ToString());
+                    jug.Destroy();
+                }
+
+                return "filled: " + string.Join(", ", got.ToArray()) + "; left today " + Faucet.Left() + "; shut " + Faucet.Shut() + "; tooltip: " + (faucet != null ? faucet.shortDescription : "no faucet");
+            }
+            case "gun":
+            {
+                // gun: pick the shotgun up the way holding the click does, then put it down.
+                StoreUIManager ui = StoreUIManager.Instance;
+                bool can = UnityEngine.Object.FindObjectOfType<Shotgun>() != null && UnityEngine.Object.FindObjectOfType<Shotgun>().CanPickup();
+                if (can)
+                {
+                    ui.EnterShootingMode();
+                    ui.ExitShootingMode();
+                }
+
+                return "can pick up: " + can + "; cash now " + PlayerStore.Instance.playerCash;
+            }
+            case "feat":
+            {
+                // feat: what's on each item on the selling counter.
+                StoreClient cl = Client();
+                return string.Join("\n", EmporiumEntry.Instance.backInvinvElement.childItems.Select(i => i.identifier + " owned=" + GeneralHelper.IsItemOwned(i) + " buys=" + (cl != null && cl.IsClientBuyingThisItem(i)) + " value=" + i.unitValue + " features=" + string.Join(",", (i.itemFeatures ?? new List<ItemFeature>()).Select(f => f.identifier).ToArray())).ToArray());
+            }
+            case "supply":
+            {
+                // supply <TYPE> <sold days ago|-1> <seen days ago>: fake the history, run the morning check.
+                string[] a = rest.Split(' ');
+                int sold, seen;
+                if (a.Length != 3 || !int.TryParse(a[1], out sold) || !int.TryParse(a[2], out seen))
+                {
+                    return "usage: supply <FOOD|MEDICAL|MATERIAL|HOUSEHOLD_GOOD> <sold days ago, -1 never> <seen days ago>";
+                }
+
+                int today = People.Today();
+                if (sold >= 0) Aftermath.State.SupplySold[a[0]] = today - sold; else Aftermath.State.SupplySold.Remove(a[0]);
+                if (a[0] == "FOOD") Aftermath.State.FoodSeenDay = today - seen; else Aftermath.State.SupplySeen[a[0]] = today - seen;
+                int logs = PlayerStore.Instance.nightLogs.Count;
+                FoodSupply.OnDayStart(PlayerStore.Instance);
+                int before = PlayerStore.Instance.storeClientManager.clientStack.Count;
+                FoodSupply.OnGenerate();
+                List<StoreClient> added = PlayerStore.Instance.storeClientManager.clientStack.Skip(before).ToList();
+                return "new log lines: " + string.Join(" / ", PlayerStore.Instance.nightLogs.Skip(logs).ToArray()) + "\nadded to queue: " + string.Join(", ", added.Select(c => c.identifier + " (" + c.displayName + ")").ToArray());
+            }
+            case "intelslip":
+            {
+                StoreEvent ev = EventListNormal.CreateWaterTreatmentPlantBreakdownDuration(3);
+                GameItem slip = ev.CreateSlip(3);
+                string body = slip.GetTagReadonly("SLIP_BODY").GetString();
+                slip.Destroy();
+                return body;
+            }
+            case "slips":
+                return string.Join("\n---\n", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i.IsTag("SLIP_TITLE")).Select(i => i.GetTagReadonly("SLIP_TITLE").GetString() + ": " + i.GetTagReadonly("SLIP_BODY").GetString()).ToArray());
             case "spawn":
                 return DebugItems.Spawn(rest);
             case "spawnwant":
@@ -179,7 +267,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront";
+    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
 
     private static StoreClient Client()
     {

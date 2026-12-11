@@ -1,18 +1,105 @@
 using System;
 
-// Nobody selling you food for days (bad luck in the game's random customer
-// draw) stalls anything that needs it, like feeding animals. After three days
-// without a food seller at your counter (two full days), word gets round and a scavenger brings some.
+// Nobody selling you what your shop runs on for days (bad luck in the game's
+// random customer draw) stalls your trade. For each kind of goods (food,
+// medical supplies, materials, household goods): if you've been selling it in
+// the last few days (or, for food, keep animals to feed) and no seller of it
+// has reached your counter in two full days, word gets round and a scavenger
+// brings some. Trades you don't deal in never trigger it.
 public static class FoodSupply
 {
+    private sealed class Trade
+    {
+        public string Type, Id, Key, Words;
+    }
+
+    private static readonly Trade[] Trades =
+    {
+        new Trade { Type = "FOOD", Id = "scavGenericFoodSeller", Key = "food", Words = "food" },
+        new Trade { Type = "MEDICAL", Id = "scavGenericMedSeller", Key = "med", Words = "medical supplies" },
+        new Trade { Type = "MATERIAL", Id = "scavGenericMaterialSeller", Key = "material", Words = "materials" },
+        new Trade { Type = "HOUSEHOLD_GOOD", Id = "scavGenericHouseholdSeller", Key = "household", Words = "household goods" },
+    };
+
+    private const int NeedDays = 5;
+
+    private static bool Is(GameItem item, Trade t)
+    {
+        return item != null && (t.Type == "FOOD" ? IsFood(item) || item.IsGameItemType("FOOD") : item.IsGameItemType(t.Type));
+    }
+
+    private static int SeenDay(Trade t)
+    {
+        int d;
+        return t.Type == "FOOD" ? Aftermath.State.FoodSeenDay : (Aftermath.State.SupplySeen.TryGetValue(t.Type, out d) ? d : -1);
+    }
+
+    private static void SetSeen(Trade t, int day)
+    {
+        if (t.Type == "FOOD") Aftermath.State.FoodSeenDay = day;
+        else Aftermath.State.SupplySeen[t.Type] = day;
+    }
+
+    private static bool Promised(Trade t, int today)
+    {
+        int d;
+        return t.Type == "FOOD" ? Aftermath.State.FoodPromisedDay == today : Aftermath.State.SupplyPromised.TryGetValue(t.Type, out d) && d == today;
+    }
+
+    private static void SetPromised(Trade t, int day)
+    {
+        if (t.Type == "FOOD") Aftermath.State.FoodPromisedDay = day;
+        else Aftermath.State.SupplyPromised[t.Type] = day;
+    }
+
+    // Do you actually need this trade? You sold it lately, or (food) you keep animals.
+    private static bool Needed(Trade t, int today)
+    {
+        int sold;
+        if (Aftermath.State.SupplySold.TryGetValue(t.Type, out sold) && today - sold <= NeedDays)
+        {
+            return true;
+        }
+
+        if (t.Type == "FOOD" && EmporiumEntry.Instance != null)
+        {
+            foreach (GameItem it in EmporiumEntry.Instance.GetInvItems())
+            {
+                if (it != null && it.identifier != null && it.identifier.IndexOf("cage", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static void OnPlayerSold(GameItem item)
+    {
+        foreach (Trade t in Trades)
+        {
+            if (Is(item, t))
+            {
+                Aftermath.State.SupplySold[t.Type] = People.Today();
+            }
+        }
+    }
+
+    public static void OnPlayerBought(GameItem item)
+    {
+        foreach (Trade t in Trades)
+        {
+            if (Is(item, t))
+            {
+                SetSeen(t, People.Today());
+            }
+        }
+    }
+
     public static bool IsFood(GameItem item)
     {
         return item != null && (item.IsTag("FOOD") || item.IsTag("FRESH_FOOD") || item.IsTag("PROCESSED_FOOD"));
-    }
-
-    public static void Seen()
-    {
-        Aftermath.State.FoodSeenDay = People.Today();
     }
 
     // A food seller only counts once they are actually at the counter: a seller
@@ -27,10 +114,17 @@ public static class FoodSupply
 
         string id = c.identifier;
         bool sells = c.clientIntent == StoreClient.ClientIntent.SELL || c.clientIntent == StoreClient.ClientIntent.SELLNBUY || c.clientIntent == StoreClient.ClientIntent.BARTER;
-        if (sells && id.IndexOf("food", StringComparison.OrdinalIgnoreCase) >= 0 && id.IndexOf("buyer", StringComparison.OrdinalIgnoreCase) < 0
-            && id.IndexOf("thief", StringComparison.OrdinalIgnoreCase) < 0 && id.IndexOf("tourist", StringComparison.OrdinalIgnoreCase) < 0)
+        if (!sells || id.IndexOf("buyer", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("thief", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("tourist", StringComparison.OrdinalIgnoreCase) >= 0)
         {
-            Seen();
+            return;
+        }
+
+        foreach (Trade t in Trades)
+        {
+            if (id.IndexOf(t.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                SetSeen(t, People.Today());
+            }
         }
     }
 
@@ -68,20 +162,25 @@ public static class FoodSupply
             return;
         }
 
-        if (Aftermath.State.FoodSeenDay < 0 || Aftermath.State.FoodSeenDay > today)
+        foreach (Trade t in Trades)
         {
-            Aftermath.State.FoodSeenDay = today;
-            return;
-        }
+            int seen = SeenDay(t);
+            if (seen < 0 || seen > today || !Needed(t, today))
+            {
+                // Not part of your trade right now: the clock only starts once it is.
+                SetSeen(t, today);
+                continue;
+            }
 
-        if (today - Aftermath.State.FoodSeenDay < 2)
-        {
-            return;
-        }
+            if (today - seen < 2)
+            {
+                continue;
+            }
 
-        Aftermath.State.FoodPromisedDay = today;
-        Seen();
-        Notice.Log("Word got round that nobody has brought you food in days. A scavenger with a bag of it is coming today.", Notice.Neutral);
+            SetPromised(t, today);
+            SetSeen(t, today);
+            Notice.Log("Word got round that nobody has brought you " + t.Words + " in days. A scavenger with a bag of " + (t.Type == "FOOD" ? "it" : "them") + " is coming today.", Notice.Neutral);
+        }
     }
 
     // The promised seller joins when the day's customers are drawn (shutter
@@ -89,23 +188,33 @@ public static class FoodSupply
     public static void OnGenerate()
     {
         PlayerStore store = PlayerStore.Instance;
-        if (store == null || store.storeClientManager == null || Aftermath.State.FoodPromisedDay != People.Today())
+        if (store == null || store.storeClientManager == null)
         {
             return;
         }
 
-        foreach (StoreClient c in store.storeClientManager.clientStack)
+        foreach (Trade t in Trades)
         {
-            if (c != null && c.identifier == "scavGenericFoodSeller")
+            if (!Promised(t, People.Today()))
             {
-                return;
+                continue;
             }
-        }
 
-        StoreClient seller = StoreClientListSupplier.CreateScavFoodSeller();
-        if (seller != null)
-        {
-            store.storeClientManager.AddClient(seller);
+            bool there = false;
+            foreach (StoreClient c in store.storeClientManager.clientStack)
+            {
+                if (c != null && c.identifier == t.Id)
+                {
+                    there = true;
+                    break;
+                }
+            }
+
+            StoreClient seller = there ? null : StoreClientListSupplier.CreateScavGenericSeller(t.Type, t.Id);
+            if (seller != null)
+            {
+                store.storeClientManager.AddClient(seller);
+            }
         }
     }
 }
@@ -117,9 +226,13 @@ public static class FoodSupplyTradePatch
     {
         ModSafety.Try("FoodSupplyTradePatch.Postfix", () =>
         {
-            if (!isPlayerSold && FoodSupply.IsFood(gameItem))
+            if (!isPlayerSold)
             {
-                FoodSupply.Seen();
+                FoodSupply.OnPlayerBought(gameItem);
+            }
+            else if (storeClient == null || storeClient.identifier != "foodBankBuyer")
+            {
+                FoodSupply.OnPlayerSold(gameItem);
             }
 
             if (isPlayerSold && storeClient != null && storeClient.identifier == "foodBankBuyer")

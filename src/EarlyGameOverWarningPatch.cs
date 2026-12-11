@@ -76,6 +76,11 @@ public static class EarlyGameOverWarningPatch
     private const int WarningDaysThreshold = 2;
     private static int _lastWarnedDayCounter = -1;
 
+    private static string Days(int n)
+    {
+        return n == 1 ? "1 day" : n + " days";
+    }
+
     public static void Postfix(PlayerStore __instance)
     {
         ModSafety.Try("EarlyGameOverWarningPatch.Postfix", () => RunPostfix(__instance));
@@ -102,8 +107,8 @@ public static class EarlyGameOverWarningPatch
             }
 
             message = __instance.dayUntilRent <= 0
-                ? "The mortgage payment is due TODAY and you can't currently cover it. The loan shark doesn't take missed payments well."
-                : "The mortgage payment is due in " + __instance.dayUntilRent + " day(s) and you can't currently cover it. Missing it risks losing the shop.";
+                ? "The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well."
+                : "The mortgage payment is due in " + Days(__instance.dayUntilRent) + " and you can't cover it yet. Missing it risks losing the shop.";
         }
         else
         {
@@ -113,8 +118,8 @@ public static class EarlyGameOverWarningPatch
             }
 
             message = __instance.dayUntilRent <= 0
-                ? "Rent is due TODAY and you can't currently cover it. Missing it risks losing the shop."
-                : "Rent is due in " + __instance.dayUntilRent + " day(s) and you can't currently cover it. Missing another payment risks losing the shop.";
+                ? "Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop."
+                : "Rent is due in " + Days(__instance.dayUntilRent) + " and you can't cover it yet. Missing it risks losing the shop.";
         }
 
         StoreStation station = StoreStation.Instance;

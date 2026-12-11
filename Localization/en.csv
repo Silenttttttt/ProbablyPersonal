@@ -16,8 +16,8 @@
 wantedDepth_name_revolution_contact,Revolution Contact
 wantedDepth_lafleur_arrest_client,"Go ahead. You think a cage changes what I believe? Somebody else is already doing my job by now."
 wantedDepth_lafleur_arrest_sec,"Spare us the speech. Move."
-wantedDepth_lafleur_tipoff_1,"You're the one dealing with Lafleur's name on a poster. Word of advice: whatever you heard about him, keep it to yourself and keep moving product. Nobody needs to know you ever heard it from anyone."
-wantedDepth_lafleur_tipoff_2,"Just... think it over before you do anything permanent. That's all I came to say."
+wantedDepth_lafleur_tipoff_1,"You've got Arthur Lafleur on your wanted board. The Revolution man. Word of advice: whatever you hear about him, keep it to yourself and keep selling. Nobody needs to know you heard it from anyone."
+wantedDepth_lafleur_tipoff_2,"Just... think hard before you call Security on him. That's all I came to say."
 wantedDepth_lafleur_followup_1,"The account's settled. Lafleur's shipments go through someone else now. No hard feelings, this was business as much as it ever was for him. Don't expect a second visit."
 
 # --- Juan (wanted7, FACTION_LOWER_LEVEL, recurring) ---
@@ -35,8 +35,8 @@ wantedDepth_leroy_followup_1,"That impostor who tried the 'routine VIP inspectio
 
 # --- James Bailey (wanted1, FACTION_LOWER_LEVEL) ---
 wantedDepth_name_lower_levels_neighbor,Lower Levels Neighbor
-wantedDepth_bailey_followup_1,"You're the one who turned Bailey in, right? Figured I'd mention it - his unit's cleared out already. Landlord didn't waste any time."
-wantedDepth_bailey_followup_2,"Nothing personal meant by telling you. Just figured you'd want to know it's done and over with."
+wantedDepth_bailey_followup_1,"You're the one who turned in James Bailey? The man from the wanted posters. His flat's already cleared out. The landlord didn't waste any time."
+wantedDepth_bailey_followup_2,"Nothing personal. Just thought you'd want to know it's done."
 
 # --- Feature 8: Dialogue variation (DialogueVariationPatch.cs) ---
 # Pools for the three targeted generic archetypes' greeting lines, resolved

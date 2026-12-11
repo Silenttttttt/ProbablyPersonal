@@ -77,6 +77,9 @@ public sealed class AftermathState
     public int WasteUntil;
     public int FoodSeenDay = -1;  // last day someone offered you food to buy
     public int FoodPromisedDay = -1;
+    public Dictionary<string, int> SupplySeen = new Dictionary<string, int>();     // other trades: last day a seller of it came
+    public Dictionary<string, int> SupplySold = new Dictionary<string, int>();     // last day you sold that kind of goods
+    public Dictionary<string, int> SupplyPromised = new Dictionary<string, int>();
     public int FoodBankUntil = -1;   // food bank fed the corridor: no food thieves until this day
     public int FoodBankGiven;        // credits of food sold to the food bank, reported next morning
     public HashSet<string> WantedShown = new HashSet<string>();

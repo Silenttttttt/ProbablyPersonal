@@ -86,7 +86,7 @@ public static class Fakes
         bool any = false;
         foreach (ItemFeature feature in item.itemFeatures)
         {
-            if (c.CanClientExposeThisFeature(feature))
+            if (FakeTrade.IsFakeFeature(feature) && c.CanClientExposeThisFeature(feature))
             {
                 feature.ExposeFeature(true, true);
                 any = true;
@@ -111,7 +111,7 @@ public static class FakesNoticePatch
 {
     public static void Postfix(StoreClient __instance, ItemFeature itemFeature, ref bool __result)
     {
-        if (!__result || itemFeature == null || !itemFeature.useCondition)
+        if (!__result || itemFeature == null || !itemFeature.useCondition || !FakeTrade.IsFakeFeature(itemFeature))
         {
             return;
         }
@@ -181,6 +181,13 @@ public static class FakeTrade
         "Got it off a friend. Totally legit.",
         "You buying or inspecting? I haven't got all day."
     };
+
+    // Counterfeits and bad injectors: the only features the "who notices"
+    // rules apply to. Dirty water and other conditions stay as the game has them.
+    public static bool IsFakeFeature(ItemFeature f)
+    {
+        return f != null && f.useCondition && f.realCondition != null && Bad.Contains(f.realCondition.identifier ?? "");
+    }
 
     public static ItemFeature HiddenBad(GameItem item)
     {
@@ -339,6 +346,7 @@ public static class FakeTrade
             Notice.Post(p.Name + " pays you back " + pay + "₵.",
                 p.Name + " slid " + pay + "₵ across the counter for " + (p.FakeWhat ?? "the fake") + ": \"" + (pay < p.FakeDebt ? "It's all I've got. We're square, yeah?" : "Didn't know it was bad. We're square.") + "\"",
                 Notice.Good);
+            Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + pay + "₵ for " + (p.FakeWhat ?? "the fake") + "." + (pay < p.FakeDebt ? " That was all " + Pron.Fill(p, "{they} had") + "; the rest (" + (p.FakeDebt - pay) + "₵) is written off." : " The debt is settled.")));
             p.FakeDebt = 0;
             p.GoodTrades += 1;
             return;
@@ -447,7 +455,7 @@ public static class FakeTrade
 
     public static bool Reportable(Person p)
     {
-        return p != null && p.FakeDebt > 0 && p.FakeDenied;
+        return p != null && ((p.FakeDebt > 0 && p.FakeDenied) || Tab.Dodged(p));
     }
 
     // Report of a denying fraudster went through (Security already paid its usual reward).
@@ -456,13 +464,28 @@ public static class FakeTrade
     public static void OnFraudReported(Person p)
     {
         LastFraud = p;
-        int debt = p.FakeDebt;
-        PlayerStore.Instance.playerCash += debt;
+        int tab = Tab.Dodged(p) ? p.TabDebt : 0;
+        int fake = p.FakeDenied ? p.FakeDebt : 0;
+        PlayerStore.Instance.playerCash += fake + tab;
+        if (tab > 0)
+        {
+            p.TabDebt = 0;
+            Notice.Log("Security recovered the " + tab + "₵ tab " + p.Name + " dodged.", Notice.Good);
+            Slip.Give("Debt recovered", Slip.Dated("Security recovered " + tab + "₵ from " + p.Name + " for the tab " + Pron.Fill(p, "{they}") + " refused to pay. Added to your account."));
+        }
+
+        if (fake <= 0)
+        {
+            return;
+        }
+
+        int debt = fake;
         p.FakeDebt = 0;
         p.FakeDenied = false;
         Rep.Mod(StoreClient.FACTION_SECURITY, 1);
         News.Add("Fraud arrest on the Lower Levels", People.Describe(p) + " was detained for selling forged goods after a shopkeeper pressed charges.", 2);
         Notice.Log("Security recovered the " + debt + "₵ " + p.Name + " owed you for " + (p.FakeWhat ?? "the fake") + ".", Notice.Good);
+        Slip.Give("Fraud: money recovered", Slip.Dated("Security recovered " + debt + "₵ from " + p.Name + " for " + (p.FakeWhat ?? "the fake") + ". Added to your account."));
     }
 
     public static string Status(Person p)
