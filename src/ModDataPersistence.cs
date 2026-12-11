@@ -123,6 +123,7 @@ public static class ModDataPersistence
         People.Reset();
         Aftermath.Reset();
         Clerk.Reset();
+        Confiscation.Reset();
     }
 
     public static void BeforeSave(PlayerStore store)
@@ -144,6 +145,7 @@ public static class ModDataPersistence
         People.Save(modData);
         Aftermath.Save(modData);
         Clerk.Save(modData);
+        Confiscation.Save(modData);
     }
 
     public static void AfterLoad(PlayerStore store)
@@ -162,6 +164,7 @@ public static class ModDataPersistence
         People.Load(modData);
         Aftermath.Load(modData);
         Clerk.Load(modData);
+        Confiscation.Load(modData);
 
         ClientMemoryStore.Memory.Clear();
         string clientMemoryJson;
