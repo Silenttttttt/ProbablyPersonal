@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.19
+- **The aug chip now sits where the game puts it.** It was a few pixels too high, always on the right and carried stray dark pixels from the portrait it was copied from. It is now the game's compact plate at eye level, on either side of the head, and black-market augs get the game's red chip instead of green.
+
 ## 1.0.18
 - **Gentler aug shake.** The game's "seizure" tell, an aug shaking sideways at the counter, moves about 40% as far now: still visible if you're watching, no longer jarring.
 
