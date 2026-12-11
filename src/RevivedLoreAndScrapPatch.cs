@@ -306,9 +306,8 @@ public static class RevivedLoreAndScrapHelper
     {
         string[] ids =
         {
-            "lootbox_small",
-            "lootbox_medium",
-            "lootbox_large",
+            // not the cut "Loots" lootboxes: unfinished placeholders (a plain
+            // backpack named "Loots", no description) holding up to 24x24 cells
             "technician_backpack",
             "mirage_generator",      // "TECHNICAL_EQUIPMENT_TAG" tool, real factory confirmed
             "antique_grenade",       // "Antique Fragmentation Grenade", 40cr, real contraband flag

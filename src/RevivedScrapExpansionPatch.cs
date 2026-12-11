@@ -22,11 +22,11 @@ using UnityEngine;
 // `FirstAidBox()`), and that method's own IL body was read in full. The
 // count is exactly 59, confirming RevivedLoreAndScrapPatch.cs's own "~59"
 // estimate. Of those 59:
-//   - 12 are already wired by RevivedLoreAndScrapPatch.cs's own
-//     RegisterOrdinaryCuriosities (lootbox_small/medium/large,
-//     technician_backpack, mirage_generator, antique_grenade,
-//     spectral_analyser, molotov_cocktail, safe, large_storage_bay, codebook,
-//     sec_card) - left untouched here, per the task's additive-only brief.
+//   - 9 are already wired by RevivedLoreAndScrapPatch.cs's own
+//     RegisterOrdinaryCuriosities (technician_backpack, mirage_generator,
+//     antique_grenade, spectral_analyser, molotov_cocktail, safe,
+//     large_storage_bay, codebook, sec_card; the three "Loots" lootboxes are
+//     unfinished placeholders and left out) - left untouched here, per the task's additive-only brief.
 //   - 2 more (revolver_short_tac / CreateRevolverShortTactical, and
 //     heavy_handmade_pistol_s / CreateHeavyHandmadePistolSuppressed) are
 //     ALREADY revived by the separate, already-existing GunPartsRevivalPatch.cs

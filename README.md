@@ -272,12 +272,7 @@ This is the complete list. Every system, every new character and every kind of n
 - **The 13 cut characters** (listed under New characters) show up as a rare extra visitor: 4% a day from day 5, at least 5 days apart.
   - Criminal ones come more when Security is lax or after shootings, Security-linked ones during crackdowns.
   - Some keep patterns: Billy comes 2–3 days running then vanishes for weeks, some come on fixed weekdays, and others come more after good trades or less after a shooting.
-- **About 70 cut items** turn up in dumping-ground scrap pulls:
-  - lootboxes, pouches, backpacks, medicine bottles, tools and antiques
-  - 9 spaceship-system parts and 6 antique gun receivers
-  - two finished cut guns: a short tactical revolver and the Ironcraft 10S suppressed pistol
-  - 10 readable faction intel reports
-  - two cut mentor notes (rent, marketplace requests) and a to-do list
+- **Cut items** turn up in dumping-ground scrap pulls: the cut mentor notes (rent, marketplace requests), a passenger cabin, spare organs and a few other cut goods. About 80 are wired in, but only the ones with finished art in your game version are used (13 in 1.0.1.5); spaceship parts, gun receivers, the two cut guns, the intel reports and the cut medical pouches have no art yet, so they stay out instead of showing up as blank placeholders.
 
 ### Portraits
 - **83 extra customer faces** made from the game's own art (heads and bodies recombined, with hair, skin and clothes recoloured), including new scientists, medics and engineers so the lab-coat and engineering jobs don't keep sending the same one or two people. They're mixed into the random face pools, and each has an aug version with the game's own implant for when a person is taken.

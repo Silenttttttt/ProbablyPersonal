@@ -200,6 +200,14 @@ public static class Barter
 
         Offered.Add(c.mainDialogue, new object());
 
+        // Some of the game's sellers carry a wish list but only ever sell (the
+        // ice miner wants substance), so the trade window never lets you hand
+        // them anything. Now that they ask out loud, let them buy too.
+        if (c.clientIntent == StoreClient.ClientIntent.SELL)
+        {
+            c.clientIntent = StoreClient.ClientIntent.SELLNBUY;
+        }
+
         List<string> names = new List<string>();
         foreach (string t in tags)
         {
