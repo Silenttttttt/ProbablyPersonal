@@ -22,6 +22,7 @@ public sealed class Link
 {
     public string To;
     public string Kind;
+    public string Role;   // family/partner/ex: what To is to its owner (sibling, parent, child, cousin, married, dating)
 }
 
 public static class Kin
@@ -102,6 +103,41 @@ public static class Kin
         }
     }
 
+    // Each morning: whoever blames you for a death and is due comes to the
+    // counter, as themselves.
+    public static void BloodVisits()
+    {
+        int today = People.Today();
+        foreach (Person q in People.State.All.Values.Where(x => x.BloodDay >= 0 && today >= x.BloodDay).ToList())
+        {
+            q.BloodDay = -1;
+            if (q.Fate == People.Alive && !string.IsNullOrEmpty(q.BloodFor) && !q.Settled)
+            {
+                FakeTrade.Bring(q, false);
+            }
+        }
+    }
+
+    // Someone now has it in for someone else (a killing, a beating).
+    public static void Feud(Person a, Person b)
+    {
+        if (a != null && b != null && a.Id != b.Id)
+        {
+            LinksOf(a).RemoveAll(l => l.To == b.Id && l.Kind != "family");
+            LinksOf(b).RemoveAll(l => l.To == a.Id && l.Kind != "family");
+            Connect(a, b, "rival");
+            Reveal(a, b);
+        }
+    }
+
+    // "sister of", "husband of"; the plain phrase for other ties. `who` is the
+    // person being described, `kind` and `role` their tie as seen from them.
+    private static string RolePhrase(string kind, string role, Person who)
+    {
+        string name = RoleName(new Link { Kind = kind, Role = role }, who);
+        return name != null ? name + " of" : Phrase(kind);
+    }
+
     private static string Inverse(string kind)
     {
         switch (kind)
@@ -146,18 +182,96 @@ public static class Kin
         }
     }
 
-    private static void Connect(Person a, Person b, string kind)
+    private static string Connect(Person a, Person b, string kind, string role = null)
     {
         foreach (Link existing in LinksOf(a))
         {
             if (existing.To == b.Id)
             {
-                return;
+                return existing.Role;
             }
         }
 
-        LinksOf(a).Add(new Link { To = b.Id, Kind = kind });
-        LinksOf(b).Add(new Link { To = a.Id, Kind = Inverse(kind) });
+        role = role ?? RandomRole(kind);
+        LinksOf(a).Add(new Link { To = b.Id, Kind = kind, Role = role });
+        LinksOf(b).Add(new Link { To = a.Id, Kind = Inverse(kind), Role = InverseRole(role) });
+        return role;
+    }
+
+    // Family and partners are someone in particular: a sister, a father, a
+    // husband, a girlfriend.
+    private static string RandomRole(string kind)
+    {
+        int roll = Rng.Next(100);
+        switch (kind)
+        {
+            case "family": return roll < 40 ? "sibling" : roll < 60 ? "parent" : roll < 80 ? "child" : "cousin";
+            case "partner":
+            case "ex": return roll < 50 ? "married" : "dating";
+            default: return null;
+        }
+    }
+
+    private static string InverseRole(string role)
+    {
+        return role == "parent" ? "child" : role == "child" ? "parent" : role;
+    }
+
+    // Saves from before ties had roles: give each one, the same from both sides.
+    public static void BackfillRoles()
+    {
+        if (People.State.RoleVersion > 0)
+        {
+            return;
+        }
+
+        People.State.RoleVersion = 1;
+        foreach (Person p in People.State.All.Values)
+        {
+            foreach (Link l in LinksOf(p))
+            {
+                Person q;
+                if (l.Role != null || l.To == null || RandomRole(l.Kind) == null || !People.State.All.TryGetValue(l.To, out q))
+                {
+                    continue;
+                }
+
+                l.Role = RandomRole(l.Kind);
+                foreach (Link back in LinksOf(q))
+                {
+                    if (back.To == p.Id && back.Kind == Inverse(l.Kind))
+                    {
+                        back.Role = InverseRole(l.Role);
+                    }
+                }
+            }
+        }
+    }
+
+    // What `to` is to the owner of a family or partner link, in words:
+    // "sister", "husband", "ex-girlfriend". Null for other kinds of tie.
+    public static string RoleName(Link l, Person to)
+    {
+        int g = People.GenderOf(to);
+        string role = l == null ? null : l.Role;
+        switch (l == null ? null : l.Kind)
+        {
+            case "family":
+                switch (role)
+                {
+                    case "sibling": return g > 0 ? "sister" : g < 0 ? "brother" : "sibling";
+                    case "parent": return g > 0 ? "mother" : g < 0 ? "father" : "parent";
+                    case "child": return g > 0 ? "daughter" : g < 0 ? "son" : "child";
+                    case "cousin": return "cousin";
+                    default: return "family";
+                }
+
+            case "partner":
+                return role == "married" ? (g > 0 ? "wife" : g < 0 ? "husband" : "spouse") : (g > 0 ? "girlfriend" : g < 0 ? "boyfriend" : "partner");
+            case "ex":
+                return role == "married" ? (g > 0 ? "ex-wife" : g < 0 ? "ex-husband" : "ex") : (g > 0 ? "ex-girlfriend" : g < 0 ? "ex-boyfriend" : "ex");
+            default: return null;
+        }
     }
 
     private static string LastName(string name)
@@ -222,7 +336,15 @@ public static class Kin
             }
             else if (roll < 40)
             {
-                Connect(p, q, "partner");
+                // Most married couples share a name.
+                if (Connect(p, q, "partner") == "married" && Rng.Next(100) < 60)
+                {
+                    int space = p.Name.LastIndexOf(' ');
+                    if (space > 0)
+                    {
+                        p.Name = p.Name.Substring(0, space + 1) + LastName(q.Name);
+                    }
+                }
             }
             else if (roll < 65)
             {
@@ -473,7 +595,7 @@ public static class Kin
 
             // link.Kind reads "p <kind> q"; from q's side it is the inverse.
             string theirs = Inverse(link.Kind);
-            string tie = q.Name + " (" + Phrase(theirs) + " " + p.Name + ")";
+            string tie = q.Name + " (" + RolePhrase(theirs, link.Role, q) + " " + p.Name + ")";
             Reveal(p, q);
 
             if (IsClose(link.Kind))
@@ -489,7 +611,17 @@ public static class Kin
                 {
                     q.BloodFor = p.Name;
                     q.Settled = false;
+                    q.BloodDay = People.Today() + 1 + Rng.Next(4);
                     Notice.Log(tie + Pron.Fill(p, " knows who killed {them}. Expect a visit."), Notice.Bad);
+
+                    // A crime figure answers for their own people with more
+                    // than a visit.
+                    if (q.Unique && link.Kind == "follows" && !string.IsNullOrEmpty(q.Faction) && q.Faction != StoreClient.FACTION_SECURITY
+                        && !People.State.RetaliationDay.ContainsKey(q.Faction))
+                    {
+                        People.State.RetaliationDay[q.Faction] = People.Today() + 1 + Rng.Next(3);
+                        Notice.Log(q.Name + " will not let " + p.Name + "'s death go. Expect " + Pron.Fill(q, "{their}") + " people at the storefront.", Notice.Bad);
+                    }
                 }
                 else if (what == "died")
                 {
@@ -596,7 +728,7 @@ public static class Kin
             }
 
             string state = q.Fate == People.Dead ? " (dead)" : (q.Fate == People.Jailed ? " (in holding)" : "");
-            parts.Add(Phrase(link.Kind) + " " + q.Name + state);
+            parts.Add(RolePhrase(link.Kind, InverseRole(link.Role), p) + " " + q.Name + state);
             Reveal(p, q);
         }
 

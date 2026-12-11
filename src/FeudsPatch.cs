@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+// People settle things between themselves. Someone with a rival (or someone
+// who is owed money) sometimes asks at the counter for a weapon to deal with
+// them; sell one and over the next nights they may go after that person. A
+// killing makes the paper, the killer is usually caught, the victim's people
+// turn on the killer, and some of them find out where the weapon came from.
+// Without a weapon from you, feuds still flare now and then: a beating, a
+// fight that sends someone to the clinic. You hear about it the way anyone
+// would, in the morning report or the paper.
+public static class Feuds
+{
+    private static readonly Random Rng = ModRandom.New();
+
+    private static IEnumerable<Person> Foes(Person p)
+    {
+        foreach (Link l in p.Links ?? new List<Link>())
+        {
+            Person q;
+            if (l != null && (l.Kind == "rival" || l.Kind == "owed") && l.To != null
+                && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive && q.Id != p.Id)
+            {
+                yield return q;
+            }
+        }
+    }
+
+    private static string First(Person p)
+    {
+        string n = p.Name ?? "";
+        int space = n.IndexOf(' ');
+        return space > 0 ? n.Substring(0, space) : n;
+    }
+
+    // ----- at the counter -------------------------------------------------
+
+    public static void OnAdmitted(StoreClient c)
+    {
+        Person p = People.Of(c);
+        if (c == null || p == null || p.Unique || p.Fate != People.Alive || c.mainDialogue == null
+            || (c.clientIntent != StoreClient.ClientIntent.BUY && c.clientIntent != StoreClient.ClientIntent.SELLNBUY)
+            || p.FeudAskDay == People.Today() || p.ArmedDay >= 0 && People.Today() - p.ArmedDay < 7)
+        {
+            return;
+        }
+
+        List<Person> foes = Foes(p).ToList();
+        if (foes.Count == 0 || Rng.Next(100) >= 25)
+        {
+            return;
+        }
+
+        Person foe = foes[Rng.Next(foes.Count)];
+        p.FeudAskDay = People.Today();
+        p.FeudWith = foe.Id;
+        foreach (string tag in new[] { "WEAPON", "FIREARM" })
+        {
+            if (!c.clientBuyingTagList.Contains(tag))
+            {
+                c.clientBuyingTagList.Add(tag);
+            }
+        }
+
+        bool money = (p.Links ?? new List<Link>()).Any(l => l.To == foe.Id && l.Kind == "owed");
+        string them = foe.Name;
+        string[] asks = money
+            ? new[]
+            {
+                them + " owes me and keeps laughing about it. I need something that stops the laughing.",
+                "I lent " + them + " money. I'm done asking nicely. Got anything with an edge? Or a trigger?",
+                them + " won't pay. Maybe " + Pron.Fill(foe, "{they}") + "'ll pay attention to the right tool. You sell those?",
+                "If you had a blade, or something louder, I'd take it. " + them + " and I need to talk about what " + Pron.Fill(foe, "{they} owe{s}") + " me."
+            }
+            : new[]
+            {
+                them + " has been making my life hell. If you've got something that'd make " + Pron.Fill(foe, "{them}") + " think twice, I'm buying.",
+                "You know " + them + "? Then you know why I need a weapon.",
+                "I want something that ends arguments. Mine is with " + them + ".",
+                "Don't ask what it's for. ...Fine. It's for " + them + ". Got anything?",
+                "Every time I walk past " + them + ", " + Pron.Fill(foe, "{they} start{s}") + " something. Not anymore. What have you got that cuts or shoots?"
+            };
+        Say(c, asks[Rng.Next(asks.Length)]);
+        // They said it out loud: now you know about the two of them.
+        Kin.Reveal(p, foe);
+    }
+
+    private static void Say(StoreClient c, string text)
+    {
+        Dialogue at = c.mainDialogue;
+        int guard = 0;
+        while (at.nextDialogue != null && (at.choices == null || at.choices.Count == 0) && guard++ < 3)
+        {
+            at = at.nextDialogue;
+        }
+
+        if (at.choices != null && at.choices.Count > 0)
+        {
+            return;
+        }
+
+        Dialogue line = new Dialogue();
+        line.SetText(c.displayName, text);
+        line.nextDialogue = at.nextDialogue;
+        at.nextDialogue = line;
+    }
+
+    public static void OnSold(StoreClient c, GameItem item)
+    {
+        Person p = People.Of(c);
+        List<string> types = item != null ? item.GetGameItemType() : null;
+        if (p == null || types == null || string.IsNullOrEmpty(p.FeudWith) || p.FeudAskDay != People.Today()
+            || !(types.Contains("WEAPON") || types.Contains("FIREARM")))
+        {
+            return;
+        }
+
+        p.ArmedDay = People.Today();
+        p.ArmedGun = p.ArmedGun || types.Contains("FIREARM");
+    }
+
+    // ----- overnight --------------------------------------------------------
+
+    public static void Night()
+    {
+        int today = People.Today();
+        foreach (Person p in People.State.All.Values.Where(q => q.ArmedDay >= 0).ToList())
+        {
+            Person foe;
+            if (p.Fate != People.Alive || string.IsNullOrEmpty(p.FeudWith) || !People.State.All.TryGetValue(p.FeudWith, out foe) || foe.Fate != People.Alive || today - p.ArmedDay > 6)
+            {
+                Disarm(p);
+                continue;
+            }
+
+            if (Rng.Next(100) < (p.ArmedGun ? 35 : 22))
+            {
+                Clash(p, foe, true, p.ArmedGun ? 60 : 30);
+                Disarm(p);
+            }
+        }
+
+        // Feuds flare without your help too, now and then.
+        if (Rng.Next(100) < 6)
+        {
+            List<Person> angry = People.State.All.Values.Where(q => q.Fate == People.Alive && !q.Unique && q.Visits > 0 && Foes(q).Any()).ToList();
+            if (angry.Count > 0)
+            {
+                Person a = angry[Rng.Next(angry.Count)];
+                List<Person> foes = Foes(a).ToList();
+                Clash(a, foes[Rng.Next(foes.Count)], false, 8);
+            }
+        }
+    }
+
+    private static void Disarm(Person p)
+    {
+        p.ArmedDay = -1;
+        p.ArmedGun = false;
+        p.FeudWith = null;
+    }
+
+    private static void Clash(Person a, Person b, bool armedByYou, int lethal)
+    {
+        int today = People.Today();
+        Kin.Reveal(a, b);
+        string weapon = armedByYou ? (a.ArmedGun ? "a gun" : "a blade") : "bare hands";
+        if (Rng.Next(100) >= lethal)
+        {
+            string[] hurt =
+            {
+                a.Name + " and " + b.Name + " finally went at each other. " + b.Name + " is at the clinic.",
+                a.Name + " caught up with " + b.Name + " in a stairwell. " + First(b) + " will live, but won't forget it.",
+                "A fight on the corridor: " + a.Name + " put " + b.Name + " in the clinic.",
+                b.Name + " got the worst of it when " + a.Name + " came looking. Nobody called Security."
+            };
+            Notice.Log("Corridor talk: " + hurt[Rng.Next(hurt.Length)] + (armedByYou ? " " + First(a) + " had " + weapon + " from your shop." : ""), armedByYou ? Notice.Bad : Notice.Neutral);
+            b.Grudge = b.Grudge || (armedByYou && Rng.Next(100) < 40);
+            return;
+        }
+
+        b.Fate = People.Dead;
+        b.FateDay = today;
+        Ledger(today, b, "killed by " + a.Name);
+        bool caught = Rng.Next(100) < 70;
+        if (caught)
+        {
+            a.Fate = People.Jailed;
+            a.FateDay = today;
+            a.ReleaseDay = today + 14 + Rng.Next(15);
+            Ledger(today, a, "arrested for killing " + b.Name);
+        }
+
+        News.Add("Killed over a feud",
+            b.Name + " was found dead on the Lower Levels. Neighbours say " + a.Name + " had been after " + Pron.Fill(b, "{them}") + " for weeks"
+            + (armedByYou ? ", and came with " + weapon + " bought at a corridor shop" : "") + ". "
+            + (caught ? a.Name + " is in Security holding." : "Security has not made an arrest."), 3);
+        Notice.Log(b.Name + " was killed by " + a.Name + (armedByYou ? ", with " + weapon + " from your shop" : "") + ". " + (caught ? First(a) + " is in holding." : First(a) + " is still out there."), Notice.Bad);
+
+        // The victim's people turn on the killer, and some find out where the
+        // weapon came from.
+        List<string> blame = new List<string>();
+        foreach (Link l in b.Links ?? new List<Link>())
+        {
+            Person q;
+            if (l == null || l.To == null || l.To == a.Id || !People.State.All.TryGetValue(l.To, out q) || q.Fate != People.Alive
+                || !(l.Kind == "family" || l.Kind == "partner" || l.Kind == "friend" || l.Kind == "crew"))
+            {
+                continue;
+            }
+
+            Kin.Feud(q, a);
+            if (armedByYou && Rng.Next(100) < 50)
+            {
+                q.Grudge = true;
+                blame.Add(q.Name);
+            }
+        }
+
+        if (blame.Count > 0)
+        {
+            Notice.Log(string.Join(", ", blame.ToArray()) + (blame.Count == 1 ? " knows" : " know") + " where the weapon that killed " + b.Name + " came from.", Notice.Bad);
+        }
+    }
+
+    private static void Ledger(int day, Person p, string kind)
+    {
+        People.State.Ledger.Add(new FateEvent { Day = day, Name = p.Name, Role = p.Role, Faction = p.Faction, Kind = kind, Figure = p.Unique });
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
+public static class FeudsTradePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem)
+    {
+        if (isPlayerSold)
+        {
+            ModSafety.Try("Feuds.OnSold", () => Feuds.OnSold(storeClient, gameItem));
+        }
+    }
+}

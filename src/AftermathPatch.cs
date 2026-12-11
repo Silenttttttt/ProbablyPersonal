@@ -1215,6 +1215,8 @@ public static class Aftermath
         int today = People.Today();
 
         ModSafety.Try("Kin.Drift", Kin.Drift);
+        ModSafety.Try("Feuds.Night", Feuds.Night);
+        ModSafety.Try("Kin.BloodVisits", Kin.BloodVisits);
         ModSafety.Try("Infection.Spread", Infection.Spread);
 
         // Officer Lun asked yesterday (or earlier) and left with nothing.
@@ -1675,6 +1677,7 @@ public static class AftermathAdmitPatch
     {
         ModSafety.Try("AftermathAdmitPatch.Postfix", () => Aftermath.OnAdmitted(storeClient));
         ModSafety.Try("Barter.OnAdmitted", () => Barter.OnAdmitted(storeClient));
+        ModSafety.Try("Feuds.OnAdmitted", () => Feuds.OnAdmitted(storeClient));
     }
 }
 

@@ -58,6 +58,11 @@ public sealed class Person
     public int Favoured;        // bargains in their favour (discounts, paid more)
     public int Squeezed;        // markups they swallowed, discounts squeezed out of them
     public int FirstDay = -1;   // day they first walked in (tracked since 1.0.26)
+    public string FeudWith;     // the rival they asked you for a weapon against (Feuds)
+    public int FeudAskDay = -1;
+    public int ArmedDay = -1;   // day you sold them that weapon
+    public int BloodDay = -1;   // day they come to the counter about a death you caused
+    public bool ArmedGun;
     public int LastDay = -1;    // day they last walked in
 }
 
@@ -80,6 +85,7 @@ public sealed class PeopleState
     public Dictionary<string, int> RetaliationDay = new Dictionary<string, int>();
     public HashSet<string> KnownTies = new HashSet<string>();
     public int KnownVersion;
+    public int RoleVersion;
 }
 
 public sealed class PersonTag
@@ -194,7 +200,9 @@ public static class People
 
     public static string StableLast(uint seed)
     {
-        return LastNames[(int)((seed / 7u) % (uint)LastNames.Length)];
+        // Only the original 90 surnames: named officers keep their names
+        // when the list grows.
+        return LastNames[(int)((seed / 7u) % (uint)StableSurnames)];
     }
 
     public static string RandomName(bool female, string surname)
@@ -260,13 +268,42 @@ public static class People
         return false;
     }
 
+    private const int StableSurnames = 90;
+
+    // A surname nobody on the station has, so a shared surname means family
+    // (or a marriage); the least used once they have all been taken.
+    private static string UnusedSurname()
+    {
+        Dictionary<string, int> used = new Dictionary<string, int>();
+        foreach (Person q in State.All.Values)
+        {
+            if (!string.IsNullOrEmpty(q.Name) && q.Name.IndexOf(' ') > 0)
+            {
+                string last = q.Name.Substring(q.Name.LastIndexOf(' ') + 1);
+                int n;
+                used.TryGetValue(last, out n);
+                used[last] = n + 1;
+            }
+        }
+
+        List<string> free = LastNames.Where(l => !used.ContainsKey(l)).ToList();
+        if (free.Count > 0)
+        {
+            return free[Rng.Next(free.Count)];
+        }
+
+        int fewest = LastNames.Min(l => used[l]);
+        List<string> least = LastNames.Where(l => used[l] == fewest).ToList();
+        return least[Rng.Next(least.Count)];
+    }
+
     // A full name nobody on the station has yet.
     private static string FreshName(string first, string surname)
     {
-        string full = first + " " + (string.IsNullOrEmpty(surname) ? LastNames[Rng.Next(LastNames.Length)] : surname);
+        string full = first + " " + (string.IsNullOrEmpty(surname) ? UnusedSurname() : surname);
         for (int i = 0; i < 30 && NameTaken(full); i++)
         {
-            full = first + " " + (string.IsNullOrEmpty(surname) ? LastNames[Rng.Next(LastNames.Length)] : surname);
+            full = first + " " + (string.IsNullOrEmpty(surname) ? UnusedSurname() : surname);
             if (!string.IsNullOrEmpty(surname) && NameTaken(full))
             {
                 first = LeastUsed(first != null && Array.IndexOf(FemaleNames, first) >= 0 ? FemaleNames : MaleNames);
@@ -352,7 +389,34 @@ public static class People
         "Kaminski", "Laine", "Mensah", "Nakashima", "Olsen", "Pereira", "Quaye", "Rasmussen", "Salo", "Takeda",
         "Ulloa", "Vidal", "Wojcik", "Xu", "Yilmaz", "Zielinski", "Asante", "Brennan", "Coelho", "Dubois",
         "Ekwueme", "Fontaine", "Gallo", "Horvat", "Ibarra", "Juarez", "Kovac", "Lozano", "Maalouf", "Nyberg",
-        "Obradovic", "Palmer", "Rinaldi", "Sato", "Toivonen", "Ueda", "Vega", "Whitlock", "Yamada", "Zayed"
+        "Obradovic", "Palmer", "Rinaldi", "Sato", "Toivonen", "Ueda", "Vega", "Whitlock", "Yamada", "Zayed",
+        "Abbasi", "Achterberg", "Adair", "Agarwal", "Ahlberg", "Aksoy", "Alanis", "Albescu", "Aldana", "Almeida",
+        "Alvarado", "Amadi", "Andersen", "Antal", "Arce", "Arslan", "Asher", "Auclair", "Azevedo", "Bakker",
+        "Balogun", "Bandari", "Barros", "Bashir", "Batista", "Beaumont", "Bekele", "Belmonte", "Benedetti", "Berisha",
+        "Bianchi", "Blanco", "Bodnar", "Borg", "Bosch", "Botha", "Brodsky", "Bruno", "Bui", "Cabrera",
+        "Calloway", "Carvalho", "Cassidy", "Cerny", "Chakraborty", "Chavez", "Cho", "Ciobanu", "Colombo", "Conti",
+        "Corbin", "Costa", "Cruz", "Csonka", "Dahl", "Dalca", "Danso", "Darko", "Delacroix", "Dias",
+        "Diallo", "Dimitrov", "Dlamini", "Doyle", "Draper", "Dumitru", "Eastwood", "Eberhardt", "Eklund", "Elbaz",
+        "Emeka", "Engel", "Eriksen", "Escobar", "Estrada", "Ezeh", "Farouk", "Fedorov", "Fernsby", "Finch",
+        "Fischer", "Flores", "Foley", "Fonseca", "Frost", "Fujita", "Funes", "Gaspar", "Gebre", "Geller",
+        "Giordano", "Godinho", "Gonzaga", "Gorski", "Greco", "Gruber", "Guerra", "Gutierrez", "Hagen", "Hakimi",
+        "Halvorsen", "Hamid", "Hanssen", "Harker", "Hartmann", "Hayashi", "Hedlund", "Hernandez", "Hoang", "Holm",
+        "Hossain", "Hughes", "Huynh", "Idowu", "Igwe", "Ilic", "Imani", "Ingram", "Iqbal", "Irving",
+        "Ivanova", "Jaber", "Jaramillo", "Jelinek", "Jimenez", "Johansen", "Joshi", "Jung", "Kader", "Kalinin",
+        "Kamara", "Kang", "Karimi", "Kaur", "Keller", "Kiplagat", "Klein", "Kocak", "Kozlov", "Kraus",
+        "Kumar", "Kurt", "Lambert", "Larsen", "Lazar", "Leclerc", "Lehto", "Lindgren", "Lopes", "Lucero",
+        "Lukic", "Machado", "Madsen", "Mahlangu", "Malik", "Mancini", "Marin", "Martel", "Matsuda", "Medina",
+        "Meier", "Mendes", "Mercer", "Mikkelsen", "Mishra", "Molina", "Mondal", "Moretti", "Mori", "Murphy",
+        "Nadeem", "Nagy", "Navarro", "Ndlovu", "Neumann", "Ng", "Nielsen", "Noor", "Nordin", "Nunes",
+        "Obi", "Oduya", "Ogawa", "Okeke", "Oliveira", "Omondi", "Orlov", "Ortega", "Osei", "Ozturk",
+        "Pace", "Pajari", "Park", "Pavlov", "Pellegrini", "Perez", "Pham", "Pinto", "Popescu", "Porter",
+        "Pradhan", "Prieto", "Quinlan", "Quintero", "Radu", "Rajan", "Ramos", "Rana", "Rautio", "Reis",
+        "Renner", "Rios", "Rocha", "Romano", "Rosen", "Rossi", "Ruiz", "Saari", "Sabo", "Saito",
+        "Salazar", "Sandoval", "Sarkar", "Schmidt", "Serra", "Shah", "Silva", "Simic", "Singh", "Sorensen",
+        "Soto", "Stanek", "Strand", "Suzuki", "Tabor", "Tahir", "Tamura", "Tavares", "Teixeira", "Thapa",
+        "Tiwari", "Tolentino", "Torres", "Tran", "Tsang", "Udeh", "Uribe", "Usman", "Valdez", "Vasquez",
+        "Vecchio", "Vieira", "Vogel", "Wada", "Walsh", "Weber", "Wiik", "Wolfe", "Yadav", "Yamamoto",
+        "Yang", "Yoon", "Yusuf", "Zamora", "Zhou", "Zubiri"
     };
 
     // Each trait changes something the player can feel.
@@ -1030,8 +1094,20 @@ public static class People
     private static readonly string[] MaleFaces = { "maleLower", "maleUpper", "maleScav", "maleBM", "maleFarmer", "maleEng", "maleSci", "maleMed", "maleChef", "maleMerc", "maleRev" };
     private static readonly string[] FemaleFaces = { "femaleLower", "femaleUpper", "femaleScav", "scavFemale", "femaleBM", "femaleFarmer", "femaleEng", "femaleSci", "femaleMed", "femaleChef", "femaleMerc", "femaleRev" };
 
+    // 1 for a woman, -1 for a man, 0 when neither name nor face says.
+    public static int GenderOf(Person p)
+    {
+        if (p == null)
+        {
+            return 0;
+        }
+
+        int g = NameGender(p.Name);
+        return g != 0 ? g : Gender(p.Sprite ?? "", null);
+    }
+
     // 1 for a woman's first name, -1 for a man's, 0 when it doesn't say.
-    private static int NameGender(string name)
+    public static int NameGender(string name)
     {
         string first = name != null && name.IndexOf(' ') > 0 ? name.Substring(0, name.IndexOf(' ')) : name;
         return first == null ? 0 : Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
@@ -1870,6 +1946,7 @@ public static class People
             StartVendetta(faction, today, 5, false);
             News.Add("Shooting at corridor shop", label + " was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.", 3);
             Notice.Post(label + " is dead. People noticed.", label + " is dead and will not be back. " + FactionName(faction) + " will keep away from the shop for a few days.", Notice.Bad);
+            FactionKill(faction, label, today);
             return;
         }
 
@@ -1889,6 +1966,8 @@ public static class People
         {
             Notice.Log(label + Pron.Fill(p, " is dead. {They} will not be back."), Notice.Bad);
         }
+
+        FactionKill(faction, label, today);
         }
         finally
         {
@@ -1896,6 +1975,42 @@ public static class People
             {
                 Kin.OnFate(p, "killed");
             }
+        }
+    }
+
+    // Who they were matters as much as how many. On top of the usual costs:
+    // an Upper Levels body brings Security's attention, the Revolution makes a
+    // martyr and answers it (Security quietly approves), the Black Market's
+    // people go quiet while Security is glad of it, a dead tourist brings
+    // inspectors, and the Lower Levels corridor gets scared.
+    private static void FactionKill(string faction, string label, int today)
+    {
+        switch (faction)
+        {
+            case "FACTION_UPPER_LEVEL":
+                ModRep(faction, -4);
+                Aftermath.AddInspectionPressure(8);
+                News.Add("Upper Levels resident killed below", label + " came down from the Upper Levels and did not go back up. Security has sent word it is \"taking an interest\" in the shop.", 4);
+                Notice.Log("An Upper Levels death brings Security's attention: inspections will come sooner.", Notice.Bad);
+                break;
+            case "FACTION_REVOLUTION":
+                ModRep(StoreClient.FACTION_SECURITY, 2);
+                StartVendetta(faction, today, 7, Rng.Next(100) < 50);
+                Notice.Log("The Revolution is calling " + label + " a martyr. Security, quietly, is not sorry.", Notice.Bad);
+                break;
+            case "FACTION_BLACK_MARKET":
+                ModRep(StoreClient.FACTION_SECURITY, 1);
+                Notice.Log("Security doesn't mind one less Black Market runner. The Black Market minds.", Notice.Neutral);
+                break;
+            case "FACTION_TOURIST":
+                ModRep("FACTION_UPPER_LEVEL", -2);
+                Aftermath.AddInspectionPressure(6);
+                Notice.Log("A dead visitor is bad for business on the whole station: inspectors will be by sooner.", Notice.Bad);
+                break;
+            case "FACTION_LOWER_LEVEL":
+                ModRep(faction, -1);
+                Notice.Log("The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.", Notice.Bad);
+                break;
         }
     }
 
@@ -2285,6 +2400,7 @@ public static class People
         ModSafety.Try("People.FixDuplicateNames", FixDuplicateNames);
         ModSafety.Try("People.MigrateTrust", MigrateTrust);
         ModSafety.Try("Kin.BackfillKnown", Kin.BackfillKnown);
+        ModSafety.Try("Kin.BackfillRoles", Kin.BackfillRoles);
         ModSafety.Try("People.FixDisguisedCharacters", FixDisguisedCharacters);
         ModSafety.Try("People.FixClerkDuplicates", FixClerkDuplicates);
         ModSafety.Try("People.RestoreCharacters", RestoreCharacters);
@@ -2982,6 +3098,7 @@ public static class PeopleAdmitNextPatch
         {
             Aftermath.OnAdmitted(storeClient);
             Barter.OnAdmitted(storeClient);
+            Feuds.OnAdmitted(storeClient);
         });
     }
 }

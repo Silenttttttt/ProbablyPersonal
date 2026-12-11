@@ -141,17 +141,24 @@ public static class PeopleNetwork
         return "#" + ColorUtility.ToHtmlStringRGB(c);
     }
 
-    // Their ties to people you have met or heard of, one per person.
-    private static List<KeyValuePair<Person, string>> Ties(Person p, Dictionary<string, Person> all)
+    private sealed class Tie
     {
-        List<KeyValuePair<Person, string>> ties = new List<KeyValuePair<Person, string>>();
+        public Person Who;
+        public string Kind;
+        public string Label;
+    }
+
+    // Their ties to people you have met or heard of, one per person.
+    private static List<Tie> Ties(Person p, Dictionary<string, Person> all)
+    {
+        List<Tie> ties = new List<Tie>();
         HashSet<string> seen = new HashSet<string>();
         foreach (Link l in p.Links ?? new List<Link>())
         {
             Person q;
             if (l != null && l.To != null && seen.Add(l.To) && all.TryGetValue(l.To, out q) && (Seen(q) || q.OffScreen) && Kin.Known(p, q))
             {
-                ties.Add(new KeyValuePair<Person, string>(q, l.Kind));
+                ties.Add(new Tie { Who = q, Kind = l.Kind, Label = Kin.RoleName(l, q) ?? Label(l.Kind) });
             }
         }
 
@@ -506,7 +513,7 @@ public static class PeopleNetwork
 
         Transform w = _web.transform;
         Vector2 centre = new Vector2(WebW / 2f, -AreaSize.y / 2f - 10f);
-        List<KeyValuePair<Person, string>> ties = Ties(p, all);
+        List<Tie> ties = Ties(p, all);
         int shown = Math.Min(ties.Count, MaxSpokes);
         Text(w, ties.Count == 0 ? "No known ties." : "Click a face to follow their ties.", 13f, Soft, new Vector2(0f, -8f), new Vector2(WebW, 20f), TextAlignmentOptions.Center);
 
@@ -516,14 +523,14 @@ public static class PeopleNetwork
             float a = Mathf.PI / 2f - i * 2f * Mathf.PI / shown;
             at.Add(centre + new Vector2(Mathf.Cos(a) * 190f, Mathf.Sin(a) * 215f));
             Vector2 dir = (at[i] - centre).normalized;
-            Line(w, centre + dir * 72f, at[i] - dir * 44f, KindColor(ties[i].Value));
+            Line(w, centre + dir * 72f, at[i] - dir * 44f, KindColor(ties[i].Kind));
         }
 
         for (int i = 0; i < shown; i++)
         {
-            Person q = ties[i].Key;
+            Person q = ties[i].Who;
             Face(w, q, all, at[i] + new Vector2(-FaceW / 2f, FaceH / 2f), new Vector2(FaceW, FaceH));
-            Text(w, Name(q) + "\n<color=" + Hex(KindColor(ties[i].Value)) + ">" + Label(ties[i].Value) + "</color>", 12f, NameColor(q),
+            Text(w, Name(q) + "\n<color=" + Hex(KindColor(ties[i].Kind)) + ">" + ties[i].Label + "</color>", 12f, NameColor(q),
                 at[i] + new Vector2(-62f, -FaceH / 2f - 1f), new Vector2(124f, 34f), TextAlignmentOptions.Top);
         }
 
@@ -663,6 +670,19 @@ public static class PeopleNetwork
         }
     }
 
+    // The station's record of what happened to someone, in words.
+    private static string Happened(string kind)
+    {
+        switch (kind)
+        {
+            case "killed": return "you killed them";
+            case "arrested": return "arrested on your report";
+            case "wrongly reported": return "you reported them; they'd done nothing";
+            case "released": return "out of holding";
+            default: return kind;
+        }
+    }
+
     private static string Red(string text)
     {
         return "<color=" + Hex(Bad) + ">" + text + "</color>";
@@ -772,7 +792,9 @@ public static class PeopleNetwork
 
         if (p.Fate == People.Dead)
         {
-            you.Add(Red("Dead" + (p.FateDay > 0 ? " since day " + p.FateDay : "") + "."));
+            FateEvent death = People.State.Ledger.LastOrDefault(e => e != null && e.Name == p.Name && e.Kind != null && (e.Kind == "killed" || e.Kind.StartsWith("killed by")));
+            string how = death == null ? "Dead" : death.Kind == "killed" ? "You killed " + Pron.Fill(p, "{them}") : "Killed by " + death.Kind.Substring(10);
+            you.Add(Red(how + (p.FateDay > 0 ? " on day " + p.FateDay : death != null ? " on day " + death.Day : "") + "."));
         }
         else if (p.Fate == People.Jailed)
         {
@@ -795,18 +817,18 @@ public static class PeopleNetwork
             lines.Add("<b>History</b>");
             foreach (FateEvent e in past)
             {
-                lines.Add("Day " + e.Day + ": " + e.Kind);
+                lines.Add("Day " + e.Day + ": " + Happened(e.Kind));
             }
         }
 
-        List<KeyValuePair<Person, string>> ties = Ties(p, all);
+        List<Tie> ties = Ties(p, all);
         if (ties.Count > 0)
         {
             lines.Add("");
             lines.Add("<b>Ties</b>");
-            foreach (KeyValuePair<Person, string> t in ties)
+            foreach (Tie t in ties)
             {
-                lines.Add("<color=" + Hex(KindColor(t.Value)) + ">" + Label(t.Value) + "</color>  " + t.Key.Name + (Seen(t.Key) ? "" : " ?"));
+                lines.Add("<color=" + Hex(KindColor(t.Kind)) + ">" + t.Label + "</color>  " + t.Who.Name + (Seen(t.Who) ? "" : " ?"));
             }
         }
 
