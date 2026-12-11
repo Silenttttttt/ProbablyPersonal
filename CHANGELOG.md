@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.20
+- **The aug chip sits on the face, never out in the hair.** It is placed the way the game places its own: beside the outer corner of the eye, at the side of the face. On long hair that covers the side of the face, it moves in onto the skin or to the other side.
+
 ## 1.0.19
 - **The aug chip now sits where the game puts it.** It was a few pixels too high, always on the right and carried stray dark pixels from the portrait it was copied from. It is now the game's compact plate at eye level, on either side of the head, and black-market augs get the game's red chip instead of green.
 
