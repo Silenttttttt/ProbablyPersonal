@@ -535,6 +535,36 @@ public static class People
         "sawyer", "serpico", "butcher", "mobleader", "mob_leader", "appraisalboard", "appraiser", "juan", "odin", "jackson", "inventor"
     };
 
+    // Debug: how every customer type in the game is treated (story character
+    // keeping its name, or an ordinary person who gets one).
+    public static string NameAudit()
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        foreach (KeyValuePair<string, Func<StoreClient>> e in StoreClientListDict.storeClientDict)
+        {
+            StoreClient c = null;
+            try
+            {
+                c = e.Value();
+            }
+            catch (Exception ex)
+            {
+                sb.AppendLine(e.Key + "\t(create failed: " + ex.GetType().Name + ")");
+                continue;
+            }
+
+            if (c == null)
+            {
+                continue;
+            }
+
+            string why = KeyToken(c) != null ? "token:" + KeyToken(c) : IsCharacterName(c.displayName) ? "charname" : ModCharacter(c) ? "modchar" : "-";
+            sb.AppendLine(e.Key + "\t" + c.identifier + "\t" + c.displayName + "\t" + (IsTracked(c) ? (IsUnique(c) ? "UNIQUE" : "named") : "untracked") + "\t" + why);
+        }
+
+        return sb.ToString();
+    }
+
     public static string KeyToken(StoreClient c)
     {
         if (c == null || string.IsNullOrEmpty(c.identifier))
@@ -879,6 +909,14 @@ public static class People
         bool faceKeyed = SingleFace(c) && !string.IsNullOrEmpty(c.spriteName);
         string prefix = faceKeyed ? "f:" + c.spriteName + "#" : "g:" + c.identifier + "#";
 
+        // The game reuses the same art for different jobs (one face is the
+        // nurse, the pharmacist, the chemist and the inventor). A face is one
+        // person per job: the same character split over several client types
+        // keeps one job title (the Loan Shark, the couriers) and stays one
+        // person, while a different job wearing recycled art is someone else.
+        // A death still retires the face for every job.
+        int ids = 0;
+        bool faceDied = false;
         foreach (KeyValuePair<string, Person> entry in State.All)
         {
             if (!entry.Key.StartsWith(prefix))
@@ -887,6 +925,17 @@ public static class People
             }
 
             Person p = entry.Value;
+            ids++;
+            if (faceKeyed && p.Fate == Dead)
+            {
+                faceDied = true;
+            }
+
+            if (faceKeyed && !string.IsNullOrEmpty(p.Role) && !string.IsNullOrEmpty(c.displayName) && p.Role != c.displayName)
+            {
+                continue;
+            }
+
             total++;
             if (p.Fate == Dead)
             {
@@ -910,13 +959,18 @@ public static class People
             return null;
         }
 
+        while (State.All.ContainsKey(prefix + ids))
+        {
+            ids++;
+        }
+
         bool single = SingleFace(c);
         bool room = total - killed < (single ? 1 : RosterCap);
 
         // Same face, same person, and death is final: a face whose person
         // died never walks in again (Admit gives the customer another face
         // from the same pool before it gets here).
-        if (single && killed > 0)
+        if (single && (killed > 0 || faceDied))
         {
             room = false;
         }
@@ -925,7 +979,7 @@ public static class People
         {
             if (room)
             {
-                return CreatePerson(c, prefix + total);
+                return CreatePerson(c, prefix + ids);
             }
 
             // This face is spoken for (its person died recently): someone
@@ -948,7 +1002,7 @@ public static class People
 
         if (room && Rng.Next(available.Count + 1) == 0)
         {
-            return CreatePerson(c, prefix + total);
+            return CreatePerson(c, prefix + ids);
         }
 
         return available[Rng.Next(available.Count)];

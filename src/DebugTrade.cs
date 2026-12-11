@@ -289,6 +289,8 @@ public static class DebugTrade
                 StoreClient cl = Client();
                 return string.Join("\n", EmporiumEntry.Instance.backInvinvElement.childItems.Select(i => i.identifier + " owned=" + GeneralHelper.IsItemOwned(i) + " buys=" + (cl != null && cl.IsClientBuyingThisItem(i)) + " value=" + i.unitValue + " features=" + string.Join(",", (i.itemFeatures ?? new List<ItemFeature>()).Select(f => f.identifier).ToArray())).ToArray());
             }
+            case "nameaudit":
+                return People.NameAudit();
             case "budget":
             {
                 StoreClient cl = Client();

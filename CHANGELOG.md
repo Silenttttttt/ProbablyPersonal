@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.15
+- **Different jobs that share a face are different people.** The game reuses the same portrait for several jobs (one face is the nurse, the pharmacist, the chemist and the Lower Level Inventor). The mod's "same face, same person" rule made them one person, so your regular chemist also turned up to buy modules as an inventor. A face is now one person per job: a character the game splits across several visits under one job title (the Loan Shark, the Cartel Handler, the couriers) is still one person, and a death still retires that face for good. Existing records keep their history.
+
 ## 1.0.14
 - **Lower Level Inventors get their own names.** The ordinary Lower Level Inventor who comes for modules was mistaken for the Inventor from the storyline, so every one of them showed up as "Lower Level Inventor" and shared one record. They're now ordinary people with a name, a face and their own history with you; the Inventor's storyline keeps its single record.
 
