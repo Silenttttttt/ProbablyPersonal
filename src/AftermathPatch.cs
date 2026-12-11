@@ -597,7 +597,8 @@ public static class Aftermath
 
         if (_kept != null)
         {
-            log += _kept;
+            // A promise to help that still ended badly: you tried, as you said.
+            log += good ? _kept : " At least you tried, as you promised (+1).";
             _kept = null;
         }
 
