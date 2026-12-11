@@ -2,7 +2,7 @@
 
 ## 1.0.7
 - **Tabs and fake debts are one debt.** A seller who pays back only part of a fake no longer has the rest written off: it stays owed, with a new due date, like a tab, and the next visit they pay it all or deny it. The shotgun no longer wipes what a broke person couldn't pay. Reporting someone recovers everything they owe you, tab and fakes together, and slips show the total still owed.
-- **Taken-over augs look right.** Faces of people taken over by augs now carry the game's own aug tell, the small green implant by the ear, instead of cyan marks. On the current game version many of those faces also belonged to the wrong person (the game renumbered its portraits), so a taken-over regular could walk in with someone else's face. Every taken-over face is now that person's own face.
+- **Taken-over augs carry the game's aug tell.** People taken over by augs now show the small green implant by the ear that the game's own augs have, instead of cyan marks on the brows and cheek. Every regular's face now has a taken version, including faces that had none before.
 - **The fallback food seller waits two full days.** It came after one day without food. Food you get in a barter now counts as food brought in (barter skipped the check before).
 - **Giving for free no longer spends the customer's budget.** A gift used to come out of what they had left to buy with.
 

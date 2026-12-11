@@ -150,7 +150,8 @@ public static class DebugSprites
         RenderTexture prev = RenderTexture.active;
         RenderTexture.active = rt;
         Texture2D tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false);
-        tex.ReadPixels(new Rect(r.x, s.texture.height - r.y - r.height, r.width, r.height), 0, 0);
+        // Texture and render-target coordinates both start at the bottom left.
+        tex.ReadPixels(new Rect(r.x, r.y, r.width, r.height), 0, 0);
         tex.Apply();
         RenderTexture.active = prev;
         RenderTexture.ReleaseTemporary(rt);
