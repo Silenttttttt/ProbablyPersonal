@@ -13,6 +13,27 @@ public static class BillyPatch
         ModSafety.Try("BillyPatch.Postfix", () => Fix(__result));
     }
 
+    private static readonly string[] Edible = { "FOOD", "PROCESSED_FOOD", "TREAT", "BREVAGE", "WATER", "WATER_RATION" };
+
+    private static bool HasEdible()
+    {
+        EmporiumEntry e = EmporiumEntry.Instance;
+        if (e == null)
+        {
+            return false;
+        }
+
+        foreach (string tag in Edible)
+        {
+            if (e.IsBackInvContainItemTag(tag))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private static void Fix(StoreClient c)
     {
         if (c == null || c.barterOffer == null)
@@ -46,7 +67,17 @@ public static class BillyPatch
             .AddChoice(DirectoryMaster.Item("$", true), "", "", give)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", sorry)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", job);
-        c.barterOffer.getBarterResult = () => EmporiumEntry.Instance != null && EmporiumEntry.Instance.IsBackInvContainItemTag("FOOD")
+        // Anything to eat or drink, not just what the game tags FOOD (a soda,
+        // a snack bar or water should do for a hungry man; alcohol won't).
+        foreach (string tag in Edible)
+        {
+            if (!c.clientBuyingTagList.Contains(tag))
+            {
+                c.clientBuyingTagList.Add(tag);
+            }
+        }
+
+        c.barterOffer.getBarterResult = () => HasEdible()
             ? new BarterResult { isAccepted = true, response = "That looks good!" }
             : new BarterResult { isAccepted = false, response = "Can you spare some food?" };
     }
