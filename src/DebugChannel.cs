@@ -195,6 +195,7 @@ public static class DebugChannel
     {
         { "officer", StoreClientListSecurity.CreateSecurityOfficer },
         { "foodseller", StoreClientListSupplier.CreateScavFoodSeller },
+        { "wanted3", StoreClientListWanted.CreateWanted3 },
         { "medseller", StoreClientListSupplier.CreateScavMedSeller },
         { "spacer", StoreClientList.CreateSpacerClientFood },
         { "farmer", StoreClientList.CreateFarmerClientStandard },

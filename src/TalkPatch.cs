@@ -500,6 +500,14 @@ public static class Talk
             { "rel", "family" }
         };
 
+        // Thieves and the black market talk about where you stand with them.
+        int streetBand = Street.Cred >= 30 && !p.Grudge ? 1 : Street.Cred <= -30 ? -1 : 0;
+        string[] street = Street.IsCriminal(c) ? Street.Lines(streetBand) : null;
+        if (street != null)
+        {
+            Add(o, 60, street, me);
+        }
+
         // History with you.
         if (p.Grudge)
         {

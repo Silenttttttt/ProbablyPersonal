@@ -206,6 +206,12 @@ This is the complete list. Every system, every new character and every kind of n
   - They change which rare customers appear and the mood of what customers say.
 - **Watch intel.** Finding the revived "Neural Watch" intel report makes harsh events 2.5× more likely for 14 days.
 
+### Street standing
+- **Fence or rat.** Thieves, the black market and wanted people track how you treat them. Buying from them, buying stolen goods and selling to criminal buyers raises your standing (+1 each, at most +3 a day). Reporting someone lowers it (-4, or -12 for a thief, black-market trader or anyone selling stolen goods or contraband); turning in a wanted fugitive -15, shooting one -6, shooting a thief -5. It drifts 1 point toward neutral every other day.
+- **Fence (30+):** thieves' items show a "Friends' price" (-10%), criminal buyers bring 25% more money, and they mention it.
+- **Rat (-30 or lower):** a "Risk premium" (+10%) on thieves' items, criminal buyers bring 20% less, and they let you know. At -40, 4 in 10 thieves and criminal buyers stay away. At -50, about 1 night in 8 someone glues your shutter lock (a 20–60₵ locksmith, never more than you have) or paints RAT on it.
+- **Fugitives have crews.** A wanted fugitive arrives with one or two walk-ins from their faction as crew. Turning them in makes the crew react like kin, puts it in the papers, and reveals a disguised fugitive's real name.
+
 ### Wanted characters
 - **Arthur Lafleur** gets a tip-off visit before his capture, a follow-up after it, a "still at large" reminder every 14 days if you ignore him, and the arrest lines he was missing.
 - **Juan** gets new arrest lines and a one-time "hardened" visit after repeated captures.

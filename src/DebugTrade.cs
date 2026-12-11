@@ -145,6 +145,51 @@ public static class DebugTrade
 
                 return "put " + n + " of your items on the front counter; can take more: " + front.CanTakeAnything() + "; extra rows: " + CounterRoom.ExtraRows;
             }
+            case "features":
+            {
+                // features: price features on the seller's goods.
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                foreach (GameItem it in EmporiumEntry.Instance.GetAllNonOwnedItem())
+                {
+                    sb.Append(it.identifier).Append(":");
+                    foreach (ItemFeature f in it.itemFeatures)
+                    {
+                        if (f != null && (f.identifier == "discount" || f.category == "discount"))
+                        {
+                            sb.Append(" [").Append(f.GetPublicDisplay()).Append("]");
+                        }
+                    }
+
+                    sb.Append(" value ").Append((int)it.GetNegociatedValue()).AppendLine();
+                }
+
+                return sb.ToString();
+            }
+            case "street":
+            {
+                // street [n]: show or set how the underworld sees you.
+                // street nights <k>: run k nights at the current standing.
+                if (rest.StartsWith("nights", StringComparison.Ordinal))
+                {
+                    int k, cash0 = PlayerStore.Instance.playerCash, logs0 = PlayerStore.Instance.nightLogs.Count, cred0 = Aftermath.State.StreetCred;
+                    int.TryParse(rest.Substring(6).Trim(), out k);
+                    for (int i = 0; i < k; i++)
+                    {
+                        Aftermath.State.StreetCred = cred0;
+                        Street.OnDay(1);
+                    }
+
+                    return k + " nights at " + cred0 + ": cash " + cash0 + " -> " + PlayerStore.Instance.playerCash + "\n" + string.Join("\n", PlayerStore.Instance.nightLogs.Skip(logs0).ToArray());
+                }
+
+                int n;
+                if (int.TryParse(rest.Trim(), out n))
+                {
+                    Aftermath.State.StreetCred = n;
+                }
+
+                return "street cred " + Aftermath.State.StreetCred + " (band " + Aftermath.State.StreetBand + ")";
+            }
             case "supplierwhy":
                 return Supplier.Why + " | hooked " + Supplier.Hooked;
             case "rolltable":

@@ -94,6 +94,10 @@ public sealed class AftermathState
     public int WorldEventBias;
     public Dictionary<string, int> OfficerSeen = new Dictionary<string, int>();
     public int WasteBarrels;
+    public int StreetCred;           // how the underworld sees you: + fence, - rat (Street)
+    public int StreetGainDay = -1;   // day of the last fence gain, and how much that day
+    public int StreetGainToday;
+    public int StreetBand;           // last band announced (-2 rat .. 2 fence)
     public int PressureUntil;
     public int LunAskedDay = -1;
     public bool LunServed;

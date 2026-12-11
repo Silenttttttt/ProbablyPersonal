@@ -768,6 +768,12 @@ public static class People
                 return false;
             }
 
+            if (optional && Street.KeepsAway(c))
+            {
+                LastRefusal = "Street.KeepsAway (known rat)";
+                return false;
+            }
+
             if (optional && Aftermath.TurnedAwayByDarkShop(c))
             {
                 LastRefusal = "if (optional && Aftermath.TurnedAwayByDarkShop(c))";
@@ -812,6 +818,7 @@ public static class People
         person.Visits++;
         ApplyMemory(c, person);
         Person speaker = person;
+        ModSafety.Try("Street.OnArrive", () => Street.OnArrive(c, speaker));
         ModSafety.Try("Talk.Add", () => Talk.Add(c, speaker));
         ByClient.Add(c, new PersonTag { Who = person });
         return true;
@@ -1077,6 +1084,7 @@ public static class People
     // At most two points a day, so a regular takes several good visits.
     public static void OnTrade(StoreClient c, bool playerSold, GameItem item, int value)
     {
+        ModSafety.Try("Street.OnTrade", () => Street.OnTrade(c, playerSold, item));
         Person p = Of(c);
         value = Math.Abs(value);
         if (p == null || value == 0 || c == Gift.GiftTo)
@@ -1153,6 +1161,7 @@ public static class People
         }
 
         Aftermath.PleaClosed(c);
+        ModSafety.Try("Street.OnShot", () => Street.OnShot(c));
         Person p = Of(c);
         int today = Today();
         bool wanted = !string.IsNullOrEmpty(c.wantedPosterId);
@@ -1266,6 +1275,7 @@ public static class People
             return;
         }
 
+        ModSafety.Try("Street.OnReported", () => Street.OnReported(c));
         if (Clerk.OnReported(c))
         {
             return;

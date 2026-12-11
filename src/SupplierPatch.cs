@@ -48,7 +48,7 @@ public static class Supplier
         return p.GoodTrades >= 12 ? 3 : p.GoodTrades >= 6 ? 2 : p.GoodTrades >= 2 ? 1 : 0;
     }
 
-    private static StoreClient AtCounter()
+    public static StoreClient AtCounter()
     {
         PlayerStore store = PlayerStore.Instance;
         return store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;

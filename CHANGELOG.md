@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9
+- **The underworld remembers how you treat it.** Thieves, the black market and wanted people keep track of whether you're a fence or a rat. Buying from them, buying stolen goods and selling to criminal buyers builds your standing (at most +3 a day); calling Security on people costs it (more when it's one of theirs), and so does turning in a wanted fugitive or shooting a thief. It drifts back toward neutral over time, and you're told when it changes.
+  - **Known as a fence:** thieves sell to you at a friends' price (10% off, shown on each item), criminal buyers bring more money, and they say so at the counter.
+  - **Known as a rat:** thieves charge a risk premium (10% more), criminal buyers bring less, and they tell you what they think of you. Go far enough and many stay away entirely, and some nights someone glues your shutter lock (or paints RAT on it if the till is empty).
+- **Wanted fugitives have a crew.** They arrive with one or two people from their faction who run with them. Turn a fugitive in and the crew holds it against you, the same way anyone's family and friends react, and the papers report it. A fugitive in disguise is known by their real name once Security takes them.
+
 ## 1.0.8
 - **Trusted sellers bring you better things.** The more good business you do with a seller, the better their finds: someone who has dealt with you a few times sometimes brings a better item from the same kind of goods, a regular does it more often, and a long-time supplier (12+ good trades) more often still and sometimes keeps an extra find back just for you ("Saved this one. Didn't show it to anyone else."). Better goods cost more, so it widens what you can buy rather than giving anything away. Anyone holding a grudge, or whom you've shot, brings nothing extra.
 - **Plays better with other mods.** If another mod changes something this mod also hooks, only that one feature switches off and the rest keeps working; before, a single clash made the whole mod fail to load (reported with a portrait mod).

@@ -67,6 +67,33 @@ public static class Kin
         return kind == "family" || kind == "partner" || kind == "friend" || kind == "crew" || kind == "follows" || kind == "leads";
     }
 
+    // A wanted figure arrives with a crew: one or two of their faction's walk-ins
+    // run with them, so what happens to the boss reaches those people.
+    public static void GiveCrew(Person boss)
+    {
+        if (boss == null || LinksOf(boss).Count > 0)
+        {
+            return;
+        }
+
+        List<Person> pool = new List<Person>();
+        foreach (Person q in People.State.All.Values)
+        {
+            if (!q.Unique && q.Fate == People.Alive && !q.OffScreen && q.Faction == boss.Faction && LinksOf(q).Count < 4)
+            {
+                pool.Add(q);
+            }
+        }
+
+        int n = Math.Min(pool.Count, 1 + Rng.Next(2));
+        for (int i = 0; i < n; i++)
+        {
+            Person q = pool[Rng.Next(pool.Count)];
+            pool.Remove(q);
+            Connect(q, boss, "crew");
+        }
+    }
+
     private static void Connect(Person a, Person b, string kind)
     {
         foreach (Link existing in LinksOf(a))
