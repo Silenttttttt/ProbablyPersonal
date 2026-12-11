@@ -114,7 +114,7 @@ public static class Kin
         }
     }
 
-    private static bool IsClose(string kind)
+    public static bool IsClose(string kind)
     {
         return kind == "family" || kind == "partner" || kind == "friend" || kind == "crew" || kind == "follows" || kind == "leads";
     }

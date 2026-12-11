@@ -527,12 +527,18 @@ public static class DebugTrade
 
                 return "cash " + PlayerStore.Instance.playerCash;
             }
+            case "gunpoint":
+                return Gunpoint.Debug(rest);
+            case "confiscate":
+            case "gunback":
+            case "investigation":
+                return Confiscation.DebugCmd(verb, rest);
             default:
                 return null;
         }
     }
 
-    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
 
     private static StoreClient Client()
     {
