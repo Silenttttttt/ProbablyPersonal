@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.21
+- **Taken faces always match the person.** The implant versions of the mod's 45 original faces were keyed by the slot number each face had when they were made. If a game update ever changed how many faces the game has, a taken customer could have shown someone else's face. Each face now carries its own implant version. All 83 extra faces have one, including five that relied on that old match.
+
 ## 1.0.20
 - **The aug chip sits on the face, never out in the hair.** It is placed the way the game places its own: beside the outer corner of the eye, at the side of the face. On long hair that covers the side of the face, it moves in onto the skin or to the other side.
 
