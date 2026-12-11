@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.6
+- **Melee weapons no longer cause gunfire stories.** Selling a shiv, pipe or baton to the Desperate Lover or a panicked shopkeeper used to end in "gunfire" and someone being "shot". Those stories now match the weapon: an attack, not a shooting, and they name the weapon you sold. Guns keep the old story.
+
 ## 1.0.5
 - **Works with the game's December update** (VERSION 101, on the open beta now). Tested on both the beta and the current release, on saves with and without the mod.
 - **The mod's own expedition features are retired.** The update removes the game's old, unfinished expedition code that they were built on, and the game is adding its own official Expeditions. Gone: Juan's expeditions, the Hostile Scavenger Camp fight, veteran/near-death damage, lab supplies for the trip, and world events changing expedition odds. Old expedition data in your save is simply ignored.

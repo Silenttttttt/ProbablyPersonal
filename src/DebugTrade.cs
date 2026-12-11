@@ -243,6 +243,8 @@ public static class DebugTrade
                 slip.Destroy();
                 return body;
             }
+            case "weaponstory":
+                return Aftermath.DebugWeaponStory(rest.Trim());
             case "slips":
                 return string.Join("\n---\n", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i.IsTag("SLIP_TITLE")).Select(i => i.GetTagReadonly("SLIP_TITLE").GetString() + ": " + i.GetTagReadonly("SLIP_BODY").GetString()).ToArray());
             case "spawn":

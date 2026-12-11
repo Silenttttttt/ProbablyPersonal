@@ -41,6 +41,9 @@ public sealed class AidRecord
     public int Items;
     public int Medical;
     public int Weapons;
+    public int Guns;          // firearms among the weapons
+    public int Blades;        // melee weapons (shivs, knives, batons)
+    public string WeaponName; // the last weapon sold, for the story
     public int Armor;
     public int Tools;
     public int Food;
@@ -615,7 +618,7 @@ public static class Aftermath
         if (types != null)
         {
             if (types.Contains("MEDICAL")) aid.Medical++;
-            if (types.Contains("WEAPON")) aid.Weapons++;
+            NoteWeapon(aid, item, types);
             if (types.Contains("ARMOR")) aid.Armor++;
             if (types.Contains("TOOL")) aid.Tools++;
             if (types.Contains("FOOD")) aid.Food++;
@@ -874,8 +877,7 @@ public static class Aftermath
                     }
                     else if (o == 1)
                     {
-                        Outcome(false, "Shopkeeper shoots customer by mistake", "A jumpy Lower Levels shopkeeper shot a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.", 3,
-                            who + " shot an innocent customer with your weapon. Security traced it: reputation down.", Sec, -3, Lower, -2);
+                        Mistake(aid, who, Sec, Lower);
                     }
                     else
                     {
@@ -1012,8 +1014,7 @@ public static class Aftermath
                     }
                     else
                     {
-                        Outcome(false, "Shopkeeper shoots customer by mistake", "A jumpy Lower Levels shopkeeper shot a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.", 3,
-                            (who ?? "The Panicked Shopkeeper") + " shot an innocent customer with your weapon. Security traced it: reputation down.", Sec, -3, Lower, -2);
+                        Mistake(rec, who ?? "The Panicked Shopkeeper", Sec, Lower);
                     }
                 }
                 else if (Roll(50))
@@ -1251,6 +1252,56 @@ public static class Aftermath
         }
     }
 
+    private static void NoteWeapon(AidRecord aid, GameItem item, List<string> types)
+    {
+        if (types.Contains("WEAPON") || types.Contains("FIREARM"))
+        {
+            aid.Weapons++;
+            if (types.Contains("FIREARM")) aid.Guns++; else aid.Blades++;
+            aid.WeaponName = item.GetDisplayName();
+        }
+    }
+
+    // Debug: the lover and shopkeeper weapon stories for one item.
+    public static string DebugWeaponStory(string itemId)
+    {
+        GameItem item = ModHelper.SpawnItem(itemId);
+        if (item == null)
+        {
+            return "no item " + itemId;
+        }
+
+        AidRecord aid = new AidRecord { Name = "Test Lover", Items = 1, Paid = 50 };
+        List<string> types = item.GetGameItemType() ?? new List<string>();
+        NoteWeapon(aid, item, types);
+        item.Destroy();
+        PlayerStore store = PlayerStore.Instance;
+        int logs = store.nightLogs.Count;
+        Resolve(store, new PendingOutcome { Kind = "lover_weapon", Aid = aid });
+        Mistake(aid, "Test Shopkeeper", StoreClient.FACTION_SECURITY, "FACTION_LOWER_LEVEL");
+        return "types " + string.Join(",", types.ToArray()) + " guns " + aid.Guns + " blades " + aid.Blades + "\nnews: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray()) + "\nlogs: " + string.Join(" / ", store.nightLogs.Skip(logs).ToArray());
+    }
+
+    // A melee weapon story only when nothing sold was a gun. Records from
+    // before the split have neither count and keep the gun story.
+    private static bool Melee(AidRecord aid)
+    {
+        return aid != null && aid.Blades > 0 && aid.Guns == 0;
+    }
+
+    private static string WeaponOf(AidRecord aid)
+    {
+        return aid != null && !string.IsNullOrEmpty(aid.WeaponName) ? aid.WeaponName : "weapon";
+    }
+
+    private static void Mistake(AidRecord aid, string who, string sec, string lower)
+    {
+        bool melee = Melee(aid);
+        Outcome(false, melee ? "Shopkeeper attacks customer by mistake" : "Shopkeeper shoots customer by mistake",
+            "A jumpy Lower Levels shopkeeper " + (melee ? "lashed out at" : "shot") + " a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.", 3,
+            who + (melee ? " hurt" : " shot") + " an innocent customer with the " + WeaponOf(aid) + " you sold. Security traced it: reputation down.", sec, -3, lower, -2);
+    }
+
     private static void LoverDied(AidRecord aid)
     {
         MarkDied(aid != null ? aid.PersonId : null, "died");
@@ -1320,8 +1371,11 @@ public static class Aftermath
                 ModRep("FACTION_LOWER_LEVEL", -5);
                 ViolenceHeatHelper.RecordIncident();
                 AddInspectionPressure(5);
-                News.Add("Lover's quarrel ends in gunfire", "A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier.", 4);
-                Notice.Log(lover + " used the weapon you sold. Two people are dead, and Security traced the gun to you: Security and Lower Levels reputation down, inspections sooner for 5 days.", Notice.Bad);
+                bool melee = Melee(pending.Aid);
+                News.Add(melee ? "Lover's quarrel ends in bloodshed" : "Lover's quarrel ends in gunfire",
+                    melee ? "A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier."
+                          : "A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier.", 4);
+                Notice.Log(lover + " used the " + WeaponOf(pending.Aid) + " you sold. Two people are dead, and Security traced " + (melee ? "it" : "the gun") + " to you: Security and Lower Levels reputation down, inspections sooner for 5 days.", Notice.Bad);
                 LoverDied(pending.Aid);
                 break;
 
