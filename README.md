@@ -384,7 +384,7 @@ The 10 revived intel reports, the mentor notes and the to-do list use the game's
 
 ### Safety and compatibility
 - **The game keeps running if the mod fails.** Every patch is wrapped, so an error only switches off that one feature.
-- **Existing saves work.** Mod state is stored inside your save slot through the game's own mod data.
+- **Existing saves work, with or without the mod.** Mod state is stored inside your save slot through the game's own mod data. A save that never had the mod loads fine and starts with nobody remembered. You can also remove the mod: the game plays and saves normally and keeps the mod's data in the save, so turning it back on picks up where you left off. (Tested both ways.)
 - **No doubled effects.** Patches are applied once only, so daily rolls and reports aren't doubled. Each random source has its own seed, so customers drawn together don't get the same names and lines.
 
 ## Install
