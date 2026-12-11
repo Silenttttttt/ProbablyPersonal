@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4
+- **Works on the game's open beta.** The beta (VERSION 101) refuses mods that declare the old "dynamic-code" capability, and this mod declared it without needing it: it never generates code at runtime. The declaration is gone, so the mod loads on both the beta and the current release. No gameplay changes.
+
 ## 1.0.3
 - **The tab is balanced.** Before, regulars could run up to 400₵ and nearly always paid in full, so you could sell almost anything on credit. Now:
   - **Credit limits.** Each person can owe you 40₵ plus 12₵ per good trade (40–220₵). Well-off people get more, broke people and the Black Market less, and nobody goes over 250₵. If a shortfall is over the limit, the tablet says so and there's no tab button.

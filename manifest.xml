@@ -2,7 +2,7 @@
   <ID>local.silent.moreconsequences</ID>
   <Name>Probably Personal</Name>
   <Author>Silent</Author>
-  <ModVersion>1.0.3</ModVersion>
+  <ModVersion>1.0.4</ModVersion>
   <Description>Every customer is a person now. Faces keep their name, job, personality and memory of you: trust built over trades, grudges from bad deals, family and friends who react when you help, cheat, report or shoot someone. Pleas for help have outcomes days later, broken promises cost you, counterfeit sellers come back to pay up or deny it, regulars can buy on their tab, augs take over people you know, and the morning paper and corridor gossip remember it all. Also adds world events, deeper Wanted characters, extra portraits and revived cut content. Every patch fails safe.</Description>
   <GameVersions>
     <Version>0.46D</Version>
@@ -13,6 +13,5 @@
     <Assembly>MoreConsequencesMod.dll</Assembly>
   </Assemblies>
   <Capabilities>
-    <Capability>dynamic-code</Capability>
   </Capabilities>
 </Mod>
