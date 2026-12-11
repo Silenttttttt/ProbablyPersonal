@@ -545,7 +545,10 @@ public static class People
         string id = c.identifier.ToLowerInvariant();
         foreach (string token in KeyTokens)
         {
-            if (id.Contains(token))
+            // The Inventor's storyline ids all start with "inventor"; the
+            // ordinary "Lower Level Inventor" walk-in (lowerInventor) is
+            // somebody else and gets a name of their own.
+            if (token == "inventor" ? id.StartsWith(token, StringComparison.Ordinal) : id.Contains(token))
             {
                 return token;
             }

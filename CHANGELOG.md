@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.14
+- **Lower Level Inventors get their own names.** The ordinary Lower Level Inventor who comes for modules was mistaken for the Inventor from the storyline, so every one of them showed up as "Lower Level Inventor" and shared one record. They're now ordinary people with a name, a face and their own history with you; the Inventor's storyline keeps its single record.
+
 ## 1.0.13
 - **Customers talk about the news like people.** They used to read headlines out word for word ("My whole block is arguing about \"Fugitive turned in at shop counter\"."). Every story the mod puts in the paper, and every station-wide event, now has its own lines in plain speech, and since most of those stories happened at your counter, customers talk to you knowing that: "Someone handed a fugitive to Security at a counter around here. People are asking whose counter." / "Martial law. I got stopped three times on the way here."
 
