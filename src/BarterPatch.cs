@@ -264,6 +264,28 @@ public static class Barter
         at.nextDialogue = line;
     }
 
+    // A seller who asks for something came able to pay for the pieces their
+    // deal counts, even when their budget says otherwise (early on it covers
+    // one or two). Past the deal's cap, the budget is the budget again.
+    private static readonly System.Reflection.FieldInfo Budget = HarmonyLib.AccessTools.Field(typeof(StoreClient), "clientBudget");
+
+    public static bool CoverWish(StoreClient c, GameItem item)
+    {
+        Terms t;
+        if (c == null || item == null || !Deal.TryGetValue(c, out t) || !Sells(c) || !Matches(c, item) || c.wholesaleDiscount <= t.Start - t.Cap)
+        {
+            return false;
+        }
+
+        int cost = (int)Math.Ceiling((double)item.GetNegociatedValue());
+        if (Budget != null && (int)Budget.GetValue(c) < cost)
+        {
+            Budget.SetValue(c, cost);
+        }
+
+        return true;
+    }
+
     public static void OnTrade(StoreClient c, bool playerSold, GameItem item)
     {
         if (c == null || !playerSold || !Sells(c) || !Matches(c, item))
@@ -293,5 +315,21 @@ public static class BarterTradePatch
     public static void Postfix(StoreClient storeClient, bool isPlayerSold, GameItem gameItem)
     {
         ModSafety.Try("BarterTradePatch.Postfix", () => Barter.OnTrade(storeClient, isPlayerSold, gameItem));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClient), "HasBudgetLeftToBuy")]
+public static class BarterWishBudgetPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
+    {
+        if (!__result)
+        {
+            bool covered = false;
+            ModSafety.Try("BarterWishBudgetPatch", () => covered = Barter.CoverWish(__instance, gameItem));
+            __result = covered;
+        }
     }
 }

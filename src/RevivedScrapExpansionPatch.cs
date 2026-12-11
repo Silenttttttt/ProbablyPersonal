@@ -308,9 +308,8 @@ public static class RevivedScrapExpansionHelper
     //   steel_sheet     "Steel Sheet", 8cr/unit, real stackable
     //                   CONSTRUCTION_MATERIAL_TAG item, real crafting-material
     //                   id (see the class comment's crafting-graph finding)
-    //   ammo_box        "Ammo Box (Unpackaged)", 1cr - confirmed referenced by
-    //                   other live code (a real tag-toggle path that converts
-    //                   a "packaged"/"unpackaged" ammo box), not invented here
+    //   (the ammo box is gone: the Junker update made it a real crafting item,
+    //   handed out by the game's own box dispenser)
     private static void RegisterCraftingAndMaterialItems(List<LootEntry> entries)
     {
         string[] ids =
@@ -321,7 +320,6 @@ public static class RevivedScrapExpansionHelper
             "trash_pile",
             "wrench_orange",
             "steel_sheet",
-            "ammo_box",
         };
 
         AddAll(ids, CommonWeight, entries);

@@ -57,6 +57,8 @@ public sealed class Person
     public int TabMisses;       // times they came back without paying
     public int Favoured;        // bargains in their favour (discounts, paid more)
     public int Squeezed;        // markups they swallowed, discounts squeezed out of them
+    public int FirstDay = -1;   // day they first walked in (tracked since 1.0.26)
+    public int LastDay = -1;    // day they last walked in
 }
 
 public sealed class FateEvent
@@ -609,12 +611,17 @@ public static class People
 
     public static string KeyToken(StoreClient c)
     {
-        if (c == null || string.IsNullOrEmpty(c.identifier))
+        return c == null ? null : TokenOf(c.identifier);
+    }
+
+    private static string TokenOf(string identifier)
+    {
+        if (string.IsNullOrEmpty(identifier))
         {
             return null;
         }
 
-        string id = c.identifier.ToLowerInvariant();
+        string id = identifier.ToLowerInvariant();
         foreach (string token in KeyTokens)
         {
             // The Inventor's storyline ids all start with "inventor"; the
@@ -707,7 +714,17 @@ public static class People
 
         p.Name = name;
         p.Role = c.displayName;
+        if (!string.IsNullOrEmpty(c.spriteName))
+        {
+            p.Sprite = c.spriteName;
+        }
+
         p.Visits++;
+        p.LastDay = Today();
+        if (p.FirstDay < 0)
+        {
+            p.FirstDay = p.LastDay;
+        }
         PersonTag tag;
         if (!ByClient.TryGetValue(c, out tag))
         {
@@ -783,6 +800,14 @@ public static class People
             return true;
         }
 
+        // The clerk is set up when her client is built, but not every
+        // Appraiser Board visit goes through that.
+        PersonTag dressed;
+        if (Clerk.IsClerk(c) && !ByClient.TryGetValue(c, out dressed))
+        {
+            Clerk.Dress(c);
+        }
+
         PersonTag existing;
         if (ByClient.TryGetValue(c, out existing))
         {
@@ -800,15 +825,18 @@ public static class People
             // their name. Others in their story (Eleanor's Uncle, a bail
             // officer, a letter carrier) are people of their own.
             string token = KeyToken(c);
+            // A wanted character can walk in disguised ("Lower Level
+            // Citizen"): the game keeps who they really are in realName.
+            string shown = c.isWanted && IsCharacterName(c.realName) ? c.realName : c.displayName;
             Person tokenRecord;
-            bool isThem = token != null && (IsCharacterName(c.displayName)
-                || (State.All.TryGetValue("u:" + token, out tokenRecord) && tokenRecord.Name == c.displayName));
+            bool isThem = token != null && (IsCharacterName(shown)
+                || (State.All.TryGetValue("u:" + token, out tokenRecord) && tokenRecord.Name == shown));
             string id = "u:" + (isThem ? token : c.identifier);
             // One character can arrive as several client types (the Landlord
             // collects rent and also sells wholesale): keep a single record.
-            if (!State.All.TryGetValue(id, out person) && !string.IsNullOrEmpty(c.displayName))
+            if (!State.All.TryGetValue(id, out person) && !string.IsNullOrEmpty(shown) && IsCharacterName(shown))
             {
-                person = State.All.Values.FirstOrDefault(q => q.Unique && q.Name == c.displayName);
+                person = State.All.Values.FirstOrDefault(q => q.Unique && q.Name == shown);
             }
 
             if (person == null)
@@ -817,7 +845,7 @@ public static class People
                 {
                     Id = id,
                     Archetype = c.identifier,
-                    Name = c.displayName,
+                    Name = shown,
                     Role = c.displayName,
                     Faction = FactionOf(c),
                     Unique = true,
@@ -827,10 +855,21 @@ public static class People
                 State.All[id] = person;
             }
 
-            // Their portrait as they look today (Eleanor changes clothes).
-            if (!string.IsNullOrEmpty(c.spriteName))
+            // Their portrait as they look today (Eleanor changes clothes). A
+            // few characters name a portrait the game doesn't have (Billy), so
+            // the game drew a random face for them each visit: they keep one
+            // face of their own instead.
+            if (!string.IsNullOrEmpty(c.spriteName) && Faces.Exists(c.spriteName))
             {
                 person.Sprite = c.spriteName;
+            }
+            else if (!string.IsNullOrEmpty(c.spriteName))
+            {
+                GiveOwnFace(person, c.spriteName);
+                if (!string.IsNullOrEmpty(person.Sprite))
+                {
+                    c.spriteName = person.Sprite;
+                }
             }
 
             // Vanilla owns the capture state of wanted characters.
@@ -916,6 +955,11 @@ public static class People
         }
 
         person.Visits++;
+        person.LastDay = Today();
+        if (person.FirstDay < 0)
+        {
+            person.FirstDay = person.LastDay;
+        }
         ApplyMemory(c, person);
         Person speaker = person;
         ModSafety.Try("Street.OnArrive", () => Street.OnArrive(c, speaker));
@@ -986,6 +1030,13 @@ public static class People
     private static readonly string[] MaleFaces = { "maleLower", "maleUpper", "maleScav", "maleBM", "maleFarmer", "maleEng", "maleSci", "maleMed", "maleChef", "maleMerc", "maleRev" };
     private static readonly string[] FemaleFaces = { "femaleLower", "femaleUpper", "femaleScav", "scavFemale", "femaleBM", "femaleFarmer", "femaleEng", "femaleSci", "femaleMed", "femaleChef", "femaleMerc", "femaleRev" };
 
+    // 1 for a woman's first name, -1 for a man's, 0 when it doesn't say.
+    private static int NameGender(string name)
+    {
+        string first = name != null && name.IndexOf(' ') > 0 ? name.Substring(0, name.IndexOf(' ')) : name;
+        return first == null ? 0 : Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
+    }
+
     private static string FreeFace(string sprite, HashSet<string> taken, string name = null)
     {
         string prefix = PoolOf(sprite);
@@ -996,16 +1047,23 @@ public static class People
 
         List<string> pools = new List<string> { prefix };
         int gender = Gender(sprite, null);
-        string first = name != null && name.IndexOf(' ') > 0 ? name.Substring(0, name.IndexOf(' ')) : name;
-        if (gender == 0 && first != null)
+        int named = NameGender(name);
+        // Someone who already has a name keeps a face that fits it.
+        if (named != 0 && gender != 0 && named != gender)
         {
-            gender = Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
+            pools.Clear();
+        }
+
+        if (named != 0)
+        {
+            gender = named;
         }
 
         pools.AddRange(gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]);
         foreach (string pool in pools.Distinct())
         {
-            List<string> free = (SpriteDict.GetPool(pool) ?? new List<string>()).Where(f => !string.IsNullOrEmpty(f) && !taken.Contains(HeadOf(f))).ToList();
+            // GetPool names "<pool>1" even for a pool with no faces at all.
+            List<string> free = (SpriteDict.GetPool(pool) ?? new List<string>()).Where(f => !string.IsNullOrEmpty(f) && Faces.Exists(f) && !taken.Contains(HeadOf(f))).ToList();
             if (free.Count > 0)
             {
                 return free[Rng.Next(free.Count)];
@@ -1018,60 +1076,70 @@ public static class People
     // Different keys, same head: the game's augmented and merc portraits
     // reuse a plain one's head, it stores some heads again with only the hair
     // or skin recoloured, and this mod's extra faces put existing heads on
-    // other bodies. Measured on the art (head outline above the neck); each
-    // group counts as one face.
+    // other bodies. Measured on the faces as the game draws them (head
+    // outline and shading, allowing for a head moved onto another body);
+    // each group counts as one face.
     private static readonly string[][] HeadTwins =
     {
         new[] { "augBMFemale1", "femaleBM2", "femaleMerc2" },
         new[] { "augBMFemale2", "femaleBM3", "femaleBM6" },
         new[] { "augBMFemale3", "femaleBM4" },
         new[] { "augBMMale1", "maleBM2" },
-        new[] { "augBMMale3", "maleBM4", "maleBM7", "maleBM9", "maleMerc1" },
+        new[] { "augBMMale3", "maleBM4", "maleBM9", "maleMerc1" },
         new[] { "augLLFemale1", "femaleLower1" },
-        new[] { "augLLFemale2", "femaleLower19", "femaleLower2" },
-        new[] { "augLLFemale3", "femaleLower3" },
-        new[] { "augLLMale1", "maleLower1" },
+        new[] { "augLLFemale2", "femaleEng4", "femaleLower19", "femaleLower2" },
+        new[] { "augLLFemale3", "femaleLower3", "femaleMed3" },
+        new[] { "augLLMale1", "maleLower1", "maleSci3" },
         new[] { "augLLMale2", "maleLower2" },
-        new[] { "augULFemale1", "femaleUpper1", "femaleUpper14" },
-        new[] { "augULFemale3", "femaleMed5", "femaleUpper20", "femaleUpper4" },
+        new[] { "augULFemale1", "femaleMed4", "femaleUpper1", "femaleUpper14" },
+        new[] { "augULFemale3", "femaleUpper4" },
         new[] { "augULMale1", "maleMed7", "maleUpper1", "maleUpper10" },
         new[] { "augULMale2", "maleUpper3" },
         new[] { "augULMale3", "maleUpper6" },
+        new[] { "femaleEng3", "femaleLower18", "femaleLower5" },
+        new[] { "femaleEng5", "femaleLower8" },
+        new[] { "femaleEng6", "femaleScav13", "femaleScav17" },
+        new[] { "femaleEng7", "femaleScav10", "femaleScav19" },
+        new[] { "femaleEng8", "femaleUpper26" },
         new[] { "femaleFarmer1", "femaleFarmer3" },
         new[] { "femaleLower10", "femaleLower15" },
         new[] { "femaleLower11", "femaleLower20" },
+        new[] { "femaleLower13", "femaleSci3" },
         new[] { "femaleLower14", "femaleLower16" },
-        new[] { "femaleLower17", "femaleLower6" },
-        new[] { "femaleLower18", "femaleLower5" },
+        new[] { "femaleLower17", "femaleLower6", "femaleSci6" },
         new[] { "femaleLower21", "femaleLower9" },
+        new[] { "femaleLower4", "femaleSci5" },
+        new[] { "femaleMed5", "femaleUpper20" },
+        new[] { "femaleMed8", "femaleUpper13", "femaleUpper18" },
         new[] { "femaleRev5", "femaleRev9" },
         new[] { "femaleRev6", "femaleRev8" },
-        new[] { "femaleScav1", "femaleScav15", "femaleScav20", "trailer_scav1" },
-        new[] { "femaleScav10", "femaleScav19" },
+        new[] { "femaleScav1", "femaleScav15", "femaleScav2", "femaleScav20", "trailer_scav1" },
         new[] { "femaleScav11", "femaleScav16" },
-        new[] { "femaleScav13", "femaleScav17" },
+        new[] { "femaleScav14", "femaleScav4" },
         new[] { "femaleScav18", "femaleScav3" },
-        new[] { "femaleUpper10", "femaleUpper24" },
-        new[] { "femaleUpper11", "femaleUpper16", "femaleUpper25" },
-        new[] { "femaleUpper12", "femaleUpper17" },
-        new[] { "femaleUpper13", "femaleUpper18" },
-        new[] { "femaleUpper15", "femaleUpper21", "femaleUpper7" },
-        new[] { "femaleUpper19", "femaleUpper3" },
-        new[] { "femaleUpper22", "femaleUpper8" },
-        new[] { "femaleUpper23", "femaleUpper9" },
-        new[] { "femaleUpper26", "femaleUpper5" },
+        new[] { "femaleScav6", "femaleScav7" },
+        new[] { "femaleSci10", "femaleUpper10", "femaleUpper24" },
+        new[] { "femaleSci7", "femaleUpper11", "femaleUpper25" },
+        new[] { "femaleSci8", "femaleUpper12", "femaleUpper17" },
+        new[] { "femaleSci9", "femaleUpper15", "femaleUpper21", "femaleUpper7" },
         new[] { "maleBM5", "maleBM8" },
+        new[] { "maleEng7", "maleLower5" },
+        new[] { "maleEng8", "maleLower10" },
         new[] { "maleFarmer2", "maleFarmer5" },
         new[] { "maleFarmer3", "maleFarmer6" },
-        new[] { "maleLower12", "maleLower9" },
-        new[] { "maleLower13", "maleLower7" },
-        new[] { "maleLower14", "maleLower8" },
+        new[] { "maleLower11", "maleSci7" },
+        new[] { "maleLower12", "maleLower9", "maleSci5" },
+        new[] { "maleLower13", "maleLower7", "maleSci4" },
+        new[] { "maleLower14", "maleLower8", "maleMed6" },
+        new[] { "maleLower3", "maleSci8" },
+        new[] { "maleMed4", "maleUpper13", "maleUpper16", "maleUpper8" },
+        new[] { "maleMed5", "maleUpper9" },
+        new[] { "maleMed8", "maleUpper14", "maleUpper4" },
         new[] { "maleScav1", "miner1" },
         new[] { "maleScav2", "miner2" },
-        new[] { "maleUpper11", "maleUpper15", "maleUpper5" },
-        new[] { "maleUpper12", "maleUpper7" },
-        new[] { "maleUpper13", "maleUpper16", "maleUpper8" },
-        new[] { "maleUpper14", "maleUpper4" }
+        new[] { "maleSci10", "maleUpper11", "maleUpper15", "maleUpper5" },
+        new[] { "maleSci6", "maleUpper12", "maleUpper7" },
+        new[] { "maleSci9", "maleUpper2" }
     };
 
     private static Dictionary<string, string> _headOf;
@@ -1094,9 +1162,186 @@ public static class People
         return sprite != null && _headOf.TryGetValue(sprite, out head) ? head : sprite;
     }
 
-    private static HashSet<string> TakenFaces()
+    private static HashSet<string> TakenFaces(bool livingOnly = false)
     {
-        return new HashSet<string>(State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).Select(q => HeadOf(q.Sprite)));
+        return new HashSet<string>(State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite) && (!livingOnly || q.Fate != Dead)).Select(q => HeadOf(q.Sprite)));
+    }
+
+    // Nobody's face first; failing that, the face of someone dead (they never
+    // walk in again) before sharing one with the living.
+    private static string FreeOrDeadFace(string sprite, HashSet<string> taken, string name, HashSet<string> living = null)
+    {
+        return FreeFace(sprite, taken, name) ?? FreeFace(sprite, living ?? TakenFaces(true), name);
+    }
+
+    // Older saves filed a disguised wanted character under the disguise
+    // ("Lower Level Citizen"), apart from their real record. Only wanted
+    // posters walk in disguised; fold those into the character (or name them,
+    // if that's the only record).
+    // The game's wanted posters and who is behind each.
+    private static readonly string[] PosterNameKeys =
+    {
+        null, "name_james_bailey", "name_the_butcher", "name_arthur_lafleur", "name_odin", "name_lou",
+        "name_li_bei_wen", "name_juan", "name_john_smith", "name_leroy"
+    };
+
+    private static string RealNameKey(string archetype)
+    {
+        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(archetype ?? "", @"^wanted(\d)");
+        return m.Success ? PosterNameKeys[int.Parse(m.Groups[1].Value)] : null;
+    }
+
+    public static string DisguisedDebug()
+    {
+        return string.Join("; ", State.All.Values.Where(q => q.Unique && q.Id != null && q.Id.StartsWith("u:") && !IsCharacterName(q.Name) && RealNameKey(q.Archetype) != null)
+            .Select(q => q.Id + "=" + q.Name + "->" + RealNameKey(q.Archetype)).ToArray());
+    }
+
+    private static void FixDisguisedCharacters()
+    {
+        foreach (Person p in State.All.Values.Where(q => q.Unique && q.Id != null && q.Id.StartsWith("u:") && !IsCharacterName(q.Name)).ToList())
+        {
+            string key = RealNameKey(p.Archetype);
+            string real = key == null ? null : LocHelper.GetLocalizedClientName(key);
+            if (string.IsNullOrEmpty(real) || real == key)
+            {
+                continue;
+            }
+
+            Person them = State.All.Values.FirstOrDefault(q => q != p && q.Unique && q.Name == real);
+            if (them == null)
+            {
+                p.Name = real;
+                continue;
+            }
+
+            Merge(p, them);
+        }
+    }
+
+    // Folds a duplicate record into the real one: visits, standing, ties and
+    // what you know of them.
+    private static void Merge(Person p, Person them)
+    {
+        them.Visits += p.Visits;
+        them.GoodTrades += p.GoodTrades;
+        them.Shot += p.Shot;
+        them.Grudge |= p.Grudge;
+        if (string.IsNullOrEmpty(them.Sprite))
+        {
+            them.Sprite = p.Sprite;
+        }
+
+        foreach (Link l in p.Links ?? new List<Link>())
+        {
+            if (l.To != them.Id && (them.Links ?? (them.Links = new List<Link>())).All(x => x.To != l.To))
+            {
+                them.Links.Add(l);
+            }
+        }
+
+        foreach (Person q in State.All.Values)
+        {
+            foreach (Link l in q.Links ?? new List<Link>())
+            {
+                if (l.To == p.Id)
+                {
+                    l.To = them.Id;
+                }
+            }
+        }
+
+        foreach (string tie in State.KnownTies.Where(t => t.Split('|').Contains(p.Id)).ToList())
+        {
+            State.KnownTies.Remove(tie);
+            string[] ends = tie.Split('|');
+            string other = ends[0] == p.Id ? ends[1] : ends[0];
+            State.KnownTies.Add(string.CompareOrdinal(other, them.Id) < 0 ? other + "|" + them.Id : them.Id + "|" + other);
+        }
+
+        State.All.Remove(p.Id);
+    }
+
+    // Older saves kept the clerk's Appraiser Board visits as a second person.
+    private static void FixClerkDuplicates()
+    {
+        Person clerk = State.All.Values.Where(q => q.Id != null && q.Id.StartsWith("o:clerk:")).OrderBy(q => q.Id).FirstOrDefault();
+        if (clerk == null)
+        {
+            return;
+        }
+
+        foreach (Person p in State.All.Values.Where(q => q.Id != null && q.Id.StartsWith("u:") && q.Archetype != null
+            && (q.Archetype.StartsWith("appraisalBoard", StringComparison.Ordinal) || q.Archetype == "businessPermitOfficial")).ToList())
+        {
+            Merge(p, clerk);
+        }
+    }
+
+    public static string FaceSupply()
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        foreach (string[] side in new[] { MaleFaces, FemaleFaces })
+        {
+            HashSet<string> heads = new HashSet<string>();
+            foreach (string pool in side)
+            {
+                foreach (string f in SpriteDict.GetPool(pool) ?? new List<string>())
+                {
+                    if (Faces.Exists(f)) heads.Add(HeadOf(f));
+                }
+            }
+
+            int people = State.All.Values.Count(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && heads.Contains(HeadOf(q.Sprite)));
+            int alive = State.All.Values.Count(q => !q.Unique && q.Fate != Dead && !string.IsNullOrEmpty(q.Sprite) && heads.Contains(HeadOf(q.Sprite)));
+            sb.Append(side == MaleFaces ? "male" : "female").Append(": heads ").Append(heads.Count).Append(", people ").Append(people).Append(" (alive ").Append(alive).Append(") | ");
+        }
+
+        return sb.ToString();
+    }
+
+    public static void GiveOwnFace(Person p, string hint)
+    {
+        if (p == null || (!string.IsNullOrEmpty(p.Sprite) && Faces.Exists(p.Sprite)))
+        {
+            return;
+        }
+
+        HashSet<string> taken = TakenFaces();
+        p.Sprite = FreeOrDeadFace(hint ?? "", taken, p.Name) ?? FreeOrDeadFace("maleLower0", taken, p.Name) ?? LeastWorn(hint, p.Name);
+    }
+
+    // Every face is taken: the one the fewest people wear.
+    private static string LeastWorn(string hint, string name)
+    {
+        Dictionary<string, int> worn = new Dictionary<string, int>();
+        foreach (Person q in State.All.Values.Where(x => !string.IsNullOrEmpty(x.Sprite)))
+        {
+            string h = HeadOf(q.Sprite);
+            int n;
+            worn.TryGetValue(h, out n);
+            worn[h] = n + 1;
+        }
+
+        int named = NameGender(name);
+        bool female = named != 0 ? named > 0 : Gender(hint ?? "", null) > 0;
+        string best = null;
+        int fewest = int.MaxValue;
+        foreach (string pool in female ? FemaleFaces : MaleFaces)
+        {
+            foreach (string f in SpriteDict.GetPool(pool) ?? new List<string>())
+            {
+                int n;
+                worn.TryGetValue(HeadOf(f), out n);
+                if (Faces.Exists(f) && n < fewest)
+                {
+                    best = f;
+                    fewest = n;
+                }
+            }
+        }
+
+        return best;
     }
 
     public static void DedupeFaces()
@@ -1108,6 +1353,21 @@ public static class People
 
         _facesChecked = true;
         HashSet<string> taken = TakenFaces();
+        HashSet<string> living = TakenFaces(true);
+        // A few of the game's clients name a portrait that doesn't exist (the
+        // lottery representative's is the words "Trade Board Official"), so
+        // the game drew a random face for them on every visit.
+        foreach (Person p in State.All.Values.Where(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && !Faces.Exists(q.Sprite)).ToList())
+        {
+            string face = FreeOrDeadFace(p.Sprite, taken, p.Name, living);
+            if (face != null)
+            {
+                p.Sprite = face;
+                taken.Add(HeadOf(face));
+                living.Add(HeadOf(face));
+            }
+        }
+
         foreach (IGrouping<string, Person> g in State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).GroupBy(q => HeadOf(q.Sprite)).Where(g => g.Count() > 1).ToList())
         {
             foreach (Person p in g.OrderByDescending(q => q.Unique).ThenByDescending(q => q.Visits).ThenByDescending(q => q.GoodTrades).Skip(1))
@@ -1117,11 +1377,12 @@ public static class People
                     continue;
                 }
 
-                string face = FreeFace(p.Sprite, taken, p.Name);
+                string face = FreeOrDeadFace(p.Sprite, taken, p.Name, living);
                 if (face != null)
                 {
                     p.Sprite = face;
                     taken.Add(HeadOf(face));
+                    living.Add(HeadOf(face));
                 }
             }
         }
@@ -1271,12 +1532,25 @@ public static class People
             return null;
         }
 
-        if (room && Rng.Next(available.Count + 1) == 0)
+        // A new face only while the station has faces nobody wears: past
+        // that, someone you already know who does this job comes instead.
+        if (room && Rng.Next(available.Count + 1) == 0 && (available.Count == 0 || HasFreeFace(c.spriteName)))
         {
             return CreatePerson(c, prefix + ids);
         }
 
         return available[Rng.Next(available.Count)];
+    }
+
+    private static bool HasFreeFace(string sprite)
+    {
+        if (string.IsNullOrEmpty(sprite))
+        {
+            return true;
+        }
+
+        HashSet<string> taken = TakenFaces();
+        return !taken.Contains(HeadOf(sprite)) || FreeFace(sprite, taken) != null;
     }
 
     private static Person CreatePerson(StoreClient c, string id)
@@ -1298,7 +1572,7 @@ public static class People
             Trait = Traits[Rng.Next(Traits.Length)]
         };
         HashSet<string> taken = TakenFaces();
-        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && taken.Contains(HeadOf(sprite)))
+        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && (taken.Contains(HeadOf(sprite)) || !Faces.Exists(sprite)))
         {
             string face = FreeFace(sprite, taken, person.Name);
             if (face != null)
@@ -2011,6 +2285,8 @@ public static class People
         ModSafety.Try("People.FixDuplicateNames", FixDuplicateNames);
         ModSafety.Try("People.MigrateTrust", MigrateTrust);
         ModSafety.Try("Kin.BackfillKnown", Kin.BackfillKnown);
+        ModSafety.Try("People.FixDisguisedCharacters", FixDisguisedCharacters);
+        ModSafety.Try("People.FixClerkDuplicates", FixClerkDuplicates);
         ModSafety.Try("People.RestoreCharacters", RestoreCharacters);
         ModSafety.Try("People.MergeCharacters", MergeCharacters);
         ModSafety.Try("People.MergeReturning", MergeReturning);

@@ -336,6 +336,28 @@ public static class DebugTrade
                 Screen.SetResolution(rw, rh, false);
                 return "resolution " + rw + "x" + rh;
             }
+            case "person":
+            {
+                Person q = People.State.All.Values.FirstOrDefault(x => x.Name != null && x.Name.IndexOf(rest.Trim(), StringComparison.OrdinalIgnoreCase) >= 0);
+                return q == null ? "none" : q.Id + " arch=" + q.Archetype + " sprite=" + q.Sprite + " exists=" + Faces.Exists(q.Sprite ?? "") + " visits=" + q.Visits + " unique=" + q.Unique;
+            }
+            case "nightreport":
+            {
+                // Test saves only: a long night in the report, then open it.
+                List<string> logs = PlayerStore.Instance.nightLogs;
+                foreach (string n in new[] { "Ada Abara (Scavenger)", "Bo Chen (Junker)", "Cy Dorn (Merchant)", "Di Eve (Scav Addict)" })
+                    Notice.Log(n + " is dead. She will not be back.", Notice.Bad);
+                foreach (string n in new[] { "Ed Fox (friend of Ada Abara)", "Flo Gu (works with Bo Chen)", "Gus Ho (looks after Cy Dorn)" })
+                    Notice.Log(n + " knows who killed her. Expect a visit.", Notice.Bad);
+                for (int i = 0; i < 8; i++)
+                    PlayerStore.Instance.AddNightLog("A fairly long test line number " + i + " about the storefront, the power bill and whatever else happened overnight on the station.", "#555555");
+                StartOfDayUIManager.Instance.OpenUI();
+                return "report lines " + logs.Count;
+            }
+            case "facesupply":
+                return People.FaceSupply();
+            case "disguised":
+                return People.DisguisedDebug();
             case "facedupes":
             {
                 var groups = People.State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).GroupBy(q => People.HeadOf(q.Sprite)).Where(g => g.Count() > 1).ToList();

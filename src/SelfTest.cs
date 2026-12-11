@@ -757,6 +757,7 @@ public static class SelfTest
             People.Save(d);
             Aftermath.Save(d);
             int people = People.State.All.Count;
+            HashSet<string> before = new HashSet<string>(People.State.All.Keys);
             People.Load(d);
             Aftermath.Load(d);
             if (People.State.All.Count == people && People.State.TrustVersion >= 2)
@@ -765,7 +766,8 @@ public static class SelfTest
             }
             else
             {
-                Fail("save.roundtrip", "people " + people + " -> " + People.State.All.Count + ", trust format v" + People.State.TrustVersion);
+                before.ExceptWith(People.State.All.Keys);
+                Fail("save.roundtrip", "people " + people + " -> " + People.State.All.Count + ", trust format v" + People.State.TrustVersion + "; lost " + string.Join(", ", before.ToArray()));
             }
         });
     }

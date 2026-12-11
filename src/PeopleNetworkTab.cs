@@ -208,13 +208,13 @@ public static class PeopleNetwork
         _heard = heard;
         _area = area.transform;
         Filters(area.transform);
-        Grid(area.transform, Filtered(met, all), _filter == 0 || _filter == 1 ? heard : new List<Person>(), all);
+        Grid(area.transform, Filtered(met, all), _filter == 0 || _filter == 1 ? heard.Where(Matches).ToList() : new List<Person>(), all);
 
         Panel(area.transform, new Vector2(WebX - 6f, 0f), new Vector2(WebW + 6f, AreaSize.y), 0.05f);
         _web = New("Web", area.transform, new Vector2(WebX, 0f), new Vector2(WebW, AreaSize.y));
 
         GameObject info = Panel(area.transform, new Vector2(InfoX, 0f), new Vector2(InfoW, AreaSize.y), 0.09f);
-        _info = Text(info.transform, "", 15f, Ink, new Vector2(12f, -12f), new Vector2(InfoW - 24f, AreaSize.y - 24f), TextAlignmentOptions.TopLeft);
+        _info = Text(info.transform, "", 14f, Ink, new Vector2(12f, -12f), new Vector2(InfoW - 24f, AreaSize.y - 24f), TextAlignmentOptions.TopLeft);
         _info.overflowMode = TextOverflowModes.Ellipsis;
 
         Focus(focus.Id);
@@ -227,7 +227,20 @@ public static class PeopleNetwork
     private static Transform _area;
     private static readonly List<Image> Chips = new List<Image>();
 
+    private static string _search = "";
+
+    private static bool Matches(Person p)
+    {
+        return _search.Length == 0 || (p.Name != null && p.Name.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0)
+            || (p.Role != null && p.Role.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0);
+    }
+
     private static List<Person> Filtered(List<Person> met, Dictionary<string, Person> all)
+    {
+        return ByFilter(met, all).Where(Matches).ToList();
+    }
+
+    private static List<Person> ByFilter(List<Person> met, Dictionary<string, Person> all)
     {
         switch (_filter)
         {
@@ -255,6 +268,29 @@ public static class PeopleNetwork
         }
 
         PaintChips();
+        Search(parent);
+    }
+
+    // A name (or job) search under the filters.
+    private static void Search(Transform parent)
+    {
+        GameObject box = New("Search", parent, new Vector2(1f, -28f), new Vector2(GridW - 2f, 24f));
+        Image bg = box.AddComponent<Image>();
+        bg.color = new Color(0.2f, 0.15f, 0.1f, 0.15f);
+        GameObject area = New("TextArea", box.transform, new Vector2(8f, 0f), new Vector2(GridW - 18f, 24f));
+        area.AddComponent<RectMask2D>();
+        TextMeshProUGUI hint = Text(area.transform, "Search by name or job...", 13f, Soft, Vector2.zero, new Vector2(GridW - 18f, 24f), TextAlignmentOptions.Left);
+        hint.fontStyle = FontStyles.Italic;
+        TextMeshProUGUI text = Text(area.transform, "", 13f, Ink, Vector2.zero, new Vector2(GridW - 18f, 24f), TextAlignmentOptions.Left);
+        TMP_InputField field = box.AddComponent<TMP_InputField>();
+        field.textViewport = (RectTransform)area.transform;
+        field.textComponent = text;
+        field.placeholder = hint;
+        field.targetGraphic = bg;
+        field.text = _search;
+        field.onValueChanged.AddListener(v => ModSafety.Try("PeopleNetwork.Search", () => { _search = (v ?? "").Trim(); SetFilter(_filter); }));
+        field.onSelect.AddListener(v => { if (StoreUIManager.Instance != null) StoreUIManager.Instance.StartTyping(); });
+        field.onDeselect.AddListener(v => { if (StoreUIManager.Instance != null) StoreUIManager.Instance.StopTyping(); });
     }
 
     private static void PaintChips()
@@ -277,7 +313,7 @@ public static class PeopleNetwork
 
         Frames.Clear();
         Dictionary<string, Person> all = People.State.All;
-        Grid(_area, Filtered(_met, all), f == 0 || f == 1 ? _heard : new List<Person>(), all);
+        Grid(_area, Filtered(_met, all), f == 0 || f == 1 ? _heard.Where(Matches).ToList() : new List<Person>(), all);
         Focus(_focus);
     }
 
@@ -285,37 +321,89 @@ public static class PeopleNetwork
     // which face that character wears.
     private static readonly HashSet<string> Looked = new HashSet<string>();
 
-    // Built outside the game's client list, so asked for by name.
+    // The faces the game's story characters are written with (client type ->
+    // portrait), read from the game's code, plus Eleanor (built elsewhere).
+    private static readonly Dictionary<string, string> StoryFaces = new Dictionary<string, string>
+    {
+        { "billy1", "billy" }, { "billy2", "billy" }, { "billy3", "billy" }, { "cultistTrailer", "cul1" },
+        { "eleanor5", "eleanor_scav" }, { "eleanor9", "eleanor_rev" }, { "eleanorThreat", "maleBM5" }, { "eleanorUncle", "maleBM5" },
+        { "georgio1", "george" }, { "georgio1_1", "george" }, { "georgio2", "george" }, { "georgio3", "george" },
+        { "georgio4", "george" }, { "georgioLoan", "george" }, { "georgioLoanPayback", "george" }, { "georgioSerpicoLetter", "george" },
+        { "georgio_assistance", "george" }, { "georgio_backpack", "george" }, { "georgio_luck_intro", "george" }, { "georgio_luck_sale", "george" },
+        { "georgio_nuclear_waste", "george" }, { "grandpa_cheng_2", "grandpa_cheng" }, { "grandpa_cheng_3", "grandpa_cheng" }, { "grandpa_cheng_ill", "grandpa_cheng" },
+        { "grandpa_cheng_intro", "grandpa_cheng" }, { "gunBuyerTrader", "wanted3" }, { "insuranceIntroduction", "joe" }, { "janitorIntroduction", "sawyer" },
+        { "janitorUEIntroduction", "sawyer" }, { "janitorUEIntroductionFence", "sawyer" }, { "landlord", "landlord" }, { "landlordVending", "landlord" },
+        { "landlord_wholesale", "landlord" }, { "louBombVisit", "wanted5" }, { "louDisguise", "lou_sec" }, { "mentor_bargain", "mentor" },
+        { "mentor_display_case", "mentor" }, { "mentor_display_case_reminder", "mentor" }, { "mentor_outro", "mentor" }, { "mentor_permit", "mentor" },
+        { "mentor_sec_record", "mentor" }, { "mentor_visual_inspection", "mentor" }, { "nellis1", "nellis" }, { "nellis2", "nellis" },
+        { "nellis3", "nellis" }, { "nellis4", "nellis" }, { "officerLunBackOnDuty", "officer_lun" }, { "officerLunInspection", "officer_lun" },
+        { "officerLunShot", "officer_lun" }, { "officerLunSurplus", "officer_lun" }, { "officerLunVisit", "officer_lun" }, { "sawyerButcherOffer", "sawyer" },
+        { "sawyer_grandpa_cheng", "sawyer" }, { "serpico1", "serpico" }, { "serpico3", "serpico" }, { "serpico4", "serpico" },
+        { "serpico6", "serpico" }, { "serpico7", "serpico_scav" }, { "serpicoConclusion", "serpico_scav" }, { "shadyBuyerStory", "sha3" },
+        { "wanted1", "wanted1" }, { "wanted1_return", "wanted1" }, { "wanted2", "wanted2" }, { "wanted2_return", "wanted2" },
+        { "wanted3", "wanted3" }, { "wanted4", "wanted4" }, { "wanted4Normal", "wanted4" }, { "wanted5", "wanted5" },
+        { "wanted5morning", "wanted5" }, { "wanted6", "wanted6" }, { "wanted7", "wanted7" }, { "wanted8", "wanted8" },
+        { "wanted8_return", "wanted8" }, { "wanted8_vandal", "wanted8" }, { "wanted8_weekly", "wanted8" }, { "wanted9", "wanted9" },
+        { "wantedBait", "wanted_bait1" }, { "wanted_intro", "officer_lun" }, { "wanted_intro2", "officer_lun" }, { "wild2", "joe" },
+        { "wildMarketplaceIntro", "joe" }, { "wild_bailout", "joe" }, { "wild_deed_visit", "joe" }, { "wild_grandpa_cheng", "joe" },
+        { "wild_network_reminder", "joe" }, { "wild_upgrade_reminder", "joe" },
+    };
+
     private static readonly Dictionary<string, string> KnownPortraits = new Dictionary<string, string>
     {
-        { "Eleanor", "eleanor1" }, { "Billy", "billy" }
+        { "Eleanor", "eleanor1" }
     };
 
     private static void FindPortrait(Person p)
     {
-        if (!p.Unique || !string.IsNullOrEmpty(p.Sprite) || string.IsNullOrEmpty(p.Archetype) || !Looked.Add(p.Id))
+        if (!string.IsNullOrEmpty(p.Sprite) || string.IsNullOrEmpty(p.Archetype) || !Looked.Add(p.Id))
         {
             return;
         }
 
-        string known;
-        if (p.Name != null && KnownPortraits.TryGetValue(p.Name, out known) && SpriteDict.Instance != null && SpriteDict.Instance.GetSprite(known) != null)
+        // The Trade Board clerk: the first wears the game's "admin" face, each
+        // replacement the face kept for her.
+        int gen;
+        if (p.Id.StartsWith("o:clerk:", StringComparison.Ordinal) && int.TryParse(p.Id.Substring(8), out gen))
         {
-            p.Sprite = known;
+            p.Sprite = gen == 0 ? "admin" : Clerk.State.FaceGen == gen ? Clerk.State.Face : null;
             return;
         }
 
+
+        string token = p.Archetype.Split('_')[0].TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        string story, named;
+        foreach (string guess in new[] { StoryFaces.TryGetValue(p.Archetype, out story) ? story : null, p.Name != null && KnownPortraits.TryGetValue(p.Name, out named) ? named : null, p.Archetype, token })
+        {
+            if (!string.IsNullOrEmpty(guess) && SpriteDict.Instance != null && SpriteDict.Instance.spriteDictionary != null && SpriteDict.Instance.spriteDictionary.ContainsKey(guess))
+            {
+                p.Sprite = guess;
+                return;
+            }
+        }
+
+        // Otherwise the face the game would give that kind of client, or one
+        // like it that nobody else wears.
+        string drawn = null;
         ModSafety.Try("PeopleNetwork.FindPortrait", () =>
         {
             Func<StoreClient> make;
             if (StoreClientListDict.storeClientDict.TryGetValue(p.Archetype, out make))
             {
                 StoreClient c = make();
-                string face = c != null ? c.GetSprite() : null;
-                if (!string.IsNullOrEmpty(face) && SpriteDict.Instance != null && SpriteDict.Instance.GetSprite(face) != null)
-                {
-                    p.Sprite = face;
-                }
+                drawn = c != null ? c.GetSprite() : null;
+            }
+        });
+
+        ModSafety.Try("PeopleNetwork.OwnFace", () =>
+        {
+            if (p.Unique && !string.IsNullOrEmpty(drawn) && Faces.Exists(drawn))
+            {
+                p.Sprite = drawn;
+            }
+            else
+            {
+                People.GiveOwnFace(p, drawn ?? p.Archetype);
             }
         });
     }
@@ -332,7 +420,7 @@ public static class PeopleNetwork
     // Left column: faces in a scrolling grid.
     private static void Grid(Transform parent, List<Person> met, List<Person> heard, Dictionary<string, Person> all)
     {
-        GameObject view = New("View", parent, new Vector2(0f, -32f), new Vector2(GridW, AreaSize.y - 32f));
+        GameObject view = New("View", parent, new Vector2(0f, -58f), new Vector2(GridW, AreaSize.y - 58f));
         view.AddComponent<RectMask2D>();
         Image catcher = view.AddComponent<Image>();
         catcher.color = new Color(0f, 0f, 0f, 0f);
@@ -369,7 +457,8 @@ public static class PeopleNetwork
             fi.raycastTarget = false;
             Frames.Add(new KeyValuePair<string, Image>(p.Id, fi));
             Face(parent, p, all, at + new Vector2((CellW - FaceW) / 2f, 0f), new Vector2(FaceW, FaceH));
-            Text(parent, Name(p), 11f, NameColor(p), at + new Vector2(2f, -FaceH - 2f), new Vector2(CellW - 4f, 30f), TextAlignmentOptions.Top);
+            // Two lines at most: dead and jailed show by colour, not a suffix.
+            Text(parent, string.IsNullOrEmpty(p.Name) ? "?" : p.Name, 11f, NameColor(p), at + new Vector2(2f, -FaceH - 2f), new Vector2(CellW - 4f, 30f), TextAlignmentOptions.Top);
         }
 
         return y - ((people.Count + perRow - 1) / perRow) * CellH;
@@ -381,9 +470,17 @@ public static class PeopleNetwork
         return p.Fate == People.Dead ? name + " (dead)" : p.Fate == People.Jailed ? name + " (jailed)" : name;
     }
 
+    private static readonly Color Held = new Color32(176, 122, 22, 255);
+
     private static Color NameColor(Person p)
     {
-        return p.Grudge ? Bad : Seen(p) ? Ink : Soft;
+        return p.Fate == People.Dead || p.Grudge ? Bad : InHolding(p) ? Held : Seen(p) ? Ink : Soft;
+    }
+
+    // Jailed and not yet due out (their release only happens when they next come by).
+    private static bool InHolding(Person p)
+    {
+        return p.Fate == People.Jailed && (p.ReleaseDay <= 0 || People.Today() < p.ReleaseDay);
     }
 
     // Middle column: the selected person and their ties.
@@ -466,7 +563,14 @@ public static class PeopleNetwork
     {
         GameObject face = New("Face", parent, topLeft, size);
         Image tile = face.AddComponent<Image>();
-        Sprite s = Seen(p) && !string.IsNullOrEmpty(p.Sprite) && SpriteDict.Instance != null ? SpriteDict.Instance.GetSprite(p.Sprite) : null;
+        // Looked up directly: the game's GetSprite hands back a random face for
+        // a key it doesn't have, which would change on every redraw.
+        Sprite s = null;
+        if (Seen(p) && !string.IsNullOrEmpty(p.Sprite) && SpriteDict.Instance != null && SpriteDict.Instance.spriteDictionary != null)
+        {
+            SpriteDict.Instance.spriteDictionary.TryGetValue(p.Sprite, out s);
+        }
+
         if (s != null && s.texture != null)
         {
             tile.color = new Color32(206, 188, 146, 255);
@@ -488,6 +592,43 @@ public static class PeopleNetwork
         {
             tile.color = Unknown;
             Text(face.transform, "?", size.y * 0.6f, new Color32(226, 214, 180, 255), Vector2.zero, size, TextAlignmentOptions.Center);
+        }
+
+        // Dead: a red cross over the face.
+        if (p.Fate == People.Dead)
+        {
+            float diag = Mathf.Sqrt(size.x * size.x + size.y * size.y) * 0.8f;
+            float angle = Mathf.Atan2(size.y, size.x) * Mathf.Rad2Deg;
+            foreach (float a in new[] { angle, -angle })
+            {
+                GameObject bar = new GameObject("Cross", typeof(RectTransform));
+                RectTransform rt = (RectTransform)bar.transform;
+                rt.SetParent(face.transform, false);
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.sizeDelta = new Vector2(diag, Mathf.Max(3f, size.y * 0.07f));
+                rt.localRotation = Quaternion.Euler(0f, 0f, a);
+                Image img = bar.AddComponent<Image>();
+                img.color = new Color32(176, 40, 36, 220);
+                img.raycastTarget = false;
+            }
+        }
+
+        // In holding: bars over the face.
+        if (InHolding(p))
+        {
+            int bars = 5;
+            float w = Mathf.Max(2f, size.x * 0.05f);
+            for (int i = 0; i < bars; i++)
+            {
+                float x = size.x * (i + 0.5f) / bars - w / 2f;
+                Image bar = New("Bar", face.transform, new Vector2(x, 0f), new Vector2(w, size.y)).AddComponent<Image>();
+                bar.color = new Color32(48, 46, 52, 230);
+                bar.raycastTarget = false;
+            }
+
+            Image rail = New("Rail", face.transform, new Vector2(0f, -size.y * 0.12f), new Vector2(size.x, w)).AddComponent<Image>();
+            rail.color = new Color32(48, 46, 52, 230);
+            rail.raycastTarget = false;
         }
 
         PeopleHover hover = face.AddComponent<PeopleHover>();
@@ -522,48 +663,140 @@ public static class PeopleNetwork
         }
     }
 
+    private static string Red(string text)
+    {
+        return "<color=" + Hex(Bad) + ">" + text + "</color>";
+    }
+
+    private static string Ago(int day)
+    {
+        int d = People.Today() - day;
+        return "day " + day + (d <= 0 ? " (today)" : d == 1 ? " (yesterday)" : " (" + d + " days ago)");
+    }
+
     private static string Info(Person p, Dictionary<string, Person> all)
     {
         List<string> lines = new List<string>();
         lines.Add("<size=19><b>" + (p.Name ?? "?") + "</b></size>");
+        string who = !p.Unique && !string.IsNullOrEmpty(p.Role) && p.Role != p.Name ? p.Role : null;
+        string side = !string.IsNullOrEmpty(p.Faction) ? People.FactionName(p.Faction) : null;
+        side = side == null || side == "their people" ? null : People.Capital(side.StartsWith("the ") ? side.Substring(4) : side);
+
+        if (who != null || side != null)
+        {
+            lines.Add(who != null && side != null ? who + " · " + side : who ?? side);
+        }
+
         if (!Seen(p))
         {
             lines.Add("<i>Heard of, never met.</i>");
         }
         else
         {
-            if (!p.Unique && !string.IsNullOrEmpty(p.Role) && p.Role != p.Name)
-            {
-                lines.Add(p.Role);
-            }
-
             lines.Add("");
             lines.Add(People.Capital(People.Standing(p)) + ".");
-            lines.Add(p.Visits + (p.Visits == 1 ? " visit" : " visits"));
+            string visits = p.Visits + (p.Visits == 1 ? " visit" : " visits");
+            if (p.GoodTrades > 0)
+            {
+                visits += ", " + p.GoodTrades + " good " + (p.GoodTrades == 1 ? "trade" : "trades");
+            }
+
+            lines.Add(visits + ".");
+            if (p.LastDay >= 0)
+            {
+                lines.Add("Last seen " + Ago(p.LastDay) + (p.FirstDay >= 0 && p.FirstDay != p.LastDay ? ", first on day " + p.FirstDay : "") + ".");
+            }
+
             if (!string.IsNullOrEmpty(p.Trait))
             {
                 string meaning = People.TraitMeaning(p.Trait);
-                lines.Add(People.TraitLabel(p.Trait) + (meaning.Length > 0 ? ": " + meaning : ""));
+                lines.Add(People.TraitLabel(p.Trait) + (meaning.Length > 0 ? ": " + meaning : "") + ".");
             }
+        }
+
+        // Between the two of you.
+        List<string> you = new List<string>();
+        if (p.Favoured > 0 || p.Squeezed > 0)
+        {
+            List<string> deals = new List<string>();
+            if (p.Favoured > 0) deals.Add("gave them " + p.Favoured + (p.Favoured == 1 ? " good deal" : " good deals"));
+            if (p.Squeezed > 0) deals.Add("squeezed them " + p.Squeezed + (p.Squeezed == 1 ? " time" : " times"));
+            you.Add(People.Capital("you " + string.Join(", ", deals.ToArray())) + ".");
+        }
+
+        if (p.Shot > 0)
+        {
+            you.Add(Red("You shot them" + (p.Shot > 1 ? " " + p.Shot + " times" : "") + "."));
+        }
+
+        if (p.FakeCount > 0)
+        {
+            you.Add(Red("Sold you " + (p.FakeCount == 1 ? "a fake" : p.FakeCount + " fakes") + (string.IsNullOrEmpty(p.FakeWhat) ? "" : " (" + p.FakeWhat + ")") + "."));
+        }
+
+        if (p.FakeDenied)
+        {
+            you.Add(Red("Denied it to your face: reportable as fraud."));
+        }
+
+        if (p.FakeDebt > 0)
+        {
+            you.Add("Owes you " + p.FakeDebt + "₵ for the fake" + (p.FakeDueDay >= 0 ? ", due day " + p.FakeDueDay : "") + (p.FakeMisses > 0 ? ", paid short " + p.FakeMisses + "×" : "") + ".");
+        }
+
+        if (p.TabDebt > 0)
+        {
+            you.Add("Owes you " + p.TabDebt + "₵ on tab" + (p.TabDueDay >= 0 ? ", due day " + p.TabDueDay : "") + (p.TabMisses > 0 ? ", came back without it " + p.TabMisses + "×" : "") + ".");
         }
 
         if (p.Grudge)
         {
-            lines.Add("<color=" + Hex(Bad) + ">Holds a grudge against you.</color>");
+            you.Add(Red("Holds a grudge against you."));
+        }
+
+        if (!string.IsNullOrEmpty(p.BloodFor) && !p.Settled)
+        {
+            you.Add(Red("Blames you for " + p.BloodFor + "'s death."));
+        }
+
+        if (!string.IsNullOrEmpty(p.FavorFor))
+        {
+            you.Add("Glad " + p.FavorFor + " is gone.");
+        }
+
+        // Nobody can tell from across the counter: only a body shows it.
+        if (p.AugDay >= 0 && p.Fate == People.Dead)
+        {
+            you.Add(Red("Had been taken over by an aug (day " + p.AugDay + ")."));
         }
 
         if (p.Fate == People.Dead)
         {
-            lines.Add("<color=" + Hex(Bad) + ">Dead.</color>");
+            you.Add(Red("Dead" + (p.FateDay > 0 ? " since day " + p.FateDay : "") + "."));
         }
         else if (p.Fate == People.Jailed)
         {
-            lines.Add("<color=" + Hex(Bad) + ">In jail.</color>");
+            you.Add(InHolding(p)
+                ? Red("In holding" + (p.ReleaseDay > 0 ? " until day " + p.ReleaseDay : "") + ".")
+                : "Out of holding since day " + p.ReleaseDay + ".");
         }
 
-        if (p.FakeDebt > 0 || p.TabDebt > 0)
+        if (you.Count > 0)
         {
-            lines.Add("Owes you " + (p.FakeDebt + p.TabDebt) + "₵.");
+            lines.Add("");
+            lines.AddRange(you);
+        }
+
+        // What happened to them, from the station's records.
+        List<FateEvent> past = People.State.Ledger.Where(e => e != null && e.Name == p.Name).OrderByDescending(e => e.Day).Take(3).ToList();
+        if (past.Count > 0)
+        {
+            lines.Add("");
+            lines.Add("<b>History</b>");
+            foreach (FateEvent e in past)
+            {
+                lines.Add("Day " + e.Day + ": " + e.Kind);
+            }
         }
 
         List<KeyValuePair<Person, string>> ties = Ties(p, all);
