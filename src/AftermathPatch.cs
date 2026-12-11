@@ -416,6 +416,31 @@ public static class Aftermath
         return c.identifier == "sickChildCaretaker" || c.identifier == "spacerMedical" || c.identifier == "medical_shortage_client";
     }
 
+    private static readonly string[] TrueNameSuffixes = { "mech_suffix_counterfeit", "mech_suffix_expired", "mech_suffix_unusable" };
+
+    private static bool Labelled(GameItem item)
+    {
+        if (string.IsNullOrEmpty(item.name))
+        {
+            return false;
+        }
+
+        foreach (string key in TrueNameSuffixes)
+        {
+            string k = key;
+            if (ModSafety.TryGet("Aftermath.Labelled", () =>
+            {
+                string t = LocHelper.GetLocalizedMechanic(k);
+                return !string.IsNullOrEmpty(t) && item.name.Contains(t);
+            }, false))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     // Expired or fake goods do not just vanish into the customer's bag.
     private static void CheckBadGoods(StoreClient c, GameItem item)
     {
@@ -442,6 +467,13 @@ public static class Aftermath
                     return;
                 }
             }
+        }
+
+        // Sold under its true name ("Immunivax Injector (Counterfeit)"): they
+        // knew what they were buying, so it is on them, not you.
+        if (Labelled(item))
+        {
+            return;
         }
 
         Person p = People.Of(c);
