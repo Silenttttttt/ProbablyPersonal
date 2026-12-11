@@ -7,14 +7,18 @@ using System.Linq;
 // to the budget warning; the rest is simply lost (the mod counts that as
 // generosity and the corridor notices).
 //
-// Now regulars (been in before, alive, not a story character) get a third
+// Now regulars (traded well with you before, alive, not a story character) get a third
 // answer: "On their tab". They take the goods, owe you the rest and come back
 // within a few days to settle. How that goes depends on who they are: loyal
-// people pay and add a little, broke ones may need more time, and someone who
-// keeps not paying eventually skips out and their standing with you sinks.
+// people usually pay, broke ones often can't, and someone who keeps not paying
+// eventually skips out and their standing with you sinks.
+//
+// Credit is a real risk, not free money: each person has a credit limit that
+// grows slowly with trust, they can only run one tab at a time, and even a
+// good regular fails to pay now and then.
 public static class Tab
 {
-    public const int MaxTab = 400;
+    public const int MaxTab = 250;
     private static readonly Random Rng = ModRandom.New();
 
     // Set while the tab sale goes through, so the sale isn't also counted as generosity.
@@ -36,10 +40,21 @@ public static class Tab
     {
         p = People.Of(c);
         return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0 && !c.isAug
-            && (p.Visits >= 2 || p.GoodTrades >= 1) && !p.Grudge && p.FakeDebt <= 0
-            && p.TabDebt < MaxTab && p.TabMisses < 2
+            && p.GoodTrades >= 1 && !p.Grudge && p.FakeDebt <= 0
+            && p.TabDebt <= 0 && p.TabMisses < 2
             && !string.IsNullOrEmpty(p.Archetype) && !string.IsNullOrEmpty(p.Sprite)
             && StoreClientListDict.storeClientDict.ContainsKey(p.Archetype);
+    }
+
+    // How much this person can owe you: starts small and grows with trust.
+    public static int Limit(Person p)
+    {
+        double l = 40 + 12 * Math.Min(p.GoodTrades, 15);
+        if (p.Trait == "broke") l *= 0.5;
+        else if (p.Trait == "flush") l *= 1.5;
+        else if (p.Trait == "loyal") l *= 1.25;
+        if (p.Faction == "FACTION_BLACK_MARKET") l *= 0.75;
+        return Math.Min(MaxTab, (int)(l / 5) * 5);
     }
 
     // The budget warning is up: offer the tab as a third button.
@@ -62,10 +77,18 @@ public static class Tab
             return;
         }
 
-        LastWhy = "offered: " + LastWhy;
+        int limit = Limit(p);
+        if (shortfall > limit)
+        {
+            LastWhy = "over the limit (" + shortfall + " > " + limit + "): " + LastWhy;
+            frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, "'s credit with you only goes to " + limit + "₵. Too much for a tab.") + "</size>";
+            return;
+        }
 
-        int owed = Math.Min(shortfall, MaxTab - p.TabDebt);
-        frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, " could owe you the " + owed + "₵ instead") + (p.TabDebt > 0 ? " (already owes " + p.TabDebt + "₵)" : "") + ".</size>";
+        LastWhy = "offered (limit " + limit + "): " + LastWhy;
+
+        int owed = shortfall;
+        frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, " could owe you the " + owed + "₵ instead") + " (credit up to " + limit + "₵).</size>";
         TabletUI.ClearChildren(frame.confirmButtonHost);
         const float W = 160f;
         TabletUI.BigButton(frame, frame.confirmButtonHost, 14f, 0f, LocHelper.GetLocalizedMainMenu("yes"), ui.OnConfirmPanelYes, W);
@@ -91,15 +114,27 @@ public static class Tab
             return; // the sale didn't go through
         }
 
-        p.TabDebt += owed;
-        if (p.TabDueDay < 0)
-        {
-            p.TabDueDay = People.Today() + 2 + Rng.Next(3);
-        }
+        p.TabDebt = owed;
+        p.TabDueDay = People.Today() + 2 + Rng.Next(3);
 
         Notice.Post(p.Name + " owes you " + p.TabDebt + "₵ on tab.",
-            p.Name + " took the goods and owes you " + owed + "₵" + (p.TabDebt > owed ? " (" + p.TabDebt + "₵ in all)" : "") + Pron.Fill(p, ". {They} said {they}'d be back in a few days to settle up."),
+            p.Name + " took the goods and owes you " + owed + "₵" + Pron.Fill(p, ". {They} said {they}'d be back in a few days to settle up."),
             Notice.Neutral);
+    }
+
+    // Chance in 100 that they clear the whole tab when they come back.
+    public static int PayChance(Person p)
+    {
+        int chance = 55;
+        if (p.Trait == "loyal") chance = 75;
+        else if (p.Trait == "flush") chance = 70;
+        else if (p.Trait == "broke") chance = 30;
+        if (p.Faction == "FACTION_BLACK_MARKET") chance -= 15;
+        if (p.Shot > 0) chance -= 30;
+        if (p.TabMisses > 0) chance -= 10; // already late once
+        chance += Math.Min(10, p.GoodTrades);
+        chance -= p.TabDebt * 15 / Math.Max(1, MaxTab); // bigger debts are harder to clear
+        return Math.Max(5, Math.Min(85, chance));
     }
 
     public static bool CanReturn(Person p)
@@ -118,18 +153,12 @@ public static class Tab
 
         int today = People.Today();
         p.TabDueDay = -1;
-        int chance = 75;
-        if (p.Trait == "loyal") chance = 95;
-        else if (p.Trait == "flush") chance = 90;
-        else if (p.Trait == "broke") chance = 45;
-        if (p.Faction == "FACTION_BLACK_MARKET") chance -= 15;
-        if (p.Shot > 0) chance -= 30;
-        chance += Math.Min(15, p.GoodTrades * 3);
-
         int debt = p.TabDebt;
+        int chance = PayChance(p);
+
         if (Rng.Next(100) < chance)
         {
-            int extra = p.Trait == "loyal" || p.GoodTrades >= 5 ? Math.Max(2, debt / 10) : 0;
+            int extra = p.Trait == "loyal" && Rng.Next(100) < 30 ? Math.Max(2, debt / 20) : 0;
             PlayerStore.Instance.playerCash += debt + extra;
             p.TabDebt = 0;
             p.TabMisses = 0;
@@ -140,14 +169,15 @@ public static class Tab
             return;
         }
 
-        if (p.Trait == "broke" && debt >= 20 && p.TabMisses == 0)
+        // Many who can't clear it all scrape some together first.
+        if (debt >= 20 && p.TabMisses == 0 && Rng.Next(100) < (p.Trait == "broke" ? 70 : 45))
         {
-            int part = debt / 2;
+            int part = debt * (30 + Rng.Next(41)) / 100;
             PlayerStore.Instance.playerCash += part;
             p.TabDebt -= part;
             p.TabMisses++;
             p.TabDueDay = today + 3 + Rng.Next(3);
-            Notice.Post(p.Name + " paid half the tab.",
+            Notice.Post(p.Name + " paid part of the tab.",
                 p.Name + " counted out " + part + "₵ in small change: \"It's all I've got this week. The rest soon, I swear.\" Still owed: " + p.TabDebt + "₵.",
                 Notice.Neutral);
             return;

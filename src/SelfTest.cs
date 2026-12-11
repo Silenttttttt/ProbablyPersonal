@@ -114,6 +114,26 @@ public static class SelfTest
             }
         });
 
+        Check("tab.balance", () =>
+        {
+            // Credit has to stay a risk: nobody is a sure thing and limits stay small.
+            Person best = new Person { Trait = "loyal", GoodTrades = 30, TabDebt = 50 };
+            Person usual = new Person { GoodTrades = 3, TabDebt = 100 };
+            Person broke = new Person { Trait = "broke", GoodTrades = 3, TabDebt = 60 };
+            Person fresh = new Person { GoodTrades = 1 };
+            int topLimit = Tab.Limit(new Person { Trait = "flush", GoodTrades = 99 });
+            string got = "best " + Tab.PayChance(best) + "%, usual " + Tab.PayChance(usual) + "%, broke " + Tab.PayChance(broke)
+                + "%; limits: new regular " + Tab.Limit(fresh) + ", top " + topLimit;
+            if (Tab.PayChance(best) <= 85 && Tab.PayChance(usual) < 65 && Tab.PayChance(broke) < 40 && Tab.Limit(fresh) <= 60 && topLimit <= Tab.MaxTab)
+            {
+                Pass("tab.balance", got);
+            }
+            else
+            {
+                Fail("tab.balance", got);
+            }
+        });
+
         Check("plea.choices", () =>
         {
             int max = PleaTalk.MaxChoices();

@@ -152,12 +152,13 @@ This is the complete list. Every system, every new character and every kind of n
   Paying earns a little trust back. Someone who denies it, or avoids your shop for 3 days, can be reported for fraud.
 
 ### Credit (tab)
-- **"On their tab".** A regular who has been in at least twice, holds no grudge and owes you nothing gets a third button when they're short on cash. They take the goods and owe you the rest, up to 400₵, due in 2–4 days.
-- **Repayment depends on the person:**
-  - 75% pay by default: 95% if loyal, 90% if well-off, 45% if broke, less for the Black Market or anyone you've shot.
-  - Loyal people and trusted regulars add a 10% tip "for trusting me".
-  - Broke people may pay half and get one extension.
-  - Missing twice, or not showing up for 6 days past due, writes the debt off. They lose trust and get a grudge.
+- **"On their tab".** A regular you've traded well with at least once, who holds no grudge and owes you nothing, gets a third button when they're short on cash. They take the goods and owe you the rest, due in 2–4 days. One tab at a time: they must clear it before buying on credit again.
+- **Credit limits.** Each person can owe you only so much: 40₵ plus 12₵ per good trade (counting up to 15), so 40–220₵. Well-off people get 1.5× that, loyal ones 1.25×, broke ones half and the Black Market ¾. Nobody goes over 250₵. If the shortfall is bigger, the tablet says so and there's no tab button.
+- **Credit is a real risk.** When they come back:
+  - The chance they clear it all is 55% by default, 75% if loyal, 70% if well-off and 30% if broke. It drops 15 for the Black Market and 30 if you've shot them, and drops 10 if they were already late. Big debts are harder to clear (up to −15), and trust adds up to +10. It never goes above 85% or below 5%.
+  - Some who can't pay it all hand over 30–70% first (70% of broke people do, 45% of others). That counts as their one extension.
+  - Otherwise they get one extension. Missing again, or not showing up for 6 days past due, writes the debt off. They lose trust and get a grudge.
+  - Loyal people sometimes add a small tip "for trusting me".
   - A tab dies with its debtor.
 
 ### Augs
@@ -347,7 +348,7 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 - 5 notices for paying, denying, avoiding and recovery: *"Never sold you nothing."*
 - the headline *"Fraud arrest on the Lower Levels"*
 
-**Tabs.** About 10 lines for the offer, payment, the tip, half payment, "What tab?", an extension, never coming back and dying in debt: *"Next week. Things are tight."*
+**Tabs.** About 10 lines for the offer, the credit limit, payment, the tip, part payment, "What tab?", an extension, never coming back and dying in debt: *"Next week. Things are tight."*
 
 **Barter.** 10 ways sellers ask for goods in return (*"Credits are fine. … is better."*), plus the discount notice.
 
