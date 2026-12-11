@@ -22,6 +22,17 @@ public static class PleaTalk
 {
     private static readonly Random Rng = ModRandom.New();
     private static readonly ConditionalWeakTable<Dialogue, object> Done = new ConditionalWeakTable<Dialogue, object>();
+    private const string ColdLabel = "Not my problem.";
+
+    // While they are still waiting for your answer, the trade window stays
+    // shut: you answer them first, then sell or give.
+    public static bool Waiting()
+    {
+        DialogUIManager ui = DialogUIManager.Instance;
+        Dialogue d = ui != null ? ui.GetCurrentDialog() : null;
+        // The game runs its own copy of the dialogue, so look for our answers.
+        return d != null && d.choices != null && d.choices.Exists(ch => ch.Item1 != null && ch.Item1.name == ColdLabel);
+    }
 
     public static void Attach(StoreClient c)
     {
@@ -91,7 +102,7 @@ public static class PleaTalk
                 break;
         }
 
-        AddOption(ask, "cancel", "Not my problem.", Reply(id, "cold"), () => Set(id, "cold"));
+        AddOption(ask, "cancel", ColdLabel, Reply(id, "cold"), () => Set(id, "cold"));
 
         // The dialogue box has a fixed number of choice bubbles; one choice
         // too many throws inside the game. Drop "Tell me more." first.
@@ -418,6 +429,20 @@ public static class PleaTalk
         if (People.State.All.TryGetValue(aid.PersonId, out p))
         {
             p.Grudge = true;
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "IsTradeLocked")]
+public static class PleaTradeLockPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ref bool __result)
+    {
+        if (!__result && ModSafety.TryGet("PleaTradeLock", PleaTalk.Waiting, false))
+        {
+            __result = true;
         }
     }
 }

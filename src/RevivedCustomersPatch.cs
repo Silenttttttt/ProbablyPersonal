@@ -192,11 +192,11 @@ public static class RevivedCustomersHelper
         StoreClientListUnused.CreateBillySecOfficier,
         StoreClientListUnused.CreateRevManifesto,
         StoreClientListUnused.CreateAddictTrailer,
-        StoreClientListUnused.CreateTrailerShadyBuyer,
+        // not CreateTrailerShadyBuyer: he buys organs, which the game hasn't released
         StoreClientListUnused.CreateTrailerCodewordClient,
         StoreClientListUnused.CreateTrailerGunBuyer,
         StoreClientListUnused.CreateTrailerChemist,
-        StoreClientListUnused.CreateTrailerWeaponSeller,
+        // not CreateTrailerWeaponSeller: he lays out antique grenades, which have no art yet
         StoreClientListUnused.CreateTrailerCultist,
         StoreClientListUnused.CreateTrailerGreytide,
     };
@@ -212,11 +212,9 @@ public static class RevivedCustomersHelper
         false, // CreateBillySecOfficier
         false, // CreateRevManifesto
         false, // CreateAddictTrailer
-        true,  // CreateTrailerShadyBuyer
         false, // CreateTrailerCodewordClient
         true,  // CreateTrailerGunBuyer
         false, // CreateTrailerChemist
-        true,  // CreateTrailerWeaponSeller
         true,  // CreateTrailerCultist
         false, // CreateTrailerGreytide
     };
@@ -232,11 +230,9 @@ public static class RevivedCustomersHelper
         true,  // CreateBillySecOfficier (Security Officer)
         false, // CreateRevManifesto
         false, // CreateAddictTrailer
-        false, // CreateTrailerShadyBuyer
         false, // CreateTrailerCodewordClient
         false, // CreateTrailerGunBuyer
         false, // CreateTrailerChemist
-        false, // CreateTrailerWeaponSeller
         false, // CreateTrailerCultist
         false, // CreateTrailerGreytide
     };
@@ -438,5 +434,22 @@ public static class RevivedCustomersBootstrapPatch
 
         _subscribed = true;
         ModHook.OnGenerateCustomerLate += RevivedCustomersHelper.MaybeSpawn;
+    }
+}
+
+// The cut Greytide citizen lays out goods to sell ("How much I can get for
+// these?"), but the game's unfinished code sets him up as a seller and then
+// overwrites that with talk-only, so the trade window has nothing to offer.
+[HarmonyLib.HarmonyPatch(typeof(StoreClientListUnused), "CreateTrailerGreytide")]
+public static class GreytideSellsPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient __result)
+    {
+        if (__result != null && __result.clientIntent == StoreClient.ClientIntent.DIALOGUE)
+        {
+            __result.clientIntent = StoreClient.ClientIntent.SELL;
+        }
     }
 }

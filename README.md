@@ -67,16 +67,14 @@ This is the complete list. Every system, every new character and every kind of n
   - A Lower Levels neighbour who comes by after James Bailey is caught.
   - A hardened Juan after repeated captures.
 - **Tourists from off-station.** Mostly Upper-style travellers and some backpackers in scav gear. They have names, the tourist faction, small talk and memory. They never wear the face of someone who lives here.
-- **13 cut characters brought back as rare visitors:**
+- **11 cut characters brought back as rare visitors:**
   - Billy, over three visits: trading for food, buying, then selling.
   - The Security officer who comes asking about Billy.
   - A Revolutionary handing out a manifesto.
   - An addict.
-  - A shady organ buyer.
   - A stranger who only speaks in a codeword ("???").
   - A militiaman.
   - A Lower Levels chemist.
-  - A Lower Levels weapons dealer.
   - A cultist.
   - A Greytide citizen.
 
@@ -260,19 +258,18 @@ This is the complete list. Every system, every new character and every kind of n
 - **The intel slip lists what the event does.** An informant's slip used to say only "Water Supply Crisis in 3 days, lasts for 3 days". It now also lists the price changes while it lasts (e.g. +50% Water, +40% Water Purification Supply), or what the event is when it doesn't change prices.
 - **The tap isn't a free water mine.** The faucet gives a daily allowance: 6 standard bottles' worth on the gutterflow line, 10 on the rustwater line. Its tooltip shows what's left today (once a water line is connected). Nothing comes out while the treatment plant is broken down or under maintenance.
 
-### Chemistry and appraisal
+### Chemistry
 - **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
 - **Batch quality matters when you sell.** A batch under 45% purity brings inspections up to 2 days sooner for about 6 days. A batch of 90% purity or more sold to a returning customer type counts as an extra good trade.
-- **New appraisal item.** From Senior rank, appraisers can get a "street chem sample" with a random 5–99% purity. Its correct value is that purity applied to the base price.
 
 ### Docking
 - **Docking fix.** Docking at a station during ship travel now counts as being in a raid, so combat turns can no longer be skipped. A message explains it the first time.
 
 ### Cut content brought back
-- **The 13 cut characters** (listed under New characters) show up as a rare extra visitor: 4% a day from day 5, at least 5 days apart.
+- **The 11 cut characters** (listed under New characters) show up as a rare extra visitor: 4% a day from day 5, at least 5 days apart.
   - Criminal ones come more when Security is lax or after shootings, Security-linked ones during crackdowns.
   - Some keep patterns: Billy comes 2–3 days running then vanishes for weeks, some come on fixed weekdays, and others come more after good trades or less after a shooting.
-- **Cut items** turn up in dumping-ground scrap pulls: the cut mentor notes (rent, marketplace requests), a passenger cabin, spare organs and a few other cut goods. About 80 are wired in, but only the ones with finished art in your game version are used (13 in 1.0.1.5); spaceship parts, gun receivers, the two cut guns, the intel reports and the cut medical pouches have no art yet, so they stay out instead of showing up as blank placeholders.
+- **Cut items** turn up in dumping-ground scrap pulls: the cut mentor notes (rent, marketplace requests), a passenger cabin and a few other cut goods. About 80 are wired in, but only the ones with finished art in your game version are used (9 in 1.0.1.5; organs are left out until the game releases them); spaceship parts, gun receivers, the two cut guns, the intel reports and the cut medical pouches have no art yet, so they stay out instead of showing up as blank placeholders.
 
 ### Portraits
 - **83 extra customer faces** made from the game's own art (heads and bodies recombined, with hair, skin and clothes recoloured), including new scientists, medics and engineers so the lab-coat and engineering jobs don't keep sending the same one or two people. They're mixed into the random face pools, and each has an aug version with the game's own implant for when a person is taken.

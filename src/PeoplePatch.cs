@@ -744,6 +744,22 @@ public static class People
     // Debug: why the last client was kept out (null when admitted).
     public static string LastRefusal;
 
+    // Visitors the game booked for a set day: couriers bringing an order or
+    // free samples, the retired specialists, story callbacks. They come
+    // because something was arranged, so no grudge or rumour keeps them away.
+    private static readonly HashSet<string> BookedIds = new HashSet<string>
+    {
+        "appraisalBoardIntro2", "foodieTouristReturning", "hypertech_smuggler", "machine_scrapper",
+        "retired_aquafarmer", "retired_chemist", "retired_farmer", "retired_gunsmith", "retired_junker",
+        "retired_junker_intro", "retired_rancher", "story_water_buyer", "storyWaterVendor", "wanted4Normal"
+    };
+
+    private static bool Booked(StoreClient c)
+    {
+        string id = c.identifier ?? "";
+        return id.StartsWith("courrier", StringComparison.Ordinal) || BookedIds.Contains(id);
+    }
+
     public static bool Admit(StoreClient c)
     {
         LastRefusal = null;
@@ -834,7 +850,7 @@ public static class People
         {
             // Visitors the game needs (rent, loans, inspections, story beats)
             // always come in; only optional walk-ins can be kept away.
-            bool optional = c.dismissable;
+            bool optional = c.dismissable && !Booked(c);
             if (optional && IsVendetta(c.clientFaction) && Rng.Next(100) < 35)
             {
                 LastRefusal = "if (optional && IsVendetta(c.clientFaction) && Rng.Next(100) < 35)";

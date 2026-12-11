@@ -315,6 +315,23 @@ public static class DebugTrade
                 return People.FaceVariety(20);
             case "nameaudit":
                 return People.NameAudit();
+            case "clearback":
+            {
+                // Test saves only: destroy up to n of your items on the back counter.
+                int n;
+                if (!int.TryParse(rest.Trim(), out n)) n = 5;
+                int gone = 0;
+                foreach (GameItem it in new List<GameItem>(EmporiumEntry.Instance.backInvinvElement.childItems))
+                {
+                    if (gone >= n) break;
+                    if (it != null && GeneralHelper.IsItemOwned(it)) { it.Destroy(); gone++; }
+                }
+                return "cleared " + gone;
+            }
+            case "lockstate":
+                return "waiting " + PleaTalk.Waiting() + " | locked " + NegociationUIManager.IsTradeLocked() + " | current " + (DialogUIManager.Instance != null && DialogUIManager.Instance.GetCurrentDialog() != null ? DialogUIManager.Instance.GetCurrentDialog().GetHashCode().ToString() : "none");
+            case "oneitem":
+                return OneItem.Force(Client()) ? "one item only: " + Client().displayName : "no client";
             case "budget":
             {
                 StoreClient cl = Client();
@@ -414,7 +431,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips";
 
     private static StoreClient Client()
     {

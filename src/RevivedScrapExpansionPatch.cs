@@ -166,8 +166,6 @@ public static class RevivedScrapExpansionHelper
     private const string DumpingGroundGroupId = "dumpingGroundTG";
 
     private const float CommonWeight = 3f;      // ordinary consumables/materials/containers
-    private const float OrganCommonWeight = 0.8f; // Lung/Kidney/Liver (real value: 1cr each)
-    private const float OrganRareWeight = 0.3f;   // Heart (real value: 300cr - the real outlier)
     private const float WeaponCuriosityWeight = 0.4f; // matches RevivedLoreAndScrapPatch.cs's gun-receiver tier
     private const float ArmorWeight = 0.5f;       // real wearable plates, rarer than ordinary loot
 
@@ -193,7 +191,7 @@ public static class RevivedScrapExpansionHelper
 
         RegisterMedicalAndContainerItems(entries);
         RegisterCraftingAndMaterialItems(entries);
-        RegisterOrganItems(entries);
+        // not RegisterOrganItems: organs aren't released in the game yet
         RegisterDecorativeWeapons(entries);
         RegisterArmorPlates(entries);
 
@@ -339,13 +337,6 @@ public static class RevivedScrapExpansionHelper
     //   organ_lung     "Lung", 1cr
     //   organ_kidney   "Kidney", 1cr
     //   organ_liver    "Liver", 1cr
-    private static void RegisterOrganItems(List<LootEntry> entries)
-    {
-        entries.Add(new LootEntry("organ_heart", OrganRareWeight));
-        entries.Add(new LootEntry("organ_lung", OrganCommonWeight));
-        entries.Add(new LootEntry("organ_kidney", OrganCommonWeight));
-        entries.Add(new LootEntry("organ_liver", OrganCommonWeight));
-    }
 
     // Real confirmed names/values. Unlike CreateRevolverShortTactical /
     // CreateHeavyHandmadePistolSuppressed (already revived by the separate

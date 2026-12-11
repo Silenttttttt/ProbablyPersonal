@@ -1,6 +1,11 @@
 # Changelog
 
 ## 1.0.23
+- **Some buyers only want one thing.** Besides buyers who take everything and the game's "Variety" buyers (one of each), about 15% of ordinary walk-ins (30% of broke ones) now buy a single item and are done. Their tablet shows "Limit: One item".
+- **Answer a plea before you trade.** While someone in need is waiting for your answer, Sell and Give for free stay locked, so the promise, the question and the cold refusal always count.
+- **Couriers and booked visitors always arrive.** A courier bringing free samples or an order, the retired specialists and other visitors the game books for a set day could be turned away by the mod's grudges and rumours (Dale's free samples could go missing). They now always come.
+- **The cut Greytide citizen can be traded with.** He lays out goods to sell, but the game's unfinished code made him talk-only; you can now buy his goods.
+- **Unreleased content removed.** The cut organ buyer, organs in the scrap, and the cut weapons dealer (who sold grenades with no art) no longer appear. The mod's Dream Dust appraisal sample is gone too: the appraisal tools couldn't handle it, so those customers left you nothing to do.
 - **The Revolution contact looks the part.** The contact who warns you about Arthur Lafleur (and comes back after) wore a random Lower Levels face; they now get one of the game's Revolution portraits.
 - **Fakes sold as fakes: the buyer can't blame you, but patients still can.** An item sold under its true name ("Immunivax Injector (Counterfeit)", or expired or unusable), noticed at the counter, or bought knowingly no longer sets the buyer against you. A clinic that knowingly uses fake or expired medicine still hurts patients, though: it goes wrong half as often as a fake passed off as genuine, the clinic takes most of the blame, and your shop loses about half the Lower Levels reputation.
 - **Kept promises read right when it ends badly.** "The sick child died. What you sold was not enough... You kept your word, too" read like a win. When the outcome is bad it now says "At least you tried, as you promised." (same +1).

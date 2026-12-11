@@ -42,6 +42,16 @@ public static class BuyListPatch
                 __result = by + TabletUI.InfoRow(___frame, ___frame.infoHost, by, interestsShown && parts.Length > 1 ? "Deal" : "Wants", wants);
             }
 
+            // A buyer who only wants one thing (OneItem).
+            if (OneItem.Is(storeClient))
+            {
+                float oy = __result > 0f ? __result + 8f : 0f;
+                __result = oy + TabletUI.InfoRow(___frame, ___frame.infoHost, oy, "Limit", new List<TabletUI.TagSpec>
+                {
+                    new TabletUI.TagSpec(OneItem.Done(storeClient) ? "One item (bought)" : "One item", TabletStyle.TAG_VARIETY_BG, TabletStyle.TAG_VARIETY_TEXT)
+                });
+            }
+
             if (!storeClient.IsClientBuying())
             {
                 return;
