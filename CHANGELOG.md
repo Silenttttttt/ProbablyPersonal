@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.22
+- **You can feed Billy.** Billy, one of the customers the game cut and the mod brings back, asks for food, but the game never finished him: both of his answers were refusals, and the food offer only opened behind "Sorry, can't help", which sent him away. He now gets a third answer, "Let me see what I have.", that opens the offer. Put any food on the counter and accept to give it to him.
+
 ## 1.0.21
 - **Taken faces always match the person.** The implant versions of the mod's 45 original faces were keyed by the slot number each face had when they were made. If a game update ever changed how many faces the game has, a taken customer could have shown someone else's face. Each face now carries its own implant version. All 83 extra faces have one, including five that relied on that old match.
 

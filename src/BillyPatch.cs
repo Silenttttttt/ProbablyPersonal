@@ -1,0 +1,53 @@
+// Billy (cut content the mod brings back) comes asking for food, but the game
+// never finished him: both his answers are refusals, and the food offer only
+// opened behind "Sorry, can't help", which then sends him away. So nobody
+// could actually feed him. He now gets a real third answer that opens the
+// offer; the two refusals are kept as written.
+[HarmonyLib.HarmonyPatch(typeof(StoreClientListUnused), "CreateBilly1")]
+public static class BillyPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient __result)
+    {
+        ModSafety.Try("BillyPatch.Postfix", () => Fix(__result));
+    }
+
+    private static void Fix(StoreClient c)
+    {
+        if (c == null || c.barterOffer == null)
+        {
+            return;
+        }
+
+        string me = c.displayName;
+        System.Action leave = () => PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
+        Dialogue give = new Dialogue();
+        give.SetText("PLAYER", "Let me see what I have.").NextDialogue()
+            .SetText(me, "Anything helps. Really.")
+            .SetEndAction(() => c.barterOffer.InstanciateOffer());
+
+        Dialogue sorry = new Dialogue();
+        sorry.SetText("PLAYER", "Sorry, can't help.").NextDialogue()
+            .SetText(me, "I guess the economy is tough on small business too.").NextDialogue()
+            .SetText(me, "Thanks anyway.")
+            .SetEndAction(leave);
+
+        Dialogue job = new Dialogue();
+        job.SetText("PLAYER", "Go get a job.").NextDialogue()
+            .SetText("PLAYER", "This is not a charity.").NextDialogue()
+            .SetText(me, "Fine, I'll be back.")
+            .SetEndAction(leave);
+
+        c.mainDialogue = new Dialogue();
+        c.mainDialogue.SetText(me, "Hello, I am Billy").NextDialogue()
+            .SetText(me, "Can you please spare some food?").NextDialogue()
+            .SetText(me, "I don't have any money.")
+            .AddChoice(DirectoryMaster.Item("$", true), "", "", give)
+            .AddChoice(DirectoryMaster.Item("$", true), "", "", sorry)
+            .AddChoice(DirectoryMaster.Item("$", true), "", "", job);
+        c.barterOffer.getBarterResult = () => EmporiumEntry.Instance != null && EmporiumEntry.Instance.IsBackInvContainItemTag("FOOD")
+            ? new BarterResult { isAccepted = true, response = "That looks good!" }
+            : new BarterResult { isAccepted = false, response = "Can you spare some food?" };
+    }
+}

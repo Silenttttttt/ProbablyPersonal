@@ -211,7 +211,8 @@ public static class DebugChannel
         { "stamp", StoreClientList.CreateStampSeller },
         { "foodbank", StoreClientList.CreateFoodBankBuyer },
         { "blackmarket", StoreClientList.CreateCriminalBuyerThief },
-        { "inventor", StoreClientListTier.CreateLowerInventor }
+        { "inventor", StoreClientListTier.CreateLowerInventor },
+        { "billy", StoreClientListUnused.CreateBilly1 }
     };
 
     private static string Queue(string what)
