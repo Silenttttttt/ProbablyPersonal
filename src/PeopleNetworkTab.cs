@@ -255,7 +255,7 @@ public static class PeopleNetwork
             case 2: return met.Where(p => p.Visits >= 3 && !p.Grudge).ToList();
             case 3: return met.Where(p => p.Grudge).ToList();
             case 4: return met.Where(p => p.FakeDebt + p.TabDebt > 0).ToList();
-            case 5: return met.Where(p => p.Fate != People.Alive).ToList();
+            case 5: return met.Where(p => p.Fate == People.Dead || InHolding(p)).ToList();
             default: return met;
         }
     }
@@ -474,7 +474,7 @@ public static class PeopleNetwork
     private static string Name(Person p)
     {
         string name = string.IsNullOrEmpty(p.Name) ? "?" : p.Name;
-        return p.Fate == People.Dead ? name + " (dead)" : p.Fate == People.Jailed ? name + " (jailed)" : name;
+        return p.Fate == People.Dead ? name + " (dead)" : InHolding(p) ? name + " (in holding)" : name;
     }
 
     private static readonly Color Held = new Color32(176, 122, 22, 255);

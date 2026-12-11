@@ -354,6 +354,12 @@ public static class DebugTrade
                 StartOfDayUIManager.Instance.OpenUI();
                 return "report lines " + logs.Count;
             }
+            case "aim":
+                StoreUIManager.Instance.EnterShootingMode();
+                return "gun raised";
+            case "lower":
+                StoreUIManager.Instance.ExitShootingMode();
+                return "gun lowered";
             case "foes":
                 return string.Join("; ", People.State.All.Values.Where(q => q.Fate == People.Alive && !q.Unique && q.Visits > 0 && q.AugDay < 0
                     && (q.Links ?? new List<Link>()).Any(l => l.Kind == "rival" && People.State.All.ContainsKey(l.To) && People.State.All[l.To].Fate == People.Alive))
@@ -404,7 +410,6 @@ public static class DebugTrade
             case "scavrects":
             {
                 GameObject pn = MapUIManager.Instance != null ? MapUIManager.Instance.UIScavengingPanel : null;
-                GameObject wn = GameObject.Find("WindowUICanvas/WindowRootObject/Node/Window (Ground) Node");
                 System.Func<GameObject, string> r = go =>
                 {
                     if (go == null) return "none";

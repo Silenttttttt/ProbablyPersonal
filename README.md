@@ -79,7 +79,9 @@ This is the complete list. Every system, every new character and every kind of n
   - A Greytide citizen.
 
 ### Relationships and kin
-- **People know each other.** New people often arrive already tied to someone on the station: family, a partner, an ex, a friend, crew, a rival, someone they owe money to, or someone who owes them.
+- **People know each other.** New people often arrive already tied to someone on the station: family, a partner, an ex, a friend, crew, a rival, someone they owe money to, or someone who owes them. Family and partners have a real relation (sister, father, son, cousin, wife, boyfriend, ex-husband…), married couples often share a surname, and new people who aren't related get a surname of their own.
+- **People settle things between themselves.** Someone with a rival, or someone owed money, sometimes asks you for a weapon and says who it's for. Sell them one and over the next nights they may go after that person: a beating, or a killing that makes the paper. The killer is usually caught and held for two to four weeks, the victim's people turn on the killer, and some of them find out the weapon came from your shop. Feuds also flare now and then without your help.
+- **The people of someone you killed come for you.** Within a few days the relative or friend who knows who did it walks up to your counter. When the dead man followed a faction figure (the Butcher's crew, for instance), the figure sends people to wreck your storefront.
 - **What happens to one person reaches the people tied to them:**
   - Kill or arrest someone and their family, partner, friends and crew turn cold. Friends and crew react about half the time after an arrest.
   - Their rivals, and the people who owed them money, think better of you.
@@ -98,6 +100,14 @@ This is the complete list. Every system, every new character and every kind of n
 - **Vendettas and retaliation.** During a vendetta, 35% of that faction's optional walk-ins stay away. A retaliation wrecks your storefront overnight 1–3 days later. With your power service paid, the lights and door camera call off half of these attacks.
 - **Violence "heat" brings inspections sooner.** Each shooting in the last 10 days moves inspections 1 day earlier, up to 4 days. A shooting stays recent for 15 days during a harsh station event and 6 days during a lenient one.
 - **Shooting Security is costly.** You lose 6 Security reputation if the officer lives and 12 if they die. The Revolution and the Black Market approve. Inspections come sooner for 1–2 weeks.
+- **Who you kill matters on top of that:**
+  - Upper Levels: −4 more with them, and inspections come sooner (8 days of pressure).
+  - Revolution: they call it martyrdom and start a week-long vendetta (half the time with a retaliation); Security quietly approves (+2).
+  - Black Market: Security doesn't mind (+1).
+  - A tourist: the Upper Levels don't like it (−2), and inspections come sooner.
+  - Lower Levels: the corridor is scared of your counter (−1).
+- **Holding a customer at gunpoint.** Raise the shotgun at an ordinary customer and they react in character (scared, proud, defiant), then you choose: **"Hand it over."** robs them of their cash or goods (hard cases refuse and threaten back), **"Better prices. Now."** makes them trade at a threatened discount, **"Get out."** sends them running. Every one leaves a grudge, their people hear about it, their faction thinks less of you, and a robbery may be reported to Security. Lowering the gun sends them off with a line that fits.
+- **Security can take the shotgun.** After a non-aug kill the officer weighs your record: other recent killings, gunpoint robberies, reports against you, the running investigation and your standing with them. A bad record and they confiscate it on the spot. An officer brings it back once the investigation on you is under 20% and at least 3 days have passed. The officer's lines vary and remember what you've done.
 - **Wanted fugitives keep the game's bounty.** Killing an outlaw still leaves their faction with a vendetta against you.
 
 ### Reporting and Security
@@ -280,6 +290,7 @@ This is the complete list. Every system, every new character and every kind of n
 - **One face, one person.** No two people wear the same head, including the game's own near-copies (its aug and merc portraits reuse plain heads, and some heads are stored again with only the hair or skin recoloured) and the extra faces above. A new person gets a head nobody has; when their pool is used up they borrow one from another pool of the same gender, and once every head is taken no new people are made (someone you know who does that job comes instead). Older saves are sorted out on load: whoever you know best keeps the face.
 
 ### Warnings and notes
+- **Your answers go in the dialogue log.** The game left out what you chose and showed only the other side of the conversation.
 - **Rent and mortgage warning** once a day when a payment is due within 2 days and you can't cover it.
 - **"Previous owner" notes** appear in your inventory the first time you run into each system. They cover rent, violence, heat, the informant, suppliers, regulars, world events, trust, takeovers, barter and favors.
 

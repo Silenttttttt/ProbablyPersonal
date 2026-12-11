@@ -30,9 +30,7 @@ public static class Feuds
 
     private static string First(Person p)
     {
-        string n = p.Name ?? "";
-        int space = n.IndexOf(' ');
-        return space > 0 ? n.Substring(0, space) : n;
+        return Names.First(p.Name ?? "");
     }
 
     // ----- at the counter -------------------------------------------------

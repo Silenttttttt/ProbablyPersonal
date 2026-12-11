@@ -108,7 +108,7 @@ public static class Names
         return lines[Rng.Next(lines.Length)];
     }
 
-    private static string First(string name)
+    public static string First(string name)
     {
         int sp = name.IndexOf(' ');
         return sp > 0 ? name.Substring(0, sp) : name;

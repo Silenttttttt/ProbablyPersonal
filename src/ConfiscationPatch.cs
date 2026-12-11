@@ -203,9 +203,10 @@ public static class Confiscation
     {
         int today = People.Today();
         State.Kills.Add(today);
-        State.Kills.RemoveAll(k => today - k > 60);
-        State.Robberies.RemoveAll(k => today - k > 60);
-        State.Reported.RemoveAll(k => today - k > 60);
+        foreach (List<int> days in new[] { State.Kills, State.Robberies, State.Reported })
+        {
+            days.RemoveAll(k => today - k > 60);
+        }
         if (take)
         {
             Confiscate();

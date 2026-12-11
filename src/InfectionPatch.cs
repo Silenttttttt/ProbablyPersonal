@@ -36,11 +36,12 @@ public static class Infection
     }
 
     // Augs only exist once the game has introduced them and handed you the
-    // shotgun, and stop when Security declares the all-clear.
+    // shotgun, and stop when Security declares the all-clear. A shotgun Security
+    // is holding for now still counts: the augs don't leave because it's gone.
     public static bool Active()
     {
         PlayerStore store = PlayerStore.Instance;
-        return store != null && store.isAugIntroduced && store.isShootingUnlocked && !store.isAugEnded;
+        return store != null && store.isAugIntroduced && (store.isShootingUnlocked || Confiscation.State.Confiscated) && !store.isAugEnded;
     }
 
     public static bool Taken(Person p)

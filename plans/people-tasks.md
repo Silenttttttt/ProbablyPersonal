@@ -9,17 +9,20 @@
 | P5 | Search bar on People tab | Med | - | done 1.0.26 | 12-11 | TMP_InputField |
 | P6 | Chat #13: item from scavenge (imgur 04aKC8l) | Med | - | done 1.0.26 | 12-11 | |
 | P7 | Chat #14: wish-discount sellers lack budget for the wished items | Med | - | done 1.0.26 | 12-11 | budget should cover the wished count |
-| P8 | Release 1.0.26 (P1-P7 + earlier 1.0.26 work), reply on Workshop | High | P1-P7 | GitHub done; Workshop upload pending (Muni) | 12-11 | |
-| P9 | Specific relations: wife/husband/girlfriend/boyfriend, sister/brother/parent/child; same surname must mean related (or different surnames) | Med | - | todo | 12-11 | |
-| P10 | Player knowledge: NPC fates/events only known once heard (paper, someone tells you); card says how and by whom ("You shot him", "killed by X, in the paper") | High | - | todo | 12-11 | |
-| P11 | NPCs act on each other: grudge -> asks you for a weapon -> may kill rival -> jailed; news reports; your part matters | High | P10 | todo | 12-11 | |
-| P12 | Kin of criminals react (jailed/wanted/killed criminals' people) | Med | P10 | todo | 12-11 | |
-| P13 | Gun-pointing: "do you think I'm an aug" then they run off; wanted the intimidation logic discussed earlier | High | - | todo | 12-11 | find earlier design in transcript |
+| P8 | Release 1.0.26 (P1-P7 + earlier 1.0.26 work), reply on Workshop | High | P1-P7 | done 1.0.26 | 12-11 | |
+| P9 | Specific relations: wife/husband/girlfriend/boyfriend, sister/brother/parent/child; same surname must mean related (or different surnames) | Med | - | done 1.0.27 | 12-11 | |
+| P10 | Player knowledge: NPC fates/events only known once heard (paper, someone tells you); card says how and by whom ("You shot him", "killed by X, in the paper") | High | - | done 1.0.27 | 12-11 | |
+| P11 | NPCs act on each other: grudge -> asks you for a weapon -> may kill rival -> jailed; news reports; your part matters | High | P10 | done 1.0.27 | 12-11 | |
+| P12 | Kin of criminals react (jailed/wanted/killed criminals' people) | Med | P10 | done 1.0.27 | 12-11 | |
+| P13 | Gun-pointing: "do you think I'm an aug" then they run off; wanted the intimidation logic discussed earlier | High | - | done 1.0.27 | 12-11 | find earlier design in transcript |
 | P14 | Neck seam on the blonde lab-coat face (femaleSci8, Freya Kowalski) | Med | - | done 1.0.26 | 12-11 | fix that PNG by hand; regenerating would shift keys |
-| P15 | Answer: the Butcher holds a grudge + blood for Hector; what else should follow from killing a criminal's crew | Low | - | todo | 12-11 | |
-| P16 | Security confiscates the shotgun depending on what you did; back once investigation < 20% (now they say they need you to take out augs) | Med | - | todo | 12-11 | |
-| P17 | Officer lines after you kill a non-aug are always the same: vary them (and tie to P16 confiscation) | Med | P16 | todo | 12-11 | |
-| P18 | Player choice lines missing from the dialogue log (only NPC lines show) | Med | - | todo | 12-11 | |
-| P19 | Plea answers are pointless: always "I'll see what I can do"; refusal/honesty should matter (and when you have nothing) | High | - | todo | 12-11 | |
+| P15 | Answer: the Butcher holds a grudge + blood for Hector; what else should follow from killing a criminal's crew | Low | - | done 1.0.27 | 12-11 | |
+| P16 | Security confiscates the shotgun depending on what you did; back once investigation < 20% (now they say they need you to take out augs) | Med | - | done 1.0.27 | 12-11 | |
+| P17 | Officer lines after you kill a non-aug are always the same: vary them (and tie to P16 confiscation) | Med | P16 | done 1.0.27 | 12-11 | |
+| P18 | Player choice lines missing from the dialogue log (only NPC lines show) | Med | - | done 1.0.27 | 12-11 | |
+| P19 | Plea answers are pointless: always "I'll see what I can do"; refusal/honesty should matter (and when you have nothing) | High | - | done 1.0.27 | 12-11 | |
 | P20 | Nightly report text gets tiny when there are many lines (mod adds a line per death/tie) | High | - | done 1.0.26 | 12-11 | group lines (deaths, who blames you) and/or keep a readable size |
-| P21 | Killing depends on who: Upper Levels (crackdown, investigation), Security (severe), Revolution (rev retaliation / security shrugs), etc. | High | P10 | todo | 12-11 | build on existing faction costs |
+| P21 | Killing depends on who: Upper Levels (crackdown, investigation), Security (severe), Revolution (rev retaliation / security shrugs), etc. | High | P10 | done 1.0.27 | 12-11 | build on existing faction costs |
+| P22 | Confiscated shotgun switched the aug infection off (Infection.Active gated on isShootingUnlocked) | High | - | done 1.0.27 | 12-11 | found by selftest after a real confiscation |
+| P23 | Reply to Chat #13-#14 on Workshop Bug Reports once 1.0.27 is live | Med | P8 | todo | 12-11 | |
+| P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | todo | 12-11 | |
