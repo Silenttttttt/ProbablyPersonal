@@ -1,0 +1,186 @@
+using System;
+using UnityEngine;
+
+// Seller goods never get deleted for lack of room.
+//
+// The game puts a seller's goods on the front counter and destroys anything
+// that doesn't fit, so things you left there (the newspaper, items you set
+// down) used to cost you part of their offer. Now the counter grows upward,
+// one row at a time, until everything fits. Nothing on it moves: the new row
+// opens on top. When the top row is empty again the counter shrinks back down
+// to its normal size. The front counter isn't part of the save, so the extra
+// rows never reach your save file.
+public static class CounterRoom
+{
+    private const int BaseWidth = 18;
+    private const int BaseHeight = 4;
+    private const int MaxExtraRows = 6;
+
+    public static int ExtraRows
+    {
+        get
+        {
+            GameGridInventory f = Front();
+            return f == null ? 0 : Math.Max(0, f.inventoryShape.height - BaseHeight);
+        }
+    }
+
+    private static GameGridInventory Front()
+    {
+        EmporiumEntry e = EmporiumEntry.Instance;
+        if (e == null || e.frontInvinvElement == null)
+        {
+            return null;
+        }
+
+        GameGridInventory f = e.frontInvinvElement;
+        // Dr Jackson's shop reshapes this grid to 14x21; leave that alone.
+        return f.inventoryShape != null && f.inventoryShape.width == BaseWidth && f.inventoryShape.height >= BaseHeight ? f : null;
+    }
+
+    // Adds one empty row on top of the counter. Items keep their place on screen.
+    public static bool Grow()
+    {
+        GameGridInventory f = Front();
+        if (f == null || f.inventoryShape.height >= BaseHeight + MaxExtraRows)
+        {
+            return false;
+        }
+
+        Reshape(f, f.inventoryShape.height + 1, 1);
+        return true;
+    }
+
+    // Removes empty rows from the top until the counter is back to normal size.
+    public static void ShrinkIfEmptyTop()
+    {
+        GameGridInventory f = Front();
+        while (f != null && f.inventoryShape.height > BaseHeight && TopRowEmpty(f))
+        {
+            Reshape(f, f.inventoryShape.height - 1, -1);
+        }
+    }
+
+    private static bool TopRowEmpty(GameGridInventory f)
+    {
+        foreach (GameItem it in f.childItems)
+        {
+            if (it != null && it.modifiedShape != null && it.modifiedShape.minY <= 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static void Reshape(GameGridInventory f, int height, int dy)
+    {
+        f.SetShape(BaseWidth, height);
+        foreach (GameItem it in f.childItems)
+        {
+            if (it == null || it.modifiedShape == null)
+            {
+                continue;
+            }
+
+            GridShape s = it.modifiedShape;
+            it.modifiedShape = new GridShapeBuilder(s).SetPosition(s.minX, s.minY + dy).Build();
+            it.ValidateShapeState();
+            it.Validate();
+        }
+
+        f.Validate();
+        EmporiumEntry e = EmporiumEntry.Instance;
+        PixelWindow w = e.frontInvWindow;
+        if (w != null)
+        {
+            // The window hangs from its top-left corner: lift it by the new row
+            // so the counter grows up and its bottom edge stays on the counter.
+            int grid = UISettings.current != null ? UISettings.current.gridSize : 16;
+            Vector2 p = w.rectTransform.anchoredPosition;
+            w.rectTransform.anchoredPosition = new Vector2(p.x, p.y + dy * grid);
+            w.Validate();
+        }
+    }
+
+    // The game is about to destroy seller goods that didn't fit: add rows and retry.
+    public static bool Rescue(GameItem item)
+    {
+        GameGridInventory f = Front();
+        if (f == null || item == null || item.parentInventory != null || item.unitCount <= 0)
+        {
+            return false;
+        }
+
+        while (item.parentInventory == null && Grow())
+        {
+            GraphUtils.TryAcceptAll(f, item);
+        }
+
+        return item.parentInventory != null;
+    }
+}
+
+// The by-name version skips the whole offer when the counter has no free cell.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "TryAddDirectSellingItemToTable", new Type[] { typeof(string), typeof(bool), typeof(bool), typeof(bool), typeof(int) })]
+public static class CounterRoomIdPatch
+{
+    public static void Prefix(bool isOwend)
+    {
+        if (isOwend)
+        {
+            return;
+        }
+
+        ModSafety.Try("CounterRoomIdPatch.Prefix", () =>
+        {
+            EmporiumEntry e = EmporiumEntry.Instance;
+            if (e != null && e.frontInvinvElement != null && !e.frontInvinvElement.CanTakeAnything())
+            {
+                CounterRoom.Grow();
+            }
+        });
+    }
+}
+
+// Every "front counter full" loss goes through here; grow the counter instead.
+[HarmonyLib.HarmonyPatch(typeof(GraphUtils), "DestroyIfUnplaced")]
+public static class CounterRoomRescuePatch
+{
+    public static bool Prefix(GameItem item, string context, ref bool __result)
+    {
+        if (context == null || context.IndexOf("front counter full", StringComparison.Ordinal) < 0)
+        {
+            return true;
+        }
+
+        bool saved = ModSafety.TryGet("CounterRoomRescuePatch.Prefix", () => CounterRoom.Rescue(item), false);
+        if (saved)
+        {
+            __result = true;
+            return false;
+        }
+
+        return true;
+    }
+}
+
+// Once the top row is clear again, the counter shrinks back.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "RemovedItemToClientArea")]
+public static class CounterRoomShrinkPatch
+{
+    public static void Postfix()
+    {
+        ModSafety.Try("CounterRoomShrinkPatch.Postfix", CounterRoom.ShrinkIfEmptyTop);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class CounterRoomDayPatch
+{
+    public static void Postfix()
+    {
+        ModSafety.Try("CounterRoomDayPatch.Postfix", CounterRoom.ShrinkIfEmptyTop);
+    }
+}

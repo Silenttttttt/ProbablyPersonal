@@ -16,7 +16,7 @@ public static class DebugTrade
             case "stock":
                 return Stock(rest);
             case "counter":
-                return Counter();
+                return "front rows: " + EmporiumEntry.Instance.frontInvinvElement.inventoryShape.height + " (extra " + CounterRoom.ExtraRows + ")\n" + Counter();
             case "put":
                 return Put(rest);
             case "sell":
@@ -113,6 +113,32 @@ public static class DebugTrade
             case "news":
                 NewsUIManager.Instance.ToggleUI();
                 return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            case "fillfront":
+            {
+                // Fill the front counter with your own items (to test sellers' goods fitting).
+                GameGridInventory front = EmporiumEntry.Instance.frontInvinvElement;
+                int n = 0;
+                // Big items first, then smaller ones to plug the gaps.
+                string[] ids = { "newspaper", "bottled_water", "glass_shard_shiv", "marking_pen", "caffeine_pill", "birth_control_pill", "flux_agent" };
+                foreach (string id in ids)
+                {
+                    for (int i = 0; i < 80; i++)
+                    {
+                        GameItem it = ModHelper.SpawnItem(id);
+                        GeneralHelper.SetItemOwned(it, true);
+                        GraphUtils.TryAcceptAll(front, it);
+                        if (it.parentInventory != front)
+                        {
+                            it.Destroy();
+                            break;
+                        }
+
+                        n++;
+                    }
+                }
+
+                return "put " + n + " of your items on the front counter; can take more: " + front.CanTakeAnything() + "; extra rows: " + CounterRoom.ExtraRows;
+            }
             case "tabwhy":
                 return Tab.LastWhy + (Client() != null ? "\nnow: " + Tab.Why(Client()) : "");
             case "tab":
@@ -153,7 +179,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news";
+    public const string Help = "stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront";
 
     private static StoreClient Client()
     {

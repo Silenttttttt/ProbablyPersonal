@@ -232,6 +232,7 @@ This is the complete list. Every system, every new character and every kind of n
 - **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.
 - **Requests for specific items** (such as Basewater) are listed on the tablet, the way category requests already were.
 - **Wholesale buys count toward trust.**
+- **A full counter never eats a seller's goods.** In the base game, whatever a seller brings that doesn't fit on the front counter is deleted, so things you left there cost you part of their offer. Now the counter grows upward, a row at a time, until everything fits. Nothing you left there moves. Once the top row is empty again, it shrinks back to normal.
 
 ### Chemistry and appraisal
 - **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
