@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.11
+- **Stock page 2 is no longer empty.** When a seller brings more than fits and your own things fill the front counter, the game moves their goods to a second stock page, but turning to it showed nothing: the goods had nowhere to go, stayed out of sight and were gone when the seller left. The counter now grows a few rows to lay the page out, and shrinks back once they're gone. (This is a bug in the game's own stock pages; the mod works around it.)
+- **The tap's tooltip no longer promises water you don't have.** Before a water line is connected it said "6 of 6 bottles' worth left"; now it only shows the game's own "No water" text.
+
 ## 1.0.10
 - **Regular buyers bring more money.** The trust you build with someone now works both ways: a buyer who has dealt with you before brings 10% more to spend, a regular 20% more and a long-time customer (12+ good trades) 30% more, and some of them mention it at the counter ("I skip the other counters now. Don't tell them."). The game only takes what a customer has left when you sell over their budget, so this is real extra money from good business. Nobody holding a grudge, or whom you've shot, brings extra.
 

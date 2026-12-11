@@ -14,6 +14,7 @@ public static class CounterRoom
 {
     private const int BaseWidth = 18;
     private const int BaseHeight = 4;
+    public const int PageRows = BaseHeight; // a stock page is one counter's worth
     private const int MaxExtraRows = 6;
 
     public static int ExtraRows
@@ -200,6 +201,61 @@ public static class CounterRoomRescuePatch
 
         return true;
     }
+}
+
+// The game's stock pages (December update) lay a held page out on the front
+// counter when you turn the page or finish a purchase. If your own things fill
+// the counter the page doesn't fit, and its goods stay on a page that is never
+// shown, then go when the customer leaves ("stock page 2/2 is empty"). Before
+// a page is laid out, the counter gets a page's worth of empty rows on top;
+// whatever stays unused shrinks away again. Game versions without stock pages
+// skip these two patches.
+public static class CounterRoomPages
+{
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public static void MakeRoom()
+    {
+        EmporiumEntry e = EmporiumEntry.Instance;
+        StoreClient c = Supplier.AtCounter();
+        if (e == null || e.frontInvinvElement == null || c == null || !StockPageHelper.HasHeldStock(c))
+        {
+            return;
+        }
+
+        bool yours = false;
+        foreach (GameItem it in e.frontInvinvElement.childItems)
+        {
+            if (it != null && GeneralHelper.IsItemOwned(it))
+            {
+                yours = true;
+                break;
+            }
+        }
+
+        for (int i = 0; yours && i < CounterRoom.PageRows && CounterRoom.Grow(); i++)
+        {
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StockPageHelper), "ShowPageByOffset")]
+public static class CounterRoomPageTurnPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix() { ModSafety.Try("CounterRoomPageTurnPatch.Prefix", CounterRoomPages.MakeRoom); }
+
+    public static void Postfix() { ModSafety.Try("CounterRoomPageTurnPatch.Postfix", CounterRoom.ShrinkIfEmptyTop); }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StockPageHelper), "OnPurchaseDone")]
+public static class CounterRoomPagePurchasePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix() { ModSafety.Try("CounterRoomPagePurchasePatch.Prefix", CounterRoomPages.MakeRoom); }
+
+    public static void Postfix() { ModSafety.Try("CounterRoomPagePurchasePatch.Postfix", CounterRoom.ShrinkIfEmptyTop); }
 }
 
 // Once the top row is clear again, the counter shrinks back.

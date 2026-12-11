@@ -86,13 +86,15 @@ public static class ModPatches
         int classes = 0;
         foreach (Type t in AccessTools.GetTypesFromAssembly(typeof(ModPatches).Assembly))
         {
-            if (HarmonyMethodExtensions.GetFromType(t).Count == 0)
-            {
-                continue;
-            }
-
             try
             {
+                // Inside the try: a patch aimed at a class this game version
+                // doesn't have yet fails here, and only that patch is skipped.
+                if (HarmonyMethodExtensions.GetFromType(t).Count == 0)
+                {
+                    continue;
+                }
+
                 _harmony.CreateClassProcessor(t).Patch();
                 classes++;
             }

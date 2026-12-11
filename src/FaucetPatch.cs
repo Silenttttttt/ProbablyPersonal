@@ -82,7 +82,7 @@ public static class Faucet
 
     public static int Allowance()
     {
-        bool rust = !OnGutterflow() && NetworkUpgrade.GetUpgradeById("RUSTWATER_TAP") != null && NetworkUpgrade.GetUpgradeById("RUSTWATER_TAP").IsUnlocked();
+        bool rust = !OnGutterflow() && Unlocked("RUSTWATER_TAP");
         return (rust ? RustwaterBottles : GutterflowBottles) * Bottle();
     }
 
@@ -110,8 +110,20 @@ public static class Faucet
         UpdateTooltip();
     }
 
+    private static bool Unlocked(string id)
+    {
+        NetworkUpgrade u = NetworkUpgrade.GetUpgradeById(id);
+        return u != null && u.IsUnlocked();
+    }
+
     public static string Status()
     {
+        // No line connected yet: the game's own "No water..." text says it all.
+        if (!Unlocked("GUTTERFLOW_TAP") && !Unlocked("RUSTWATER_TAP"))
+        {
+            return "";
+        }
+
         if (Shut())
         {
             return "\nThe line is dry while the treatment plant is down.";
