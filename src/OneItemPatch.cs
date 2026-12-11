@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
@@ -5,8 +6,9 @@ using System.Runtime.CompilerServices;
 // that fits and "Variety" buyers who take one of each; this adds a third kind:
 // a walk-in who buys a single item and is done. About 15% of ordinary named
 // buyers, twice that for broke ones. Never pleas, Security, story characters,
-// or someone the game already marks Variety. Shown on the tablet as a
-// "Limit: One item" row.
+// clearance buyers (already paying under market), or someone the game
+// already marks Variety. Like Variety they pay 15% over market for it, so a
+// small sale is still a good one. Shown on the tablet as "Limit: One item".
 public static class OneItem
 {
     private sealed class Visit
@@ -20,12 +22,65 @@ public static class OneItem
 
     private static Visit For(StoreClient c)
     {
-        return Visits.GetValue(c, k => new Visit { One = Eligible(k) && Rng.Next(100) < Chance(k) });
+        Visit v;
+        if (Visits.TryGetValue(c, out v))
+        {
+            return v;
+        }
+
+        v = new Visit { One = Eligible(c) && Rng.Next(100) < Chance(c) };
+        Visits.Add(c, v);
+        if (v.One)
+        {
+            Attach(c);
+        }
+
+        return v;
+    }
+
+    private const string BonusId = "oneItemBuyerBonus";
+
+    private static ItemFeature Bonus()
+    {
+        ItemFeature f = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+        f.identifier = BonusId;
+        f.category = BonusId;
+        f.valueStage = ItemFeature.ValueStage.Market;
+        f.SetPublicDisplay("One-item buyer (+15%)");
+        f.SetActualDisplay("One-item buyer (+15%)");
+        f.isFeatureMatch = true;
+        f.SetPreExposedValueMod(15);
+        return f;
+    }
+
+    // The same way the game gives Variety buyers their 15%.
+    private static void Attach(StoreClient c)
+    {
+        c.onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemAddedToCounters, (Action<GameItem>)(item =>
+        {
+            if (GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID(BonusId) == null)
+            {
+                item.AddItemFeature(Bonus());
+            }
+        }));
+        c.onItemRemovedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemRemovedToCounters, (Action<GameItem>)(item =>
+        {
+            if (GeneralHelper.IsItemOwned(item))
+            {
+                item.itemFeatures.Remove(item.FindItemFeatureByID(BonusId));
+            }
+        }));
+        HarmonyLib.AccessTools.Method(typeof(StoreClient), "StampOwnedCounterItems").Invoke(c, new object[] { (Func<ItemFeature>)Bonus });
+    }
+
+    private static bool Clearance(StoreClient c)
+    {
+        return c.clientItemFeatureBuying != null && c.clientItemFeatureBuying.Exists(f => f != null && (f.StartsWith("discountedBuy", StringComparison.Ordinal) || f == "merchantDiscountBuy"));
     }
 
     private static bool Eligible(StoreClient c)
     {
-        if (c.clientIntent != StoreClient.ClientIntent.BUY || c.isRequireVariety || c.isSecurity || c == Gift.GiftTo || Aftermath.IsPlea(c.identifier))
+        if (c.clientIntent != StoreClient.ClientIntent.BUY || c.isRequireVariety || Clearance(c) || c.isSecurity || c == Gift.GiftTo || Aftermath.IsPlea(c.identifier))
         {
             return false;
         }
@@ -53,7 +108,13 @@ public static class OneItem
             return false;
         }
 
-        For(c).One = true;
+        Visit v = For(c);
+        if (!v.One)
+        {
+            v.One = true;
+            Attach(c);
+        }
+
         return true;
     }
 

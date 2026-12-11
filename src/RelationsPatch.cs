@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 
@@ -30,6 +31,57 @@ public static class Kin
     private static List<Link> LinksOf(Person p)
     {
         return p.Links ?? (p.Links = new List<Link>());
+    }
+
+    // What the player has been told. A tie is known once the walk-in banner
+    // named it, news of it reached you (a death, a gift, corridor talk) or
+    // someone told you about it; only known ties show on the People tab.
+    private static string TieKey(string a, string b)
+    {
+        return string.CompareOrdinal(a, b) < 0 ? a + "|" + b : b + "|" + a;
+    }
+
+    public static void Reveal(Person a, Person b)
+    {
+        if (a != null && b != null && a.Id != null && b.Id != null)
+        {
+            People.State.KnownTies.Add(TieKey(a.Id, b.Id));
+        }
+    }
+
+    public static bool Known(Person a, Person b)
+    {
+        return a != null && b != null && a.Id != null && b.Id != null && People.State.KnownTies.Contains(TieKey(a.Id, b.Id));
+    }
+
+    // Saves from before ties were tracked: what the walk-in banner would have
+    // named for everyone you have met.
+    public static void BackfillKnown()
+    {
+        if (People.State.KnownVersion > 0)
+        {
+            return;
+        }
+
+        People.State.KnownVersion = 1;
+        foreach (Person p in People.State.All.Values.ToList())
+        {
+            if (p.Visits <= 0 || p.OffScreen)
+            {
+                continue;
+            }
+
+            int shown = 0;
+            foreach (Link link in LinksOf(p))
+            {
+                Person q;
+                if (shown < 2 && link.To != null && People.State.All.TryGetValue(link.To, out q))
+                {
+                    Reveal(p, q);
+                    shown++;
+                }
+            }
+        }
     }
 
     private static string Phrase(string kind)
@@ -285,6 +337,10 @@ public static class Kin
             }
 
             LinksOf(p).Add(new Link { To = other.Id, Kind = link.Kind });
+            if (Known(m, other))
+            {
+                Reveal(p, other);
+            }
         }
 
         if (!string.IsNullOrEmpty(m.BloodFor))
@@ -394,6 +450,7 @@ public static class Kin
             Connect(a, o, next);
         }
 
+        Reveal(a, o);
         Notice.Log("Corridor talk: " + line, Notice.Neutral);
     }
 
@@ -417,6 +474,7 @@ public static class Kin
             // link.Kind reads "p <kind> q"; from q's side it is the inverse.
             string theirs = Inverse(link.Kind);
             string tie = q.Name + " (" + Phrase(theirs) + " " + p.Name + ")";
+            Reveal(p, q);
 
             if (IsClose(link.Kind))
             {
@@ -488,6 +546,7 @@ public static class Kin
                 q.GoodTrades += 3;
                 q.Grudge = false;
                 names.Add(q.Name);
+                Reveal(p, q);
             }
         }
 
@@ -538,6 +597,7 @@ public static class Kin
 
             string state = q.Fate == People.Dead ? " (dead)" : (q.Fate == People.Jailed ? " (in holding)" : "");
             parts.Add(Phrase(link.Kind) + " " + q.Name + state);
+            Reveal(p, q);
         }
 
         if (!string.IsNullOrEmpty(p.FavorFor))
@@ -582,6 +642,7 @@ public static class Kin
                     if (link.Kind == "leads" && People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive)
                     {
                         names.Add(q.Name);
+                        Reveal(p, q);
                     }
                 }
 

@@ -76,6 +76,8 @@ public sealed class PeopleState
     public List<FateEvent> Ledger = new List<FateEvent>();
     public Dictionary<string, int> VendettaUntil = new Dictionary<string, int>();
     public Dictionary<string, int> RetaliationDay = new Dictionary<string, int>();
+    public HashSet<string> KnownTies = new HashSet<string>();
+    public int KnownVersion;
 }
 
 public sealed class PersonTag
@@ -825,6 +827,12 @@ public static class People
                 State.All[id] = person;
             }
 
+            // Their portrait as they look today (Eleanor changes clothes).
+            if (!string.IsNullOrEmpty(c.spriteName))
+            {
+                person.Sprite = c.spriteName;
+            }
+
             // Vanilla owns the capture state of wanted characters.
             if (!wanted)
             {
@@ -870,6 +878,7 @@ public static class People
             }
 
             WidenFaces(c);
+            DedupeFaces();
 
             // Some visitors come back as themselves: vanilla rebuilds them
             // from a past sale under the name they had then (a chemicals
@@ -927,6 +936,12 @@ public static class People
     // (same look and gender: maleScav9 -> another maleScav). If every face in
     // the pool is dead, the face stays and PickFromRoster sends someone else
     // who does the same job, or nobody.
+    // maleLower12 -> maleLower: the numbered pool a face was drawn from.
+    private static string PoolOf(string sprite)
+    {
+        return sprite.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+    }
+
     public static void RetireDeadFace(StoreClient c)
     {
         if (c == null || string.IsNullOrEmpty(c.spriteName) || !SingleFace(c) || !FaceIsDead(c.spriteName))
@@ -934,7 +949,7 @@ public static class People
             return;
         }
 
-        string prefix = c.spriteName.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        string prefix = PoolOf(c.spriteName);
         if (prefix.Length == 0 || prefix == c.spriteName)
         {
             return;
@@ -954,6 +969,161 @@ public static class People
         if (alive.Count > 0)
         {
             c.spriteName = alive[Rng.Next(alive.Count)];
+        }
+    }
+
+    // One face, one person. The game reuses art across jobs (the Supplier
+    // and the Merchant share a face) and its walk-ins draw from shared
+    // pools, so two named people could wear the same face. A new person
+    // whose face is already someone's gets an unused one from the same pool
+    // (or, if that pool is used up, the same kind of face elsewhere), and
+    // duplicates in older saves are sorted out once per load: whoever is
+    // unique or you know best keeps the face.
+    private static bool _facesChecked;
+
+    // Nearest first: when a pool has no unused face left, the person borrows
+    // one from a pool of the same gender (other clothes, never uniforms).
+    private static readonly string[] MaleFaces = { "maleLower", "maleUpper", "maleScav", "maleBM", "maleFarmer", "maleEng", "maleSci", "maleMed", "maleChef", "maleMerc", "maleRev" };
+    private static readonly string[] FemaleFaces = { "femaleLower", "femaleUpper", "femaleScav", "scavFemale", "femaleBM", "femaleFarmer", "femaleEng", "femaleSci", "femaleMed", "femaleChef", "femaleMerc", "femaleRev" };
+
+    private static string FreeFace(string sprite, HashSet<string> taken, string name = null)
+    {
+        string prefix = PoolOf(sprite);
+        if (prefix.Length == 0)
+        {
+            return null;
+        }
+
+        List<string> pools = new List<string> { prefix };
+        int gender = Gender(sprite, null);
+        string first = name != null && name.IndexOf(' ') > 0 ? name.Substring(0, name.IndexOf(' ')) : name;
+        if (gender == 0 && first != null)
+        {
+            gender = Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
+        }
+
+        pools.AddRange(gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]);
+        foreach (string pool in pools.Distinct())
+        {
+            List<string> free = (SpriteDict.GetPool(pool) ?? new List<string>()).Where(f => !string.IsNullOrEmpty(f) && !taken.Contains(HeadOf(f))).ToList();
+            if (free.Count > 0)
+            {
+                return free[Rng.Next(free.Count)];
+            }
+        }
+
+        return null;
+    }
+
+    // Different keys, same head: the game's augmented and merc portraits
+    // reuse a plain one's head, it stores some heads again with only the hair
+    // or skin recoloured, and this mod's extra faces put existing heads on
+    // other bodies. Measured on the art (head outline above the neck); each
+    // group counts as one face.
+    private static readonly string[][] HeadTwins =
+    {
+        new[] { "augBMFemale1", "femaleBM2", "femaleMerc2" },
+        new[] { "augBMFemale2", "femaleBM3", "femaleBM6" },
+        new[] { "augBMFemale3", "femaleBM4" },
+        new[] { "augBMMale1", "maleBM2" },
+        new[] { "augBMMale3", "maleBM4", "maleBM7", "maleBM9", "maleMerc1" },
+        new[] { "augLLFemale1", "femaleLower1" },
+        new[] { "augLLFemale2", "femaleLower19", "femaleLower2" },
+        new[] { "augLLFemale3", "femaleLower3" },
+        new[] { "augLLMale1", "maleLower1" },
+        new[] { "augLLMale2", "maleLower2" },
+        new[] { "augULFemale1", "femaleUpper1", "femaleUpper14" },
+        new[] { "augULFemale3", "femaleMed5", "femaleUpper20", "femaleUpper4" },
+        new[] { "augULMale1", "maleMed7", "maleUpper1", "maleUpper10" },
+        new[] { "augULMale2", "maleUpper3" },
+        new[] { "augULMale3", "maleUpper6" },
+        new[] { "femaleFarmer1", "femaleFarmer3" },
+        new[] { "femaleLower10", "femaleLower15" },
+        new[] { "femaleLower11", "femaleLower20" },
+        new[] { "femaleLower14", "femaleLower16" },
+        new[] { "femaleLower17", "femaleLower6" },
+        new[] { "femaleLower18", "femaleLower5" },
+        new[] { "femaleLower21", "femaleLower9" },
+        new[] { "femaleRev5", "femaleRev9" },
+        new[] { "femaleRev6", "femaleRev8" },
+        new[] { "femaleScav1", "femaleScav15", "femaleScav20", "trailer_scav1" },
+        new[] { "femaleScav10", "femaleScav19" },
+        new[] { "femaleScav11", "femaleScav16" },
+        new[] { "femaleScav13", "femaleScav17" },
+        new[] { "femaleScav18", "femaleScav3" },
+        new[] { "femaleUpper10", "femaleUpper24" },
+        new[] { "femaleUpper11", "femaleUpper16", "femaleUpper25" },
+        new[] { "femaleUpper12", "femaleUpper17" },
+        new[] { "femaleUpper13", "femaleUpper18" },
+        new[] { "femaleUpper15", "femaleUpper21", "femaleUpper7" },
+        new[] { "femaleUpper19", "femaleUpper3" },
+        new[] { "femaleUpper22", "femaleUpper8" },
+        new[] { "femaleUpper23", "femaleUpper9" },
+        new[] { "femaleUpper26", "femaleUpper5" },
+        new[] { "maleBM5", "maleBM8" },
+        new[] { "maleFarmer2", "maleFarmer5" },
+        new[] { "maleFarmer3", "maleFarmer6" },
+        new[] { "maleLower12", "maleLower9" },
+        new[] { "maleLower13", "maleLower7" },
+        new[] { "maleLower14", "maleLower8" },
+        new[] { "maleScav1", "miner1" },
+        new[] { "maleScav2", "miner2" },
+        new[] { "maleUpper11", "maleUpper15", "maleUpper5" },
+        new[] { "maleUpper12", "maleUpper7" },
+        new[] { "maleUpper13", "maleUpper16", "maleUpper8" },
+        new[] { "maleUpper14", "maleUpper4" }
+    };
+
+    private static Dictionary<string, string> _headOf;
+
+    public static string HeadOf(string sprite)
+    {
+        if (_headOf == null)
+        {
+            _headOf = new Dictionary<string, string>();
+            foreach (string[] g in HeadTwins)
+            {
+                foreach (string f in g)
+                {
+                    _headOf[f] = g[0];
+                }
+            }
+        }
+
+        string head;
+        return sprite != null && _headOf.TryGetValue(sprite, out head) ? head : sprite;
+    }
+
+    private static HashSet<string> TakenFaces()
+    {
+        return new HashSet<string>(State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).Select(q => HeadOf(q.Sprite)));
+    }
+
+    public static void DedupeFaces()
+    {
+        if (_facesChecked || State == null || SpriteDict.Instance == null)
+        {
+            return;
+        }
+
+        _facesChecked = true;
+        HashSet<string> taken = TakenFaces();
+        foreach (IGrouping<string, Person> g in State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).GroupBy(q => HeadOf(q.Sprite)).Where(g => g.Count() > 1).ToList())
+        {
+            foreach (Person p in g.OrderByDescending(q => q.Unique).ThenByDescending(q => q.Visits).ThenByDescending(q => q.GoodTrades).Skip(1))
+            {
+                if (p.Unique)
+                {
+                    continue;
+                }
+
+                string face = FreeFace(p.Sprite, taken, p.Name);
+                if (face != null)
+                {
+                    p.Sprite = face;
+                    taken.Add(HeadOf(face));
+                }
+            }
         }
     }
 
@@ -1127,6 +1297,18 @@ public static class People
             Faction = c.clientFaction,
             Trait = Traits[Rng.Next(Traits.Length)]
         };
+        HashSet<string> taken = TakenFaces();
+        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && taken.Contains(HeadOf(sprite)))
+        {
+            string face = FreeFace(sprite, taken, person.Name);
+            if (face != null)
+            {
+                person.Sprite = face;
+                person.Name = FreshName(PickFirst(face, c.displayName), null);
+                c.spriteName = face;
+            }
+        }
+
         State.All[id] = person;
         Kin.OnCreated(person);
         return person;
@@ -1825,8 +2007,10 @@ public static class People
             }
         }
 
+        _facesChecked = false;
         ModSafety.Try("People.FixDuplicateNames", FixDuplicateNames);
         ModSafety.Try("People.MigrateTrust", MigrateTrust);
+        ModSafety.Try("Kin.BackfillKnown", Kin.BackfillKnown);
         ModSafety.Try("People.RestoreCharacters", RestoreCharacters);
         ModSafety.Try("People.MergeCharacters", MergeCharacters);
         ModSafety.Try("People.MergeReturning", MergeReturning);

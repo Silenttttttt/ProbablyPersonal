@@ -218,7 +218,7 @@ public static class RevivedScrapExpansionHelper
         ModHelper.AddLootGroupEntry(ModId, DumpingGroundGroupId, TableId, groupWeight);
 
         Debug.Log("[MoreConsequences] Revived " + entries.Count +
-            " further dormant ordinary cut item(s) (medical/container goods, crafting materials, organs, decorative sidearms, armor plates) into the dumping-ground scrap pull via table '" +
+            " further dormant ordinary cut item(s) (medical/container goods, crafting materials, decorative sidearms, armor plates) into the dumping-ground scrap pull via table '" +
             TableId + "' (group weight " + groupWeight + ").");
     }
 

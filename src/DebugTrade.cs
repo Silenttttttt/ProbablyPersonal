@@ -336,6 +336,33 @@ public static class DebugTrade
                 Screen.SetResolution(rw, rh, false);
                 return "resolution " + rw + "x" + rh;
             }
+            case "facedupes":
+            {
+                var groups = People.State.All.Values.Where(q => !string.IsNullOrEmpty(q.Sprite)).GroupBy(q => People.HeadOf(q.Sprite)).Where(g => g.Count() > 1).ToList();
+                string pools = string.Join(" ", new[] { "maleLower", "maleUpper", "maleScav", "femaleLower", "femaleUpper", "scavFemale", "merchant" }.Select(pl => pl + "=" + SpriteDict.GetPool(pl).Count + "/" + People.State.All.Values.Count(q => q.Sprite != null && q.Sprite.StartsWith(pl) && q.Sprite.TrimEnd('0','1','2','3','4','5','6','7','8','9') == pl)).ToArray());
+                return pools + " | " + groups.Count + " shared faces: " + string.Join("; ", groups.Take(15).Select(g => g.Key + "=" + string.Join("/", g.Select(q => q.Name + ":" + q.Sprite + (q.Unique ? "*" : "")).ToArray())).ToArray());
+            }
+            case "peoplehover":
+            {
+                PeopleHover[] hs = UnityEngine.Object.FindObjectsOfType<PeopleHover>();
+                int hi;
+                if (!int.TryParse(rest.Replace("click", "").Trim(), out hi)) hi = 0;
+                if (hs.Length == 0) return "no cards";
+                PeopleHover h = hs[Math.Min(hi, hs.Length - 1)];
+                if (rest.Contains("click")) h.OnPointerClick(null); else h.OnPointerEnter(null);
+                return (rest.Contains("click") ? "clicked " : "hovered ") + h.Id + " (" + hs.Length + " faces)";
+            }
+            case "calrects":
+            {
+                AdvCalendarUIManager cm = AdvCalendarUIManager.Instance;
+                System.Func<Transform, string> rr = t =>
+                {
+                    if (t == null) return "none";
+                    RectTransform q = (RectTransform)t;
+                    return t.name + " rect " + q.rect.width.ToString("0") + "x" + q.rect.height.ToString("0") + " anchors " + q.anchorMin + q.anchorMax + " pos " + q.anchoredPosition + " size " + q.sizeDelta + " pivot " + q.pivot;
+                };
+                return rr(cm.statusSection.transform) + "\n" + rr(cm.statusSection.transform.parent) + "\n" + rr(cm.calendarSection.transform) + "\n" + rr(cm.statusButton.transform.parent);
+            }
             case "scavnudge":
             {
                 // Test: push the Scavenge box left over the windows, to see it move back up.

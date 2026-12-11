@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.25
+- **A People tab on the calendar.** Next to Calendar, Nightly Report and Status. On the left, everyone you've met, with filters (tied to someone, regulars, grudges, people who owe you, the dead and jailed), and below them the people you've only heard of, shown as "?". In the middle, the web around whoever you pick, with lines coloured by kind; click any face to make them the centre and follow the network. Hover a face to see what you know about them: job, standing, visits, trait, grudge, fate, debts and ties. Only ties you've actually been told about show: the walk-in banner named it, news reached you (a death, a gift, corridor talk) or the Information Dealer mentioned it. In older saves, the ties the walk-in banner would have named count as known.
+- **No two people share a face.** The game reuses art across jobs (the Supplier and the Merchant wear the same face), its aug and merc portraits reuse plain heads, it stores some heads again with only the hair or skin recoloured, and the mod's extra faces put existing heads on other bodies, so different people could look like one person in other clothes. Now every head belongs to one person. A new person gets an unused head, and if their pool has run out they borrow one from another pool of the same gender. Older saves are sorted out on load: whoever you know best keeps the face, and the others get a new one.
+- **One-item buyers get a reason to deal.** They now pay 15% over market for the one thing they buy, like the game's Variety buyers. Clearance buyers, who already pay under market, are never one-item buyers.
+- **No more mentor's notes in the scrap.** The game's cut mentor notes (rent, marketplace requests) and its cut to-do list are written to you by your mentor, so finding them in a dumping ground made no sense. They're no longer found.
+
 ## 1.0.24
 - **Giving Billy food doesn't give away your counter.** The game hands a barter customer everything on your side of the counter; for Billy that meant anything else you'd left out went with the food. Now only food and drink change hands.
 - **The Scavenge panel no longer covers your pockets.** With a big backpack or at some resolutions the Ground / Pocket / Backpack windows reached under the game's Scavenge panel and hid Pocket #2. The panel now moves up above them when they overlap.

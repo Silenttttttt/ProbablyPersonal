@@ -121,24 +121,9 @@ using UnityEngine;
 // factory in this class already uses to get its blank item, so this is not a
 // new code path, just the one the orchestrator should have used.
 //
-// Two further real, already-fully-wired notes come along for free with ZERO
-// extra plumbing: `IntelUnusedHelper.CreateMentorNote3()` ("Mentor's Note :
-// Rent and The Landlord" - explains the weekly rent/eviction mechanic) and
-// `CreateNoteSupplyCrate()` ("Mentor's Note: Marketplace Requests" - explains
-// the faction bounty-board mechanic) both resolve their base item via
-// `DirectoryMaster.Item("tutorial_page", true)` and fill it with
-// `IntelHelper.InitTutorialPage(item, title, body, signature)` - "tutorial_page"
-// and `InitTutorialPage` are the REAL, currently-shipped mentor-note system
-// (confirmed: `IntelHelper`'s own `CreateMentorNoteBasicTrading` and ~18
-// other live mentor notes,use exactly the
-// same two calls). These two factories are `public static GameItem Xxx()`
-// methods that take no arguments and hand back an already-fully-built item -
-// calling them needs no reflection, no `Empty()`, nothing extra at all.
-// `IntelUnusedHelper.CreateTodoList()` is the same shape (a real "Todo List"
-// onboarding note) and additionally wires `PaperUIManager.Instance.OpenUI(
-// title, body, signature, 2)` on activation - confirming `PaperUIManager` (the
-// prior pass's other lead) is real too, just used by this one specific note
-// rather than the ten faction reports.
+// The game's cut mentor notes (rent, marketplace requests) and its cut
+// to-do list are not used: they are personal notes from the mentor to the
+// player, and finding them in a dumping ground made no sense.
 //
 // ============================================================================
 // PART 3 - distribution: one new, additive loot table spliced into the real,
@@ -203,7 +188,6 @@ public static class RevivedLoreAndScrapHelper
     private const float OrdinaryWeight = 3f;
     private const float CuriosityWeight = 0.4f;
     private const float IntelWeight = 0.8f;
-    private const float MentorNoteWeight = 1.2f;
 
     private static bool _initialized;
 
@@ -228,7 +212,6 @@ public static class RevivedLoreAndScrapHelper
         RegisterSpaceshipSystems(directory, entries);
         RegisterGunReceivers(directory, entries);
         RegisterIntelReports(directory, entries);
-        RegisterMentorNotes(directory, entries);
 
         if (entries.Count == 0)
         {
@@ -254,7 +237,7 @@ public static class RevivedLoreAndScrapHelper
         ModHelper.AddLootGroupEntry(ModId, DumpingGroundGroupId, RevivedTableId, groupWeight);
 
         Debug.Log("[MoreConsequences] Revived " + entries.Count +
-            " dormant item(s) (ordinary cut curiosities, the spaceship-systems kit, antique gun receivers, and cut faction-intel/mentor notes) into the dumping-ground scrap pull via table '" +
+            " dormant item(s) (ordinary cut curiosities, the spaceship-systems kit, antique gun receivers, and cut faction-intel) into the dumping-ground scrap pull via table '" +
             RevivedTableId + "' (group weight " + groupWeight + ").");
     }
 
@@ -423,19 +406,6 @@ public static class RevivedLoreAndScrapHelper
         AddIntelReport(directory, "revived_intel_republic_2", IntelUnusedHelper.InitRepublicR2, entries);
         AddIntelReport(directory, "revived_intel_republic_3", IntelUnusedHelper.InitRepublicR3, entries);
         AddIntelReport(directory, "revived_intel_republic_4", IntelUnusedHelper.InitRepublicR4, entries);
-    }
-
-    // The two cut mentor notes plus the cut todo list - all three are
-    // `public static GameItem Xxx()` factories that build themselves
-    // completely via the REAL, currently-shipped "tutorial_page"/
-    // InitTutorialPage mentor-note system (see the class comment above) -
-    // registering them needs neither reflection nor `Empty()`, just the
-    // factory method itself.
-    private static void RegisterMentorNotes(UnusedDirectory directory, List<LootEntry> entries)
-    {
-        AddReadyItem(directory, "revived_mentor_note_rent", IntelUnusedHelper.CreateMentorNote3, MentorNoteWeight, entries);
-        AddReadyItem(directory, "revived_mentor_note_marketplace", IntelUnusedHelper.CreateNoteSupplyCrate, MentorNoteWeight, entries);
-        AddReadyItem(directory, "revived_todo_list", IntelUnusedHelper.CreateTodoList, MentorNoteWeight, entries);
     }
 
     // Reflection bridge for UnusedDirectory's `private instance` factories
