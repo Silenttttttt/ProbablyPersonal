@@ -21,6 +21,17 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "back":
+                // Drag the seller's goods to the back counter without buying.
+                foreach (GameItem it in EmporiumEntry.Instance.GetAllNonOwnedItem())
+                {
+                    if (!EmporiumEntry.Instance.GetBackInvItems().Contains(it))
+                    {
+                        GraphUtils.TryAcceptAll(EmporiumEntry.Instance.backInvinvElement, it);
+                    }
+                }
+
+                return "moved " + EmporiumEntry.Instance.GetBackInvItems().Count + " to the back";
             case "buy":
             {
                 // The player drags a seller's goods from the front counter to the back before buying.

@@ -99,5 +99,5 @@
 | P95 | QoL ideas from Pen's mod worth adding to Probably Personal (Muni: "a general mod, focus is consequences"); per-feature toggles in Mods → Settings | Med | P94 | todo | 12-12 | |
 | P96 | zh (Chinese) translation: biggest Workshop audience (Pen 224k subs, Chinese comments) | Med | P93 | todo | 12-12 | |
 | P97 | More events (Muni, after Shutter Events mod): new world/station events with price effects and consequences | Med | - | todo | 12-12 | |
-| P98 | Selling: price discount/increase only shown when one item is on the counter; show it per item / for several | High | - | todo | 12-12 | Muni: "really annoying" |
+| P98 | Selling: price discount/increase only shown when one item is on the counter; show it per item / for several | High | - | done, tested (-15% shows on every closed row) | 12-12 | TradeRowPatch |
 | P99 | Settings like Smart Inventory Arrange (grouped options, one-line help, per-feature toggles, compat diagnostics) | Med | P95 | todo | 12-12 | |
