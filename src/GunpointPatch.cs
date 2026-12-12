@@ -796,7 +796,8 @@ public static class Gunpoint
             {
                 // They never left the counter. Unless someone outside saw the
                 // shotgun, nobody knows there was a hold-up at all.
-                if (p.Fate == People.Dead && Rng.Next(100) < Severity.Against(WitnessPct))
+                // An aug's family grieves it, they don't mind that you robbed it first.
+                if (p.Fate == People.Dead && p.AugDay < 0 && Rng.Next(100) < Severity.Against(WitnessPct))
                 {
                     Person dead = p;
                     ModSafety.Try("Gunpoint.Witness", () => Spread(a, dead, true));

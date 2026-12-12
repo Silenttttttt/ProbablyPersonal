@@ -484,6 +484,7 @@ public static class PleaTalk
     // morning report says what they really did. Rarer for the trusting and
     // the loyal, never twice in a row from the same person's own record.
     public const int ConPct = 20;
+    public static bool ForceCon; // debug: the next eligible plea is a con
 
     public static bool Con(string id, AidRecord aid)
     {
@@ -508,6 +509,12 @@ public static class PleaTalk
         if (p != null && p.ConDay >= 0)
         {
             pct = 0; // found out once, they don't try the same act on you again
+        }
+
+        if (ForceCon)
+        {
+            ForceCon = false;
+            pct = 100;
         }
 
         if (Rng.Next(100) >= pct)

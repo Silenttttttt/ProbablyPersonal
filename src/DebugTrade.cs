@@ -575,7 +575,12 @@ public static class DebugTrade
             case "dumpsprite":
                 return DebugSprites.Dump(rest);
             case "slips":
-                return string.Join("\n---\n", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i.IsTag("SLIP_TITLE")).Select(i => i.GetTagReadonly("SLIP_TITLE").GetString() + ": " + i.GetTagReadonly("SLIP_BODY").GetString()).ToArray());
+                return string.Join("\n---\n", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i.IsTag("SLIP_TITLE") || i.IsTag("body")).Select(i => i.IsTag("SLIP_TITLE")
+                    ? i.GetTagReadonly("SLIP_TITLE").GetString() + ": " + i.GetTagReadonly("SLIP_BODY").GetString()
+                    : i.GetTagReadonly("title").GetString() + ": " + i.GetTagReadonly("body").GetString()).ToArray());
+            case "con":
+                PleaTalk.ForceCon = true;
+                return "the next plea you helped settles as a con";
             case "spawn":
                 return DebugItems.Spawn(rest);
             case "spawnwant":
