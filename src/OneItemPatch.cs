@@ -9,9 +9,9 @@ using System.Runtime.CompilerServices;
 // clearance buyers (already paying under market), someone the game already
 // marks Variety, or anyone with a big budget (it would cost you most of a big
 // sale). For the one thing they pay well over market, more the better they
-// stand with you: +200% from a stranger, up to +300% from a friendly regular,
-// down to +100% from someone with a grudge or a faction that dislikes you.
-// They bring 2.5 times the usual budget for it. Only the first item they'd
+// stand with you: +35% from a stranger, up to +55% from a friendly regular,
+// down to +15% from someone with a grudge or a faction that dislikes you.
+// They bring 1.5 times the usual budget for it. Only the first item they'd
 // take counts; others on the counter are greyed out so the wrong one can't be
 // sold by accident. Shown on the tablet as "One item".
 public static class OneItem
@@ -45,7 +45,8 @@ public static class OneItem
     }
 
     private const string BonusId = "oneItemBuyerBonus";
-    public const int BasePct = 200;
+    public const int BasePct = 35;
+    public const int Swing = 20;
     public const int MaxBudget = 350;
 
     private static ItemFeature Bonus(int pct)
@@ -63,15 +64,15 @@ public static class OneItem
     }
 
     // The same way the game gives Variety buyers their 15%.
-    // +200% from a stranger; standing moves it by up to 100 either way: half
+    // +35% from a stranger; standing moves it by up to 20 either way: half
     // from their faction's view of you, half from them (trust, or a grudge).
     public static int PctFor(StoreClient c)
     {
         Person p = People.Of(c);
         double faction = p == null ? 0 : Math.Max(-1.0, Math.Min(1.0, FactionRep(p.Faction) / 50.0));
         double own = p == null ? 0 : p.Grudge ? -1.0 : Math.Min(6, p.GoodTrades) / 6.0;
-        int pct = (int)Math.Round((BasePct + 100 * (faction + own) / 2) / 5) * 5;
-        return Math.Max(100, Math.Min(300, pct));
+        int pct = (int)Math.Round((BasePct + Swing * (faction + own) / 2) / 5) * 5;
+        return Math.Max(BasePct - Swing, Math.Min(BasePct + Swing, pct));
     }
 
     private static int FactionRep(string faction)
@@ -94,7 +95,7 @@ public static class OneItem
     }
 
     // They came out for one good thing and brought the money for it.
-    public const double BudgetFactor = 2.5;
+    public const double BudgetFactor = 1.5;
 
     private static void Attach(StoreClient c, Visit v)
     {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.33
+- **One-item buyers retuned.** +35% over market for the one item (+55% from a friendly regular, +15% if they or their faction dislike you), and 1.5× their usual budget. 1.0.29's +100–300% and 2.5× budget were far too generous.
+
 ## 1.0.32
 - **Killing someone sticks.** Their family never forgives you: the grudge is permanent (worse prices, cold lines); blood money only shortens how long they stay away.
 - **An apology has to be believed.** About 40% of the time (60% from a trusting relative, 20% from a sharp-eyed one, 15 less for each other killing in the last two weeks), and never if you'd robbed the person you shot. Not believed: they go to Security and come back angry later.
