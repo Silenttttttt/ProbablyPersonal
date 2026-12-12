@@ -144,8 +144,7 @@ public static class WantedDepthHelper
         client.spriteName = SpriteDict.GetRandomRevSpriteName();
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
-        client.nonShootable = true;
-        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer
+        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer, or held at gunpoint
         client.mainDialogue
             .SetText(client.displayName, L("wantedDepth_lafleur_tipoff_1"))
             .NextDialogue()
@@ -163,8 +162,7 @@ public static class WantedDepthHelper
         client.spriteName = SpriteDict.GetRandomRevSpriteName();
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
-        client.nonShootable = true;
-        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer
+        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer, or held at gunpoint
         client.mainDialogue.SetText(client.displayName, L("wantedDepth_lafleur_followup_1"));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
@@ -208,7 +206,6 @@ public static class WantedDepthHelper
         client.spriteName = SpriteDict.GetRandomSecSpriteName();
         client.clientFaction = "FACTION_SECURITY";
         client.dismissable = true;
-        client.nonShootable = true;
         client.mainDialogue
             .SetText(client.displayName, L("wantedDepth_leroy_tipoff_1"))
             .NextDialogue()
@@ -226,7 +223,6 @@ public static class WantedDepthHelper
         client.spriteName = SpriteDict.GetRandomSecSpriteName();
         client.clientFaction = "FACTION_SECURITY";
         client.dismissable = true;
-        client.nonShootable = true;
         client.mainDialogue.SetText(client.displayName, L("wantedDepth_leroy_followup_1"));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
@@ -243,7 +239,6 @@ public static class WantedDepthHelper
         client.spriteName = SpriteDict.GetRandomLowerLevelSpriteName();
         client.clientFaction = "FACTION_LOWER_LEVEL";
         client.dismissable = true;
-        client.nonShootable = true;
         client.mainDialogue
             .SetText(client.displayName, L("wantedDepth_bailey_followup_1"))
             .NextDialogue()

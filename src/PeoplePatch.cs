@@ -880,6 +880,14 @@ public static class People
             return false;
         }
 
+        // After a "Not my problem." people in need hear your shop doesn't do
+        // charity, and half of them don't come asking for a week.
+        if (c != null && Aftermath.IsPlea(c.identifier) && Aftermath.State.ColdUntil >= Today() && Rng.Next(100) < 50)
+        {
+            LastRefusal = "turned away a plea with \"Not my problem\" (ColdUntil)";
+            return false;
+        }
+
         if (!IsTracked(c))
         {
             return true;
@@ -2776,6 +2784,45 @@ public static class PeopleReportPatch
         People.ReportingRebel = null;
         ModSafety.Try("PeopleReportPatch.Postfix", () => People.OnReported(__state));
         ModSafety.Try("PeopleReportPatch.Answer", () => SecurityAnswer.Say(__state));
+    }
+}
+
+// Below -40 with Security they stop answering the call button (the game's
+// "alarm ignored" penalty), and the button just did nothing. Say so.
+[HarmonyLib.HarmonyPatch(typeof(StoreSecButton), "OnClick")]
+public static class SecurityIgnoredClickPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix()
+    {
+        ModSafety.Try("SecurityIgnoredClickPatch", () =>
+        {
+            if (PlayerStore.Instance != null && PlayerStore.Instance.IsClientPresent() && StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED"))
+            {
+                Notice.Toast("Dispatch doesn't pick up. Your standing with Security (" + StoreReputation.GetSecReputation() + ") is too low for them to come when you call.");
+            }
+        });
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreSecButton), "GetTooltip")]
+public static class SecurityIgnoredTooltipPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ref string __result)
+    {
+        try
+        {
+            if (PlayerStore.Instance != null && PlayerStore.Instance.IsClientPresent() && StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED"))
+            {
+                __result = "Security ignores your calls (reputation too low)";
+            }
+        }
+        catch (System.Exception)
+        {
+        }
     }
 }
 

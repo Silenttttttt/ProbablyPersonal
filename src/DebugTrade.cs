@@ -119,6 +119,17 @@ public static class DebugTrade
             case "news":
                 NewsUIManager.Instance.ToggleUI();
                 return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            case "robnews":
+            {
+                string[] a = rest.Split('|');
+                int ago = 0;
+                if (a.Length > 1)
+                {
+                    int.TryParse(a[1].Trim(), out ago);
+                }
+
+                return Gunpoint.DebugRobNews(a[0].Trim(), ago);
+            }
             case "headlines":
             {
                 // headlines <n>: n test stories in today's paper (layout and overflow checks).
@@ -565,7 +576,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | robnews <name>[|days ago] | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
 
     private static StoreClient Client()
     {

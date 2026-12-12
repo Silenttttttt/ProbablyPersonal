@@ -87,6 +87,7 @@ public sealed class AftermathState
     public Dictionary<string, int> SupplySold = new Dictionary<string, int>();     // last day you sold that kind of goods
     public Dictionary<string, int> SupplyPromised = new Dictionary<string, int>();
     public int FoodBankUntil = -1;   // food bank fed the corridor: no food thieves until this day
+    public int ColdUntil = -1;       // "Not my problem." got around: half the people in need don't bother asking until this day
     public int FoodBankGiven;        // credits of food sold to the food bank, reported next morning
     public HashSet<string> WantedShown = new HashSet<string>();
     public Dictionary<string, int> WantedCaptureDay = new Dictionary<string, int>();
@@ -1145,7 +1146,7 @@ public static class Aftermath
                 else if (Roll(50))
                 {
                     Outcome(false, "Sickness spreads on Deck 4", "Residents who could not get supplies are falling ill on the Lower Levels. Several say a corridor shop turned them away.", 3,
-                        "Someone in real need left your store with nothing and got worse. People are naming your shop: Lower Levels reputation down.", Lower, -3);
+                        (who != null ? who + " came to you in real need, left with nothing and got worse." : "Someone in real need left your store with nothing and got worse.") + " The neighbours blame your shop: Lower Levels reputation down.", Lower, -3);
                 }
 
                 break;
@@ -1278,6 +1279,7 @@ public static class Aftermath
         ModSafety.Try("Feuds.Night", Feuds.Night);
         ModSafety.Try("Kin.BloodVisits", Kin.BloodVisits);
         ModSafety.Try("Gunpoint.Settle", Gunpoint.Settle);
+        ModSafety.Try("Gunpoint.SentenceWarning", Gunpoint.SentenceWarning);
         ModSafety.Try("Infection.Spread", Infection.Spread);
 
         // Officer Lun asked yesterday (or earlier) and left with nothing.

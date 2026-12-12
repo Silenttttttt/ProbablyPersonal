@@ -66,6 +66,18 @@ public static class DebugChannel
                 return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
             case "selftest":
                 return SelfTest.Run();
+            case "speed":
+            {
+                // speed <n>: run the game clock n times faster (animations,
+                // typing text, timers) for quick testing; speed 1 is normal.
+                float n;
+                if (float.TryParse(rest, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out n))
+                {
+                    Time.timeScale = Mathf.Clamp(n, 0.1f, 20f);
+                }
+
+                return "time scale " + Time.timeScale;
+            }
             case "state":
                 return State();
             case "dialog":
@@ -137,7 +149,7 @@ public static class DebugChannel
                     return traded;
                 }
 
-                return DebugTrade.Help + "\ncommands: ping | selftest | state | dialog | advance [n] | choices | choose <i> | recorder [n] | ui [filter] | click <text or /path> | queue <" + string.Join("|", Creators.Keys.ToArray()) + "> | people [name] | night | screenshot <name>";
+                return DebugTrade.Help + "\ncommands: ping | selftest | speed <n> | state | dialog | advance [n] | choices | choose <i> | recorder [n] | ui [filter] | click <text or /path> | queue <" + string.Join("|", Creators.Keys.ToArray()) + "> | people [name] | night | screenshot <name>";
         }
     }
 

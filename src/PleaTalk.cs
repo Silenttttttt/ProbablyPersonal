@@ -586,6 +586,10 @@ public static class PleaTalk
                     return false;
                 }
 
+                // The upside of a hard no: word gets around that this shop
+                // doesn't do charity, and fewer people come asking for a week.
+                Aftermath.State.ColdUntil = Math.Max(Aftermath.State.ColdUntil, People.Today() + 7);
+                const string fewer = " Fewer people will come to you asking for help this week.";
                 string fac = aid != null && !string.IsNullOrEmpty(aid.Faction) ? aid.Faction : Lower;
                 if (fac == Market)
                 {
@@ -596,7 +600,7 @@ public static class PleaTalk
                         who + "'s crew heard you told {them} flat out it wasn't your problem. Down there, a hard no beats a soft maybe: black market reputation +1.",
                         "\"Not my problem\" is a language the black market speaks. " + who + "'s people respect it: reputation +1.",
                         who + " didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1.",
-                        "No lies, no maybes. " + who + "'s people noted it: black market reputation +1.")), Notice.Neutral);
+                        "No lies, no maybes. " + who + "'s people noted it: black market reputation +1.")) + fewer, Notice.Neutral);
                     return false;
                 }
 
@@ -626,7 +630,7 @@ public static class PleaTalk
                         who + " is repeating your \"not my problem\" to anyone who'll listen.",
                         "\"Not my problem.\" " + who + " made sure the whole deck knows you said it.",
                         who + " came to you in need and got \"not my problem\". People who've been there remember that.",
-                        "Word of how you sent " + who + " off is going round.")) + " " + People.Capital(People.FactionName(fac)) + " reputation " + hit + "." + ties, Notice.Bad);
+                        "Word of how you sent " + who + " off is going round.")) + " " + People.Capital(People.FactionName(fac)) + " reputation " + hit + "." + ties + fewer, Notice.Bad);
                     return false;
                 }
 
@@ -756,7 +760,7 @@ public static class PleaTalk
                 }
                 else
                 {
-                    tail = One(" And you told {them} it was not your problem.", " After \"not my problem\", nobody was surprised.", " People remember who said \"not my problem\".", " It was not your problem, you said.");
+                    tail = One(" You'd told {them} it was not your problem, and that got around too.", " Telling {them} \"not my problem\" made it worse.", " What you said to {them}, \"not my problem\", is being repeated.", " \"Not my problem,\" you told {them}. People heard.");
                 }
 
                 break;

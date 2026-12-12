@@ -26,7 +26,9 @@ public sealed class GunpointState
     public int TimesTaken;
     public int HoldDays = 3;
     public string LastVictim;                      // the latest person you held up (people talk about it)
-    public string LastKilled;                      // the latest non-aug you shot dead                       // how long they keep it this time, at least
+    public string LastKilled;                      // the latest non-aug you shot dead
+    public List<string> RobLog = new List<string>(); // "day|name" of recent gunpoint victims (one newspaper story)
+    public int SentenceBand;                         // last warned sentence band (2 prison, 3 execution)
 }
 
 public static class Confiscation
@@ -347,7 +349,7 @@ public static class Confiscation
     {
         return "shotgun " + (PlayerStore.Instance != null && PlayerStore.Instance.isShootingUnlocked ? "held" : "not held")
             + ", confiscated " + State.Confiscated + (State.Confiscated ? " since day " + State.ConfiscatedDay + (State.ReturnQueuedDay >= 0 ? ", return officer queued day " + State.ReturnQueuedDay : "") : "")
-            + "; investigation " + Investigation() + "%; recent kills " + Recent(State.Kills) + ", robberies " + Recent(State.Robberies) + ", reported " + Recent(State.Reported) + ", times taken " + State.TimesTaken
+            + "; investigation " + Investigation() + "%; record " + (PlayerStore.Instance != null && PlayerStore.Instance.secData != null ? PlayerStore.Instance.secData.GetTotalCrimeValue() : -1) + " (warned band " + State.SentenceBand + "); Security rep " + StoreReputation.GetSecReputation() + (StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED") ? " (ignores calls)" : "") + "; recent kills " + Recent(State.Kills) + ", robberies " + Recent(State.Robberies) + ", reported " + Recent(State.Reported) + ", times taken " + State.TimesTaken
             + "; next non-aug kill: " + Score() + "% chance they take it";
     }
 

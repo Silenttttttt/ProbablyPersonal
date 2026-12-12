@@ -3,8 +3,13 @@
 ## 1.0.29
 - **Newspaper keeps the game's own news.** With several of the mod's stories, the game's events (price surges, shortages, contests) could be pushed off the page. They now always keep a card of their own. Up to two extra stories go into the empty space under a short card, with a dividing line and a headline like the paper's own, and a story that doesn't fit runs the next morning.
 - **People tab portraits** of some engineers and other packed portraits were zoomed in and cut off; they're framed like everyone else's.
-- **One-item buyers** never have 350₵ or more to spend (a rich buyer taking one thing cost you most of a big sale), and they pay far more for that one item: +200% from a stranger, up to +300% from a friendly regular, down to +100% if they or their faction dislike you (was +15%). Anything else you put out for them is greyed out ("One item only"), so the wrong one can't be sold by accident.
+- **One-item buyers** never have 350₵ or more to spend (a rich buyer taking one thing cost you most of a big sale), and they pay far more for that one item: +200% from a stranger, up to +300% from a friendly regular, down to +100% if they or their faction dislike you (was +15%). Anything else you put out for them is greyed out ("One item only"), so the wrong one can't be sold by accident. They bring 2.5 times their usual budget for it.
 - **Passenger Cabin** from the scrap can be picked up and sold (the game's unfinished part refused to leave wherever it landed). The Large Storage Bay, an unfinished 20×20 container that got stuck the same way, no longer turns up in the scrap.
+- **"Not my problem." has a point now.** Word gets around that your shop doesn't do charity, and for a week half the people in need don't come asking. The reputation cost stays. The report line names who you turned away and reads more naturally.
+- **Robbery news folds across days.** Hold-ups while the story is still running (3 days) join it ("over the last few days") instead of running as a second story.
+- **Your Security record warns you.** The morning report says when your record would mean prison if Security arrested you now, and again when it would mean execution. Reported armed robberies weigh less (100₵ + a third of the cash taken + 10 per item, was 150₵ + half + 15).
+- **Calling Security when they ignore you** (Security reputation −40 or worse) says so instead of doing nothing.
+- **The Revolution and wanted-poster go-betweens** can be held at gunpoint like anyone else.
 
 ## 1.0.28
 - **Gunpoint plays properly.** While the gun is up and they're talking, a click moves the conversation on instead of firing, and a click on a choice never fires. "Hand it over." takes cash from buyers and people who came to talk, goods from sellers, and both from people doing both. "Better prices. Now." only shows when they're trading. One-of-a-kind characters (the Landlord, Odin, Eleanor) keep the game's own reaction.

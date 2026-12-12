@@ -11,8 +11,9 @@ using System.Runtime.CompilerServices;
 // sale). For the one thing they pay well over market, more the better they
 // stand with you: +200% from a stranger, up to +300% from a friendly regular,
 // down to +100% from someone with a grudge or a faction that dislikes you.
-// Only the first item they'd take counts; others on the counter are greyed
-// out so the wrong one can't be sold by accident. Shown on the tablet as "One item".
+// They bring 2.5 times the usual budget for it. Only the first item they'd
+// take counts; others on the counter are greyed out so the wrong one can't be
+// sold by accident. Shown on the tablet as "One item".
 public static class OneItem
 {
     private sealed class Visit
@@ -92,10 +93,17 @@ public static class OneItem
         return 0;
     }
 
+    // They came out for one good thing and brought the money for it.
+    public const double BudgetFactor = 2.5;
+
     private static void Attach(StoreClient c, Visit v)
     {
         v.Pct = PctFor(c);
         int pct = v.Pct;
+        if (c.useClientBudget && c.GetBudget() > 0)
+        {
+            c.OverrideBudget((int)Math.Round(c.GetBudget() * BudgetFactor));
+        }
         c.onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemAddedToCounters, (Action<GameItem>)(item =>
         {
             if (GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID(BonusId) == null)

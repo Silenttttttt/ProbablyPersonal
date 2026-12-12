@@ -553,37 +553,111 @@ public static class Gunpoint
             Name = name,
             Faction = faction,
             Robbery = real,
-            Amount = real ? 150 + cash / 2 + 15 * (goods != null ? goods.Count : 0) : 60,
+            Amount = real ? 100 + cash / 3 + 10 * (goods != null ? goods.Count : 0) : 60,
             ReportPct = ReportChance(c, p, real),
             Criminal = Criminal(c)
         });
     }
 
     // One article for the day's hold-ups, naming everyone, not one each.
-    private static int _robDay = -1;
-    private static readonly List<string> RobVictims = new List<string>();
     private const string RobTitleOne = "Shopkeeper robs customer at gunpoint";
     private const string RobTitleMany = "Shopkeeper robs customers at gunpoint";
+
+    // One story for every hold-up still in the news (a story runs 3 days):
+    // a robbery the next day joins the earlier names instead of running as a
+    // second story beside it.
+    private const int RobNewsDays = 3;
 
     private static void RobberyNews(string who)
     {
         int today = People.Today();
-        if (_robDay != today)
+        GunpointState st = Confiscation.State;
+        if (st.RobLog == null)
         {
-            _robDay = today;
-            RobVictims.Clear();
+            st.RobLog = new List<string>();
         }
 
-        if (!RobVictims.Contains(who))
+        // A story from before the log existed: take its names from the text.
+        foreach (Headline h in Aftermath.State.News)
         {
-            RobVictims.Add(who);
+            if ((h.Title == RobTitleOne || h.Title == RobTitleMany) && h.Until >= today && !string.IsNullOrEmpty(h.Body))
+            {
+                int end = h.Body.IndexOf(" all say", StringComparison.Ordinal);
+                if (end < 0)
+                {
+                    end = h.Body.IndexOf(" says", StringComparison.Ordinal);
+                }
+
+                if (end > 0)
+                {
+                    foreach (string name in h.Body.Substring(0, end).Replace(" and ", ", ").Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        if (!st.RobLog.Any(e => e.EndsWith("|" + name, StringComparison.Ordinal)))
+                        {
+                            st.RobLog.Add(h.Day + "|" + name);
+                        }
+                    }
+                }
+            }
         }
 
-        Aftermath.State.News.RemoveAll(h => h.Day == today && (h.Title == RobTitleOne || h.Title == RobTitleMany));
-        bool many = RobVictims.Count > 1;
+        st.RobLog.Add(today + "|" + who);
+        List<string> victims = new List<string>();
+        HashSet<int> days = new HashSet<int>();
+        List<string> keep = new List<string>();
+        foreach (string entry in st.RobLog)
+        {
+            int bar = entry.IndexOf('|');
+            int day;
+            if (bar <= 0 || !int.TryParse(entry.Substring(0, bar), out day) || today - day >= RobNewsDays)
+            {
+                continue;
+            }
+
+            keep.Add(entry);
+            days.Add(day);
+            string name = entry.Substring(bar + 1);
+            if (!victims.Contains(name))
+            {
+                victims.Add(name);
+            }
+        }
+
+        st.RobLog = keep;
+        // The earlier story gives way to the combined one. One already in this
+        // morning's paper stays in it (a trailing space keeps it apart so it isn't merged
+        // into) and ends tonight.
+        foreach (Headline h in Aftermath.State.News)
+        {
+            if ((h.Title == RobTitleOne || h.Title == RobTitleMany) && h.Until >= today && h.Printed == today)
+            {
+                h.Title += " ";
+                h.Until = today;
+            }
+        }
+
+        Aftermath.State.News.RemoveAll(h => (h.Title == RobTitleOne || h.Title == RobTitleMany) && h.Until >= today);
+        bool many = victims.Count > 1;
+        string when = days.Count > 1 ? " over the last few days." : " one after another, on the same day.";
         News.Add(many ? RobTitleMany : RobTitleOne,
-            News.JoinNames(RobVictims) + (many ? " all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun, one after another, on the same day."
-                : " says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had."), 3);
+            News.JoinNames(victims) + (many ? " all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun" + when
+                : " says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had."), RobNewsDays);
+    }
+
+    // Debug: robnews <name> [days ago]. A past robbery only goes in the log;
+    // today's runs the story. Returns the robbery story as it stands.
+    public static string DebugRobNews(string who, int daysAgo)
+    {
+        if (daysAgo > 0)
+        {
+            Confiscation.State.RobLog.Add((People.Today() - daysAgo) + "|" + who);
+        }
+        else
+        {
+            RobberyNews(who);
+        }
+
+        return string.Join("\n", Aftermath.State.News.Where(h => h.Title != null && h.Title.StartsWith("Shopkeeper robs")).Select(h => "[" + h.Title + "] day " + h.Day + " until " + h.Until + " edition " + h.Edition + " printed " + h.Printed + ": " + h.Body).ToArray());
     }
 
     // They're gone: now they decide what to do about it.
@@ -676,6 +750,34 @@ public static class Gunpoint
         Aftermath.AddInspectionPressure(pressure);
         Confiscation.State.Reported.Add(People.Today());
         Notice.Post("Someone reported you to Security.", line + " " + (robbery ? "Armed robbery" : "Threatening a customer") + " is on your file now, and inspections come sooner.", Notice.Bad);
+        SentenceWarning();
+    }
+
+    // The game sentences you by your record's total when Security finally
+    // arrests you: a fine under 300, prison under 1500, execution above. It
+    // only showed on the Status tab, so the first sign of the top band could be
+    // the arrest itself. Say it once each time the record moves up a band.
+    public static void SentenceWarning()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.secData == null)
+        {
+            return;
+        }
+
+        int total = store.secData.GetTotalCrimeValue();
+        int band = total >= 1500 ? 3 : total >= 300 ? 2 : total >= 100 ? 1 : 0;
+        GunpointState st = Confiscation.State;
+        if (band > st.SentenceBand && band >= 2)
+        {
+            Notice.Post(band == 3 ? "Your Security record now means execution." : "Your Security record now means prison.",
+                band == 3
+                    ? "If Security arrests you now, they will execute you: your record is that bad. It only fades slowly, a little each day you stay clean."
+                    : "If Security arrests you now, you go to prison: your record is that bad. A few more crimes and it would be an execution.",
+                Notice.Bad);
+        }
+
+        st.SentenceBand = band;
     }
 
     public const string ArmedRobbery = "MC_ARMED_ROBBERY";
