@@ -45,7 +45,7 @@
 | P60 | Wording: my family Rhea, barter offers, aug rumours, People tie labels (leads/boss, debts), rep "The Lower Levels" | Med | - | done 1.0.34 | 12-12 | |
 | P61 | Customer side lines (fakes, plea recall) in their speech bubble, not toasts | Med | - | done 1.0.34 | 12-12 | |
 | P62 | Hold-ups spread only when the victim leaves (or 30% witness); no bounty for a robbed aug; Pull the trigger / Go choices; hint bar hidden in the talk | High | - | done 1.0.34 | 12-12 | tested: no bounty, deferred note, trigger fires |
-| P63 | Upload 1.0.34 to Workshop (Muni, steamcmd); then reply to Chat under #20 with one-item numbers + fixes | Med | - | waiting on Muni | 12-12 | |
+| P63 | Upload 1.0.34 to Workshop (Muni, steamcmd) | Med | - | done | 12-12 | Chat already answered; no extra reply |
 | P64 | Verify in game: con morning line, no-bounty slip, witness path, one-item tag | Low | - | done | 12-12 | all seen on test save; witness fired on an aug and contradicted the grief line: augs now exempt. Still unseen: hover tooltip, fake-seller bubble, Rock Bottom migrations (Muni's save) |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
