@@ -487,11 +487,23 @@ public static class Gunpoint
         public int Amount;
         public int ReportPct;
         public bool Criminal;
+        // What the corridor hears once they're out of the door.
+        public string Outcome;
+        public int Rep;
+        public string What;
+        public string Heard;
+        public string Describe;
     }
+
+    // Augs you robbed at gunpoint: kill one and Security pays no bounty.
+    public static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> RobbedAugs = new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
+    public const int WitnessPct = 30;
 
     private static readonly List<Aftershock> Pending = new List<Aftershock>();
 
-    // Grudge, ties, faction and news now; Security or a reprisal once they leave.
+    // Their grudge now. Faction, ties, fear and news only once they walk out
+    // and tell people (or someone outside saw the shotgun); Security or a
+    // reprisal after that.
     public static void Consequences(StoreClient c, Person p, string outcome, bool robbery, int cash = 0, List<string> goods = null)
     {
         string faction = People.FactionOf(c);
@@ -522,31 +534,16 @@ public static class Gunpoint
             p.TrustXp = 0;
         }
 
-        if (!string.IsNullOrEmpty(faction))
-        {
-            Rep.Mod(faction, rep);
-        }
-
-        string heard = Ties(p, outcome);
-        string facName = !string.IsNullOrEmpty(faction) ? People.Capital(People.FactionName(faction)) : "The corridor";
-        Notice.Post(name + (outcome == "defied" ? " called your bluff." : " won't forget the shotgun."),
-            "You held " + name + " at gunpoint and " + what + ". " + facName + " reputation " + rep + "." + heard,
-            outcome == "defied" ? Notice.Bad : Notice.Neutral);
-
-        if (robbery && outcome != "defied")
-        {
-            Confiscation.State.Robberies.Add(People.Today());
-            Confiscation.State.LastVictim = name;
-            RobberyNews(p != null ? People.Describe(p) : name);
-        }
-
-        // Running them off is rude, not a crime anyone reports.
-        if (outcome == "fled")
-        {
-            return;
-        }
-
         bool real = robbery && outcome != "defied";
+        if (real && c.isAug)
+        {
+            object mark;
+            if (!RobbedAugs.TryGetValue(c, out mark))
+            {
+                RobbedAugs.Add(c, new object());
+            }
+        }
+
         Pending.Add(new Aftershock
         {
             PersonId = p != null ? p.Id : null,
@@ -555,8 +552,36 @@ public static class Gunpoint
             Robbery = real,
             Amount = Severity.Scale(real ? 100 + cash / 3 + 10 * (goods != null ? goods.Count : 0) : 60),
             ReportPct = Severity.Against(ReportChance(c, p, real)),
-            Criminal = Criminal(c)
+            Criminal = Criminal(c),
+            Outcome = outcome,
+            Rep = rep,
+            What = what,
+            Describe = p != null ? People.Describe(p) : name
         });
+    }
+
+    // The corridor hears about it: faction, their people, fear, the paper.
+    private static void Spread(Aftershock a, Person p, bool witnessed)
+    {
+        if (!string.IsNullOrEmpty(a.Faction))
+        {
+            Rep.Mod(a.Faction, a.Rep);
+        }
+
+        string heard = p != null ? Ties(p, a.Outcome) : "";
+        string facName = !string.IsNullOrEmpty(a.Faction) ? People.Capital(People.FactionName(a.Faction)) : "The corridor";
+        string body = witnessed
+            ? "Someone outside saw you hold " + a.Name + " at gunpoint before you shot " + Pron.Fill(p, "{them}") + ". " + facName + " reputation " + a.Rep + "." + heard
+            : "You held " + a.Name + " at gunpoint and " + a.What + ". " + facName + " reputation " + a.Rep + "." + heard;
+        Notice.Post(witnessed ? "Someone saw the hold-up." : a.Name + (a.Outcome == "defied" ? " called your bluff." : " won't forget the shotgun."),
+            body, a.Outcome == "defied" || witnessed ? Notice.Bad : Notice.Neutral);
+
+        if (a.Robbery)
+        {
+            Confiscation.State.Robberies.Add(People.Today());
+            Confiscation.State.LastVictim = a.Name;
+            RobberyNews(a.Describe);
+        }
     }
 
     // One article for the day's hold-ups, naming everyone, not one each.
@@ -670,10 +695,27 @@ public static class Gunpoint
             Person p = null;
             if (a.PersonId != null && People.State.All.TryGetValue(a.PersonId, out p) && p.Fate != People.Alive)
             {
-                continue; // dead or held: nobody is reporting anything
+                // They never left the counter. Unless someone outside saw the
+                // shotgun, nobody knows there was a hold-up at all.
+                if (p.Fate == People.Dead && Rng.Next(100) < Severity.Against(WitnessPct))
+                {
+                    Person dead = p;
+                    ModSafety.Try("Gunpoint.Witness", () => Spread(a, dead, true));
+                }
+                else if (p.Fate == People.Dead && p.GrudgeWhy != null && p.GrudgeWhy.Contains("gunpoint"))
+                {
+                    p.GrudgeWhy = null;
+                }
+
+                continue;
             }
 
-            ModSafety.Try("Gunpoint.Settle", () => React(a, p));
+            Person who = p;
+            ModSafety.Try("Gunpoint.Spread", () => Spread(a, who, false));
+            if (a.Outcome != "fled")
+            {
+                ModSafety.Try("Gunpoint.Settle", () => React(a, who));
+            }
         }
     }
 
@@ -1059,6 +1101,59 @@ public static class GunpointCrimeNamePatch
         if (crimeID == Gunpoint.ArmedRobbery)
         {
             __result = "Armed robbery";
+        }
+    }
+}
+
+// An aug you robbed at gunpoint and then shot: what it carried was your
+// payout, so Security pays no cash bounty (reputation and the drop in aug
+// presence still count). The slip says why.
+[HarmonyLib.HarmonyPatch(typeof(AugHelper), "OnGoodKill")]
+public static class RobbedAugBountyPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool NoBounty;
+
+    public static void Prefix()
+    {
+        NoBounty = false;
+        ModSafety.Try("RobbedAugBounty.Prefix", () =>
+        {
+            StoreClientInstance shot = AugHelper.GetShotClient();
+            StoreClient c = shot != null ? shot.GetClientBlueprint() : null;
+            object mark;
+            NoBounty = c != null && Gunpoint.RobbedAugs.TryGetValue(c, out mark);
+        });
+    }
+
+    public static void Postfix()
+    {
+        NoBounty = false;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "ModCash")]
+public static class RobbedAugCashPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(int value)
+    {
+        return !(RobbedAugBountyPatch.NoBounty && value > 0);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(LocHelper), "GetLocalizedMechanic")]
+public static class RobbedAugSlipPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(string key, ref string __result)
+    {
+        if (RobbedAugBountyPatch.NoBounty && key == "mech_aug_kill_slip")
+        {
+            __result = "Aug confirmed and neutralized. No bounty is paid: you robbed it at gunpoint before you shot it, and what it carried is already in your till.";
         }
     }
 }
