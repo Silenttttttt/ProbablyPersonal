@@ -63,6 +63,7 @@ public sealed class Person
     public int FeudAskDay = -1;
     public int ArmedDay = -1;   // day you sold them that weapon
     public int BloodDay = -1;   // day they come to the counter about a death you caused
+    public int MournUntil = -1; // after facing you about it, they don't come in to trade until this day
     public bool ArmedGun;
     public int LastDay = -1;    // day they last walked in
     public string PleaWord;     // what they remember of your answer to a plea (PleaTalk.Recall)
@@ -443,7 +444,9 @@ public static class People
         }
 
         p.Grudge = true;
-        if (string.IsNullOrEmpty(p.GrudgeWhy) && !string.IsNullOrEmpty(why))
+        // A killing outweighs whatever they held against you before.
+        bool weightier = why != null && why.StartsWith("you killed", StringComparison.Ordinal) && (p.GrudgeWhy == null || !p.GrudgeWhy.StartsWith("you killed", StringComparison.Ordinal));
+        if ((string.IsNullOrEmpty(p.GrudgeWhy) || weightier) && !string.IsNullOrEmpty(why))
         {
             p.GrudgeWhy = why;
         }
@@ -1037,9 +1040,11 @@ public static class People
                 return !optional;
             }
 
-            if (pinned == null && !Kin.Arrival(person) && optional)
+            // Someone you killed one of theirs comes to face you, not to trade;
+            // and for a while after that they don't come in at all.
+            if (!Kin.Arrival(person, c) && (optional || pinned != null))
             {
-                LastRefusal = "if (!Kin.Arrival(person) && optional)";
+                LastRefusal = "Kin.Arrival (wrecked the counter, or mourning)";
                 return false;
             }
 
@@ -1057,7 +1062,10 @@ public static class People
         Person speaker = person;
         ModSafety.Try("Street.OnArrive", () => Street.OnArrive(c, speaker));
         ModSafety.Try("Supplier.OnArrive", () => Supplier.OnArrive(c, speaker));
-        ModSafety.Try("Talk.Add", () => Talk.Add(c, speaker));
+        if (!Kin.Reckoning(c))
+        {
+            ModSafety.Try("Talk.Add", () => Talk.Add(c, speaker));
+        }
         ByClient.Add(c, new PersonTag { Who = person });
         return true;
     }

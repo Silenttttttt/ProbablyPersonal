@@ -810,7 +810,8 @@ public static class Gunpoint
 
                 People.Hate(q, "you pulled a gun on " + p.Name);
                 Kin.RevealLater(p, q);
-                cold.Add(q.Name);
+                string rel = Kin.Relation(p, link, q);
+                cold.Add(rel != null ? q.Name + " (" + rel + ")" : q.Name);
             }
             else if (link.Kind == "rival" && serious)
             {

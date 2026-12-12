@@ -766,12 +766,7 @@ public static class WantedResurfaceHelper
         WantedDepthHelper.ShownOnce.Add(key);
         manager.AddClient(WantedDepthHelper.CreateLafleurTipOff());
         state.LastAppearDay = today;
-
-        StoreUIManager ui = StoreUIManager.Instance;
-        if (ui != null)
-        {
-            ui.Notify("Arthur Lafleur, the Revolution man on your wanted posters, is still wanted. One of his people is coming by today.", "default");
-        }
+        // No announcement: the go-between says who sent him when he arrives.
     }
 }
 

@@ -107,6 +107,33 @@ public static class Kin
         }
     }
 
+    // What q is to p, short, for a bracket after q's name: "her mother",
+    // "his friend", "their crewmate".
+    public static string Relation(Person p, Link l, Person q)
+    {
+        if (l == null || q == null)
+        {
+            return null;
+        }
+
+        string what = RoleName(l, q);
+        if (what == null)
+        {
+            switch (l.Kind)
+            {
+                case "friend": what = "friend"; break;
+                case "crew": what = "crewmate"; break;
+                case "follows": what = "boss"; break;
+                case "leads": what = "follower"; break;
+                case "rival": what = "rival"; break;
+                default: return null;
+            }
+        }
+
+        int g = People.GenderOf(p);
+        return (g > 0 ? "her " : g < 0 ? "his " : "their ") + what;
+    }
+
     private static string Phrase(string kind)
     {
         switch (kind)
@@ -798,31 +825,81 @@ public static class Kin
         }
     }
 
-    // Called when a roster person is about to be queued. Returns false when
-    // they came to settle a death instead of to trade.
-    public static bool Arrival(Person p)
+    // Called when a person is about to be queued. Returns false when they
+    // don't come in to trade: they wrecked the counter over a death, or
+    // they're still mourning one you caused. The first visit after a killing
+    // is a reckoning: they say their piece and leave without trading.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> Reckonings = new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
+
+    public static bool Reckoning(StoreClient c)
     {
-        if (string.IsNullOrEmpty(p.BloodFor) || p.Settled)
+        object o;
+        return c != null && Reckonings.TryGetValue(c, out o);
+    }
+
+    public static bool Arrival(Person p, StoreClient c)
+    {
+        if (string.IsNullOrEmpty(p.BloodFor))
         {
             return true;
         }
 
+        int today = People.Today();
+        if (p.Settled)
+        {
+            return today >= p.MournUntil;
+        }
+
         p.Settled = true;
+        p.MournUntil = today + 14;
         PlayerStore store = PlayerStore.Instance;
         if (store != null && Rng.Next(100) < 35)
         {
             int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
-                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + (cost > 0 ? cost + " credits of damage. " : "there was nothing in the till to pay for it. ") + Pron.Fill(p, "{They} consider it settled; {they} will still not trade kindly.").Replace("She consider", "She considers").Replace("He consider", "He considers"),
+                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + (cost > 0 ? cost + " credits of damage. " : "there was nothing in the till to pay for it. ") + Pron.Fill(p, "{They} won't come in to trade for a long while."),
                 Notice.Bad);
             News.Add("Scene at corridor shop", "A relative of " + p.BloodFor + ", who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.", 2);
             return false;
         }
 
-        Notice.Post(p.Name + " is here. You killed " + p.BloodFor + ".",
-            p.Name + " came into the store for the first time since you killed " + p.BloodFor + ". " + Pron.Fill(p, "{They} chose to do business, on {their} terms."),
+        if (c != null)
+        {
+            Reckon(p, c);
+        }
+
+        Notice.Post(p.Name + " came to face you about " + p.BloodFor + ".",
+            p.Name + " came in about " + p.BloodFor + ", said what " + Pron.Fill(p, "{they}") + " came to say and left without trading. " + Pron.Fill(p, "{They} won't deal with you for a couple of weeks, and won't forget it after."),
             Notice.Bad);
         return true;
+    }
+
+    // Their visit is only words: the dead person's name, who they were to
+    // them, and that they won't trade with you.
+    private static void Reckon(Person p, StoreClient c)
+    {
+        Person dead = People.State.All.Values.FirstOrDefault(q => q.Name == p.BloodFor);
+        Link link = dead == null ? null : LinksOf(p).FirstOrDefault(l => l.To == dead.Id);
+        string rel = link != null ? RoleName(link, dead) ?? (link.Kind == "crew" ? "crewmate" : link.Kind) : null;
+        string first = Names.First(p.BloodFor);
+        string[][] sets =
+        {
+            new[] { "You killed my " + (rel ?? "friend") + ". " + first + ".", "I wanted to see the face of the one who did it.", "I'm not here to buy and I'm not here to sell. Just so you remember me." },
+            new[] { first + " was my " + (rel ?? "friend") + ".", "{They} came in here to trade and never came home.", "I won't take a credit from you. Not ever." },
+            new[] { "Do you know who I am? " + first + "'s " + (rel ?? "friend") + ".", "You put {them} down at this counter.", "Look at me. That's all I came for." },
+        };
+        string[] lines = sets[Rng.Next(sets.Length)];
+        Dialogue d = new Dialogue();
+        Dialogue at = d;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = dead != null ? Pron.Fill(dead, lines[i]) : lines[i].Replace("{They}", "They").Replace("{them}", "them");
+            at = i == 0 ? at.SetText(c.displayName, line) : at.NextDialogue().SetText(c.displayName, line);
+        }
+
+        c.mainDialogue = d;
+        c.clientIntent = StoreClient.ClientIntent.UNDEFINED;
+        Reckonings.Add(c, new object());
     }
 
     // Short line for the walk-in banner.
