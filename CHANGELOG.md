@@ -8,7 +8,7 @@
 - **One-item buyers leave** once they have their item. Augs say the after-sale and goodbye lines in their own voice.
 - **The rent collector is always the last customer of the day.**
 - **Small talk:** a topic someone already raised today isn't repeated by the next customer. Gossip about what happened at your counter is said to your face. Lists of names read "A, B and C".
-- **Portraits:** 13 of the game's own portraits repainted where the neck was broken: hair stopping in a flat cut above the shoulders (10), a head sunk into the collar (2) and odd gold marks on a neck (1).
+- **Portraits:** 13 of the game's own portraits repainted where the neck was broken: hair stopping in a flat cut above the shoulders (10), a head sunk into the collar (2) and a neck with gold marks and a line across it (1).
 - The Deck 4 sickness story is about the one person you turned away, not "several".
 
 ## 1.0.37
