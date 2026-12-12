@@ -2,6 +2,7 @@
 
 ## 1.0.34
 - **Lower Level Inventors from older saves get a name.** 1.0.14 made them ordinary people, but records created before that kept "Lower Level Inventor" as their name. They now get a real name when the save loads.
+- **No "has turned up today" toast** when a cut character like Billy comes in. They show up at the counter like anyone else.
 
 ## 1.0.33
 - **One-item buyers retuned.** +35% over market for the one item (+55% from a friendly regular, +15% if they or their faction dislike you), and 1.5× their usual budget. 1.0.29's +100–300% and 2.5× budget were far too generous.

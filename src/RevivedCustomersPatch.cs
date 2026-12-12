@@ -139,12 +139,6 @@ using HarmonyLib;
 //     the live RNG.GetRandomInt(min, max) helper) -
 //     never more than one extra customer per day from this patch.
 //
-// Flavour touch: StoreUIManager.Instance.Notify(message, "default") is the
-// same confirmed, already-used-in-this-mod notification call as
-// EarlyGameOverWarningPatch.cs. The message only ever echoes the client's own
-// real displayName (set by its own factory method above) plus a generic
-// "rare face" framing - no new backstory/lore is invented beyond what each
-// factory method's own IL already shows.
 // Integration pass: which archetype gets picked on a spawn hit is now
 // state-reactive instead of a flat uniform roll across all 13.
 //
@@ -399,13 +393,6 @@ public static class RevivedCustomersHelper
         // trade-trust bias as any other archetype, no fix needed.
         manager.AddClient(client);
         _lastSpawnDayCounter = today;
-
-        StoreUIManager ui = StoreUIManager.Instance;
-        if (ui != null)
-        {
-            string name = string.IsNullOrEmpty(client.displayName) ? "Someone" : client.displayName;
-            ui.Notify(name + " has turned up today - a rare face you don't usually see around here.", "default");
-        }
     }
 }
 
