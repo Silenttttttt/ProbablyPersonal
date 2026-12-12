@@ -11,10 +11,12 @@
 - **Lower Levels people keep working clothes.** When the lower-level faces run out, the mod borrows faces from other working-class pools (or a dead person's) before Upper Levels ones. Lower Levels people who were given an Upper Levels face get a working-class one when the save loads.
 - People tab labels read from the other person's side: someone who works for the person in the middle says "works for them" (not "leads"), their boss says "boss", and debts say "owes them money" or "lent them money".
 - Wholesale sellers' barter offers say what the discount is on ("each one you sell me takes 8% off what I'm selling, up to 24%"). Aug rumours in small talk say they're about augs.
+- **Shoot from the hold-up.** The hold-up menu has "Pull the trigger.", and after you've robbed someone or told them to get out they ask if they can go: "Go." or "Pull the trigger." (During the talk a click moves the conversation on, so the shoot/holster hint is hidden until it's over.)
 - **A hold-up only gets out if they walk out.** The faction reputation hit, their people hearing, Fear and the newspaper story now happen when the victim leaves your shop, not the moment you lower the gun. Shoot them before they leave and nobody knows, unless someone outside saw the shotgun (30%, scaled by difficulty).
 - **No bounty for an aug you robbed first.** What it carried was your payout: Security pays no cash for the kill (the reputation and the drop in aug presence still count), and the slip says why. Nothing is taken back from your inventory.
 - **Customers speak in their own bubble.** Lines a customer says outside the main conversation (a nervous seller of a fake, an honest one owning up, a shrug, bringing up your answer to their plea) show in their speech bubble and the recorder instead of a toast at the top.
 - No "is back again" toast when a wanted follow-up character returns.
+- A plea's "Tell me more." ends with someone close to them by name ("My cousin Ines Whitlock will hear how this goes.") instead of "People know me: Family of…". Reputation lines say "Lower Levels reputation -2", not "The Lower Levels reputation".
 - Small talk names the relation ("my cousin Rhea", not "my family Rhea").
 
 ## 1.0.33

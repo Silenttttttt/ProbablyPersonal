@@ -396,6 +396,17 @@ public static class DebugTrade
                 StartOfDayUIManager.Instance.OpenUI();
                 return "report lines " + logs.Count;
             }
+            case "makeaug":
+            {
+                StoreClient c = Client();
+                if (c == null)
+                {
+                    return "nobody at the counter";
+                }
+
+                AugHelper.MakeDisguisedAug(c, 1);
+                return c.displayName + " is now an aug (tier 1)";
+            }
             case "aim":
                 StoreUIManager.Instance.EnterShootingMode();
                 return "gun raised";
@@ -593,7 +604,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | robnews <name>[|days ago] | reckon <name> | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | makeaug | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | robnews <name>[|days ago] | reckon <name> | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
 
     private static StoreClient Client()
     {

@@ -384,7 +384,6 @@ public static class PleaTalk
     private static Dialogue MoreAbout(StoreClient c)
     {
         Person p = People.Of(c);
-        string ties = p != null ? Kin.Summary(p) : null;
         string story;
         switch (c.identifier)
         {
@@ -396,7 +395,21 @@ public static class PleaTalk
             default: story = One("Lost my work last month. Since then it's one thing after another.", "Got robbed on the stairs. Everything. Even my shoes.", "My contract ended and nobody's hiring my kind."); break;
         }
 
-        string tail = string.IsNullOrEmpty(ties) ? "Not many people down here would notice if I went." : "People know me: " + ties;
+        // Someone close who'll hear how this goes, in their own words.
+        string tail = "Not many people down here would notice if I went.";
+        if (p != null && p.Links != null)
+        {
+            foreach (Link l in p.Links)
+            {
+                Person q;
+                if ((l.Kind == "family" || l.Kind == "partner" || l.Kind == "friend") && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive)
+                {
+                    string rel = Kin.RoleName(l, q) ?? (l.Kind == "family" ? "relative" : l.Kind);
+                    tail = One("My " + rel + " " + q.Name + " will hear how this goes.", q.Name + "'s my " + rel + ". We look out for each other.", "My " + rel + ", " + q.Name + ", told me to try your shop.");
+                    break;
+                }
+            }
+        }
         Dialogue d = new Dialogue();
         d.SetText("PLAYER", MoreLabel).NextDialogue().SetText("CLIENT", story).NextDialogue().SetText("CLIENT", tail);
         return d;
@@ -718,7 +731,7 @@ public static class PleaTalk
                         who + " is repeating your \"not my problem\" to anyone who'll listen.",
                         "\"Not my problem.\" " + who + " made sure the whole deck knows you said it.",
                         who + " came to you in need and got \"not my problem\". People who've been there remember that.",
-                        "Word of how you sent " + who + " off is going round.")) + " " + People.Capital(People.FactionName(fac)) + " reputation " + hit + "." + ties + fewer, Notice.Bad);
+                        "Word of how you sent " + who + " off is going round.")) + " " + People.RepName(fac) + " reputation " + hit + "." + ties + fewer, Notice.Bad);
                     return false;
                 }
 

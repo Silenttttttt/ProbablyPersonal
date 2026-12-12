@@ -241,6 +241,9 @@ public static class Gunpoint
 
         s.Raised = true;
         Ensure();
+        // During the talk a click moves it on, not the trigger: the
+        // shoot/holster hint would lie. The choices carry "Pull the trigger."
+        HintBar(false);
 
         int nerve = Nerve(c, p);
         bool tradeable = Trading(c);
@@ -267,6 +270,11 @@ public static class Gunpoint
         }
 
         AddOption(ask, "cancel", OutBranch(c, p, s));
+        if (max >= 4 || (!(tradeable && max >= 3) && max >= 3))
+        {
+            AddTrigger(ask, c);
+        }
+
         return head;
     }
 
@@ -284,7 +292,98 @@ public static class Gunpoint
         GameItem card = DirectoryMaster.Item(icon, false);
         if (card != null)
         {
-            ask.AddChoice(card, b.Line.plainText, "", b.Line, () => ModSafety.Try("Gunpoint.Choice", b.Act));
+            ask.AddChoice(card, b.Line.plainText, "", b.Line, () =>
+            {
+                ModSafety.Try("Gunpoint.Choice", b.Act);
+                ModSafety.Try("Gunpoint.FollowUp", () => FollowUp(b.Line));
+            });
+        }
+    }
+
+    private static void HintBar(bool on)
+    {
+        StoreUIManager ui = StoreUIManager.Instance;
+        if (ui != null && ui.shootingUI != null && ui.isShootingMode)
+        {
+            ui.shootingUI.SetActive(on);
+        }
+    }
+
+    public const string TriggerLabel = "Pull the trigger.";
+    public const string GoLabel = "Go.";
+
+    // After you've robbed them or told them to get out, the gun is still on
+    // them: let them go, or shoot. (The talk owns the left click, so this is
+    // how you fire mid-standoff.)
+    private static void FollowUp(Dialogue line)
+    {
+        StoreClient c = Current();
+        Standoff s = Of(c);
+        if (c == null || s == null || s.Outcome == null || s.Outcome == "discount" || MaxChoices() < 2)
+        {
+            return;
+        }
+
+        Dialogue last = line;
+        while (last.nextDialogue != null)
+        {
+            last = last.nextDialogue;
+        }
+
+        Dialogue ask = last.NextDialogue().SetText("CLIENT", s.Outcome == "defied"
+            ? One("Well? Use it or put it away.", "Go on, then. Or are we done?", "I'm still standing here.")
+            : s.Outcome == "fled"
+                ? One("I'm going. ...I'm going, right?", "Don't shoot. I'm walking out.", "Just let me get to the door.")
+                : One("...Can I go now?", "Are we done?", "So? Do I walk out of here?", "Well? Can I go?", "That's it, right? I can go?"));
+        GameItem go = DirectoryMaster.Item("cancel", false);
+        if (go != null)
+        {
+            Dialogue leave = new Dialogue();
+            leave.SetText("PLAYER", GoLabel).NextDialogue().SetText("CLIENT", LeaveLine(s)).SetEndAction(() =>
+            {
+                HintBar(true);
+                DialogUIManager.Instance.CurrentClientLeave();
+                ModSafety.Try("Gunpoint.SettleOnLeave", Settle);
+            });
+            ask.AddChoice(go, GoLabel, "", leave, () => s.LeaveLinePlayed = true);
+        }
+
+        AddTrigger(ask, c);
+    }
+
+    private static void AddTrigger(Dialogue ask, StoreClient c)
+    {
+        GameItem gun = DirectoryMaster.Item("cancel", false);
+        if (gun == null || c == null || c.nonShootable)
+        {
+            return;
+        }
+
+        // Fired once the choice has closed, so the talk doesn't carry on after it.
+        Dialogue fire = new Dialogue();
+        // The chosen line itself is shown, not started: the shot rides on the next one.
+        fire.SetText("PLAYER", TriggerLabel).NextDialogue().SetText("PLAYER", "...").SetStartAction(() => ModSafety.Try("Gunpoint.Trigger", () =>
+        {
+            StoreUIManager ui = StoreUIManager.Instance;
+            if (ui != null && !ui.isShot)
+            {
+                ui.Shoot();
+            }
+        }));
+        ask.AddChoice(gun, TriggerLabel, "", fire, null);
+    }
+
+    private static string LeaveLine(Standoff s)
+    {
+        switch (s.Outcome)
+        {
+            case "robbed":
+            case "goods":
+                return One("Happy now? I hope it chokes you.", "Everyone's going to hear about this.", "I'll be back. Not alone.", "Thief. Thief with a shop.", "You'll pay for that. One way or another.", "Keep it. Keep looking over your shoulder too.");
+            case "defied":
+                return One("That's what I thought.", "Next time, pull the trigger or don't pick it up.", "I'll be seeing you.", "Remember this when your shop's quiet.", "Coward.", "Nice talk. We'll finish it somewhere else.");
+            default:
+                return One("I'm going. Don't... don't follow me.", "Never again. Never coming back here.", "You're insane, you know that?", "I'm leaving. Just let me leave.", "My hands are still shaking. Thanks for that.", "...Goodbye.");
         }
     }
 
@@ -348,7 +447,7 @@ public static class Gunpoint
         else
         {
             d = Line(DealLabel, One("Fine. " + pct + "% your way. Just put it down.", "Okay, okay, better prices. You win.", "...Fine. Let's call it a discount.", "You'll get your price. Lower the gun.", "Alright! Alright. Whatever you say. Business as usual, yes?", "A gun to haggle with. Fine. " + pct + "%."));
-            act = () => { s.Outcome = "discount"; Squeeze(c, pct); Consequences(c, p, "discount", false); };
+            act = () => { s.Outcome = "discount"; Squeeze(c, pct); Consequences(c, p, "discount", false); HintBar(true); };
         }
 
         return new Branch(d, act);
@@ -491,7 +590,6 @@ public static class Gunpoint
         public string Outcome;
         public int Rep;
         public string What;
-        public string Heard;
         public string Describe;
     }
 
@@ -569,7 +667,8 @@ public static class Gunpoint
         }
 
         string heard = p != null ? Ties(p, a.Outcome) : "";
-        string facName = !string.IsNullOrEmpty(a.Faction) ? People.Capital(People.FactionName(a.Faction)) : "The corridor";
+        string facName = !string.IsNullOrEmpty(a.Faction) ? People.RepName(a.Faction) : "The corridor";
+
         string body = witnessed
             ? "Someone outside saw you hold " + a.Name + " at gunpoint before you shot " + Pron.Fill(p, "{them}") + ". " + facName + " reputation " + a.Rep + "." + heard
             : "You held " + a.Name + " at gunpoint and " + a.What + ". " + facName + " reputation " + a.Rep + "." + heard;
@@ -903,20 +1002,7 @@ public static class Gunpoint
             return true;
         }
 
-        string line;
-        switch (s.Outcome)
-        {
-            case "robbed":
-            case "goods":
-                line = One("Happy now? I hope it chokes you.", "Everyone's going to hear about this.", "I'll be back. Not alone.", "Thief. Thief with a shop.", "You'll pay for that. One way or another.", "Keep it. Keep looking over your shoulder too.");
-                break;
-            case "defied":
-                line = One("That's what I thought.", "Next time, pull the trigger or don't pick it up.", "I'll be seeing you.", "Remember this when your shop's quiet.", "Coward.", "Nice talk. We'll finish it somewhere else.");
-                break;
-            default:
-                line = One("I'm going. Don't... don't follow me.", "Never again. Never coming back here.", "You're insane, you know that?", "I'm leaving. Just let me leave.", "My hands are still shaking. Thanks for that.", "...Goodbye.");
-                break;
-        }
+        string line = LeaveLine(s);
 
         Dialogue d = new Dialogue();
         d.SetText("CLIENT", line).SetEndAction(() =>

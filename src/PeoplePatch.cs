@@ -2351,6 +2351,13 @@ public static class People
         ModSafety.Try("PleaTalk.Recall", () => PleaTalk.Recall(p));
     }
 
+    // "Lower Levels" for "Lower Levels reputation -2" (FactionName says "the Lower Levels").
+    public static string RepName(string faction)
+    {
+        string n = Capital(FactionName(faction));
+        return n.StartsWith("The ", StringComparison.Ordinal) ? n.Substring(4) : n;
+    }
+
     public static string Capital(string text)
     {
         return string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0]) + text.Substring(1);
