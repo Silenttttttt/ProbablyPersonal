@@ -585,11 +585,27 @@ public static class PeopleNetwork
         if (s != null && s.texture != null)
         {
             tile.color = new Color32(206, 188, 146, 255);
+            // The crop is in the portrait's full frame. A packed sprite can be
+            // stored trimmed (empty margins cut off), so map the crop through
+            // the trim and only draw the part that has pixels.
+            Rect full = s.rect;
             Rect r = s.textureRect;
+            Vector2 off = s.textureRectOffset;
             float tw = s.texture.width, th = s.texture.height;
-            RawImage head = New("Head", face.transform, Vector2.zero, size).AddComponent<RawImage>();
+            Rect crop = new Rect(HeadCrop.x * full.width, HeadCrop.y * full.height, HeadCrop.width * full.width, HeadCrop.height * full.height);
+            float x0 = Mathf.Max(crop.xMin, off.x), x1 = Mathf.Min(crop.xMax, off.x + r.width);
+            float y0 = Mathf.Max(crop.yMin, off.y), y1 = Mathf.Min(crop.yMax, off.y + r.height);
+            if (x1 <= x0 || y1 <= y0)
+            {
+                x0 = crop.xMin; x1 = crop.xMax; y0 = crop.yMin; y1 = crop.yMax;
+            }
+
+            // Where that part sits in the tile (y runs up in the sprite, down from the tile's top).
+            Vector2 at = new Vector2((x0 - crop.xMin) / crop.width * size.x, -(crop.yMax - y1) / crop.height * size.y);
+            Vector2 part = new Vector2((x1 - x0) / crop.width * size.x, (y1 - y0) / crop.height * size.y);
+            RawImage head = New("Head", face.transform, at, part).AddComponent<RawImage>();
             head.texture = s.texture;
-            head.uvRect = new Rect((r.x + HeadCrop.x * r.width) / tw, (r.y + HeadCrop.y * r.height) / th, HeadCrop.width * r.width / tw, HeadCrop.height * r.height / th);
+            head.uvRect = new Rect((r.x + x0 - off.x) / tw, (r.y + y0 - off.y) / th, (x1 - x0) / tw, (y1 - y0) / th);
             head.color = p.Fate == People.Dead ? new Color(0.5f, 0.5f, 0.5f, 1f) : Color.white;
             head.raycastTarget = false;
         }
