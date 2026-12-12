@@ -105,7 +105,7 @@ public static class DebugChannel
                     Transform title = g.transform.parent.Find("Title");
                     TMPro.TMP_Text t = title != null ? title.GetComponent<TMPro.TMP_Text>() : null;
                     string body = TextOf(g.transform.parent.gameObject);
-                    if (t != null && t.text == rest && body.Contains("Day 4"))
+                    if (t != null && t.text == rest && (body.Contains("Day 4") || body.Contains("Dia 4")))
                     {
                         return Click(PathOf(g.transform) == null ? "" : "#" + Clickables().IndexOf(g));
                     }

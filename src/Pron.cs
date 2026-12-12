@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 
 // Pronouns for one person: lines about someone use their face (or role) to
@@ -22,6 +23,21 @@ public static class Pron
         if (string.IsNullOrEmpty(text) || text.IndexOf('{') < 0)
         {
             return text;
+        }
+
+        // Portuguese lines use their own tokens (tools/ptbr/GUIDE.md).
+        string lang = Tr.Language;
+        if (lang != null && lang.StartsWith("pt", StringComparison.Ordinal))
+        {
+            bool f = g > 0;
+            return text
+                .Replace("{They}", f ? "Ela" : "Ele")
+                .Replace("{they}", f ? "ela" : "ele")
+                .Replace("{them}", f ? "ela" : "ele")
+                .Replace("{their}", f ? "dela" : "dele")
+                .Replace("{O}", f ? "A" : "O")
+                .Replace("{o}", f ? "a" : "o")
+                .Replace("{um}", f ? "uma" : "um");
         }
 
         bool one = g != 0;

@@ -22,6 +22,7 @@ public class MoreConsequencesMod : IMod
     {
         ModPatches.Apply();
         ModSafety.Try("Faces.DefineSettings", Faces.DefineSettings);
+        ModSafety.Try("GameText.AddToMenu", GameText.AddToMenu);
 
         // See ModDataPersistence.cs: a brand new game never runs through
         // PlayerStore.LoadGame(), so this mod's static in-memory dictionaries

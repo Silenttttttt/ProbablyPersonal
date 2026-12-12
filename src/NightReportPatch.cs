@@ -100,6 +100,13 @@ public class NightReportSizer : UnityEngine.MonoBehaviour
 
         ModSafety.Try("NightReport.Resize", () =>
         {
+            // Another mod (Pen's QoL Tweaks) already made the report scroll:
+            // its lines don't need to fit the box, so leave its layout alone.
+            if (GetComponentInParent<UnityEngine.UI.ScrollRect>() != null)
+            {
+                return;
+            }
+
             // The game gives every line an equal share of a fixed box and shrinks
             // them all to the smallest. Instead: lines stack at their own wrapped
             // height, at the biggest size (16 down to 11) where they all fit.

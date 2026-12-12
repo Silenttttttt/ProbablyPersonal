@@ -43,6 +43,8 @@ public static class Tr
         return k;
     }
 
+    public static string Language { get { return Lang(); } }
+
     private static string Lang()
     {
         if (Override != null)
