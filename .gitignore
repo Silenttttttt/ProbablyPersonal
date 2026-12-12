@@ -2,3 +2,7 @@
 *.exe
 decomp/
 *.es3
+
+# The game's own English text (dumped from its bundles): local only, never published.
+tools/ptbr/game_en.json
+tools/ptbr/in/
