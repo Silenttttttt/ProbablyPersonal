@@ -47,6 +47,12 @@
 | P62 | Hold-ups spread only when the victim leaves (or 30% witness); no bounty for a robbed aug; Pull the trigger / Go choices; hint bar hidden in the talk | High | - | done 1.0.34 | 12-12 | tested: no bounty, deferred note, trigger fires |
 | P63 | Upload 1.0.34 to Workshop (Muni, steamcmd) | Med | - | done | 12-12 | Chat already answered; no extra reply |
 | P64 | Verify in game: con morning line, no-bounty slip, witness path, one-item tag | Low | - | done | 12-12 | all seen on test save; witness fired on an aug and contradicted the grief line: augs now exempt. Still unseen: hover tooltip, fake-seller bubble, Rock Bottom migrations (Muni's save) |
+| P65 | New screenshots: README, Workshop description, Workshop gallery (uploaded via browser, old 6 removed) | Med | - | done 1.0.35 | 12-12 | old docs/images kept until the description is re-uploaded |
+| P66 | AzraelDulans: extra portraits with leftover collar at the neck (Wren Joshi chemist) | Med | - | done 1.0.36 | 12-12 | 0114, 0134, 0150, 0158 + aug versions repainted |
+| P67 | Relation in () on every reckoning/heard line (Muni, repeated) | High | - | done 1.0.36 | 12-12 | Kin.Tagged |
+| P68 | Kai: small talk shoved mid-pitch; moved after the customer's lines | Med | - | done 1.0.36 | 12-12 | tested on farmer |
+| P69 | Kai: tap allowance too tight; +4 bottles per water purifier (max 3) | Med | - | done 1.0.36 | 12-12 | not testable on test save (no tap) |
+| P70 | Reply on Workshop comments: AzraelDulans, Kai, Chat (shoot an aug: Pull the trigger, 1.0.34) | Med | P66-P69 | waiting on upload | 12-12 | |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
