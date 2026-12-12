@@ -240,7 +240,9 @@ public static class Confiscation
         // (this one included), 1 per robbery, 2 more each time it's been taken.
         State.HoldDays = MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1);
         Notice.Post("Security took your shotgun.",
-            "Security confiscated your shotgun pending the investigation. It comes back once the investigation on you is under " + ReturnBelow + "% (now " + Investigation() + "%), and not before " + State.HoldDays + " days have passed.",
+            "Security confiscated your shotgun pending the investigation. " + (Investigation() < ReturnBelow
+                ? "They'll bring it back in " + State.HoldDays + " days if the investigation on you stays under " + ReturnBelow + "% (now " + Investigation() + "%)."
+                : "It comes back once the investigation on you is under " + ReturnBelow + "% (now " + Investigation() + "%), and not before " + State.HoldDays + " days have passed."),
             Notice.Bad);
         News.Add("Shopkeeper disarmed after shooting", "Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.", 3);
     }

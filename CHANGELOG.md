@@ -3,6 +3,7 @@
 ## 1.0.30
 - **Power Hijack counts as power.** With the hijack the game drops the power bill, but the mod still called the shop dark: it showed the "power service off" line and turned some better-off customers away. A hijacked line now keeps the lights on for everything the mod checks (dark-shop customers, storefront attacks).
 - **Nobody has two fathers.** Family roles were rolled per tie, so someone could end up with two fathers or two mothers. Now a person has at most one of each; existing saves turn the extra parent into a cousin when loaded.
+- **Shotgun confiscation message** no longer says it comes back "once the investigation is under 20% (now 0%)" when it already is: it says when they'll bring it back.
 
 ## 1.0.29
 - **Newspaper keeps the game's own news.** With several of the mod's stories, the game's events (price surges, shortages, contests) could be pushed off the page. They now always keep a card of their own. Up to two extra stories go into the empty space under a short card, with a dividing line and a headline like the paper's own, and a story that doesn't fit runs the next morning.
