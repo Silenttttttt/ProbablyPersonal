@@ -751,6 +751,45 @@ public static class SelfTest
 
     private static void SaveRoundTrip()
     {
+        Check("people.parents", () =>
+        {
+            // Nobody has two mothers, two fathers or more than two parents.
+            int bad = 0;
+            string first = null;
+            foreach (Person p in People.State.All.Values)
+            {
+                int mothers = 0, fathers = 0, all = 0;
+                foreach (Link l in Kin.LinksOf(p))
+                {
+                    Person q;
+                    if (l.Kind != "family" || l.Role != "parent" || l.To == null || !People.State.All.TryGetValue(l.To, out q))
+                    {
+                        continue;
+                    }
+
+                    all++;
+                    int g = People.GenderOf(q);
+                    mothers += g > 0 ? 1 : 0;
+                    fathers += g < 0 ? 1 : 0;
+                }
+
+                if (mothers > 1 || fathers > 1 || all > 2)
+                {
+                    bad++;
+                    first = first ?? p.Name;
+                }
+            }
+
+            if (bad == 0)
+            {
+                Pass("people.parents", "nobody has two mothers, two fathers or more than two parents");
+            }
+            else
+            {
+                Fail("people.parents", bad + " people with impossible parents, e.g. " + first);
+            }
+        });
+
         Check("save.roundtrip", () =>
         {
             Dictionary<string, string> d = new Dictionary<string, string>();

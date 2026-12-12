@@ -271,7 +271,7 @@ public static class DebugChannel
                 {
                     Person q = People.State.All[l.To];
                     string key = Kin.TieKey(p.Id, q.Id);
-                    return l.Kind + " " + q.Name + (Kin.Known(p, q) ? " (known)" : People.State.PendingTies.Contains(key) ? " (tomorrow)" : " (unknown)");
+                    return (Kin.RoleName(l, q) ?? l.Kind) + " " + q.Name + (Kin.Known(p, q) ? " (known)" : People.State.PendingTies.Contains(key) ? " (tomorrow)" : " (unknown)");
                 }).ToArray()));
             }
         }

@@ -29,7 +29,7 @@ public static class Kin
 {
     private static readonly Random Rng = ModRandom.New();
 
-    private static List<Link> LinksOf(Person p)
+    public static List<Link> LinksOf(Person p)
     {
         return p.Links ?? (p.Links = new List<Link>());
     }
@@ -231,6 +231,13 @@ public static class Kin
         }
 
         role = role ?? RandomRole(kind);
+        // One mother and one father at most: a second parent of the same
+        // gender (or a third parent) becomes a cousin instead.
+        if (kind == "family" && ((role == "parent" && !ParentSlotFree(a, b)) || (role == "child" && !ParentSlotFree(b, a))))
+        {
+            role = "cousin";
+        }
+
         LinksOf(a).Add(new Link { To = b.Id, Kind = kind, Role = role });
         LinksOf(b).Add(new Link { To = a.Id, Kind = Inverse(kind), Role = InverseRole(role) });
         return role;
@@ -255,16 +262,78 @@ public static class Kin
         return role == "parent" ? "child" : role == "child" ? "parent" : role;
     }
 
+    // Could `parent` be one more parent of `child`?
+    private static bool ParentSlotFree(Person child, Person parent)
+    {
+        int g = People.GenderOf(parent);
+        int count = 0;
+        foreach (Link l in LinksOf(child))
+        {
+            Person q;
+            if (l.Kind != "family" || l.Role != "parent" || l.To == parent.Id || !People.State.All.TryGetValue(l.To, out q))
+            {
+                continue;
+            }
+
+            count++;
+            if (g != 0 && People.GenderOf(q) == g)
+            {
+                return false;
+            }
+        }
+
+        return count < 2;
+    }
+
+    // Saves where someone got two fathers (roles were rolled per tie): the
+    // extra parents become cousins, the same from both sides.
+    private static void FixParents()
+    {
+        foreach (Person p in People.State.All.Values)
+        {
+            List<Link> parents = new List<Link>();
+            foreach (Link l in LinksOf(p))
+            {
+                if (l.Kind == "family" && l.Role == "parent" && l.To != null && People.State.All.ContainsKey(l.To))
+                {
+                    parents.Add(l);
+                }
+            }
+
+            HashSet<int> genders = new HashSet<int>();
+            int kept = 0;
+            foreach (Link l in parents)
+            {
+                int g = People.GenderOf(People.State.All[l.To]);
+                if (kept < 2 && (g == 0 || genders.Add(g)))
+                {
+                    kept++;
+                    continue;
+                }
+
+                l.Role = "cousin";
+                foreach (Link back in LinksOf(People.State.All[l.To]))
+                {
+                    if (back.To == p.Id && back.Kind == "family")
+                    {
+                        back.Role = "cousin";
+                    }
+                }
+            }
+        }
+    }
+
     // Saves from before ties had roles: give each one, the same from both sides.
     public static void BackfillRoles()
     {
-        if (People.State.RoleVersion > 0)
+        if (People.State.RoleVersion >= 2)
         {
             return;
         }
 
-        People.State.RoleVersion = 1;
-        foreach (Person p in People.State.All.Values)
+        bool fresh = People.State.RoleVersion == 0;
+        People.State.RoleVersion = 2;
+        foreach (Person p in fresh ? People.State.All.Values : Enumerable.Empty<Person>())
         {
             foreach (Link l in LinksOf(p))
             {
@@ -284,6 +353,8 @@ public static class Kin
                 }
             }
         }
+
+        FixParents();
     }
 
     // What `to` is to the owner of a family or partner link, in words:
