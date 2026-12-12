@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.29
+- **Newspaper keeps the game's own news.** With several of the mod's stories, the game's events (price surges, shortages, contests) could be pushed off the page. They now always keep a card of their own. Up to two extra stories go into the empty space under a short card, with a dividing line and a headline like the paper's own, and a story that doesn't fit runs the next morning.
+
 ## 1.0.28
 - **Gunpoint plays properly.** While the gun is up and they're talking, a click moves the conversation on instead of firing, and a click on a choice never fires. "Hand it over." takes cash from buyers and people who came to talk, goods from sellers, and both from people doing both. "Better prices. Now." only shows when they're trading. One-of-a-kind characters (the Landlord, Odin, Eleanor) keep the game's own reaction.
 - **Nobody reports you with a shotgun on them.** What they do comes after they've left, and depends on who they are: Lower Levels and tourists may report it, Security always does (double), the Upper Levels send a lawyer, the Black Market and wanted criminals never go to Security but send friends to wreck your storefront, and Revolution sympathizers tell their cell. A report now files **Armed robbery** on your Security record.
