@@ -137,6 +137,9 @@ public static class GameText
 
     private static void OnLocale(Locale l)
     {
+        // The game has set its language: asking for it is safe from now on
+        // (the mod's own text on the main menu, like its settings, follows it).
+        Tr.Ready = true;
         if (l == null || l.Identifier.Code != Code)
         {
             return;

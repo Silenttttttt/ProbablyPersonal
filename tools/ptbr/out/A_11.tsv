@@ -50,3 +50,34 @@ pp.5de682c4	Níveis Médios
 pp.e200d6fc	Mercado Negro
 pp.cbbca68e	Revolução
 pp.b840f25e	Turistas
+pp.c9054b2d	Água diária da torneira
+pp.c2aba586	A torneira dá alguns litros por dia conforme a pressão da linha, em vez de água ilimitada.
+pp.a60430b0	Assaltos à mão armada
+pp.57bbf0fb	Levantar a escopeta abre um menu: roubar, cobrar o que devem ou deixar ir, com consequências. Desligado: guardar/atirar do próprio jogo.
+pp.224360b0	A Segurança leva sua escopeta
+pp.78c86ead	Depois de um tiroteio, a Segurança pode confiscar a escopeta por alguns dias.
+pp.8a6fa262	Falsificações e dívidas
+pp.8808c422	Quem te vendeu falsificação fica te devendo a diferença e pode voltar pra pagar, se recusar ou sumir.
+pp.9fb42210	Fiado para clientes fiéis
+pp.f57f8d71	Clientes que confiam em você podem comprar fiado e pagar depois. Ou não.
+pp.72e7d03e	Contrabando só vai pra ficha se alguém denunciar
+pp.bfa22175	A Segurança só registra a venda de contrabando quando o comprador te denuncia. Desligado: toda venda é registrada, como no jogo.
+pp.2e7a64a7	Compradores de um item só
+pp.7efcffaf	Alguns compradores só querem uma coisa e vão embora quando conseguem.
+pp.8ad8a20f	Pechincha tem memória
+pp.6e750a41	Apertar clientes no preço, chantagem e ameaças mudam como eles te veem.
+pp.34ffa634	Presentes
+pp.1ab9b9e5	Dê algo de graça a um cliente; ele lembra.
+pp.4b444e86	Medo afasta clientes
+pp.736a2168	Tiroteios e assaltos no seu balcão espantam clientes por um tempo.
+pp.5c98dbef	Vendedores de comida quando falta
+pp.aed9c622	Um vendedor de comida aparece quando ninguém oferece comida há alguns dias.
+pp.aadb59ce	Balcão cresce quando lota
+pp.309f720f	Quando a mercadoria do vendedor não cabe no balcão da frente, ele ganha espaço em vez de perder a oferta.
+pp.aeebb218	Cobrador do aluguel vem por último
+pp.232f92a9	O senhorio cobrando o aluguel é sempre o último cliente do dia.
+pp.f844dc91	Mudanças de preço em cada item
+pp.c147857e	Cada item da lista de troca mostra o que muda o preço dele, não só o que você abre.
+pp.b39fe995	Relatório da manhã legível
+pp.7e7d2e71	As linhas do relatório da manhã quebram num tamanho legível, e linhas repetidas são juntadas.
+pp.d27d781c	Vale depois de reiniciar.

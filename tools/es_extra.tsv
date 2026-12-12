@@ -234,3 +234,34 @@ Mid Levels	Niveles Medios
 Black Market	Mercado Negro
 Revolution	Revolución
 Tourists	Turistas
+Daily water from the tap	Agua diaria del grifo
+The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.	El grifo da unos litros al día según la presión de la línea, en vez de agua ilimitada.
+Hold-ups at gunpoint	Atracos a punta de escopeta
+Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot.	Levantar la escopeta abre un menú: robar, cobrar lo que deben o dejarlos ir, con consecuencias. Apagado: guardar/disparar del juego.
+Security takes your shotgun	Seguridad se lleva tu escopeta
+After a shooting, Security may confiscate the shotgun for a few days.	Tras un tiroteo, Seguridad puede confiscar la escopeta unos días.
+Fake goods and fake debts	Falsificaciones y deudas
+Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.	Quien te vendió falsificaciones te debe la diferencia y puede volver a pagar, negarse o no aparecer.
+Credit for regulars	Fiado para clientes habituales
+Regulars who trust you can buy on a tab and pay it back later, or not.	Los habituales que confían en ti pueden comprar fiado y pagar después. O no.
+Contraband goes on file only if reported	El contrabando solo va a tu expediente si te denuncian
+Selling contraband is booked by Security only when the buyer reports you. Off: every sale is booked, as in the game.	Seguridad solo registra la venta de contrabando si el comprador te denuncia. Apagado: toda venta se registra, como en el juego.
+One-item buyers	Compradores de un solo artículo
+Some buyers only want one thing and leave once they have it.	Algunos compradores solo quieren una cosa y se van cuando la tienen.
+Bargaining remembered	El regateo se recuerda
+Squeezing customers on price, blackmail and threats change how they see you.	Apretar a los clientes en el precio, el chantaje y las amenazas cambian cómo te ven.
+Gifts	Regalos
+Give a customer something for free; they remember it.	Regala algo a un cliente; lo recuerda.
+Fear keeps customers away	El miedo aleja a los clientes
+Shootings and robberies at your counter scare customers off for a while.	Tiroteos y robos en tu mostrador espantan a los clientes un tiempo.
+Food sellers when you run low	Vendedores de comida cuando escasea
+A food seller is sent when nobody has offered food for a few days.	Llega un vendedor de comida cuando nadie la ha ofrecido en unos días.
+Counter grows when full	El mostrador crece cuando se llena
+When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.	Cuando la mercancía de un vendedor no cabe en el mostrador, gana espacio en vez de perder la oferta.
+Rent collector comes last	El cobrador del alquiler llega el último
+The landlord asking for rent is always the last customer of the day.	El casero que cobra el alquiler es siempre el último cliente del día.
+Price changes on every trade row	Cambios de precio en cada artículo
+Each item in the trade list shows what changes its price, not only the one you open.	Cada artículo de la lista muestra qué cambia su precio, no solo el que abres.
+Readable morning report	Informe matutino legible
+Morning report lines wrap at a readable size, and repeated lines are merged.	Las líneas del informe matutino se ajustan a un tamaño legible y las repetidas se juntan.
+Takes effect after a restart.	Se aplica tras reiniciar.

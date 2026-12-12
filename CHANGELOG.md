@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.40
+- **Switch features on or off** in Mods → Probably Personal → settings (the gear): daily tap water, hold-ups, shotgun confiscation, fakes and fake debts, credit for regulars, contraband reports, one-item buyers, bargaining memory, gifts, fear, food sellers, the growing counter, rent collector last, price changes on trade rows and the morning report layout. Each has a one-line explanation; all are on by default, and a change takes effect after a restart.
 - **Brazilian Portuguese, the whole game.** The game ships an empty Portuguese (Brazil) slot and leaves it out of the language menu. The mod adds "Português (Brasil)" to the menu (top right of the main menu) and fills it: the game's own text (dialogue, items, menus, perks, 7,373 lines) and all of the mod's text. Night-report lines already written in another language stay as they were.
 - **Price changes on every item in the trade list.** With two or more items on the counter, each row now shows what changes its price (condition, events, stolen discount, bargains, perfume...) next to the price: green when it works for you, red when against. Before, you had to open each row.
 - **Compatible with Pen's QoL Tweaks' scrolling morning report:** the mod no longer resizes report lines that are already in a scroll view.

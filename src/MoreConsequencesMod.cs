@@ -20,6 +20,8 @@ public class MoreConsequencesMod : IMod
 
     public void OnEnable()
     {
+        // Feature switches first: Apply skips the patches of features turned off.
+        ModSafety.Try("Features.Define", Features.Define);
         ModPatches.Apply();
         ModSafety.Try("Faces.DefineSettings", Faces.DefineSettings);
         ModSafety.Try("GameText.AddToMenu", GameText.AddToMenu);
@@ -87,6 +89,7 @@ public static class ModPatches
         Open = true;
         Failed.Clear();
         int classes = 0;
+        int off = 0;
         foreach (Type t in AccessTools.GetTypesFromAssembly(typeof(ModPatches).Assembly))
         {
             try
@@ -95,6 +98,13 @@ public static class ModPatches
                 // doesn't have yet fails here, and only that patch is skipped.
                 if (HarmonyMethodExtensions.GetFromType(t).Count == 0)
                 {
+                    continue;
+                }
+
+                // Its feature is switched off in the mod's settings.
+                if (!Features.On(t.Name))
+                {
+                    off++;
                     continue;
                 }
 
@@ -109,7 +119,7 @@ public static class ModPatches
             }
         }
 
-        UnityEngine.Debug.Log("[MoreConsequences] applied " + classes + " patch classes" + (Failed.Count > 0 ? ", " + Failed.Count + " skipped: " + string.Join(", ", Failed.ToArray()) : ""));
+        UnityEngine.Debug.Log("[MoreConsequences] applied " + classes + " patch classes" + (off > 0 ? ", " + off + " off in settings (" + Features.Off() + ")" : "") + (Failed.Count > 0 ? ", " + Failed.Count + " skipped: " + string.Join(", ", Failed.ToArray()) : ""));
     }
 
     public static void Remove()

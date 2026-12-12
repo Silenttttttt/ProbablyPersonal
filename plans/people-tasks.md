@@ -100,5 +100,5 @@
 | P96 | zh (Chinese) translation: biggest Workshop audience (Pen 224k subs, Chinese comments) | Med | P93 | todo | 12-12 | |
 | P97 | More events (Muni, after Shutter Events mod): new world/station events with price effects and consequences | Med | - | todo | 12-12 | |
 | P98 | Selling: price discount/increase only shown when one item is on the counter; show it per item / for several | High | - | done, tested (-15% shows on every closed row) | 12-12 | TradeRowPatch |
-| P99 | Settings like Smart Inventory Arrange (grouped options, one-line help, per-feature toggles, compat diagnostics) | Med | P95 | todo | 12-12 | |
-| P100 | Release 1.0.40 (pt-BR, trade rows, Pen compat) | High | P93,P94,P98 | packaged; waiting for Muni upload | 12-12 | |
+| P99 | Settings like Smart Inventory Arrange (grouped options, one-line help, per-feature toggles, compat diagnostics) | Med | P95 | done 1.0.40: 15 feature switches (Features.cs), pt/es labels, tested off->4 patches skipped | 12-12 | number sliders possible later |
+| P100 | Release 1.0.40 (pt-BR, trade rows, Pen compat) | High | P93,P94,P98 | packaged (item names, condition on rows, header fixed after Muni test); waiting for Muni upload | 12-12 | |
