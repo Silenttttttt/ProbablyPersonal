@@ -790,8 +790,7 @@ public static class PeopleNetwork
 
 
         string who = !p.Unique && !string.IsNullOrEmpty(p.Role) && p.Role != p.Name ? p.Role : null;
-        string side = !string.IsNullOrEmpty(p.Faction) ? People.FactionName(p.Faction) : null;
-        side = side == null || side == "their people" ? null : People.Capital(side.StartsWith("the ") ? side.Substring(4) : side);
+        string side = !string.IsNullOrEmpty(p.Faction) && People.FactionName(p.Faction) != Tr.T("their people") ? People.RepName(p.Faction) : null;
 
         if (header && (who != null || side != null))
         {

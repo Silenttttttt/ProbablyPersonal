@@ -32,7 +32,7 @@ public static class TradeRowPatch
         }
     }
 
-    // The same features the open row lists under market and final price.
+    // The same features the open row lists: condition, market and final price.
     public static string Changes(GameItem item)
     {
         if (item.itemFeatures == null)
@@ -45,8 +45,7 @@ public static class TradeRowPatch
         var parts = new List<string>();
         foreach (ItemFeature f in item.itemFeatures)
         {
-            ItemFeature.ValueStage stage = f.GetValueStage();
-            if ((stage != ItemFeature.ValueStage.Market && stage != ItemFeature.ValueStage.Final) || f.isDisabled || !f.IsInitiallyShown() || (f.GetPublicHidden() && !f.IsExposed()))
+            if (f.isDisabled || !f.IsInitiallyShown() || (f.GetPublicHidden() && !f.IsExposed()))
             {
                 continue;
             }

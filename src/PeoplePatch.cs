@@ -2352,11 +2352,21 @@ public static class People
         ModSafety.Try("PleaTalk.Recall", () => PleaTalk.Recall(p));
     }
 
-    // "Lower Levels" for "Lower Levels reputation -2" (FactionName says "the Lower Levels").
+    // "Lower Levels" for "Lower Levels reputation -2" and labels (FactionName
+    // says "the Lower Levels"; the article can't be cut off in other languages).
     public static string RepName(string faction)
     {
-        string n = Capital(FactionName(faction));
-        return n.StartsWith("The ", StringComparison.Ordinal) ? n.Substring(4) : n;
+        switch (faction)
+        {
+            case "FACTION_LOWER_LEVEL": return Tr.T("Lower Levels");
+            case "FACTION_UPPER_LEVEL": return Tr.T("Upper Levels");
+            case "FACTION_MIDDLE": return Tr.T("Mid Levels");
+            case "FACTION_SECURITY": return Tr.T("Security");
+            case "FACTION_BLACK_MARKET": return Tr.T("Black Market");
+            case "FACTION_REVOLUTION": return Tr.T("Revolution");
+            case "FACTION_TOURIST": return Tr.T("Tourists");
+            default: return Capital(FactionName(faction));
+        }
     }
 
     public static string Capital(string text)
@@ -2376,11 +2386,7 @@ public static class People
                 return null;
             }
 
-            string own = FactionName(c.clientFaction);
-            if (own != null && own.StartsWith("the "))
-            {
-                own = Capital(own.Substring(4));
-            }
+            string own = string.IsNullOrEmpty(c.clientFaction) ? null : RepName(c.clientFaction);
 
             string role = Names.RoleOf(c);
             if (!string.IsNullOrEmpty(role))
@@ -2397,11 +2403,7 @@ public static class People
             parts.Add(p.Role);
         }
 
-        string faction = FactionName(p.Faction);
-        if (faction != null && faction.StartsWith("the "))
-        {
-            faction = Capital(faction.Substring(4));
-        }
+        string faction = string.IsNullOrEmpty(p.Faction) ? null : RepName(p.Faction);
         if (!string.IsNullOrEmpty(p.Faction) && !string.IsNullOrEmpty(faction))
         {
             parts.Add(faction);

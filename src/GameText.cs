@@ -219,6 +219,98 @@ public static class GameText
     }
 }
 
+// Saves keep each item's name and description as text, in the language the
+// item was made in: a save started in English showed English item names in
+// any other language. Shown names that match the game's English item text
+// are swapped for the current language's, from the game's own tables (any
+// language the game has, not only Portuguese).
+public static class ItemText
+{
+    private static string _code;
+    private static Dictionary<string, string> _map;
+
+    public static string Local(string s)
+    {
+        if (string.IsNullOrEmpty(s))
+        {
+            return s;
+        }
+
+        string code = Tr.Language;
+        if (string.IsNullOrEmpty(code) || code == "en")
+        {
+            return s;
+        }
+
+        if (code != _code)
+        {
+            Build(code);
+        }
+
+        string v;
+        return _map != null && _map.TryGetValue(s, out v) ? v : s;
+    }
+
+    private static void Build(string code)
+    {
+        _code = code;
+        _map = new Dictionary<string, string>();
+        ModSafety.Try("ItemText.Build", () =>
+        {
+            LocalizedStringDatabase db = LocalizationSettings.StringDatabase;
+            Locale cur = LocalizationSettings.SelectedLocale;
+            Locale en = LocalizationSettings.AvailableLocales.GetLocale("en");
+            if (db == null || cur == null || en == null)
+            {
+                return;
+            }
+
+            if (code == GameText.Code)
+            {
+                GameText.Fill("Item");
+            }
+
+            StringTable now = db.GetTable("Item", cur);
+            StringTable english = db.GetTable("Item", en);
+            if (now == null || english == null)
+            {
+                return;
+            }
+
+            foreach (StringTableEntry e in english.Values)
+            {
+                StringTableEntry t = now.GetEntry(e.KeyId);
+                if (t != null && !string.IsNullOrEmpty(e.Value) && !string.IsNullOrEmpty(t.Value) && t.Value != e.Value && !_map.ContainsKey(e.Value))
+                {
+                    _map[e.Value] = t.Value;
+                }
+            }
+        });
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(GameItem), "GetDisplayName")]
+public static class ItemTextNamePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem __instance, ref string __result)
+    {
+        string name = __result;
+        ModSafety.Try("ItemTextNamePatch", () =>
+        {
+            name = ItemText.Local(name);
+            // The tooltip shows the description right after the name.
+            if (!string.IsNullOrEmpty(__instance.shortDescription))
+            {
+                __instance.shortDescription = ItemText.Local(__instance.shortDescription);
+            }
+        });
+
+        __result = name;
+    }
+}
+
 public class GameTextFiller : UnityEngine.MonoBehaviour
 {
     private int _frames;
