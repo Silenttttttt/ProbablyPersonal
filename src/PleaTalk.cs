@@ -646,7 +646,7 @@ public static class PleaTalk
                         }
                     }
 
-                    string ties = heard.Count > 0 ? " " + string.Join(", ", heard.ToArray()) + " heard about it too." : "";
+                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + " heard about it too." : "";
                     Notice.Log(Pron.Fill(who, One(
                         who + ": you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no.",
                         "You promised " + who + " you'd see what you could do. You did nothing, and {they} waited for it.",
@@ -741,7 +741,7 @@ public static class PleaTalk
                         }
                     }
 
-                    string ties = heard.Count > 0 ? " " + string.Join(", ", heard.ToArray()) + " heard what you said." : "";
+                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + " heard what you said." : "";
                     Notice.Log(Pron.Fill(who, One(
                         who + " is repeating your \"not my problem\" to anyone who'll listen.",
                         "\"Not my problem.\" " + who + " made sure the whole deck knows you said it.",

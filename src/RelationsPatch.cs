@@ -858,7 +858,7 @@ public static class Kin
 
         if (names.Count > 0)
         {
-            Notice.Log(string.Join(", ", names.ToArray()) + " heard what you did for " + p.Name + ", and think better of you for it.", Notice.Good);
+            Notice.Log(News.JoinNames(names) + " heard what you did for " + p.Name + ", and think better of you for it.", Notice.Good);
         }
     }
 
@@ -1109,7 +1109,7 @@ public static class Kin
             parts.Add("glad " + p.FavorFor + " is gone");
         }
 
-        return parts.Count == 0 ? "" : " " + char.ToUpper(parts[0][0]) + string.Join(", ", parts.ToArray()).Substring(1) + ".";
+        return parts.Count == 0 ? "" : " " + People.Capital(News.JoinNames(parts)) + ".";
     }
 
     // Lines for the Information Dealer: who is tied to whom around the
@@ -1152,7 +1152,7 @@ public static class Kin
 
                 if (names.Count > 0)
                 {
-                    lines.Add("Touch " + p.Name + " and you answer to " + string.Join(", ", names.ToArray()) + ".");
+                    lines.Add("Touch " + p.Name + " and you answer to " + News.JoinNames(names) + ".");
                 }
             }
         }

@@ -828,7 +828,7 @@ public static class PeopleNetwork
             List<string> deals = new List<string>();
             if (p.Favoured > 0) deals.Add("gave them " + p.Favoured + (p.Favoured == 1 ? " good deal" : " good deals"));
             if (p.Squeezed > 0) deals.Add("squeezed them " + p.Squeezed + (p.Squeezed == 1 ? " time" : " times"));
-            you.Add(People.Capital("you " + string.Join(", ", deals.ToArray())) + ".");
+            you.Add(People.Capital("you " + News.JoinNames(deals)) + ".");
         }
 
         if (p.Shot > 0)

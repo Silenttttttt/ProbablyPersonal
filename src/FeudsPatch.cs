@@ -220,7 +220,7 @@ public static class Feuds
 
         if (blame.Count > 0)
         {
-            Notice.Log(string.Join(", ", blame.ToArray()) + (blame.Count == 1 ? " knows" : " know") + " where the weapon that killed " + b.Name + " came from.", Notice.Bad);
+            Notice.Log(News.JoinNames(blame) + (blame.Count == 1 ? " knows" : " know") + " where the weapon that killed " + b.Name + " came from.", Notice.Bad);
         }
     }
 

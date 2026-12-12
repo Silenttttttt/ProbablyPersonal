@@ -193,7 +193,7 @@ public static class Wild
             who.Add(People.FactionName(f) + " plans a hit");
         }
 
-        return who.Count == 0 ? "nobody is after you. Wild would refund you." : string.Join(", ", who.ToArray()) + ".";
+        return who.Count == 0 ? "nobody is after you. Wild would refund you." : News.JoinNames(who) + ".";
     }
 
     private static void DoBury()
@@ -287,7 +287,7 @@ public static class Wild
     private static string SmoothStatus()
     {
         List<Person> g = Grudges();
-        return g.Count == 0 ? "nobody Wild can talk round holds a grudge. Wild would refund you." : string.Join(", ", g.Select(p => p.Name).ToArray()) + ".";
+        return g.Count == 0 ? "nobody Wild can talk round holds a grudge. Wild would refund you." : News.JoinNames(g.Select(p => p.Name).ToList()) + ".";
     }
 
     private static void DoSmooth()

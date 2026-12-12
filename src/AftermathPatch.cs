@@ -1158,7 +1158,7 @@ public static class Aftermath
                 }
                 else if (Roll(50))
                 {
-                    Outcome(false, "Sickness spreads on Deck 4", "Residents who could not get supplies are falling ill on the Lower Levels. Several say a corridor shop turned them away.", 3,
+                    Outcome(false, "Sickness on Deck 4", "A Lower Levels resident who could not get supplies has fallen ill, and says a corridor shop turned them away.", 3,
                         (who != null ? who + " came to you in real need, left with nothing and got worse." : "Someone in real need left your store with nothing and got worse.") + " The neighbours blame your shop: Lower Levels reputation down.", Lower, -3);
                 }
 
