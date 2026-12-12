@@ -3,7 +3,7 @@
 ## 1.0.34
 - **Lower Level Inventors from older saves get a name.** 1.0.14 made them ordinary people, but records created before that kept "Lower Level Inventor" as their name. They now get a real name when the save loads.
 - **No "has turned up today" toast** when a cut character like Billy comes in. They show up at the counter like anyone else.
-- **Plea answers say what they are.** The answer bubbles now read "I'll pay her place in the clinic queue. (80₵)", "I'll pay for a detox bed at the clinic. (60₵)" and "Medicine at cost for you. (-40%)", with the cost shown.
+- **Plea answers say what they are.** The answer bubbles now read "I'll pay for her place in the clinic queue. (80₵)", "I'll pay for a detox bed at the clinic. (60₵)" and "Medicine at cost for you. (-40%)", with the cost shown.
 - **"Tell me more." keeps the conversation going.** After their story you get the same answers again.
 - **Customer name on the tablet.** Hovering the name or the line under it shows what the header doesn't: last and first visit, what the trait does, your deals, debts, grudges, what they remember of a plea, history and known ties. Clicking it opens their page in People.
 - Officer Lun's "left without his pain medication" line no longer ends with "Selling him what he asks for buys the opposite."

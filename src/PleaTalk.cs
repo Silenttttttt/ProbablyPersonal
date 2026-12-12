@@ -35,7 +35,7 @@ public static class PleaTalk
     private const string CantLabel = "I can't help today.";
     // The game writes an answer's bubble from the first line of its reply, so
     // these are both the label and what the player says.
-    private const string ClinicLabel = "I'll pay her place in the clinic queue. (80₵)";
+    private const string ClinicLabel = "I'll pay for her place in the clinic queue. (80₵)";
     private const string BedLabel = "I'll pay for a detox bed at the clinic. (60₵)";
     private const string Lower = "FACTION_LOWER_LEVEL";
     private const string Market = "FACTION_BLACK_MARKET";
@@ -508,20 +508,19 @@ public static class PleaTalk
             p.ConDay = People.Today();
         }
 
-        int lost = aid != null ? aid.Given : 0;
-        string cost = lost > 0 ? " You're out the " + lost + "₵ you gave." : aid != null && aid.Paid > 0 ? " At least {they} paid for it." : "";
+        string cost = aid != null && aid.Given > 0 ? " Whatever you gave is gone." : aid != null && aid.Paid > 0 ? " At least {they} paid for it." : "";
         string line;
         switch (kind)
         {
             case "food":
-                line = One(who + " wasn't going hungry. A stallholder two decks down was selling your food by noon, and " + who + " was the one who sold it to them.",
+                line = One(who + " wasn't going hungry. By noon your food was on a stall two decks down: " + who + " sold it to them.",
                     "The \"starving\" " + who + " ate well last night, at a noodle bar, on what your food fetched at resale.");
                 break;
             case "water":
                 line = One(who + " sold your water on the next deck at twice the price.", "Turns out " + who + " has a tap at home. Your water went to a reseller.");
                 break;
             case "medicine":
-                line = One(who + " wasn't sick. The medicine turned up at a back-room pharmacist with " + who + "'s fingerprints all over the deal.", who + "'s fever was gone the moment {they} left your shop. Your medicine was resold within the hour.");
+                line = One(who + " wasn't sick. {They} sold your medicine to a back-room pharmacist the same afternoon.", who + "'s fever was gone the moment {they} left your shop. Your medicine was resold within the hour.");
                 break;
             case "addict":
                 line = One(who + " never went near a detox bed. {They} traded what you gave for a fix.", "The clinic has never heard of " + who + ". What you gave went straight to {their} dealer.");
