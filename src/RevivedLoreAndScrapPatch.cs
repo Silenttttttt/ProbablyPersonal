@@ -297,7 +297,8 @@ public static class RevivedLoreAndScrapHelper
             "spectral_analyser",     // "Spectral Analyser", 50cr, "test the purity of metal ingots"
             "molotov_cocktail",
             "safe",
-            "large_storage_bay",
+            // not "large_storage_bay": an unfinished 20x20 storage container
+            // that can never be taken out of wherever it lands
             "codebook",
             "sec_card",
         };
@@ -425,7 +426,17 @@ public static class RevivedLoreAndScrapHelper
         {
             try
             {
-                return (GameItem)method.Invoke(directory, null);
+                GameItem item = (GameItem)method.Invoke(directory, null);
+                // Some of these (the Passenger Cabin) were meant to be fitted
+                // into a ship for good and refuse to leave any inventory, so
+                // they got stuck in the scrap pile. Loose, they move like
+                // anything else.
+                if (item != null)
+                {
+                    item.mayInventoryRemoveItemFunc = null;
+                }
+
+                return item;
             }
             catch (Exception ex)
             {
