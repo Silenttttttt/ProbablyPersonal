@@ -72,7 +72,7 @@
 | P40 | Gunpoint: story figures excluded; cash+goods; deferred report; faction reprisals; one report line; Armed robbery crime | High | - | done 1.0.28 | 12-11 | took over from stopped agent |
 | P41 | People mention what they heard you did (from kin, word of mouth, the paper): robberies, killings, events | High | - | done 1.0.28 | 12-11 | Gus Ingram (kin of robbed Lena) said nothing |
 | P42 | Grudge holders act like it: cold lines, worse prices; currently full price and neutral talk | High | - | done 1.0.28 | 12-11 | |
-| P71 | Muni: purifier bonus wrong; tap flow varies daily by pressure, in liters (2-7 L gutterflow, 6-11 L rustwater); vanilla "unlimited" texts fixed | Med | - | built, liters text untested | 12-12 | Workshop reply for Kai deleted by Muni; repost after release |
-| P72 | Water amount upgrades: Roof Tank / Booster Pump / Wider Main on the Water Merchant card, own icons (Textures/Items) | Med | P71 | tested in game (icons, numbers); save/reload persistence untested | 12-12 | Textures/ must ship in workshop content + zip |
-| P73 | New favors with own icons: Get the Gun Back, Smooth Things Over, Calm the Corridor | Med | - | tested in game | 12-12 | |
-| P74 | Release 1.0.37 (zip incl. Textures, workshop content, GitHub release), then repost Kai reply | Med | P71-P73 | todo | 12-12 | needs game restart: ask Muni first |
+| P71 | Muni: purifier bonus wrong; tap flow varies daily by pressure, in liters (2-7 L gutterflow, 6-11 L rustwater); vanilla "unlimited" texts fixed | Med | - | done 1.0.37 | 12-12 | Workshop reply for Kai deleted by Muni; repost after release |
+| P72 | Water amount upgrades: Roof Tank / Booster Pump / Wider Main on the Water Merchant card, own icons (Textures/Items) | Med | P71 | done 1.0.37 (persistence: same saved dict as Wild favors) | 12-12 | Textures/ must ship in workshop content + zip |
+| P73 | New favors with own icons: Get the Gun Back, Smooth Things Over, Calm the Corridor | Med | - | done 1.0.37 | 12-12 | |
+| P74 | Release 1.0.37 (zip incl. Textures, workshop content, GitHub release), then repost Kai reply | Med | P71-P73 | packaged; waiting for Muni upload | 12-12 | needs game restart: ask Muni first |
