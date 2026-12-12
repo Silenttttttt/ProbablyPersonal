@@ -61,17 +61,29 @@ public static class Faucet
             return;
         }
 
-        GameItem f = EmporiumEntry.Instance != null ? EmporiumEntry.Instance.faucet : null;
+        Apply(EmporiumEntry.Instance != null ? EmporiumEntry.Instance.faucet : null);
+    }
+
+    // The status line goes on the end of the tooltip. What was appended last
+    // time is remembered and taken off first, so it never stacks up (and
+    // nothing has to search the text for English words).
+    private static string _appended;
+
+    public static void Apply(GameItem f)
+    {
         if (f == null || string.IsNullOrEmpty(f.shortDescription))
         {
             return;
         }
 
         string d = f.shortDescription;
-        int cut = d.IndexOf(" pressure today:", StringComparison.Ordinal);
-        if (cut >= 0) cut = d.LastIndexOf('\n', cut);
-        if (cut < 0) cut = d.IndexOf("\nThe line is dry", StringComparison.Ordinal);
-        f.shortDescription = (cut >= 0 ? d.Substring(0, cut) : d) + Status();
+        if (!string.IsNullOrEmpty(_appended) && d.EndsWith(_appended, StringComparison.Ordinal))
+        {
+            d = d.Substring(0, d.Length - _appended.Length);
+        }
+
+        _appended = Status();
+        f.shortDescription = d + _appended;
     }
 
     // The line's pressure changes from day to day. Quality is the game's two
@@ -252,11 +264,7 @@ public static class FaucetTooltipPatch
     {
         ModSafety.Try("FaucetTooltipPatch.Postfix", () =>
         {
-            GameItem f = EmporiumEntry.Instance != null ? EmporiumEntry.Instance.faucet : null;
-            if (f != null && !string.IsNullOrEmpty(f.shortDescription) && f.shortDescription.IndexOf(" pressure today:", StringComparison.Ordinal) < 0 && f.shortDescription.IndexOf("The line is dry", StringComparison.Ordinal) < 0)
-            {
-                f.shortDescription += Faucet.Status();
-            }
+            Faucet.Apply(EmporiumEntry.Instance != null ? EmporiumEntry.Instance.faucet : null);
         });
     }
 }
