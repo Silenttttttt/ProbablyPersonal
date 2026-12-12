@@ -265,7 +265,10 @@ public static class OneItemRefusalPatch
     }
 }
 
+// Last, so another mod's postfix (Common Sense, VCE's beer and water
+// buyers) can't flip a one-item buyer back to buying more.
 [HarmonyLib.HarmonyPatch(typeof(StoreClient), "IsClientBuyingThisItem", new[] { typeof(GameItem), typeof(bool) })]
+[HarmonyLib.HarmonyPriority(HarmonyLib.Priority.Last)]
 public static class OneItemBuyingPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
