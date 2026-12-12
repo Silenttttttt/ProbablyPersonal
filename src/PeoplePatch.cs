@@ -49,6 +49,7 @@ public sealed class Person
     public int FakeDebt;    // credits owed for fakes they sold you (FakeTrade)
     public int FakeCount;   // fakes of theirs you found out
     public bool FakeDenied; // denied it to your face: reportable as fraud
+    public bool FakeAvoids; // won't come back about it: keeps away until it counts as a denial
     public string FakeWhat;
     public int FakeDueDay = -1; // day they are due back at the counter about the fake
     public int FakeMisses;      // came back and paid only part of it

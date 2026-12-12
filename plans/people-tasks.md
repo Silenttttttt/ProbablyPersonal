@@ -77,3 +77,4 @@
 | P73 | New favors with own icons: Get the Gun Back, Smooth Things Over, Calm the Corridor | Med | - | done 1.0.37 | 12-12 | |
 | P74 | Release 1.0.37 (zip incl. Textures, workshop content, GitHub release), then repost Kai reply | Med | P71-P73 | done: live 12-12 4:05pm, reply reposted | 12-12 | needs game restart: ask Muni first |
 | P75 | Muni: holding up an obvious aug (augTier 4) gave no options; Eligible excluded them. Now included, with robotic aug reaction lines | High | - | built, untested (Muni playing) | 12-12 | release as 1.0.38 |
+| P76 | Muni: fake sellers "will be back" was a promise; 10-45% now keep away (reportable after 3 days), morning note no longer promises | Med | - | built, untested (Muni playing) | 12-12 | release with P75 as 1.0.38 |

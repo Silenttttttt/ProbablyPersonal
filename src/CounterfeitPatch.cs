@@ -318,10 +318,14 @@ public static class FakeTrade
             p.FakeDueDay = People.Today() + 1 + Rng.Next(3);
         }
 
+        // Not everyone comes back to face it: some just keep away.
+        int avoid = p.Trait == "loyal" || p.Trait == "trusting" ? 10 : p.Trait == "broke" ? 45 : 30;
+        p.FakeAvoids = Rng.Next(100) < avoid;
+
         p.GoodTrades = Math.Max(0, p.GoodTrades - 3);
         p.TrustXp = 0;
         Notice.Post(p.Name + " sold you a fake and owes you " + owed + "₵.",
-            p.Name + " sold you " + p.FakeWhat + " for " + paid + "₵. It's worth " + worth + "₵. " + Pron.Fill(p, "Trust in {them} drops. {They}'ll be back within a few days to pay back the ") + p.FakeDebt + Pron.Fill(p, "₵, or deny it, and then you can turn {them} in."),
+            p.Name + " sold you " + p.FakeWhat + " for " + paid + "₵. It's worth " + worth + "₵. " + Pron.Fill(p, "Trust in {them} drops, and {they} owe{s} you ") + p.FakeDebt + Pron.Fill(p, "₵. {They} might come in to pay it or deny it, or just keep away. If {they} deny{s} it or keep{s} away, you can report {them} for fraud."),
             Notice.Bad);
     }
 
@@ -430,7 +434,7 @@ public static class FakeTrade
                 p.FakeDueDay = today;
             }
 
-            int due = CanReturn(p) ? p.FakeDueDay : Tab.CanReturn(p) ? p.TabDueDay : -1;
+            int due = CanReturn(p) && !p.FakeAvoids ? p.FakeDueDay : Tab.CanReturn(p) ? p.TabDueDay : -1;
             if (due < 0 || due > today)
             {
                 continue;

@@ -158,7 +158,7 @@ This is the complete list. Every system, every new character and every kind of n
   - counterfeit injectors: 100₵
   - expired injectors: 110₵
 - **Fakes are traced to their seller.** Every item you buy remembers who sold it. Trusted or loyal sellers warn you about their own fakes. First-time cheats sometimes show a nervous tell.
-- **A seller whose fake you uncover owes you the difference.** They come back within 1–3 days. Whether they pay or deny it depends on who they are:
+- **A seller whose fake you uncover owes you the difference.** Not all of them come back: 30% keep away (10% of loyal or trusting sellers, 45% of broke ones). The rest come back within 1–3 days, and whether they pay or deny it depends on who they are:
   - loyal: 90% pay
   - ordinary: 55%
   - broke: 35%, and only half
