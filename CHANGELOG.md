@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.35
+- The morning line after paying the clinic queue fee says what you paid (80₵), not "100 credits' worth". It still counts as full help.
+- People tab: ties to the left and right of the person in the middle get a full line instead of a short stub.
+- New screenshots on GitHub and the Workshop page.
+
 ## 1.0.34
 - **Lower Level Inventors from older saves get a name.** 1.0.14 made them ordinary people, but records created before that kept "Lower Level Inventor" as their name. They now get a real name when the save loads.
 - **No "has turned up today" toast** when a cut character like Billy comes in. They show up at the counter like anyone else.

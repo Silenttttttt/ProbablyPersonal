@@ -435,7 +435,9 @@ public static class PleaTalk
             Aftermath.State.Aid[id] = aid;
         }
 
-        aid.Given += 100;
+        // Paid at the clinic, it counts as much as 100₵ of goods given.
+        aid.Given += cost;
+        aid.Extra += Math.Max(0, (int)(1.5 * (100 - cost)));
         aid.Medical++;
         aid.Items++;
         Notice.Log("You paid the clinic queue fee for the sick child (" + cost + "₵). That counts as real help, whatever you sell them on top.", Notice.Good);

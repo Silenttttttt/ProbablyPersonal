@@ -528,6 +528,15 @@ public static class PeopleNetwork
             Vector2 dir = (at[i] - centre).normalized;
             // A face above the centre has its name and tie under it, facing
             // the line: stop the line below that label instead of crossing it.
+            // Off to the side, that would leave a stub: end it beside the label.
+            if (dir.y > 0.2f && dir.y <= 0.6f)
+            {
+                Vector2 side = at[i] + new Vector2(-Mathf.Sign(dir.x) * 68f, -FaceH / 2f - 14f);
+                Vector2 start = centre + (side - centre).normalized * 72f;
+                Line(w, start, side, KindColor(ties[i].Kind));
+                continue;
+            }
+
             float stop = dir.y > 0.2f ? Math.Max(44f, (FaceH / 2f + 38f) / dir.y) : 44f;
             stop = Math.Min(stop, Vector2.Distance(centre, at[i]) - 80f);
             Line(w, centre + dir * 72f, at[i] - dir * stop, KindColor(ties[i].Kind));

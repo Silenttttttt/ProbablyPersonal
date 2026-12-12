@@ -118,7 +118,7 @@ public static class DebugTrade
             }
             case "news":
                 NewsUIManager.Instance.ToggleUI();
-                return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+                return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray()) + "\n" + NewsPaperOverflowPatch.LastLog;
             case "reckon":
             {
                 // reckon <name>: they blame you for their first family member's

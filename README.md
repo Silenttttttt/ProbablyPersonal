@@ -16,9 +16,9 @@ A mod for **Probably Stolen** (Questing Goose Studio) that makes the people at y
 
 | | |
 |---|---|
-| ![Customers are people](docs/images/01-people.png) | ![Credit for regulars](docs/images/02-tab.png) |
-| ![The morning report](docs/images/03-morning-report.png) | ![Counterfeit sellers](docs/images/04-counterfeit.png) |
-| ![The newspaper](docs/images/05-newspaper.png) | ![Fraud reported](docs/images/06-fraud-report.png) |
+| ![Everyone you've met and the ties you've learned](docs/images/people-web.png) | ![The family of someone you killed comes to face you](docs/images/reckoning.png) |
+| ![Hold a customer at gunpoint](docs/images/holdup.png) | ![New answers for people in need](docs/images/plea.png) |
+| ![The morning report: what your choices led to](docs/images/morning-report.png) | ![The newspaper prints what happened in your shop](docs/images/newspaper.png) |
 
 ## Everything in the mod
 

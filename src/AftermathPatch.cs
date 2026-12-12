@@ -62,9 +62,11 @@ public sealed class AidRecord
     public int Matching = -1; // your items they'd take when they asked (-1 unknown)
 
     // 0 token, 1 partial, 2 covered, 3 generous.
+    public int Extra;       // help that counts for more than its price (the clinic queue fee)
+
     public int Tier(int need)
     {
-        double score = (Paid + 1.5 * Given) / Math.Max(1, need);
+        double score = (Paid + 1.5 * Given + Extra) / Math.Max(1, need);
         return score < 0.35 ? 0 : score < 1.0 ? 1 : score < 2.0 ? 2 : 3;
     }
 
@@ -813,7 +815,7 @@ public static class Aftermath
         string kept = aid.KeptWord ? "You kept your word to " + aid.Name + ", and word of what you gave (" : "Word of what you gave " + aid.Name + " (";
         int shown = aid.KeptWord ? rep + PleaTalk.KeptRep : rep;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
-        Notice.Log(kept + aid.Given + " credits' worth, free) got around: " + People.FactionName(aid.Faction) + " reputation +" + shown + (share >= 0.75 ? ", and the people close to them heard about it." : "."), Notice.Good);
+        Notice.Log(kept + aid.Given + "₵ worth, free) got around: " + People.RepName(aid.Faction) + " reputation +" + shown + (share >= 0.75 ? ", and the people close to them heard about it." : "."), Notice.Good);
     }
 
     private static void QueueLover(AidRecord aid)
@@ -1715,11 +1717,14 @@ public static class NewsPaperOverflowPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
 
+    public static string LastLog = "";
+
     public static void Postfix(NewsUIManager __instance)
     {
         ModSafety.Try("NewsPaperOverflowPatch.Postfix", () =>
         {
             List<StoreEvent> storeEvents = NewsPaperOverflowListPatch.Last;
+            LastLog = "events " + (storeEvents == null ? -1 : storeEvents.Count);
             NewsPaperOverflowListPatch.Last = null;
             if (__instance == null || storeEvents == null || storeEvents.Count <= 4 || __instance.layout4Elements == null)
             {
@@ -1756,6 +1761,7 @@ public static class NewsPaperOverflowPatch
                     string extra = Extra(slot, e);
                     UnityEngine.Rect r = tm.rectTransform.rect;
                     float free = r.height - tm.GetPreferredValues(tm.text + extra, r.width, 0f).y;
+                    LastLog += "\n" + e.newsName + " -> " + slot.name + ": rect " + r.height.ToString("0") + ", free " + free.ToString("0");
                     if (free > bestFree)
                     {
                         best = slot;
