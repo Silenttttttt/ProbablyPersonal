@@ -557,6 +557,8 @@ public static class Talk
         {
             Option pick = Pick(options);
             options.Remove(pick);
+            options.RemoveAll(o => Topic(o.Pool) == Topic(pick.Pool));
+            Said(pick.Pool);
             said.Add(Fill(pick.Pool[Rng.Next(pick.Pool.Length)], pick.Vars));
         }
 
@@ -722,8 +724,42 @@ public static class Talk
         }
     }
 
+    // What's been talked about today: a topic someone already brought up
+    // isn't raised again by the next customer (two in a row about cousins
+    // taken by augs). Aug fear and the "not themselves" story are one topic.
+    private static readonly HashSet<object> SaidToday = new HashSet<object>();
+    private static int _saidDay = -1;
+    private static readonly object AugTopic = new object();
+
+    private static object Topic(string[] pool)
+    {
+        string[] residents;
+        if (pool == AugFear || (NewsTalk.TryGetValue("Residents report relatives \"not themselves\"", out residents) && pool == residents))
+        {
+            return AugTopic;
+        }
+
+        return pool;
+    }
+
+    private static void Said(string[] pool)
+    {
+        if (_saidDay != People.Today())
+        {
+            _saidDay = People.Today();
+            SaidToday.Clear();
+        }
+
+        SaidToday.Add(Topic(pool));
+    }
+
     private static void Add(List<Option> list, int weight, string[] pool, Dictionary<string, string> vars)
     {
+        if (_saidDay == People.Today() && SaidToday.Contains(Topic(pool)))
+        {
+            return;
+        }
+
         list.Add(new Option { Weight = weight, Pool = pool, Vars = vars });
     }
 
