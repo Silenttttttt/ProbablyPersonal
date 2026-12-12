@@ -774,3 +774,38 @@ public static class NpcScheduleWantedResurfacePatch
         ModSafety.Try("NpcScheduleWantedResurfacePatch.Postfix", () => WantedResurfaceHelper.MaybeResurfaceLafleur(PlayerStore.Instance));
     }
 }
+
+// Whoever comes for the rent (the landlord, or the mortgage collector) is
+// the last customer of the day: anyone who joins the line later still goes
+// before them.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "GetNextClient")]
+public static class RentLastPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    private static bool Collects(StoreClient c)
+    {
+        return c != null && (c.identifier == "landlord" || c.identifier == "loan_shark_collect");
+    }
+
+    public static void Prefix(PlayerStore __instance)
+    {
+        ModSafety.Try("RentLastPatch.Prefix", () =>
+        {
+            var stack = __instance != null && __instance.storeClientManager != null ? __instance.storeClientManager.clientStack : null;
+            if (stack == null || stack.Count < 2)
+            {
+                return;
+            }
+
+            var rent = stack.FindAll(Collects);
+            if (rent.Count == 0 || rent.Count == stack.Count)
+            {
+                return;
+            }
+
+            stack.RemoveAll(Collects);
+            stack.AddRange(rent);
+        });
+    }
+}
