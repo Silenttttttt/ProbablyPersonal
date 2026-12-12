@@ -61,27 +61,27 @@ public static class Street
         switch (band)
         {
             case 2:
-                Notice.Post("The street calls you a fence.", "Thieves and the black market trust you now: friends' prices from thieves, deeper pockets from criminal buyers.", Notice.Good);
+                Notice.Post(Tr.T("The street calls you a fence."), Tr.T("Thieves and the black market trust you now: friends' prices from thieves, deeper pockets from criminal buyers."), Notice.Good);
                 break;
             case 1:
                 if (!worse)
                 {
-                    Notice.Post("Thieves are starting to trust you.", "You buy what they bring and you don't call Security. Thieves give you a friends' price; criminal buyers bring more money.", Notice.Good);
+                    Notice.Post(Tr.T("Thieves are starting to trust you."), Tr.T("You buy what they bring and you don't call Security. Thieves give you a friends' price; criminal buyers bring more money."), Notice.Good);
                 }
 
                 break;
             case 0:
-                Notice.Log(worse ? "Thieves don't count you as a friend any more." : "The street has stopped calling you a rat. Mostly.", Notice.Neutral);
+                Notice.Log(worse ? Tr.T("Thieves don't count you as a friend any more.") : Tr.T("The street has stopped calling you a rat. Mostly."), Notice.Neutral);
                 break;
             case -1:
                 if (worse)
                 {
-                    Notice.Post("Word on the street: you're a rat.", "You've been calling Security on people. Thieves charge you a risk premium, criminal buyers bring less, and some of them say so to your face.", Notice.Bad);
+                    Notice.Post(Tr.T("Word on the street: you're a rat."), Tr.T("You've been calling Security on people. Thieves charge you a risk premium, criminal buyers bring less, and some of them say so to your face."), Notice.Bad);
                 }
 
                 break;
             case -2:
-                Notice.Post("The whole corridor knows you talk to Security.", "Many thieves and criminal buyers stay away, and some nights someone makes a point at your shutter.", Notice.Bad);
+                Notice.Post(Tr.T("The whole corridor knows you talk to Security."), Tr.T("Many thieves and criminal buyers stay away, and some nights someone makes a point at your shutter."), Notice.Bad);
                 break;
         }
 
@@ -153,7 +153,7 @@ public static class Street
         }
 
         string name = p != null ? p.Name : (string.IsNullOrEmpty(c.realName) ? c.displayName : c.realName);
-        News.Add("Fugitive turned in at shop counter", name + " was handed to Security at a Lower Levels shop yesterday. " + (Cred <= -30 ? "It is not the first time that shop has helped Security, people say." : "Thieves in the corridor are said to be asking who tipped the shopkeeper off."), 3);
+        News.Add(Tr.T("Fugitive turned in at shop counter"), name + Tr.T(" was handed to Security at a Lower Levels shop yesterday. ") + (Cred <= -30 ? Tr.T("It is not the first time that shop has helped Security, people say.") : Tr.T("Thieves in the corridor are said to be asking who tipped the shopkeeper off.")), 3);
         if (p != null)
         {
             Kin.OnFate(p, "arrested");
@@ -225,7 +225,7 @@ public static class Street
     public static string PriceLabel()
     {
         StoreClient c = Supplier.AtCounter();
-        return c != null && Priced.Contains(c) ? (c.buyPriceModifier < 0 ? "Friends' price" : "Risk premium") : null;
+        return c != null && Priced.Contains(c) ? (c.buyPriceModifier < 0 ? Tr.T("Friends' price") : Tr.T("Risk premium")) : null;
     }
 
     public static string[] Lines(int band)
@@ -234,22 +234,22 @@ public static class Street
     }
 
     private static readonly string[] FenceLines =
-    {
+    Tr.L(new[] {
         "People say you don't ask questions. I like that.",
         "A friend of mine said you're straight with people like us.",
         "You're the one who doesn't call Security. Good. Friends' price, then.",
         "Word gets around. Yours is a good word, down here.",
         "I came here first. Everyone says you're safe."
-    };
+    });
 
     private static readonly string[] RatLines =
-    {
+    Tr.L(new[] {
         "I hear you talk to Security. So this costs you extra.",
         "Don't look at me like that. Everyone knows what you did.",
         "I wouldn't be here if I had anywhere else to sell.",
         "Keep your hands where I can see them, and your mouth shut.",
         "Funny how people end up in cells after shopping here."
-    };
+    });
 
     // ----- nights ---------------------------------------------------------------
 
@@ -271,11 +271,11 @@ public static class Street
         int took = Aftermath.TakeCash(20 + Rng.Next(41));
         if (took > 0)
         {
-            Notice.Log("Someone jammed your shutter lock with glue overnight. The locksmith cost " + took + " credits. Nobody saw anything.", Notice.Bad);
+            Notice.Log(Tr.T("Someone jammed your shutter lock with glue overnight. The locksmith cost ") + took + Tr.T(" credits. Nobody saw anything."), Notice.Bad);
         }
         else
         {
-            Notice.Log("Someone painted RAT across your shutter overnight. Nobody saw anything.", Notice.Bad);
+            Notice.Log(Tr.T("Someone painted RAT across your shutter overnight. Nobody saw anything."), Notice.Bad);
         }
     }
 }

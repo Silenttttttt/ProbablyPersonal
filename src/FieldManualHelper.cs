@@ -310,7 +310,7 @@ public static class FieldManualHelper
     {
         if (GiveNoteIfNew("fieldmanual_" + id, "fieldmanual_" + id + "_title", "fieldmanual_" + id + "_body", "fieldmanual_" + id + "_signature"))
         {
-            Notify(toast + " A note about this was added to your notes.");
+            Notify(toast + Tr.T(" A note about this was added to your notes."));
         }
     }
 
@@ -327,32 +327,32 @@ public static class FieldManualHelper
     // content, not one-line toasts).
     public static void NotifyViolenceFirstTime()
     {
-        Notify("Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes.");
+        Notify(Tr.T("Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes."));
     }
 
     public static void NotifyHeatSecondTime()
     {
-        Notify("Second shooting in a few days: Security inspections will come sooner until things cool down.");
+        Notify(Tr.T("Second shooting in a few days: Security inspections will come sooner until things cool down."));
     }
 
     public static void NotifyInformantFirstTime()
     {
-        Notify("Your Security informant warned you late: with this mod the informant gives less notice than in the base game.");
+        Notify(Tr.T("Your Security informant warned you late: with this mod the informant gives less notice than in the base game."));
     }
 
     public static void NotifySuppliersFirstTime()
     {
-        Notify("You own production equipment now, so a supplier for that kind of goods will start visiting.");
+        Notify(Tr.T("You own production equipment now, so a supplier for that kind of goods will start visiting."));
     }
 
     public static void NotifyRegularsFirstTime()
     {
-        Notify("Customers remember you. Trade fairly with the same person and they give you better terms each visit; shoot or report them and they turn cold.");
+        Notify(Tr.T("Customers remember you. Trade fairly with the same person and they give you better terms each visit; shoot or report them and they turn cold."));
     }
 
     public static void NotifyWorldEventsFirstTime()
     {
-        Notify("A station-wide event has started. Events change customers and how often Security inspects: check the newspaper.");
+        Notify(Tr.T("A station-wide event has started. Events change customers and how often Security inspects: check the newspaper."));
     }
 }
 

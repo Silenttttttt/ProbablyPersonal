@@ -19,7 +19,7 @@ public static class ChoiceLogPatch
             Dialogue said = d.choices[index].Item2;
             if (said != null && said.title == DialogUIManager.PLAYER && !string.IsNullOrEmpty(said.plainText))
             {
-                __instance.UpdateDialogHistory("<color=#6ecf5f>Player:</color> " + said.plainText);
+                __instance.UpdateDialogHistory(Tr.T("<color=#6ecf5f>Player:</color> ") + said.plainText);
             }
         });
     }

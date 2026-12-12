@@ -68,7 +68,7 @@ public static class Bargains
                 else if (walkedOut) WalkedOut(p);
                 break;
             case BargainType.Blackmail:
-                Grudge(p, Pron.Fill(p, " won't forget you tried to blackmail {them}."));
+                Grudge(p, Pron.Fill(p, Tr.T(" won't forget you tried to blackmail {them}.")));
                 if (!string.IsNullOrEmpty(c.wantedPosterId))
                 {
                     Street.OnShakedown();
@@ -78,7 +78,7 @@ public static class Bargains
             case BargainType.Threaten:
                 if (!c.isAug)
                 {
-                    Grudge(p, Pron.Fill(p, " won't forget you called {them} an aug to {their} face."));
+                    Grudge(p, Pron.Fill(p, Tr.T(" won't forget you called {them} an aug to {their} face.")));
                 }
 
                 break;
@@ -92,7 +92,7 @@ public static class Bargains
         People.AddTrust(p, Math.Min(2.0, percent / 25.0));
         if (percent >= 50)
         {
-            Notice.Log(p.Name + Pron.Fill(p, " won't forget the price you gave {them}."), Notice.Good);
+            Notice.Log(p.Name + Pron.Fill(p, Tr.T(" won't forget the price you gave {them}.")), Notice.Good);
         }
     }
 
@@ -102,7 +102,7 @@ public static class Bargains
         People.AddTrust(p, -percent / 25.0);
         if (percent >= 50 || p.Squeezed >= 3 || (p.Trait == "sharp" && percent >= 25))
         {
-            Grudge(p, p.Squeezed >= 3 ? " is tired of being squeezed at your counter." : Pron.Fill(p, " knows exactly how much you overcharged {them}."));
+            Grudge(p, p.Squeezed >= 3 ? Tr.T(" is tired of being squeezed at your counter.") : Pron.Fill(p, Tr.T(" knows exactly how much you overcharged {them}.")));
         }
     }
 
@@ -110,7 +110,7 @@ public static class Bargains
     {
         if (Rng.Next(100) < 50)
         {
-            Grudge(p, " walked out over your price and is still angry about it.");
+            Grudge(p, Tr.T(" walked out over your price and is still angry about it."));
         }
     }
 

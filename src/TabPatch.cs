@@ -26,15 +26,15 @@ public static class Tab
     public static StoreClient Selling;
 
     // Debug: why the last budget warning did or didn't offer a tab.
-    public static string LastWhy = "no budget warning yet";
+    public static string LastWhy = Tr.T("no budget warning yet");
 
     public static string Why(StoreClient c)
     {
         Person p = People.Of(c);
-        if (p == null) return "no person record";
+        if (p == null) return Tr.T("no person record");
         return "unique " + p.Unique + ", fate " + p.Fate + ", aug " + (p.AugDay >= 0 || c.isAug) + ", visits " + p.Visits + ", trust " + p.GoodTrades
-            + ", grudge " + p.Grudge + ", fake debt " + p.FakeDebt + ", tab " + p.TabDebt + ", misses " + p.TabMisses
-            + ", archetype " + p.Archetype + " (known " + (!string.IsNullOrEmpty(p.Archetype) && StoreClientListDict.storeClientDict.ContainsKey(p.Archetype)) + "), sprite " + p.Sprite;
+            + Tr.T(", grudge ") + p.Grudge + Tr.T(", fake debt ") + p.FakeDebt + Tr.T(", tab ") + p.TabDebt + Tr.T(", misses ") + p.TabMisses
+            + Tr.T(", archetype ") + p.Archetype + Tr.T(" (known ") + (!string.IsNullOrEmpty(p.Archetype) && StoreClientListDict.storeClientDict.ContainsKey(p.Archetype)) + "), sprite " + p.Sprite;
     }
 
     public static bool Eligible(StoreClient c, out Person p)
@@ -64,38 +64,38 @@ public static class Tab
         PlayerStore store = PlayerStore.Instance;
         StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
         Person p;
-        LastWhy = c == null ? "no client" : frame == null ? "no frame" : Why(c);
+        LastWhy = c == null ? Tr.T("no client") : frame == null ? Tr.T("no frame") : Why(c);
         if (c == null || frame == null || !Eligible(c, out p))
         {
-            LastWhy = "not offered: " + LastWhy;
+            LastWhy = Tr.T("not offered: ") + LastWhy;
             return;
         }
 
         int shortfall = ui.GetMultiSellValue() - c.GetBudget();
         if (shortfall <= 0)
         {
-            LastWhy = "no shortfall (" + shortfall + ")";
+            LastWhy = Tr.T("no shortfall (") + shortfall + ")";
             return;
         }
 
         if (shortfall < MinTab)
         {
-            LastWhy = "too small for a tab (" + shortfall + ")";
+            LastWhy = Tr.T("too small for a tab (") + shortfall + ")";
             return;
         }
 
         int limit = Limit(p);
         if (shortfall > limit)
         {
-            LastWhy = "over the limit (" + shortfall + " > " + limit + "): " + LastWhy;
-            frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, "'s credit with you only goes to " + limit + "₵. Too much for a tab.") + "</size>";
+            LastWhy = Tr.T("over the limit (") + shortfall + " > " + limit + "): " + LastWhy;
+            frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, Tr.T("'s credit with you only goes to ") + limit + Tr.T("₵. Too much for a tab.")) + "</size>";
             return;
         }
 
-        LastWhy = "offered (limit " + limit + "): " + LastWhy;
+        LastWhy = Tr.T("offered (limit ") + limit + "): " + LastWhy;
 
         int owed = shortfall;
-        frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, " could owe you the " + owed + "₵ instead") + " (credit up to " + limit + "₵).</size>";
+        frame.confirmText.text += "\n<size=85%>" + p.Name + Pron.Fill(p, Tr.T(" could owe you the ") + owed + Tr.T("₵ instead")) + Tr.T(" (credit up to ") + limit + "₵).</size>";
         TabletUI.ClearChildren(frame.confirmButtonHost);
         const float W = 160f;
         TabletUI.BigButton(frame, frame.confirmButtonHost, 14f, 0f, LocHelper.GetLocalizedMainMenu("yes"), ui.OnConfirmPanelYes, W);
@@ -124,8 +124,8 @@ public static class Tab
         p.TabDebt = owed;
         p.TabDueDay = People.Today() + 2 + Rng.Next(3);
 
-        Notice.Post(p.Name + " owes you " + p.TabDebt + "₵ on tab.",
-            p.Name + " took the goods and owes you " + owed + "₵" + Pron.Fill(p, ". {They} said {they}'d be back in a few days to settle up."),
+        Notice.Post(p.Name + Tr.T(" owes you ") + p.TabDebt + Tr.T("₵ on tab."),
+            p.Name + Tr.T(" took the goods and owes you ") + owed + "₵" + Pron.Fill(p, Tr.T(". {They} said {they}'d be back in a few days to settle up.")),
             Notice.Neutral);
     }
 
@@ -167,7 +167,7 @@ public static class Tab
 
         if (Dodged(p))
         {
-            Notice.Toast(p.Name + Pron.Fill(p, " still owes you " + p.TabDebt + "₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect."));
+            Notice.Toast(p.Name + Pron.Fill(p, Tr.T(" still owes you ") + p.TabDebt + Tr.T("₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.")));
             return;
         }
 
@@ -183,9 +183,9 @@ public static class Tab
             p.TabDebt = 0;
             p.TabMisses = 0;
             p.GoodTrades += 1;
-            Slip.Give("Tab settled", Slip.Dated(p.Name + " paid off " + Pron.Fill(p, "{their}") + " tab: " + debt + "₵" + (extra > 0 ? ", plus " + extra + "₵ \"for trusting me\"" : "") + ". Nothing is owed."));
-            Notice.Post(p.Name + " settled the tab: " + (debt + extra) + "₵.",
-                p.Name + " paid off the " + debt + "₵ tab" + (extra > 0 ? " and put " + extra + "₵ on top: \"For trusting me.\"" : ": \"Told you I was good for it.\""),
+            Slip.Give(Tr.T("Tab settled"), Slip.Dated(p.Name + Tr.T(" paid off ") + Pron.Fill(p, "{their}") + Tr.T(" tab: ") + debt + "₵" + (extra > 0 ? Tr.T(", plus ") + extra + Tr.T("₵ \"for trusting me\"") : "") + Tr.T(". Nothing is owed.")));
+            Notice.Post(p.Name + Tr.T(" settled the tab: ") + (debt + extra) + "₵.",
+                p.Name + Tr.T(" paid off the ") + debt + Tr.T("₵ tab") + (extra > 0 ? Tr.T(" and put ") + extra + Tr.T("₵ on top: \"For trusting me.\"") : Tr.T(": \"Told you I was good for it.\"")),
                 Notice.Good);
             return;
         }
@@ -198,9 +198,9 @@ public static class Tab
             p.TabDebt -= part;
             p.TabMisses++;
             p.TabDueDay = today + 3 + Rng.Next(3);
-            Slip.Give("Tab: part payment", Slip.Dated(p.Name + " paid " + part + "₵ toward " + Pron.Fill(p, "{their}") + " tab. Still owed: " + p.TabDebt + "₵, due by day " + p.TabDueDay + "."));
-            Notice.Post(p.Name + " paid part of the tab.",
-                p.Name + " counted out " + part + "₵ in small change: \"It's all I've got this week. The rest soon, I swear.\" Still owed: " + p.TabDebt + "₵.",
+            Slip.Give(Tr.T("Tab: part payment"), Slip.Dated(p.Name + Tr.T(" paid ") + part + Tr.T("₵ toward ") + Pron.Fill(p, "{their}") + Tr.T(" tab. Still owed: ") + p.TabDebt + Tr.T("₵, due by day ") + p.TabDueDay + "."));
+            Notice.Post(p.Name + Tr.T(" paid part of the tab."),
+                p.Name + Tr.T(" counted out ") + part + Tr.T("₵ in small change: \"It's all I've got this week. The rest soon, I swear.\" Still owed: ") + p.TabDebt + "₵.",
                 Notice.Neutral);
             return;
         }
@@ -208,13 +208,13 @@ public static class Tab
         p.TabMisses++;
         if (p.TabMisses >= 2)
         {
-            Default(p, Pron.Fill(p, " shrugged when you brought up the tab: \"What tab?\" ") + "Your trust in " + Pron.Fill(p, "{them} is gone, but the ") + p.TabDebt + Pron.Fill(p, "₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect."));
+            Default(p, Pron.Fill(p, Tr.T(" shrugged when you brought up the tab: \"What tab?\" ")) + Tr.T("Your trust in ") + Pron.Fill(p, Tr.T("{them} is gone, but the ")) + p.TabDebt + Pron.Fill(p, Tr.T("₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect.")));
             return;
         }
 
         p.TabDueDay = today + 3 + Rng.Next(3);
-        Notice.Post(p.Name + " can't pay the tab yet.",
-            p.Name + " couldn't pay the " + p.TabDebt + "₵: \"Next week. Things are tight.\" That's the one extension; " + Pron.Fill(p, "skip again and it's a debt {they're} dodging."),
+        Notice.Post(p.Name + Tr.T(" can't pay the tab yet."),
+            p.Name + Tr.T(" couldn't pay the ") + p.TabDebt + Tr.T("₵: \"Next week. Things are tight.\" That's the one extension; ") + Pron.Fill(p, Tr.T("skip again and it's a debt {they're} dodging.")),
             Notice.Neutral);
     }
 
@@ -236,11 +236,11 @@ public static class Tab
         {
             if (p.TabDebt > 0 && p.TabDueDay >= 0 && today - p.TabDueDay >= 6)
             {
-                Default(p, " never came back to settle " + Pron.Fill(p, "{their}") + " tab. You won't extend " + Pron.Fill(p, "{them}") + " credit again, but the " + p.TabDebt + Pron.Fill(p, "₵ is still owed: report {them} if {they} show{s} up, or have Wild collect."));
+                Default(p, Tr.T(" never came back to settle ") + Pron.Fill(p, "{their}") + Tr.T(" tab. You won't extend ") + Pron.Fill(p, "{them}") + Tr.T(" credit again, but the ") + p.TabDebt + Pron.Fill(p, Tr.T("₵ is still owed: report {them} if {they} show{s} up, or have Wild collect.")));
             }
             else if (p.TabDebt > 0 && p.Fate != People.Alive)
             {
-                Notice.Log(p.Name + "'s tab of " + p.TabDebt + "₵ died with " + Pron.Fill(p, "{them}") + ".", Notice.Neutral);
+                Notice.Log(p.Name + Tr.T("'s tab of ") + p.TabDebt + Tr.T("₵ died with ") + Pron.Fill(p, "{them}") + ".", Notice.Neutral);
                 p.TabDebt = 0;
                 p.TabDueDay = -1;
             }
@@ -251,10 +251,10 @@ public static class Tab
     {
         if (Dodged(p))
         {
-            return "Dodged a " + p.TabDebt + "₵ tab · Reportable";
+            return Tr.T("Dodged a ") + p.TabDebt + Tr.T("₵ tab · Reportable");
         }
 
-        return p != null && p.TabDebt > 0 ? "Owes " + p.TabDebt + "₵ on tab" : null;
+        return p != null && p.TabDebt > 0 ? Tr.T("Owes ") + p.TabDebt + Tr.T("₵ on tab") : null;
     }
 }
 

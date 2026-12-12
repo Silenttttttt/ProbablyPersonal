@@ -319,7 +319,7 @@ public static class Aftermath
         if (State.DarkLogDay != today)
         {
             State.DarkLogDay = today;
-            Notice.Log("With the power service off the shop front is dark. Some Middle and Upper Level customers and tourists walked past today.", Notice.Bad);
+            Notice.Log(Tr.T("With the power service off the shop front is dark. Some Middle and Upper Level customers and tourists walked past today."), Notice.Bad);
         }
 
         return true;
@@ -373,13 +373,13 @@ public static class Aftermath
 
         if (survived)
         {
-            News.Add("Officer shot on duty", name + " was shot inside a Lower Levels shop and is recovering. Security has put the shop on its watch list.", 4);
-            Notice.Post(name + " was shot. Security is watching you.", name + " took a bullet in your store. Security will inspect you more often for a week. The Revolution approves.", Notice.Bad);
+            News.Add(Tr.T("Officer shot on duty"), name + Tr.T(" was shot inside a Lower Levels shop and is recovering. Security has put the shop on its watch list."), 4);
+            Notice.Post(name + Tr.T(" was shot. Security is watching you."), name + Tr.T(" took a bullet in your store. Security will inspect you more often for a week. The Revolution approves."), Notice.Bad);
         }
         else
         {
-            News.Add("Officer killed in shop", name + " was shot dead inside a Lower Levels shop. Security has promised inspections \"until the corridor remembers who keeps order here\". Graffiti praising the shooter has already appeared on Deck 3.", 7);
-            Notice.Post(name + " is dead. Security will not let it go.", name + " died in your store. Expect inspections much more often for two weeks. The Revolution and the black market think better of you for it.", Notice.Bad);
+            News.Add(Tr.T("Officer killed in shop"), name + Tr.T(" was shot dead inside a Lower Levels shop. Security has promised inspections \"until the corridor remembers who keeps order here\". Graffiti praising the shooter has already appeared on Deck 3."), 7);
+            Notice.Post(name + Tr.T(" is dead. Security will not let it go."), name + Tr.T(" died in your store. Expect inspections much more often for two weeks. The Revolution and the black market think better of you for it."), Notice.Bad);
         }
     }
 
@@ -435,8 +435,8 @@ public static class Aftermath
         }
 
         string who = p != null ? p.Name : c.displayName;
-        Notice.Post(who + " noticed you were generous.",
-            who + " noticed you " + (playerSold ? "let it go well under its value" : "paid well over the going rate") + ": " + People.FactionName(c.clientFaction) + " reputation +" + gain + Pron.Fill(p, ", and {they} will remember it."),
+        Notice.Post(who + Tr.T(" noticed you were generous."),
+            who + Tr.T(" noticed you ") + (playerSold ? Tr.T("let it go well under its value") : Tr.T("paid well over the going rate")) + ": " + People.FactionName(c.clientFaction) + Tr.T(" reputation +") + gain + Pron.Fill(p, Tr.T(", and {they} will remember it.")),
             Notice.Good);
     }
 
@@ -523,7 +523,7 @@ public static class Aftermath
         {
             People.Hate(p, "you sold them bad goods (" + what + ")");
             ModRep(c.clientFaction, -1);
-            Notice.Log(who + " found out the " + what + " " + Pron.Fill(p, "you sold {them} was bad. {They} will not trust you again."), Notice.Bad);
+            Notice.Log(who + Tr.T(" found out the ") + what + " " + Pron.Fill(p, Tr.T("you sold {them} was bad. {They} will not trust you again.")), Notice.Bad);
         }
     }
 
@@ -562,7 +562,7 @@ public static class Aftermath
                 State.LunFavorUntil = today + 10;
                 State.LunSpiteUntil = 0;
                 ModRep(StoreClient.FACTION_SECURITY, 2);
-                Notice.Post("Officer Lun owes you one.", "You sold Officer Lun what he came for, off the record. For the next 10 days inspections come later than usual. He will not say thank you.", Notice.Good);
+                Notice.Post(Tr.T("Officer Lun owes you one."), Tr.T("You sold Officer Lun what he came for, off the record. For the next 10 days inspections come later than usual. He will not say thank you."), Notice.Good);
             }
         }
     }
@@ -638,7 +638,7 @@ public static class Aftermath
         if (_kept != null)
         {
             // A promise to help that still ended badly: you tried, as you said.
-            log += good ? _kept : " At least you tried, as you promised (+" + PleaTalk.KeptRep + ").";
+            log += good ? _kept : Tr.T(" At least you tried, as you promised (+") + PleaTalk.KeptRep + ").";
             _kept = null;
         }
 
@@ -777,7 +777,7 @@ public static class Aftermath
         double share = (double)aid.Given / need;
         if (share < 0.25)
         {
-            Notice.Log(aid.Name + Pron.Fill(aid.Name, " thanked you for the small kindness. It did not change much for {them}."), Notice.Neutral);
+            Notice.Log(aid.Name + Pron.Fill(aid.Name, Tr.T(" thanked you for the small kindness. It did not change much for {them}.")), Notice.Neutral);
             return;
         }
 
@@ -812,10 +812,10 @@ public static class Aftermath
             });
         }
 
-        string kept = aid.KeptWord ? "You kept your word to " + aid.Name + ", and word of what you gave (" : "Word of what you gave " + aid.Name + " (";
+        string kept = aid.KeptWord ? Tr.T("You kept your word to ") + aid.Name + Tr.T(", and word of what you gave (") : Tr.T("Word of what you gave ") + aid.Name + " (";
         int shown = aid.KeptWord ? rep + PleaTalk.KeptRep : rep;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
-        Notice.Log(kept + aid.Given + "₵ worth, free) got around: " + People.RepName(aid.Faction) + " reputation +" + shown + (share >= 0.75 ? ", and the people close to them heard about it." : "."), Notice.Good);
+        Notice.Log(kept + aid.Given + Tr.T("₵ worth, free) got around: ") + People.RepName(aid.Faction) + Tr.T(" reputation +") + shown + (share >= 0.75 ? Tr.T(", and the people close to them heard about it.") : "."), Notice.Good);
     }
 
     private static void QueueLover(AidRecord aid)
@@ -823,7 +823,7 @@ public static class Aftermath
         int today = People.Today();
         if (aid.Weapons > 0 && aid.Stance == "calmed" && Rng.Next(100) < 55)
         {
-            Notice.Log((string.IsNullOrEmpty(aid.Name) ? "The Desperate Lover" : aid.Name) + " bought the weapon, but what you said stayed with them. They sold it back on the corridor two days later and moved to another deck.", Notice.Good);
+            Notice.Log((string.IsNullOrEmpty(aid.Name) ? Tr.T("The Desperate Lover") : aid.Name) + Tr.T(" bought the weapon, but what you said stayed with them. They sold it back on the corridor two days later and moved to another deck."), Notice.Good);
             return;
         }
 
@@ -877,7 +877,7 @@ public static class Aftermath
         int tier = aid.Tier(Need(id));
         string who = string.IsNullOrEmpty(aid.Name) ? "They" : aid.Name;
         _pron = PersonFor(aid);
-        _kept = aid.KeptWord && !aid.WordSaid ? Vary(" You kept your word, too (+" + PleaTalk.KeptRep + ").", " You said you'd see what you could do, and you did (+" + PleaTalk.KeptRep + ").", " Your promise held (+" + PleaTalk.KeptRep + ").", " People noticed you kept your word (+" + PleaTalk.KeptRep + ").") : null;
+        _kept = aid.KeptWord && !aid.WordSaid ? Vary(Tr.T(" You kept your word, too (+") + PleaTalk.KeptRep + ").", Tr.T(" You said you'd see what you could do, and you did (+") + PleaTalk.KeptRep + ").", Tr.T(" Your promise held (+") + PleaTalk.KeptRep + ").", Tr.T(" People noticed you kept your word (+") + PleaTalk.KeptRep + ").") : null;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
         string how = Kind(aid);
         int o;
@@ -887,29 +887,29 @@ public static class Aftermath
             case "sickChildCaretaker":
                 if (aid.Medical == 0 && aid.Food == 0 && aid.Water == 0)
                 {
-                    Outcome(false, null, null, 0, who + " needed medicine for the child. What you " + how + " did not help her. The child is still sick.", Lower, -1);
+                    Outcome(false, null, null, 0, who + Tr.T(" needed medicine for the child. What you ") + how + Tr.T(" did not help her. The child is still sick."), Lower, -1);
                     break;
                 }
                 // token / partial / covered / generous each lean a different way.
                 o = tier == 0 ? Pick(45, 40, 15, 0) : tier == 1 ? Pick(15, 35, 50, 0) : tier == 2 ? Pick(3, 12, 75, 10) : Pick(0, 5, 45, 50);
                 if (o == 0)
                 {
-                    Outcome(false, "Child dies waiting for medicine", "A Lower Levels child died overnight. Her caretaker says a corridor shop helped, but it was too little, too late.", 3,
-                        "The sick child died. What you " + how + " was not enough. " + who + " does not blame you, but the corridor saw it.", Lower, -1);
+                    Outcome(false, Tr.T("Child dies waiting for medicine"), Tr.T("A Lower Levels child died overnight. Her caretaker says a corridor shop helped, but it was too little, too late."), 3,
+                        Tr.T("The sick child died. What you ") + how + Tr.T(" was not enough. ") + who + Tr.T(" does not blame you, but the corridor saw it."), Lower, -1);
                 }
                 else if (o == 1)
                 {
-                    Outcome(true, null, null, 0, "The sick child is holding on but not getting better. " + who + " made what you " + how + " last as long as it could. They may be back.", Lower, 1);
+                    Outcome(true, null, null, 0, Tr.T("The sick child is holding on but not getting better. ") + who + Tr.T(" made what you ") + how + Tr.T(" last as long as it could. They may be back."), Lower, 1);
                 }
                 else if (o == 2)
                 {
-                    Outcome(true, "Sick child pulls through", "A Lower Levels child given up on by the clinic queue is back on her feet. Her caretaker credits a corridor shop that " + how + " what the clinic could not.", 3,
-                        "The sick child is recovering. The Lower Levels heard: reputation up.", Lower, 4);
+                    Outcome(true, Tr.T("Sick child pulls through"), Tr.T("A Lower Levels child given up on by the clinic queue is back on her feet. Her caretaker credits a corridor shop that ") + how + Tr.T(" what the clinic could not."), 3,
+                        Tr.T("The sick child is recovering. The Lower Levels heard: reputation up."), Lower, 4);
                 }
                 else
                 {
-                    Outcome(true, "Corridor shop medicine saves three children", "A caretaker on the Lower Levels shared surplus medicine from a corridor shop with two other sick children on the same deck. All three are recovering.", 4,
-                        "You " + how + " more than one child needed. " + who + " shared the rest with two other sick kids on the deck. All three are recovering: Lower Levels reputation up a lot.", Lower, 7);
+                    Outcome(true, Tr.T("Corridor shop medicine saves three children"), Tr.T("A caretaker on the Lower Levels shared surplus medicine from a corridor shop with two other sick children on the same deck. All three are recovering."), 4,
+                        Tr.T("You ") + how + Tr.T(" more than one child needed. ") + who + Tr.T(" shared the rest with two other sick kids on the deck. All three are recovering: Lower Levels reputation up a lot."), Lower, 7);
                 }
                 break;
 
@@ -917,29 +917,29 @@ public static class Aftermath
                 o = tier == 0 ? Pick(45, 45, 10, 0) : tier == 1 ? Pick(15, 35, 50, 0) : tier == 2 ? Pick(5, 10, 70, 15) : Pick(0, 5, 45, 50);
                 if (o == 0)
                 {
-                    Outcome(false, "Man bleeds out in corridor", "A man with a gunshot wound died in a Lower Levels corridor. He had been patched up at a corridor shop, badly.", 3,
-                        who + " died anyway. What you " + how + " was not enough to stop the bleeding. His people know you tried.", Market, -1);
+                    Outcome(false, Tr.T("Man bleeds out in corridor"), Tr.T("A man with a gunshot wound died in a Lower Levels corridor. He had been patched up at a corridor shop, badly."), 3,
+                        who + Tr.T(" died anyway. What you ") + how + Tr.T(" was not enough to stop the bleeding. His people know you tried."), Market, -1);
                     MarkDied(aid.PersonId, "died");
                 }
                 else if (o == 1)
                 {
-                    Outcome(true, null, null, 0, who + " made it back to his people, barely. He will limp for life. The black market noted you helped.", Market, 2);
+                    Outcome(true, null, null, 0, who + Tr.T(" made it back to his people, barely. He will limp for life. The black market noted you helped."), Market, 2);
                 }
                 else if (o == 2)
                 {
-                    Outcome(true, null, null, 0, who + " made it back to his people. The black market owes you; Security is asking who treated him.", Market, 4, Sec, -2);
+                    Outcome(true, null, null, 0, who + Tr.T(" made it back to his people. The black market owes you; Security is asking who treated him."), Market, 4, Sec, -2);
                     if (Roll(30))
                     {
                         AddInspectionPressure(3);
-                        Notice.Log("Security followed the wounded man's blood trail to your door: inspections sooner for 3 days.", Notice.Bad);
+                        Notice.Log(Tr.T("Security followed the wounded man's blood trail to your door: inspections sooner for 3 days."), Notice.Bad);
                     }
                 }
                 else
                 {
                     People.State.VendettaUntil.Remove(Market);
                     People.State.RetaliationDay.Remove(Market);
-                    Outcome(true, "Gang wound treated off the books", "A black market runner shot in a turf dispute is back on his feet. His crew says a corridor shop patched him up and asked for nothing.", 3,
-                        who + " is fully back on his feet, and his crew took notice of how much you did. Black market reputation up a lot, and any grudge they held against you is dropped. Security is asking questions.", Market, 6, Sec, -2);
+                    Outcome(true, Tr.T("Gang wound treated off the books"), Tr.T("A black market runner shot in a turf dispute is back on his feet. His crew says a corridor shop patched him up and asked for nothing."), 3,
+                        who + Tr.T(" is fully back on his feet, and his crew took notice of how much you did. Black market reputation up a lot, and any grudge they held against you is dropped. Security is asking questions."), Market, 6, Sec, -2);
                     if (Roll(40))
                     {
                         AddInspectionPressure(4);
@@ -953,26 +953,26 @@ public static class Aftermath
                     int od = dose == 0 ? 0 : Math.Min(85, 10 + 15 * dose);
                     if (Roll(od))
                     {
-                        Outcome(false, "Overdose on the Lower Levels", "An addict was found dead with a fresh supply from a corridor shop still in their pocket.", 3,
-                            who + " overdosed on what you " + how + "" + (dose > 2 ? ". That much at once was never going to end well" : "") + ". Lower Levels reputation down.", Lower, dose > 2 ? -4 : -2);
+                        Outcome(false, Tr.T("Overdose on the Lower Levels"), Tr.T("An addict was found dead with a fresh supply from a corridor shop still in their pocket."), 3,
+                            who + Tr.T(" overdosed on what you ") + how + "" + (dose > 2 ? Tr.T(". That much at once was never going to end well") : "") + Tr.T(". Lower Levels reputation down."), Lower, dose > 2 ? -4 : -2);
                         MarkDied(aid.PersonId, "died");
                     }
                     else if (dose >= 3 && !aid.MostlyGiven)
                     {
-                        Outcome(false, null, null, 0, who + " did not use all of it: {they} {are} reselling what you " + how + " on the corridor. The black market likes it; Security and the neighbours do not.", Market, 3, Sec, -1, Lower, -1);
+                        Outcome(false, null, null, 0, who + Tr.T(" did not use all of it: {they} {are} reselling what you ") + how + Tr.T(" on the corridor. The black market likes it; Security and the neighbours do not."), Market, 3, Sec, -1, Lower, -1);
                     }
                     else if (dose == 0 && (aid.Food > 0 || aid.Water > 0))
                     {
-                        Outcome(true, null, null, 0, who + " wanted a fix but got a meal from you instead. {They} {are} still using, but {they} came by to say thanks.", Lower, 1);
+                        Outcome(true, null, null, 0, who + Tr.T(" wanted a fix but got a meal from you instead. {They} {are} still using, but {they} came by to say thanks."), Lower, 1);
                     }
                     else if (aid.MostlyGiven && tier >= 1 && Roll(30))
                     {
-                        Outcome(true, "Addict checks into clinic", "A Lower Levels addict walked into a clinic this week. They say a corridor shopkeeper treated them like a person.", 3,
-                            who + " checked into a clinic. {They} told the staff you were kind to {them}: Lower Levels reputation up.", Lower, 3);
+                        Outcome(true, Tr.T("Addict checks into clinic"), Tr.T("A Lower Levels addict walked into a clinic this week. They say a corridor shopkeeper treated them like a person."), 3,
+                            who + Tr.T(" checked into a clinic. {They} told the staff you were kind to {them}: Lower Levels reputation up."), Lower, 3);
                     }
                     else
                     {
-                        Outcome(true, null, null, 0, who + " is telling the other users you sell without questions.", Market, 2);
+                        Outcome(true, null, null, 0, who + Tr.T(" is telling the other users you sell without questions."), Market, 2);
                     }
                 }
                 break;
@@ -986,13 +986,13 @@ public static class Aftermath
                     o = Pick(stop, mistake, 100 - stop - mistake);
                     if (kit >= 3 && Roll(35))
                     {
-                        Outcome(true, "Corridor shopkeepers arm up", "Traders on a Lower Levels corridor have formed a watch after one of them handed out gear bought from a neighbouring shop. Robberies are down; Security is unhappy.", 4,
-                            "What you " + how + " armed more than one shop. The corridor formed a watch: Lower Levels reputation up, Security does not like armed shopkeepers.", Lower, 4, Sec, -2);
+                        Outcome(true, Tr.T("Corridor shopkeepers arm up"), Tr.T("Traders on a Lower Levels corridor have formed a watch after one of them handed out gear bought from a neighbouring shop. Robberies are down; Security is unhappy."), 4,
+                            Tr.T("What you ") + how + Tr.T(" armed more than one shop. The corridor formed a watch: Lower Levels reputation up, Security does not like armed shopkeepers."), Lower, 4, Sec, -2);
                     }
                     else if (o == 0)
                     {
-                        Outcome(true, "Shopkeeper fights off robbers", "A Lower Levels shopkeeper drove off two armed robbers with gear bought from a fellow trader the same week.", 3,
-                            who + " used what you " + how + " to stop a robbery. The corridor is grateful: reputation up.", Lower, 3, Sec, 1);
+                        Outcome(true, Tr.T("Shopkeeper fights off robbers"), Tr.T("A Lower Levels shopkeeper drove off two armed robbers with gear bought from a fellow trader the same week."), 3,
+                            who + Tr.T(" used what you ") + how + Tr.T(" to stop a robbery. The corridor is grateful: reputation up."), Lower, 3, Sec, 1);
                     }
                     else if (o == 1)
                     {
@@ -1000,13 +1000,13 @@ public static class Aftermath
                     }
                     else
                     {
-                        Outcome(true, null, null, 0, "The robbers never came back to the Panicked Shopkeeper's stall. They feel safer and say so.", Lower, 1);
+                        Outcome(true, null, null, 0, Tr.T("The robbers never came back to the Panicked Shopkeeper's stall. They feel safer and say so."), Lower, 1);
                     }
                 }
                 break;
 
             case "lover":
-                Outcome(true, null, null, 0, who + " left with what you " + how + " and got through the week. {They} seem{s} calmer.", Lower, tier >= 2 ? 2 : 1);
+                Outcome(true, null, null, 0, who + Tr.T(" left with what you ") + how + Tr.T(" and got through the week. {They} seem{s} calmer."), Lower, tier >= 2 ? 2 : 1);
                 break;
 
             default:
@@ -1014,24 +1014,24 @@ public static class Aftermath
                 if (o == 0)
                 {
                     Outcome(true, null, null, 0, Vary(
-                        who + " got a little from you. It lasted a day. {They} {are} grateful, but nothing changed.",
-                        who + " stretched what you " + how + " as far as it would go. Two days, maybe. {They} still nodded to you on the stairs.",
-                        "What you " + how + " " + who + " helped for an evening. The next morning {they} {were} back where {they} started."), Lower, 0);
+                        who + Tr.T(" got a little from you. It lasted a day. {They} {are} grateful, but nothing changed."),
+                        who + Tr.T(" stretched what you ") + how + Tr.T(" as far as it would go. Two days, maybe. {They} still nodded to you on the stairs."),
+                        Tr.T("What you ") + how + " " + who + Tr.T(" helped for an evening. The next morning {they} {were} back where {they} started.")), Lower, 0);
                 }
                 else if (o == 1)
                 {
                     Outcome(true, null, null, 0, Vary(
-                        "Word got around that you helped " + who + " when {they} {were} in real need. Lower Levels reputation up.",
-                        who + " told the whole stairwell what you did. People who never stopped at your counter are looking twice. Lower Levels reputation up.",
-                        "The corridor heard you didn't turn " + who + " away. Down here that counts for something. Lower Levels reputation up.",
-                        who + " is back on {their} feet for now and keeps mentioning your shop to anyone who'll listen. Lower Levels reputation up."), Lower, 2);
+                        Tr.T("Word got around that you helped ") + who + Tr.T(" when {they} {were} in real need. Lower Levels reputation up."),
+                        who + Tr.T(" told the whole stairwell what you did. People who never stopped at your counter are looking twice. Lower Levels reputation up."),
+                        Tr.T("The corridor heard you didn't turn ") + who + Tr.T(" away. Down here that counts for something. Lower Levels reputation up."),
+                        who + Tr.T(" is back on {their} feet for now and keeps mentioning your shop to anyone who'll listen. Lower Levels reputation up.")), Lower, 2);
                 }
                 else
                 {
-                    Outcome(true, "Family back on its feet", "A Lower Levels family that ran out of everything says a corridor shop " + how + " them enough to get through the month.", 3,
-                        Vary("You " + how + " " + who + " enough to actually get through it, and {they} {are} telling everyone. Lower Levels reputation up.",
-                            who + " made it through the month on what you " + how + ". {They} said the corridor owes you one, and the corridor seems to agree. Lower Levels reputation up.",
-                            "Because of you, " + who + " didn't have to choose between rent and food this month. Word like that travels. Lower Levels reputation up."), Lower, tier >= 3 ? 5 : 3);
+                    Outcome(true, Tr.T("Family back on its feet"), Tr.T("A Lower Levels family that ran out of everything says a corridor shop ") + how + Tr.T(" them enough to get through the month."), 3,
+                        Vary(Tr.T("You ") + how + " " + who + Tr.T(" enough to actually get through it, and {they} {are} telling everyone. Lower Levels reputation up."),
+                            who + Tr.T(" made it through the month on what you ") + how + Tr.T(". {They} said the corridor owes you one, and the corridor seems to agree. Lower Levels reputation up."),
+                            Tr.T("Because of you, ") + who + Tr.T(" didn't have to choose between rent and food this month. Word like that travels. Lower Levels reputation up.")), Lower, tier >= 3 ? 5 : 3);
                 }
                 break;
         }
@@ -1056,8 +1056,8 @@ public static class Aftermath
             case "lover":
                 if (!helped && Roll(40))
                 {
-                    Outcome(false, "Resident found dead on Deck 4", "A Lower Levels resident was found dead in their cabin after a breakup. A neighbour says they had gone looking for help at a corridor shop and been sent away.", 3,
-                        (who ?? "The Desperate Lover") + " you sent away was found dead. The Lower Levels know {they} came to you first: reputation down.", Lower, -3);
+                    Outcome(false, Tr.T("Resident found dead on Deck 4"), Tr.T("A Lower Levels resident was found dead in their cabin after a breakup. A neighbour says they had gone looking for help at a corridor shop and been sent away."), 3,
+                        (who ?? Tr.T("The Desperate Lover")) + Tr.T(" you sent away was found dead. The Lower Levels know {they} came to you first: reputation down."), Lower, -3);
                     MarkDied(pid, "died");
                 }
 
@@ -1066,17 +1066,17 @@ public static class Aftermath
             case "sickChildCaretaker":
                 if (helped)
                 {
-                    Outcome(true, "Sick child pulls through", "A Lower Levels child given up on by the clinic queue is back on her feet. Her caretaker credits a corridor shop that sold what the clinic could not.", 3,
-                        "The sick child you sold medicine for is recovering. The Lower Levels heard: reputation up.", Lower, 5);
+                    Outcome(true, Tr.T("Sick child pulls through"), Tr.T("A Lower Levels child given up on by the clinic queue is back on her feet. Her caretaker credits a corridor shop that sold what the clinic could not."), 3,
+                        Tr.T("The sick child you sold medicine for is recovering. The Lower Levels heard: reputation up."), Lower, 5);
                 }
                 else if (Roll(60))
                 {
-                    Outcome(false, "Child dies waiting for medicine", "A Lower Levels child died overnight. Her caretaker says the corridor shop had what she needed and would not sell.", 4,
-                        (who ?? "The sick child's caretaker") + " left your store with nothing. The child died, and the caretaker is telling everyone: Lower Levels reputation down.", Lower, -6);
+                    Outcome(false, Tr.T("Child dies waiting for medicine"), Tr.T("A Lower Levels child died overnight. Her caretaker says the corridor shop had what she needed and would not sell."), 4,
+                        (who ?? Tr.T("The sick child's caretaker")) + Tr.T(" left your store with nothing. The child died, and the caretaker is telling everyone: Lower Levels reputation down."), Lower, -6);
                 }
                 else
                 {
-                    Outcome(false, null, null, 0, (who ?? "The sick child's caretaker") + " found the medicine somewhere else. {They} will remember you turned {them} away.", Lower, -1);
+                    Outcome(false, null, null, 0, (who ?? Tr.T("The sick child's caretaker")) + Tr.T(" found the medicine somewhere else. {They} will remember you turned {them} away."), Lower, -1);
                 }
 
                 break;
@@ -1084,22 +1084,22 @@ public static class Aftermath
             case "woundedMan":
                 if (helped)
                 {
-                    Outcome(true, null, null, 0, (who ?? "The wounded man you patched up") + " made it back to his people. The black market owes you; Security is asking who treated him.", Market, 4, Sec, -2);
+                    Outcome(true, null, null, 0, (who ?? Tr.T("The wounded man you patched up")) + Tr.T(" made it back to his people. The black market owes you; Security is asking who treated him."), Market, 4, Sec, -2);
                     if (Roll(30))
                     {
                         AddInspectionPressure(3);
-                        Notice.Log("Security followed the wounded man's blood trail to your door: inspections sooner for 3 days.", Notice.Bad);
+                        Notice.Log(Tr.T("Security followed the wounded man's blood trail to your door: inspections sooner for 3 days."), Notice.Bad);
                     }
                 }
                 else if (Roll(40))
                 {
-                    Outcome(false, "Man bleeds out in corridor", "A man with a gunshot wound died in a Lower Levels corridor a few steps from a shop that would not serve him. Security is not looking for witnesses.", 3,
-                        (who ?? "The wounded man") + " you turned away bled out outside. His people know which door he knocked on: black market reputation down.", Market, -5);
+                    Outcome(false, Tr.T("Man bleeds out in corridor"), Tr.T("A man with a gunshot wound died in a Lower Levels corridor a few steps from a shop that would not serve him. Security is not looking for witnesses."), 3,
+                        (who ?? Tr.T("The wounded man")) + Tr.T(" you turned away bled out outside. His people know which door he knocked on: black market reputation down."), Market, -5);
                     MarkDied(pid, "died");
                 }
                 else
                 {
-                    Outcome(false, null, null, 0, (who ?? "The wounded man") + " got help elsewhere. He told his people you shut the door on him.", Market, -2);
+                    Outcome(false, null, null, 0, (who ?? Tr.T("The wounded man")) + Tr.T(" got help elsewhere. He told his people you shut the door on him."), Market, -2);
                 }
 
                 break;
@@ -1109,20 +1109,20 @@ public static class Aftermath
                 {
                     if (Roll(40))
                     {
-                        Outcome(false, "Overdose on the Lower Levels", "An addict was found dead with a fresh supply from a corridor shop still in their pocket.", 3,
-                            (who ?? "The Desperate Addict") + " overdosed on what you sold. Lower Levels reputation down.", Lower, -3);
+                        Outcome(false, Tr.T("Overdose on the Lower Levels"), Tr.T("An addict was found dead with a fresh supply from a corridor shop still in their pocket."), 3,
+                            (who ?? Tr.T("The Desperate Addict")) + Tr.T(" overdosed on what you sold. Lower Levels reputation down."), Lower, -3);
                         MarkDied(pid, "died");
                     }
                     else
                     {
-                        Outcome(true, null, null, 0, (who ?? "The Desperate Addict") + " is telling the other users you sell without questions.", Market, 2);
+                        Outcome(true, null, null, 0, (who ?? Tr.T("The Desperate Addict")) + Tr.T(" is telling the other users you sell without questions."), Market, 2);
                     }
                 }
                 else if (Roll(35))
                 {
                     int taken = TakeCash(40 + Rng.Next(60));
-                    Outcome(false, null, null, 0, (who ?? "The Desperate Addict") + " you turned away came back at night and forced the till: "
-                        + (taken > 0 ? taken + " credits gone." : "it was empty, so they left with nothing."));
+                    Outcome(false, null, null, 0, (who ?? Tr.T("The Desperate Addict")) + Tr.T(" you turned away came back at night and forced the till: ")
+                        + (taken > 0 ? taken + Tr.T(" credits gone.") : Tr.T("it was empty, so they left with nothing.")));
                 }
 
                 break;
@@ -1132,18 +1132,18 @@ public static class Aftermath
                 {
                     if (Roll(50))
                     {
-                        Outcome(true, "Shopkeeper fights off robbers", "A Lower Levels shopkeeper drove off two armed robbers with a weapon bought from a fellow trader the same week.", 3,
-                            (who ?? "The Panicked Shopkeeper") + " used your weapon to stop a robbery. The corridor is grateful: reputation up.", Lower, 3, Sec, 1);
+                        Outcome(true, Tr.T("Shopkeeper fights off robbers"), Tr.T("A Lower Levels shopkeeper drove off two armed robbers with a weapon bought from a fellow trader the same week."), 3,
+                            (who ?? Tr.T("The Panicked Shopkeeper")) + Tr.T(" used your weapon to stop a robbery. The corridor is grateful: reputation up."), Lower, 3, Sec, 1);
                     }
                     else
                     {
-                        Mistake(rec, who ?? "The Panicked Shopkeeper", Sec, Lower);
+                        Mistake(rec, who ?? Tr.T("The Panicked Shopkeeper"), Sec, Lower);
                     }
                 }
                 else if (Roll(50))
                 {
-                    Outcome(false, "Shopkeeper beaten in robbery", "A Lower Levels shopkeeper was robbed and badly beaten. Friends say he had tried to buy protection the day before and was refused.", 3,
-                        (who ?? "The Panicked Shopkeeper") + " you turned away was robbed and beaten. The other traders heard: Lower Levels reputation down.", Lower, -2);
+                    Outcome(false, Tr.T("Shopkeeper beaten in robbery"), Tr.T("A Lower Levels shopkeeper was robbed and badly beaten. Friends say he had tried to buy protection the day before and was refused."), 3,
+                        (who ?? Tr.T("The Panicked Shopkeeper")) + Tr.T(" you turned away was robbed and beaten. The other traders heard: Lower Levels reputation down."), Lower, -2);
                 }
 
                 break;
@@ -1154,12 +1154,12 @@ public static class Aftermath
             case "familyMother":
                 if (helped)
                 {
-                    Outcome(true, null, null, 0, "Word got around that you helped someone in real need this week. Lower Levels reputation up.", Lower, 3);
+                    Outcome(true, null, null, 0, Tr.T("Word got around that you helped someone in real need this week. Lower Levels reputation up."), Lower, 3);
                 }
                 else if (Roll(50))
                 {
-                    Outcome(false, "Sickness on Deck 4", "A Lower Levels resident who could not get supplies has fallen ill, and says a corridor shop turned them away.", 3,
-                        (who != null ? who + " came to you in real need, left with nothing and got worse." : "Someone in real need left your store with nothing and got worse.") + " The neighbours blame your shop: Lower Levels reputation down.", Lower, -3);
+                    Outcome(false, Tr.T("Sickness on Deck 4"), Tr.T("A Lower Levels resident who could not get supplies has fallen ill, and says a corridor shop turned them away."), 3,
+                        (who != null ? who + Tr.T(" came to you in real need, left with nothing and got worse.") : Tr.T("Someone in real need left your store with nothing and got worse.")) + Tr.T(" The neighbours blame your shop: Lower Levels reputation down."), Lower, -3);
                 }
 
                 break;
@@ -1167,11 +1167,11 @@ public static class Aftermath
             default:
                 if (helped)
                 {
-                    Outcome(true, null, null, 0, "A customer in a tight spot got what they needed from you. A little goodwill on the Lower Levels.", Lower, 2);
+                    Outcome(true, null, null, 0, Tr.T("A customer in a tight spot got what they needed from you. A little goodwill on the Lower Levels."), Lower, 2);
                 }
                 else
                 {
-                    Outcome(false, null, null, 0, "A customer in a tight spot left your store empty-handed. They will say so.", Lower, -1);
+                    Outcome(false, null, null, 0, Tr.T("A customer in a tight spot left your store empty-handed. They will say so."), Lower, -1);
                 }
 
                 break;
@@ -1191,8 +1191,8 @@ public static class Aftermath
         State.WasteBarrels += barrels;
         State.WasteUntil = Math.Min(today + 14, Math.Max(State.WasteUntil, today) + 2 * barrels);
         Queue("waste_trace", 3, barrels);
-        Notice.Post("Hazardous waste on the premises.",
-            "You took " + barrels + " barrel(s) of corporate waste. Get rid of them within 3 days: on day " + (today + 3) + " Security may trace any still in your shop (" + Math.Min(90, 15 * barrels) + "% chance, a fine of " + WasteFinePerBarrel + " credits per barrel). Either way the neighbours smell it until day " + State.WasteUntil + " (Lower Levels reputation drops a little each morning) and inspections come sooner.",
+        Notice.Post(Tr.T("Hazardous waste on the premises."),
+            Tr.T("You took ") + barrels + Tr.T(" barrel(s) of corporate waste. Get rid of them within 3 days: on day ") + (today + 3) + Tr.T(" Security may trace any still in your shop (") + Math.Min(90, 15 * barrels) + Tr.T("% chance, a fine of ") + WasteFinePerBarrel + Tr.T(" credits per barrel). Either way the neighbours smell it until day ") + State.WasteUntil + Tr.T(" (Lower Levels reputation drops a little each morning) and inspections come sooner."),
             Notice.Bad);
     }
 
@@ -1219,14 +1219,14 @@ public static class Aftermath
         foreach (KeyValuePair<string, int> entry in People.State.RetaliationDay)
         {
             int inDays = Math.Max(0, entry.Value - today);
-            lines.Add(People.FactionName(entry.Key) + " plans to hit your storefront " + (inDays <= 1 ? "tonight or tomorrow" : "within " + inDays + " days") + ". Keep the power service paid: a lit shop turns half of them away.");
+            lines.Add(People.FactionName(entry.Key) + Tr.T(" plans to hit your storefront ") + (inDays <= 1 ? Tr.T("tonight or tomorrow") : Tr.T("within ") + inDays + Tr.T(" days")) + Tr.T(". Keep the power service paid: a lit shop turns half of them away."));
         }
 
         foreach (KeyValuePair<string, int> entry in People.State.VendettaUntil)
         {
             if (today <= entry.Value)
             {
-                lines.Add(People.FactionName(entry.Key) + " is keeping its people away from you for " + (entry.Value - today + 1) + " more day(s).");
+                lines.Add(People.FactionName(entry.Key) + Tr.T(" is keeping its people away from you for ") + (entry.Value - today + 1) + Tr.T(" more day(s)."));
             }
         }
 
@@ -1236,7 +1236,7 @@ public static class Aftermath
             if (p.Fate == People.Jailed && held < 3)
             {
                 held++;
-                lines.Add(p.Name + " gets out of holding in " + Math.Max(0, p.ReleaseDay - today) + " day(s), and holds a grudge.");
+                lines.Add(p.Name + Tr.T(" gets out of holding in ") + Math.Max(0, p.ReleaseDay - today) + Tr.T(" day(s), and holds a grudge."));
             }
         }
 
@@ -1244,11 +1244,11 @@ public static class Aftermath
         {
             if (pending.Kind == "waste_trace")
             {
-                lines.Add("Security is tracing waste barrels. Any still in your shop in " + Math.Max(0, pending.Day - today) + " day(s) can be found.");
+                lines.Add(Tr.T("Security is tracing waste barrels. Any still in your shop in ") + Math.Max(0, pending.Day - today) + Tr.T(" day(s) can be found."));
             }
             else if (pending.Kind == "lover_weapon")
             {
-                lines.Add("That lover you armed is asking where a certain someone sleeps. It will not end quietly.");
+                lines.Add(Tr.T("That lover you armed is asking where a certain someone sleeps. It will not end quietly."));
             }
         }
 
@@ -1258,22 +1258,22 @@ public static class Aftermath
         int shift = InspectionShift();
         if (shift > 0)
         {
-            lines.Add("Security has you on a short leash: inspections are coming about " + shift + " day(s) sooner than normal.");
+            lines.Add(Tr.T("Security has you on a short leash: inspections are coming about ") + shift + Tr.T(" day(s) sooner than normal."));
         }
         else if (shift < 0)
         {
-            lines.Add("Someone in Security is looking the other way for you: inspections are running late.");
+            lines.Add(Tr.T("Someone in Security is looking the other way for you: inspections are running late."));
         }
 
         if (lines.Count == 0)
         {
-            lines.Add("Nobody is talking about you. Nothing is planned against the shop.");
+            lines.Add(Tr.T("Nobody is talking about you. Nothing is planned against the shop."));
         }
 
-        Notice.Toast("The dealer adds what the station says about you. See the Nightly Report.");
+        Notice.Toast(Tr.T("The dealer adds what the station says about you. See the Nightly Report."));
         foreach (string line in lines)
         {
-            Notice.Log("Dealer's word: " + line, Notice.Neutral);
+            Notice.Log(Tr.T("Dealer's word: ") + line, Notice.Neutral);
         }
     }
 
@@ -1301,7 +1301,7 @@ public static class Aftermath
             if (!State.LunServed)
             {
                 State.LunSpiteUntil = today + 7;
-                Notice.Log("Officer Lun left your store without his \"pain medication\". For the next 7 days inspections come sooner.", Notice.Bad);
+                Notice.Log(Tr.T("Officer Lun left your store without his \"pain medication\". For the next 7 days inspections come sooner."), Notice.Bad);
             }
 
             State.LunAskedDay = -1;
@@ -1367,7 +1367,7 @@ public static class Aftermath
             if (today == State.WasteUntil)
             {
                 State.WasteBarrels = 0;
-                Notice.Log("The smell of the waste barrels has finally faded. The neighbours have stopped complaining.", Notice.Good);
+                Notice.Log(Tr.T("The smell of the waste barrels has finally faded. The neighbours have stopped complaining."), Notice.Good);
             }
         }
 
@@ -1435,9 +1435,9 @@ public static class Aftermath
     private static void Mistake(AidRecord aid, string who, string sec, string lower)
     {
         bool melee = Melee(aid);
-        Outcome(false, melee ? "Shopkeeper attacks customer by mistake" : "Shopkeeper shoots customer by mistake",
-            "A jumpy Lower Levels shopkeeper " + (melee ? "lashed out at" : "shot") + " a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.", 3,
-            who + (melee ? " hurt" : " shot") + " an innocent customer with the " + WeaponOf(aid) + " you sold. Security traced it: reputation down.", sec, -3, lower, -2);
+        Outcome(false, melee ? Tr.T("Shopkeeper attacks customer by mistake") : Tr.T("Shopkeeper shoots customer by mistake"),
+            Tr.T("A jumpy Lower Levels shopkeeper ") + (melee ? Tr.T("lashed out at") : "shot") + Tr.T(" a customer reaching for a wallet. Security traced the weapon to another shop on the corridor."), 3,
+            who + (melee ? Tr.T(" hurt") : Tr.T(" shot")) + Tr.T(" an innocent customer with the ") + WeaponOf(aid) + Tr.T(" you sold. Security traced it: reputation down."), sec, -3, lower, -2);
     }
 
     // Debug: run a waste trace for n barrels now and report what it said.
@@ -1496,7 +1496,7 @@ public static class Aftermath
         {
             string[] parts = pending.Kind.Substring(7).Split('|');
             string who = parts[0];
-            string what = parts.Length > 1 ? parts[1] : "bad medicine";
+            string what = parts.Length > 1 ? parts[1] : Tr.T("bad medicine");
             // They bought it knowing what it was: they share the blame, so it
             // goes wrong half as often and costs half as much, and they don't
             // hold it against you. The patients still didn't choose.
@@ -1510,14 +1510,14 @@ public static class Aftermath
             if (Rng.Next(100) < (40 + 20 * pending.Amount) / (knew ? 2 : 1))
             {
                 ModRep("FACTION_LOWER_LEVEL", knew ? -1 - pending.Amount / 2 : -2 - 2 * pending.Amount);
-                News.Add("Patients sickened at Lower Levels clinic", "Several patients fell ill after treatment at a Lower Levels clinic. The " + what + " used on them was bought from a corridor shop.", 3);
+                News.Add(Tr.T("Patients sickened at Lower Levels clinic"), Tr.T("Several patients fell ill after treatment at a Lower Levels clinic. The ") + what + Tr.T(" used on them was bought from a corridor shop."), 3);
                 Notice.Log(knew
-                    ? who + " used the " + what + " on patients knowing what it was, and some got worse. The clinic takes most of the blame, but your shop is named too: Lower Levels reputation down."
-                    : who + " used the " + what + " you sold on patients, and some got worse. The clinic is naming your shop: Lower Levels reputation down, and " + who + " will not trust you again.", Notice.Bad);
+                    ? who + Tr.T(" used the ") + what + Tr.T(" on patients knowing what it was, and some got worse. The clinic takes most of the blame, but your shop is named too: Lower Levels reputation down.")
+                    : who + Tr.T(" used the ") + what + Tr.T(" you sold on patients, and some got worse. The clinic is naming your shop: Lower Levels reputation down, and ") + who + Tr.T(" will not trust you again."), Notice.Bad);
             }
             else if (!knew)
             {
-                Notice.Log(who + " threw out the " + what + " you sold before using it. No one was hurt, but " + who + " will not trust you again.", Notice.Bad);
+                Notice.Log(who + Tr.T(" threw out the ") + what + Tr.T(" you sold before using it. No one was hurt, but ") + who + Tr.T(" will not trust you again."), Notice.Bad);
             }
 
             return;
@@ -1554,7 +1554,7 @@ public static class Aftermath
             return;
         }
 
-        string lover = pending.Aid != null && !string.IsNullOrEmpty(pending.Aid.Name) ? pending.Aid.Name : "The Desperate Lover";
+        string lover = pending.Aid != null && !string.IsNullOrEmpty(pending.Aid.Name) ? pending.Aid.Name : Tr.T("The Desperate Lover");
         switch (pending.Kind)
         {
             case "lover_weapon":
@@ -1563,10 +1563,10 @@ public static class Aftermath
                 ViolenceHeatHelper.RecordIncident();
                 AddInspectionPressure(5);
                 bool melee = Melee(pending.Aid);
-                News.Add(melee ? "Lover's quarrel ends in bloodshed" : "Lover's quarrel ends in gunfire",
-                    melee ? "A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier."
-                          : "A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier.", 4);
-                Notice.Log(lover + " used the " + WeaponOf(pending.Aid) + " you sold. Two people are dead, and Security traced " + (melee ? "it" : "the gun") + " to you: Security and Lower Levels reputation down, inspections sooner for 5 days.", Notice.Bad);
+                News.Add(melee ? Tr.T("Lover's quarrel ends in bloodshed") : Tr.T("Lover's quarrel ends in gunfire"),
+                    melee ? Tr.T("A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier.")
+                          : Tr.T("A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier."), 4);
+                Notice.Log(lover + Tr.T(" used the ") + WeaponOf(pending.Aid) + Tr.T(" you sold. Two people are dead, and Security traced ") + (melee ? "it" : Tr.T("the gun")) + Tr.T(" to you: Security and Lower Levels reputation down, inspections sooner for 5 days."), Notice.Bad);
                 LoverDied(pending.Aid);
                 break;
 
@@ -1575,23 +1575,23 @@ public static class Aftermath
                 if (Rng.Next(100) < Math.Min(80, 15 + 20 * Math.Max(1, pending.Amount)))
                 {
                     ModRep("FACTION_LOWER_LEVEL", -4);
-                    News.Add("Overdose on Deck 4", "A heartbroken Lower Levels resident was found dead of an overdose. The medication came from a corridor shop.", 3);
-                    Notice.Log(lover + " took everything you sold them at once and did not wake up. Lower Levels reputation down.", Notice.Bad);
+                    News.Add(Tr.T("Overdose on Deck 4"), Tr.T("A heartbroken Lower Levels resident was found dead of an overdose. The medication came from a corridor shop."), 3);
+                    Notice.Log(lover + Tr.T(" took everything you sold them at once and did not wake up. Lower Levels reputation down."), Notice.Bad);
                     LoverDied(pending.Aid);
                 }
                 else
                 {
                     ModRep("FACTION_LOWER_LEVEL", 4);
-                    News.Add("Neighbours pull together", "A Lower Levels resident in a bad way was nursed through the week by neighbours, with supplies from a corridor shop.", 2);
-                    Notice.Log(lover + " got through the week on what you sold them. The Lower Levels heard about it: reputation up.", Notice.Good);
+                    News.Add(Tr.T("Neighbours pull together"), Tr.T("A Lower Levels resident in a bad way was nursed through the week by neighbours, with supplies from a corridor shop."), 2);
+                    Notice.Log(lover + Tr.T(" got through the week on what you sold them. The Lower Levels heard about it: reputation up."), Notice.Good);
                 }
 
                 break;
 
             case "lover_tool":
                 ModRep(StoreClient.FACTION_SECURITY, -3);
-                News.Add("Break-in on Deck 4", "Someone forced the door of a Lower Levels cabin last night to get to a former partner. The tools were bought at a corridor shop the day before.", 3);
-                Notice.Log(lover + " used your tools to break into a cabin. Security noted where they were bought: reputation down.", Notice.Bad);
+                News.Add(Tr.T("Break-in on Deck 4"), Tr.T("Someone forced the door of a Lower Levels cabin last night to get to a former partner. The tools were bought at a corridor shop the day before."), 3);
+                Notice.Log(lover + Tr.T(" used your tools to break into a cabin. Security noted where they were bought: reputation down."), Notice.Bad);
                 break;
 
             case "waste_trace":
@@ -1600,7 +1600,7 @@ public static class Aftermath
                 int held = Math.Min(pending.Amount, WasteOnPremises());
                 if (held <= 0)
                 {
-                    Notice.Log("Security came sniffing around about waste barrels, but there was nothing in your shop to find.", Notice.Good);
+                    Notice.Log(Tr.T("Security came sniffing around about waste barrels, but there was nothing in your shop to find."), Notice.Good);
                     break;
                 }
 
@@ -1613,14 +1613,14 @@ public static class Aftermath
                     ModRep(StoreClient.FACTION_SECURITY, paid < fine ? -8 : -5);
                     ModRep("FACTION_LOWER_LEVEL", -3);
                     AddInspectionPressure(6);
-                    News.Add("Radioactive barrels found in shop", "Security traced " + held + " barrel(s) of unlicensed corporate waste to a Lower Levels shop. The shopkeeper was fined " + fine + " credits. The company that produced the waste was not named.", 4);
-                    Notice.Log("Security found " + held + " waste barrel(s) still in your shop: fined " + fine + " credits"
-                        + (paid < fine ? " (you could pay " + paid + "; the rest went on your record, Security reputation down further)" : "")
-                        + ", Security and Lower Levels reputation down, inspections sooner for 6 days.", Notice.Bad);
+                    News.Add(Tr.T("Radioactive barrels found in shop"), Tr.T("Security traced ") + held + Tr.T(" barrel(s) of unlicensed corporate waste to a Lower Levels shop. The shopkeeper was fined ") + fine + Tr.T(" credits. The company that produced the waste was not named."), 4);
+                    Notice.Log(Tr.T("Security found ") + held + Tr.T(" waste barrel(s) still in your shop: fined ") + fine + Tr.T(" credits")
+                        + (paid < fine ? Tr.T(" (you could pay ") + paid + Tr.T("; the rest went on your record, Security reputation down further)") : "")
+                        + Tr.T(", Security and Lower Levels reputation down, inspections sooner for 6 days."), Notice.Bad);
                 }
                 else
                 {
-                    Notice.Log("Nobody traced the waste barrels to you. This time.", Notice.Good);
+                    Notice.Log(Tr.T("Nobody traced the waste barrels to you. This time."), Notice.Good);
                 }
 
                 break;

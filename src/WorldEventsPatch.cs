@@ -410,7 +410,7 @@ public static class WorldEventsState
         }
 
         Announce(BuildEndMessage(endedStatus), false);
-        News.Add(endedStatus.displayName + " is over", BuildEndMessage(endedStatus), 1);
+        News.Add(endedStatus.displayName + Tr.T(" is over"), BuildEndMessage(endedStatus), 1);
     }
 
     // Layers in EventUnused's own real text
@@ -431,8 +431,8 @@ public static class WorldEventsState
         }
 
         string durationNote = status.duration > 0
-            ? " (expected to last about " + status.duration + " day(s).)"
-            : " (no fixed end in sight.)";
+            ? Tr.T(" (expected to last about ") + status.duration + Tr.T(" day(s).)")
+            : Tr.T(" (no fixed end in sight.)");
 
         if (!string.IsNullOrEmpty(narrative))
         {
@@ -453,7 +453,7 @@ public static class WorldEventsState
             return EventUnused.MartialLawLifted().newsDescription;
         }
 
-        return status.displayName + " is over. Things on the station return to normal.";
+        return status.displayName + Tr.T(" is over. Things on the station return to normal.");
     }
 
     private static void Announce(string message, bool isHarsh)

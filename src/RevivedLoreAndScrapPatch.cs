@@ -238,7 +238,7 @@ public static class RevivedLoreAndScrapHelper
 
         Debug.Log("[MoreConsequences] Revived " + entries.Count +
             " dormant item(s) (ordinary cut curiosities, the spaceship-systems kit, antique gun receivers, and cut faction-intel) into the dumping-ground scrap pull via table '" +
-            RevivedTableId + "' (group weight " + groupWeight + ").");
+            RevivedTableId + Tr.T("' (group weight ") + groupWeight + ").");
     }
 
     // One dedicated, DontDestroyOnLoad host GameObject for our live directory

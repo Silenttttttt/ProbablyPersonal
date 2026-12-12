@@ -107,7 +107,7 @@ public static class Clerk
             State.LastBribeDay = -1;
             State.Visits = 0;
             ResetBribeDebt();
-            Notice.Log("The Trade Board has a new official on your corridor: " + Name + ". Same uniform, same desk, a new face behind it.", Notice.Neutral);
+            Notice.Log(Tr.T("The Trade Board has a new official on your corridor: ") + Name + Tr.T(". Same uniform, same desk, a new face behind it."), Notice.Neutral);
         }
 
         State.Visits++;
@@ -162,20 +162,20 @@ public static class Clerk
     {
         if (State.Bribes == 0)
         {
-            return State.Visits <= 1 ? "Sits on both the Appraiser and Trade Boards" : "Has never taken a bribe from you";
+            return State.Visits <= 1 ? Tr.T("Sits on both the Appraiser and Trade Boards") : Tr.T("Has never taken a bribe from you");
         }
 
-        return "Has taken " + State.Bribes + " bribe" + (State.Bribes == 1 ? "" : "s") + " (" + State.BribeTotal + "₵)" + (Corrupt ? " · Reportable" : "");
+        return Tr.T("Has taken ") + State.Bribes + " bribe" + (State.Bribes == 1 ? "" : "s") + " (" + State.BribeTotal + "₵)" + (Corrupt ? Tr.T(" · Reportable") : "");
     }
 
     public static string Announce()
     {
         if (State.Bribes == 0)
         {
-            return Name + " works for both the Appraiser Board and the Trade Board. She can be bribed instead of buying the permit, and each bribe makes her greedier.";
+            return Name + Tr.T(" works for both the Appraiser Board and the Trade Board. She can be bribed instead of buying the permit, and each bribe makes her greedier.");
         }
 
-        return Name + " has taken " + State.Bribes + " bribe(s) from you, " + State.BribeTotal + "₵ in all." + (Corrupt ? " That is enough to make an extortion report stick: press the alarm and Security takes her in." : " One more and an extortion report would stick.");
+        return Name + Tr.T(" has taken ") + State.Bribes + Tr.T(" bribe(s) from you, ") + State.BribeTotal + Tr.T("₵ in all.") + (Corrupt ? Tr.T(" That is enough to make an extortion report stick: press the alarm and Security takes her in.") : Tr.T(" One more and an extortion report would stick."));
     }
 
     public static void OnBribe(int value)
@@ -186,7 +186,7 @@ public static class Clerk
         {
             State.LastBribeDay = today;
             State.Bribes++;
-            Notice.Log(Name + " took your \"donation\" for the week. Next week she will ask for more" + (State.Bribes == 2 ? ", but you now have enough on her to report her for extortion." : "."), Notice.Neutral);
+            Notice.Log(Name + Tr.T(" took your \"donation\" for the week. Next week she will ask for more") + (State.Bribes == 2 ? Tr.T(", but you now have enough on her to report her for extortion.") : "."), Notice.Neutral);
         }
     }
 
@@ -235,8 +235,8 @@ public static class Clerk
             ModRep("FACTION_UPPER_LEVEL", -5);
             State.Bribes += 2;
             Aftermath.AddInspectionPressure(7);
-            News.Add("Board official wounded in shop", name + " of the Trade Board was shot and wounded at a Lower Levels counter. She is expected to return to work, and to remember.", 3);
-            Notice.Post(name + " survived. She will make you pay for it.", name + " was shot in your store and lived. Security and the Upper Levels think less of you, inspections come sooner for a week, and her weekly price has gone up.", Notice.Bad);
+            News.Add(Tr.T("Board official wounded in shop"), name + Tr.T(" of the Trade Board was shot and wounded at a Lower Levels counter. She is expected to return to work, and to remember."), 3);
+            Notice.Post(name + Tr.T(" survived. She will make you pay for it."), name + Tr.T(" was shot in your store and lived. Security and the Upper Levels think less of you, inspections come sooner for a week, and her weekly price has gone up."), Notice.Bad);
             return true;
         }
 
@@ -249,9 +249,9 @@ public static class Clerk
         ModRep("FACTION_UPPER_LEVEL", -10);
         ViolenceHeatHelper.RecordIncident();
         Aftermath.AddInspectionPressure(14);
-        News.Add("Trade Board official killed", name + ", who sat on both the Trade Board and the Appraiser Board, was shot dead at a Lower Levels shop during a routine permit visit. The Board has promised a replacement, \"and a review of fees in hazardous districts\".", 7);
-        Notice.Post(name + " is dead. The Boards will not forget.",
-            name + " is dead. Nobody from the Trade Board or the Appraiser Board will come by for two weeks; then a replacement arrives, charging 50% more for the permit and wanting bigger bribes. Security and the Upper Levels think much less of you, and inspections come much sooner for two weeks.",
+        News.Add(Tr.T("Trade Board official killed"), name + Tr.T(", who sat on both the Trade Board and the Appraiser Board, was shot dead at a Lower Levels shop during a routine permit visit. The Board has promised a replacement, \"and a review of fees in hazardous districts\"."), 7);
+        Notice.Post(name + Tr.T(" is dead. The Boards will not forget."),
+            name + Tr.T(" is dead. Nobody from the Trade Board or the Appraiser Board will come by for two weeks; then a replacement arrives, charging 50% more for the permit and wanting bigger bribes. Security and the Upper Levels think much less of you, and inspections come much sooner for two weeks."),
             Notice.Bad);
         return true;
     }
@@ -265,7 +265,7 @@ public static class Clerk
 
         if (!Corrupt)
         {
-            Notice.Log("You reported " + Name + ", but she has not taken enough from you for an extortion charge to stick. Pay her off at least twice first.", Notice.Bad);
+            Notice.Log(Tr.T("You reported ") + Name + Tr.T(", but she has not taken enough from you for an extortion charge to stick. Pay her off at least twice first."), Notice.Bad);
             return true;
         }
 
@@ -284,9 +284,9 @@ public static class Clerk
             store.ModCash(100, true);
         }
 
-        News.Add("Trade Board official arrested for extortion", name + " was arrested at a Lower Levels shop after the shopkeeper reported months of \"donations\". Investigators say " + total + " credits changed hands. The Board promised its next official would be \"beyond reproach\", and cheaper.", 5);
-        Notice.Post(name + " was arrested for extortion. Security paid you 100₵.",
-            name + " was taken in for extortion. Security paid you 100₵ and thinks better of you; your bribe debt is wiped. The Boards will send a replacement in about 10 days, and the permit will cost 25% less from now on.",
+        News.Add(Tr.T("Trade Board official arrested for extortion"), name + Tr.T(" was arrested at a Lower Levels shop after the shopkeeper reported months of \"donations\". Investigators say ") + total + Tr.T(" credits changed hands. The Board promised its next official would be \"beyond reproach\", and cheaper."), 5);
+        Notice.Post(name + Tr.T(" was arrested for extortion. Security paid you 100₵."),
+            name + Tr.T(" was taken in for extortion. Security paid you 100₵ and thinks better of you; your bribe debt is wiped. The Boards will send a replacement in about 10 days, and the permit will cost 25% less from now on."),
             Notice.Good);
         return true;
     }

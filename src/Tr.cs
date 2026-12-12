@@ -15,6 +15,10 @@ public static class Tr
     // without touching the game's own language setting.
     public static string Override;
 
+    // Set once the store scene is up (FacesInitPatch, FacesDayPatch). Not
+    // PlayerStore.Instance: that getter builds the store if it isn't there.
+    public static bool Ready;
+
     private static string _lang;
     private static Dictionary<string, string> _table;
     private static readonly Dictionary<string, string> Keys = new Dictionary<string, string>();
@@ -44,6 +48,14 @@ public static class Tr
         if (Override != null)
         {
             return Override;
+        }
+
+        // Not before a save is loaded: asking Unity for the language while the
+        // mod itself is loading starts the game's localization too early and
+        // blanks all of its text. Nothing of ours shows on the main menu.
+        if (!Ready)
+        {
+            return "";
         }
 
         try
@@ -86,6 +98,43 @@ public static class Tr
         return _table;
     }
 
+    // Arrays of lines (dialogue pools) are built once; they are registered
+    // here with their English and rewritten in place when the language
+    // changes, so the same array object (pools are compared by identity)
+    // always holds the current language.
+    private static readonly List<KeyValuePair<string[], string[]>> Arrays = new List<KeyValuePair<string[], string[]>>();
+    private static string _applied = "en";
+
+    public static string[] L(string[] en)
+    {
+        string[] copy = (string[])en.Clone();
+        Arrays.Add(new KeyValuePair<string[], string[]>(en, copy));
+        for (int i = 0; i < en.Length; i++)
+        {
+            en[i] = T(copy[i]);
+        }
+
+        return en;
+    }
+
+    private static void Follow(string lang)
+    {
+        string norm = string.IsNullOrEmpty(lang) || lang == "en" || lang.StartsWith("en-", StringComparison.Ordinal) ? "en" : lang;
+        if (norm == _applied)
+        {
+            return;
+        }
+
+        _applied = norm;
+        foreach (KeyValuePair<string[], string[]> a in Arrays.ToArray())
+        {
+            for (int i = 0; i < a.Value.Length; i++)
+            {
+                a.Key[i] = T(a.Value[i]);
+            }
+        }
+    }
+
     public static string T(string en)
     {
         if (string.IsNullOrEmpty(en))
@@ -94,6 +143,7 @@ public static class Tr
         }
 
         string lang = Lang();
+        Follow(lang);
         if (string.IsNullOrEmpty(lang) || lang == "en" || lang.StartsWith("en-", StringComparison.Ordinal))
         {
             return en;

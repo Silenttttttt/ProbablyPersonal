@@ -25,6 +25,6 @@ public static class Slip
     public static string Dated(string body)
     {
         StoreStation station = StoreStation.Instance;
-        return (station != null ? "Day " + station.dayCounter + "\n\n" : "") + body;
+        return (station != null ? Tr.T("Day ") + station.dayCounter + "\n\n" : "") + body;
     }
 }

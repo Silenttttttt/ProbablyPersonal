@@ -70,7 +70,7 @@ public static class DebtCollect
     public static string Left(Person p)
     {
         int left = Owed(p);
-        return left > 0 ? " Still owed: " + left + "₵." : " Nothing is owed.";
+        return left > 0 ? Tr.T(" Still owed: ") + left + "₵." : Tr.T(" Nothing is owed.");
     }
 
     // What the debtor says when the gun comes up: the game's gun reaction
@@ -79,19 +79,20 @@ public static class DebtCollect
 
     // At gunpoint over what they owe: decided when the menu is built, so
     // their answer can be spoken. Returns their line and what happens.
-    public static string Threat(StoreClient c, Person p, out Action act)
+    public static string Threat(StoreClient c, Person p, out Action act, out bool defied)
     {
         int owed = Owed(p);
         // Hard cases call the bluff.
         int stand = p.Faction == "FACTION_BLACK_MARKET" ? 35 : p.Trait == "sharp" ? 20 : 5;
-        if (Rng.Next(100) < stand)
+        defied = Rng.Next(100) < stand;
+        if (defied)
         {
             act = () =>
             {
                 People.Hate(p, "you pulled the shotgun over their debt");
-                Notice.Post(p.Name + " called your bluff over the debt.", p.Name + Pron.Fill(p, " looked down the barrel and didn't pay. Still owed: ") + owed + "₵.", Notice.Bad);
+                Notice.Post(p.Name + Tr.T(" called your bluff over the debt."), p.Name + Pron.Fill(p, Tr.T(" looked down the barrel and didn't pay. Still owed: ")) + owed + "₵.", Notice.Bad);
             };
-            return "Go on, then. You won't. Not over " + owed + "₵.";
+            return Tr.T("Go on, then. You won't. Not over ") + owed + "₵.";
         }
 
         int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
@@ -107,13 +108,13 @@ public static class DebtCollect
                 Rep.Mod("FACTION_LOWER_LEVEL", -2);
             }
 
-            News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
-            Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had.") : "") + Left(p)));
-            Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
-                paid + "₵ collected" + (paid < owed ? " of " + owed + "₵, the rest still owed" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
+            News.Add(Tr.T("Shopkeeper pulls a shotgun over a debt"), People.Describe(p) + Tr.T(" says a Lower Levels shopkeeper aimed a shotgun at ") + Pron.Fill(p, "{them}") + Tr.T(" over money owed. Neighbours are divided: some say debts are debts."), 2);
+            Slip.Give(Tr.T("Debt collected"), Slip.Dated(p.Name + Tr.T(" paid ") + paid + Tr.T("₵ at gunpoint.") + (paid < owed ? Tr.T(" It was all ") + Pron.Fill(p, Tr.T("{they} had.")) : "") + Left(p)));
+            Notice.Post(p.Name + Tr.T(" paid ") + paid + Tr.T("₵ at gunpoint."),
+                paid + Tr.T("₵ collected") + (paid < owed ? " of " + owed + Tr.T("₵, the rest still owed") : "") + ". " + Pron.Fill(p, Tr.T("{They} won't forget it, and the corridor will hear.")) + (c.clientFaction == "FACTION_LOWER_LEVEL" ? Tr.T(" Lower Levels reputation -2.") : ""),
                 Notice.Neutral);
         };
-        return paid < owed ? "Okay! Okay! Take it, it's all I have!" : "Okay! Okay! Here, " + paid + "₵. Take it!";
+        return paid < owed ? Tr.T("Okay! Okay! Take it, it's all I have!") : Tr.T("Okay! Okay! Here, ") + paid + Tr.T("₵. Take it!");
     }
 
     // The player picked up the shotgun at someone the hold-up menu doesn't
@@ -131,7 +132,8 @@ public static class DebtCollect
 
         Threatened.Add(c, new object());
         Action act;
-        PendingLine = Threat(c, p, out act);
+        bool defied;
+        PendingLine = Threat(c, p, out act, out defied);
         act();
     }
 
@@ -147,11 +149,11 @@ public static class DebtCollect
         List<Person> d = Debtors();
         if (d.Count == 0)
         {
-            return "nobody owes you money that's overdue. Wild would refund you.";
+            return Tr.T("nobody owes you money that's overdue. Wild would refund you.");
         }
 
         int total = d.Sum(Owed);
-        return d.Count + (d.Count == 1 ? " person owes" : " people owe") + " you " + total + "₵ that's overdue: " + string.Join(", ", d.Take(4).Select(p => p.Name + " (" + Owed(p) + "₵)").ToArray()) + (d.Count > 4 ? ", ..." : "") + ". You'd get about " + (total * (100 - WildCutPercent) / 100) + "₵.";
+        return d.Count + (d.Count == 1 ? Tr.T(" person owes") : Tr.T(" people owe")) + " you " + total + Tr.T("₵ that's overdue: ") + string.Join(", ", d.Take(4).Select(p => p.Name + " (" + Owed(p) + "₵)").ToArray()) + (d.Count > 4 ? ", ..." : "") + Tr.T(". You'd get about ") + (total * (100 - WildCutPercent) / 100) + "₵.";
     }
 
     public static void Collect()
@@ -165,7 +167,7 @@ public static class DebtCollect
             Clear(p);
             People.Hate(p, "Wild's people collected their debt to you");
             p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
-            Notice.Log("Wild's people visited " + p.Name + " about the " + owed + "₵ " + Pron.Fill(p, "{they} owed you. {They} paid.") , Notice.Neutral);
+            Notice.Log(Tr.T("Wild's people visited ") + p.Name + Tr.T(" about the ") + owed + "₵ " + Pron.Fill(p, Tr.T("{they} owed you. {They} paid.")) , Notice.Neutral);
         }
 
         int yours = total * (100 - WildCutPercent) / 100;
@@ -176,9 +178,9 @@ public static class DebtCollect
             Rep.Mod("FACTION_LOWER_LEVEL", -lost);
         }
 
-        Slip.Give("Wild: debts collected", Slip.Dated("Collected " + total + "₵ from " + d.Count + (d.Count == 1 ? " person" : " people") + ". Wild's cut: " + (total - yours) + "₵. Paid to you: " + yours + "₵." + (lost > 0 ? "\n\nWord travels: Lower Levels reputation -" + lost + "." : "")));
-        Notice.Post("Wild collected " + yours + "₵ you were owed.",
-            "Wild's people collected " + total + "₵ from " + d.Count + (d.Count == 1 ? " person" : " people") + " who owed you and kept " + (total - yours) + "₵. They all hold it against you now." + (lost > 0 ? " Lower Levels reputation -" + lost + "." : ""),
+        Slip.Give(Tr.T("Wild: debts collected"), Slip.Dated(Tr.T("Collected ") + total + Tr.T("₵ from ") + d.Count + (d.Count == 1 ? Tr.T(" person") : Tr.T(" people")) + Tr.T(". Wild's cut: ") + (total - yours) + Tr.T("₵. Paid to you: ") + yours + "₵." + (lost > 0 ? Tr.T("\n\nWord travels: Lower Levels reputation -") + lost + "." : "")));
+        Notice.Post(Tr.T("Wild collected ") + yours + Tr.T("₵ you were owed."),
+            Tr.T("Wild's people collected ") + total + Tr.T("₵ from ") + d.Count + (d.Count == 1 ? " person" : " people") + Tr.T(" who owed you and kept ") + (total - yours) + Tr.T("₵. They all hold it against you now.") + (lost > 0 ? Tr.T(" Lower Levels reputation -") + lost + "." : ""),
             Notice.Good);
     }
 }

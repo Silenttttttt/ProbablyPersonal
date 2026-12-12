@@ -21,9 +21,9 @@ public static class FoodSupply
     private static readonly Trade[] Trades =
     {
         new Trade { Type = "FOOD", Id = "scavGenericFoodSeller", Key = "food", Words = "food" },
-        new Trade { Type = "MEDICAL", Id = "scavGenericMedSeller", Key = "med", Words = "medical supplies" },
+        new Trade { Type = "MEDICAL", Id = "scavGenericMedSeller", Key = "med", Words = Tr.T("medical supplies") },
         new Trade { Type = "MATERIAL", Id = "scavGenericMaterialSeller", Key = "material", Words = "materials" },
-        new Trade { Type = "HOUSEHOLD_GOOD", Id = "scavGenericHouseholdSeller", Key = "household", Words = "household goods" },
+        new Trade { Type = "HOUSEHOLD_GOOD", Id = "scavGenericHouseholdSeller", Key = "household", Words = Tr.T("household goods") },
     };
 
     private const int NeedDays = 5;
@@ -158,7 +158,7 @@ public static class FoodSupply
         int today = People.Today();
         if (Aftermath.State.FoodBankGiven > 0)
         {
-            Notice.Log("The food bank handed out the food you sold them (about " + Aftermath.State.FoodBankGiven + "₵ worth). Nobody on your corridor needs to steal food from you until day " + Aftermath.State.FoodBankUntil + ".", Notice.Good);
+            Notice.Log(Tr.T("The food bank handed out the food you sold them (about ") + Aftermath.State.FoodBankGiven + Tr.T("₵ worth). Nobody on your corridor needs to steal food from you until day ") + Aftermath.State.FoodBankUntil + ".", Notice.Good);
             Aftermath.State.FoodBankGiven = 0;
         }
 
@@ -210,12 +210,12 @@ public static class FoodSupply
 
             SetPromised(due, today);
             SetSeen(due, today);
-            string bag = "a bag of " + (due.Type == "FOOD" ? "it" : "them");
+            string bag = Tr.T("a bag of ") + (due.Type == "FOOD" ? "it" : "them");
             Notice.Log(rep >= 30
-                ? "Word got round you're short of " + due.Words + ". A scavenger who likes your shop is bringing " + bag + " today."
+                ? Tr.T("Word got round you're short of ") + due.Words + Tr.T(". A scavenger who likes your shop is bringing ") + bag + Tr.T(" today.")
                 : rep < 0
-                    ? "Nobody has brought you " + due.Words + " in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with " + bag + "."
-                    : "Word got round that nobody has brought you " + due.Words + " in days. A scavenger with " + bag + " is coming today.",
+                    ? Tr.T("Nobody has brought you ") + due.Words + Tr.T(" in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with ") + bag + "."
+                    : Tr.T("Word got round that nobody has brought you ") + due.Words + Tr.T(" in days. A scavenger with ") + bag + Tr.T(" is coming today."),
                 Notice.Neutral);
         }
     }

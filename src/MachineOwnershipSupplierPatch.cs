@@ -75,12 +75,12 @@ public static class MachineTraderUnlocks
     // MachineDesequencer, MachineFurnace, MachineBlender) - not invented.
     private static readonly Dictionary<string, string> MachineDisplayNames = new Dictionary<string, string>
     {
-        { "hydroponic", "the hydroponic farm" },
-        { "auto_butcher", "the automatic butcher" },
-        { "chem_finisher", "the chem finisher" },
-        { "desequencer", "the desequencer" },
-        { "furnace", "the furnace" },
-        { "blender", "the blender" },
+        { "hydroponic", Tr.T("the hydroponic farm") },
+        { "auto_butcher", Tr.T("the automatic butcher") },
+        { "chem_finisher", Tr.T("the chem finisher") },
+        { "desequencer", Tr.T("the desequencer") },
+        { "furnace", Tr.T("the furnace") },
+        { "blender", Tr.T("the blender") },
     };
 
     // Sticky unlock, same semantics as a NetworkUpgrade: once true, stays true
@@ -160,11 +160,11 @@ public static class MachineTraderUnlocks
         string machineName;
         if (!MachineDisplayNames.TryGetValue(matchedItemId, out machineName))
         {
-            machineName = "the right production machine";
+            machineName = Tr.T("the right production machine");
         }
 
-        Notify("Now that you're running " + machineName + ", a dedicated " + supplierLabel +
-            " supplier is willing to deal with you directly instead of leaving it to the usual reputation gamble.");
+        Notify(Tr.T("Now that you're running ") + machineName + Tr.T(", a dedicated ") + supplierLabel +
+            Tr.T(" supplier is willing to deal with you directly instead of leaving it to the usual reputation gamble."));
     }
 
     private static void Notify(string message)
@@ -204,7 +204,7 @@ public static class FoodTraderUnlockPatch
     {
         bool unlocked = ModSafety.TryGet(
             "FoodTraderUnlockPatch.Postfix",
-            () => MachineTraderUnlocks.CheckAndCache("FOOD_TRADER", "Food", "hydroponic", "auto_butcher"),
+            () => MachineTraderUnlocks.CheckAndCache("FOOD_TRADER", Tr.T("Food"), "hydroponic", "auto_butcher"),
             false);
         if (unlocked)
         {
@@ -285,8 +285,8 @@ public static class HouseholdTraderUnlockPatch
             "HouseholdTraderUnlockPatch.Postfix",
             () => MachineTraderUnlocks.CheckAndCacheByShowcaseCount(
                 "HOUSEHOLD_TRADER",
-                "Word's gotten around that you're genuinely stocking household goods (" + HouseholdStockThreshold +
-                    "+ on display) - a dedicated Household supplier now deals with you directly.",
+                Tr.T("Word's gotten around that you're genuinely stocking household goods (") + HouseholdStockThreshold +
+                    Tr.T("+ on display) - a dedicated Household supplier now deals with you directly."),
                 "HOUSEHOLD_GOOD",
                 HouseholdStockThreshold),
             false);
@@ -361,8 +361,8 @@ public static class LuxuryTraderUnlockPatch
             "LuxuryTraderUnlockPatch.Postfix",
             () => MachineTraderUnlocks.CheckAndCacheByShowcaseCount(
                 "LUXURY_TRADER",
-                "You're moving enough luxury goods (" + LuxuryStockThreshold +
-                    "+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one.",
+                Tr.T("You're moving enough luxury goods (") + LuxuryStockThreshold +
+                    Tr.T("+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one."),
                 "LUXURY_ITEM",
                 LuxuryStockThreshold),
             false);

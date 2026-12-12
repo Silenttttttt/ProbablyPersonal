@@ -646,7 +646,7 @@ public static class People
             }
             catch (Exception ex)
             {
-                sb.AppendLine(e.Key + "\t(create failed: " + ex.GetType().Name + ")");
+                sb.AppendLine(e.Key + Tr.T("\t(create failed: ") + ex.GetType().Name + ")");
                 continue;
             }
 
@@ -1423,7 +1423,7 @@ public static class People
 
             int people = State.All.Values.Count(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && heads.Contains(HeadOf(q.Sprite)));
             int alive = State.All.Values.Count(q => !q.Unique && q.Fate != Dead && !string.IsNullOrEmpty(q.Sprite) && heads.Contains(HeadOf(q.Sprite)));
-            sb.Append(side == MaleFaces ? "male" : "female").Append(": heads ").Append(heads.Count).Append(", people ").Append(people).Append(" (alive ").Append(alive).Append(") | ");
+            sb.Append(side == MaleFaces ? "male" : "female").Append(Tr.T(": heads ")).Append(heads.Count).Append(Tr.T(", people ")).Append(people).Append(Tr.T(" (alive ")).Append(alive).Append(") | ");
         }
 
         return sb.ToString();
@@ -1824,27 +1824,27 @@ public static class People
     {
         if (p.Grudge)
         {
-            return "holds a grudge";
+            return Tr.T("holds a grudge");
         }
 
         if (p.Shot > 0)
         {
-            return "you shot them once";
+            return Tr.T("you shot them once");
         }
 
         if (p.Visits == 0)
         {
-            return p.GoodTrades > 0 ? "has heard good things about you" : "never met you";
+            return p.GoodTrades > 0 ? Tr.T("has heard good things about you") : Tr.T("never met you");
         }
 
         if (p.GoodTrades >= 6)
         {
-            return "a regular who trusts you";
+            return Tr.T("a regular who trusts you");
         }
 
         if (p.GoodTrades >= 2)
         {
-            return "has dealt with you before";
+            return Tr.T("has dealt with you before");
         }
 
         return p.Visits <= 1 ? "new face" : "seen around";
@@ -1975,7 +1975,7 @@ public static class People
             }
 
             ModRep(faction, -2);
-            Notice.Log(label + Pron.Fill(p, " took a bullet in your store and lived. {They} will not forget it."), Notice.Bad);
+            Notice.Log(label + Pron.Fill(p, Tr.T(" took a bullet in your store and lived. {They} will not forget it.")), Notice.Bad);
             return;
         }
 
@@ -2000,10 +2000,10 @@ public static class People
             if (IsOutlawFaction(faction))
             {
                 StartVendetta(faction, today, 10, true);
-                Notice.Log("You shot " + label + " dead. " + Capital(FactionName(faction)) + " will want an answer for it.", Notice.Bad);
+                Notice.Log(Tr.T("You shot ") + label + Tr.T(" dead. ") + Capital(FactionName(faction)) + Tr.T(" will want an answer for it."), Notice.Bad);
             }
 
-            News.Add("Wanted fugitive shot dead", label + " was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. " + (IsOutlawFaction(faction) ? FactionName(faction) + " has promised the shopkeeper will hear from them." : "No further comment was given."), 4);
+            News.Add(Tr.T("Wanted fugitive shot dead"), label + Tr.T(" was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. ") + (IsOutlawFaction(faction) ? FactionName(faction) + Tr.T(" has promised the shopkeeper will hear from them.") : Tr.T("No further comment was given.")), 4);
 
             return;
         }
@@ -2013,9 +2013,9 @@ public static class People
             ModRep(faction, -20);
             ModRep(StoreClient.FACTION_SECURITY, IsOutlawFaction(faction) ? 6 : -6);
             StartVendetta(faction, today, 14, true);
-            News.Add(label + " killed in shop", label + " was shot dead at a shop counter on the Lower Levels. " + Capital(FactionName(faction)) + " is said to be keeping its people away from the shop, and few expect the matter to end there.", 6);
-            Notice.Post("You shot " + label + " dead. " + Capital(FactionName(faction)) + " knows it was you.",
-                "You shot " + label + " dead at your counter. " + Capital(FactionName(faction)) + " know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
+            News.Add(label + Tr.T(" killed in shop"), label + Tr.T(" was shot dead at a shop counter on the Lower Levels. ") + Capital(FactionName(faction)) + Tr.T(" is said to be keeping its people away from the shop, and few expect the matter to end there."), 6);
+            Notice.Post(Tr.T("You shot ") + label + Tr.T(" dead. ") + Capital(FactionName(faction)) + Tr.T(" knows it was you."),
+                Tr.T("You shot ") + label + Tr.T(" dead at your counter. ") + Capital(FactionName(faction)) + Tr.T(" know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it."),
                 Notice.Bad);
             return;
         }
@@ -2024,8 +2024,8 @@ public static class People
         {
             ModRep(faction, -8);
             StartVendetta(faction, today, 5, false);
-            News.Add("Shooting at corridor shop", label + " was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.", 3);
-            Notice.Post("You shot " + label + " dead. People noticed.", "You shot " + label + " dead at your counter. " + Capital(FactionName(faction)) + " will keep away from the shop for a few days.", Notice.Bad);
+            News.Add(Tr.T("Shooting at corridor shop"), label + Tr.T(" was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first."), 3);
+            Notice.Post(Tr.T("You shot ") + label + Tr.T(" dead. People noticed."), Tr.T("You shot ") + label + Tr.T(" dead at your counter. ") + Capital(FactionName(faction)) + Tr.T(" will keep away from the shop for a few days."), Notice.Bad);
             FactionKill(faction, label, today);
             return;
         }
@@ -2034,17 +2034,17 @@ public static class People
         ModRep(faction, hit);
         if (ViolenceHeatHelper.GetRecentIncidentCount() >= 3)
         {
-            News.Add("Third body this week", "Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.", 3);
+            News.Add(Tr.T("Third body this week"), Tr.T("Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place."), 3);
             Aftermath.AddInspectionPressure(5);
         }
         if (p != null && p.Trait == "connected")
         {
             StartVendetta(faction, today, 5, true);
-            Notice.Log("You shot " + label + Pron.Fill(p, " dead, and {they} knew people. ") + Capital(FactionName(faction)) + " will answer it.", Notice.Bad);
+            Notice.Log(Tr.T("You shot ") + label + Pron.Fill(p, Tr.T(" dead, and {they} knew people. ")) + Capital(FactionName(faction)) + Tr.T(" will answer it."), Notice.Bad);
         }
         else
         {
-            Notice.Log("You shot " + label + Pron.Fill(p, " dead at your counter. {They} will not be back."), Notice.Bad);
+            Notice.Log(Tr.T("You shot ") + label + Pron.Fill(p, Tr.T(" dead at your counter. {They} will not be back.")), Notice.Bad);
         }
 
         FactionKill(faction, label, today);
@@ -2070,26 +2070,26 @@ public static class People
             case "FACTION_UPPER_LEVEL":
                 ModRep(faction, -4);
                 Aftermath.AddInspectionPressure(8);
-                News.Add("Upper Levels resident killed below", label + " came down from the Upper Levels and did not go back up. Security has sent word it is \"taking an interest\" in the shop.", 4);
-                Notice.Log("An Upper Levels death brings Security's attention: inspections will come sooner.", Notice.Bad);
+                News.Add(Tr.T("Upper Levels resident killed below"), label + Tr.T(" came down from the Upper Levels and did not go back up. Security has sent word it is \"taking an interest\" in the shop."), 4);
+                Notice.Log(Tr.T("An Upper Levels death brings Security's attention: inspections will come sooner."), Notice.Bad);
                 break;
             case "FACTION_REVOLUTION":
                 ModRep(StoreClient.FACTION_SECURITY, 2);
                 StartVendetta(faction, today, 7, Rng.Next(100) < 50);
-                Notice.Log("The Revolution is calling " + label + " a martyr. Security, quietly, is not sorry.", Notice.Bad);
+                Notice.Log(Tr.T("The Revolution is calling ") + label + Tr.T(" a martyr. Security, quietly, is not sorry."), Notice.Bad);
                 break;
             case "FACTION_BLACK_MARKET":
                 ModRep(StoreClient.FACTION_SECURITY, 1);
-                Notice.Log("Security doesn't mind one less Black Market runner. The Black Market minds.", Notice.Neutral);
+                Notice.Log(Tr.T("Security doesn't mind one less Black Market runner. The Black Market minds."), Notice.Neutral);
                 break;
             case "FACTION_TOURIST":
                 ModRep("FACTION_UPPER_LEVEL", -2);
                 Aftermath.AddInspectionPressure(6);
-                Notice.Log("A dead visitor is bad for business on the whole station: inspectors will be by sooner.", Notice.Bad);
+                Notice.Log(Tr.T("A dead visitor is bad for business on the whole station: inspectors will be by sooner."), Notice.Bad);
                 break;
             case "FACTION_LOWER_LEVEL":
                 ModRep(faction, -1);
-                Notice.Log("The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.", Notice.Bad);
+                Notice.Log(Tr.T("The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while."), Notice.Bad);
                 break;
         }
     }
@@ -2134,9 +2134,9 @@ public static class People
             ModRep("FACTION_REVOLUTION", -6);
 
             StartVendetta("FACTION_REVOLUTION", today, 5, true);
-            News.Add("Revolution sympathizer detained", Describe(p) + " was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.", 3);
-            Notice.Post("Security took the tip. The Revolution knows.",
-                Describe(p) + " was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.",
+            News.Add(Tr.T("Revolution sympathizer detained"), Describe(p) + Tr.T(" was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator."), 3);
+            Notice.Post(Tr.T("Security took the tip. The Revolution knows."),
+                Describe(p) + Tr.T(" was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it."),
                 Notice.Neutral);
         }
 
@@ -2144,7 +2144,7 @@ public static class People
 
         p.Fate = Jailed;
         p.FateDay = today;
-        Hate(p, "you reported them to Security");
+        Hate(p, Tr.T("you reported them to Security"));
 
         if (guilty)
         {
@@ -2156,7 +2156,7 @@ public static class People
             p.ReleaseDay = today + 2;
             Record(today, p, c, "wrongly reported", p.Unique);
             ModRep(p.Faction, -3);
-            Notice.Log(label + Pron.Fill(p, " was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in."), Notice.Bad);
+            Notice.Log(label + Pron.Fill(p, Tr.T(" was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.")), Notice.Bad);
             return;
         }
 
@@ -2167,21 +2167,21 @@ public static class People
             Record(today, p, c, "arrested", false);
             ModRep(p.Faction, -4);
             ModRep(StoreClient.FACTION_SECURITY, 2);
-            News.Add("Arrest at corridor shop", label + " was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.", 2);
-            Notice.Post(label + " is in holding for about " + (p.ReleaseDay - today) + " days.", label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days.", Notice.Neutral);
+            News.Add(Tr.T("Arrest at corridor shop"), label + Tr.T(" was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm."), 2);
+            Notice.Post(label + Tr.T(" is in holding for about ") + (p.ReleaseDay - today) + Tr.T(" days."), label + Tr.T(" was arrested on your report and will be held for about ") + (p.ReleaseDay - today) + Tr.T(" days."), Notice.Neutral);
             return;
         }
 
         if (stature == 2)
         {
             p.ReleaseDay = today + 14 + Rng.Next(8);
-            News.Add(label + " arrested", label + " was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold " + Pron.Fill(p, "{them}") + " for " + (p.ReleaseDay - today) + " days. " + Capital(FactionName(p.Faction)) + " has not taken it well.", 5);
+            News.Add(label + Tr.T(" arrested"), label + Tr.T(" was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold ") + Pron.Fill(p, "{them}") + Tr.T(" for ") + (p.ReleaseDay - today) + Tr.T(" days. ") + Capital(FactionName(p.Faction)) + Tr.T(" has not taken it well."), 5);
             Record(today, p, c, "arrested", true);
             ModRep(p.Faction, -10);
             ModRep(StoreClient.FACTION_SECURITY, 5);
             StartVendetta(p.Faction, today, 7, p.Trait == "connected");
-            Notice.Post(label + " is in holding for about " + (p.ReleaseDay - today) + " days.",
-                label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days. " + Capital(FactionName(p.Faction)) + " will keep their distance for a week.",
+            Notice.Post(label + Tr.T(" is in holding for about ") + (p.ReleaseDay - today) + Tr.T(" days."),
+                label + Tr.T(" was arrested on your report and will be held for about ") + (p.ReleaseDay - today) + Tr.T(" days. ") + Capital(FactionName(p.Faction)) + Tr.T(" will keep their distance for a week."),
                 Notice.Bad);
             return;
         }
@@ -2190,7 +2190,7 @@ public static class People
         Record(today, p, c, "arrested", false);
         if (!rebel)
         {
-            Notice.Log(label + " was arrested on your report. " + Pron.Fill(p, "Expect {them} back in about ") + (p.ReleaseDay - today) + " days, and not friendly.", Notice.Neutral);
+            Notice.Log(label + Tr.T(" was arrested on your report. ") + Pron.Fill(p, Tr.T("Expect {them} back in about ")) + (p.ReleaseDay - today) + Tr.T(" days, and not friendly."), Notice.Neutral);
         }
     }
 
@@ -2198,10 +2198,10 @@ public static class People
     {
         p.Fate = Alive;
         State.Ledger.Add(new FateEvent { Day = today, Name = p.Name, Role = p.Role, Faction = p.Faction, Kind = "released", Figure = p.Unique });
-        Notice.Log(Describe(p) + " is out of holding and back on the station. They remember who put them there.", Notice.Bad);
+        Notice.Log(Describe(p) + Tr.T(" is out of holding and back on the station. They remember who put them there."), Notice.Bad);
         if (p.Unique)
         {
-            News.Add(p.Name + " released", p.Name + " walked out of Security holding this morning. " + Pron.Fill(p, "Asked about the shopkeeper who reported {them}, {they} declined to comment."), 2);
+            News.Add(p.Name + Tr.T(" released"), p.Name + Tr.T(" walked out of Security holding this morning. ") + Pron.Fill(p, Tr.T("Asked about the shopkeeper who reported {them}, {they} declined to comment.")), 2);
         }
     }
 
@@ -2263,14 +2263,14 @@ public static class People
             State.RetaliationDay.Remove(faction);
             if (Aftermath.PowerOn() && Rng.Next(100) < 50)
             {
-                Notice.Log(FactionName(faction) + " sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.", Notice.Good);
+                Notice.Log(FactionName(faction) + Tr.T(" sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time."), Notice.Good);
                 continue;
             }
 
             store.isVandalized = true;
             store.daySinceLastVandalism = 0;
-            News.Add("Shop wrecked overnight", "A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: " + FactionName(faction) + " lost one of their own there.", 3);
-            Notice.Log(Capital(FactionName(faction)) + " answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it." + (Aftermath.PowerOn() ? "" : " The shop was dark; a paid power service keeps the lights and door camera on."), Notice.Bad);
+            News.Add(Tr.T("Shop wrecked overnight"), Tr.T("A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: ") + FactionName(faction) + Tr.T(" lost one of their own there."), 3);
+            Notice.Log(Capital(FactionName(faction)) + Tr.T(" answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.") + (Aftermath.PowerOn() ? "" : Tr.T(" The shop was dark; a paid power service keeps the lights and door camera on.")), Notice.Bad);
         }
     }
 
@@ -2312,7 +2312,7 @@ public static class People
             case "FACTION_BLACK_MARKET": return "the Black Market";
             case "FACTION_REVOLUTION": return "the Revolution";
             case "FACTION_TOURIST": return "the tourists";
-            default: return "their people";
+            default: return Tr.T("their people");
         }
     }
 
@@ -2408,12 +2408,12 @@ public static class People
         }
         else if (!p.Unique)
         {
-            parts.Add("Independent");
+            parts.Add(Tr.T("Independent"));
         }
 
         if (IsRebel(c) && p.Faction != "FACTION_REVOLUTION")
         {
-            parts.Add("Revolution sympathizer");
+            parts.Add(Tr.T("Revolution sympathizer"));
         }
 
         if (Clerk.IsClerk(c))
@@ -2890,7 +2890,7 @@ public static class SecurityIgnoredClickPatch
         {
             if (PlayerStore.Instance != null && PlayerStore.Instance.IsClientPresent() && StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED"))
             {
-                Notice.Toast("Dispatch doesn't pick up. Your standing with Security (" + StoreReputation.GetSecReputation() + ") is too low for them to come when you call.");
+                Notice.Toast(Tr.T("Dispatch doesn't pick up. Your standing with Security (") + StoreReputation.GetSecReputation() + Tr.T(") is too low for them to come when you call."));
             }
         });
     }
@@ -2907,7 +2907,7 @@ public static class SecurityIgnoredTooltipPatch
         {
             if (PlayerStore.Instance != null && PlayerStore.Instance.IsClientPresent() && StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED"))
             {
-                __result = "Security ignores your calls (reputation too low)";
+                __result = Tr.T("Security ignores your calls (reputation too low)");
             }
         }
         catch (System.Exception)
@@ -2931,10 +2931,10 @@ public static class SecurityAnswer
         int rep = StoreReputation.GetSecReputation();
         bool record = Confiscation.State != null && (Confiscation.State.Kills.Count > 0 || Confiscation.State.Robberies.Count > 0) && Confiscation.Investigation() > 0;
         string[] lines = rep >= 40
-            ? new[] { "Dispatch: \"On our way. Good to hear from you, shopkeeper.\"", "Dispatch: \"Units en route. Thanks for keeping your corridor clean.\"", "Dispatch: \"We know your shop. Two minutes.\"" }
+            ? new[] { Tr.T("Dispatch: \"On our way. Good to hear from you, shopkeeper.\""), Tr.T("Dispatch: \"Units en route. Thanks for keeping your corridor clean.\""), Tr.T("Dispatch: \"We know your shop. Two minutes.\"") }
             : rep <= -30 || record
-                ? new[] { "Dispatch: \"You? Calling us? ...Fine. Someone will come when someone comes.\"", "Dispatch: \"Noted. Funny, your name's on our board too.\"", "Dispatch: \"We'll send someone. Don't touch anything, and don't shoot anyone.\"" }
-                : new[] { "Dispatch: \"Copy. Unit on its way.\"", "Dispatch: \"Hold them there. Officers incoming.\"", "Dispatch: \"Report logged. Stay behind the counter.\"" };
+                ? new[] { Tr.T("Dispatch: \"You? Calling us? ...Fine. Someone will come when someone comes.\""), Tr.T("Dispatch: \"Noted. Funny, your name's on our board too.\""), Tr.T("Dispatch: \"We'll send someone. Don't touch anything, and don't shoot anyone.\"") }
+                : new[] { Tr.T("Dispatch: \"Copy. Unit on its way.\""), Tr.T("Dispatch: \"Hold them there. Officers incoming.\""), Tr.T("Dispatch: \"Report logged. Stay behind the counter.\"") };
         Notice.Toast(lines[Rng.Next(lines.Length)]);
     }
 }
@@ -3039,7 +3039,7 @@ public static class PeopleHeaderPatch
                 reason = reason.Trim().TrimStart(':').Trim();
                 if (reason.Length > 0)
                 {
-                    line += " · Came for " + char.ToLowerInvariant(reason[0]) + reason.Substring(1);
+                    line += Tr.T(" · Came for ") + char.ToLowerInvariant(reason[0]) + reason.Substring(1);
                     vanilla = "";
                 }
             }
@@ -3425,10 +3425,10 @@ public static class RebelReportSlipTextPatch
 
         object amount = arguments != null && arguments.Length > 0 ? arguments[0] : "some";
         __result = RebelReportSlipPatch.SlipKind == "clerk"
-            ? amount + " Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance."
+            ? amount + Tr.T(" Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.")
             : RebelReportSlipPatch.SlipKind == "fraud"
-                ? amount + " Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance."
-                : amount + " Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.";
+                ? amount + Tr.T(" Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.")
+                : amount + Tr.T(" Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.");
     }
 }
 

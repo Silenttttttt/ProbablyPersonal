@@ -109,8 +109,8 @@ public static class EarlyGameOverWarningPatch
             }
 
             message = __instance.dayUntilRent <= 0
-                ? "The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well."
-                : "The mortgage payment is due in " + Days(__instance.dayUntilRent) + " and you can't cover it yet. Missing it risks losing the shop.";
+                ? Tr.T("The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well.")
+                : Tr.T("The mortgage payment is due in ") + Days(__instance.dayUntilRent) + Tr.T(" and you can't cover it yet. Missing it risks losing the shop.");
         }
         else
         {
@@ -120,8 +120,8 @@ public static class EarlyGameOverWarningPatch
             }
 
             message = __instance.dayUntilRent <= 0
-                ? "Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop."
-                : "Rent is due in " + Days(__instance.dayUntilRent) + " and you can't cover it yet. Missing it risks losing the shop.";
+                ? Tr.T("Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop.")
+                : Tr.T("Rent is due in ") + Days(__instance.dayUntilRent) + Tr.T(" and you can't cover it yet. Missing it risks losing the shop.");
         }
 
         StoreStation station = StoreStation.Instance;

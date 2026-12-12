@@ -55,7 +55,7 @@ public static class OneItem
         f.identifier = BonusId;
         f.category = BonusId;
         f.valueStage = ItemFeature.ValueStage.Market;
-        const string label = "One-item buyer"; // the game adds the percentage
+        string label = Tr.T("One-item buyer"); // the game adds the percentage
         f.SetPublicDisplay(label);
         f.SetActualDisplay(label);
         f.isFeatureMatch = true;
@@ -255,7 +255,7 @@ public static class OneItemRefusalPatch
         {
             if (GeneralHelper.IsItemOwned(gameItem) && OneItem.Kept(storeClient) != gameItem)
             {
-                label = "One item only";
+                label = Tr.T("One item only");
             }
         });
         if (label != null)

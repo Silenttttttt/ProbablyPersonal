@@ -51,7 +51,7 @@ public static class Names
 
         if (name == Loc("name_security_requisition_officer"))
         {
-            return "Requisition Officer";
+            return Tr.T("Requisition Officer");
         }
 
         if (name == Loc("name_security_officer") || name == "Security Officer" || (c.isSecurity && name.IndexOf(' ') < 0))
@@ -64,7 +64,7 @@ public static class Names
 
     private static readonly HashSet<string> Generic = new HashSet<string>
     {
-        "Revolution Contact", "Lower Levels Neighbor", "Customer", "Stranger"
+        Tr.T("Revolution Contact"), Tr.T("Lower Levels Neighbor"), "Customer", "Stranger"
     };
 
     public static void Apply(StoreClient c)
@@ -169,9 +169,9 @@ public static class Names
         {
             options.Add(Pick(new[]
             {
-                "That's " + kills + " bodies near this counter in two weeks. People upstairs are starting to say your shop's name.",
-                kills + " dead in two weeks, shopkeeper. I don't care if every one of them had it coming. It's paperwork, and it's noticed.",
-                "Do you know what they call this corridor at the precinct now? I'll give you a hint. It isn't your shop's name."
+                Tr.T("That's ") + kills + Tr.T(" bodies near this counter in two weeks. People upstairs are starting to say your shop's name."),
+                kills + Tr.T(" dead in two weeks, shopkeeper. I don't care if every one of them had it coming. It's paperwork, and it's noticed."),
+                Tr.T("Do you know what they call this corridor at the precinct now? I'll give you a hint. It isn't your shop's name.")
             }));
         }
 
@@ -180,10 +180,10 @@ public static class Names
             string who = First(killed.Name);
             options.Add(Pick(new[]
             {
-                killed.Name + ". Your counter, your gun. I'm still writing that one up.",
-                "I knew " + who + ". Not well. Well enough to want to know what happened here.",
-                "We bagged " + who + " out of your doorway. Whatever the reason, I hope it was a good one.",
-                "Someone's going to come asking about " + killed.Name + " one day. It won't be me. Be ready for it."
+                killed.Name + Tr.T(". Your counter, your gun. I'm still writing that one up."),
+                Tr.T("I knew ") + who + Tr.T(". Not well. Well enough to want to know what happened here."),
+                Tr.T("We bagged ") + who + Tr.T(" out of your doorway. Whatever the reason, I hope it was a good one."),
+                Tr.T("Someone's going to come asking about ") + killed.Name + Tr.T(" one day. It won't be me. Be ready for it.")
             }));
         }
 
@@ -192,10 +192,10 @@ public static class Names
             string who = First(arrested.Name);
             options.Add(Pick(new[]
             {
-                "Your call on " + arrested.Name + " came across my desk. Clean collar. Noted.",
-                who + " is still in holding, cursing your name. I'd keep the shutter down early for a while.",
-                "Good tip on " + who + ". Don't let it go to your head. Half the corridor saw us take " + Pron.Fill(arrested.Name, "{them}") + " out of here.",
-                "The " + (string.IsNullOrEmpty(arrested.Role) ? "one" : arrested.Role.ToLowerInvariant()) + " you turned in? Sang like a bird. You did us a favour."
+                Tr.T("Your call on ") + arrested.Name + Tr.T(" came across my desk. Clean collar. Noted."),
+                who + Tr.T(" is still in holding, cursing your name. I'd keep the shutter down early for a while."),
+                Tr.T("Good tip on ") + who + Tr.T(". Don't let it go to your head. Half the corridor saw us take ") + Pron.Fill(arrested.Name, "{them}") + Tr.T(" out of here."),
+                Tr.T("The ") + (string.IsNullOrEmpty(arrested.Role) ? "one" : arrested.Role.ToLowerInvariant()) + Tr.T(" you turned in? Sang like a bird. You did us a favour.")
             }));
         }
 
@@ -204,9 +204,9 @@ public static class Names
             string who = First(wrong.Name);
             options.Add(Pick(new[]
             {
-                "You called us on " + wrong.Name + ". " + Pron.Fill(wrong.Name, "{They} {were} clean. Don't make that a habit."),
-                "We let " + who + " go. " + Pron.Fill(wrong.Name, "Nothing on {them}.") + " You wasted a squad's afternoon, shopkeeper.",
-                "Next time you hit that button, be sure. " + who + " wasn't worth the trip."
+                Tr.T("You called us on ") + wrong.Name + ". " + Pron.Fill(wrong.Name, Tr.T("{They} {were} clean. Don't make that a habit.")),
+                Tr.T("We let ") + who + Tr.T(" go. ") + Pron.Fill(wrong.Name, Tr.T("Nothing on {them}.")) + Tr.T(" You wasted a squad's afternoon, shopkeeper."),
+                Tr.T("Next time you hit that button, be sure. ") + who + Tr.T(" wasn't worth the trip.")
             }));
         }
 
@@ -214,34 +214,34 @@ public static class Names
         {
             options.Add(Pick(new[]
             {
-                "Shopkeeper. We keep running into each other.",
-                "Back on this corridor again. Lucky me.",
-                "You again. Or me again, I suppose. Business good?",
-                "Same counter, same face. Try not to make me write anything today.",
-                "We've got to stop meeting like this. Literally. It's my route."
+                Tr.T("Shopkeeper. We keep running into each other."),
+                Tr.T("Back on this corridor again. Lucky me."),
+                Tr.T("You again. Or me again, I suppose. Business good?"),
+                Tr.T("Same counter, same face. Try not to make me write anything today."),
+                Tr.T("We've got to stop meeting like this. Literally. It's my route.")
             }));
         }
         else if (!met)
         {
             options.Add(Pick(new[]
             {
-                name + ". I've got this corridor for a while. Get used to my face.",
-                "New on this route. " + name + ". I hear your shop is... interesting.",
-                "Name's " + name + ". Keep your permits current and we'll get along fine.",
-                name + ". I read your file on the way down. It's thicker than I'd like."
+                name + Tr.T(". I've got this corridor for a while. Get used to my face."),
+                Tr.T("New on this route. ") + name + Tr.T(". I hear your shop is... interesting."),
+                Tr.T("Name's ") + name + Tr.T(". Keep your permits current and we'll get along fine."),
+                name + Tr.T(". I read your file on the way down. It's thicker than I'd like.")
             }));
         }
 
         options.Add(Pick(new[]
         {
-            "Double shift. Third this week. Don't ask.",
-            "Lower Levels air. I'll be coughing until Thursday.",
-            "Quiet day. I hate quiet days. Something always follows them.",
-            "My sergeant wants numbers. Try not to be one of them.",
-            "Coffee up here tastes like coolant. Down here it IS coolant.",
-            "Everyone's selling something. I just want to know what.",
-            "They cut the patrol budget again. So it's me, and it's you, and that's it.",
-            "If anyone asks, I was here, I looked, it was fine."
+            Tr.T("Double shift. Third this week. Don't ask."),
+            Tr.T("Lower Levels air. I'll be coughing until Thursday."),
+            Tr.T("Quiet day. I hate quiet days. Something always follows them."),
+            Tr.T("My sergeant wants numbers. Try not to be one of them."),
+            Tr.T("Coffee up here tastes like coolant. Down here it IS coolant."),
+            Tr.T("Everyone's selling something. I just want to know what."),
+            Tr.T("They cut the patrol budget again. So it's me, and it's you, and that's it."),
+            Tr.T("If anyone asks, I was here, I looked, it was fine.")
         }));
 
         // Most pressing first: history over small talk.
@@ -312,7 +312,7 @@ public static class Names
             sprite = ui.secGameObject.image.sprite.name;
         }
 
-        return "Officer " + People.StableLast(Hash(string.IsNullOrEmpty(sprite) ? "duty:" + People.Today() : "sec:" + sprite));
+        return Tr.T("Officer ") + People.StableLast(Hash(string.IsNullOrEmpty(sprite) ? "duty:" + People.Today() : "sec:" + sprite));
     }
 }
 
@@ -380,7 +380,7 @@ public static class NamesSecHistoryPatch
 
     public static void Prefix(ref string text)
     {
-        const string generic = "<color=#eb4034>Customer :</color>";
+        string generic = "<color=#eb4034>Customer :</color>"; // the game's own text: not ours to translate
         if (Names.InSecLine && text != null && text.StartsWith(generic, StringComparison.Ordinal))
         {
             try

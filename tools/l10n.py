@@ -81,8 +81,15 @@ NOWRAP = re.compile(r'People\.Hate\(|GrudgeWhy|Ledger\(|Record\(today|\.Kind ==|
 LOGLINE = re.compile(r'Debug\.Log|LogWarning|LogError|\[MoreConsequences\]|LastRefusal|WhyNot|ModSafety')
 SKIPFILES = ('ArtCheck.cs', 'ModSafeExec.cs', 'MoreConsequencesMod.cs', 'GunPartsRevivalPatch.cs', 'RevivedScrapExpansionPatch.cs')
 
+SKIPTEXT = set()
+_sp = os.path.join(ROOT, 'tools', 'l10n_skip.txt')
+if os.path.exists(_sp):
+    SKIPTEXT = {l.rstrip('\n') for l in open(_sp, encoding='utf-8') if l.strip() and not l.startswith('#')}
+
 def classify(line, raw, fw):
     t = unescape(raw)
+    if t in SKIPTEXT:
+        return 'never'
     if 'Tr.T(' in line[max(0, line.find('"' + raw + '"') - 6):line.find('"' + raw + '"')]:
         return 'done'
     if re.search(r'\bcase\s+"', line):
@@ -165,10 +172,59 @@ def scan(write=False):
         open(f, 'w', encoding='utf-8').write('\n'.join(lines))
     print('wrapped', n)
 
+TCALL = re.compile(r'Tr\.T\("((?:[^"\\\n]|\\.)*)"\)')
+
+def csvval(t):
+    return '"' + t.replace('"', '""').replace('\n', '\\n') + '"'
+
+def texts():
+    seen, order = set(), []
+    for f in sorted(glob.glob(os.path.join(SRC, '*.cs'))):
+        if os.path.basename(f) == 'Tr.cs':
+            continue
+        for m in TCALL.finditer(open(f, encoding='utf-8').read()):
+            t = unescape(m.group(1))
+            if t not in seen:
+                seen.add(t); order.append(t)
+    return order
+
+def write_block(path, rows, header=None):
+    old = open(path, encoding='utf-8').read() if os.path.exists(path) else (header or '')
+    if BEGIN in old:
+        old = old[:old.index(BEGIN)].rstrip('\n') + '\n'
+    body = '\n'.join(k + ',' + csvval(v) for k, v in rows)
+    open(path, 'w', encoding='utf-8').write(old.rstrip('\n') + '\n\n' + BEGIN + '\n' + body + '\n' + END + '\n')
+
+def extract():
+    ts = texts()
+    keys = {}
+    for t in ts:
+        k = key(t)
+        if k in keys and keys[k] != t:
+            sys.exit('hash collision: %r vs %r' % (t, keys[k]))
+        keys[k] = t
+    write_block(os.path.join(LOC, 'en.csv'), [(key(t), t) for t in ts])
+    print('en.csv:', len(ts), 'mod texts')
+
+def importtr(tsv, lang):
+    tr = {}
+    for l in open(tsv, encoding='utf-8'):
+        if '\t' in l:
+            e, s2 = l.rstrip('\n').split('\t', 1)
+            tr[unescape(e)] = unescape(s2)
+    rows = [(key(t), tr[t]) for t in texts() if t in tr and tr[t] != t]
+    path = os.path.join(LOC, lang + '.csv')
+    write_block(path, rows, '# ' + lang + ' translation\n')
+    print(lang + '.csv:', len(rows), 'of', len(texts()), 'mod texts translated')
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'scan'
     if cmd == 'scan':
         scan(False)
+    elif cmd == 'extract':
+        extract()
+    elif cmd == 'import':
+        importtr(sys.argv[2], sys.argv[3])
     elif cmd == 'hazards':
         hazards()
     elif cmd == 'wrap':

@@ -19,7 +19,7 @@ public static class IntelSlipPatch
             string effect = __instance.negociationDatas != null ? __instance.GetEventPriceEffect() : "";
             if (!string.IsNullOrEmpty(effect))
             {
-                extra = "\n\nPrices while it lasts:\n" + effect.TrimEnd('\n');
+                extra = Tr.T("\n\nPrices while it lasts:\n") + effect.TrimEnd('\n');
             }
             else if (!string.IsNullOrEmpty(__instance.newsDescription))
             {

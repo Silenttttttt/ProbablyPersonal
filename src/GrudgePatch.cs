@@ -16,7 +16,7 @@ public static class GrudgePrice
         f.identifier = id;
         f.category = id;
         f.valueStage = ItemFeature.ValueStage.Market;
-        const string label = "Holds a grudge"; // the game adds the percentage
+        string label = Tr.T("Holds a grudge"); // the game adds the percentage
         f.SetPublicDisplay(label);
         f.SetActualDisplay(label);
         f.isFeatureMatch = true;

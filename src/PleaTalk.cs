@@ -29,14 +29,14 @@ public static class PleaTalk
 {
     private static readonly Random Rng = ModRandom.New();
     private static readonly ConditionalWeakTable<Dialogue, object> Done = new ConditionalWeakTable<Dialogue, object>();
-    private const string ColdLabel = "Not my problem.";
-    private const string MoreLabel = "Tell me more.";
-    private const string NothingLabel = "I'm sorry. I don't have anything for you.";
-    private const string CantLabel = "I'm sorry. I can't help you today.";
+    private static string ColdLabel { get { return Tr.T("Not my problem."); } }
+    private static string MoreLabel { get { return Tr.T("Tell me more."); } }
+    private static string NothingLabel { get { return Tr.T("I'm sorry. I don't have anything for you."); } }
+    private static string CantLabel { get { return Tr.T("I'm sorry. I can't help you today."); } }
     // The game writes an answer's bubble from the first line of its reply, so
     // these are both the label and what the player says.
-    private const string ClinicLabel = "I'll pay for her place in the clinic queue. (80₵)";
-    private const string BedLabel = "I'll pay for a detox bed at the clinic. (60₵)";
+    private static string ClinicLabel { get { return Tr.T("I'll pay for her place in the clinic queue. (80₵)"); } }
+    private static string BedLabel { get { return Tr.T("I'll pay for a detox bed at the clinic. (60₵)"); } }
     private const string Lower = "FACTION_LOWER_LEVEL";
     private const string Market = "FACTION_BLACK_MARKET";
 
@@ -110,7 +110,7 @@ public static class PleaTalk
         // matters more than the promise when bubbles are short.
         bool empty = matching == 0;
         List<Option> opts = new List<Option>();
-        opts.Add(new Option { Icon = "ok", Label = "I'll see what I can do.", Next = Reply(id, "promise", p), Act = () => Set(id, "promise"), Keep = empty ? 50 : 90 });
+        opts.Add(new Option { Icon = "ok", Label = Tr.T("I'll see what I can do."), Next = Reply(id, "promise", p), Act = () => Set(id, "promise"), Keep = empty ? 50 : 90 });
         Option more = new Option { Icon = "question", Label = MoreLabel, Next = MoreAbout(c), Act = () => Set(id, "asked"), Keep = 10 };
         opts.Add(more);
 
@@ -124,10 +124,10 @@ public static class PleaTalk
                 special = new Option { Icon = "coin", Label = BedLabel, Next = Reply(id, "bed", p), Act = () => PayBed(id, 60), Enabled = () => Cash() >= 60 };
                 break;
             case "lover":
-                special = new Option { Icon = "question", Label = "Sit down. Talk to me first.", Next = Reply(id, "talk", p), Act = () => TalkDown(id) };
+                special = new Option { Icon = "question", Label = Tr.T("Sit down. Talk to me first."), Next = Reply(id, "talk", p), Act = () => TalkDown(id) };
                 break;
             case "woundedMan":
-                special = new Option { Icon = "cancel", Label = "I'm calling Security.", Next = Reply(id, "sec", p), Act = () => CallSecurity(c, id) };
+                special = new Option { Icon = "cancel", Label = Tr.T("I'm calling Security."), Next = Reply(id, "sec", p), Act = () => CallSecurity(c, id) };
                 break;
             case "hungrySpacer":
             case "thirstySpacer":
@@ -292,7 +292,7 @@ public static class PleaTalk
             case "hungrySpacer": return One("Haven't eaten in two days. Anything?", "Ship docked late, galley's closed. Help a spacer out?");
             case "thirstySpacer": return One("Water. Please. The recyclers on my ship died.", "My throat's sand. Anything to drink?");
             case "sickLowers": return One("Half my block is sick. We need supplies.", "The cough's spreading. Can you spare anything?");
-            default: return One("Can you help me?", "I'm in a bad way. Can you help?", "I wouldn't ask if I had anyone else.");
+            default: return One(Tr.T("Can you help me?"), Tr.T("I'm in a bad way. Can you help?"), Tr.T("I wouldn't ask if I had anyone else."));
         }
     }
 
@@ -325,29 +325,29 @@ public static class PleaTalk
         switch (kind)
         {
             case "promise":
-                return Line("I'll see what I can do.", burned
-                    ? One("You said that last time.", "Heard that before. From you.", "...Sure you will.", "I'll believe it when I see it.")
-                    : One("Thank you. Really. I won't forget it.", "That's more than anyone else said today.", "I'll hold you to that.", "You mean it? ...Okay. Okay."));
+                return Line(Tr.T("I'll see what I can do."), burned
+                    ? One(Tr.T("You said that last time."), Tr.T("Heard that before. From you."), Tr.T("...Sure you will."), Tr.T("I'll believe it when I see it."))
+                    : One(Tr.T("Thank you. Really. I won't forget it."), Tr.T("That's more than anyone else said today."), Tr.T("I'll hold you to that."), Tr.T("You mean it? ...Okay. Okay.")));
             case "nothing":
-                return Line(NothingLabel, One("Nothing? ...Alright. Thanks for not pretending.", "I can see the shelves. Fair enough.", "Okay. At least you said it straight.", "Right. I'll try down the corridor.", "Not your fault. Nobody's got anything this week."));
+                return Line(NothingLabel, One(Tr.T("Nothing? ...Alright. Thanks for not pretending."), Tr.T("I can see the shelves. Fair enough."), Tr.T("Okay. At least you said it straight."), Tr.T("Right. I'll try down the corridor."), Tr.T("Not your fault. Nobody's got anything this week.")));
             case "cant":
-                return Line(CantLabel, One("Can't, or won't? ...Never mind.", "Okay. I won't beg.", "Alright. Maybe another day.", "I heard you. I'll go."));
+                return Line(CantLabel, One(Tr.T("Can't, or won't? ...Never mind."), Tr.T("Okay. I won't beg."), Tr.T("Alright. Maybe another day."), Tr.T("I heard you. I'll go.")));
             case "cold":
                 return Line(ColdLabel, id == "woundedMan"
-                    ? One("Fair. Straight answers are rare down here.", "Huh. At least you didn't waste my time.", "Right. Nobody's problem. That's how people die down here.", "No promises, no lies. My crew can live with that.")
-                    : One("...Right. Of course it isn't.", "It never is, for people like you.", "I'll remember that. So will everyone I know.", "Fine. Fine. I'll figure it out myself."));
+                    ? One(Tr.T("Fair. Straight answers are rare down here."), Tr.T("Huh. At least you didn't waste my time."), Tr.T("Right. Nobody's problem. That's how people die down here."), Tr.T("No promises, no lies. My crew can live with that."))
+                    : One(Tr.T("...Right. Of course it isn't."), Tr.T("It never is, for people like you."), Tr.T("I'll remember that. So will everyone I know."), Tr.T("Fine. Fine. I'll figure it out myself.")));
             case "clinic":
-                return Line(ClinicLabel, One("You'd do that? For someone you don't know? I... thank you.", "The queue fee? That's... that's tonight, then. Not three weeks.", "I'll go straight there. Straight there.", "Nobody's ever paid for anything of ours. Thank you."));
+                return Line(ClinicLabel, One(Tr.T("You'd do that? For someone you don't know? I... thank you."), Tr.T("The queue fee? That's... that's tonight, then. Not three weeks."), Tr.T("I'll go straight there. Straight there."), Tr.T("Nobody's ever paid for anything of ours. Thank you.")));
             case "bed":
-                return Line(BedLabel, One("A bed. Yeah. Maybe. I'll... I'll think about it.", "Detox. Right. Sure. ...Thanks, I guess.", "You're paying? For me? ...I'll try. I'll try.", "That's not what I asked for. But okay."));
+                return Line(BedLabel, One(Tr.T("A bed. Yeah. Maybe. I'll... I'll think about it."), Tr.T("Detox. Right. Sure. ...Thanks, I guess."), Tr.T("You're paying? For me? ...I'll try. I'll try."), Tr.T("That's not what I asked for. But okay.")));
             case "kind":
-                return Line(KindLabel(id), One("At cost? ...Thank you. I mean it.", "You're not having me on? Thanks.", "That's decent of you. Really.", "At cost. Huh. I'll tell the others."));
+                return Line(KindLabel(id), One(Tr.T("At cost? ...Thank you. I mean it."), Tr.T("You're not having me on? Thanks."), Tr.T("That's decent of you. Really."), Tr.T("At cost. Huh. I'll tell the others.")));
             case "talk":
-                return Line("Sit down a minute. Tell me what actually happened.", One("...", "...Fine. One minute.", "Why do you even care?", "...Okay. Okay. From the start."));
+                return Line(Tr.T("Sit down a minute. Tell me what actually happened."), One("...", Tr.T("...Fine. One minute."), Tr.T("Why do you even care?"), Tr.T("...Okay. Okay. From the start.")));
             case "sec":
-                return Line("I'm calling Security. They can take you to a clinic.", One("You what? No. No, no. Forget I was here.", "You'd hand me to them? Bleeding?", "Big mistake. My crew hears everything.", "Cuffs and a clinic. Thanks for nothing."));
+                return Line(Tr.T("I'm calling Security. They can take you to a clinic."), One(Tr.T("You what? No. No, no. Forget I was here."), Tr.T("You'd hand me to them? Bleeding?"), Tr.T("Big mistake. My crew hears everything."), Tr.T("Cuffs and a clinic. Thanks for nothing.")));
             default:
-                return Line("Go on.", "...");
+                return Line(Tr.T("Go on."), "...");
         }
     }
 
@@ -355,7 +355,7 @@ public static class PleaTalk
 
     private static string KindLabel(string id)
     {
-        return (id == "sickLowers" ? "Medicine" : id == "thirstySpacer" ? "Water" : "Food") + " at cost for you. (-" + KindPercent + "%)";
+        return (id == "sickLowers" ? Tr.T("Medicine") : id == "thirstySpacer" ? "Water" : Tr.T("Food")) + Tr.T(" at cost for you. (-") + KindPercent + "%)";
     }
 
     // What they came for is 40% off for this visit: the game's own price
@@ -372,8 +372,8 @@ public static class PleaTalk
                 f.identifier = "mc_kind_price";
                 f.category = "mc_kind_price";
                 f.valueStage = ItemFeature.ValueStage.Final;
-                f.SetPublicDisplay("Kind price (-" + KindPercent + "%)");
-                f.SetActualDisplay("Kind price (-" + KindPercent + "%)");
+                f.SetPublicDisplay(Tr.T("Kind price (-") + KindPercent + "%)");
+                f.SetActualDisplay(Tr.T("Kind price (-") + KindPercent + "%)");
                 f.isFeatureMatch = true;
                 f.SetPreExposedValueMod(-KindPercent);
                 item.AddItemFeature(f);
@@ -398,11 +398,11 @@ public static class PleaTalk
             case "lover": story = One("Six years. Then one morning they're gone, moved in with someone from the upper decks.", "They said they needed space. On this station. Space.", "I found the messages. Months of them."); break;
             case "desperateAddict": story = One("I worked the refinery until my hands shook too much. Then the shaking was all I had.", "Started with painkillers after the accident. Then the pain was the drugs.", "Lost my kid's custody last month. Made it worse. Made everything worse."); break;
             case "familyMother": story = One("Their father works the ice haulers. Six months gone, and the money stopped coming.", "My ration card got flagged. Clerical error, they said. Three weeks to fix."); break;
-            default: story = One("Lost my work last month. Since then it's one thing after another.", "Got robbed on the stairs. Everything. Even my shoes.", "My contract ended and nobody's hiring my kind."); break;
+            default: story = One(Tr.T("Lost my work last month. Since then it's one thing after another."), Tr.T("Got robbed on the stairs. Everything. Even my shoes."), Tr.T("My contract ended and nobody's hiring my kind.")); break;
         }
 
         // Someone close who'll hear how this goes, in their own words.
-        string tail = "Not many people down here would notice if I went.";
+        string tail = Tr.T("Not many people down here would notice if I went.");
         if (p != null && p.Links != null)
         {
             foreach (Link l in p.Links)
@@ -411,7 +411,7 @@ public static class PleaTalk
                 if ((l.Kind == "family" || l.Kind == "partner" || l.Kind == "friend") && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive)
                 {
                     string rel = Kin.RoleName(l, q) ?? (l.Kind == "family" ? "relative" : l.Kind);
-                    tail = One("My " + rel + " " + q.Name + " will hear how this goes.", q.Name + "'s my " + rel + ". We look out for each other.", "My " + rel + ", " + q.Name + ", told me to try your shop.");
+                    tail = One(Tr.T("My ") + rel + " " + q.Name + Tr.T(" will hear how this goes."), q.Name + Tr.T("'s my ") + rel + Tr.T(". We look out for each other."), Tr.T("My ") + rel + ", " + q.Name + Tr.T(", told me to try your shop."));
                     break;
                 }
             }
@@ -446,7 +446,7 @@ public static class PleaTalk
         aid.Extra += Math.Max(0, (int)(1.5 * (100 - cost)));
         aid.Medical++;
         aid.Items++;
-        Notice.Log("You paid " + cost + "₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks.", Notice.Good);
+        Notice.Log(Tr.T("You paid ") + cost + Tr.T("₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks."), Notice.Good);
     }
 
     private static void PayBed(string id, int cost)
@@ -459,7 +459,7 @@ public static class PleaTalk
 
         store.ModCash(-cost, true);
         Set(id, Rng.Next(100) < 45 ? "bed_taken" : "bed_skipped");
-        Notice.Log("You paid " + cost + "₵ for a clinic bed for the Desperate Addict. Whether they show up is up to them.", Notice.Neutral);
+        Notice.Log(Tr.T("You paid ") + cost + Tr.T("₵ for a clinic bed for the Desperate Addict. Whether they show up is up to them."), Notice.Neutral);
     }
 
     private static void TalkDown(string id)
@@ -478,7 +478,7 @@ public static class PleaTalk
             People.Hate(p, "you called Security on them");
         }
 
-        Notice.Post("You called Security on the wounded man.", "Security picked him up outside and took him to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1.", Notice.Bad);
+        Notice.Post(Tr.T("You called Security on the wounded man."), Tr.T("Security picked him up outside and took him to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1."), Notice.Bad);
     }
 
     // ----- next morning --------------------------------------------------
@@ -530,35 +530,35 @@ public static class PleaTalk
             return false;
         }
 
-        string who = aid != null && !string.IsNullOrEmpty(aid.Name) ? aid.Name : "Someone";
+        string who = aid != null && !string.IsNullOrEmpty(aid.Name) ? aid.Name : Tr.T("Someone");
         if (p != null)
         {
             p.ConDay = People.Today();
         }
 
-        string cost = aid != null && aid.Given > 0 ? " Whatever you gave is gone." : aid != null && aid.Paid > 0 ? " At least {they} paid for it." : "";
+        string cost = aid != null && aid.Given > 0 ? Tr.T(" Whatever you gave is gone.") : aid != null && aid.Paid > 0 ? Tr.T(" At least {they} paid for it.") : "";
         string line;
         switch (kind)
         {
             case "food":
-                line = One(who + " wasn't going hungry. By noon your food was on a stall two decks down: " + who + " sold it to them.",
-                    "The \"starving\" " + who + " ate well last night, at a noodle bar, on what your food fetched at resale.");
+                line = One(who + Tr.T(" wasn't going hungry. By noon your food was on a stall two decks down: ") + who + Tr.T(" sold it to them."),
+                    Tr.T("The \"starving\" ") + who + Tr.T(" ate well last night, at a noodle bar, on what your food fetched at resale."));
                 break;
             case "water":
-                line = One(who + " sold your water on the next deck at twice the price.", "Turns out " + who + " has a tap at home. Your water went to a reseller.");
+                line = One(who + Tr.T(" sold your water on the next deck at twice the price."), Tr.T("Turns out ") + who + Tr.T(" has a tap at home. Your water went to a reseller."));
                 break;
             case "medicine":
-                line = One(who + " wasn't sick. {They} sold your medicine to a back-room pharmacist the same afternoon.", who + "'s fever was gone the moment {they} left your shop. Your medicine was resold within the hour.");
+                line = One(who + Tr.T(" wasn't sick. {They} sold your medicine to a back-room pharmacist the same afternoon."), who + Tr.T("'s fever was gone the moment {they} left your shop. Your medicine was resold within the hour."));
                 break;
             case "addict":
-                line = One(who + " never went near a detox bed. {They} traded what you gave for a fix.", "The clinic has never heard of " + who + ". What you gave went straight to {their} dealer.");
+                line = One(who + Tr.T(" never went near a detox bed. {They} traded what you gave for a fix."), Tr.T("The clinic has never heard of ") + who + Tr.T(". What you gave went straight to {their} dealer."));
                 break;
             default:
-                line = One("There is no sick girl. " + who + " runs the same story at every counter on the deck.", "The clinic has no child under " + who + "'s name. The story was an act.");
+                line = One(Tr.T("There is no sick girl. ") + who + Tr.T(" runs the same story at every counter on the deck."), Tr.T("The clinic has no child under ") + who + Tr.T("'s name. The story was an act."));
                 break;
         }
 
-        Notice.Log(Pron.Fill(who, line + " It was a con: helping earned you nothing." + cost), Notice.Bad);
+        Notice.Log(Pron.Fill(who, line + Tr.T(" It was a con: helping earned you nothing.") + cost), Notice.Bad);
         return true;
     }
 
@@ -613,10 +613,10 @@ public static class PleaTalk
 
                     Remember(p, "short", null);
                     Notice.Log(Pron.Fill(who, One(
-                        who + ": you promised to see what you could do, and what you handed over was barely a gesture. Lower Levels reputation -1.",
-                        who + " expected more after \"I'll see what I can do\". What you gave won't last {them} the day. Lower Levels reputation -1.",
-                        "\"I'll see what I can do\" turned out to mean almost nothing for " + who + ". {They} noticed. Lower Levels reputation -1.",
-                        who + " is telling people your promises come cheap: what you gave was a fraction of what {they} needed. Lower Levels reputation -1.")), Notice.Bad);
+                        who + Tr.T(": you promised to see what you could do, and what you handed over was barely a gesture. Lower Levels reputation -1."),
+                        who + Tr.T(" expected more after \"I'll see what I can do\". What you gave won't last {them} the day. Lower Levels reputation -1."),
+                        Tr.T("\"I'll see what I can do\" turned out to mean almost nothing for ") + who + Tr.T(". {They} noticed. Lower Levels reputation -1."),
+                        who + Tr.T(" is telling people your promises come cheap: what you gave was a fraction of what {they} needed. Lower Levels reputation -1."))), Notice.Bad);
                     return false;
                 }
 
@@ -646,12 +646,12 @@ public static class PleaTalk
                         }
                     }
 
-                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + " heard about it too." : "";
+                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + Tr.T(" heard about it too.") : "";
                     Notice.Log(Pron.Fill(who, One(
-                        who + ": you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no.",
-                        "You promised " + who + " you'd see what you could do. You did nothing, and {they} waited for it.",
-                        who + " told the stairwell you promised help and never delivered. {They} won't ask twice.",
-                        "\"I'll see what I can do\", you told " + who + ". Nothing came of it, and the corridor knows.")) + " Lower Levels reputation " + hit + "." + ties, Notice.Bad);
+                        who + Tr.T(": you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no."),
+                        Tr.T("You promised ") + who + Tr.T(" you'd see what you could do. You did nothing, and {they} waited for it."),
+                        who + Tr.T(" told the stairwell you promised help and never delivered. {They} won't ask twice."),
+                        Tr.T("\"I'll see what I can do\", you told ") + who + Tr.T(". Nothing came of it, and the corridor knows."))) + Tr.T(" Lower Levels reputation ") + hit + "." + ties, Notice.Bad);
                     return false;
                 }
 
@@ -672,10 +672,10 @@ public static class PleaTalk
 
                     Remember(p, "honest", null);
                     Notice.Log(Pron.Fill(who, One(
-                        who + " knows you had nothing {they} needed. You said so, and nobody holds it against you.",
-                        "You told " + who + " straight you had nothing for {them}. {They} went elsewhere without a grudge.",
-                        who + " left with nothing, but not with a grudge: your shelves really were bare of what {they} needed.",
-                        "Nobody blames a shop for empty shelves. " + who + " says you were honest with {them}.")) + (trait == "sharp" || trait == "loyal" ? " " + who + " trusts you a little more for it." : ""), Notice.Neutral);
+                        who + Tr.T(" knows you had nothing {they} needed. You said so, and nobody holds it against you."),
+                        Tr.T("You told ") + who + Tr.T(" straight you had nothing for {them}. {They} went elsewhere without a grudge."),
+                        who + Tr.T(" left with nothing, but not with a grudge: your shelves really were bare of what {they} needed."),
+                        Tr.T("Nobody blames a shop for empty shelves. ") + who + Tr.T(" says you were honest with {them}."))) + (trait == "sharp" || trait == "loyal" ? " " + who + Tr.T(" trusts you a little more for it.") : ""), Notice.Neutral);
                     return false;
                 }
 
@@ -685,27 +685,27 @@ public static class PleaTalk
                 }
 
                 Notice.Log(Pron.Fill(who, One(
-                    "You told " + who + " you couldn't help. It stings, but a plain no is better than a promise you won't keep.",
-                    who + " took your honest \"I can't help you today\" without a scene. {They} won't count on you, but won't curse you either.",
-                    "You said no to " + who + ", plainly. {They} went to try somewhere else.",
-                    who + " heard a straight no from you and moved on. Nobody's calling it kindness, nobody's calling it a betrayal.")) + (trait == "sharp" ? " " + who + " saw what was on your shelves, though." : ""), Notice.Neutral);
+                    Tr.T("You told ") + who + Tr.T(" you couldn't help. It stings, but a plain no is better than a promise you won't keep."),
+                    who + Tr.T(" took your honest \"I can't help you today\" without a scene. {They} won't count on you, but won't curse you either."),
+                    Tr.T("You said no to ") + who + Tr.T(", plainly. {They} went to try somewhere else."),
+                    who + Tr.T(" heard a straight no from you and moved on. Nobody's calling it kindness, nobody's calling it a betrayal."))) + (trait == "sharp" ? " " + who + Tr.T(" saw what was on your shelves, though.") : ""), Notice.Neutral);
                 return false;
 
             case "cold":
                 if (aided)
                 {
                     Notice.Log(Pron.Fill(who, One(
-                        who + " got what {they} needed from you, but after \"not my problem\" nobody is calling it kindness.",
-                        "You told " + who + " it wasn't your problem, then sold {them} what {they} needed anyway. The corridor gives you half the credit.",
-                        who + " won't forget the \"not my problem\", even if what you handed over helped.",
-                        "Help that comes after \"not my problem\" lands colder. " + who + " took it and said nothing.")), Notice.Neutral);
+                        who + Tr.T(" got what {they} needed from you, but after \"not my problem\" nobody is calling it kindness."),
+                        Tr.T("You told ") + who + Tr.T(" it wasn't your problem, then sold {them} what {they} needed anyway. The corridor gives you half the credit."),
+                        who + Tr.T(" won't forget the \"not my problem\", even if what you handed over helped."),
+                        Tr.T("Help that comes after \"not my problem\" lands colder. ") + who + Tr.T(" took it and said nothing."))), Notice.Neutral);
                     return false;
                 }
 
                 // The upside of a hard no: word gets around that this shop
                 // doesn't do charity, and fewer people come asking for a week.
                 Aftermath.State.ColdUntil = Math.Max(Aftermath.State.ColdUntil, People.Today() + 7);
-                const string fewer = " Fewer people will come to you asking for help this week.";
+                string fewer = Tr.T(" Fewer people will come to you asking for help this week.");
                 string fac = aid != null && !string.IsNullOrEmpty(aid.Faction) ? aid.Faction : Lower;
                 if (fac == Market)
                 {
@@ -713,10 +713,10 @@ public static class PleaTalk
                     Rep.Mod(Market, 1, false);
                     Remember(p, "honest", null);
                     Notice.Log(Pron.Fill(who, One(
-                        who + "'s crew heard you told {them} flat out it wasn't your problem. Down there, a hard no beats a soft maybe: black market reputation +1.",
-                        "\"Not my problem\" is a language the black market speaks. " + who + "'s people respect it: reputation +1.",
-                        who + " didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1.",
-                        "No lies, no maybes. " + who + "'s people noted it: black market reputation +1.")) + fewer, Notice.Neutral);
+                        who + Tr.T("'s crew heard you told {them} flat out it wasn't your problem. Down there, a hard no beats a soft maybe: black market reputation +1."),
+                        Tr.T("\"Not my problem\" is a language the black market speaks. ") + who + Tr.T("'s people respect it: reputation +1."),
+                        who + Tr.T(" didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1."),
+                        Tr.T("No lies, no maybes. ") + who + Tr.T("'s people noted it: black market reputation +1."))) + fewer, Notice.Neutral);
                     return false;
                 }
 
@@ -741,12 +741,12 @@ public static class PleaTalk
                         }
                     }
 
-                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + " heard what you said." : "";
+                    string ties = heard.Count > 0 ? " " + News.JoinNames(heard) + Tr.T(" heard what you said.") : "";
                     Notice.Log(Pron.Fill(who, One(
-                        who + " is repeating your \"not my problem\" to anyone who'll listen.",
-                        "\"Not my problem.\" " + who + " made sure the whole deck knows you said it.",
-                        who + " came to you in need and got \"not my problem\". People who've been there remember that.",
-                        "Word of how you sent " + who + " off is going round.")) + " " + People.RepName(fac) + " reputation " + hit + "." + ties + fewer, Notice.Bad);
+                        who + Tr.T(" is repeating your \"not my problem\" to anyone who'll listen."),
+                        Tr.T("\"Not my problem.\" ") + who + Tr.T(" made sure the whole deck knows you said it."),
+                        who + Tr.T(" came to you in need and got \"not my problem\". People who've been there remember that."),
+                        Tr.T("Word of how you sent ") + who + Tr.T(" off is going round."))) + " " + People.RepName(fac) + Tr.T(" reputation ") + hit + "." + ties + fewer, Notice.Bad);
                     return false;
                 }
 
@@ -770,10 +770,10 @@ public static class PleaTalk
                 }
 
                 Notice.Log(Pron.Fill(who, One(
-                    "You offered " + who + " what {they} needed at cost. {They} couldn't stretch even to that.",
-                    who + " couldn't afford your at-cost price, but {they} know{s} you tried.",
-                    "Even at cost it was too much for " + who + ". The offer was noticed.",
-                    who + " left without buying, but said you were the only one who offered a fair price.")), Notice.Neutral);
+                    Tr.T("You offered ") + who + Tr.T(" what {they} needed at cost. {They} couldn't stretch even to that."),
+                    who + Tr.T(" couldn't afford your at-cost price, but {they} know{s} you tried."),
+                    Tr.T("Even at cost it was too much for ") + who + Tr.T(". The offer was noticed."),
+                    who + Tr.T(" left without buying, but said you were the only one who offered a fair price."))), Notice.Neutral);
                 return false;
 
             case "calmed":
@@ -781,10 +781,10 @@ public static class PleaTalk
                 {
                     Rep.Mod(Lower, 2, false);
                     Notice.Log(Pron.Fill(who, One(
-                        who + " left your store calmer than {they} came in. {They} {are} staying with a friend for a while. Lower Levels reputation +2.",
-                        "Your talk with " + who + " stuck. {They} went home and slept for the first time in days. Lower Levels reputation +2.",
-                        who + " says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2.",
-                        "Sitting " + who + " down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2.")), Notice.Good);
+                        who + Tr.T(" left your store calmer than {they} came in. {They} {are} staying with a friend for a while. Lower Levels reputation +2."),
+                        Tr.T("Your talk with ") + who + Tr.T(" stuck. {They} went home and slept for the first time in days. Lower Levels reputation +2."),
+                        who + Tr.T(" says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2."),
+                        Tr.T("Sitting ") + who + Tr.T(" down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2."))), Notice.Good);
                     return true;
                 }
 
@@ -792,14 +792,14 @@ public static class PleaTalk
 
             case "riled":
                 Notice.Log(Pron.Fill(who, One(
-                    "Talking to " + who + " only wound {them} up. {They} left angrier than {they} came in.",
-                    "Your talk with " + who + " went badly: every question made it worse.",
-                    who + " didn't want to talk. {They} stormed out mid-sentence.",
-                    "You tried to talk " + who + " down. {They} heard a lecture instead.")), Notice.Bad);
+                    Tr.T("Talking to ") + who + Tr.T(" only wound {them} up. {They} left angrier than {they} came in."),
+                    Tr.T("Your talk with ") + who + Tr.T(" went badly: every question made it worse."),
+                    who + Tr.T(" didn't want to talk. {They} stormed out mid-sentence."),
+                    Tr.T("You tried to talk ") + who + Tr.T(" down. {They} heard a lecture instead."))), Notice.Bad);
                 if (!aided && Rng.Next(100) < 50)
                 {
                     Rep.Mod(StoreClient.FACTION_SECURITY, -1, false);
-                    News.Add("Shouting match turns into brawl on Deck 4", "Security broke up a fight between a Lower Levels resident and their former partner's new companion. Both were taken to the clinic.", 2);
+                    News.Add(Tr.T("Shouting match turns into brawl on Deck 4"), Tr.T("Security broke up a fight between a Lower Levels resident and their former partner's new companion. Both were taken to the clinic."), 2);
                 }
 
                 return !aided;
@@ -813,12 +813,12 @@ public static class PleaTalk
                 }
 
                 Remember(p, "kept", null);
-                News.Add("Addict checks into clinic", "A Lower Levels addict walked into a clinic this week with a bed already paid for. Staff say a corridor shopkeeper covered it.", 3);
+                News.Add(Tr.T("Addict checks into clinic"), Tr.T("A Lower Levels addict walked into a clinic this week with a bed already paid for. Staff say a corridor shopkeeper covered it."), 3);
                 Notice.Log(Pron.Fill(who, One(
-                    who + " actually used the clinic bed you paid for. Lower Levels reputation +3.",
-                    "The clinic bed you paid for wasn't wasted: " + who + " checked in. Lower Levels reputation +3.",
-                    who + " is three days into detox in the bed you paid for. Lower Levels reputation +3.",
-                    "Against the odds, " + who + " showed up at the clinic. {They} told the staff who paid. Lower Levels reputation +3.")), Notice.Good);
+                    who + Tr.T(" actually used the clinic bed you paid for. Lower Levels reputation +3."),
+                    Tr.T("The clinic bed you paid for wasn't wasted: ") + who + Tr.T(" checked in. Lower Levels reputation +3."),
+                    who + Tr.T(" is three days into detox in the bed you paid for. Lower Levels reputation +3."),
+                    Tr.T("Against the odds, ") + who + Tr.T(" showed up at the clinic. {They} told the staff who paid. Lower Levels reputation +3."))), Notice.Good);
                 return true;
 
             case "bed_skipped":
@@ -830,10 +830,10 @@ public static class PleaTalk
                     }
 
                     Notice.Log(Pron.Fill(who, One(
-                        who + " never showed up at the clinic. Your money paid for an empty bed.",
-                        "The clinic bed you paid for stayed empty. " + who + " went the other way.",
-                        who + " skipped the detox bed. {They} {were} seen on the corridor that night, using.",
-                        "No sign of " + who + " at the clinic.")) + (back > 0 ? " The clinic refunded " + back + "₵." : ""), Notice.Bad);
+                        who + Tr.T(" never showed up at the clinic. Your money paid for an empty bed."),
+                        Tr.T("The clinic bed you paid for stayed empty. ") + who + Tr.T(" went the other way."),
+                        who + Tr.T(" skipped the detox bed. {They} {were} seen on the corridor that night, using."),
+                        Tr.T("No sign of ") + who + Tr.T(" at the clinic."))) + (back > 0 ? Tr.T(" The clinic refunded ") + back + "₵." : ""), Notice.Bad);
                     return !aided;
                 }
 
@@ -848,10 +848,10 @@ public static class PleaTalk
                 }
 
                 Notice.Log(Pron.Fill(who, One(
-                    who + " spent the night in a Security clinic ward, cuffed to the bed.",
-                    who + " lived. Security has him, and his crew has your name.",
-                    "Security patched " + who + " up and booked him. He'll be out before long.",
-                    who + " is alive, in holding, and telling everyone who called it in.")), Notice.Neutral);
+                    who + Tr.T(" spent the night in a Security clinic ward, cuffed to the bed."),
+                    who + Tr.T(" lived. Security has him, and his crew has your name."),
+                    Tr.T("Security patched ") + who + Tr.T(" up and booked him. He'll be out before long."),
+                    who + Tr.T(" is alive, in holding, and telling everyone who called it in."))), Notice.Neutral);
                 return true;
         }
 
@@ -872,11 +872,11 @@ public static class PleaTalk
                 if (helped)
                 {
                     gainPct = 50;
-                    tail = One(" After \"not my problem\", the credit was halved.", " People still remember you said it wasn't your problem (half credit).", " Kind help, cold words: half the goodwill.", " \"Not my problem\" took the shine off it (half credit).");
+                    tail = One(Tr.T(" After \"not my problem\", the credit was halved."), Tr.T(" People still remember you said it wasn't your problem (half credit)."), Tr.T(" Kind help, cold words: half the goodwill."), Tr.T(" \"Not my problem\" took the shine off it (half credit)."));
                 }
                 else
                 {
-                    tail = One(" You'd told {them} it was not your problem, and that got around too.", " Telling {them} \"not my problem\" made it worse.", " What you said to {them}, \"not my problem\", is being repeated.", " \"Not my problem,\" you told {them}. People heard.");
+                    tail = One(Tr.T(" You'd told {them} it was not your problem, and that got around too."), Tr.T(" Telling {them} \"not my problem\" made it worse."), Tr.T(" What you said to {them}, \"not my problem\", is being repeated."), Tr.T(" \"Not my problem,\" you told {them}. People heard."));
                 }
 
                 break;
@@ -884,7 +884,7 @@ public static class PleaTalk
             case "promise":
                 if (!helped)
                 {
-                    tail = One(" And you had promised to see what you could do.", " Your promise made it worse.", " {They} had counted on your word.", " {They} waited on your promise instead of looking elsewhere.");
+                    tail = One(Tr.T(" And you had promised to see what you could do."), Tr.T(" Your promise made it worse."), Tr.T(" {They} had counted on your word."), Tr.T(" {They} waited on your promise instead of looking elsewhere."));
                 }
 
                 break;
@@ -892,17 +892,17 @@ public static class PleaTalk
             case "honest":
                 if (helped)
                 {
-                    tail = One(" You'd said you couldn't help, then did anyway (+1).", " Nobody expected it after your no, which made it count (+1).", " A no that turned into help: people noticed (+1).", " You under-promised and delivered (+1).");
+                    tail = One(Tr.T(" You'd said you couldn't help, then did anyway (+1)."), Tr.T(" Nobody expected it after your no, which made it count (+1)."), Tr.T(" A no that turned into help: people noticed (+1)."), Tr.T(" You under-promised and delivered (+1)."));
                 }
                 else if (aid.Matching == 0)
                 {
                     lossPct = 0;
-                    tail = One(" You had nothing {they} needed, and said so: nobody blames you.", " Your shelves were bare and you said it straight: no blame.", " Everyone knows you had nothing to give: it isn't held against you.", " You were honest about having nothing: your name stays out of it.");
+                    tail = One(Tr.T(" You had nothing {they} needed, and said so: nobody blames you."), Tr.T(" Your shelves were bare and you said it straight: no blame."), Tr.T(" Everyone knows you had nothing to give: it isn't held against you."), Tr.T(" You were honest about having nothing: your name stays out of it."));
                 }
                 else
                 {
                     lossPct = 50;
-                    tail = One(" You said no plainly, so it stings less (half).", " An honest no softened it (half).", " At least you didn't string {them} along (half).", " Your plain \"I can't help\" took some of the edge off (half).");
+                    tail = One(Tr.T(" You said no plainly, so it stings less (half)."), Tr.T(" An honest no softened it (half)."), Tr.T(" At least you didn't string {them} along (half)."), Tr.T(" Your plain \"I can't help\" took some of the edge off (half)."));
                 }
 
                 break;
@@ -910,7 +910,7 @@ public static class PleaTalk
             case "clinic":
                 if (helped)
                 {
-                    tail = One(" Paying the clinic queue kept it above board: Security +1.", " The clinic has your name on the receipt: Security +1.", " Through the clinic, on the record: Security +1.", " The queue fee went through proper channels: Security +1.");
+                    tail = One(Tr.T(" Paying the clinic queue kept it above board: Security +1."), Tr.T(" The clinic has your name on the receipt: Security +1."), Tr.T(" Through the clinic, on the record: Security +1."), Tr.T(" The queue fee went through proper channels: Security +1."));
                 }
 
                 break;
@@ -918,12 +918,12 @@ public static class PleaTalk
             case "kind":
                 if (helped)
                 {
-                    tail = One(" Selling at cost got noticed (+1).", " Your at-cost price is being talked about (+1).", " \"At cost\", {they} keep saying (+1).", " People heard you sold at cost (+1).");
+                    tail = One(Tr.T(" Selling at cost got noticed (+1)."), Tr.T(" Your at-cost price is being talked about (+1)."), Tr.T(" \"At cost\", {they} keep saying (+1)."), Tr.T(" People heard you sold at cost (+1)."));
                 }
                 else
                 {
                     lossPct = 50;
-                    tail = One(" You had offered it at cost (half).", " Your at-cost offer softened it (half).", " At least you offered a fair price (half).", " {They} remember you offered it at cost (half).");
+                    tail = One(Tr.T(" You had offered it at cost (half)."), Tr.T(" Your at-cost offer softened it (half)."), Tr.T(" At least you offered a fair price (half)."), Tr.T(" {They} remember you offered it at cost (half)."));
                 }
 
                 break;

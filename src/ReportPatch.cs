@@ -86,7 +86,7 @@ public static class Report
         {
             Person p = People.Of(c);
             string who = p != null ? p.Name : c.displayName;
-            Notice.Log(who + " told Security what you sold " + (p != null ? Pron.Fill(p, "{them}") : "them") + ". It's on your file now.", Notice.Bad);
+            Notice.Log(who + (p != null ? Pron.Fill(p, Tr.T(" told Security what you sold {them}. It's on your file now.")) : Tr.T(" told Security what you sold them. It's on your file now.")), Notice.Bad);
         }
 
         return told;

@@ -27,9 +27,9 @@ public static class Gunpoint
 {
     private static readonly System.Random Rng = ModRandom.New();
 
-    public const string RobLabel = "Hand it over.";
-    public const string DealLabel = "Better prices. Now.";
-    public const string OutLabel = "Get out.";
+    public static string RobLabel { get { return Tr.T("Hand it over."); } }
+    public static string DealLabel { get { return Tr.T("Better prices. Now."); } }
+    public static string OutLabel { get { return Tr.T("Get out."); } }
 
     public sealed class Standoff
     {
@@ -102,10 +102,10 @@ public static class Gunpoint
 
     public static string WhyNot(StoreClient c, Person p)
     {
-        if (c == null) return "no client";
+        if (c == null) return Tr.T("no client");
         if (p == null) return "not a tracked person";
         if (p.Fate != People.Alive) return "fate " + p.Fate;
-        if (c.isSecurity || c.isSentenceOfficer) return "Security";
+        if (c.isSecurity || c.isSentenceOfficer) return Tr.T("Security");
         if (c.unholsterDialogue != null || c.holsterResumesDialogue) return "story character with its own reaction";
         if (p.Unique) return "one-of-a-kind character";
         return "intent " + c.clientIntent;
@@ -200,19 +200,19 @@ public static class Gunpoint
         // An obvious aug doesn't bother pretending.
         if (c.isAug && c.augTier == 4)
         {
-            return One("Your weapon is noted. State the purpose of this interaction.", "Hostility detected. This body would prefer to remain intact.", "Lower the weapon. This transaction was proceeding within acceptable parameters.", "That is a Security-issue shotgun. Recalculating. What do you require?", "Fear response... simulated. What do you want, shopkeeper?");
+            return One(Tr.T("Your weapon is noted. State the purpose of this interaction."), Tr.T("Hostility detected. This body would prefer to remain intact."), Tr.T("Lower the weapon. This transaction was proceeding within acceptable parameters."), Tr.T("That is a Security-issue shotgun. Recalculating. What do you require?"), Tr.T("Fear response... simulated. What do you want, shopkeeper?"));
         }
 
         switch (Tone(c, p))
         {
             case "hard":
-                return One("You're pointing that at the wrong person.", "Careful. That thing has a long memory, and so do I.", "Go on. Say what you want, shopkeeper.", "I've had worse pointed at me by better.", "Hm. So this is how you run a shop.", "Slowly. What is it you think you're doing?");
+                return One(Tr.T("You're pointing that at the wrong person."), Tr.T("Careful. That thing has a long memory, and so do I."), Tr.T("Go on. Say what you want, shopkeeper."), Tr.T("I've had worse pointed at me by better."), Tr.T("Hm. So this is how you run a shop."), Tr.T("Slowly. What is it you think you're doing?"));
             case "rebel":
-                return One("Of course. A shopkeeper with Security's gun. What do you want?", "You aim like a Security goon. Speak.", "Go on then, do their work for them.", "We've stared down worse than you in the lower vents.", "Brave, with a shotgun. What do you want?");
+                return One(Tr.T("Of course. A shopkeeper with Security's gun. What do you want?"), Tr.T("You aim like a Security goon. Speak."), Tr.T("Go on then, do their work for them."), Tr.T("We've stared down worse than you in the lower vents."), Tr.T("Brave, with a shotgun. What do you want?"));
             case "proud":
-                return One("Do you have ANY idea who you're aiming at?", "This is outrageous. Put that down this instant.", "I'll have your licence for this. What do you want?", "Is this how they do business down here? Unbelievable.", "My family will hear about this. Speak quickly.");
+                return One(Tr.T("Do you have ANY idea who you're aiming at?"), Tr.T("This is outrageous. Put that down this instant."), Tr.T("I'll have your licence for this. What do you want?"), Tr.T("Is this how they do business down here? Unbelievable."), Tr.T("My family will hear about this. Speak quickly."));
             default:
-                return One("Whoa, whoa! I'm not an Aug! Please!", "Please, I don't want trouble. What do you want?", "Don't shoot! I'll do whatever you say!", "Okay, okay, hands where you can see them. What is it?", "I've got kids! Please! What do you want from me?", "I didn't do anything! Tell me what you want!");
+                return One(Tr.T("Whoa, whoa! I'm not an Aug! Please!"), Tr.T("Please, I don't want trouble. What do you want?"), Tr.T("Don't shoot! I'll do whatever you say!"), Tr.T("Okay, okay, hands where you can see them. What is it?"), Tr.T("I've got kids! Please! What do you want from me?"), Tr.T("I didn't do anything! Tell me what you want!"));
         }
     }
 
@@ -258,7 +258,7 @@ public static class Gunpoint
             }
 
             s.LeaveLinePlayed = false;
-            return new Dialogue().SetText("CLIENT", One("Again?! That's it. I'm leaving.", "Not twice. I'm going, I'm going.", "You're out of your mind. I'm done here.", "Enough! Keep your shop!", "Fine. You win. I'm gone."));
+            return new Dialogue().SetText("CLIENT", One(Tr.T("Again?! That's it. I'm leaving."), Tr.T("Not twice. I'm going, I'm going."), Tr.T("You're out of your mind. I'm done here."), Tr.T("Enough! Keep your shop!"), Tr.T("Fine. You win. I'm gone.")));
         }
 
         s.Raised = true;
@@ -284,14 +284,15 @@ public static class Gunpoint
             return head;
         }
 
-        ask = ask.NextDialogue().SetText("CLIENT", One("What do you want?", "...What do you want from me?", "Say it, then.", "Well? What is it?", "Name it."));
+        ask = ask.NextDialogue().SetText("CLIENT", One(Tr.T("What do you want?"), Tr.T("...What do you want from me?"), Tr.T("Say it, then."), Tr.T("Well? What is it?"), Tr.T("Name it.")));
         int owed = DebtCollect.Owed(p);
         int room = max;
         if (owed > 0)
         {
             Action debtAct;
-            string said = DebtCollect.Threat(c, p, out debtAct);
-            AddOption(ask, "coin", new Branch(Line("Pay what you owe. (" + owed + "₵)", said), () => { s.Outcome = said.StartsWith("Go on", StringComparison.Ordinal) ? "defied" : "debt"; debtAct(); }));
+            bool refused;
+            string said = DebtCollect.Threat(c, p, out debtAct, out refused);
+            AddOption(ask, "coin", new Branch(Line(Tr.T("Pay what you owe. (") + owed + "₵)", said), () => { s.Outcome = refused ? "defied" : "debt"; debtAct(); }));
             room--;
         }
 
@@ -341,7 +342,7 @@ public static class Gunpoint
         }
     }
 
-    public const string TriggerLabel = "Pull the trigger.";
+    public static string TriggerLabel { get { return Tr.T("Pull the trigger."); } }
     public const string GoLabel = "Go.";
 
     // After you've robbed them or told them to get out, the gun is still on
@@ -363,10 +364,10 @@ public static class Gunpoint
         }
 
         Dialogue ask = last.NextDialogue().SetText("CLIENT", s.Outcome == "defied"
-            ? One("Well? Use it or put it away.", "Go on, then. Or are we done?", "I'm still standing here.")
+            ? One(Tr.T("Well? Use it or put it away."), Tr.T("Go on, then. Or are we done?"), Tr.T("I'm still standing here."))
             : s.Outcome == "fled"
-                ? One("I'm going. ...I'm going, right?", "Don't shoot. I'm walking out.", "Just let me get to the door.")
-                : One("...Can I go now?", "Are we done?", "So? Do I walk out of here?", "Well? Can I go?", "That's it, right? I can go?"));
+                ? One(Tr.T("I'm going. ...I'm going, right?"), Tr.T("Don't shoot. I'm walking out."), Tr.T("Just let me get to the door."))
+                : One(Tr.T("...Can I go now?"), Tr.T("Are we done?"), Tr.T("So? Do I walk out of here?"), Tr.T("Well? Can I go?"), Tr.T("That's it, right? I can go?")));
         GameItem go = DirectoryMaster.Item("cancel", false);
         if (go != null)
         {
@@ -412,11 +413,11 @@ public static class Gunpoint
         {
             case "robbed":
             case "goods":
-                return One("Happy now? I hope it chokes you.", "Everyone's going to hear about this.", "I'll be back. Not alone.", "Thief. Thief with a shop.", "You'll pay for that. One way or another.", "Keep it. Keep looking over your shoulder too.");
+                return One(Tr.T("Happy now? I hope it chokes you."), Tr.T("Everyone's going to hear about this."), Tr.T("I'll be back. Not alone."), Tr.T("Thief. Thief with a shop."), Tr.T("You'll pay for that. One way or another."), Tr.T("Keep it. Keep looking over your shoulder too."));
             case "defied":
-                return One("That's what I thought.", "Next time, pull the trigger or don't pick it up.", "I'll be seeing you.", "Remember this when your shop's quiet.", "Coward.", "Nice talk. We'll finish it somewhere else.");
+                return One(Tr.T("That's what I thought."), Tr.T("Next time, pull the trigger or don't pick it up."), Tr.T("I'll be seeing you."), Tr.T("Remember this when your shop's quiet."), "Coward.", Tr.T("Nice talk. We'll finish it somewhere else."));
             default:
-                return One("I'm going. Don't... don't follow me.", "Never again. Never coming back here.", "You're insane, you know that?", "I'm leaving. Just let me leave.", "My hands are still shaking. Thanks for that.", "...Goodbye.");
+                return One(Tr.T("I'm going. Don't... don't follow me."), Tr.T("Never again. Never coming back here."), Tr.T("You're insane, you know that?"), Tr.T("I'm leaving. Just let me leave."), Tr.T("My hands are still shaking. Thanks for that."), "...Goodbye.");
         }
     }
 
@@ -440,8 +441,8 @@ public static class Gunpoint
             // A seller hands over the goods; one who was also buying, the money too.
             int cash = c.IsClientBuying() ? CashOn(c, p) : 0;
             d = Line(RobLabel, cash > 0
-                ? One("All of it. The goods and " + cash + "₵. Just point that somewhere else.", "Here! The lot, and " + cash + "₵. That's everything.", "Take the goods. Take the " + cash + "₵. Happy?", "Fine. Everything on the counter and " + cash + "₵. I'll remember your face.")
-                : One("Take it. Take all of it. Just... point that somewhere else.", "Fine! It's yours. It was never worth dying for.", "Here. Here! The whole lot. Happy?", "You're robbing me in your own shop. Unbelievable. Take it.", "Okay. It's on the counter. It's yours. I'm not moving.", "Take the goods. I'll remember the face behind the gun."));
+                ? One(Tr.T("All of it. The goods and ") + cash + Tr.T("₵. Just point that somewhere else."), Tr.T("Here! The lot, and ") + cash + Tr.T("₵. That's everything."), Tr.T("Take the goods. Take the ") + cash + Tr.T("₵. Happy?"), Tr.T("Fine. Everything on the counter and ") + cash + Tr.T("₵. I'll remember your face."))
+                : One(Tr.T("Take it. Take all of it. Just... point that somewhere else."), Tr.T("Fine! It's yours. It was never worth dying for."), Tr.T("Here. Here! The whole lot. Happy?"), Tr.T("You're robbing me in your own shop. Unbelievable. Take it."), Tr.T("Okay. It's on the counter. It's yours. I'm not moving."), Tr.T("Take the goods. I'll remember the face behind the gun.")));
             act = () =>
             {
                 s.Outcome = "goods";
@@ -459,8 +460,8 @@ public static class Gunpoint
             int cash = CashOn(c, p);
             bool broke = p != null && p.Trait == "broke";
             d = Line(RobLabel, broke
-                ? One("This is all I have. " + cash + "₵. That's rent. Please.", cash + "₵. That's it. I swear, that's it.", "You're robbing ME? Here. " + cash + "₵. Feel big?", "Take it. " + cash + "₵. I'll go hungry, you happy?", "That's everything. " + cash + "₵ and a bus token.")
-                : One("Okay! Okay. " + cash + "₵. Take it.", "Here. " + cash + "₵. Don't shoot.", cash + "₵. That's what I've got on me. Please.", "Fine. " + cash + "₵. You'll regret this.", "Take it. " + cash + "₵. Just take it and put that down.", "There. " + cash + "₵. Is that what a life costs in here?"));
+                ? One(Tr.T("This is all I have. ") + cash + Tr.T("₵. That's rent. Please."), cash + Tr.T("₵. That's it. I swear, that's it."), Tr.T("You're robbing ME? Here. ") + cash + Tr.T("₵. Feel big?"), Tr.T("Take it. ") + cash + Tr.T("₵. I'll go hungry, you happy?"), Tr.T("That's everything. ") + cash + Tr.T("₵ and a bus token."))
+                : One(Tr.T("Okay! Okay. ") + cash + Tr.T("₵. Take it."), Tr.T("Here. ") + cash + Tr.T("₵. Don't shoot."), cash + Tr.T("₵. That's what I've got on me. Please."), Tr.T("Fine. ") + cash + Tr.T("₵. You'll regret this."), Tr.T("Take it. ") + cash + Tr.T("₵. Just take it and put that down."), Tr.T("There. ") + cash + Tr.T("₵. Is that what a life costs in here?")));
             act = () => { s.Outcome = "robbed"; TakeCash(c, cash); Consequences(c, p, "robbed", true, cash); };
         }
 
@@ -479,7 +480,7 @@ public static class Gunpoint
         }
         else
         {
-            d = Line(DealLabel, One("Fine. " + pct + "% your way. Just put it down.", "Okay, okay, better prices. You win.", "...Fine. Let's call it a discount.", "You'll get your price. Lower the gun.", "Alright! Alright. Whatever you say. Business as usual, yes?", "A gun to haggle with. Fine. " + pct + "%."));
+            d = Line(DealLabel, One(Tr.T("Fine. ") + pct + Tr.T("% your way. Just put it down."), Tr.T("Okay, okay, better prices. You win."), Tr.T("...Fine. Let's call it a discount."), Tr.T("You'll get your price. Lower the gun."), Tr.T("Alright! Alright. Whatever you say. Business as usual, yes?"), Tr.T("A gun to haggle with. Fine. ") + pct + "%."));
             act = () => { s.Outcome = "discount"; Squeeze(c, pct); Consequences(c, p, "discount", false); HintBar(true); };
         }
 
@@ -490,10 +491,10 @@ public static class Gunpoint
     {
         string tone = Tone(c, p);
         string line = tone == "hard"
-            ? One("Gladly. You'll see me again, though.", "I'm going. Remember this moment.", "Walk out with my back to you? Fine. Don't miss.", "Easy. I'm leaving. Next time I won't be alone.", "Sure. Enjoy that shotgun while you have it.")
+            ? One(Tr.T("Gladly. You'll see me again, though."), Tr.T("I'm going. Remember this moment."), Tr.T("Walk out with my back to you? Fine. Don't miss."), Tr.T("Easy. I'm leaving. Next time I won't be alone."), Tr.T("Sure. Enjoy that shotgun while you have it."))
             : tone == "proud"
-                ? One("I'm leaving. My lawyer won't.", "Gladly! What a disgusting little shop.", "You'll be hearing from the Upper Levels about this.", "Don't you dare follow me.", "Fine. I'll take my business somewhere civilised.")
-                : One("Going! I'm going! Don't shoot!", "Please, I'm leaving, I'm leaving!", "Okay! Okay, I'm out! Don't...", "I'm sorry, I'm sorry, whatever I did, I'm sorry!", "I won't come back, I swear!", "Running. See? I'm running.");
+                ? One(Tr.T("I'm leaving. My lawyer won't."), Tr.T("Gladly! What a disgusting little shop."), Tr.T("You'll be hearing from the Upper Levels about this."), Tr.T("Don't you dare follow me."), Tr.T("Fine. I'll take my business somewhere civilised."))
+                : One(Tr.T("Going! I'm going! Don't shoot!"), Tr.T("Please, I'm leaving, I'm leaving!"), Tr.T("Okay! Okay, I'm out! Don't..."), Tr.T("I'm sorry, I'm sorry, whatever I did, I'm sorry!"), Tr.T("I won't come back, I swear!"), Tr.T("Running. See? I'm running."));
         return new Branch(Line(OutLabel, line), () => { s.Outcome = "fled"; Consequences(c, p, "fled", false); });
     }
 
@@ -502,15 +503,15 @@ public static class Gunpoint
         string f = People.FactionOf(c);
         if (f == StoreClient.FACTION_SECURITY)
         {
-            return One("I'm Security, you idiot. Pull that trigger and see what happens.", "Robbing an officer? I'm writing this down. Every word.", "You just made my report very easy.", "Put it down. Now. Before this becomes your last mistake.", "Badge number's on my chest. Read it. Remember it.");
+            return One(Tr.T("I'm Security, you idiot. Pull that trigger and see what happens."), Tr.T("Robbing an officer? I'm writing this down. Every word."), Tr.T("You just made my report very easy."), Tr.T("Put it down. Now. Before this becomes your last mistake."), Tr.T("Badge number's on my chest. Read it. Remember it."));
         }
 
         if (f == StoreClient.FACTION_CRIME || Criminal(c))
         {
-            return One("No. And now you owe me.", "You don't rob people like me. You'll learn why.", "Pull it or put it down. I'm not paying.", "Funny. My friends will laugh too, when they visit.", "I've been robbed by professionals. You're not one.", "Nothing. You get nothing. Except a problem.");
+            return One(Tr.T("No. And now you owe me."), Tr.T("You don't rob people like me. You'll learn why."), Tr.T("Pull it or put it down. I'm not paying."), Tr.T("Funny. My friends will laugh too, when they visit."), Tr.T("I've been robbed by professionals. You're not one."), Tr.T("Nothing. You get nothing. Except a problem."));
         }
 
-        return One("No. Shoot me or don't, you're getting nothing.", "You won't do it. I can see it in your hands.", "Not a chance. Everyone in this corridor will hear about this.", "I'd rather take the shot.", "You want it? Come and take it off me.", "No. And you just lost a customer, and all of mine.");
+        return One(Tr.T("No. Shoot me or don't, you're getting nothing."), Tr.T("You won't do it. I can see it in your hands."), Tr.T("Not a chance. Everyone in this corridor will hear about this."), Tr.T("I'd rather take the shot."), Tr.T("You want it? Come and take it off me."), Tr.T("No. And you just lost a customer, and all of mine."));
     }
 
     private static void TakeCash(StoreClient c, int cash)
@@ -647,19 +648,19 @@ public static class Gunpoint
         rep = Math.Max(-4, rep);
 
         string what = outcome == "robbed" ? "robbed " + Pron.Fill(p, "{them}") + " of " + cash + "₵"
-            : outcome == "goods" ? "took " + Loot(goods, cash, Pron.Fill(p, "{their} goods"))
-            : outcome == "discount" ? "forced a better price out of " + Pron.Fill(p, "{them}")
-            : outcome == "defied" ? "tried to rob " + Pron.Fill(p, "{them}") + " and got nothing"
-            : "ran " + Pron.Fill(p, "{them}") + " out of the shop";
+            : outcome == "goods" ? "took " + Loot(goods, cash, Pron.Fill(p, Tr.T("{their} goods")))
+            : outcome == "discount" ? Tr.T("forced a better price out of ") + Pron.Fill(p, "{them}")
+            : outcome == "defied" ? Tr.T("tried to rob ") + Pron.Fill(p, "{them}") + Tr.T(" and got nothing")
+            : Pron.Fill(p, Tr.T("ran {them} out of the shop"));
 
         if (p != null)
         {
             // Kept with plain "them": the card shows it, and they say it in the first person.
-            string plain = outcome == "robbed" ? "took their money"
-                : outcome == "goods" ? "took their goods" + (cash > 0 ? " and money" : "")
-                : outcome == "discount" ? "forced a better price out of them"
-                : outcome == "defied" ? "tried to rob them"
-                : "ran them out of the shop";
+            string plain = outcome == "robbed" ? Tr.T("took their money")
+                : outcome == "goods" ? Tr.T("took their goods") + (cash > 0 ? Tr.T(" and money") : "")
+                : outcome == "discount" ? Tr.T("forced a better price out of them")
+                : outcome == "defied" ? Tr.T("tried to rob them")
+                : Tr.T("ran them out of the shop");
             People.Hate(p, "you held them at gunpoint and " + plain);
             p.GoodTrades = Math.Max(0, p.GoodTrades - (robbery ? 3 : 1));
             p.TrustXp = 0;
@@ -700,12 +701,12 @@ public static class Gunpoint
         }
 
         string heard = p != null ? Ties(p, a.Outcome) : "";
-        string facName = !string.IsNullOrEmpty(a.Faction) ? People.RepName(a.Faction) : "The corridor";
+        string facName = !string.IsNullOrEmpty(a.Faction) ? People.RepName(a.Faction) : Tr.T("The corridor");
 
         string body = witnessed
-            ? "Someone outside saw you hold " + a.Name + " at gunpoint before you shot " + Pron.Fill(p, "{them}") + ". " + facName + " reputation " + a.Rep + "." + heard
-            : "You held " + a.Name + " at gunpoint and " + a.What + ". " + facName + " reputation " + a.Rep + "." + heard;
-        Notice.Post(witnessed ? "Someone saw the hold-up." : a.Name + (a.Outcome == "defied" ? " called your bluff." : " won't forget the shotgun."),
+            ? Tr.T("Someone outside saw you hold ") + a.Name + Tr.T(" at gunpoint before you shot ") + Pron.Fill(p, "{them}") + ". " + facName + Tr.T(" reputation ") + a.Rep + "." + heard
+            : Tr.T("You held ") + a.Name + Tr.T(" at gunpoint and ") + a.What + ". " + facName + Tr.T(" reputation ") + a.Rep + "." + heard;
+        Notice.Post(witnessed ? Tr.T("Someone saw the hold-up.") : a.Name + (a.Outcome == "defied" ? Tr.T(" called your bluff.") : Tr.T(" won't forget the shotgun.")),
             body, a.Outcome == "defied" || witnessed ? Notice.Bad : Notice.Neutral);
 
         if (a.Robbery)
@@ -717,8 +718,8 @@ public static class Gunpoint
     }
 
     // One article for the day's hold-ups, naming everyone, not one each.
-    private const string RobTitleOne = "Shopkeeper robs customer at gunpoint";
-    private const string RobTitleMany = "Shopkeeper robs customers at gunpoint";
+    private static string RobTitleOne { get { return Tr.T("Shopkeeper robs customer at gunpoint"); } }
+    private static string RobTitleMany { get { return Tr.T("Shopkeeper robs customers at gunpoint"); } }
 
     // One story for every hold-up still in the news (a story runs 3 days):
     // a robbery the next day joins the earlier names instead of running as a
@@ -795,10 +796,10 @@ public static class Gunpoint
 
         Aftermath.State.News.RemoveAll(h => (h.Title == RobTitleOne || h.Title == RobTitleMany) && h.Until >= today);
         bool many = victims.Count > 1;
-        string when = days.Count > 1 ? " over the last few days." : " one after another, on the same day.";
+        string when = days.Count > 1 ? Tr.T(" over the last few days.") : Tr.T(" one after another, on the same day.");
         News.Add(many ? RobTitleMany : RobTitleOne,
-            News.JoinNames(victims) + (many ? " all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun" + when
-                : " says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had."), RobNewsDays);
+            News.JoinNames(victims) + (many ? Tr.T(" all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun") + when
+                : Tr.T(" says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had.")), RobNewsDays);
     }
 
     // Debug: robnews <name> [days ago]. A past robbery only goes in the log;
@@ -861,12 +862,12 @@ public static class Gunpoint
             if (a.Robbery && !People.State.RetaliationDay.ContainsKey(StoreClient.FACTION_CRIME) && Rng.Next(100) < Severity.Against(45))
             {
                 People.State.RetaliationDay[StoreClient.FACTION_CRIME] = today + 1 + Rng.Next(3);
-                Notice.Log(a.Name + " didn't go to Security. People like " + Pron.Fill(p, "{them}") + " send friends instead: expect them at the storefront one of these nights.", Notice.Bad);
+                Notice.Log(a.Name + Tr.T(" didn't go to Security. People like ") + Pron.Fill(p, "{them}") + Tr.T(" send friends instead: expect them at the storefront one of these nights."), Notice.Bad);
             }
             else
             {
                 Rep.Mod(StoreClient.FACTION_CRIME, -1);
-                Notice.Log(a.Name + " didn't go to Security, but the Black Market heard: your name is worth a little less there.", Notice.Bad);
+                Notice.Log(a.Name + Tr.T(" didn't go to Security, but the Black Market heard: your name is worth a little less there."), Notice.Bad);
             }
 
             return;
@@ -879,11 +880,11 @@ public static class Gunpoint
             if (a.Robbery && Rng.Next(100) < Severity.Against(30))
             {
                 People.StartVendetta("FACTION_REVOLUTION", today, 5, false);
-                Notice.Log(a.Name + " told the cell, not Security. The Revolution is keeping its people away from your counter for a while.", Notice.Bad);
+                Notice.Log(a.Name + Tr.T(" told the cell, not Security. The Revolution is keeping its people away from your counter for a while."), Notice.Bad);
             }
             else
             {
-                Notice.Log(a.Name + " told the cell, not Security. The Revolution thinks less of you.", Notice.Bad);
+                Notice.Log(a.Name + Tr.T(" told the cell, not Security. The Revolution thinks less of you."), Notice.Bad);
             }
 
             return;
@@ -896,18 +897,18 @@ public static class Gunpoint
 
         int amount = a.Amount;
         int pressure = 3;
-        string how = " went straight to Security about the shotgun.";
+        string how = Tr.T(" went straight to Security about the shotgun.");
         if (a.Faction == StoreClient.FACTION_SECURITY)
         {
             amount *= 2;
             pressure = 6;
             Rep.Mod(StoreClient.FACTION_SECURITY, -2);
-            how = " is Security. The report was on the desk before you'd lowered the gun.";
+            how = Tr.T(" is Security. The report was on the desk before you'd lowered the gun.");
         }
         else if (a.Faction == "FACTION_UPPER_LEVEL")
         {
             pressure = 6;
-            how = " reported it, and sent a lawyer after the report.";
+            how = Tr.T(" reported it, and sent a lawyer after the report.");
         }
 
         Report(a.Name + how, a.Robbery, Math.Min(600, amount), pressure);
@@ -924,7 +925,7 @@ public static class Gunpoint
         store.secData.CommitCrime(robbery ? ArmedRobbery : "ENDANGERMENT", amount);
         Aftermath.AddInspectionPressure(pressure);
         Confiscation.State.Reported.Add(People.Today());
-        Notice.Post("Someone reported you to Security.", line + " " + (robbery ? "Armed robbery" : "Threatening a customer") + " is on your file now, and inspections come sooner.", Notice.Bad);
+        Notice.Post(Tr.T("Someone reported you to Security."), line + " " + (robbery ? Tr.T("Armed robbery") : Tr.T("Threatening a customer")) + Tr.T(" is on your file now, and inspections come sooner."), Notice.Bad);
         SentenceWarning();
     }
 
@@ -945,10 +946,10 @@ public static class Gunpoint
         GunpointState st = Confiscation.State;
         if (band > st.SentenceBand && band >= 2)
         {
-            Notice.Post(band == 3 ? "Your Security record now means execution." : "Your Security record now means prison.",
+            Notice.Post(band == 3 ? Tr.T("Your Security record now means execution.") : Tr.T("Your Security record now means prison."),
                 band == 3
-                    ? "If Security arrests you now, they will execute you: your record is that bad. It only fades slowly, a little each day you stay clean."
-                    : "If Security arrests you now, you go to prison: your record is that bad. A few more crimes and it would be an execution.",
+                    ? Tr.T("If Security arrests you now, they will execute you: your record is that bad. It only fades slowly, a little each day you stay clean.")
+                    : Tr.T("If Security arrests you now, you go to prison: your record is that bad. A few more crimes and it would be an execution."),
                 Notice.Bad);
         }
 
@@ -999,12 +1000,12 @@ public static class Gunpoint
         string said = "";
         if (cold.Count > 0)
         {
-            said += " " + News.JoinNames(cold) + (cold.Count == 1 ? " has" : " have") + " heard and will deal with you coldly.";
+            said += " " + News.JoinNames(cold) + (cold.Count == 1 ? " has" : " have") + Tr.T(" heard and will deal with you coldly.");
         }
 
         if (glad.Count > 0)
         {
-            said += " " + News.JoinNames(glad) + (glad.Count == 1 ? ", a rival, enjoyed" : ", rivals, enjoyed") + " hearing it.";
+            said += " " + News.JoinNames(glad) + (glad.Count == 1 ? Tr.T(", a rival, enjoyed") : Tr.T(", rivals, enjoyed")) + Tr.T(" hearing it.");
         }
 
         return said;
@@ -1032,7 +1033,7 @@ public static class Gunpoint
         if (s.Outcome == "discount")
         {
             // They stay and finish the deal at your price.
-            DialogUIManager.Instance.StartDialogue(new Dialogue().SetText("CLIENT", One("...Right. Let's get this over with.", "Your prices, then. Quickly.", "Fine. Let's trade. Carefully.", "I'm still here. Don't make me regret it.", "Business. Just business. Okay.")), forcedStart: true);
+            DialogUIManager.Instance.StartDialogue(new Dialogue().SetText("CLIENT", One(Tr.T("...Right. Let's get this over with."), Tr.T("Your prices, then. Quickly."), Tr.T("Fine. Let's trade. Carefully."), Tr.T("I'm still here. Don't make me regret it."), Tr.T("Business. Just business. Okay."))), forcedStart: true);
             return true;
         }
 
@@ -1220,7 +1221,7 @@ public static class GunpointCrimeNamePatch
     {
         if (crimeID == Gunpoint.ArmedRobbery)
         {
-            __result = "Armed robbery";
+            __result = Tr.T("Armed robbery");
         }
     }
 }
@@ -1273,7 +1274,7 @@ public static class RobbedAugSlipPatch
     {
         if (RobbedAugBountyPatch.NoBounty && key == "mech_aug_kill_slip")
         {
-            __result = "Aug confirmed and neutralized. No bounty is paid: you robbed it at gunpoint before you shot it, and what it carried is already in your till.";
+            __result = Tr.T("Aug confirmed and neutralized. No bounty is paid: you robbed it at gunpoint before you shot it, and what it carried is already in your till.");
         }
     }
 }

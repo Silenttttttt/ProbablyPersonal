@@ -149,7 +149,7 @@ public static class ChemistryDepthExpansionHelper
     {
         new BaseRecipeDef
         {
-            BaseId = "dream_dust", DisplayLabel = "Dream Dust",
+            BaseId = "dream_dust", DisplayLabel = Tr.T("Dream Dust"),
             SpriteAtlas = "Items/items_medical", SpriteId = "dream_dust",
             GameItemTypes = new[] { "MEDICAL", "NARCOTIC", "SUBSTANCE" }, ContrabandTier = 2,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.NARCOTIC, ActiveIngredientId = "dream_cap_extract",
@@ -158,7 +158,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "nightmare_dust", DisplayLabel = "Nightmare Dust",
+            BaseId = "nightmare_dust", DisplayLabel = Tr.T("Nightmare Dust"),
             SpriteAtlas = "Items/items_medical", SpriteId = "nightmare_dust",
             GameItemTypes = new[] { "POISON" }, ContrabandTier = 3,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.POISON, ActiveIngredientId = "nightmare_extract",
@@ -167,7 +167,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "caffeine_pill", DisplayLabel = "Caffeine Pill",
+            BaseId = "caffeine_pill", DisplayLabel = Tr.T("Caffeine Pill"),
             SpriteAtlas = "Items/items_medical", SpriteId = "cafeine_pill",
             GameItemTypes = new[] { "MEDICAL", "HOUSEHOLD_GOOD" }, ContrabandTier = null,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.MEDICAL, ActiveIngredientId = "caffeine",
@@ -176,7 +176,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "zyanide_pill", DisplayLabel = "Zyanide Pill",
+            BaseId = "zyanide_pill", DisplayLabel = Tr.T("Zyanide Pill"),
             SpriteAtlas = "Items/items_medical", SpriteId = "items_medical_12",
             GameItemTypes = new[] { "POISON" }, ContrabandTier = 2,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.POISON, ActiveIngredientId = "zyanide",
@@ -185,7 +185,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "birth_control_pill", DisplayLabel = "Birth Control Pill",
+            BaseId = "birth_control_pill", DisplayLabel = Tr.T("Birth Control Pill"),
             SpriteAtlas = "Items/items_medical", SpriteId = "items_medical_15",
             GameItemTypes = new[] { "MEDICAL" }, ContrabandTier = null,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.BIRTH_CONTROL, ActiveIngredientId = "contraceptive",
@@ -194,7 +194,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "fanta_pill", DisplayLabel = "Fanta Pill",
+            BaseId = "fanta_pill", DisplayLabel = Tr.T("Fanta Pill"),
             SpriteAtlas = "Items/items_medical", SpriteId = "oxycodone_pill",
             GameItemTypes = new[] { "MEDICAL", "NARCOTIC", "SUBSTANCE" }, ContrabandTier = 3,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.NARCOTIC, ActiveIngredientId = "fanta",
@@ -203,7 +203,7 @@ public static class ChemistryDepthExpansionHelper
         },
         new BaseRecipeDef
         {
-            BaseId = "pink_alt_injector", DisplayLabel = "Nomore Injector",
+            BaseId = "pink_alt_injector", DisplayLabel = Tr.T("Nomore Injector"),
             SpriteAtlas = "Items/items_medical", SpriteId = "injector_pink_alt",
             GameItemTypes = new[] { "MEDICAL" }, ContrabandTier = null,
             Intent = ChemicalFeedbackHelper.ChemicalIntent.MEDICAL, ActiveIngredientId = "nomore",
@@ -247,7 +247,7 @@ public static class ChemistryDepthExpansionHelper
     {
         string suffix = isLab ? "_lab" : "_cut";
         string id = "mc_" + def.BaseId + suffix;
-        string label = (isLab ? "Lab-Grade " : "Street-Cut ") + def.DisplayLabel;
+        string label = (isLab ? Tr.T("Lab-Grade ") : Tr.T("Street-Cut ")) + def.DisplayLabel;
 
         bool added = directory.Add(id, () => BuildItem(def, isLab, id, label));
         if (!added)
@@ -263,8 +263,8 @@ public static class ChemistryDepthExpansionHelper
         item.SetSpriteAndShape(def.SpriteAtlas, def.SpriteId);
         item.name = label;
         item.flavorText = isLab
-            ? "A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce."
-            : "A hastily cut batch - thin, cheap and unreliable.";
+            ? Tr.T("A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.")
+            : Tr.T("A hastily cut batch - thin, cheap and unreliable.");
 
         foreach (string type in def.GameItemTypes)
         {
@@ -319,7 +319,7 @@ public static class ChemistryDepthExpansionHelper
     {
         string suffix = isLab ? "_lab" : "_cut";
         string id = "mc_" + def.BaseId + suffix;
-        string label = (isLab ? "Lab-Grade " : "Street-Cut ") + def.DisplayLabel;
+        string label = (isLab ? Tr.T("Lab-Grade ") : Tr.T("Street-Cut ")) + def.DisplayLabel;
         int requiredVolume = isLab ? def.LabRequiredVolume : def.CutRequiredVolume;
 
         recipes.Add(new ChemFinisherRecipe

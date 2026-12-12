@@ -455,6 +455,10 @@ public static class DebugTrade
                 AugHelper.MakeDisguisedAug(c, tier);
                 return c.displayName + " is now an aug (tier " + tier + ")";
             }
+            case "lang":
+                // lang <code>|off: show the mod's text in that language (the game's setting is untouched).
+                Tr.Override = rest.Trim() == "off" || rest.Trim() == "" ? null : rest.Trim();
+                return "mod text language: " + (Tr.Override ?? "game setting") + "; sample: " + Tr.T("Not my problem.");
             case "contra":
             {
                 // contra [id]: the game's "contraband sold" check on whoever is at the counter.

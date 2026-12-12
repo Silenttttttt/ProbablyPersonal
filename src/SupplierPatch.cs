@@ -24,7 +24,7 @@ public static class Supplier
     private static bool _rolling;
     private static string _lastTable;
     private static StoreClient _lastClient;
-    public static string Why = "no roll seen yet";
+    public static string Why = Tr.T("no roll seen yet");
     public static bool Hooked;
 
     public static void Register()
@@ -68,7 +68,7 @@ public static class Supplier
             StoreClient c = AtCounter();
             if (c == null || c.isIntroduced || c.clientIntent != StoreClient.ClientIntent.SELL)
             {
-                Why = "roll " + ctx.tableId + ": " + (c == null ? "nobody at the counter" : "client " + c.identifier + " introduced=" + c.isIntroduced + " intent=" + c.clientIntent);
+                Why = "roll " + ctx.tableId + ": " + (c == null ? Tr.T("nobody at the counter") : "client " + c.identifier + " introduced=" + c.isIntroduced + " intent=" + c.clientIntent);
                 return;
             }
 
@@ -77,7 +77,7 @@ public static class Supplier
             Person who = People.Of(c);
             int tier = Tier(who);
             int chance = tier == 3 ? 45 : tier == 2 ? 30 : tier == 1 ? 15 : 0;
-            Why = "roll " + ctx.tableId + " for " + c.identifier + ": person " + (who == null ? "none" : who.Name + " trades " + who.GoodTrades) + ", tier " + tier;
+            Why = "roll " + ctx.tableId + " for " + c.identifier + ": person " + (who == null ? "none" : who.Name + " trades " + who.GoodTrades) + Tr.T(", tier ") + tier;
             if (chance == 0 || Rng.Next(100) >= chance)
             {
                 return;
@@ -196,7 +196,7 @@ public static class Supplier
         }
 
         PlayerStore.Instance.AddDirectSellingItemToTable(id);
-        Notice.Log(p.Name + " kept something back for you: \"Saved this one. Didn't show it to anyone else.\"", Notice.Good);
+        Notice.Log(p.Name + Tr.T(" kept something back for you: \"Saved this one. Didn't show it to anyone else.\""), Notice.Good);
     }
 }
 

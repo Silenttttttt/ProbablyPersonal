@@ -134,11 +134,11 @@ public static class Barter
             names.Add(Label(t));
         }
 
-        string text = "Wants: " + string.Join(", ", names.ToArray());
+        string text = Tr.T("Wants: ") + string.Join(", ", names.ToArray());
         if (Sells(c))
         {
             Terms t = TermsFor(c);
-            text += "  (+" + t.Step + "% off each, max " + t.Cap + "%)";
+            text += "  (+" + t.Step + Tr.T("% off each, max ") + t.Cap + "%)";
         }
 
         return text;
@@ -220,17 +220,17 @@ public static class Barter
         int MaxExtra = deal.Cap;
         string S = StepPercent + "%", M = MaxExtra + "%";
         string[] offers =
-        {
-            "Got any " + what + "? Each one you sell me takes another " + S + " off what I'm selling, up to " + M + ".",
-            "Tell you what: sell me some " + what + " and I'll take " + S + " off my prices for each one, " + M + " at most.",
-            "I'm short on " + what + ". Sell me some and I'll knock " + S + " off my goods per piece, up to " + M + ".",
-            "Trade me " + what + " and I'll go lower: " + S + " off my prices for every piece, up to " + M + ".",
-            "I need " + what + ". You've got " + what + "? Then we both win: " + S + " off my goods for each one, stops at " + M + ".",
-            "Price is the price. Unless you sell me " + what + ": then it drops " + S + " a piece. Not past " + M + ", don't get greedy.",
-            "My people are short on " + what + ". Sell me some and my prices drop " + S + " per piece, as far as " + M + ".",
-            "I'd rather trade than haggle. Sell me " + what + " and every piece takes " + S + " off what I'm selling, up to " + M + ".",
-            "Credits are fine. " + Capital(what) + " is better: each one you sell me knocks " + S + " off my prices, up to " + M + ".",
-            "You want a discount? Sell me " + what + ". " + S + " off my goods for each piece, capped at " + M + "."
+        new[] {
+            Tr.T("Got any ") + what + Tr.T("? Each one you sell me takes another ") + S + Tr.T(" off what I'm selling, up to ") + M + ".",
+            Tr.T("Tell you what: sell me some ") + what + Tr.T(" and I'll take ") + S + Tr.T(" off my prices for each one, ") + M + Tr.T(" at most."),
+            Tr.T("I'm short on ") + what + Tr.T(". Sell me some and I'll knock ") + S + Tr.T(" off my goods per piece, up to ") + M + ".",
+            Tr.T("Trade me ") + what + Tr.T(" and I'll go lower: ") + S + Tr.T(" off my prices for every piece, up to ") + M + ".",
+            Tr.T("I need ") + what + Tr.T(". You've got ") + what + Tr.T("? Then we both win: ") + S + Tr.T(" off my goods for each one, stops at ") + M + ".",
+            Tr.T("Price is the price. Unless you sell me ") + what + Tr.T(": then it drops ") + S + Tr.T(" a piece. Not past ") + M + Tr.T(", don't get greedy."),
+            Tr.T("My people are short on ") + what + Tr.T(". Sell me some and my prices drop ") + S + Tr.T(" per piece, as far as ") + M + ".",
+            Tr.T("I'd rather trade than haggle. Sell me ") + what + Tr.T(" and every piece takes ") + S + Tr.T(" off what I'm selling, up to ") + M + ".",
+            Tr.T("Credits are fine. ") + Capital(what) + Tr.T(" is better: each one you sell me knocks ") + S + Tr.T(" off my prices, up to ") + M + ".",
+            Tr.T("You want a discount? Sell me ") + what + ". " + S + Tr.T(" off my goods for each piece, capped at ") + M + "."
         };
 
         // Find the line where they offer the wholesale discount.
@@ -304,7 +304,7 @@ public static class Barter
         c.wholesaleDiscount = Math.Max(floor, c.wholesaleDiscount - t.Step);
         Person p = People.Of(c);
         string who = p != null ? p.Name : c.displayName;
-        Notice.Toast(who + " is pleased: wholesale discount now " + Math.Abs(c.wholesaleDiscount) + "%.");
+        Notice.Toast(who + Tr.T(" is pleased: wholesale discount now ") + Math.Abs(c.wholesaleDiscount) + "%.");
     }
 }
 

@@ -17,8 +17,8 @@ public static class NightReport
             return;
         }
 
-        Fold(logs, Dead, names => "You shot " + News.JoinNames(names) + " dead at your counter. None of them will be back.");
-        Fold(logs, Knows, names => News.JoinNames(names) + (names.Count == 1 ? " knows who did it. Expect a visit." : " know who did it. Expect visits."));
+        Fold(logs, Dead, names => Tr.T("You shot ") + News.JoinNames(names) + Tr.T(" dead at your counter. None of them will be back."));
+        Fold(logs, Knows, names => News.JoinNames(names) + (names.Count == 1 ? Tr.T(" knows who did it. Expect a visit.") : Tr.T(" know who did it. Expect visits.")));
     }
 
     private static void Fold(List<string> logs, Regex pattern, System.Func<List<string>, string> say)

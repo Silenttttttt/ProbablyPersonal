@@ -92,7 +92,7 @@ public static class Faucet
     // tank, a booster pump, then a wider main that also lifts the worst days.
     // Rolled from the day, so reloading doesn't change it.
     public static readonly string[] AmountIds = { "MC_ROOF_TANK", "MC_BOOSTER_PUMP", "MC_WIDER_MAIN" };
-    public static readonly string[] AmountNames = { "Roof Tank", "Booster Pump", "Wider Main" };
+    public static readonly string[] AmountNames = Tr.L(new[] { "Roof Tank", "Booster Pump", "Wider Main" });
     public static readonly int[] AmountCosts = { 250, 400, 600 };
     public static readonly int[] AmountLiters = { 2, 2, 3 };
 
@@ -188,15 +188,15 @@ public static class Faucet
 
         if (Shut())
         {
-            return "\nThe line is dry while the treatment plant is down.";
+            return Tr.T("\nThe line is dry while the treatment plant is down.");
         }
 
         int[] r = Range(Rust());
         int roll = Roll();
-        string pressure = roll <= r[0] + (r[1] - r[0]) / 3 ? "Low pressure today" : roll >= r[1] - (r[1] - r[0]) / 3 ? "Good pressure today" : "Normal pressure today";
+        string pressure = roll <= r[0] + (r[1] - r[0]) / 3 ? Tr.T("Low pressure today") : roll >= r[1] - (r[1] - r[0]) / 3 ? Tr.T("Good pressure today") : Tr.T("Normal pressure today");
         string next = NextAmount();
-        string hint = (!Rust() ? " The rustwater line gives cleaner water and more of it." : "") + (next != null ? " A " + next.ToLowerInvariant() + " would give more (Wild's network)." : "");
-        return "\n" + pressure + ": " + Liters(Left()) + " of " + TodayLiters() + " L left." + (Extra() > 0 ? " Your upgrades add " + Extra() + " L." : "") + hint;
+        string hint = (!Rust() ? Tr.T(" The rustwater line gives cleaner water and more of it.") : "") + (next != null ? " A " + next.ToLowerInvariant() + Tr.T(" would give more (Wild's network).") : "");
+        return "\n" + pressure + ": " + Liters(Left()) + Tr.T(" of ") + TodayLiters() + Tr.T(" L left.") + (Extra() > 0 ? Tr.T(" Your upgrades add ") + Extra() + " L." : "") + hint;
     }
 }
 
@@ -219,14 +219,14 @@ public static class FaucetLimitPatch
         {
             if (Faucet.Shut())
             {
-                Notice.Toast("Nothing comes out. The treatment plant is down, and so is your water line.");
+                Notice.Toast(Tr.T("Nothing comes out. The treatment plant is down, and so is your water line."));
                 return false;
             }
 
             int left = Faucet.Left();
             if (left <= 0)
             {
-                Notice.Toast("The tap sputters and stops. You've used today's water; the line comes back tomorrow.");
+                Notice.Toast(Tr.T("The tap sputters and stops. You've used today's water; the line comes back tomorrow."));
                 return false;
             }
 

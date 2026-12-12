@@ -46,7 +46,7 @@ public static class PeopleNetwork
 
         foreach (TextMeshProUGUI t in b.GetComponentsInChildren<TextMeshProUGUI>(true))
         {
-            t.text = "People";
+            t.text = Tr.T("People");
         }
 
         if (status.transform.parent.GetComponent<LayoutGroup>() == null && m.nightlyReportButton != null)
@@ -198,7 +198,7 @@ public static class PeopleNetwork
         List<Person> heard = all.Values.Where(p => p.OffScreen && !string.IsNullOrEmpty(p.Name) && Ties(p, all).Count > 0).OrderBy(p => p.Name).ToList();
         if (met.Count == 0)
         {
-            Text(area.transform, "You haven't met anyone yet.", 18f, Ink, new Vector2(0f, -20f), new Vector2(AreaSize.x, 30f), TextAlignmentOptions.Center);
+            Text(area.transform, Tr.T("You haven't met anyone yet."), 18f, Ink, new Vector2(0f, -20f), new Vector2(AreaSize.x, 30f), TextAlignmentOptions.Center);
             return;
         }
 
@@ -231,7 +231,7 @@ public static class PeopleNetwork
     }
 
     // Filters over the grid.
-    private static readonly string[] FilterNames = { "All", "Tied", "Regulars", "Grudges", "Owe you", "Gone" };
+    private static readonly string[] FilterNames = Tr.L(new[] { "All", "Tied", "Regulars", "Grudges", "Owe you", "Gone" });
     private static int _filter;
     private static List<Person> _met, _heard;
     private static Transform _area;
@@ -289,7 +289,7 @@ public static class PeopleNetwork
         bg.color = new Color(0.2f, 0.15f, 0.1f, 0.15f);
         GameObject area = New("TextArea", box.transform, new Vector2(8f, 0f), new Vector2(GridW - 18f, 24f));
         area.AddComponent<RectMask2D>();
-        TextMeshProUGUI hint = Text(area.transform, "Search by name or job...", 13f, Soft, Vector2.zero, new Vector2(GridW - 18f, 24f), TextAlignmentOptions.Left);
+        TextMeshProUGUI hint = Text(area.transform, Tr.T("Search by name or job..."), 13f, Soft, Vector2.zero, new Vector2(GridW - 18f, 24f), TextAlignmentOptions.Left);
         hint.fontStyle = FontStyles.Italic;
         TextMeshProUGUI text = Text(area.transform, "", 13f, Ink, Vector2.zero, new Vector2(GridW - 18f, 24f), TextAlignmentOptions.Left);
         TMP_InputField field = box.AddComponent<TMP_InputField>();
@@ -443,10 +443,10 @@ public static class PeopleNetwork
         scroll.scrollSensitivity = 40f;
 
         float y = 0f;
-        y = Section(content.transform, (_filter == 0 ? "People you've met" : FilterNames[_filter]) + " (" + met.Count + ")", met, all, y);
+        y = Section(content.transform, (_filter == 0 ? Tr.T("People you've met") : FilterNames[_filter]) + " (" + met.Count + ")", met, all, y);
         if (heard.Count > 0)
         {
-            y = Section(content.transform, "Heard of, never met (" + heard.Count + ")", heard, all, y - 8f);
+            y = Section(content.transform, Tr.T("Heard of, never met (") + heard.Count + ")", heard, all, y - 8f);
         }
 
         ((RectTransform)content.transform).sizeDelta = new Vector2(GridW, -y + 10f);
@@ -477,7 +477,7 @@ public static class PeopleNetwork
     private static string Name(Person p)
     {
         string name = string.IsNullOrEmpty(p.Name) ? "?" : p.Name;
-        return p.Fate == People.Dead ? name + " (dead)" : InHolding(p) ? name + " (in holding)" : name;
+        return p.Fate == People.Dead ? name + Tr.T(" (dead)") : InHolding(p) ? name + Tr.T(" (in holding)") : name;
     }
 
     private static readonly Color Held = new Color32(176, 122, 22, 255);
@@ -518,7 +518,7 @@ public static class PeopleNetwork
         Vector2 centre = new Vector2(WebW / 2f, -AreaSize.y / 2f - 10f);
         List<Tie> ties = Ties(p, all);
         int shown = Math.Min(ties.Count, MaxSpokes);
-        Text(w, ties.Count == 0 ? "No known ties." : "Click a face to follow their ties.", 13f, Soft, new Vector2(0f, -8f), new Vector2(WebW, 20f), TextAlignmentOptions.Center);
+        Text(w, ties.Count == 0 ? Tr.T("No known ties.") : Tr.T("Click a face to follow their ties."), 13f, Soft, new Vector2(0f, -8f), new Vector2(WebW, 20f), TextAlignmentOptions.Center);
 
         List<Vector2> at = new List<Vector2>();
         for (int i = 0; i < shown; i++)
@@ -559,7 +559,7 @@ public static class PeopleNetwork
         Text(w, "<b>" + Name(p) + "</b>", 16f, NameColor(p), centre + new Vector2(-100f, -big.y / 2f - 6f), new Vector2(200f, 22f), TextAlignmentOptions.Top);
         if (ties.Count > shown)
         {
-            Text(w, "+" + (ties.Count - shown) + " more (see right)", 12f, Soft, new Vector2(0f, -AreaSize.y + 22f), new Vector2(WebW, 18f), TextAlignmentOptions.Center);
+            Text(w, "+" + (ties.Count - shown) + Tr.T(" more (see right)"), 12f, Soft, new Vector2(0f, -AreaSize.y + 22f), new Vector2(WebW, 18f), TextAlignmentOptions.Center);
         }
 
         ShowInfo(p);
@@ -765,7 +765,7 @@ public static class PeopleNetwork
     private static string Ago(int day)
     {
         int d = People.Today() - day;
-        return "day " + day + (d <= 0 ? " (today)" : d == 1 ? " (yesterday)" : " (" + d + " days ago)");
+        return "day " + day + (d <= 0 ? Tr.T(" (today)") : d == 1 ? Tr.T(" (yesterday)") : " (" + d + Tr.T(" days ago)"));
     }
 
     // The tablet header's hover: the card without what the header already
@@ -773,7 +773,7 @@ public static class PeopleNetwork
     public static string Brief(Person p)
     {
         string card = Info(p, People.State.All, false).Trim('\n');
-        return card + "\n\n<i>Click the name to open their page in People.</i>";
+        return card + Tr.T("\n\n<i>Click the name to open their page in People.</i>");
     }
 
     private static string Info(Person p, Dictionary<string, Person> all, bool header = true)
@@ -796,7 +796,7 @@ public static class PeopleNetwork
 
         if (!Seen(p))
         {
-            lines.Add("<i>Heard of, never met.</i>");
+            lines.Add(Tr.T("<i>Heard of, never met.</i>"));
         }
         else
         {
@@ -811,7 +811,7 @@ public static class PeopleNetwork
             lines.Add(visits + ".");
             if (p.LastDay >= 0)
             {
-                lines.Add("Last seen " + Ago(p.LastDay) + (p.FirstDay >= 0 && p.FirstDay != p.LastDay ? ", first on day " + p.FirstDay : "") + ".");
+                lines.Add(Tr.T("Last seen ") + Ago(p.LastDay) + (p.FirstDay >= 0 && p.FirstDay != p.LastDay ? Tr.T(", first on day ") + p.FirstDay : "") + ".");
             }
 
             if (!string.IsNullOrEmpty(p.Trait))
@@ -826,34 +826,34 @@ public static class PeopleNetwork
         if (p.Favoured > 0 || p.Squeezed > 0)
         {
             List<string> deals = new List<string>();
-            if (p.Favoured > 0) deals.Add("gave them " + p.Favoured + (p.Favoured == 1 ? " good deal" : " good deals"));
-            if (p.Squeezed > 0) deals.Add("squeezed them " + p.Squeezed + (p.Squeezed == 1 ? " time" : " times"));
-            you.Add(People.Capital("you " + News.JoinNames(deals)) + ".");
+            if (p.Favoured > 0) deals.Add(Tr.T("gave them ") + p.Favoured + (p.Favoured == 1 ? Tr.T(" good deal") : Tr.T(" good deals")));
+            if (p.Squeezed > 0) deals.Add(Tr.T("squeezed them ") + p.Squeezed + (p.Squeezed == 1 ? " time" : " times"));
+            you.Add(People.Capital(Tr.T("you ") + News.JoinNames(deals)) + ".");
         }
 
         if (p.Shot > 0)
         {
-            you.Add(Red("You shot them" + (p.Shot > 1 ? " " + p.Shot + " times" : "") + "."));
+            you.Add(Red(Tr.T("You shot them") + (p.Shot > 1 ? " " + p.Shot + Tr.T(" times") : "") + "."));
         }
 
         if (p.FakeCount > 0)
         {
-            you.Add(Red("Sold you " + (p.FakeCount == 1 ? "a fake" : p.FakeCount + " fakes") + (string.IsNullOrEmpty(p.FakeWhat) ? "" : " (" + p.FakeWhat + ")") + "."));
+            you.Add(Red(Tr.T("Sold you ") + (p.FakeCount == 1 ? Tr.T("a fake") : p.FakeCount + " fakes") + (string.IsNullOrEmpty(p.FakeWhat) ? "" : " (" + p.FakeWhat + ")") + "."));
         }
 
         if (p.FakeDenied)
         {
-            you.Add(Red("Denied it to your face: reportable as fraud."));
+            you.Add(Red(Tr.T("Denied it to your face: reportable as fraud.")));
         }
 
         if (p.FakeDebt > 0)
         {
-            you.Add("Owes you " + p.FakeDebt + "₵ for the fake" + (p.FakeDueDay >= 0 ? ", due day " + p.FakeDueDay : "") + (p.FakeMisses > 0 ? ", paid short " + p.FakeMisses + "×" : "") + ".");
+            you.Add(Tr.T("Owes you ") + p.FakeDebt + Tr.T("₵ for the fake") + (p.FakeDueDay >= 0 ? Tr.T(", due day ") + p.FakeDueDay : "") + (p.FakeMisses > 0 ? Tr.T(", paid short ") + p.FakeMisses + "×" : "") + ".");
         }
 
         if (p.TabDebt > 0)
         {
-            you.Add("Owes you " + p.TabDebt + "₵ on tab" + (p.TabDueDay >= 0 ? ", due day " + p.TabDueDay : "") + (p.TabMisses > 0 ? ", came back without it " + p.TabMisses + "×" : "") + ".");
+            you.Add(Tr.T("Owes you ") + p.TabDebt + Tr.T("₵ on tab") + (p.TabDueDay >= 0 ? Tr.T(", due day ") + p.TabDueDay : "") + (p.TabMisses > 0 ? Tr.T(", came back without it ") + p.TabMisses + "×" : "") + ".");
         }
 
         if (p.Grudge)
@@ -862,20 +862,20 @@ public static class PeopleNetwork
             string why = p.GrudgeWhy;
             if (string.IsNullOrEmpty(why))
             {
-                why = p.Shot > 0 ? "you shot them" : !string.IsNullOrEmpty(p.BloodFor) ? null : p.Squeezed > 0 ? "you squeezed them on price" : null;
+                why = p.Shot > 0 ? Tr.T("you shot them") : !string.IsNullOrEmpty(p.BloodFor) ? null : p.Squeezed > 0 ? Tr.T("you squeezed them on price") : null;
             }
 
-            you.Add(Red("Holds a grudge against you" + (string.IsNullOrEmpty(why) ? "." : ": " + why + ".")));
+            you.Add(Red(Tr.T("Holds a grudge against you") + (string.IsNullOrEmpty(why) ? "." : ": " + why + ".")));
         }
 
         if (!string.IsNullOrEmpty(p.BloodFor) && !p.Settled)
         {
-            you.Add(Red("Blames you for " + p.BloodFor + "'s death."));
+            you.Add(Red(Tr.T("Blames you for ") + p.BloodFor + Tr.T("'s death.")));
         }
 
         if (p.ConDay >= 0)
         {
-            you.Add(Red("Conned you with a hard-luck story on day " + p.ConDay + "."));
+            you.Add(Red(Tr.T("Conned you with a hard-luck story on day ") + p.ConDay + "."));
         }
 
         string plea = PleaMemory(p);
@@ -886,26 +886,26 @@ public static class PeopleNetwork
 
         if (!string.IsNullOrEmpty(p.FavorFor))
         {
-            you.Add("Glad " + p.FavorFor + " is gone.");
+            you.Add(Tr.T("Glad ") + p.FavorFor + Tr.T(" is gone."));
         }
 
         // Nobody can tell from across the counter: only a body shows it.
         if (p.AugDay >= 0 && p.Fate == People.Dead)
         {
-            you.Add(Red("Had been taken over by an aug (day " + p.AugDay + ")."));
+            you.Add(Red(Tr.T("Had been taken over by an aug (day ") + p.AugDay + ")."));
         }
 
         if (p.Fate == People.Dead)
         {
             FateEvent death = People.State.Ledger.LastOrDefault(e => e != null && e.Name == p.Name && e.Kind != null && (e.Kind == "killed" || e.Kind.StartsWith("killed by")));
             string how = death == null ? "Dead" : death.Kind == "killed" ? "You killed " + Pron.Fill(p, "{them}") : "Killed by " + death.Kind.Substring(10);
-            you.Add(Red(how + (p.FateDay > 0 ? " on day " + p.FateDay : death != null ? " on day " + death.Day : "") + "."));
+            you.Add(Red(how + (p.FateDay > 0 ? Tr.T(" on day ") + p.FateDay : death != null ? Tr.T(" on day ") + death.Day : "") + "."));
         }
         else if (p.Fate == People.Jailed)
         {
             you.Add(InHolding(p)
-                ? Red("In holding" + (p.ReleaseDay > 0 ? " until day " + p.ReleaseDay : "") + ".")
-                : "Out of holding since day " + p.ReleaseDay + ".");
+                ? Red(Tr.T("In holding") + (p.ReleaseDay > 0 ? Tr.T(" until day ") + p.ReleaseDay : "") + ".")
+                : Tr.T("Out of holding since day ") + p.ReleaseDay + ".");
         }
 
         if (you.Count > 0)
@@ -922,7 +922,7 @@ public static class PeopleNetwork
             lines.Add("<b>History</b>");
             foreach (FateEvent e in past)
             {
-                lines.Add("Day " + e.Day + ": " + Happened(e.Kind));
+                lines.Add(Tr.T("Day ") + e.Day + ": " + Happened(e.Kind));
             }
         }
 

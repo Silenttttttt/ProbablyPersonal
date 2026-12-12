@@ -80,26 +80,26 @@ public static class BillyPatch
         string me = c.displayName;
         System.Action leave = () => PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
         Dialogue give = new Dialogue();
-        give.SetText("PLAYER", "Let me see what I have.").NextDialogue()
-            .SetText(me, "Anything helps. Really.")
+        give.SetText("PLAYER", Tr.T("Let me see what I have.")).NextDialogue()
+            .SetText(me, Tr.T("Anything helps. Really."))
             .SetEndAction(() => c.barterOffer.InstanciateOffer());
 
         Dialogue sorry = new Dialogue();
-        sorry.SetText("PLAYER", "Sorry, can't help.").NextDialogue()
-            .SetText(me, "I guess the economy is tough on small business too.").NextDialogue()
-            .SetText(me, "Thanks anyway.")
+        sorry.SetText("PLAYER", Tr.T("Sorry, can't help.")).NextDialogue()
+            .SetText(me, Tr.T("I guess the economy is tough on small business too.")).NextDialogue()
+            .SetText(me, Tr.T("Thanks anyway."))
             .SetEndAction(leave);
 
         Dialogue job = new Dialogue();
-        job.SetText("PLAYER", "Go get a job.").NextDialogue()
-            .SetText("PLAYER", "This is not a charity.").NextDialogue()
-            .SetText(me, "Fine, I'll be back.")
+        job.SetText("PLAYER", Tr.T("Go get a job.")).NextDialogue()
+            .SetText("PLAYER", Tr.T("This is not a charity.")).NextDialogue()
+            .SetText(me, Tr.T("Fine, I'll be back."))
             .SetEndAction(leave);
 
         c.mainDialogue = new Dialogue();
-        c.mainDialogue.SetText(me, "Hello, I am Billy").NextDialogue()
-            .SetText(me, "Can you please spare some food?").NextDialogue()
-            .SetText(me, "I don't have any money.")
+        c.mainDialogue.SetText(me, Tr.T("Hello, I am Billy")).NextDialogue()
+            .SetText(me, Tr.T("Can you please spare some food?")).NextDialogue()
+            .SetText(me, Tr.T("I don't have any money."))
             .AddChoice(DirectoryMaster.Item("$", true), "", "", give)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", sorry)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", job);
@@ -115,8 +115,8 @@ public static class BillyPatch
 
         Offers.Add(c.barterOffer, new object());
         c.barterOffer.getBarterResult = () => HasEdible()
-            ? new BarterResult { isAccepted = true, response = "That looks good!" }
-            : new BarterResult { isAccepted = false, response = "Can you spare some food?" };
+            ? new BarterResult { isAccepted = true, response = Tr.T("That looks good!") }
+            : new BarterResult { isAccepted = false, response = Tr.T("Can you spare some food?") };
     }
 }
 

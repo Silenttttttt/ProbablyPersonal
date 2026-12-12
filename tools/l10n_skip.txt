@@ -1,0 +1,31 @@
+# Texts tools/l10n.py must never wrap: names the code looks up, debug/log
+# fragments, markup and UI paths. One per line, exactly as in the source.
+James Bailey
+Arthur Lafleur
+Grandpa Cheng
+Li Bei Wen
+John Smith
+The Butcher
+The Mentor
+The Landlord
+Officer Lun
+Mob Leader
+Odette Marchetti
+Gideon Halloran
+Priya Szabo
+Lev Okafor
+Marguerite Lund
+one-of-a-kind character
+intent 
+: rect 
+, free 
+</color>  
+  <color=#7A5A2A><b>
+WindowUICanvas/WindowRootObject/Node/Window (Ground) Node
+ new chem-finisher product item(s) across 
+ base ingredient(s).
+unique 
+, fate 
+, aug 
+, visits 
+Go on

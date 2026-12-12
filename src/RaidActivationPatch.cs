@@ -223,10 +223,10 @@ public static class ShipDockNotifyPatch
                 station = GameMaster.current.raidManager.station;
             }
 
-            string stationName = station != null ? station.stationName : "the station";
+            string stationName = station != null ? station.stationName : Tr.T("the station");
             StoreUIManager.Instance.Notify(
                 "Docked",
-                "You've docked at " + stationName + ". Explore the rooms - some are hostile.");
+                Tr.T("You've docked at ") + stationName + Tr.T(". Explore the rooms - some are hostile."));
         });
     }
 }

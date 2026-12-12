@@ -100,7 +100,7 @@ public static class FearMeterPatch
                 foreach (TMPro.TextMeshProUGUI t in copy.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
                 {
                     UiText.KeepText(t);
-                    t.text = "Fear";
+                    t.text = Tr.T("Fear");
                     t.color = Color.white;
                 }
             }

@@ -36,10 +36,10 @@ public static class Faces
         try
         {
             ModConfig cfg = ModConfig.For("local.silent.moreconsequences");
-            _extraSetting = cfg.Define("extra_faces", true, "Faces", () => "Extra customer faces",
-                () => "83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.", true);
-            _augSetting = cfg.Define("aug_faces", true, "Faces", () => "Implant on taken faces",
-                () => "Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.");
+            _extraSetting = cfg.Define("extra_faces", true, "Faces", () => Tr.T("Extra customer faces"),
+                () => Tr.T("83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart."), true);
+            _augSetting = cfg.Define("aug_faces", true, "Faces", () => Tr.T("Implant on taken faces"),
+                () => Tr.T("Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away."));
         }
         catch (Exception ex)
         {
@@ -296,6 +296,7 @@ public static class FacesInitPatch
 
     public static void Postfix(SpriteDict __instance)
     {
+        Tr.Ready = true;
         ModSafety.Try("FacesInitPatch.Postfix", () => Faces.AddTo(__instance));
     }
 }
@@ -307,6 +308,7 @@ public static class FacesDayPatch
 
     public static void Prefix()
     {
+        Tr.Ready = true;
         ModSafety.Try("FacesDayPatch.Prefix", () => Faces.AddTo(SpriteDict.Instance));
     }
 }

@@ -34,70 +34,70 @@ public static class Wild
 
     public static void Register()
     {
-        ModHelper.SetNetworkTabLabel(Tab, () => "Favors");
+        ModHelper.SetNetworkTabLabel(Tab, () => Tr.T("Favors"));
 
         Safe(() => ModHelper.AddNetworkUpgrade(ModId, Bury, 400, "Fixer",
-            () => "Make It Go Away",
-            () => "Wild talks to whoever is angry at you. Every faction vendetta ends and any planned hit on your storefront is called off.\n\nRight now: " + BuryStatus(),
+            () => Tr.T("Make It Go Away"),
+            () => Tr.T("Wild talks to whoever is angry at you. Every faction vendetta ends and any planned hit on your storefront is called off.\n\nRight now: ") + BuryStatus(),
             () => Do(Bury, CanBury, DoBury),
             Tab, "EVIDENCE_REMOVAL", null, 10));
 
         Safe(() => ModHelper.AddNetworkUpgrade(ModId, Clean, 300, "Fixer",
-            () => "Clean Papers",
-            () => "Wild's friend in Security loses some paperwork. Extra inspection pressure from shootings, waste barrels and Officer Lun's spite is gone.\n\nRight now: " + CleanStatus(),
+            () => Tr.T("Clean Papers"),
+            () => Tr.T("Wild's friend in Security loses some paperwork. Extra inspection pressure from shootings, waste barrels and Officer Lun's spite is gone.\n\nRight now: ") + CleanStatus(),
             () => Do(Clean, CanClean, DoClean),
             Tab, "SEC_GRACE", null, 7));
 
-        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Spring, 350, "People",
-            () => "Spring the Clerk",
-            () => "Wild gets the Trade Board official out of holding early. She comes back to your corridor knowing who got her out: no bribe debt, cheaper permit. Security will not like it.\n\nRight now: " + SpringStatus(),
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Spring, 350, Tr.T("People"),
+            () => Tr.T("Spring the Clerk"),
+            () => Tr.T("Wild gets the Trade Board official out of holding early. She comes back to your corridor knowing who got her out: no bribe debt, cheaper permit. Security will not like it.\n\nRight now: ") + SpringStatus(),
             () => Do(Spring, CanSpring, DoSpring),
             Tab, "LANDLORD_GRACE", null, 7));
 
-        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Ask, 120, "People",
-            () => "Ask Around",
-            () => "Wild tells you who on the station is angry at you, who is in holding, and what is planned against your shop. The answer goes to the Nightly Report.",
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Ask, 120, Tr.T("People"),
+            () => Tr.T("Ask Around"),
+            () => Tr.T("Wild tells you who on the station is angry at you, who is in holding, and what is planned against your shop. The answer goes to the Nightly Report."),
             () => Do(Ask, () => true, DoAsk),
             Tab, "WILD_FIXER", null, 3));
 
-        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Collect, 200, "People",
-            () => "Collect Debts",
-            () => "Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps " + DebtCollect.WildCutPercent + "%, and every one of them holds it against you.\n\nRight now: " + DebtCollect.Status(),
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Collect, 200, Tr.T("People"),
+            () => Tr.T("Collect Debts"),
+            () => Tr.T("Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps ") + DebtCollect.WildCutPercent + Tr.T("%, and every one of them holds it against you.\n\nRight now: ") + DebtCollect.Status(),
             () => Do(Collect, () => DebtCollect.Debtors().Count > 0, DebtCollect.Collect),
             Tab, "CRIMINEL_NETWORK", null, 5));
 
         Safe(() => ModHelper.AddNetworkUpgrade(ModId, GunBack, 450, "Fixer",
-            () => "Get the Gun Back",
-            () => "Wild's contact in the evidence locker signs your shotgun out early. It's under the counter by morning, and the investigation on you stays exactly where it is.\n\nRight now: " + (Confiscation.State.Confiscated ? "Security is holding your shotgun." : "you have your shotgun. Wild would refund you."),
-            () => Do(GunBack, () => Confiscation.State.Confiscated, () => Confiscation.GiveBack("Wild's contact in the evidence locker signed it out. Nobody at Security will say how.", "Wild got your shotgun back.")),
+            () => Tr.T("Get the Gun Back"),
+            () => Tr.T("Wild's contact in the evidence locker signs your shotgun out early. It's under the counter by morning, and the investigation on you stays exactly where it is.\n\nRight now: ") + (Confiscation.State.Confiscated ? Tr.T("Security is holding your shotgun.") : Tr.T("you have your shotgun. Wild would refund you.")),
+            () => Do(GunBack, () => Confiscation.State.Confiscated, () => Confiscation.GiveBack(Tr.T("Wild's contact in the evidence locker signed it out. Nobody at Security will say how."), Tr.T("Wild got your shotgun back."))),
             Tab, Icon("mc_gun_back"), null, 10));
 
-        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Smooth, 250, "People",
-            () => "Smooth Things Over",
-            () => "Wild buys a round for the " + SmoothCount + " regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: " + SmoothStatus(),
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Smooth, 250, Tr.T("People"),
+            () => Tr.T("Smooth Things Over"),
+            () => Tr.T("Wild buys a round for the ") + SmoothCount + Tr.T(" regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: ") + SmoothStatus(),
             () => Do(Smooth, () => Grudges().Count > 0, DoSmooth),
             Tab, Icon("mc_smooth_over"), null, 7));
 
-        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Calm, 300, "People",
-            () => "Calm the Corridor",
-            () => "Wild's people tell a better story about the shooting and the hold-ups at your counter. Customers stop staying away over them. A wrecked storefront still scares them off.\n\nRight now: " + (Fear.Scared() ? "people are avoiding your counter (Fear on the attractiveness meter)." : "nobody is staying away over a shooting or robbery. Wild would refund you."),
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Calm, 300, Tr.T("People"),
+            () => Tr.T("Calm the Corridor"),
+            () => Tr.T("Wild's people tell a better story about the shooting and the hold-ups at your counter. Customers stop staying away over them. A wrecked storefront still scares them off.\n\nRight now: ") + (Fear.Scared() ? Tr.T("people are avoiding your counter (Fear on the attractiveness meter).") : Tr.T("nobody is staying away over a shooting or robbery. Wild would refund you.")),
             () => Do(Calm, Fear.Scared, DoCalm),
             Tab, Icon("mc_calm_corridor"), null, 7));
 
         // Next to the game's two taps (quality), on their Water card: three
         // steps of amount.
         string[] what =
-        {
-            "A tank above the shop fills overnight from your water line.",
-            "A pump on your water line pulls harder than the station meant you to.",
-            "A wider pipe from the main. Low-pressure days are never as bad.",
+        new[] {
+            Tr.T("A tank above the shop fills overnight from your water line."),
+            Tr.T("A pump on your water line pulls harder than the station meant you to."),
+            Tr.T("A wider pipe from the main. Low-pressure days are never as bad."),
         };
         for (int i = 0; i < Faucet.AmountIds.Length; i++)
         {
             int k = i;
             Safe(() => ModHelper.AddNetworkUpgrade(ModId, Faucet.AmountIds[k], Faucet.AmountCosts[k], "Water",
                 () => Faucet.AmountNames[k],
-                () => what[k] + " The tap gives " + Faucet.AmountLiters[k] + " more liters every day.",
+                () => what[k] + Tr.T(" The tap gives ") + Faucet.AmountLiters[k] + Tr.T(" more liters every day."),
                 () => ModSafety.Try("Faucet." + Faucet.AmountIds[k], Faucet.UpdateTooltip), null, Icon(Faucet.AmountIds[k].ToLowerInvariant()),
                 new[] { k == 0 ? "GUTTERFLOW_TAP" : Faucet.AmountIds[k - 1] }));
         }
@@ -152,7 +152,7 @@ public static class Wild
         NetworkUpgrade bought;
         int paid = store.networkUpgrade != null && store.networkUpgrade.TryGetValue(id, out bought) ? bought.GetCost() : up.GetCost();
         store.wildFavor += paid;
-        Notice.Post("Wild: \"Nothing to fix. Keep your money.\"", "There was nothing for Wild to do there, so he gave the price back as Favor.", Notice.Neutral);
+        Notice.Post(Tr.T("Wild: \"Nothing to fix. Keep your money.\""), Tr.T("There was nothing for Wild to do there, so he gave the price back as Favor."), Notice.Neutral);
     }
 
     // ----- make it go away -----------------------------------------------
@@ -184,24 +184,24 @@ public static class Wild
         {
             if (today <= v.Value)
             {
-                who.Add(People.FactionName(v.Key) + " (" + (v.Value - today + 1) + " more days)");
+                who.Add(People.FactionName(v.Key) + " (" + (v.Value - today + 1) + Tr.T(" more days)"));
             }
         }
 
         foreach (string f in People.State.RetaliationDay.Keys)
         {
-            who.Add(People.FactionName(f) + " plans a hit");
+            who.Add(People.FactionName(f) + Tr.T(" plans a hit"));
         }
 
-        return who.Count == 0 ? "nobody is after you. Wild would refund you." : News.JoinNames(who) + ".";
+        return who.Count == 0 ? Tr.T("nobody is after you. Wild would refund you.") : News.JoinNames(who) + ".";
     }
 
     private static void DoBury()
     {
         People.State.VendettaUntil.Clear();
         People.State.RetaliationDay.Clear();
-        News.Add("Corridor feud quietly ends", "A dispute between a Lower Levels shop and several station crews ended this week without a shot fired. Nobody will say who brokered it.", 2);
-        Notice.Post("Wild made it go away.", "Every vendetta against you is over and no one is planning a hit on your storefront. The people involved still remember what happened; they have just agreed to let it go.", Notice.Good);
+        News.Add(Tr.T("Corridor feud quietly ends"), Tr.T("A dispute between a Lower Levels shop and several station crews ended this week without a shot fired. Nobody will say who brokered it."), 2);
+        Notice.Post(Tr.T("Wild made it go away."), Tr.T("Every vendetta against you is over and no one is planning a hit on your storefront. The people involved still remember what happened; they have just agreed to let it go."), Notice.Good);
     }
 
     // ----- clean papers --------------------------------------------------
@@ -216,7 +216,7 @@ public static class Wild
     private static string CleanStatus()
     {
         int shift = Aftermath.InspectionShift();
-        return CanClean() ? "inspections are coming about " + Math.Max(1, shift) + " day(s) sooner than normal." : "no extra pressure on you. Wild would refund you.";
+        return CanClean() ? Tr.T("inspections are coming about ") + Math.Max(1, shift) + Tr.T(" day(s) sooner than normal.") : Tr.T("no extra pressure on you. Wild would refund you.");
     }
 
     private static void DoClean()
@@ -230,7 +230,7 @@ public static class Wild
             s.WasteUntil = today;
         }
 
-        Notice.Post("Wild cleaned your file.", "Security's extra attention on your shop is gone: inspections are back to their normal schedule.", Notice.Good);
+        Notice.Post(Tr.T("Wild cleaned your file."), Tr.T("Security's extra attention on your shop is gone: inspections are back to their normal schedule."), Notice.Good);
     }
 
     // ----- spring the clerk ----------------------------------------------
@@ -244,15 +244,15 @@ public static class Wild
     {
         if (Clerk.State.Fate == 2)
         {
-            return Clerk.Name + " is in holding for " + Math.Max(0, Clerk.State.ReturnDay - People.Today()) + " more day(s).";
+            return Clerk.Name + Tr.T(" is in holding for ") + Math.Max(0, Clerk.State.ReturnDay - People.Today()) + Tr.T(" more day(s).");
         }
 
         if (Clerk.State.Fate == 1)
         {
-            return "the official is dead. Nobody can get her out. Wild would refund you.";
+            return Tr.T("the official is dead. Nobody can get her out. Wild would refund you.");
         }
 
-        return "the official is not in holding. Wild would refund you.";
+        return Tr.T("the official is not in holding. Wild would refund you.");
     }
 
     private static void DoSpring()
@@ -266,8 +266,8 @@ public static class Wild
         Clerk.ResetBribeDebt();
         Rep.Mod(StoreClient.FACTION_SECURITY, -3, false);
         Rep.Mod("FACTION_UPPER_LEVEL", 2, false);
-        News.Add("Extortion charges against Trade Board official dropped", name + " walked out of holding this week after witnesses withdrew their statements. Security calls it \"a procedural matter\".", 3);
-        Notice.Post(name + " is out, and knows who to thank.", name + " is back on your corridor. She owes you: no bribe debt and the permit stays 25% cheaper. Security noticed the case fell apart: Security reputation -3.", Notice.Good);
+        News.Add(Tr.T("Extortion charges against Trade Board official dropped"), name + Tr.T(" walked out of holding this week after witnesses withdrew their statements. Security calls it \"a procedural matter\"."), 3);
+        Notice.Post(name + Tr.T(" is out, and knows who to thank."), name + Tr.T(" is back on your corridor. She owes you: no bribe debt and the permit stays 25% cheaper. Security noticed the case fell apart: Security reputation -3."), Notice.Good);
     }
 
     // ----- smooth things over / calm the corridor -------------------------
@@ -287,7 +287,7 @@ public static class Wild
     private static string SmoothStatus()
     {
         List<Person> g = Grudges();
-        return g.Count == 0 ? "nobody Wild can talk round holds a grudge. Wild would refund you." : News.JoinNames(g.Select(p => p.Name).ToList()) + ".";
+        return g.Count == 0 ? Tr.T("nobody Wild can talk round holds a grudge. Wild would refund you.") : News.JoinNames(g.Select(p => p.Name).ToList()) + ".";
     }
 
     private static void DoSmooth()
@@ -300,13 +300,13 @@ public static class Wild
             names.Add(p.Name);
         }
 
-        Notice.Post("Wild smoothed things over.", News.JoinNames(names) + (names.Count == 1 ? " doesn't" : " don't") + " hold it against you any more. Wild's round cost more than the drinks.", Notice.Good);
+        Notice.Post(Tr.T("Wild smoothed things over."), News.JoinNames(names) + (names.Count == 1 ? Tr.T(" doesn't") : Tr.T(" don't")) + Tr.T(" hold it against you any more. Wild's round cost more than the drinks."), Notice.Good);
     }
 
     private static void DoCalm()
     {
         Confiscation.State.CalmDay = People.Today();
-        Notice.Post("Wild calmed the corridor.", "The story going round now is that whoever got hurt at your counter had it coming. People stop staying away over it.", Notice.Good);
+        Notice.Post(Tr.T("Wild calmed the corridor."), Tr.T("The story going round now is that whoever got hurt at your counter had it coming. People stop staying away over it."), Notice.Good);
     }
 
     // ----- ask around ----------------------------------------------------
@@ -323,18 +323,18 @@ public static class Wild
         {
             if (today <= v.Value)
             {
-                away.Add(People.FactionName(v.Key) + " (" + (v.Value - today + 1) + " more day(s))");
+                away.Add(People.FactionName(v.Key) + " (" + (v.Value - today + 1) + Tr.T(" more day(s))"));
             }
         }
 
         foreach (KeyValuePair<string, int> r in People.State.RetaliationDay)
         {
-            away.Add(People.FactionName(r.Key) + " plans to hit your storefront in about " + Math.Max(0, r.Value - today) + " day(s)");
+            away.Add(People.FactionName(r.Key) + Tr.T(" plans to hit your storefront in about ") + Math.Max(0, r.Value - today) + Tr.T(" day(s)"));
         }
 
         if (away.Count > 0)
         {
-            lines.Add("Keeping their people away from you: " + string.Join("; ", away.ToArray()) + ".");
+            lines.Add(Tr.T("Keeping their people away from you: ") + string.Join("; ", away.ToArray()) + ".");
         }
 
         List<string> held = new List<string>();
@@ -345,7 +345,7 @@ public static class Wild
             if (p.Fate == People.Jailed)
             {
                 int left = p.ReleaseDay - today;
-                held.Add(p.Name + " (" + (left <= 0 ? "out any day now" : left + " more day(s)") + ")");
+                held.Add(p.Name + " (" + (left <= 0 ? Tr.T("out any day now") : left + Tr.T(" more day(s)")) + ")");
             }
             else if (p.Fate == People.Alive && p.Grudge)
             {
@@ -362,12 +362,12 @@ public static class Wild
 
         if (held.Count > 0)
         {
-            lines.Add("In holding and blaming you: " + string.Join(", ", held.ToArray()) + ".");
+            lines.Add(Tr.T("In holding and blaming you: ") + string.Join(", ", held.ToArray()) + ".");
         }
 
         if (grudge.Count > 0)
         {
-            lines.Add("Holding a grudge: " + string.Join(", ", grudge.ToArray()) + (moreGrudges > 0 ? ", and " + moreGrudges + " more" : "") + ".");
+            lines.Add(Tr.T("Holding a grudge: ") + string.Join(", ", grudge.ToArray()) + (moreGrudges > 0 ? Tr.T(", and ") + moreGrudges + Tr.T(" more") : "") + ".");
         }
 
         List<string> talk = new List<string>();
@@ -380,13 +380,13 @@ public static class Wild
 
         if (lines.Count == 0)
         {
-            lines.Add("Nobody is angry at you. Enjoy it while it lasts.");
+            lines.Add(Tr.T("Nobody is angry at you. Enjoy it while it lasts."));
         }
 
-        Notice.Toast("Wild sent word on who is angry at you. See the Nightly Report.");
+        Notice.Toast(Tr.T("Wild sent word on who is angry at you. See the Nightly Report."));
         foreach (string line in lines)
         {
-            Notice.Log("Wild: " + line, Notice.Neutral);
+            Notice.Log(Tr.T("Wild: ") + line, Notice.Neutral);
         }
     }
 
@@ -418,12 +418,12 @@ public static class Wild
         store.wildFavor -= loss;
         if (fraud)
         {
-            Notice.Log("Wild heard you turned in " + People.Describe(p) + " over money owed. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -" + loss + ".", Notice.Neutral);
+            Notice.Log(Tr.T("Wild heard you turned in ") + People.Describe(p) + Tr.T(" over money owed. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -") + loss + ".", Notice.Neutral);
             return;
         }
 
-        string who = p != null ? People.Describe(p) : (c.clientFaction == "FACTION_REVOLUTION" ? "a Revolution sympathizer" : "one of the Lower Levels");
-        Notice.Log("Wild heard you handed " + who + " to Security. He does not like snitches: Favor -" + loss + ".", Notice.Bad);
+        string who = p != null ? People.Describe(p) : (c.clientFaction == "FACTION_REVOLUTION" ? Tr.T("a Revolution sympathizer") : Tr.T("one of the Lower Levels"));
+        Notice.Log(Tr.T("Wild heard you handed ") + who + Tr.T(" to Security. He does not like snitches: Favor -") + loss + ".", Notice.Bad);
     }
 }
 
@@ -473,7 +473,7 @@ public static class WildRegisterDayPatch
             PlayerStore store = PlayerStore.Instance;
             if (store != null && store.wildFavor > 0)
             {
-                FieldManualHelper.Teach("favors", "Wild's Network has a Favors tab now.");
+                FieldManualHelper.Teach("favors", Tr.T("Wild's Network has a Favors tab now."));
             }
         });
     }

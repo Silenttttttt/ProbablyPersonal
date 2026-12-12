@@ -67,12 +67,12 @@ public static class Fakes
     }
 
     private static readonly string[] Shrugs =
-    {
+    Tr.L(new[] {
         "Knock-off. Course it is. I'll pay knock-off prices, then.",
         "Fake? Don't care. Nobody I sell to will check.",
         "It's a copy. Good copy, though. Price it like one.",
         "I know what this is. That's why I'm here."
-    };
+    });
 
     // Returns true when the buyer took the fake knowingly (and the game's
     // call-out should be skipped).
@@ -173,18 +173,18 @@ public static class FakeTrade
     private static readonly ConditionalWeakTable<StoreClient, object> Settled = new ConditionalWeakTable<StoreClient, object>();
 
     private static readonly string[] Honest =
-    {
+    Tr.L(new[] {
         "That one's a knock-off, by the way. Priced it like one.",
         "Won't lie to you: that one's a copy.",
         "Heads up, that one isn't real. You've been straight with me."
-    };
+    });
 
     private static readonly string[] Nervous =
-    {
+    Tr.L(new[] {
         "No need to look at it too close. It's good.",
         "Got it off a friend. Totally legit.",
         "You buying or inspecting? I haven't got all day."
-    };
+    });
 
     // Counterfeits and bad injectors: the only features the "who notices"
     // rules apply to. Dirty water and other conditions stay as the game has them.
@@ -324,8 +324,8 @@ public static class FakeTrade
 
         p.GoodTrades = Math.Max(0, p.GoodTrades - 3);
         p.TrustXp = 0;
-        Notice.Post(p.Name + " sold you a fake and owes you " + owed + "₵.",
-            p.Name + " sold you " + p.FakeWhat + " for " + paid + "₵. It's worth " + worth + "₵. " + Pron.Fill(p, "Trust in {them} drops, and {they} owe{s} you ") + p.FakeDebt + Pron.Fill(p, "₵. {They} might come in to pay it or deny it, or just keep away. If {they} deny{s} it or keep{s} away, you can report {them} for fraud."),
+        Notice.Post(p.Name + Tr.T(" sold you a fake and owes you ") + owed + "₵.",
+            p.Name + Tr.T(" sold you ") + p.FakeWhat + Tr.T(" for ") + paid + Tr.T("₵. It's worth ") + worth + "₵. " + Pron.Fill(p, Tr.T("Trust in {them} drops, and {they} owe{s} you ")) + p.FakeDebt + Pron.Fill(p, Tr.T("₵. {They} might come in to pay it or deny it, or just keep away. If {they} deny{s} it or keep{s} away, you can report {them} for fraud.")),
             Notice.Bad);
     }
 
@@ -354,9 +354,9 @@ public static class FakeTrade
         }
 
         p.FakeDenied = true;
-        Notice.Say(p.Name, One("Never sold you nothing.", "A fake? Not from me. Check your own stock.", "You can't prove that was mine."));
-        Notice.Post(p.Name + Pron.Fill(p, " denies selling you a fake."),
-            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ". " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + DebtCollect.Owed(p) + Pron.Fill(p, "₵ back. Or pull the shotgun on {them} and see if {they} pay{s} up."),
+        Notice.Say(p.Name, One(Tr.T("Never sold you nothing."), Tr.T("A fake? Not from me. Check your own stock."), Tr.T("You can't prove that was mine.")));
+        Notice.Post(p.Name + Pron.Fill(p, Tr.T(" denies selling you a fake.")),
+            p.Name + Tr.T(" won't admit to ") + (p.FakeWhat ?? Tr.T("the fake")) + ". " + Pron.Fill(p, Tr.T("Report {them} and Security counts it as fraud: {they} get{s} held and you get your ")) + DebtCollect.Owed(p) + Pron.Fill(p, Tr.T("₵ back. Or pull the shotgun on {them} and see if {they} pay{s} up.")),
             Notice.Bad);
     }
 
@@ -392,7 +392,7 @@ public static class FakeTrade
     {
         // Broke sellers pay what they can the first time and owe the rest,
         // the same way a tab works; the second time they pay it all.
-        string what = p.FakeWhat ?? "the fake";
+        string what = p.FakeWhat ?? Tr.T("the fake");
         bool part = p.Trait == "broke" && p.FakeMisses == 0 && p.FakeDebt >= 4;
         int total = p.FakeDebt;
         int pay = part ? p.FakeDebt / 2 : p.FakeDebt;
@@ -402,23 +402,23 @@ public static class FakeTrade
         {
             p.FakeMisses++;
             p.FakeDueDay = People.Today() + 2 + Rng.Next(3);
-            Notice.Say(p.Name, "It's all I've got. " + pay + "₵ now, the other " + p.FakeDebt + "₵ in a couple of days. I swear.");
-            Notice.Post(p.Name + " paid half of what " + Pron.Fill(p, "{they} owe{s}") + ".",
-                p.Name + " could only pay " + pay + "₵ of the " + total + "₵ for " + what + ". The other " + p.FakeDebt + "₵ is due by day " + p.FakeDueDay + ".",
+            Notice.Say(p.Name, Tr.T("It's all I've got. ") + pay + Tr.T("₵ now, the other ") + p.FakeDebt + Tr.T("₵ in a couple of days. I swear."));
+            Notice.Post(p.Name + Tr.T(" paid half of what ") + Pron.Fill(p, Tr.T("{they} owe{s}")) + ".",
+                p.Name + Tr.T(" could only pay ") + pay + Tr.T("₵ of the ") + total + Tr.T("₵ for ") + what + Tr.T(". The other ") + p.FakeDebt + Tr.T("₵ is due by day ") + p.FakeDueDay + ".",
                 Notice.Neutral);
-            Slip.Give("Fake: half paid", Slip.Dated(p.Name + " could only pay half: " + pay + "₵ of the " + total + "₵ for " + what + ". The other " + p.FakeDebt + "₵ is due by day " + p.FakeDueDay + "."));
+            Slip.Give(Tr.T("Fake: half paid"), Slip.Dated(p.Name + Tr.T(" could only pay half: ") + pay + Tr.T("₵ of the ") + total + Tr.T("₵ for ") + what + Tr.T(". The other ") + p.FakeDebt + Tr.T("₵ is due by day ") + p.FakeDueDay + "."));
             return;
         }
 
         p.FakeMisses = 0;
         int back = TakeBack(p);
         PlayerStore.Instance.playerCash += back;
-        Notice.Say(p.Name, back > 0 ? "Here. And give me that thing back. We're square." : "Didn't know it was bad. We're square.");
-        string took = back > 0 ? " " + Pron.Fill(p, "{They} took ") + what + " back and paid its " + back + "₵ on top, so you got back everything you paid." : "";
-        Notice.Post(p.Name + " pays you back " + (pay + back) + "₵.",
-            p.Name + " paid " + pay + "₵ for " + what + "." + took,
+        Notice.Say(p.Name, back > 0 ? Tr.T("Here. And give me that thing back. We're square.") : Tr.T("Didn't know it was bad. We're square."));
+        string took = back > 0 ? " " + Pron.Fill(p, Tr.T("{They} took ")) + what + Tr.T(" back and paid its ") + back + Tr.T("₵ on top, so you got back everything you paid.") : "";
+        Notice.Post(p.Name + Tr.T(" pays you back ") + (pay + back) + "₵.",
+            p.Name + Tr.T(" paid ") + pay + Tr.T("₵ for ") + what + "." + took,
             Notice.Good);
-        Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + (pay + back) + "₵ for " + what + "." + took + DebtCollect.Left(p)));
+        Slip.Give(Tr.T("Fake paid back"), Slip.Dated(p.Name + Tr.T(" paid you ") + (pay + back) + Tr.T("₵ for ") + what + "." + took + DebtCollect.Left(p)));
         p.GoodTrades += 1;
     }
 
@@ -447,7 +447,7 @@ public static class FakeTrade
             }
 
             p.FakeDenied = true;
-            Notice.Log(p.Name + Pron.Fill(p, " has been avoiding your shop since you found the fake. If {they} show{s} up again, you can report {them} for fraud and get your ") + p.FakeDebt + "₵ back.", Notice.Bad);
+            Notice.Log(p.Name + Pron.Fill(p, Tr.T(" has been avoiding your shop since you found the fake. If {they} show{s} up again, you can report {them} for fraud and get your ")) + p.FakeDebt + Tr.T("₵ back."), Notice.Bad);
         }
     }
 
@@ -536,16 +536,16 @@ public static class FakeTrade
         DebtCollect.Clear(p);
         if (!fraud)
         {
-            Notice.Log("Security recovered the " + (tab + fake) + "₵ " + p.Name + " owed you.", Notice.Good);
-            Slip.Give("Debt recovered", Slip.Dated("Security recovered " + (tab + fake) + "₵ from " + p.Name + (tab > 0 ? " for the tab " + Pron.Fill(p, "{they}") + " refused to pay" : "") + (fake > 0 ? (tab > 0 ? " and " : " for ") + (p.FakeWhat ?? "a fake") : "") + ". Added to your account."));
+            Notice.Log(Tr.T("Security recovered the ") + (tab + fake) + "₵ " + p.Name + Tr.T(" owed you."), Notice.Good);
+            Slip.Give(Tr.T("Debt recovered"), Slip.Dated(Tr.T("Security recovered ") + (tab + fake) + Tr.T("₵ from ") + p.Name + (tab > 0 ? Tr.T(" for the tab ") + Pron.Fill(p, "{they}") + Tr.T(" refused to pay") : "") + (fake > 0 ? (tab > 0 ? Tr.T(" and ") : Tr.T(" for ")) + (p.FakeWhat ?? Tr.T("a fake")) : "") + Tr.T(". Added to your account.")));
             return;
         }
 
         int debt = fake + tab;
         Rep.Mod(StoreClient.FACTION_SECURITY, 1);
-        News.Add("Fraud arrest on the Lower Levels", People.Describe(p) + " was detained for selling forged goods after a shopkeeper pressed charges.", 2);
-        Notice.Log("Security recovered the " + debt + "₵ " + p.Name + " owed you for " + (p.FakeWhat ?? "the fake") + (tab > 0 ? " and " + Pron.Fill(p, "{their}") + " tab" : "") + ".", Notice.Good);
-        Slip.Give("Fraud: money recovered", Slip.Dated("Security recovered " + debt + "₵ from " + p.Name + " for " + (p.FakeWhat ?? "the fake") + (tab > 0 ? " (" + fake + "₵) and " + Pron.Fill(p, "{their}") + " unpaid tab (" + tab + "₵)" : "") + ". Added to your account."));
+        News.Add(Tr.T("Fraud arrest on the Lower Levels"), People.Describe(p) + Tr.T(" was detained for selling forged goods after a shopkeeper pressed charges."), 2);
+        Notice.Log(Tr.T("Security recovered the ") + debt + "₵ " + p.Name + Tr.T(" owed you for ") + (p.FakeWhat ?? Tr.T("the fake")) + (tab > 0 ? Tr.T(" and ") + Pron.Fill(p, "{their}") + Tr.T(" tab") : "") + ".", Notice.Good);
+        Slip.Give(Tr.T("Fraud: money recovered"), Slip.Dated(Tr.T("Security recovered ") + debt + Tr.T("₵ from ") + p.Name + Tr.T(" for ") + (p.FakeWhat ?? Tr.T("the fake")) + (tab > 0 ? " (" + fake + Tr.T("₵) and ") + Pron.Fill(p, "{their}") + Tr.T(" unpaid tab (") + tab + "₵)" : "") + Tr.T(". Added to your account.")));
     }
 
     public static string Status(Person p)
@@ -557,10 +557,10 @@ public static class FakeTrade
 
         if (p.FakeDebt > 0)
         {
-            return "Owes you " + p.FakeDebt + "₵ for a fake" + (p.FakeDenied ? " · Reportable" : "");
+            return Tr.T("Owes you ") + p.FakeDebt + Tr.T("₵ for a fake") + (p.FakeDenied ? Tr.T(" · Reportable") : "");
         }
 
-        return "Sold you a fake before";
+        return Tr.T("Sold you a fake before");
     }
 
     // Street price a knowing buyer pays for a fake that's out in the open.
@@ -608,8 +608,8 @@ public static class FakeTrade
         f.identifier = "mcStreetDemand";
         f.category = "mcStreetDemand";
         f.valueStage = ItemFeature.ValueStage.Market;
-        f.SetPublicDisplay("Street demand for knock-offs");
-        f.SetActualDisplay("Street demand for knock-offs");
+        f.SetPublicDisplay(Tr.T("Street demand for knock-offs"));
+        f.SetActualDisplay(Tr.T("Street demand for knock-offs"));
         f.isFeatureMatch = true;
         f.SetPreExposedValueMod(pct);
         item.AddItemFeature(f);

@@ -136,70 +136,70 @@ public static class Confiscation
         // NextDialogue() would reuse the game's lines: drop them first.
         pause.nextDialogue = null;
         Dialogue d = pause.NextDialogue().SetText(sec, One(
-            "Hey, what the hell?! You just killed a real person!",
-            "That's... that's not an Aug. That's a citizen. You shot a citizen!",
-            "No implants. No nothing. This was a person, Shopkeeper!",
-            "Scanner's clean. You just put down an innocent customer.",
-            "Oh, for... That's blood. Real blood. What have you done?",
-            "Not an Aug. Not even close. You just murdered someone in your own shop.",
-            "Stop. Put it down. That was a human being."));
+            Tr.T("Hey, what the hell?! You just killed a real person!"),
+            Tr.T("That's... that's not an Aug. That's a citizen. You shot a citizen!"),
+            Tr.T("No implants. No nothing. This was a person, Shopkeeper!"),
+            Tr.T("Scanner's clean. You just put down an innocent customer."),
+            Tr.T("Oh, for... That's blood. Real blood. What have you done?"),
+            Tr.T("Not an Aug. Not even close. You just murdered someone in your own shop."),
+            Tr.T("Stop. Put it down. That was a human being.")));
 
         if (priorKills > 0)
         {
             d = d.NextDialogue().SetText(sec, One(
-                "And this isn't the first body out of this shop, is it?",
-                "Again. Your name is already on my screen for the last one.",
-                "How many is that now? Don't answer.",
-                "We just finished the paperwork on your last 'mistake'.",
-                "Twice in a few days. That's not an accident, that's a habit.",
-                "The morgue knows your address by now."));
+                Tr.T("And this isn't the first body out of this shop, is it?"),
+                Tr.T("Again. Your name is already on my screen for the last one."),
+                Tr.T("How many is that now? Don't answer."),
+                Tr.T("We just finished the paperwork on your last 'mistake'."),
+                Tr.T("Twice in a few days. That's not an accident, that's a habit."),
+                Tr.T("The morgue knows your address by now.")));
         }
         else if (priorRobs > 0)
         {
             d = d.NextDialogue().SetText(sec, One(
-                "First the hold-ups, now this. We've heard about your counter.",
-                "People say you've been waving that thing at customers for their wallets.",
-                "We had complaints about you and that shotgun. Now we have a corpse.",
-                "Robbing people wasn't enough, then?",
-                "I read the complaints about you this morning. I should have come sooner.",
-                "Customers have been reporting you. Now I see why."));
+                Tr.T("First the hold-ups, now this. We've heard about your counter."),
+                Tr.T("People say you've been waving that thing at customers for their wallets."),
+                Tr.T("We had complaints about you and that shotgun. Now we have a corpse."),
+                Tr.T("Robbing people wasn't enough, then?"),
+                Tr.T("I read the complaints about you this morning. I should have come sooner."),
+                Tr.T("Customers have been reporting you. Now I see why.")));
         }
 
         d = d.NextDialogue().SetText(sec, One(
-            "We will start a manslaughter investigation on you.",
-            "There'll be a manslaughter case. Don't leave the station.",
-            "This goes on your file as manslaughter. Expect questions.",
-            "I'm opening a manslaughter investigation. Effective now.",
-            "Manslaughter. That's the word that'll be on the report.",
-            "Someone upstairs will want to know about this. Manslaughter, at least."));
+            Tr.T("We will start a manslaughter investigation on you."),
+            Tr.T("There'll be a manslaughter case. Don't leave the station."),
+            Tr.T("This goes on your file as manslaughter. Expect questions."),
+            Tr.T("I'm opening a manslaughter investigation. Effective now."),
+            Tr.T("Manslaughter. That's the word that'll be on the report."),
+            Tr.T("Someone upstairs will want to know about this. Manslaughter, at least.")));
 
         if (take)
         {
             d = d.NextDialogue().SetText(sec, One(
-                "Hand over the shotgun. You'll get it back when this is cleared up.",
-                "The gun. Now. Security property, Security decides who holds it.",
-                "Give me the shotgun. Slowly. Stock first.",
-                "That weapon is evidence now. Hand it over.",
-                "You're done carrying that. Hand it here.",
-                "Shotgun on the counter. You've lost the right to it for now."))
+                Tr.T("Hand over the shotgun. You'll get it back when this is cleared up."),
+                Tr.T("The gun. Now. Security property, Security decides who holds it."),
+                Tr.T("Give me the shotgun. Slowly. Stock first."),
+                Tr.T("That weapon is evidence now. Hand it over."),
+                Tr.T("You're done carrying that. Hand it here."),
+                Tr.T("Shotgun on the counter. You've lost the right to it for now.")))
                 .NextDialogue().SetText(sec, One(
-                "When the investigation cools off, an officer will bring it back.",
-                "Keep your nose clean and you'll see it again.",
-                "Augs or not, we're not arming a killer.",
-                "If the Augs come knocking, call us. Like everyone else.",
-                "It comes back when your file says you can be trusted with it.",
-                "Don't make me come back for anything else."));
+                Tr.T("When the investigation cools off, an officer will bring it back."),
+                Tr.T("Keep your nose clean and you'll see it again."),
+                Tr.T("Augs or not, we're not arming a killer."),
+                Tr.T("If the Augs come knocking, call us. Like everyone else."),
+                Tr.T("It comes back when your file says you can be trusted with it."),
+                Tr.T("Don't make me come back for anything else.")));
         }
         else
         {
             d = d.NextDialogue().SetText(sec, One(
-                "You can keep the gun for now. We can't afford missing out on taking out the Augs.",
-                "Keep the shotgun. For now. The Augs are a bigger problem than you.",
-                "I should take that gun off you. But we need every barrel pointed at the Augs.",
-                "The shotgun stays with you. Make sure the next one you shoot is an Aug.",
-                "We're stretched thin. Keep the weapon. Don't make me regret it.",
-                "Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you.",
-                "Hold on to it. But next time, scan before you shoot."));
+                Tr.T("You can keep the gun for now. We can't afford missing out on taking out the Augs."),
+                Tr.T("Keep the shotgun. For now. The Augs are a bigger problem than you."),
+                Tr.T("I should take that gun off you. But we need every barrel pointed at the Augs."),
+                Tr.T("The shotgun stays with you. Make sure the next one you shoot is an Aug."),
+                Tr.T("We're stretched thin. Keep the weapon. Don't make me regret it."),
+                Tr.T("Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you."),
+                Tr.T("Hold on to it. But next time, scan before you shoot.")));
         }
 
         d.SetEndAction(() =>
@@ -240,12 +240,12 @@ public static class Confiscation
         // A worse record, a longer wait: 3 days, 3 more per recent killing
         // (this one included), 1 per robbery, 2 more each time it's been taken.
         State.HoldDays = Math.Max(MinHoldDays, Severity.Scale(MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1)));
-        Notice.Post("Security took your shotgun.",
-            "Security confiscated your shotgun pending the investigation. " + (Investigation() < ReturnBelow
-                ? "They'll bring it back in " + State.HoldDays + " days if the investigation on you stays under " + ReturnBelow + "% (now " + Investigation() + "%)."
-                : "It comes back once the investigation on you is under " + ReturnBelow + "% (now " + Investigation() + "%), and not before " + State.HoldDays + " days have passed."),
+        Notice.Post(Tr.T("Security took your shotgun."),
+            Tr.T("Security confiscated your shotgun pending the investigation. ") + (Investigation() < ReturnBelow
+                ? Tr.T("They'll bring it back in ") + State.HoldDays + Tr.T(" days if the investigation on you stays under ") + ReturnBelow + Tr.T("% (now ") + Investigation() + "%)."
+                : Tr.T("It comes back once the investigation on you is under ") + ReturnBelow + Tr.T("% (now ") + Investigation() + Tr.T("%), and not before ") + State.HoldDays + Tr.T(" days have passed.")),
             Notice.Bad);
-        News.Add("Shopkeeper disarmed after shooting", "Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.", 3);
+        News.Add(Tr.T("Shopkeeper disarmed after shooting"), Tr.T("Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way."), 3);
     }
 
     // Each morning: is it time to give it back?
@@ -266,7 +266,7 @@ public static class Confiscation
         {
             State.Confiscated = false;
             State.ReturnQueuedDay = -1;
-            Notice.Log("The Aug emergency is over. Security is keeping your shotgun for good.", Notice.Neutral);
+            Notice.Log(Tr.T("The Aug emergency is over. Security is keeping your shotgun for good."), Notice.Neutral);
             return;
         }
 
@@ -279,7 +279,7 @@ public static class Confiscation
         if (State.ReturnQueuedDay >= 0 && State.ReturnQueuedDay < today)
         {
             // The officer never made it to the counter: it was left at the shutter.
-            GiveBack("An officer left your shotgun at the shutter overnight with a note: \"Investigation cooled off. Behave.\"");
+            GiveBack(Tr.T("An officer left your shotgun at the shutter overnight with a note: \"Investigation cooled off. Behave.\""));
             return;
         }
 
@@ -287,11 +287,11 @@ public static class Confiscation
         {
             store.storeClientManager.AddNextClient(ReturnOfficer());
             State.ReturnQueuedDay = today;
-            Notice.Log("Security's investigation on you is down to " + Investigation() + "%. An officer is bringing your shotgun back today.", Notice.Good);
+            Notice.Log(Tr.T("Security's investigation on you is down to ") + Investigation() + Tr.T("%. An officer is bringing your shotgun back today."), Notice.Good);
         }
     }
 
-    public static void GiveBack(string why, string title = "Security returned your shotgun.")
+    public static void GiveBack(string why, string title = null)
     {
         State.Confiscated = false;
         State.ReturnQueuedDay = -1;
@@ -305,7 +305,7 @@ public static class Confiscation
             _returning = false;
         }
 
-        Notice.Post(title, why, Notice.Good);
+        Notice.Post(title ?? Tr.T("Security returned your shotgun."), why, Notice.Good);
     }
 
     // The game's own permit and all-clear code hands the gun back on its own; not while it's held.
@@ -326,19 +326,19 @@ public static class Confiscation
             clientIntent = StoreClient.ClientIntent.DIALOGUE
         };
         c.mainDialogue.SetText("CLIENT", One(
-            "Shopkeeper. I've got something of yours.",
-            "Morning. Your file's gone quiet, so this goes back to you.",
-            "Investigation's cooled off. Here's your shotgun.",
-            "The sergeant signed off on it. One shotgun, returned to owner.",
-            "You've kept your head down. Credit where it's due. Here.",
-            "Evidence locker needed the space. Take it."))
+            Tr.T("Shopkeeper. I've got something of yours."),
+            Tr.T("Morning. Your file's gone quiet, so this goes back to you."),
+            Tr.T("Investigation's cooled off. Here's your shotgun."),
+            Tr.T("The sergeant signed off on it. One shotgun, returned to owner."),
+            Tr.T("You've kept your head down. Credit where it's due. Here."),
+            Tr.T("Evidence locker needed the space. Take it.")))
             .NextDialogue().SetText("CLIENT", One(
-            "Point it at Augs. Only Augs.",
-            "Scan first. Shoot second. Got it?",
-            "Next body that isn't an Aug, you won't see it again.",
-            "We'll be watching what you do with it.",
-            "Don't make me write this report twice.",
-            "Try to keep the bodies in the right column this time."))
+            Tr.T("Point it at Augs. Only Augs."),
+            Tr.T("Scan first. Shoot second. Got it?"),
+            Tr.T("Next body that isn't an Aug, you won't see it again."),
+            Tr.T("We'll be watching what you do with it."),
+            Tr.T("Don't make me write this report twice."),
+            Tr.T("Try to keep the bodies in the right column this time.")))
             .SetEndAction(() =>
             {
                 ModSafety.Try("Confiscation.OfficerReturn", () => GiveBack("An officer returned your shotgun: Security's investigation on you is under " + ReturnBelow + "%."));
@@ -350,10 +350,10 @@ public static class Confiscation
 
     public static string Status()
     {
-        return "shotgun " + (PlayerStore.Instance != null && PlayerStore.Instance.isShootingUnlocked ? "held" : "not held")
-            + ", confiscated " + State.Confiscated + (State.Confiscated ? " since day " + State.ConfiscatedDay + (State.ReturnQueuedDay >= 0 ? ", return officer queued day " + State.ReturnQueuedDay : "") : "")
-            + "; investigation " + Investigation() + "%; record " + (PlayerStore.Instance != null && PlayerStore.Instance.secData != null ? PlayerStore.Instance.secData.GetTotalCrimeValue() : -1) + " (warned band " + State.SentenceBand + "); severity x" + Severity.Factor + "; Security rep " + StoreReputation.GetSecReputation() + (StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED") ? " (ignores calls)" : "") + "; recent kills " + Recent(State.Kills) + ", robberies " + Recent(State.Robberies) + ", reported " + Recent(State.Reported) + ", times taken " + State.TimesTaken
-            + "; next non-aug kill: " + Score() + "% chance they take it";
+        return "shotgun " + (PlayerStore.Instance != null && PlayerStore.Instance.isShootingUnlocked ? "held" : Tr.T("not held"))
+            + Tr.T(", confiscated ") + State.Confiscated + (State.Confiscated ? Tr.T(" since day ") + State.ConfiscatedDay + (State.ReturnQueuedDay >= 0 ? Tr.T(", return officer queued day ") + State.ReturnQueuedDay : "") : "")
+            + Tr.T("; investigation ") + Investigation() + Tr.T("%; record ") + (PlayerStore.Instance != null && PlayerStore.Instance.secData != null ? PlayerStore.Instance.secData.GetTotalCrimeValue() : -1) + Tr.T(" (warned band ") + State.SentenceBand + Tr.T("); severity x") + Severity.Factor + Tr.T("; Security rep ") + StoreReputation.GetSecReputation() + (StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED") ? Tr.T(" (ignores calls)") : "") + Tr.T("; recent kills ") + Recent(State.Kills) + Tr.T(", robberies ") + Recent(State.Robberies) + Tr.T(", reported ") + Recent(State.Reported) + Tr.T(", times taken ") + State.TimesTaken
+            + Tr.T("; next non-aug kill: ") + Score() + Tr.T("% chance they take it");
     }
 
     // Debug: confiscate | gunback [force] | investigation [n]

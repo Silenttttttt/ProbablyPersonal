@@ -103,11 +103,11 @@ public static class Gift
         // morning from the total); just a running toast while giving.
         if (!first)
         {
-            Notice.Toast("Given to " + who + " so far: " + _given + " credits' worth.");
+            Notice.Toast(Tr.T("Given to ") + who + Tr.T(" so far: ") + _given + Tr.T(" credits' worth."));
             return;
         }
 
-        Notice.Toast("You gave " + who + " the " + what + " for free.");
+        Notice.Toast(Tr.T("You gave ") + who + Tr.T(" the ") + what + Tr.T(" for free."));
     }
 
     public static void OnClientChanged(StoreClient c)
@@ -172,55 +172,55 @@ public static class Gift
             case "sickChildCaretaker":
                 sets = new[]
                 {
-                    new[] { "She's walking again. Eating, even.", "The clinic said she wouldn't make the week. You didn't even charge me.", "It isn't much. It's everything I saved since. Take it." },
-                    new[] { "She drew you a picture. I told her not to, it's embarrassing. Here it is anyway.", "The fever broke the night after. I sat up watching her breathe.", "And this. Don't argue with me." },
-                    new[] { "Do you remember me? The girl with the fever?", "She's back at school. Complaining about it, which means she's well.", "I promised I'd come back. Here." }
+                    new[] { Tr.T("She's walking again. Eating, even."), Tr.T("The clinic said she wouldn't make the week. You didn't even charge me."), Tr.T("It isn't much. It's everything I saved since. Take it.") },
+                    new[] { Tr.T("She drew you a picture. I told her not to, it's embarrassing. Here it is anyway."), Tr.T("The fever broke the night after. I sat up watching her breathe."), Tr.T("And this. Don't argue with me.") },
+                    new[] { Tr.T("Do you remember me? The girl with the fever?"), Tr.T("She's back at school. Complaining about it, which means she's well."), Tr.T("I promised I'd come back. Here.") }
                 };
                 break;
             case "woundedMan":
                 sets = new[]
                 {
-                    new[] { "Remember me? You patched me up and asked for nothing.", "My people asked who helped me. I told them.", "This is from them. And if anyone gives you trouble down here, say my name." },
-                    new[] { "Stitches came out yesterday. Ugly scar. I like it.", "The ones who shot me had a bad week after. Not your concern.", "This is your share. We pay our debts." },
-                    new[] { "You probably thought I died in some vent.", "Nearly did. Then I remembered I owed a shopkeeper.", "Take it. And keep your back door locked on Fridays. Trust me." }
+                    new[] { Tr.T("Remember me? You patched me up and asked for nothing."), Tr.T("My people asked who helped me. I told them."), Tr.T("This is from them. And if anyone gives you trouble down here, say my name.") },
+                    new[] { Tr.T("Stitches came out yesterday. Ugly scar. I like it."), Tr.T("The ones who shot me had a bad week after. Not your concern."), Tr.T("This is your share. We pay our debts.") },
+                    new[] { Tr.T("You probably thought I died in some vent."), Tr.T("Nearly did. Then I remembered I owed a shopkeeper."), Tr.T("Take it. And keep your back door locked on Fridays. Trust me.") }
                 };
                 break;
             case "lover":
                 sets = new[]
                 {
-                    new[] { "I'm doing better. I don't know what I was thinking that night.", "You treated me like a person when I wasn't acting like one.", "I found work. Here, for what you gave me." },
-                    new[] { "I'm seeing someone new. Slowly. Carefully.", "That night... I'm glad you didn't sell me what I asked for first.", "This is for listening. Nobody else did." },
-                    new[] { "I moved decks. New cabin, new neighbours, new me. Mostly.", "I kept thinking about how kind you were.", "Please. For you." }
+                    new[] { Tr.T("I'm doing better. I don't know what I was thinking that night."), Tr.T("You treated me like a person when I wasn't acting like one."), Tr.T("I found work. Here, for what you gave me.") },
+                    new[] { Tr.T("I'm seeing someone new. Slowly. Carefully."), Tr.T("That night... I'm glad you didn't sell me what I asked for first."), Tr.T("This is for listening. Nobody else did.") },
+                    new[] { Tr.T("I moved decks. New cabin, new neighbours, new me. Mostly."), Tr.T("I kept thinking about how kind you were."), Tr.T("Please. For you.") }
                 };
                 break;
             case "desperateAddict":
                 sets = new[]
                 {
-                    new[] { "I'm clean. Eleven days.", "Nobody gave me anything for free before. Not once.", "I don't have much. Take this anyway." },
-                    new[] { "Three weeks. Still shaky, but three weeks.", "I got a job sorting scrap. Pays nothing. It's honest.", "Here. The first credits I didn't spend on a fix." },
-                    new[] { "I relapsed once. Then I remembered you didn't give up on me.", "So I didn't either.", "This is yours." }
+                    new[] { Tr.T("I'm clean. Eleven days."), Tr.T("Nobody gave me anything for free before. Not once."), Tr.T("I don't have much. Take this anyway.") },
+                    new[] { Tr.T("Three weeks. Still shaky, but three weeks."), Tr.T("I got a job sorting scrap. Pays nothing. It's honest."), Tr.T("Here. The first credits I didn't spend on a fix.") },
+                    new[] { Tr.T("I relapsed once. Then I remembered you didn't give up on me."), Tr.T("So I didn't either."), Tr.T("This is yours.") }
                 };
                 break;
             case "panickedShopkeeperWeaponBuyer":
                 sets = new[]
                 {
-                    new[] { "They came back, the ones who robbed me. I was ready this time.", "Shopkeepers have to look out for each other down here.", "I owe you. Here." },
-                    new[] { "Nobody's tried anything since. Word gets around.", "My stall's doing better than ever.", "Your cut. Partners look after partners." }
+                    new[] { Tr.T("They came back, the ones who robbed me. I was ready this time."), Tr.T("Shopkeepers have to look out for each other down here."), Tr.T("I owe you. Here.") },
+                    new[] { Tr.T("Nobody's tried anything since. Word gets around."), Tr.T("My stall's doing better than ever."), Tr.T("Your cut. Partners look after partners.") }
                 };
                 break;
             case "familyMother":
                 sets = new[]
                 {
-                    new[] { "The kids have been fed every day since.", "My neighbours keep asking where I got help. I tell them.", "Please, take this. Don't argue." },
-                    new[] { "Their father's money finally came through.", "I told the kids about the shopkeeper who helped. They want to meet you.", "First thing I did was come here. Take it." }
+                    new[] { Tr.T("The kids have been fed every day since."), Tr.T("My neighbours keep asking where I got help. I tell them."), Tr.T("Please, take this. Don't argue.") },
+                    new[] { Tr.T("Their father's money finally came through."), Tr.T("I told the kids about the shopkeeper who helped. They want to meet you."), Tr.T("First thing I did was come here. Take it.") }
                 };
                 break;
             default:
                 sets = new[]
                 {
-                    new[] { "You probably don't remember me.", "You helped me when I couldn't pay. I'm back on my feet now.", "This is for you. Thank you." },
-                    new[] { "I said I'd be back. People never believe that.", "Things turned around. Slowly, then all at once.", "Here. With interest." },
-                    new[] { "Remember the day I came in with nothing?", "You didn't make me beg. That matters more than you think.", "Take this. Please." }
+                    new[] { Tr.T("You probably don't remember me."), Tr.T("You helped me when I couldn't pay. I'm back on my feet now."), Tr.T("This is for you. Thank you.") },
+                    new[] { Tr.T("I said I'd be back. People never believe that."), Tr.T("Things turned around. Slowly, then all at once."), Tr.T("Here. With interest.") },
+                    new[] { Tr.T("Remember the day I came in with nothing?"), Tr.T("You didn't make me beg. That matters more than you think."), Tr.T("Take this. Please.") }
                 };
                 break;
         }
@@ -243,23 +243,23 @@ public static class Gift
             case "woundedMan":
                 cash = Math.Max(cash, 120);
                 Rep.Mod("FACTION_BLACK_MARKET", 4, false);
-                extra = " Black market reputation +4.";
+                extra = Tr.T(" Black market reputation +4.");
                 break;
             case "sickChildCaretaker":
             case "familyMother":
                 Rep.Mod("FACTION_LOWER_LEVEL", 4, false);
-                extra = " Their neighbours are talking about it: Lower Levels reputation +4.";
+                extra = Tr.T(" Their neighbours are talking about it: Lower Levels reputation +4.");
                 break;
             case "panickedShopkeeperWeaponBuyer":
                 Aftermath.State.PressureUntil = 0;
-                extra = " {They} also called in a favour with Security: any extra inspection pressure on you is gone.";
+                extra = Tr.T(" {They} also called in a favour with Security: any extra inspection pressure on you is gone.");
                 break;
         }
 
         store.ModCash(cash, true);
-        News.Add("Corridor shop's quiet kindness", r.Name + Pron.Fill(r.Name, " says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt."), 2);
-        Notice.Post(r.Name + " came back and paid you " + cash + " credits.", r.Name + " came back to repay your gift: " + cash + " credits." + Pron.Fill(r.Name, extra), Notice.Good);
-        Slip.Give("Gift repaid", Slip.Dated(r.Name + " paid you back " + cash + "₵ for what you gave " + Pron.Fill(r.Name, "{them}") + " when " + Pron.Fill(r.Name, "{they} could not pay.") + Pron.Fill(r.Name, extra)));
+        News.Add(Tr.T("Corridor shop's quiet kindness"), r.Name + Pron.Fill(r.Name, Tr.T(" says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt.")), 2);
+        Notice.Post(r.Name + Tr.T(" came back and paid you ") + cash + Tr.T(" credits."), r.Name + Tr.T(" came back to repay your gift: ") + cash + Tr.T(" credits.") + Pron.Fill(r.Name, extra), Notice.Good);
+        Slip.Give(Tr.T("Gift repaid"), Slip.Dated(r.Name + Tr.T(" paid you back ") + cash + Tr.T("₵ for what you gave ") + Pron.Fill(r.Name, "{them}") + Tr.T(" when ") + Pron.Fill(r.Name, Tr.T("{they} could not pay.")) + Pron.Fill(r.Name, extra)));
     }
 }
 
@@ -285,7 +285,7 @@ public static class GiftButtonPatch
             // Rebuild Sell at half width with the game's own builder (resizing
             // the existing one leaves its inner pieces full size), then put
             // Give for free in the other half.
-            string sellLabel = ___primaryButton.label != null ? ___primaryButton.label.text : "Sell";
+            string sellLabel = ___primaryButton.label != null ? ___primaryButton.label.text : Tr.T("Sell");
             bool sellOn = ___primaryButton.Interactable;
             System.Reflection.MethodInfo sellAll = HarmonyLib.AccessTools.Method(typeof(NegociationUIManager), "OnSellAllClick");
             TabletButton sell = TabletUI.BigButton(___frame, ___frame.buttonHost, 153f, 0f, sellLabel, () => sellAll.Invoke(ui, null), 124f);

@@ -67,18 +67,18 @@ public static class Feuds
         string[] asks = money
             ? new[]
             {
-                them + " owes me and keeps laughing about it. I need something that stops the laughing.",
-                "I lent " + them + " money. I'm done asking nicely. Got anything with an edge? Or a trigger?",
-                them + " won't pay. Maybe " + Pron.Fill(foe, "{they}") + "'ll pay attention to the right tool. You sell those?",
-                "If you had a blade, or something louder, I'd take it. " + them + " and I need to talk about what " + Pron.Fill(foe, "{they} owe{s}") + " me."
+                them + Tr.T(" owes me and keeps laughing about it. I need something that stops the laughing."),
+                Tr.T("I lent ") + them + Tr.T(" money. I'm done asking nicely. Got anything with an edge? Or a trigger?"),
+                them + Tr.T(" won't pay. Maybe ") + Pron.Fill(foe, "{they}") + Tr.T("'ll pay attention to the right tool. You sell those?"),
+                Tr.T("If you had a blade, or something louder, I'd take it. ") + them + Tr.T(" and I need to talk about what ") + Pron.Fill(foe, Tr.T("{they} owe{s}")) + Tr.T(" me.")
             }
             : new[]
             {
-                them + " has been making my life hell. If you've got something that'd make " + Pron.Fill(foe, "{them}") + " think twice, I'm buying.",
-                "You know " + them + "? Then you know why I need a weapon.",
-                "I want something that ends arguments. Mine is with " + them + ".",
-                "Don't ask what it's for. ...Fine. It's for " + them + ". Got anything?",
-                "Every time I walk past " + them + ", " + Pron.Fill(foe, "{they} start{s}") + " something. Not anymore. What have you got that cuts or shoots?"
+                them + Tr.T(" has been making my life hell. If you've got something that'd make ") + Pron.Fill(foe, "{them}") + Tr.T(" think twice, I'm buying."),
+                Tr.T("You know ") + them + Tr.T("? Then you know why I need a weapon."),
+                Tr.T("I want something that ends arguments. Mine is with ") + them + ".",
+                Tr.T("Don't ask what it's for. ...Fine. It's for ") + them + Tr.T(". Got anything?"),
+                Tr.T("Every time I walk past ") + them + ", " + Pron.Fill(foe, Tr.T("{they} start{s}")) + Tr.T(" something. Not anymore. What have you got that cuts or shoots?")
             };
         Say(c, asks[Rng.Next(asks.Length)]);
         // They said it out loud: now you know about the two of them.
@@ -165,17 +165,17 @@ public static class Feuds
     {
         int today = People.Today();
         Kin.Reveal(a, b);
-        string weapon = armedByYou ? (a.ArmedGun ? "a gun" : "a blade") : "bare hands";
+        string weapon = armedByYou ? (a.ArmedGun ? Tr.T("a gun") : Tr.T("a blade")) : Tr.T("bare hands");
         if (Rng.Next(100) >= lethal)
         {
             string[] hurt =
-            {
-                a.Name + " and " + b.Name + " finally went at each other. " + b.Name + " is at the clinic.",
-                a.Name + " caught up with " + b.Name + " in a stairwell. " + First(b) + " will live, but won't forget it.",
-                "A fight on the corridor: " + a.Name + " put " + b.Name + " in the clinic.",
-                b.Name + " got the worst of it when " + a.Name + " came looking. Nobody called Security."
+            new[] {
+                a.Name + Tr.T(" and ") + b.Name + Tr.T(" finally went at each other. ") + b.Name + Tr.T(" is at the clinic."),
+                a.Name + Tr.T(" caught up with ") + b.Name + Tr.T(" in a stairwell. ") + First(b) + Tr.T(" will live, but won't forget it."),
+                Tr.T("A fight on the corridor: ") + a.Name + Tr.T(" put ") + b.Name + Tr.T(" in the clinic."),
+                b.Name + Tr.T(" got the worst of it when ") + a.Name + Tr.T(" came looking. Nobody called Security.")
             };
-            Notice.Log("Corridor talk: " + hurt[Rng.Next(hurt.Length)] + (armedByYou ? " " + First(a) + " had " + weapon + " from your shop." : ""), armedByYou ? Notice.Bad : Notice.Neutral);
+            Notice.Log(Tr.T("Corridor talk: ") + hurt[Rng.Next(hurt.Length)] + (armedByYou ? " " + First(a) + Tr.T(" had ") + weapon + Tr.T(" from your shop.") : ""), armedByYou ? Notice.Bad : Notice.Neutral);
             if (armedByYou && Rng.Next(100) < 40) People.Hate(b, First(a) + " hurt them with a weapon from your shop");
             return;
         }
@@ -192,11 +192,11 @@ public static class Feuds
             Ledger(today, a, "arrested for killing " + b.Name);
         }
 
-        News.Add("Killed over a feud",
-            b.Name + " was found dead on the Lower Levels. Neighbours say " + a.Name + " had been after " + Pron.Fill(b, "{them}") + " for weeks"
-            + (armedByYou ? ", and came with " + weapon + " bought at a corridor shop" : "") + ". "
-            + (caught ? a.Name + " is in Security holding." : "Security has not made an arrest."), 3);
-        Notice.Log(b.Name + " was killed by " + a.Name + (armedByYou ? ", with " + weapon + " from your shop" : "") + ". " + (caught ? First(a) + " is in holding." : First(a) + " is still out there."), Notice.Bad);
+        News.Add(Tr.T("Killed over a feud"),
+            b.Name + Tr.T(" was found dead on the Lower Levels. Neighbours say ") + a.Name + Tr.T(" had been after ") + Pron.Fill(b, "{them}") + Tr.T(" for weeks")
+            + (armedByYou ? Tr.T(", and came with ") + weapon + Tr.T(" bought at a corridor shop") : "") + ". "
+            + (caught ? a.Name + Tr.T(" is in Security holding.") : Tr.T("Security has not made an arrest.")), 3);
+        Notice.Log(b.Name + Tr.T(" was killed by ") + a.Name + (armedByYou ? Tr.T(", with ") + weapon + Tr.T(" from your shop") : "") + ". " + (caught ? First(a) + Tr.T(" is in holding.") : First(a) + Tr.T(" is still out there.")), Notice.Bad);
 
         // The victim's people turn on the killer, and some find out where the
         // weapon came from.
@@ -220,7 +220,7 @@ public static class Feuds
 
         if (blame.Count > 0)
         {
-            Notice.Log(News.JoinNames(blame) + (blame.Count == 1 ? " knows" : " know") + " where the weapon that killed " + b.Name + " came from.", Notice.Bad);
+            Notice.Log(News.JoinNames(blame) + (blame.Count == 1 ? Tr.T(" knows") : Tr.T(" know")) + Tr.T(" where the weapon that killed ") + b.Name + Tr.T(" came from."), Notice.Bad);
         }
     }
 

@@ -143,14 +143,14 @@ public static class Infection
             int gone = wasTaken ? Math.Max(1, today - p.AugDay) : 0;
             int g = People.Gender(p.Sprite, p.Role);
             string them = g > 0 ? "her" : (g < 0 ? "him" : "them");
-            News.Add("Aug put down at corridor shop", "A Lower Levels shopkeeper shot an aug wearing the face of " + p.Name + ". The family says the real " + p.Name + " had been gone for " + (gone == 0 ? "a while" : gone == 1 ? "a day" : gone + " days") + ". \"Whatever came home was not " + them + ".\"", 3);
-            Notice.Log(p.Name + Pron.Fill(p, " was an aug, and the people who knew {them} ") + (c.isAugScanned ? "saw the scan." : hidden ? "had already noticed the change, and the implants confirmed it." : "could see what it was.") + " They are grieving, not angry with you.", Notice.Good);
+            News.Add(Tr.T("Aug put down at corridor shop"), Tr.T("A Lower Levels shopkeeper shot an aug wearing the face of ") + p.Name + Tr.T(". The family says the real ") + p.Name + Tr.T(" had been gone for ") + (gone == 0 ? Tr.T("a while") : gone == 1 ? Tr.T("a day") : gone + Tr.T(" days")) + Tr.T(". \"Whatever came home was not ") + them + ".\"", 3);
+            Notice.Log(p.Name + Pron.Fill(p, Tr.T(" was an aug, and the people who knew {them} ")) + (c.isAugScanned ? Tr.T("saw the scan.") : hidden ? Tr.T("had already noticed the change, and the implants confirmed it.") : Tr.T("could see what it was.")) + Tr.T(" They are grieving, not angry with you."), Notice.Good);
             return;
         }
 
         // Nobody could tell: to them, you shot their family.
         Kin.OnFate(p, "killed");
-        Notice.Log("Nobody outside your store saw what " + p.Name + " had become. To the people who knew " + Pron.Fill(p, "{them}") + ", you shot an innocent. Augs taken longer are easier to prove; an Aug Scanner proves it outright.", Notice.Bad);
+        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent. Augs taken longer are easier to prove; an Aug Scanner proves it outright."), Notice.Bad);
     }
 
     // Turned in: held, and spreading nothing, until Security lets them go.
@@ -167,7 +167,7 @@ public static class Infection
         p.FateDay = today;
         p.ReleaseDay = today + 21;
         People.Record(today, p, c, "arrested", false);
-        Notice.Log(p.Name + Pron.Fill(p, " is in Security holding as an aug. Whatever came in with {them} stays in the cell, for now."), Notice.Good);
+        Notice.Log(p.Name + Pron.Fill(p, Tr.T(" is in Security holding as an aug. Whatever came in with {them} stays in the cell, for now.")), Notice.Good);
     }
 
     // What the thing wearing them says. Taken people get one line wrong about
@@ -204,10 +204,10 @@ public static class Infection
             if (Taken(q))
             {
                 string[] both =
-                {
-                    "You should meet " + first + ". " + first + " is... better now. Like me.",
-                    first + " and I talk every night now. We don't need words for it.",
-                    first + " sends regards. " + first + " is very happy. We are all very happy."
+                new[] {
+                    Tr.T("You should meet ") + first + ". " + first + Tr.T(" is... better now. Like me."),
+                    first + Tr.T(" and I talk every night now. We don't need words for it."),
+                    first + Tr.T(" sends regards. ") + first + Tr.T(" is very happy. We are all very happy.")
                 };
                 line = both[Rng.Next(both.Length)];
                 break;
@@ -216,7 +216,7 @@ public static class Infection
             if (link.Kind == "family" || link.Kind == "partner")
             {
                 line = q.Fate == People.Dead
-                    ? "Have you seen " + first + "? No. That's right. " + first + " is gone. I forget these things now."
+                    ? Tr.T("Have you seen ") + first + Tr.T("? No. That's right. ") + first + Tr.T(" is gone. I forget these things now.")
                     : "My " + (link.Kind == "partner" ? "partner" : "family") + ", " + first + "... asks why I don't sleep anymore. I don't need to.";
                 break;
             }
@@ -225,19 +225,19 @@ public static class Infection
         if (line == null)
         {
             string[] generic =
-            {
-                "I used to come here, didn't I. I remember the shelves. I remember being... someone who wanted things.",
-                "Funny. My hands don't shake anymore.",
-                "Everyone on my deck is so tired. They'll feel better soon.",
-                "I don't need to sleep. Did you know you don't need to either?",
-                "You have a nice shop. It would be nicer with fewer... worries.",
-                "The light in here is very bright. I can see everything now.",
-                "My name? It's on my card. Yes. That's my name.",
-                "I'm the same as before. Everybody keeps asking. I'm the same.",
-                "We should talk more. All of us. Together.",
-                "Food tastes of nothing now. It's very efficient.",
-                "Your eyes are tired. I could fix that.",
-                "I remember what I liked to buy. I'll buy it. That is what I'd do."
+            new[] {
+                Tr.T("I used to come here, didn't I. I remember the shelves. I remember being... someone who wanted things."),
+                Tr.T("Funny. My hands don't shake anymore."),
+                Tr.T("Everyone on my deck is so tired. They'll feel better soon."),
+                Tr.T("I don't need to sleep. Did you know you don't need to either?"),
+                Tr.T("You have a nice shop. It would be nicer with fewer... worries."),
+                Tr.T("The light in here is very bright. I can see everything now."),
+                Tr.T("My name? It's on my card. Yes. That's my name."),
+                Tr.T("I'm the same as before. Everybody keeps asking. I'm the same."),
+                Tr.T("We should talk more. All of us. Together."),
+                Tr.T("Food tastes of nothing now. It's very efficient."),
+                Tr.T("Your eyes are tired. I could fix that."),
+                Tr.T("I remember what I liked to buy. I'll buy it. That is what I'd do.")
             };
             line = generic[Rng.Next(generic.Length)];
         }
@@ -338,8 +338,8 @@ public static class Infection
         int total = taken.Count + newly;
         if (newly > 0 && (total == 3 || total == 6 || total == 10 || total == 15))
         {
-            News.Add("Residents report relatives \"not themselves\"",
-                "Several Lower Levels families have come to Security saying a husband, a sister, a friend is suddenly not the person they knew. Security says it has no comment on augmentation rumours.",
+            News.Add(Tr.T("Residents report relatives \"not themselves\""),
+                Tr.T("Several Lower Levels families have come to Security saying a husband, a sister, a friend is suddenly not the person they knew. Security says it has no comment on augmentation rumours."),
                 3);
         }
     }
@@ -380,23 +380,23 @@ public static class Infection
 
         if (strange.Count == 1)
         {
-            lines.Add(strange[0] + " has been acting strange lately. People who know them say they are not the same.");
+            lines.Add(strange[0] + Tr.T(" has been acting strange lately. People who know them say they are not the same."));
         }
         else if (strange.Count > 1)
         {
-            lines.Add(string.Join(" and ", strange.ToArray()) + " have been acting strange lately. People who know them say they are not the same.");
+            lines.Add(string.Join(Tr.T(" and "), strange.ToArray()) + Tr.T(" have been acting strange lately. People who know them say they are not the same."));
         }
 
         // Paranoia spreads too.
         if (clean.Count > 0 && known.Count > 0 && Rng.Next(100) < 30)
         {
             Person p = clean[Rng.Next(clean.Count)];
-            lines.Add("Someone swears " + p.Name + " has changed. Could be nothing.");
+            lines.Add(Tr.T("Someone swears ") + p.Name + Tr.T(" has changed. Could be nothing."));
         }
 
         if (known.Count >= 3)
         {
-            lines.Add("Whatever is taking people over is moving through families. Watch the relatives of anyone who turned.");
+            lines.Add(Tr.T("Whatever is taking people over is moving through families. Watch the relatives of anyone who turned."));
         }
 
         return lines;

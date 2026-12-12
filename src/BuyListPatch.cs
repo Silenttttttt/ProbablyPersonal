@@ -28,7 +28,7 @@ public static class BuyListPatch
                 // names what they want: this row only adds the deal.
                 bool interestsShown = storeClient.IsClientBuying();
                 List<TabletUI.TagSpec> wants = new List<TabletUI.TagSpec>();
-                string[] parts = barter.Replace("Wants: ", "").Split(new[] { "  (" }, StringSplitOptions.None);
+                string[] parts = barter.Replace(Tr.T("Wants: "), "").Split(new[] { "  (" }, StringSplitOptions.None);
                 for (int i = 0; i < parts.Length; i++)
                 {
                     string text = parts[i].TrimEnd(')').Trim();
@@ -48,7 +48,7 @@ public static class BuyListPatch
                 float oy = __result > 0f ? __result + 8f : 0f;
                 __result = oy + TabletUI.InfoRow(___frame, ___frame.infoHost, oy, "Limit", new List<TabletUI.TagSpec>
                 {
-                    new TabletUI.TagSpec(OneItem.Done(storeClient) ? "One item (bought)" : "One item", TabletStyle.TAG_VARIETY_BG, TabletStyle.TAG_VARIETY_TEXT)
+                    new TabletUI.TagSpec(OneItem.Done(storeClient) ? Tr.T("One item (bought)") : Tr.T("One item"), TabletStyle.TAG_VARIETY_BG, TabletStyle.TAG_VARIETY_TEXT)
                 });
             }
 
@@ -131,10 +131,10 @@ public static class BuyListPatch
                     }
                 }
 
-                rowLabel = "Would buy";
+                rowLabel = Tr.T("Would buy");
                 if (tags.Count == 0)
                 {
-                    tags.Add(new TabletUI.TagSpec("nothing you have right now", TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                    tags.Add(new TabletUI.TagSpec(Tr.T("nothing you have right now"), TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
                 }
             }
 
