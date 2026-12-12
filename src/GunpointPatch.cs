@@ -71,8 +71,9 @@ public static class Gunpoint
             return false;
         }
 
-        // Story characters and the obvious augs keep the game's own reaction.
-        if (c.isSecurity || c.isSentenceOfficer || c.unholsterDialogue != null || c.holsterResumesDialogue || c.augTier == 4)
+        // Story characters keep the game's own reaction. Obvious augs get the
+        // standoff too, in their own stiff voice (Reaction).
+        if (c.isSecurity || c.isSentenceOfficer || c.unholsterDialogue != null || c.holsterResumesDialogue)
         {
             return false;
         }
@@ -189,6 +190,12 @@ public static class Gunpoint
 
     private static string Reaction(StoreClient c, Person p)
     {
+        // An obvious aug doesn't bother pretending.
+        if (c.isAug && c.augTier == 4)
+        {
+            return One("Your weapon is noted. State the purpose of this interaction.", "Hostility detected. This body would prefer to remain intact.", "Lower the weapon. This transaction was proceeding within acceptable parameters.", "That is a Security-issue shotgun. Recalculating. What do you require?", "Fear response... simulated. What do you want, shopkeeper?");
+        }
+
         switch (Tone(c, p))
         {
             case "hard":

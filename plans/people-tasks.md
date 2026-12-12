@@ -76,3 +76,4 @@
 | P72 | Water amount upgrades: Roof Tank / Booster Pump / Wider Main on the Water Merchant card, own icons (Textures/Items) | Med | P71 | done 1.0.37 (persistence: same saved dict as Wild favors) | 12-12 | Textures/ must ship in workshop content + zip |
 | P73 | New favors with own icons: Get the Gun Back, Smooth Things Over, Calm the Corridor | Med | - | done 1.0.37 | 12-12 | |
 | P74 | Release 1.0.37 (zip incl. Textures, workshop content, GitHub release), then repost Kai reply | Med | P71-P73 | done: live 12-12 4:05pm, reply reposted | 12-12 | needs game restart: ask Muni first |
+| P75 | Muni: holding up an obvious aug (augTier 4) gave no options; Eligible excluded them. Now included, with robotic aug reaction lines | High | - | built, untested (Muni playing) | 12-12 | release as 1.0.38 |
