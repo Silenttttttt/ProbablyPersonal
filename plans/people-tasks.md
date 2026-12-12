@@ -52,7 +52,7 @@
 | P67 | Relation in () on every reckoning/heard line (Muni, repeated) | High | - | done 1.0.36 | 12-12 | Kin.Tagged |
 | P68 | Kai: small talk shoved mid-pitch; moved after the customer's lines | Med | - | done 1.0.36 | 12-12 | tested on farmer |
 | P69 | Kai: tap allowance too tight; +4 bottles per water purifier (max 3) | Med | - | done 1.0.36 | 12-12 | not testable on test save (no tap) |
-| P70 | Reply on Workshop comments: AzraelDulans, Kai, Chat (shoot an aug: Pull the trigger, 1.0.34) | Med | P66-P69 | waiting on upload | 12-12 | |
+| P70 | Reply on Workshop comments: AzraelDulans, Kai, Chat (shoot an aug: Pull the trigger, 1.0.34) | Med | P66-P69 | done | 12-12 | posted after 1.0.36 went live |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
