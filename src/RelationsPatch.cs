@@ -134,6 +134,26 @@ public static class Kin
         return (g > 0 ? "her " : g < 0 ? "his " : "their ") + what;
     }
 
+    // "Gisela Moretti (Zofia's sister)": who they are to someone else, for the
+    // report. Their name alone when no tie is known.
+    public static string Tagged(Person p, string otherName)
+    {
+        if (p == null)
+        {
+            return "";
+        }
+
+        Person other = string.IsNullOrEmpty(otherName) ? null : People.State.All.Values.FirstOrDefault(q => q.Name == otherName);
+        Link l = other == null ? null : LinksOf(other).FirstOrDefault(x => x.To == p.Id);
+        string role = l == null ? null : RoleName(l, p);
+        if (role == null && l != null)
+        {
+            role = l.Kind == "friend" ? "friend" : l.Kind == "crew" ? "crewmate" : l.Kind == "partner" ? "partner" : l.Kind == "family" ? "relative" : null;
+        }
+
+        return role == null ? p.Name : p.Name + " (" + Names.First(otherName) + "'s " + role + ")";
+    }
+
     private static string Phrase(string kind)
     {
         switch (kind)
@@ -774,7 +794,7 @@ public static class Kin
                         && !People.State.RetaliationDay.ContainsKey(q.Faction))
                     {
                         People.State.RetaliationDay[q.Faction] = People.Today() + 1 + Rng.Next(3);
-                        Notice.Log(q.Name + " will not let " + p.Name + "'s death go. Expect " + Pron.Fill(q, "{their}") + " people at the storefront.", Notice.Bad);
+                        Notice.Log(Tagged(q, p.Name) + " will not let " + p.Name + "'s death go. Expect " + Pron.Fill(q, "{their}") + " people at the storefront.", Notice.Bad);
                     }
                 }
                 else if (what == "died")
@@ -831,7 +851,7 @@ public static class Kin
             {
                 q.GoodTrades += 3;
                 q.Grudge = false;
-                names.Add(q.Name);
+                names.Add(Tagged(q, p.Name));
                 RevealLater(p, q);
             }
         }
@@ -877,7 +897,7 @@ public static class Kin
         {
             int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
-                p.Name + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + (cost > 0 ? cost + " credits of damage. " : "there was nothing in the till to pay for it. ") + Pron.Fill(p, "{They} won't come in to trade for a long while."),
+                Tagged(p, p.BloodFor) + " walked in, said " + p.BloodFor + "'s name, and smashed up the counter before leaving: " + (cost > 0 ? cost + " credits of damage. " : "there was nothing in the till to pay for it. ") + Pron.Fill(p, "{They} won't come in to trade for a long while."),
                 Notice.Bad);
             News.Add("Scene at corridor shop", "A relative of " + p.BloodFor + ", who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.", 2);
             return false;
@@ -888,7 +908,7 @@ public static class Kin
             Reckon(p, c);
         }
 
-        Notice.Toast(p.Name + " came to face you about " + p.BloodFor + ".");
+        Notice.Toast(Tagged(p, p.BloodFor) + " came to face you about " + p.BloodFor + ".");
         return true;
     }
 
@@ -943,7 +963,7 @@ public static class Kin
 
         store.secData.CommitCrime("MANSLAUGHTER", Severity.Scale(150));
         Aftermath.AddInspectionPressure(Severity.Scale(5));
-        Notice.Log(p.Name + " gave Security a statement about " + first + "'s death. Your manslaughter record grows, and inspections come sooner.", Notice.Bad);
+        Notice.Log(Tagged(p, p.BloodFor) + " gave Security a statement about " + first + "'s death. Your manslaughter record grows, and inspections come sooner.", Notice.Bad);
         Gunpoint.SentenceWarning();
     }
 
@@ -985,7 +1005,7 @@ public static class Kin
                 if (acceptsSorry)
                 {
                     p.ReckonStance = "sorry";
-                    Notice.Post(p.Name + " won't come back for more.", "You told " + p.Name + " you were sorry about " + first + ". It mended nothing, but " + Pron.Fill(p, "{they} won't come back for more. {They} won't forgive you either."), Notice.Neutral);
+                    Notice.Post(p.Name + " won't come back for more.", "You told " + Tagged(p, p.BloodFor) + " you were sorry about " + first + ". It mended nothing, but " + Pron.Fill(p, "{they} won't come back for more. {They} won't forgive you either."), Notice.Neutral);
                     return;
                 }
 
@@ -993,7 +1013,7 @@ public static class Kin
                 p.Settled = false;
                 p.BloodDay = People.Today() + 5 + Rng.Next(6);
                 Testify(p, first);
-                Notice.Post(p.Name + " didn't believe you.", p.Name + " didn't believe you were sorry about " + first + (robbedFirst ? ": you'd robbed " + they("{them}") + " before you shot " + they("{them}") : "") + ". " + Pron.Fill(p, "{They} went to Security, and {they}'ll be back."), Notice.Bad);
+                Notice.Post(p.Name + " didn't believe you.", Tagged(p, p.BloodFor) + " didn't believe you were sorry about " + first + (robbedFirst ? ": you'd robbed " + they("{them}") + " before you shot " + they("{them}") : "") + ". " + Pron.Fill(p, "{They} went to Security, and {they}'ll be back."), Notice.Bad);
             });
 
         if (PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney)
@@ -1005,21 +1025,21 @@ public static class Kin
                     if (!takesMoney)
                     {
                         p.ReckonStance = "refused";
-                        Notice.Post(p.Name + " threw your money back.", p.Name + " threw your money back" + (robbedFirst ? ": you'd robbed " + first + " before you shot " + they("{them}") + "." : ".") + " " + Pron.Fill(p, "{They} won't deal with you for a couple of weeks."), Notice.Bad);
+                        Notice.Post(p.Name + " threw your money back.", Tagged(p, p.BloodFor) + " threw your money back" + (robbedFirst ? ": you'd robbed " + first + " before you shot " + they("{them}") + "." : ".") + " " + Pron.Fill(p, "{They} won't deal with you for a couple of weeks."), Notice.Bad);
                         return;
                     }
 
                     if (PlayerStore.Instance == null || PlayerStore.Instance.playerCash < bloodMoney)
                     {
                         p.ReckonStance = "refused";
-                        Notice.Post("You didn't have the money.", p.Name + " watched you count out less than you offered for " + first + ", and left.", Notice.Bad);
+                        Notice.Post("You didn't have the money.", Tagged(p, p.BloodFor) + " watched you count out less than you offered for " + first + ", and left.", Notice.Bad);
                         return;
                     }
 
                     p.ReckonStance = "paid";
                     Aftermath.TakeCash(bloodMoney);
                     p.MournUntil = People.Today() + 5;
-                    Notice.Post(p.Name + " took the money. -" + bloodMoney + "₵", p.Name + " took " + bloodMoney + " credits for " + first + "'s burial. " + Pron.Fill(p, "{They} still won't forgive you, but {they}'ll trade again in a few days."), Notice.Neutral);
+                    Notice.Post(p.Name + " took the money. -" + bloodMoney + "₵", Tagged(p, p.BloodFor) + " took " + bloodMoney + " credits for " + first + "'s burial. " + Pron.Fill(p, "{They} still won't forgive you, but {they}'ll trade again in a few days."), Notice.Neutral);
                 },
                 () => PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney);
         }
@@ -1033,13 +1053,13 @@ public static class Kin
                     p.ReckonStance = believes ? "believed" : "caught";
                     if (believes)
                     {
-                        Notice.Post(p.Name + " half believes you, for now.", p.Name + " half believes " + first + " drew on you. " + Pron.Fill(p, "{They}'ll ask around."), Notice.Neutral);
+                        Notice.Post(p.Name + " half believes you, for now.", Tagged(p, p.BloodFor) + " half believes " + first + " drew on you. " + Pron.Fill(p, "{They}'ll ask around."), Notice.Neutral);
                     }
                     else
                     {
                         Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
                         Testify(p, first);
-                        Notice.Post(p.Name + " caught your lie. Lower Levels reputation -2.", p.Name + " didn't believe " + first + " drew on you" + (robbedFirst ? ": everyone heard you'd held " + they("{them}") + " at gunpoint first" : "") + ". " + Pron.Fill(p, "Now the whole corridor hears it from {them}: Lower Levels reputation -2."), Notice.Bad);
+                        Notice.Post(p.Name + " caught your lie. Lower Levels reputation -2.", Tagged(p, p.BloodFor) + " didn't believe " + first + " drew on you" + (robbedFirst ? ": everyone heard you'd held " + they("{them}") + " at gunpoint first" : "") + ". " + Pron.Fill(p, "Now the whole corridor hears it from {them}: Lower Levels reputation -2."), Notice.Bad);
                     }
                 });
         }
@@ -1059,11 +1079,11 @@ public static class Kin
                     {
                         People.Hate(q, "you threw " + p.Name + " out when " + Pron.Fill(p, "{they}") + " came about " + first);
                         RevealLater(p, q);
-                        told.Add(q.Name);
+                        told.Add(Tagged(q, p.Name));
                     }
                 }
                 p.BloodDay = People.Today() + 3 + Rng.Next(5);
-                Notice.Post(p.Name + " will be back. Lower Levels reputation -2.", "You threw " + p.Name + " out. " + Pron.Fill(p, "{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.") + (told.Count > 0 ? " " + News.JoinNames(told) + (told.Count == 1 ? " has" : " have") + " turned on you too." : ""), Notice.Bad);
+                Notice.Post(p.Name + " will be back. Lower Levels reputation -2.", "You threw " + Tagged(p, p.BloodFor) + " out. " + Pron.Fill(p, "{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.") + (told.Count > 0 ? " " + News.JoinNames(told) + (told.Count == 1 ? " has" : " have") + " turned on you too." : ""), Notice.Bad);
             });
     }
 

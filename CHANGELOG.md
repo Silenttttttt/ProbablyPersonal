@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.36
+- **Extra portraits cleaned up.** Four of the made-up lab coat and scrubs faces (and their aug versions) showed a scrap of the original person's collar, fur or choker at the neck; repainted with the neck's own skin.
+- **Relations in the report.** Lines about the family of someone you killed, who heard about it and who turned on you say who they are: "Gisela Moretti (Zofia's sister)", "Keziah Reyes (Gisela's wife)".
+- **Small talk no longer cuts into the customer's pitch.** It now comes after everything they came in saying, not between their first and second line.
+- **Water purifiers raise the tap's daily allowance**: 4 more bottles' worth for each purifier you've set up, up to 3 (the tap's tooltip says so).
+- The clinic line after paying the queue fee no longer says "whatever you sell them on top".
+
 ## 1.0.35
 - The morning line after paying the clinic queue fee says what you paid (80₵), not "100 credits' worth". It still counts as full help.
 - People tab: ties to the left and right of the person in the middle get a full line instead of a short stub.

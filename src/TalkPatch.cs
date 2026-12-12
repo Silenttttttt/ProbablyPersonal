@@ -618,8 +618,20 @@ public static class Talk
             return;
         }
 
-        // Right after their greeting, before the business.
+        // After everything they came in saying, before any answers: put in
+        // after the greeting, it cut into their own pitch ("Nutrifruit,
+        // interested? / [gossip] / Picked them myself"). Whatever their last
+        // line did when it finished (open the trade) now happens after ours.
         Dialogue after = first;
+        int guard = 0;
+        while (after.nextDialogue != null && (after.nextDialogue.choices == null || after.nextDialogue.choices.Count == 0) && guard++ < 40)
+        {
+            after = after.nextDialogue;
+        }
+
+        Action end = after.endAction;
+        float delay = after.endActionDelay;
+        after.endAction = null;
         foreach (string line in said)
         {
             Dialogue d = new Dialogue();
@@ -628,6 +640,9 @@ public static class Talk
             after.nextDialogue = d;
             after = d;
         }
+
+        after.endAction = end;
+        after.endActionDelay = delay;
     }
 
     private static Option Pick(List<Option> options)

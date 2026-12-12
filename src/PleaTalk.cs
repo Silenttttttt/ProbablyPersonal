@@ -440,7 +440,7 @@ public static class PleaTalk
         aid.Extra += Math.Max(0, (int)(1.5 * (100 - cost)));
         aid.Medical++;
         aid.Items++;
-        Notice.Log("You paid the clinic queue fee for the sick child (" + cost + "₵). That counts as real help, whatever you sell them on top.", Notice.Good);
+        Notice.Log("You paid " + cost + "₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks.", Notice.Good);
     }
 
     private static void PayBed(string id, int cost)
@@ -635,7 +635,7 @@ public static class PleaTalk
                         {
                             q.GoodTrades = Math.Max(0, q.GoodTrades - (trait == "loyal" ? 2 : 1));
                             Remember(q, "heard_broke", p.Name);
-                            heard.Add(q.Name);
+                            heard.Add(Kin.Tagged(q, p.Name));
                             Kin.RevealLater(p, q);
                         }
                     }
@@ -730,7 +730,7 @@ public static class PleaTalk
                         {
                             q.GoodTrades = Math.Max(0, q.GoodTrades - 1);
                             Remember(q, "heard_cold", p.Name);
-                            heard.Add(q.Name);
+                            heard.Add(Kin.Tagged(q, p.Name));
                             Kin.RevealLater(p, q);
                         }
                     }

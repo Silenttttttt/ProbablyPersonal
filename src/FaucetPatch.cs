@@ -5,7 +5,8 @@ using System;
 // Vanilla: the faucet fills any container, any number of times, every day.
 // With a purifier that's endless water to sell. Now the line gives a daily
 // allowance (6 standard bottles' worth on the gutterflow line, 10 on the
-// rustwater line), and nothing at all while the treatment plant is down.
+// rustwater line, 4 more for each water purifier you've set up, up to 3), and
+// nothing at all while the treatment plant is down.
 public static class Faucet
 {
     public const int GutterflowBottles = 6;
@@ -80,10 +81,42 @@ public static class Faucet
         f.shortDescription = (cut >= 0 ? d.Substring(0, cut) : d) + Status();
     }
 
+    // Each water purifier you've set up raises the line's allowance: a shop
+    // that invests in treating water gets more of it (Kai: two purifiers was
+    // the most the old 10 bottles could keep running).
+    public const int BottlesPerPurifier = 4;
+    public const int MaxPurifiers = 3;
+    private static int _purifierDay = -1;
+    private static int _purifiers;
+
+    public static int Purifiers()
+    {
+        if (_purifierDay != Today())
+        {
+            _purifierDay = Today();
+            _purifiers = 0;
+            ModSafety.Try("Faucet.Purifiers", () =>
+            {
+                if (GameMaster.current != null && GameMaster.current.shipManager != null && GameMaster.current.shipManager.ship != null)
+                {
+                    foreach (GameItem g in GraphUtils.FindAllChildrenType<GameItem>(GameMaster.current.shipManager.ship))
+                    {
+                        if (g != null && g.identifier == "water_purifier")
+                        {
+                            _purifiers++;
+                        }
+                    }
+                }
+            });
+        }
+
+        return Math.Min(MaxPurifiers, _purifiers);
+    }
+
     public static int Allowance()
     {
         bool rust = !OnGutterflow() && Unlocked("RUSTWATER_TAP");
-        return (rust ? RustwaterBottles : GutterflowBottles) * Bottle();
+        return ((rust ? RustwaterBottles : GutterflowBottles) + BottlesPerPurifier * Purifiers()) * Bottle();
     }
 
     public static int Left()
@@ -130,7 +163,7 @@ public static class Faucet
         }
 
         int b = Bottle();
-        return "\nToday: about " + (Left() + b / 2) / b + " of " + Allowance() / b + " bottles' worth left.";
+        return "\nToday: about " + (Left() + b / 2) / b + " of " + Allowance() / b + " bottles' worth left." + (Purifiers() > 0 ? " Your " + (Purifiers() == 1 ? "purifier adds " : Purifiers() + " purifiers add ") + BottlesPerPurifier * Purifiers() + "." : " Each water purifier you set up adds " + BottlesPerPurifier + " (up to " + MaxPurifiers + ").");
     }
 }
 
