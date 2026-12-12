@@ -8,14 +8,18 @@ using System.Runtime.CompilerServices;
 // buyers, twice that for broke ones. Never pleas, Security, story characters,
 // clearance buyers (already paying under market), someone the game already
 // marks Variety, or anyone with a big budget (it would cost you most of a big
-// sale). They pay 30% over market for the one thing, so the sale is still
-// worth having. Shown on the tablet as "One item".
+// sale). For the one thing they pay well over market, more the better they
+// stand with you: +200% from a stranger, up to +300% from a friendly regular,
+// down to +100% from someone with a grudge or a faction that dislikes you.
+// Only the first item they'd take counts; others on the counter are greyed
+// out so the wrong one can't be sold by accident. Shown on the tablet as "One item".
 public static class OneItem
 {
     private sealed class Visit
     {
         public bool One;
         public int Bought;
+        public int Pct;
     }
 
     private static readonly System.Random Rng = ModRandom.New();
@@ -33,17 +37,17 @@ public static class OneItem
         Visits.Add(c, v);
         if (v.One)
         {
-            Attach(c);
+            Attach(c, v);
         }
 
         return v;
     }
 
     private const string BonusId = "oneItemBuyerBonus";
-    public const int Pct = 30;
+    public const int BasePct = 200;
     public const int MaxBudget = 350;
 
-    private static ItemFeature Bonus()
+    private static ItemFeature Bonus(int pct)
     {
         ItemFeature f = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
         f.identifier = BonusId;
@@ -53,18 +57,50 @@ public static class OneItem
         f.SetPublicDisplay(label);
         f.SetActualDisplay(label);
         f.isFeatureMatch = true;
-        f.SetPreExposedValueMod(Pct);
+        f.SetPreExposedValueMod(pct);
         return f;
     }
 
     // The same way the game gives Variety buyers their 15%.
-    private static void Attach(StoreClient c)
+    // +200% from a stranger; standing moves it by up to 100 either way: half
+    // from their faction's view of you, half from them (trust, or a grudge).
+    public static int PctFor(StoreClient c)
     {
+        Person p = People.Of(c);
+        double faction = p == null ? 0 : Math.Max(-1.0, Math.Min(1.0, FactionRep(p.Faction) / 50.0));
+        double own = p == null ? 0 : p.Grudge ? -1.0 : Math.Min(6, p.GoodTrades) / 6.0;
+        int pct = (int)Math.Round((BasePct + 100 * (faction + own) / 2) / 5) * 5;
+        return Math.Max(100, Math.Min(300, pct));
+    }
+
+    private static int FactionRep(string faction)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.storeReputations == null || string.IsNullOrEmpty(faction))
+        {
+            return 0;
+        }
+
+        foreach (StoreReputation r in store.storeReputations)
+        {
+            if (r != null && r.factionId == faction)
+            {
+                return r.GetReputation();
+            }
+        }
+
+        return 0;
+    }
+
+    private static void Attach(StoreClient c, Visit v)
+    {
+        v.Pct = PctFor(c);
+        int pct = v.Pct;
         c.onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemAddedToCounters, (Action<GameItem>)(item =>
         {
             if (GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID(BonusId) == null)
             {
-                item.AddItemFeature(Bonus());
+                item.AddItemFeature(Bonus(pct));
             }
         }));
         c.onItemRemovedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemRemovedToCounters, (Action<GameItem>)(item =>
@@ -74,7 +110,7 @@ public static class OneItem
                 item.itemFeatures.Remove(item.FindItemFeatureByID(BonusId));
             }
         }));
-        HarmonyLib.AccessTools.Method(typeof(StoreClient), "StampOwnedCounterItems").Invoke(c, new object[] { (Func<ItemFeature>)Bonus });
+        HarmonyLib.AccessTools.Method(typeof(StoreClient), "StampOwnedCounterItems").Invoke(c, new object[] { (Func<ItemFeature>)(() => Bonus(pct)) });
     }
 
     private static bool Clearance(StoreClient c)
@@ -122,7 +158,7 @@ public static class OneItem
         if (!v.One)
         {
             v.One = true;
-            Attach(c);
+            Attach(c, v);
         }
 
         return true;
@@ -141,6 +177,25 @@ public static class OneItem
         {
             v.Bought++;
         }
+    }
+
+    // The item that would be sold: the first one on the counter they'd take.
+    public static GameItem Kept(StoreClient c)
+    {
+        if (!Is(c) || Done(c) || EmporiumEntry.Instance == null)
+        {
+            return null;
+        }
+
+        foreach (GameItem item in EmporiumEntry.Instance.GetBackInvItems())
+        {
+            if (GeneralHelper.IsItemOwned(item) && !ItemPinHelper.IsPinned(item) && c.IsClientBuyingThisItem(item))
+            {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     public static void Trim(StoreClient c, List<GameItem> sellable)
@@ -169,6 +224,35 @@ public static class OneItemSellablePatch
     public static void Postfix(StoreClient storeClient, List<GameItem> __result)
     {
         ModSafety.Try("OneItem.Trim", () => OneItem.Trim(storeClient, __result));
+    }
+}
+
+// Items past the one they'll buy show greyed out with a reason, like items
+// they aren't interested in, so only the one that counts can be sold.
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "GetRefusalLabel")]
+public static class OneItemRefusalPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient storeClient, GameItem gameItem, ref string __result)
+    {
+        if (!string.IsNullOrEmpty(__result) || storeClient == null || gameItem == null || !OneItem.Is(storeClient))
+        {
+            return;
+        }
+
+        string label = null;
+        ModSafety.Try("OneItem.Refusal", () =>
+        {
+            if (GeneralHelper.IsItemOwned(gameItem) && OneItem.Kept(storeClient) != gameItem)
+            {
+                label = "One item only";
+            }
+        });
+        if (label != null)
+        {
+            __result = label;
+        }
     }
 }
 

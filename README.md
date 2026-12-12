@@ -266,7 +266,7 @@ This is the complete list. Every system, every new character and every kind of n
 
 ### Barter and the trade tablet
 - **Sellers who want something say so,** even when they opened by selling. A wholesale seller who wants something knocks 3–8% more off for each matching item you sell them, up to 30%. Broke sellers give more, well-off and sharp ones less, and those holding a grudge about half.
-- **Some buyers only want one thing.** About 15% of ordinary walk-ins (30% of broke ones) buy a single item and are done, and pay 30% over market for it. Never anyone with 350₵ or more to spend, pleas, Security, story characters, clearance buyers or Variety buyers. The tablet shows "Limit: One item".
+- **Some buyers only want one thing.** About 15% of ordinary walk-ins (30% of broke ones) buy a single item and are done, and pay well over market for it, more the better they stand with you: +200% from a stranger, up to +300% from a friendly regular, down to +100% if they or their faction dislike you (always within their budget). Anything else you put out for them is greyed out ("One item only") so the wrong item can't be sold by accident. Never anyone with 350₵ or more to spend, pleas, Security, story characters, clearance buyers or Variety buyers. The tablet shows "Limit: One item".
 - **A seller who wants something can pay for it:** they have the money for the pieces their per-item discount counts.
 - **Requests for specific items** (such as Basewater) are listed on the tablet, the way category requests already were.
 - **Wholesale buys count toward trust.**
