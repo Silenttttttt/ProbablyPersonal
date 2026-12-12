@@ -293,6 +293,49 @@ public static class DebugTrade
             case "tap":
             {
                 // tap [n]: fill n empty pitchers at the faucet, as the player would.
+                // tap gutter|rust: connect that line first (test saves without one).
+                if (rest == "net")
+                {
+                    WildNetworkUI.Open();
+                    foreach (UnityEngine.UI.ScrollRect sr in UnityEngine.Object.FindObjectsOfType<UnityEngine.UI.ScrollRect>())
+                    {
+                        sr.verticalNormalizedPosition = 0f;
+                    }
+
+                    string sizes = "";
+                    foreach (WildNetworkFrame fr in UnityEngine.Object.FindObjectsOfType<WildNetworkFrame>())
+                    {
+                        if (fr.icons == null) continue;
+                        foreach (UnityEngine.Sprite sp in fr.icons.Take(6))
+                        {
+                            if (sp != null) sizes += sp.name + " " + sp.rect.width + "x" + sp.rect.height + " ppu" + sp.pixelsPerUnit + "; ";
+                        }
+                    }
+
+                    UnityEngine.Sprite mine = CustomUIManager.Instance.GetSprite(Wild.Icon("mc_roof_tank"), true);
+                    return "opened Wild's network (scrolled to the bottom); icons " + sizes + " mine " + (mine != null ? mine.rect.width + "x" + mine.rect.height : "missing");
+                }
+
+                if (rest == "tank" || rest == "pump" || rest == "main")
+                {
+                    string uid = Faucet.AmountIds[rest == "tank" ? 0 : rest == "pump" ? 1 : 2];
+                    NetworkUpgrade def = NetworkUpgrade.GetDefinition(uid);
+                    NetworkUpgrade own;
+                    bool listed = PlayerStore.Instance.networkUpgrade.TryGetValue(uid, out own);
+                    string before = "defined " + (def != null) + ", prereqs " + (def != null ? string.Join("+", def.prerequisite.ToArray()) : "-") + ", in store " + listed + ", state " + (listed ? own.state : -1) + "; ";
+                    NetworkUpgrade.MarkUnlockedSilently(uid);
+                    Faucet.UpdateTooltip();
+                    return before + "now unlocked " + NetworkUpgrade.IsUnlocked(uid) + "; tooltip: " + EmporiumEntry.Instance.faucet.shortDescription;
+                }
+
+                if (rest == "gutter" || rest == "rust")
+                {
+                    NetworkUpgrade.MarkUnlockedSilently("GUTTERFLOW_TAP");
+                    if (rest == "rust") NetworkUpgrade.MarkUnlockedSilently("RUSTWATER_TAP");
+                    Faucet.UpdateTooltip();
+                    rest = "0";
+                }
+
                 int n;
                 if (!int.TryParse(rest, out n)) n = 1;
                 GameItem faucet = EmporiumEntry.Instance.faucet;

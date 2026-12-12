@@ -251,8 +251,12 @@ This is the complete list. Every system, every new character and every kind of n
   - **Spring the Clerk (350):** frees the jailed clerk. She owes you, but Security −3.
   - **Ask Around (120):** a briefing on who's angry, jailed or planning something.
   - **Collect Debts (200):** collects every late or dodged tab and unpaid fake; Wild keeps 30%.
+  - **Get the Gun Back (450):** a confiscated shotgun comes back now; the investigation stays where it is.
+  - **Smooth Things Over (250):** the 3 regulars with grudges who visit most drop them. Family of someone you killed won't.
+  - **Calm the Corridor (300):** Fear from shootings and robberies stops keeping customers away (a wrecked storefront still does).
 
-  If there's nothing to fix, Wild refunds the price as Favor.
+  If there's nothing to fix, Wild refunds the price as Favor. The new favors have their own icons.
+- **Water upgrades.** The Water Merchant card gets a second row for amount, next to the game's two lines for quality: Roof Tank (250, +2 L a day), Booster Pump (400, +2 L) and Wider Main (600, +3 L, and low-pressure days are never below average).
 - **Wild dislikes snitches.** Reporting Lower Levels or Revolution customers costs up to 80 Favor. Turning in a counterfeiter or a tab dodger costs 20.
 - **Fair Favor.** Reputation the mod hands out pays 10 Favor per point instead of the game's 40, so kindness doesn't print Favor.
 
@@ -275,7 +279,7 @@ This is the complete list. Every system, every new character and every kind of n
 
 ### Intel and water tap
 - **The intel slip lists what the event does.** An informant's slip used to say only "Water Supply Crisis in 3 days, lasts for 3 days". It now also lists the price changes while it lasts (e.g. +50% Water, +40% Water Purification Supply), or what the event is when it doesn't change prices.
-- **The tap isn't a free water mine.** The faucet gives a daily allowance: 6 standard bottles' worth on the gutterflow line, 10 on the rustwater line. Its tooltip shows what's left today (once a water line is connected). Nothing comes out while the treatment plant is broken down or under maintenance.
+- **The tap isn't a free water mine.** The faucet gives a daily allowance in liters that changes with the line's pressure: 2-7 L on the gutterflow line, 6-11 L on the cleaner rustwater line, more with the water upgrades in Wild's network. Its tooltip shows today's pressure and what's left (once a water line is connected), and the game's tap descriptions no longer say "unlimited". Nothing comes out while the treatment plant is broken down or under maintenance.
 
 ### Chemistry
 - **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
@@ -359,7 +363,7 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 **The Trade Board clerk.** 6 notices and 3 headlines (*"Trade Board official arrested for extortion"*), plus 5 rotating names for her and her replacements.
 
 **Wild's network.**
-- The Favors tab: 4 favors, live status text, 4 results and 2 headlines
+- The Favors tab: 8 favors, live status text, results and 2 headlines
 - The Ask Around report
 - His reaction to snitching (2): *"He does not like snitches."*
 

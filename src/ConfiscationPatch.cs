@@ -29,6 +29,7 @@ public sealed class GunpointState
     public string LastKilled;                      // the latest non-aug you shot dead
     public List<string> RobLog = new List<string>(); // "day|name" of recent gunpoint victims (one newspaper story)
     public int SentenceBand;                         // last warned sentence band (2 prison, 3 execution)
+    public int CalmDay = -1;                         // Wild calmed the corridor: older shootings and robberies scare nobody
 }
 
 public static class Confiscation
@@ -290,7 +291,7 @@ public static class Confiscation
         }
     }
 
-    public static void GiveBack(string why)
+    public static void GiveBack(string why, string title = "Security returned your shotgun.")
     {
         State.Confiscated = false;
         State.ReturnQueuedDay = -1;
@@ -304,7 +305,7 @@ public static class Confiscation
             _returning = false;
         }
 
-        Notice.Post("Security returned your shotgun.", why, Notice.Good);
+        Notice.Post(title, why, Notice.Good);
     }
 
     // The game's own permit and all-clear code hands the gun back on its own; not while it's held.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 // Wild's Network, "Favors" tab: things only Wild can fix, tied to this mod's
 // consequences. Registered through the game's own mod API
@@ -26,6 +27,10 @@ public static class Wild
     private const string Spring = "MC_SPRING_CLERK";
     private const string Ask = "MC_ASK_AROUND";
     private const string Collect = "MC_COLLECT_DEBTS";
+    private const string GunBack = "MC_GUN_BACK";
+    private const string Smooth = "MC_SMOOTH_OVER";
+    private const string Calm = "MC_CALM_CORRIDOR";
+    public static string Icon(string key) { return ModId + ":" + key; }
 
     public static void Register()
     {
@@ -60,6 +65,42 @@ public static class Wild
             () => "Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps " + DebtCollect.WildCutPercent + "%, and every one of them holds it against you.\n\nRight now: " + DebtCollect.Status(),
             () => Do(Collect, () => DebtCollect.Debtors().Count > 0, DebtCollect.Collect),
             Tab, "CRIMINEL_NETWORK", null, 5));
+
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, GunBack, 450, "Fixer",
+            () => "Get the Gun Back",
+            () => "Wild's contact in the evidence locker signs your shotgun out early. It's under the counter by morning, and the investigation on you stays exactly where it is.\n\nRight now: " + (Confiscation.State.Confiscated ? "Security is holding your shotgun." : "you have your shotgun. Wild would refund you."),
+            () => Do(GunBack, () => Confiscation.State.Confiscated, () => Confiscation.GiveBack("Wild's contact in the evidence locker signed it out. Nobody at Security will say how.", "Wild got your shotgun back.")),
+            Tab, Icon("mc_gun_back"), null, 10));
+
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Smooth, 250, "People",
+            () => "Smooth Things Over",
+            () => "Wild buys a round for the " + SmoothCount + " regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: " + SmoothStatus(),
+            () => Do(Smooth, () => Grudges().Count > 0, DoSmooth),
+            Tab, Icon("mc_smooth_over"), null, 7));
+
+        Safe(() => ModHelper.AddNetworkUpgrade(ModId, Calm, 300, "People",
+            () => "Calm the Corridor",
+            () => "Wild's people tell a better story about the shooting and the hold-ups at your counter. Customers stop staying away over them. A wrecked storefront still scares them off.\n\nRight now: " + (Fear.Scared() ? "people are avoiding your counter (Fear on the attractiveness meter)." : "nobody is staying away over a shooting or robbery. Wild would refund you."),
+            () => Do(Calm, Fear.Scared, DoCalm),
+            Tab, Icon("mc_calm_corridor"), null, 7));
+
+        // Next to the game's two taps (quality), on their Water card: three
+        // steps of amount.
+        string[] what =
+        {
+            "A tank above the shop fills overnight from your water line.",
+            "A pump on your water line pulls harder than the station meant you to.",
+            "A wider pipe from the main. Low-pressure days are never as bad.",
+        };
+        for (int i = 0; i < Faucet.AmountIds.Length; i++)
+        {
+            int k = i;
+            Safe(() => ModHelper.AddNetworkUpgrade(ModId, Faucet.AmountIds[k], Faucet.AmountCosts[k], "Water",
+                () => Faucet.AmountNames[k],
+                () => what[k] + " The tap gives " + Faucet.AmountLiters[k] + " more liters every day.",
+                () => ModSafety.Try("Faucet." + Faucet.AmountIds[k], Faucet.UpdateTooltip), null, Icon(Faucet.AmountIds[k].ToLowerInvariant()),
+                new[] { k == 0 ? "GUTTERFLOW_TAP" : Faucet.AmountIds[k - 1] }));
+        }
     }
 
     // At mod start the game has no store yet: the definition registers, then
@@ -227,6 +268,45 @@ public static class Wild
         Rep.Mod("FACTION_UPPER_LEVEL", 2, false);
         News.Add("Extortion charges against Trade Board official dropped", name + " walked out of holding this week after witnesses withdrew their statements. Security calls it \"a procedural matter\".", 3);
         Notice.Post(name + " is out, and knows who to thank.", name + " is back on your corridor. She owes you: no bribe debt and the permit stays 25% cheaper. Security noticed the case fell apart: Security reputation -3.", Notice.Good);
+    }
+
+    // ----- smooth things over / calm the corridor -------------------------
+
+    public const int SmoothCount = 3;
+
+    // Regulars first: the ones who come in most are the ones worth winning back.
+    private static List<Person> Grudges()
+    {
+        return People.State.All.Values
+            .Where(p => p.Grudge && p.Fate == People.Alive && !p.Unique && string.IsNullOrEmpty(p.BloodFor))
+            .OrderByDescending(p => p.Visits)
+            .Take(SmoothCount)
+            .ToList();
+    }
+
+    private static string SmoothStatus()
+    {
+        List<Person> g = Grudges();
+        return g.Count == 0 ? "nobody Wild can talk round holds a grudge. Wild would refund you." : string.Join(", ", g.Select(p => p.Name).ToArray()) + ".";
+    }
+
+    private static void DoSmooth()
+    {
+        List<string> names = new List<string>();
+        foreach (Person p in Grudges())
+        {
+            p.Grudge = false;
+            p.GrudgeWhy = null;
+            names.Add(p.Name);
+        }
+
+        Notice.Post("Wild smoothed things over.", News.JoinNames(names) + (names.Count == 1 ? " doesn't" : " don't") + " hold it against you any more. Wild's round cost more than the drinks.", Notice.Good);
+    }
+
+    private static void DoCalm()
+    {
+        Confiscation.State.CalmDay = People.Today();
+        Notice.Post("Wild calmed the corridor.", "The story going round now is that whoever got hurt at your counter had it coming. People stop staying away over it.", Notice.Good);
     }
 
     // ----- ask around ----------------------------------------------------

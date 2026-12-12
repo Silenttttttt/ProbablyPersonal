@@ -4,18 +4,16 @@ using System;
 //
 // Vanilla: the faucet fills any container, any number of times, every day.
 // With a purifier that's endless water to sell. Now the line gives a daily
-// allowance (6 standard bottles' worth on the gutterflow line, 10 on the
-// rustwater line, 4 more for each water purifier you've set up, up to 3), and
-// nothing at all while the treatment plant is down.
+// allowance in liters that changes with the pressure (2-7 L on the
+// gutterflow line, 6-11 L on the cleaner rustwater line, more with the Water
+// card's amount upgrades), and nothing at all while the treatment plant is
+// down.
 public static class Faucet
 {
-    public const int GutterflowBottles = 6;
-    public const int RustwaterBottles = 10;
     private const int FaucetFill = 9999999; // only the faucet asks for this much
 
     private static int _day = -1;
     private static int _used;
-    private static int _bottle;
 
     public static bool IsFaucetFill(int addAmount)
     {
@@ -28,19 +26,13 @@ public static class Faucet
         return s != null ? s.dayCounter : -1;
     }
 
-    private static int Bottle()
-    {
-        if (_bottle <= 0)
-        {
-            GameItem b = ModHelper.SpawnItem("bottled_water");
-            _bottle = b != null ? Math.Max(1, b.ReadTagInt("LIQUID_CONTAINER_CAPACITY")) : 500;
-            if (b != null)
-            {
-                b.Destroy();
-            }
-        }
+    // The game keeps volumes in thousandths of a milliliter.
+    public const int Liter = 1000000;
 
-        return _bottle;
+    public static string Liters(int units)
+    {
+        double l = units / (double)Liter;
+        return (l >= 10 || Math.Abs(l - Math.Round(l)) < 0.05 ? Math.Round(l).ToString("0") : l.ToString("0.0")) + " L";
     }
 
     // The December update added switching the tap between lines; older game
@@ -76,47 +68,72 @@ public static class Faucet
         }
 
         string d = f.shortDescription;
-        int cut = d.IndexOf("\nToday:", StringComparison.Ordinal);
+        int cut = d.IndexOf(" pressure today:", StringComparison.Ordinal);
+        if (cut >= 0) cut = d.LastIndexOf('\n', cut);
         if (cut < 0) cut = d.IndexOf("\nThe line is dry", StringComparison.Ordinal);
         f.shortDescription = (cut >= 0 ? d.Substring(0, cut) : d) + Status();
     }
 
-    // Each water purifier you've set up raises the line's allowance: a shop
-    // that invests in treating water gets more of it (Kai: two purifiers was
-    // the most the old 10 bottles could keep running).
-    public const int BottlesPerPurifier = 4;
-    public const int MaxPurifiers = 3;
-    private static int _purifierDay = -1;
-    private static int _purifiers;
+    // The line's pressure changes from day to day. Quality is the game's two
+    // lines: the Rustwater upgrade is cleaner water and more of it. Amount is
+    // three upgrades of ours on the same Water card in Wild's network: a roof
+    // tank, a booster pump, then a wider main that also lifts the worst days.
+    // Rolled from the day, so reloading doesn't change it.
+    public static readonly string[] AmountIds = { "MC_ROOF_TANK", "MC_BOOSTER_PUMP", "MC_WIDER_MAIN" };
+    public static readonly string[] AmountNames = { "Roof Tank", "Booster Pump", "Wider Main" };
+    public static readonly int[] AmountCosts = { 250, 400, 600 };
+    public static readonly int[] AmountLiters = { 2, 2, 3 };
 
-    public static int Purifiers()
+    private static int[] Range(bool rust)
     {
-        if (_purifierDay != Today())
+        return rust ? new[] { 6, 11 } : new[] { 2, 7 };
+    }
+
+    private static bool Rust()
+    {
+        return !OnGutterflow() && Unlocked("RUSTWATER_TAP");
+    }
+
+    private static int Roll()
+    {
+        int[] r = Range(Rust());
+        uint h = (uint)(Today() * 2654435761u) ^ 0x5bd1e995u;
+        h ^= h >> 15;
+        h *= 0x27d4eb2du;
+        h ^= h >> 13;
+        int roll = r[0] + (int)(h % (uint)(r[1] - r[0] + 1));
+        return Unlocked(AmountIds[2]) ? Math.Max(roll, (r[0] + r[1]) / 2) : roll;
+    }
+
+    private static int Extra()
+    {
+        int n = 0;
+        for (int i = 0; i < AmountIds.Length; i++)
         {
-            _purifierDay = Today();
-            _purifiers = 0;
-            ModSafety.Try("Faucet.Purifiers", () =>
-            {
-                if (GameMaster.current != null && GameMaster.current.shipManager != null && GameMaster.current.shipManager.ship != null)
-                {
-                    foreach (GameItem g in GraphUtils.FindAllChildrenType<GameItem>(GameMaster.current.shipManager.ship))
-                    {
-                        if (g != null && g.identifier == "water_purifier")
-                        {
-                            _purifiers++;
-                        }
-                    }
-                }
-            });
+            if (Unlocked(AmountIds[i])) n += AmountLiters[i];
         }
 
-        return Math.Min(MaxPurifiers, _purifiers);
+        return n;
+    }
+
+    private static string NextAmount()
+    {
+        for (int i = 0; i < AmountIds.Length; i++)
+        {
+            if (!Unlocked(AmountIds[i])) return AmountNames[i];
+        }
+
+        return null;
+    }
+
+    public static int TodayLiters()
+    {
+        return Roll() + Extra();
     }
 
     public static int Allowance()
     {
-        bool rust = !OnGutterflow() && Unlocked("RUSTWATER_TAP");
-        return ((rust ? RustwaterBottles : GutterflowBottles) + BottlesPerPurifier * Purifiers()) * Bottle();
+        return TodayLiters() * Liter;
     }
 
     public static int Left()
@@ -162,8 +179,12 @@ public static class Faucet
             return "\nThe line is dry while the treatment plant is down.";
         }
 
-        int b = Bottle();
-        return "\nToday: about " + (Left() + b / 2) / b + " of " + Allowance() / b + " bottles' worth left." + (Purifiers() > 0 ? " Your " + (Purifiers() == 1 ? "purifier adds " : Purifiers() + " purifiers add ") + BottlesPerPurifier * Purifiers() + "." : " Each water purifier you set up adds " + BottlesPerPurifier + " (up to " + MaxPurifiers + ").");
+        int[] r = Range(Rust());
+        int roll = Roll();
+        string pressure = roll <= r[0] + (r[1] - r[0]) / 3 ? "Low pressure today" : roll >= r[1] - (r[1] - r[0]) / 3 ? "Good pressure today" : "Normal pressure today";
+        string next = NextAmount();
+        string hint = (!Rust() ? " The rustwater line gives cleaner water and more of it." : "") + (next != null ? " A " + next.ToLowerInvariant() + " would give more (Wild's network)." : "");
+        return "\n" + pressure + ": " + Liters(Left()) + " of " + TodayLiters() + " L left." + (Extra() > 0 ? " Your upgrades add " + Extra() + " L." : "") + hint;
     }
 }
 
@@ -232,7 +253,7 @@ public static class FaucetTooltipPatch
         ModSafety.Try("FaucetTooltipPatch.Postfix", () =>
         {
             GameItem f = EmporiumEntry.Instance != null ? EmporiumEntry.Instance.faucet : null;
-            if (f != null && !string.IsNullOrEmpty(f.shortDescription) && f.shortDescription.IndexOf("Today:", StringComparison.Ordinal) < 0 && f.shortDescription.IndexOf("The line is dry", StringComparison.Ordinal) < 0)
+            if (f != null && !string.IsNullOrEmpty(f.shortDescription) && f.shortDescription.IndexOf(" pressure today:", StringComparison.Ordinal) < 0 && f.shortDescription.IndexOf("The line is dry", StringComparison.Ordinal) < 0)
             {
                 f.shortDescription += Faucet.Status();
             }
@@ -248,5 +269,25 @@ public static class FaucetDayPatch
     public static void Postfix()
     {
         ModSafety.Try("FaucetDayPatch.Postfix", Faucet.UpdateTooltip);
+    }
+}
+
+// The game's own tap texts promised unlimited water.
+[HarmonyLib.HarmonyPatch(typeof(LocHelper), "Get")]
+public static class FaucetTextPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ref string __result)
+    {
+        if (__result == null || __result.IndexOf("unlimited ", StringComparison.Ordinal) < 0)
+        {
+            return;
+        }
+
+        __result = __result
+            .Replace("allowing you access to unlimited Gutterflow.", "giving you 2-7 liters of Gutterflow a day, depending on the line's pressure.")
+            .Replace("allowing you access to unlimited Rustwater.", "giving you Rustwater: cleaner than Gutterflow, and 6-11 liters a day depending on the line's pressure.")
+            .Replace("already connected with unlimited Rustwater.", "already connected to Rustwater (6-11 liters a day).");
     }
 }

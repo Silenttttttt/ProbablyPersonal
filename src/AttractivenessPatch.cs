@@ -25,14 +25,15 @@ public static class Fear
 
         int today = People.Today();
         double fear = 0;
+        int calm = Confiscation.State.CalmDay;
         foreach (int d in Confiscation.State.Kills)
         {
-            fear += PerKill * Fade(today - d);
+            if (d > calm) fear += PerKill * Fade(today - d);
         }
 
         foreach (int d in Confiscation.State.Robberies)
         {
-            fear += PerRobbery * Fade(today - d);
+            if (d > calm) fear += PerRobbery * Fade(today - d);
         }
 
         if (store.isVandalized)
@@ -41,6 +42,14 @@ public static class Fear
         }
 
         return Math.Min(Max, (int)Math.Round(fear * Severity.Factor));
+    }
+
+    // Shootings and robberies still scaring people off (Wild can calm them).
+    public static bool Scared()
+    {
+        if (Confiscation.State == null) return false;
+        int today = People.Today();
+        return Confiscation.State.Kills.Concat(Confiscation.State.Robberies).Any(d => d > Confiscation.State.CalmDay && Fade(today - d) > 0);
     }
 
     // Full on the day, gone after a week.

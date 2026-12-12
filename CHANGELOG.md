@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.37
+- **The tap's flow changes from day to day, in liters.** The water purifier bonus from 1.0.36 is gone. The line's pressure sets each day's allowance: 2-7 L on the gutterflow line, 6-11 L on the rustwater line, so the upgrade gives cleaner water and more of it. The tooltip shows today's pressure and liters left. The game's own tap descriptions no longer promise "unlimited" water.
+- **Water upgrades in Wild's network.** The Water Merchant card gets a row for amount next to the two lines for quality: Roof Tank (+2 L a day), Booster Pump (+2 L) and Wider Main (+3 L, and low-pressure days are never below average). Each has its own icon.
+- **Three new favors**, with their own icons: Get the Gun Back (a confiscated shotgun comes back now), Smooth Things Over (the 3 regulars with grudges who visit most drop them) and Calm the Corridor (Fear from shootings and robberies stops keeping customers away).
+
 ## 1.0.36
 - **Extra portraits cleaned up.** Four of the made-up lab coat and scrubs faces (and their aug versions) showed a scrap of the original person's collar, fur or choker at the neck; repainted with the neck's own skin.
 - **Relations in the report.** Lines about the family of someone you killed, who heard about it and who turned on you say who they are: "Gisela Moretti (Zofia's sister)", "Keziah Reyes (Gisela's wife)".
