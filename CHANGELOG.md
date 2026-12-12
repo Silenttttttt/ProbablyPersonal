@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.31
+- **Facing the family of someone you killed.** The relative who "knows who killed them" no longer walks in to trade. They come to face you: they name who they lost and what they were to them, and you answer:
+  - **"I'm sorry."** Mends nothing, but they won't come back for more, and a few weeks later the hatred goes out of them.
+  - **Blood money** (300₵, 450₵ for someone well-connected; only offered if you have it). A broke relative usually takes it, a well-off one rarely, and almost nobody takes it from the shopkeeper who robbed their family before shooting them. If they take it, they trade again within days and let go of the hatred later.
+  - **"They drew on me first."** Sometimes believed; never if the whole corridor heard you'd held them at gunpoint first, and rarely by a sharp-eyed relative. A caught lie costs you with the Lower Levels.
+  - **"Get out of my shop."** They tell everyone, their own people turn on you too, and they come back to wreck the counter.
+  Each answer shows its effect right away, they leave by themselves, and when they come back to trade they bring up what you said. About a third still just wreck the counter instead of talking.
+- **Death lines say you shot them:** "You shot Anya Mahlangu dead at your counter."
+- **Robbery lines name the relation:** "Brigid Mahlangu (her mother) has heard."
+- **A killing outweighs an older grudge:** the grudge line says what you actually did.
+- **Ties with a missing role** ("my family") take it from the other side when a save loads ("my daughter").
+- **Hover the tags under a customer's name** on the tablet for everything about them: standing, trait, grudge and why, debts, and the ties you know, including tags dropped for room.
+- **No more pre-announced visit** from Arthur Lafleur's Revolution contacts; they explain themselves when they arrive.
+
 ## 1.0.30
 - **Power Hijack counts as power.** With the hijack the game drops the power bill, but the mod still called the shop dark: it showed the "power service off" line and turned some better-off customers away. A hijacked line now keeps the lights on for everything the mod checks (dark-shop customers, storefront attacks).
 - **Nobody has two fathers.** Family roles were rolled per tie, so someone could end up with two fathers or two mothers. Now a person has at most one of each; existing saves turn the extra parent into a cousin when loaded.

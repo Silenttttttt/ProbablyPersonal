@@ -316,6 +316,23 @@ public static class Kin
     // extra parents become cousins, the same from both sides.
     private static void FixParents()
     {
+        // One side of a family or partner tie with no role (Brigid's "family"
+        // link to her daughter): take it from the other side.
+        foreach (Person p in People.State.All.Values)
+        {
+            foreach (Link l in LinksOf(p))
+            {
+                Person q;
+                if (l.Role != null || RandomRole(l.Kind) == null || l.To == null || !People.State.All.TryGetValue(l.To, out q))
+                {
+                    continue;
+                }
+
+                Link back = LinksOf(q).FirstOrDefault(b => b.To == p.Id && b.Role != null);
+                l.Role = back != null ? InverseRole(back.Role) : RandomRole(l.Kind);
+            }
+        }
+
         foreach (Person p in People.State.All.Values)
         {
             List<Link> parents = new List<Link>();
@@ -353,13 +370,13 @@ public static class Kin
     // Saves from before ties had roles: give each one, the same from both sides.
     public static void BackfillRoles()
     {
-        if (People.State.RoleVersion >= 2)
+        if (People.State.RoleVersion >= 3)
         {
             return;
         }
 
         bool fresh = People.State.RoleVersion == 0;
-        People.State.RoleVersion = 2;
+        People.State.RoleVersion = 3;
         foreach (Person p in fresh ? People.State.All.Values : Enumerable.Empty<Person>())
         {
             foreach (Link l in LinksOf(p))
@@ -847,13 +864,26 @@ public static class Kin
         int today = People.Today();
         if (p.Settled)
         {
+            // An apology, accepted money or a story they believed: three weeks
+            // after they'd trade again, the hatred goes. Not forgiveness.
+            bool soft = p.ReckonStance == "sorry" || p.ReckonStance == "paid" || p.ReckonStance == "believed";
+            if (soft && p.MournUntil >= 0 && today >= p.MournUntil + 21)
+            {
+                Notice.Log(p.Name + Pron.Fill(p, " nodded at you today. It isn't forgiveness for " + Names.First(p.BloodFor) + ", but the hatred has gone out of {them}."), Notice.Neutral);
+                p.Grudge = false;
+                p.GrudgeWhy = null;
+                p.BloodFor = null;
+                return true;
+            }
+
             return today >= p.MournUntil;
         }
 
+        bool returning = p.MournUntil >= 0; // threw out of the shop last time
         p.Settled = true;
         p.MournUntil = today + 14;
         PlayerStore store = PlayerStore.Instance;
-        if (store != null && Rng.Next(100) < 35)
+        if (store != null && (returning || Rng.Next(100) < 35))
         {
             int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
@@ -868,9 +898,7 @@ public static class Kin
             Reckon(p, c);
         }
 
-        Notice.Post(p.Name + " came to face you about " + p.BloodFor + ".",
-            p.Name + " came in about " + p.BloodFor + ", said what " + Pron.Fill(p, "{they}") + " came to say and left without trading. " + Pron.Fill(p, "{They} won't deal with you for a couple of weeks, and won't forget it after."),
-            Notice.Bad);
+        Notice.Toast(p.Name + " came to face you about " + p.BloodFor + ".");
         return true;
     }
 
@@ -880,11 +908,12 @@ public static class Kin
     {
         Person dead = People.State.All.Values.FirstOrDefault(q => q.Name == p.BloodFor);
         Link link = dead == null ? null : LinksOf(p).FirstOrDefault(l => l.To == dead.Id);
-        string rel = link != null ? RoleName(link, dead) ?? (link.Kind == "crew" ? "crewmate" : link.Kind) : null;
+        string rel = link != null && dead != null ? Relation(p, link, dead) : null;
+        rel = rel != null ? rel.Substring(rel.IndexOf(' ') + 1) : null; // "her daughter" -> "daughter"
         string first = Names.First(p.BloodFor);
         string[][] sets =
         {
-            new[] { "You killed my " + (rel ?? "friend") + ". " + first + ".", "I wanted to see the face of the one who did it.", "I'm not here to buy and I'm not here to sell. Just so you remember me." },
+            new[] { "You killed my " + (rel ?? "friend") + ", " + first + ".", "I wanted to see the face of the one who did it.", "I'm not here to buy and I'm not here to sell. Just so you remember me." },
             new[] { first + " was my " + (rel ?? "friend") + ".", "{They} came in here to trade and never came home.", "I won't take a credit from you. Not ever." },
             new[] { "Do you know who I am? " + first + "'s " + (rel ?? "friend") + ".", "You put {them} down at this counter.", "Look at me. That's all I came for." },
         };
@@ -897,9 +926,121 @@ public static class Kin
             at = i == 0 ? at.SetText(c.displayName, line) : at.NextDialogue().SetText(c.displayName, line);
         }
 
+        AddReckoningChoices(p, dead, at);
         c.mainDialogue = d;
         c.clientIntent = StoreClient.ClientIntent.UNDEFINED;
         Reckonings.Add(c, new object());
+    }
+
+    // What you say back decides what they do next. Every answer ends with
+    // them leaving.
+    // Enough that it means something: 300, more for someone with standing.
+    private static int BloodMoneyFor(Person dead)
+    {
+        return dead != null && (dead.Trait == "connected" || dead.Trait == "flush") ? 450 : 300;
+    }
+
+    private static void AddReckoningChoices(Person p, Person dead, Dialogue ask)
+    {
+        string first = Names.First(p.BloodFor);
+        int bloodMoney = BloodMoneyFor(dead);
+        Func<string, string> they = t => dead != null ? Pron.Fill(dead, t) : t.Replace("{They}", "They").Replace("{they}", "they").Replace("{them}", "them");
+        Action leave = () => DialogUIManager.Instance.CurrentClientLeave();
+        Func<string, string, Dialogue> reply = (mine, theirs) =>
+        {
+            Dialogue d = new Dialogue();
+            d.SetText("PLAYER", mine).NextDialogue().SetText("CLIENT", theirs).SetEndAction(leave);
+            return d;
+        };
+
+        // What actually happened, and who they are, decide how it lands.
+        bool robbedFirst = dead != null && dead.GrudgeWhy != null && dead.GrudgeWhy.Contains("gunpoint");
+        int moneyOdds = p.Trait == "broke" ? 80 : p.Trait == "flush" ? 20 : 55;
+        if (robbedFirst)
+        {
+            moneyOdds /= 3; // money from the one who robbed and then shot them
+        }
+
+        int lieOdds = robbedFirst ? 0 : p.Trait == "sharp" ? 15 : 35; // the corridor heard about the hold-up
+        bool takesMoney = Rng.Next(100) < moneyOdds;
+        bool believes = Rng.Next(100) < lieOdds;
+        string money = "Take this, for " + first + ". (" + bloodMoney + "₵)";
+        string drew = they("{They} drew on me first.");
+        PleaTalk.AddOption(ask, "ok", "I'm sorry.",
+            reply("I'm sorry.", "Sorry. You say it like it weighs something. I won't be back."),
+            () =>
+            {
+                p.ReckonStance = "sorry";
+                Notice.Post(p.Name + " won't come back for more.", "You told " + p.Name + " you were sorry about " + first + ". It mended nothing, but " + Pron.Fill(p, "{they} won't come back for more, and in time {they} may let it go."), Notice.Neutral);
+            });
+
+        if (PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney)
+        {
+            PleaTalk.AddOption(ask, "coin", money,
+                reply(money, takesMoney ? "...For the burial. Not for you." : "Keep your money. I didn't come to sell " + they("{them}") + " to you."),
+                () =>
+                {
+                    if (!takesMoney)
+                    {
+                        p.ReckonStance = "refused";
+                        Notice.Post(p.Name + " threw your money back.", p.Name + " threw your money back" + (robbedFirst ? ": you'd robbed " + first + " before you shot " + they("{them}") + "." : ".") + " " + Pron.Fill(p, "{They} won't deal with you for a couple of weeks."), Notice.Bad);
+                        return;
+                    }
+
+                    if (PlayerStore.Instance == null || PlayerStore.Instance.playerCash < bloodMoney)
+                    {
+                        p.ReckonStance = "refused";
+                        Notice.Post("You didn't have the money.", p.Name + " watched you count out less than you offered for " + first + ", and left.", Notice.Bad);
+                        return;
+                    }
+
+                    p.ReckonStance = "paid";
+                    Aftermath.TakeCash(bloodMoney);
+                    p.MournUntil = People.Today() + 5;
+                    Notice.Post(p.Name + " took the money. -" + bloodMoney + "₵", p.Name + " took " + bloodMoney + " credits for " + first + "'s burial. " + Pron.Fill(p, "{They} still won't forgive you, but {they}'ll trade again in a few days."), Notice.Neutral);
+                },
+                () => PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney);
+        }
+
+        if (PleaTalk.MaxChoices() >= 4)
+        {
+            PleaTalk.AddOption(ask, "question", drew,
+                reply(drew, believes ? "...Maybe. I'll ask around. If you're lying, I'll know." : "Liar. Everyone on this deck is going to hear what you are."),
+                () =>
+                {
+                    p.ReckonStance = believes ? "believed" : "caught";
+                    if (believes)
+                    {
+                        Notice.Post(p.Name + " half believes you, for now.", p.Name + " half believes " + first + " drew on you. " + Pron.Fill(p, "{They}'ll ask around."), Notice.Neutral);
+                    }
+                    else
+                    {
+                        Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
+                        Notice.Post(p.Name + " caught your lie. Lower Levels reputation -2.", p.Name + " didn't believe " + first + " drew on you" + (robbedFirst ? ": everyone heard you'd held " + they("{them}") + " at gunpoint first" : "") + ". " + Pron.Fill(p, "Now the whole corridor hears it from {them}: Lower Levels reputation -2."), Notice.Bad);
+                    }
+                });
+        }
+
+        PleaTalk.AddOption(ask, "cancel", "Get out of my shop.",
+            reply("Get out of my shop.", "I'm going. You'll see me again."),
+            () =>
+            {
+                Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
+                p.ReckonStance = "out";
+                p.Settled = false; // back to settle it properly
+                List<string> told = new List<string>();
+                foreach (Person q in Close(p))
+                {
+                    if (dead == null || q.Id != dead.Id)
+                    {
+                        People.Hate(q, "you threw " + p.Name + " out when " + Pron.Fill(p, "{they}") + " came about " + first);
+                        RevealLater(p, q);
+                        told.Add(q.Name);
+                    }
+                }
+                p.BloodDay = People.Today() + 3 + Rng.Next(5);
+                Notice.Post(p.Name + " will be back. Lower Levels reputation -2.", "You threw " + p.Name + " out. " + Pron.Fill(p, "{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.") + (told.Count > 0 ? " " + News.JoinNames(told) + (told.Count == 1 ? " has" : " have") + " turned on you too." : ""), Notice.Bad);
+            });
     }
 
     // Short line for the walk-in banner.

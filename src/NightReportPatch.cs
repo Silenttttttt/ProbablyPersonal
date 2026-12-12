@@ -4,10 +4,10 @@ using System.Text.RegularExpressions;
 // The morning report shrinks every line to fit the longest list, so a bloody
 // night (three deaths, each with people who now know who did it) left the
 // whole report in tiny print. Lines of the same kind are folded into one:
-// "A, B and C are dead and will not be back."
+// "You shot A, B and C dead at your counter. They will not be back."
 public static class NightReport
 {
-    private static readonly Regex Dead = new Regex(@"^<color=(#[0-9A-Fa-f]+)>(.+?) is dead\. (?:He|She|They) will not be back\.</color>$");
+    private static readonly Regex Dead = new Regex(@"^<color=(#[0-9A-Fa-f]+)>You shot (.+?) dead at your counter\. (?:He|She|They) will not be back\.</color>$");
     private static readonly Regex Knows = new Regex(@"^<color=(#[0-9A-Fa-f]+)>(.+?) knows? who killed (?:him|her|them)\. Expect a visit\.</color>$");
 
     public static void Condense(List<string> logs)
@@ -17,7 +17,7 @@ public static class NightReport
             return;
         }
 
-        Fold(logs, Dead, names => News.JoinNames(names) + (names.Count == 1 ? " is" : " are") + " dead and will not be back.");
+        Fold(logs, Dead, names => "You shot " + News.JoinNames(names) + " dead at your counter. None of them will be back.");
         Fold(logs, Knows, names => News.JoinNames(names) + (names.Count == 1 ? " knows who did it. Expect a visit." : " know who did it. Expect visits."));
     }
 

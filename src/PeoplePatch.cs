@@ -64,6 +64,7 @@ public sealed class Person
     public int ArmedDay = -1;   // day you sold them that weapon
     public int BloodDay = -1;   // day they come to the counter about a death you caused
     public int MournUntil = -1; // after facing you about it, they don't come in to trade until this day
+    public string ReckonStance; // what you said when they faced you: sorry, paid, refused, believed, caught, out
     public bool ArmedGun;
     public int LastDay = -1;    // day they last walked in
     public string PleaWord;     // what they remember of your answer to a plea (PleaTalk.Recall)
@@ -1778,6 +1779,58 @@ public static class People
         }
     }
 
+    public static StoreClient CurrentClient()
+    {
+        PlayerStore st = PlayerStore.Instance;
+        return st != null && st.currentClientInstance != null ? st.currentClientInstance.GetClientBlueprint() : null;
+    }
+
+    // The tablet header's hover: who they are to you, in full.
+    public static string Hover(StoreClient c)
+    {
+        Person p = Of(c);
+        if (p == null)
+        {
+            return "";
+        }
+
+        List<string> lines = new List<string>();
+        lines.Add("<b>" + p.Name + "</b>" + (string.IsNullOrEmpty(p.Role) || p.Role == p.Name ? "" : ", " + p.Role));
+        lines.Add(Capital(Standing(p)) + ". " + p.Visits + (p.Visits == 1 ? " visit." : " visits."));
+        string meaning = TraitMeaning(p.Trait);
+        if (!string.IsNullOrEmpty(p.Trait))
+        {
+            lines.Add(TraitLabel(p.Trait) + (string.IsNullOrEmpty(meaning) ? "" : ": " + meaning) + ".");
+        }
+
+        if (!string.IsNullOrEmpty(p.BloodFor))
+        {
+            lines.Add("<color=#BE514C>Blames you for " + p.BloodFor + "'s death.</color>");
+        }
+        else if (p.Grudge)
+        {
+            lines.Add("<color=#BE514C>Holds a grudge" + (string.IsNullOrEmpty(p.GrudgeWhy) ? "" : ": " + p.GrudgeWhy) + ".</color>");
+        }
+
+        if (p.TabDebt > 0)
+        {
+            lines.Add("Owes you " + p.TabDebt + " on their tab.");
+        }
+
+        if (p.FakeDebt > 0)
+        {
+            lines.Add("Owes you " + p.FakeDebt + " over a fake.");
+        }
+
+        string ties = Kin.Summary(p);
+        if (!string.IsNullOrEmpty(ties))
+        {
+            lines.Add(ties.Trim());
+        }
+
+        return string.Join("\n", lines.ToArray());
+    }
+
     public static string Standing(Person p)
     {
         if (p.Grudge)
@@ -1958,7 +2011,7 @@ public static class People
             if (IsOutlawFaction(faction))
             {
                 StartVendetta(faction, today, 10, true);
-                Notice.Log(label + " is dead. " + Capital(FactionName(faction)) + " will want an answer for it.", Notice.Bad);
+                Notice.Log("You shot " + label + " dead. " + Capital(FactionName(faction)) + " will want an answer for it.", Notice.Bad);
             }
 
             News.Add("Wanted fugitive shot dead", label + " was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. " + (IsOutlawFaction(faction) ? FactionName(faction) + " has promised the shopkeeper will hear from them." : "No further comment was given."), 4);
@@ -1972,8 +2025,8 @@ public static class People
             ModRep(StoreClient.FACTION_SECURITY, IsOutlawFaction(faction) ? 6 : -6);
             StartVendetta(faction, today, 14, true);
             News.Add(label + " killed in shop", label + " was shot dead at a shop counter on the Lower Levels. " + Capital(FactionName(faction)) + " is said to be keeping its people away from the shop, and few expect the matter to end there.", 6);
-            Notice.Post(label + " is dead. " + Capital(FactionName(faction)) + " knows it was you.",
-                label + " is dead. " + Capital(FactionName(faction)) + " know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
+            Notice.Post("You shot " + label + " dead. " + Capital(FactionName(faction)) + " knows it was you.",
+                "You shot " + label + " dead at your counter. " + Capital(FactionName(faction)) + " know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
                 Notice.Bad);
             return;
         }
@@ -1983,7 +2036,7 @@ public static class People
             ModRep(faction, -8);
             StartVendetta(faction, today, 5, false);
             News.Add("Shooting at corridor shop", label + " was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.", 3);
-            Notice.Post(label + " is dead. People noticed.", label + " is dead and will not be back. " + Capital(FactionName(faction)) + " will keep away from the shop for a few days.", Notice.Bad);
+            Notice.Post("You shot " + label + " dead. People noticed.", "You shot " + label + " dead at your counter. " + Capital(FactionName(faction)) + " will keep away from the shop for a few days.", Notice.Bad);
             FactionKill(faction, label, today);
             return;
         }
@@ -1998,11 +2051,11 @@ public static class People
         if (p != null && p.Trait == "connected")
         {
             StartVendetta(faction, today, 5, true);
-            Notice.Log(label + Pron.Fill(p, " is dead, and {they} knew people. ") + Capital(FactionName(faction)) + " will answer it.", Notice.Bad);
+            Notice.Log("You shot " + label + Pron.Fill(p, " dead, and {they} knew people. ") + Capital(FactionName(faction)) + " will answer it.", Notice.Bad);
         }
         else
         {
-            Notice.Log(label + Pron.Fill(p, " is dead. {They} will not be back."), Notice.Bad);
+            Notice.Log("You shot " + label + Pron.Fill(p, " dead at your counter. {They} will not be back."), Notice.Bad);
         }
 
         FactionKill(faction, label, today);
@@ -2977,6 +3030,18 @@ public static class PeopleHeaderPatch
                 }
 
                 parts.RemoveAt(drop);
+            }
+
+            // Hovering the line shows everything, including tags dropped for room.
+            TabletTooltipTrigger hover = sub.GetComponent<TabletTooltipTrigger>();
+            if (hover == null)
+            {
+                TabletUI.AddTooltip(sub.gameObject, () =>
+                {
+                    string text = "";
+                    ModSafety.Try("People.Hover", () => text = People.Hover(People.CurrentClient()));
+                    return text;
+                });
             }
         });
     }

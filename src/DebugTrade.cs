@@ -119,6 +119,23 @@ public static class DebugTrade
             case "news":
                 NewsUIManager.Instance.ToggleUI();
                 return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            case "reckon":
+            {
+                // reckon <name>: they blame you for their first family member's
+                // death (as if you'd killed them) and come in next.
+                Person p = People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(rest, StringComparison.OrdinalIgnoreCase));
+                Link fam = p == null ? null : Kin.LinksOf(p).FirstOrDefault(l => l.Kind == "family" && l.To != null && People.State.All.ContainsKey(l.To));
+                if (fam == null)
+                {
+                    return "usage: reckon <name of someone with family>";
+                }
+
+                p.BloodFor = People.State.All[fam.To].Name;
+                p.Settled = false;
+                p.MournUntil = -1;
+                StoreClient c = FakeTrade.Bring(p, true);
+                return p.Name + " blames you for " + p.BloodFor + (c != null ? "; coming in next" : "; could not bring them");
+            }
             case "robnews":
             {
                 string[] a = rest.Split('|');
@@ -371,7 +388,7 @@ public static class DebugTrade
                 // Test saves only: a long night in the report, then open it.
                 List<string> logs = PlayerStore.Instance.nightLogs;
                 foreach (string n in new[] { "Ada Abara (Scavenger)", "Bo Chen (Junker)", "Cy Dorn (Merchant)", "Di Eve (Scav Addict)" })
-                    Notice.Log(n + " is dead. She will not be back.", Notice.Bad);
+                    Notice.Log("You shot " + n + " dead at your counter. She will not be back.", Notice.Bad);
                 foreach (string n in new[] { "Ed Fox (friend of Ada Abara)", "Flo Gu (works with Bo Chen)", "Gus Ho (looks after Cy Dorn)" })
                     Notice.Log(n + " knows who killed her. Expect a visit.", Notice.Bad);
                 for (int i = 0; i < 8; i++)
@@ -576,7 +593,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | robnews <name>[|days ago] | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | robnews <name>[|days ago] | reckon <name> | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
 
     private static StoreClient Client()
     {

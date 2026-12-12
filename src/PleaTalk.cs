@@ -221,7 +221,7 @@ public static class PleaTalk
         return n;
     }
 
-    private static void AddOption(Dialogue ask, string icon, string label, Dialogue next, Action act, Func<bool> enabled = null)
+    public static void AddOption(Dialogue ask, string icon, string label, Dialogue next, Action act, Func<bool> enabled = null)
     {
         GameItem card = DirectoryMaster.Item(icon, false);
         if (card == null)

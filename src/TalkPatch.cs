@@ -497,6 +497,33 @@ public static class Talk
 
     // ----- choosing -------------------------------------------------------
 
+    // Someone you killed one of theirs, back to trade: what you said when they
+    // faced you is what they bring up.
+    private static string One(params string[] lines)
+    {
+        return lines[Rng.Next(lines.Length)];
+    }
+
+    private static string ReckonLine(Person p)
+    {
+        if (string.IsNullOrEmpty(p.BloodFor) || string.IsNullOrEmpty(p.ReckonStance))
+        {
+            return null;
+        }
+
+        string k = First(p.BloodFor);
+        switch (p.ReckonStance)
+        {
+            case "sorry": return One("You said you were sorry about " + k + ". I'm still deciding if I believe it.", "I remember you said sorry. I remember " + k + " more.");
+            case "paid": return One("You paid for " + k + "'s burial. I still see " + k + " when I look at you.", "Your money bought " + k + " a stone. It didn't buy you anything.");
+            case "refused": return One("I threw your money back once. Don't offer it again.", "I'm only here because nobody else has what I need. " + k + " would hate this.");
+            case "believed": return One("I asked around about " + k + ". Nobody's told me you lied. Yet.", "If " + k + " really drew first... I don't know. Just sell me what I need.");
+            case "caught": return One("You lied to my face about " + k + ". Let's keep this short.", "Liar. Ring it up and I'll go.");
+            case "out": return One("You threw me out over " + k + ". I came back. Think about that.", "Last time you told me to get out. I'm still here.");
+            default: return null;
+        }
+    }
+
     public static void Add(StoreClient c, Person p)
     {
         if (c == null || p == null || p.Unique || Infection.Taken(p) || c.mainDialogue == null)
@@ -508,7 +535,7 @@ public static class Talk
         // something you did to them.
         if (p.Grudge)
         {
-            List<string> cold = new List<string> { GrudgeLine(p) };
+            List<string> cold = new List<string> { ReckonLine(p) ?? GrudgeLine(p) };
             Insert(c, cold);
             return;
         }
