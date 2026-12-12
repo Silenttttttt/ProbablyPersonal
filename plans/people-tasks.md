@@ -78,3 +78,4 @@
 | P74 | Release 1.0.37 (zip incl. Textures, workshop content, GitHub release), then repost Kai reply | Med | P71-P73 | done: live 12-12 4:05pm, reply reposted | 12-12 | needs game restart: ask Muni first |
 | P75 | Muni: holding up an obvious aug (augTier 4) gave no options; Eligible excluded them. Now included, with robotic aug reaction lines | High | - | built, untested (Muni playing) | 12-12 | release as 1.0.38 |
 | P76 | Muni: fake sellers "will be back" was a promise; 10-45% now keep away (reportable after 3 days), morning note no longer promises | Med | - | built, untested (Muni playing) | 12-12 | release with P75 as 1.0.38 |
+| P77 | Muni: bugged neck on Magda Olsen = vanilla femaleEng8 (hair cut flat above shoulders); repainted, loaded as faces/mcf.0500.fix.femaleEng8.png via new "fix" kind | Med | - | built, untested (Muni playing) | 12-12 | release with P75-P76 as 1.0.38 |
