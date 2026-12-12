@@ -587,6 +587,7 @@ public static class People
         return c.possibleSprites == null || c.possibleSprites.Count <= 1;
     }
 
+    public static string[] TraitLabelPairs { get { return TraitLabels; } }
     private static readonly string[] TraitLabels = { "sharp", "Sharp-eyed", "gullible", "Trusting", "flush", "Well-off", "broke", "Broke", "connected", "Well-connected", "loyal", "Loyal" };
 
     public static string TraitLabel(string trait)
@@ -1941,7 +1942,7 @@ public static class People
             if (IsOutlawFaction(faction))
             {
                 StartVendetta(faction, today, 10, true);
-                Notice.Log(label + " is dead. " + FactionName(faction) + " will want an answer for it.", Notice.Bad);
+                Notice.Log(label + " is dead. " + Capital(FactionName(faction)) + " will want an answer for it.", Notice.Bad);
             }
 
             News.Add("Wanted fugitive shot dead", label + " was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. " + (IsOutlawFaction(faction) ? FactionName(faction) + " has promised the shopkeeper will hear from them." : "No further comment was given."), 4);
@@ -1954,9 +1955,9 @@ public static class People
             ModRep(faction, -20);
             ModRep(StoreClient.FACTION_SECURITY, IsOutlawFaction(faction) ? 6 : -6);
             StartVendetta(faction, today, 14, true);
-            News.Add(label + " killed in shop", label + " was shot dead at a shop counter on the Lower Levels. " + FactionName(faction) + " is said to be keeping its people away from the shop, and few expect the matter to end there.", 6);
-            Notice.Post(label + " is dead. " + FactionName(faction) + " knows it was you.",
-                label + " is dead. " + FactionName(faction) + " knows it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
+            News.Add(label + " killed in shop", label + " was shot dead at a shop counter on the Lower Levels. " + Capital(FactionName(faction)) + " is said to be keeping its people away from the shop, and few expect the matter to end there.", 6);
+            Notice.Post(label + " is dead. " + Capital(FactionName(faction)) + " knows it was you.",
+                label + " is dead. " + Capital(FactionName(faction)) + " know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.",
                 Notice.Bad);
             return;
         }
@@ -1966,7 +1967,7 @@ public static class People
             ModRep(faction, -8);
             StartVendetta(faction, today, 5, false);
             News.Add("Shooting at corridor shop", label + " was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.", 3);
-            Notice.Post(label + " is dead. People noticed.", label + " is dead and will not be back. " + FactionName(faction) + " will keep away from the shop for a few days.", Notice.Bad);
+            Notice.Post(label + " is dead. People noticed.", label + " is dead and will not be back. " + Capital(FactionName(faction)) + " will keep away from the shop for a few days.", Notice.Bad);
             FactionKill(faction, label, today);
             return;
         }
@@ -2116,13 +2117,13 @@ public static class People
         if (stature == 2)
         {
             p.ReleaseDay = today + 14 + Rng.Next(8);
-            News.Add(label + " arrested", label + " was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold " + Pron.Fill(p, "{them}") + " for " + (p.ReleaseDay - today) + " days. " + FactionName(p.Faction) + " has not taken it well.", 5);
+            News.Add(label + " arrested", label + " was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold " + Pron.Fill(p, "{them}") + " for " + (p.ReleaseDay - today) + " days. " + Capital(FactionName(p.Faction)) + " has not taken it well.", 5);
             Record(today, p, c, "arrested", true);
             ModRep(p.Faction, -10);
             ModRep(StoreClient.FACTION_SECURITY, 5);
             StartVendetta(p.Faction, today, 7, p.Trait == "connected");
             Notice.Post(label + " is in holding for about " + (p.ReleaseDay - today) + " days.",
-                label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days. " + FactionName(p.Faction) + " will keep their distance for a week.",
+                label + " was arrested on your report and will be held for about " + (p.ReleaseDay - today) + " days. " + Capital(FactionName(p.Faction)) + " will keep their distance for a week.",
                 Notice.Bad);
             return;
         }
@@ -2929,19 +2930,43 @@ public static class PeopleHeaderPatch
     // section bar. Measured from the bar itself, so extra lines push the name
     // up instead of spilling over it. Base sizes are remembered so repeated
     // refreshes do not compound.
-    // Which tag to give up first: why they came, then "New face", then the last one.
+    // Which tag to give up first: why they came, then "New face", then their
+    // trait; what they hold against you (grudges, wanted, fakes) goes last.
     private static int Expendable(List<string> parts)
     {
+        Func<string, int> worth = t =>
+        {
+            string l = t.ToLowerInvariant();
+            if (l.StartsWith("came for")) return 0;
+            if (l.Contains("new face") || l.Contains("stranger")) return 1;
+            if (TraitTag(t)) return 2;
+            if (l.Contains("grudge") || l.Contains("wanted") || l.Contains("fake") || l.Contains("reportable") || l.Contains("revolution")) return 9;
+            return 5;
+        };
+
+        int best = -1;
         for (int i = parts.Count - 1; i >= 2; i--)
         {
-            if (parts[i].StartsWith("Came for", StringComparison.Ordinal))
+            if (best < 0 || worth(parts[i]) < worth(parts[best]))
             {
-                return i;
+                best = i;
             }
         }
 
-        int fresh = parts.FindIndex(2, t => t.ToLowerInvariant().Contains("new face"));
-        return fresh >= 0 ? fresh : parts.Count - 1;
+        return best;
+    }
+
+    private static bool TraitTag(string t)
+    {
+        for (int i = 1; i < People.TraitLabelPairs.Length; i += 2)
+        {
+            if (People.TraitLabelPairs[i] == t)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Returns false when the details don't fit at full size and shrinking
@@ -3018,12 +3043,18 @@ public static class PeopleHeaderPatch
         }
         if (!shrink)
         {
-            // Each line stays one row, with some slack: a tag row that wraps is
-            // what ran under the section bar, even when the measured room said
-            // it fit (the tablet can be drawn narrower than measured).
+            // A little smaller is fine; a tag row that wraps is what ran under
+            // the section bar, even when the measured room said it fit (the
+            // tablet can be drawn narrower than measured), so that drops a tag.
+            if (subH > room && room > 20f && sub.fontSize * room / subH >= nameBase * 0.72f)
+            {
+                sub.fontSize = sub.fontSize * room / subH;
+                subH = sub.GetPreferredValues(sub.text, Width, 0f).y;
+            }
+
             float oneRow = sub.GetPreferredValues(sub.text, 100000f, 0f).y;
             float atWidth = sub.GetPreferredValues(sub.text, Width * 0.9f, 0f).y;
-            if (subH > room || atWidth > oneRow + 2f)
+            if (subH > room + 1f || atWidth > oneRow + 2f)
             {
                 return false;
             }

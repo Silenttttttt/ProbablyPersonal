@@ -351,14 +351,7 @@ public static class NamesSecLinePatch
                 TMPro.TextMeshProUGUI label = __instance.secNameBubble.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
                 if (label != null)
                 {
-                    foreach (UnityEngine.Behaviour loc in label.GetComponents<UnityEngine.Behaviour>())
-                    {
-                        if (loc != null && loc.GetType().Name.Contains("Locali"))
-                        {
-                            loc.enabled = false;
-                        }
-                    }
-
+                    UiText.KeepText(label);
                     label.text = Names.DutyOfficer();
                 }
             }
@@ -368,6 +361,29 @@ public static class NamesSecLinePatch
     public static void Finalizer()
     {
         Names.InSecLine = false;
+    }
+}
+
+// With nobody at the counter (the shooting scene) the game logs the officer
+// as "Customer :". Name them in the recorder too.
+[HarmonyLib.HarmonyPatch(typeof(DialogUIManager), "UpdateDialogHistory")]
+public static class NamesSecHistoryPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix(ref string text)
+    {
+        const string generic = "<color=#eb4034>Customer :</color>";
+        if (Names.InSecLine && text != null && text.StartsWith(generic, StringComparison.Ordinal))
+        {
+            try
+            {
+                text = "<color=#eb4034>" + Names.DutyOfficer() + ":</color>" + text.Substring(generic.Length);
+            }
+            catch (Exception)
+            {
+            }
+        }
     }
 }
 

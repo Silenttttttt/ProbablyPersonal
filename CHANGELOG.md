@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.28
+- **Gunpoint plays properly.** While the gun is up and they're talking, a click moves the conversation on instead of firing, and a click on a choice never fires. "Hand it over." takes cash from buyers and people who came to talk, goods from sellers, and both from people doing both. "Better prices. Now." only shows when they're trading. One-of-a-kind characters (the Landlord, Odin, Eleanor) keep the game's own reaction.
+- **Nobody reports you with a shotgun on them.** What they do comes after they've left, and depends on who they are: Lower Levels and tourists may report it, Security always does (double), the Upper Levels send a lawyer, the Black Market and wanted criminals never go to Security but send friends to wreck your storefront, and Revolution sympathizers tell their cell. A report now files **Armed robbery** on your Security record.
+- **Smaller reputation hits.** One robbery costs at most −4 with their faction (a well-connected victim was −8). A few robberies in one day no longer push you straight to the lynch mob.
+- **One ending at a time.** The lynch mob and the Revolution's bomb could both arrive the same morning and both endings played; the bomb now waits.
+- **Shotgun confiscation lasts as long as your record says.** At least 3 days, plus 3 per recent killing, 1 per robbery and 2 more each time it's been taken, and only once the investigation is under 20%.
+- **Grudges show at the counter.** They open with it and say why, pay 15% less and ask 15% more (the tag on the item says so), and the People tab card says why they hold it.
+- **Word gets around.** Walk-ins mention a recent killing at your counter, who you robbed, Security holding your shotgun or a wrecked storefront. Ties you only read about in the morning report reach the People tab the next morning, not the moment it happened.
+- **Fear on the attractiveness meter.** Recent killings and robberies at your counter, and a wrecked storefront, keep customers away (a dark red "Fear" piece), fading over a week. The wreck line says what it costs you.
+- **Cleaner morning report.** One line per robbery: what you took ("7 Nutrifruit, a Jug of Water and 44₵") and who heard. Long lines wrap at the biggest size that fits instead of running into each other. Faction names at the start of a sentence are capitalised.
+- **Newspaper.** Same-day robberies are one story naming everyone. News from a working day runs in the next morning's paper (opening the paper during the day used it up). A fifth story fits under the shortest card.
+- **Officers have names.** The officer after a shooting is named by their face, in the speech bubble and the recorder.
+- **Calling Security** gets an answer from dispatch that depends on how they see you.
+- **Tablet header** drops the least telling tags ("Came for…", "New face") instead of running under the Buying & Selling bar, and keeps grudges and wanted tags.
+- **People tab:** tie lines stop short of the name labels.
+
 ## 1.0.27
 - **People settle things between themselves.** Someone with a rival, or someone owed money, sometimes asks you for a weapon and says who it's for. Sell them one and in the next nights they may go after that person: a beating, or a killing that makes the paper. The killer is usually caught and held for two to four weeks, the victim's people turn on the killer, and some find out where the weapon came from. Feuds also flare now and then without you.
 - **Real relations.** Family and partners are now a sister, father, son, cousin, wife, boyfriend, ex-husband and so on, in the People tab, the walk-in banner and the news. Married couples often share a surname; new people who aren't related get a surname of their own.

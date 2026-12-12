@@ -23,6 +23,7 @@ public sealed class Headline
     public string Body;
     public bool Countdown;
     public int Printed = -1;   // the one morning paper it ran in (stories run once; gossip keeps them longer)
+    public int Edition = -1;   // first morning paper it can be in: news from a working day runs the next morning
 }
 
 public sealed class PendingOutcome
@@ -143,7 +144,10 @@ public static class News
             }
         }
 
-        list.Add(new Headline { Day = today, Until = today + Math.Max(1, days), Title = title, Body = body });
+        // This morning's paper is already out once the shutter is up.
+        PlayerStore store = PlayerStore.Instance;
+        bool afterPress = store != null && store.storeState == PlayerStore.StoreState.OPEN;
+        list.Add(new Headline { Day = today, Until = today + Math.Max(1, days) + (afterPress ? 1 : 0), Title = title, Body = body, Edition = afterPress ? today + 1 : today });
         if (list.Count > 40)
         {
             list.RemoveRange(0, list.Count - 40);
@@ -191,7 +195,7 @@ public static class News
             if (paper)
             {
                 // Marked by MarkPrinted once it actually makes the page.
-                if (h.Printed >= 0 && h.Printed != today)
+                if ((h.Printed >= 0 && h.Printed != today) || h.Edition > today)
                 {
                     continue;
                 }

@@ -404,16 +404,33 @@ public static class Gunpoint
         return goods.Select(i => i.GetDisplayName()).ToList();
     }
 
+    // "7 Nutrifruit, a Jug of Water and 44₵".
+    private static string Loot(List<string> goods, int cash, string fallback)
+    {
+        List<string> all = goods != null ? new List<string>(goods) : new List<string>();
+        if (all.Count == 0 && cash <= 0)
+        {
+            return fallback;
+        }
+
+        List<string> parts = Parts(all);
+        if (cash > 0)
+        {
+            parts.Add(cash + "₵");
+        }
+
+        return News.JoinNames(parts);
+    }
+
+    private static List<string> Parts(List<string> names)
+    {
+        return names.GroupBy(n => n).Select(g => g.Count() > 1 ? g.Count() + " " + g.Key : g.Key).ToList();
+    }
+
     // "7 Nutrifruit, 2 Bottle of Water (Large) and a Wire Cutter".
     public static string Counted(List<string> names)
     {
-        List<string> parts = names.GroupBy(n => n).Select(g => g.Count() > 1 ? g.Count() + " " + g.Key : g.Key).ToList();
-        if (parts.Count <= 1)
-        {
-            return parts.Count == 0 ? "" : parts[0];
-        }
-
-        return string.Join(", ", parts.Take(parts.Count - 1).ToArray()) + " and " + parts[parts.Count - 1];
+        return News.JoinNames(Parts(names));
     }
 
     // The game's own threaten rate on every item in this deal.
@@ -487,7 +504,7 @@ public static class Gunpoint
         rep = Math.Max(-4, rep);
 
         string what = outcome == "robbed" ? "robbed " + Pron.Fill(p, "{them}") + " of " + cash + "₵"
-            : outcome == "goods" ? "took " + (goods != null && goods.Count > 0 ? Counted(goods) : Pron.Fill(p, "{their} goods")) + (cash > 0 ? " and " + cash + "₵" : "")
+            : outcome == "goods" ? "took " + Loot(goods, cash, Pron.Fill(p, "{their} goods"))
             : outcome == "discount" ? "forced a better price out of " + Pron.Fill(p, "{them}")
             : outcome == "defied" ? "tried to rob " + Pron.Fill(p, "{them}") + " and got nothing"
             : "ran " + Pron.Fill(p, "{them}") + " out of the shop";
@@ -495,8 +512,8 @@ public static class Gunpoint
         if (p != null)
         {
             // Kept with plain "them": the card shows it, and they say it in the first person.
-            string plain = outcome == "robbed" ? "robbed them of " + cash + "₵"
-                : outcome == "goods" ? "took " + (goods != null && goods.Count > 0 ? Counted(goods) : "their goods") + (cash > 0 ? " and " + cash + "₵" : "")
+            string plain = outcome == "robbed" ? "took their money"
+                : outcome == "goods" ? "took their goods" + (cash > 0 ? " and money" : "")
                 : outcome == "discount" ? "forced a better price out of them"
                 : outcome == "defied" ? "tried to rob them"
                 : "ran them out of the shop";
@@ -513,7 +530,7 @@ public static class Gunpoint
         string heard = Ties(p, outcome);
         string facName = !string.IsNullOrEmpty(faction) ? People.Capital(People.FactionName(faction)) : "The corridor";
         Notice.Post(name + (outcome == "defied" ? " called your bluff." : " won't forget the shotgun."),
-            "You held " + name + " at gunpoint and " + what + ". " + facName + " " + rep + "." + heard,
+            "You held " + name + " at gunpoint and " + what + ". " + facName + " reputation " + rep + "." + heard,
             outcome == "defied" ? Notice.Bad : Notice.Neutral);
 
         if (robbery && outcome != "defied")
@@ -896,9 +913,10 @@ public static class GunpointChoiceClickPatch
         bool blocked = ModSafety.TryGet("GunpointChoiceClickPatch.Prefix", () =>
         {
             DialogUIManager ui = DialogUIManager.Instance;
-            if (ui == null || ui.currentDialog == null)
+            StoreUIManager store = StoreUIManager.Instance;
+            if (ui == null || ui.currentDialog == null || store == null || store.isShot)
             {
-                return false;
+                return false; // after a shot it's the game's scene (the officer), untouched
             }
 
             Gunpoint.Standoff s = Gunpoint.Of(Gunpoint.Current());
@@ -908,7 +926,9 @@ public static class GunpointChoiceClickPatch
                 return ChoiceHover.Hovered > 0 && ui.IsChoice();
             }
 
-            if (!ui.IsChoice())
+            // A click on a speech bubble already moves the talk on: don't do it twice.
+            bool onUi = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+            if (!ui.IsChoice() && !onUi)
             {
                 ui.OnAdvancePressed();
             }

@@ -90,11 +90,7 @@ public static class FearMeterPatch
                 _meter.color = new Color32(122, 30, 30, 255);
                 foreach (TMPro.TextMeshProUGUI t in copy.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
                 {
-                    foreach (Component loc in t.GetComponents<Component>().Where(k => k != null && k.GetType().Name.Contains("Locali")))
-                    {
-                        ((Behaviour)loc).enabled = false;
-                    }
-
+                    UiText.KeepText(t);
                     t.text = "Fear";
                     t.color = Color.white;
                 }
@@ -104,5 +100,20 @@ public static class FearMeterPatch
             _meter.gameObject.SetActive(shown > 0);
             _meter.rectTransform.sizeDelta = new Vector2(shown, _meter.rectTransform.sizeDelta.y);
         });
+    }
+}
+
+public static class UiText
+{
+    // A localiser on a label would put the game's own text back over ours.
+    public static void KeepText(TMPro.TMP_Text t)
+    {
+        foreach (Behaviour loc in t.GetComponents<Behaviour>())
+        {
+            if (loc != null && loc.GetType().Name.Contains("Locali"))
+            {
+                loc.enabled = false;
+            }
+        }
     }
 }

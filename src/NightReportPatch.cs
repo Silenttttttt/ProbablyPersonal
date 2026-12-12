@@ -17,8 +17,8 @@ public static class NightReport
             return;
         }
 
-        Fold(logs, Dead, names => Join(names) + (names.Count == 1 ? " is" : " are") + " dead and will not be back.");
-        Fold(logs, Knows, names => Join(names) + (names.Count == 1 ? " knows who did it. Expect a visit." : " know who did it. Expect visits."));
+        Fold(logs, Dead, names => News.JoinNames(names) + (names.Count == 1 ? " is" : " are") + " dead and will not be back.");
+        Fold(logs, Knows, names => News.JoinNames(names) + (names.Count == 1 ? " knows who did it. Expect a visit." : " know who did it. Expect visits."));
     }
 
     private static void Fold(List<string> logs, Regex pattern, System.Func<List<string>, string> say)
@@ -50,11 +50,6 @@ public static class NightReport
 
         logs.RemoveAll(l => pattern.IsMatch(l ?? ""));
         logs.Insert(System.Math.Min(first, logs.Count), "<color=" + color + ">" + say(names) + "</color>");
-    }
-
-    private static string Join(List<string> names)
-    {
-        return names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
     }
 }
 
@@ -105,28 +100,65 @@ public class NightReportSizer : UnityEngine.MonoBehaviour
 
         ModSafety.Try("NightReport.Resize", () =>
         {
-            foreach (TMPro.TextMeshProUGUI t in GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
+            // The game gives every line an equal share of a fixed box and shrinks
+            // them all to the smallest. Instead: lines stack at their own wrapped
+            // height, at the biggest size (16 down to 11) where they all fit.
+            UnityEngine.RectTransform area = (UnityEngine.RectTransform)transform;
+            UnityEngine.UI.VerticalLayoutGroup vlg = GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            float pad = vlg != null ? vlg.padding.left + vlg.padding.right : 0f;
+            float gap = vlg != null ? vlg.spacing : 0f;
+            float width = area.rect.width - pad;
+            float room = area.rect.height - (vlg != null ? vlg.padding.top + vlg.padding.bottom : 0f);
+            System.Collections.Generic.List<TMPro.TextMeshProUGUI> lines = new System.Collections.Generic.List<TMPro.TextMeshProUGUI>();
+            foreach (UnityEngine.Transform child in transform)
             {
-                t.enableAutoSizing = false;
-                t.enableWordWrapping = true;
-                if (t.fontSize < Readable)
+                TMPro.TextMeshProUGUI t = child.GetComponent<TMPro.TextMeshProUGUI>();
+                if (t != null && child.gameObject.activeSelf)
                 {
-                    t.fontSize = Readable;
-                }
-
-                // A line that wraps needs the height of all its rows, or it
-                // runs into the next one.
-                float width = t.rectTransform.rect.width;
-                if (width > 10f)
-                {
-                    float h = t.GetPreferredValues(t.text, width, 0f).y;
-                    UnityEngine.UI.LayoutElement le = t.GetComponent<UnityEngine.UI.LayoutElement>() ?? t.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
-                    le.minHeight = h;
-                    le.preferredHeight = h;
+                    lines.Add(t);
                 }
             }
 
-            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate((UnityEngine.RectTransform)transform);
+            if (lines.Count == 0 || width < 50f || room < 20f)
+            {
+                return;
+            }
+
+            float size = Readable;
+            float[] heights = new float[lines.Count];
+            for (; size >= 11f; size -= 0.5f)
+            {
+                float total = gap * (lines.Count - 1);
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    lines[i].enableAutoSizing = false;
+                    lines[i].enableWordWrapping = true;
+                    lines[i].fontSize = size;
+                    heights[i] = lines[i].GetPreferredValues(lines[i].text, width, 0f).y;
+                    total += heights[i];
+                }
+
+                if (total <= room)
+                {
+                    break;
+                }
+            }
+
+            if (vlg != null)
+            {
+                vlg.childForceExpandHeight = false;
+                vlg.childControlHeight = true;
+            }
+
+            for (int i = 0; i < lines.Count; i++)
+            {
+                UnityEngine.UI.LayoutElement le = lines[i].GetComponent<UnityEngine.UI.LayoutElement>() ?? lines[i].gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+                le.minHeight = heights[i];
+                le.preferredHeight = heights[i];
+                le.flexibleHeight = 0f;
+            }
+
+            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(area);
         });
         Destroy(this);
     }

@@ -26,21 +26,21 @@
 | P22 | Confiscated shotgun switched the aug infection off (Infection.Active gated on isShootingUnlocked) | High | - | done 1.0.27 | 12-11 | found by selftest after a real confiscation |
 | P23 | Reply to Chat #13-#14 on Workshop Bug Reports once 1.0.27 is live | Med | P8 | todo | 12-11 | |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
-| P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | fixed, needs in-game check | 12-11 | |
-| P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | in progress | 12-11 | |
-| P27 | Robbery "reported you to Security" toast fires while the gun is still on them; report only after they leave | High | - | todo | 12-11 | |
-| P28 | Faction-specific reactions to gunpoint: thieves/Black Market don't report but retaliate (theft, crew, vandalism), etc. | High | P27 | todo | 12-11 | |
-| P29 | News: fold repeated robbery/hold-up articles into one; use the empty slot under the first card for one more article | Med | - | todo | 12-11 | |
-| P30 | Nightly report: wrapped long line overlaps the next line; long and repetitive: fold gunpoint "Taken from"+"You held" lines, count repeats (7x Nutrifruit), capitalised "The Lower Levels reputation" | High | - | todo | 12-11 | |
-| P31 | Store attractiveness unmoved by robberies/killings ("neighbours will shop elsewhere") | Med | - | todo | 12-11 | |
-| P32 | Day 44: Mob Leader + armed plastic explosive at once, then LYNCHED ending + confiscation toast: "two endings and it all bugged" | High | - | todo | 12-11 | check Player.log; mod rep hits (-8 per robbery) may drive the lynch |
-| P33 | Card: say why someone holds a grudge | Med | - | todo | 12-11 | |
-| P34 | Heard-of people (Mei Ingram) shown though nobody named them; reveal only when a line names them | High | - | todo | 12-11 | Radu named Obi: fine |
-| P35 | Web: tie label ("crew") crossed by the spoke line | Low | - | todo | 12-11 | |
-| P36 | Shootout officer shows 'Security Officer' instead of the officer's name for that face | Med | - | todo | 12-11 | |
-| P37 | Call Security is disabled on the mod's Revolution contact (Yetunde Ibarra, Lafleur warning) | Med | - | todo | 12-11 | |
-| P38 | Security answers your call differently by your Security standing / record | Med | - | todo | 12-11 | |
+| P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
+| P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
+| P27 | Robbery "reported you to Security" toast fires while the gun is still on them; report only after they leave | High | - | done 1.0.28 | 12-11 | |
+| P28 | Faction-specific reactions to gunpoint: thieves/Black Market don't report but retaliate (theft, crew, vandalism), etc. | High | P27 | done 1.0.28 | 12-11 | |
+| P29 | News: fold repeated robbery/hold-up articles into one; use the empty slot under the first card for one more article | Med | - | done 1.0.28 | 12-11 | |
+| P30 | Nightly report: wrapped long line overlaps the next line; long and repetitive: fold gunpoint "Taken from"+"You held" lines, count repeats (7x Nutrifruit), capitalised "The Lower Levels reputation" | High | - | done 1.0.28 | 12-11 | |
+| P31 | Store attractiveness unmoved by robberies/killings ("neighbours will shop elsewhere") | Med | - | done 1.0.28 | 12-11 | |
+| P32 | Day 44: Mob Leader + armed plastic explosive at once, then LYNCHED ending + confiscation toast: "two endings and it all bugged" | High | - | done 1.0.28 | 12-11 | check Player.log; mod rep hits (-8 per robbery) may drive the lynch |
+| P33 | Card: say why someone holds a grudge | Med | - | done 1.0.28 | 12-11 | |
+| P34 | Heard-of people (Mei Ingram) shown though nobody named them; reveal only when a line names them | High | - | done 1.0.28 | 12-11 | Radu named Obi: fine |
+| P35 | Web: tie label ("crew") crossed by the spoke line | Low | - | done 1.0.28 | 12-11 | |
+| P36 | Shootout officer shows 'Security Officer' instead of the officer's name for that face | Med | - | done 1.0.28 | 12-11 | |
+| P37 | Call Security is disabled on the mod's Revolution contact (Yetunde Ibarra, Lafleur warning) | Med | - | done 1.0.28 | 12-11 | |
+| P38 | Security answers your call differently by your Security standing / record | Med | - | done 1.0.28 | 12-11 | |
 | P39 | Shotgun hold scales with record (kills, robberies, times taken) | Med | - | done | 12-11 | |
-| P40 | Gunpoint: story figures excluded; cash+goods; deferred report; faction reprisals; one report line; Armed robbery crime | High | - | in progress | 12-11 | took over from stopped agent |
-| P41 | People mention what they heard you did (from kin, word of mouth, the paper): robberies, killings, events | High | - | todo | 12-11 | Gus Ingram (kin of robbed Lena) said nothing |
-| P42 | Grudge holders act like it: cold lines, worse prices; currently full price and neutral talk | High | - | todo | 12-11 | |
+| P40 | Gunpoint: story figures excluded; cash+goods; deferred report; faction reprisals; one report line; Armed robbery crime | High | - | done 1.0.28 | 12-11 | took over from stopped agent |
+| P41 | People mention what they heard you did (from kin, word of mouth, the paper): robberies, killings, events | High | - | done 1.0.28 | 12-11 | Gus Ingram (kin of robbed Lena) said nothing |
+| P42 | Grudge holders act like it: cold lines, worse prices; currently full price and neutral talk | High | - | done 1.0.28 | 12-11 | |

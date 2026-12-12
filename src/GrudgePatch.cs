@@ -15,7 +15,7 @@ public static class GrudgePrice
         f.identifier = id;
         f.category = id;
         f.valueStage = ItemFeature.ValueStage.Market;
-        string label = "Holds a grudge (" + (mod > 0 ? "+" : "") + mod + "%)";
+        const string label = "Holds a grudge"; // the game adds the percentage
         f.SetPublicDisplay(label);
         f.SetActualDisplay(label);
         f.isFeatureMatch = true;
@@ -57,13 +57,22 @@ public static class GrudgePrice
         }
 
         bool owned = GeneralHelper.IsItemOwned(item);
+        bool added = false;
         if (owned && buys && item.FindItemFeatureByID(PayLess) == null)
         {
             item.AddItemFeature(Feature(PayLess, -Pct));
+            added = true;
         }
         else if (!owned && sells && item.FindItemFeatureByID(AskMore) == null)
         {
             item.AddItemFeature(Feature(AskMore, Pct));
+            added = true;
+        }
+
+        // The counter priced it before the tag was on: price it again.
+        if (added && PlayerStore.Instance != null)
+        {
+            PlayerStore.Instance.RefreshCounterItem();
         }
     }
 }
