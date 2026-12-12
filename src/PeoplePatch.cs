@@ -1789,46 +1789,7 @@ public static class People
     public static string Hover(StoreClient c)
     {
         Person p = Of(c);
-        if (p == null)
-        {
-            return "";
-        }
-
-        List<string> lines = new List<string>();
-        lines.Add("<b>" + p.Name + "</b>" + (string.IsNullOrEmpty(p.Role) || p.Role == p.Name ? "" : ", " + p.Role));
-        lines.Add(Capital(Standing(p)) + ". " + p.Visits + (p.Visits == 1 ? " visit." : " visits."));
-        string meaning = TraitMeaning(p.Trait);
-        if (!string.IsNullOrEmpty(p.Trait))
-        {
-            lines.Add(TraitLabel(p.Trait) + (string.IsNullOrEmpty(meaning) ? "" : ": " + meaning) + ".");
-        }
-
-        if (!string.IsNullOrEmpty(p.BloodFor))
-        {
-            lines.Add("<color=#BE514C>Blames you for " + p.BloodFor + "'s death.</color>");
-        }
-        else if (p.Grudge)
-        {
-            lines.Add("<color=#BE514C>Holds a grudge" + (string.IsNullOrEmpty(p.GrudgeWhy) ? "" : ": " + p.GrudgeWhy) + ".</color>");
-        }
-
-        if (p.TabDebt > 0)
-        {
-            lines.Add("Owes you " + p.TabDebt + " on their tab.");
-        }
-
-        if (p.FakeDebt > 0)
-        {
-            lines.Add("Owes you " + p.FakeDebt + " over a fake.");
-        }
-
-        string ties = Kin.Summary(p);
-        if (!string.IsNullOrEmpty(ties))
-        {
-            lines.Add(ties.Trim());
-        }
-
-        return string.Join("\n", lines.ToArray());
+        return p == null ? "" : PeopleNetwork.Brief(p);
     }
 
     public static string Standing(Person p)
@@ -3033,16 +2994,20 @@ public static class PeopleHeaderPatch
                 parts.RemoveAt(drop);
             }
 
-            // Hovering the line shows everything, including tags dropped for room.
-            TabletTooltipTrigger hover = sub.GetComponent<TabletTooltipTrigger>();
-            if (hover == null)
+            // Hovering the name or the line shows everything about them;
+            // clicking opens their page in People.
+            foreach (TMPro.TextMeshProUGUI t in new[] { ___frame.clientName, sub })
             {
-                TabletUI.AddTooltip(sub.gameObject, () =>
+                if (t != null && t.GetComponent<TabletTooltipTrigger>() == null)
                 {
-                    string text = "";
-                    ModSafety.Try("People.Hover", () => text = People.Hover(People.CurrentClient()));
-                    return text;
-                });
+                    TabletUI.AddTooltip(t.gameObject, () =>
+                    {
+                        string text = "";
+                        ModSafety.Try("People.Hover", () => text = People.Hover(People.CurrentClient()));
+                        return text;
+                    });
+                    t.gameObject.AddComponent<PeopleHeaderClick>();
+                }
             }
         });
     }
@@ -3427,6 +3392,22 @@ public static class PeopleWholesalePatch
             if (paid > 0)
             {
                 People.OnTrade(store.currentClientInstance.GetClientBlueprint(), false, null, paid);
+            }
+        });
+    }
+}
+
+// Clicking the customer's name on the tablet opens their page in People.
+public class PeopleHeaderClick : UnityEngine.MonoBehaviour, UnityEngine.EventSystems.IPointerClickHandler
+{
+    public void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+    {
+        ModSafety.Try("PeopleHeaderClick", () =>
+        {
+            Person p = People.Of(People.CurrentClient());
+            if (p != null)
+            {
+                PeopleNetwork.Open(p.Id);
             }
         });
     }

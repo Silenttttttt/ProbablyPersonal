@@ -682,6 +682,48 @@ public static class PeopleNetwork
         Focus(id);
     }
 
+    // From the counter: open the calendar on this person's page.
+    public static void Open(string id)
+    {
+        AdvCalendarUIManager m = AdvCalendarUIManager.Instance;
+        if (m == null || id == null || !People.State.All.ContainsKey(id))
+        {
+            return;
+        }
+
+        if (!m.UIPanel.activeSelf)
+        {
+            m.OpenUI();
+        }
+
+        Ensure(m);
+        if (_section == null)
+        {
+            return;
+        }
+
+        _focus = id;
+        Show(m);
+        Focus(id);
+    }
+
+    private static string PleaMemory(Person p)
+    {
+        string from = p.PleaWordFrom ?? "someone";
+        switch (p.PleaWord)
+        {
+            case "broke": return Red("You promised to help them and didn't.");
+            case "short": return Red("You promised help and gave them next to nothing.");
+            case "kept": return "You kept your promise to help them.";
+            case "cold": return Red("You told them their trouble was not your problem.");
+            case "honest": return "You told them honestly you couldn't help.";
+            case "heard_broke": return Red("Heard from " + from + " that you break promises.");
+            case "heard_cold": return Red("Heard how you turned " + from + " away.");
+            case "heard_kept": return "Heard from " + from + " that you keep your word.";
+            default: return null;
+        }
+    }
+
     private static void ShowInfo(Person p)
     {
         if (_info != null)
@@ -714,15 +756,28 @@ public static class PeopleNetwork
         return "day " + day + (d <= 0 ? " (today)" : d == 1 ? " (yesterday)" : " (" + d + " days ago)");
     }
 
-    private static string Info(Person p, Dictionary<string, Person> all)
+    // The tablet header's hover: the card without what the header already
+    // shows (name, job, faction), and how to get to their page.
+    public static string Brief(Person p)
+    {
+        string card = Info(p, People.State.All, false).Trim('\n');
+        return card + "\n\n<i>Click the name to open their page in People.</i>";
+    }
+
+    private static string Info(Person p, Dictionary<string, Person> all, bool header = true)
     {
         List<string> lines = new List<string>();
-        lines.Add("<size=19><b>" + (p.Name ?? "?") + "</b></size>");
+        if (header)
+        {
+            lines.Add("<size=19><b>" + (p.Name ?? "?") + "</b></size>");
+        }
+
+
         string who = !p.Unique && !string.IsNullOrEmpty(p.Role) && p.Role != p.Name ? p.Role : null;
         string side = !string.IsNullOrEmpty(p.Faction) ? People.FactionName(p.Faction) : null;
         side = side == null || side == "their people" ? null : People.Capital(side.StartsWith("the ") ? side.Substring(4) : side);
 
-        if (who != null || side != null)
+        if (header && (who != null || side != null))
         {
             lines.Add(who != null && side != null ? who + " · " + side : who ?? side);
         }
@@ -804,6 +859,12 @@ public static class PeopleNetwork
         if (!string.IsNullOrEmpty(p.BloodFor) && !p.Settled)
         {
             you.Add(Red("Blames you for " + p.BloodFor + "'s death."));
+        }
+
+        string plea = PleaMemory(p);
+        if (plea != null)
+        {
+            you.Add(plea);
         }
 
         if (!string.IsNullOrEmpty(p.FavorFor))

@@ -5,6 +5,7 @@
 - **No "has turned up today" toast** when a cut character like Billy comes in. They show up at the counter like anyone else.
 - **Plea answers say what they are.** The answer bubbles now read "I'll pay her place in the clinic queue. (80₵)", "I'll pay for a detox bed at the clinic. (60₵)" and "Medicine at cost for you. (-40%)", with the cost shown.
 - **"Tell me more." keeps the conversation going.** After their story you get the same answers again.
+- **Customer name on the tablet.** Hovering the name or the line under it shows what the header doesn't: last and first visit, what the trait does, your deals, debts, grudges, what they remember of a plea, history and known ties. Clicking it opens their page in People.
 
 ## 1.0.33
 - **One-item buyers retuned.** +35% over market for the one item (+55% from a friendly regular, +15% if they or their faction dislike you), and 1.5× their usual budget. 1.0.29's +100–300% and 2.5× budget were far too generous.
