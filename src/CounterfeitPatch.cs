@@ -101,7 +101,7 @@ public static class Fakes
         FakeTrade.AddStreetDemand(item);
         Person p = People.Of(c);
         string who = p != null ? p.Name : c.displayName;
-        Notice.Toast(who + ": \"" + Shrugs[Rng.Next(Shrugs.Length)] + "\"");
+        Notice.Say(who, Shrugs[Rng.Next(Shrugs.Length)]);
         return true;
     }
 }
@@ -260,7 +260,7 @@ public static class FakeTrade
             if (!Told.TryGetValue(c, out seen))
             {
                 Told.Add(c, new object());
-                Notice.Toast(who + ": \"" + Honest[Rng.Next(Honest.Length)] + "\"");
+                Notice.Say(who, Honest[Rng.Next(Honest.Length)]);
             }
 
             return;
@@ -270,7 +270,7 @@ public static class FakeTrade
         if (!Told.TryGetValue(c, out seen) && (p == null || p.FakeCount == 0) && Rng.Next(100) < 40)
         {
             Told.Add(c, new object());
-            Notice.Toast(who + ": \"" + Nervous[Rng.Next(Nervous.Length)] + "\"");
+            Notice.Say(who, Nervous[Rng.Next(Nervous.Length)]);
         }
     }
 

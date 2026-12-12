@@ -2708,6 +2708,38 @@ public static class Notice
     // Set while the self-test runs: nothing it does reaches the player.
     public static bool Muted;
 
+    // A customer's own words go in their speech bubble (and the recorder):
+    // said at once during the trade, or as their next line when a
+    // conversation is running. A toast only when nobody is at the counter.
+    public static void Say(string who, string line)
+    {
+        if (Muted || string.IsNullOrEmpty(line))
+        {
+            return;
+        }
+
+        DialogUIManager ui = DialogUIManager.Instance;
+        PlayerStore store = PlayerStore.Instance;
+        if (ui != null && store != null && store.currentClientInstance != null && ui.currentDialog == null)
+        {
+            ui.PlayClientSingleText(line);
+            ui.UpdateDialogHistory("<color=#eb4034>" + store.currentClientInstance.GetClientBlueprint().displayName + ":</color> " + line);
+            return;
+        }
+
+        // Mid-conversation: it becomes their next line.
+        if (ui != null && store != null && store.currentClientInstance != null && ui.currentDialog != null && !ui.IsChoice())
+        {
+            Dialogue next = new Dialogue();
+            next.SetText(store.currentClientInstance.GetClientBlueprint().displayName, line);
+            next.nextDialogue = ui.currentDialog.nextDialogue;
+            ui.currentDialog.nextDialogue = next;
+            return;
+        }
+
+        Toast(who + ": \"" + line + "\"");
+    }
+
     public static void Toast(string text)
     {
         if (Muted)

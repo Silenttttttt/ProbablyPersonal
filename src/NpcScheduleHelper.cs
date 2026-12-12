@@ -588,13 +588,6 @@ public static class RevivedCustomersScheduleForcePatch
             manager.AddClient(client);
             NpcScheduleHelper.RecordForcedAppearance(key, today);
 
-            StoreUIManager ui = StoreUIManager.Instance;
-            if (ui != null)
-            {
-                string name = string.IsNullOrEmpty(client.displayName) ? "Someone" : client.displayName;
-                ui.Notify(name + " is back again - seems to be passing through for a few days.", "default");
-            }
-
             return false; // we handled today's revived-customer slot ourselves
         }, true);
     }

@@ -915,7 +915,7 @@ public static class PleaTalk
         string line = Recalled(p).Trim();
         if (line.Length > 0)
         {
-            Notice.Toast(p.Name + ": \"" + line + "\"");
+            Notice.Say(p.Name, line);
         }
     }
 
