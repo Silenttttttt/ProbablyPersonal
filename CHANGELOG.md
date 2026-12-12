@@ -7,6 +7,9 @@
 - **"Tell me more." keeps the conversation going.** After their story you get the same answers again.
 - **Customer name on the tablet.** Hovering the name or the line under it shows what the header doesn't: last and first visit, what the trait does, your deals, debts, grudges, what they remember of a plea, history and known ties. Clicking it opens their page in People.
 - Officer Lun's "left without his pain medication" line no longer ends with "Selling him what he asks for buys the opposite."
+- **Some pleas are a con.** About 1 in 5 hungry, thirsty or sick visitors (1 in 10 for the trusting and loyal, rarer for the sick child) are running an act. Help one and the morning report says what they really did with it: no reputation, trust or repayment comes of it. Their People card remembers.
+- **Lower Levels people keep working clothes.** When the lower-level faces run out, the mod borrows faces from other working-class pools (or a dead person's) before Upper Levels ones. Lower Levels people who were given an Upper Levels face get a working-class one when the save loads.
+- Small talk names the relation ("my cousin Rhea", not "my family Rhea").
 
 ## 1.0.33
 - **One-item buyers retuned.** +35% over market for the one item (+55% from a friendly regular, +15% if they or their faction dislike you), and 1.5× their usual budget. 1.0.29's +100–300% and 2.5× budget were far too generous.

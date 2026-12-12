@@ -861,6 +861,11 @@ public static class PeopleNetwork
             you.Add(Red("Blames you for " + p.BloodFor + "'s death."));
         }
 
+        if (p.ConDay >= 0)
+        {
+            you.Add(Red("Conned you with a hard-luck story on day " + p.ConDay + "."));
+        }
+
         string plea = PleaMemory(p);
         if (plea != null)
         {

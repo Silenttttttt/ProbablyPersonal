@@ -1327,6 +1327,13 @@ public static class Aftermath
             {
                 aid.Stance = stance;
             }
+            // Some pleas are a con: whatever you gave buys no goodwill.
+            if (aided && PleaTalk.Con(id, aid))
+            {
+                State.Aid.Remove(id);
+                continue;
+            }
+
             bool handled = PleaTalk.Settle(id, stance, aided, aid);
             if (aided)
             {

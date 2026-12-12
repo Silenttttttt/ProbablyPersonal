@@ -465,6 +465,76 @@ public static class PleaTalk
     // A promise counts as kept from this share of what they need (tier 1+).
     public const int KeptRep = 2;
 
+    // Some hard-luck stories are an act: the food goes to a stall two decks
+    // down, the clinic money to a card game. When you helped one of those,
+    // the help earns nothing (no reputation, no trust, no repayment) and the
+    // morning report says what they really did. Rarer for the trusting and
+    // the loyal, never twice in a row from the same person's own record.
+    public const int ConPct = 20;
+
+    public static bool Con(string id, AidRecord aid)
+    {
+        Person p = Aftermath.PersonFor(aid);
+        string kind;
+        switch (id)
+        {
+            case "hungrySpacer": case "familyMother": kind = "food"; break;
+            case "thirstySpacer": case "scavWaterMinor": kind = "water"; break;
+            case "sickLowers": case "spacerMedical": kind = "medicine"; break;
+            case "desperateAddict": kind = "addict"; break;
+            case "sickChildCaretaker": kind = "child"; break;
+            default: return false;
+        }
+
+        int pct = p != null && (p.Trait == "trusting" || p.Trait == "loyal") ? ConPct / 2 : ConPct;
+        if (kind == "child")
+        {
+            pct /= 2;
+        }
+
+        if (p != null && p.ConDay >= 0)
+        {
+            pct = 0; // found out once, they don't try the same act on you again
+        }
+
+        if (Rng.Next(100) >= pct)
+        {
+            return false;
+        }
+
+        string who = aid != null && !string.IsNullOrEmpty(aid.Name) ? aid.Name : "Someone";
+        if (p != null)
+        {
+            p.ConDay = People.Today();
+        }
+
+        int lost = aid != null ? aid.Given : 0;
+        string cost = lost > 0 ? " You're out the " + lost + "₵ you gave." : aid != null && aid.Paid > 0 ? " At least {they} paid for it." : "";
+        string line;
+        switch (kind)
+        {
+            case "food":
+                line = One(who + " wasn't going hungry. A stallholder two decks down was selling your food by noon, and " + who + " was the one who sold it to them.",
+                    "The \"starving\" " + who + " ate well last night, at a noodle bar, on what your food fetched at resale.");
+                break;
+            case "water":
+                line = One(who + " sold your water on the next deck at twice the price.", "Turns out " + who + " has a tap at home. Your water went to a reseller.");
+                break;
+            case "medicine":
+                line = One(who + " wasn't sick. The medicine turned up at a back-room pharmacist with " + who + "'s fingerprints all over the deal.", who + "'s fever was gone the moment {they} left your shop. Your medicine was resold within the hour.");
+                break;
+            case "addict":
+                line = One(who + " never went near a detox bed. {They} traded what you gave for a fix.", "The clinic has never heard of " + who + ". What you gave went straight to {their} dealer.");
+                break;
+            default:
+                line = One("There is no sick girl. " + who + " runs the same story at every counter on the deck.", "The clinic has no child under " + who + "'s name. The story was an act.");
+                break;
+        }
+
+        Notice.Log(Pron.Fill(who, line + " It was a con: helping earned you nothing." + cost), Notice.Bad);
+        return true;
+    }
+
     // Returns true when the stance already decided what happens, so the
     // plain refusal roll is skipped.
     public static bool Settle(string id, string stance, bool aided, AidRecord aid)

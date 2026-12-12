@@ -62,6 +62,7 @@ public sealed class Person
     public string FeudWith;     // the rival they asked you for a weapon against (Feuds)
     public int FeudAskDay = -1;
     public int ArmedDay = -1;   // day you sold them that weapon
+    public int ConDay = -1;     // day their plea turned out to be a con (PleaTalk.Con)
     public int BloodDay = -1;   // day they come to the counter about a death you caused
     public int MournUntil = -1; // after facing you about it, they don't come in to trade until this day
     public string ReckonStance; // what you said when they faced you: sorry, paid, refused, believed, caught, out
@@ -1151,7 +1152,14 @@ public static class People
         return first == null ? 0 : Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
     }
 
-    private static string FreeFace(string sprite, HashSet<string> taken, string name = null)
+    // Upper Levels clothes: a borrowed face from these on a working-class
+    // customer (or the other way round) reads as the wrong person.
+    private static bool Dressy(string pool)
+    {
+        return pool.EndsWith("Upper", StringComparison.Ordinal) || pool.EndsWith("Sci", StringComparison.Ordinal) || pool.EndsWith("Med", StringComparison.Ordinal);
+    }
+
+    private static string FreeFace(string sprite, HashSet<string> taken, string name = null, bool wide = true)
     {
         string prefix = PoolOf(sprite);
         if (prefix.Length == 0)
@@ -1173,7 +1181,8 @@ public static class People
             gender = named;
         }
 
-        pools.AddRange(gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]);
+        bool dressy = Dressy(prefix);
+        pools.AddRange((gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]).Where(f => wide || Dressy(f) == dressy));
         foreach (string pool in pools.Distinct())
         {
             // GetPool names "<pool>1" even for a pool with no faces at all.
@@ -1285,7 +1294,11 @@ public static class People
     // walk in again) before sharing one with the living.
     private static string FreeOrDeadFace(string sprite, HashSet<string> taken, string name, HashSet<string> living = null)
     {
-        return FreeFace(sprite, taken, name) ?? FreeFace(sprite, living ?? TakenFaces(true), name);
+        // Clothes of their own class first, even a dead person's face; only
+        // then anything that fits.
+        living = living ?? TakenFaces(true);
+        return FreeFace(sprite, taken, name, false) ?? FreeFace(sprite, living, name, false)
+            ?? FreeFace(sprite, taken, name) ?? FreeFace(sprite, living, name);
     }
 
     // Older saves filed a disguised wanted character under the disguise
@@ -1475,6 +1488,20 @@ public static class People
         foreach (Person p in State.All.Values.Where(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && !Faces.Exists(q.Sprite)).ToList())
         {
             string face = FreeOrDeadFace(p.Sprite, taken, p.Name, living);
+            if (face != null)
+            {
+                p.Sprite = face;
+                taken.Add(HeadOf(face));
+                living.Add(HeadOf(face));
+            }
+        }
+
+        // Older versions lent Lower Levels people Upper Levels faces when the
+        // lower pool ran out: give them working clothes back.
+        foreach (Person p in State.All.Values.Where(q => !q.Unique && q.Faction == "FACTION_LOWER_LEVEL" && !string.IsNullOrEmpty(q.Sprite) && PoolOf(q.Sprite).EndsWith("Upper", StringComparison.Ordinal)).ToList())
+        {
+            string hint = p.Sprite.StartsWith("female", StringComparison.Ordinal) ? "femaleLower0" : "maleLower0";
+            string face = FreeFace(hint, taken, p.Name, false) ?? FreeFace(hint, living, p.Name, false);
             if (face != null)
             {
                 p.Sprite = face;
@@ -1689,7 +1716,7 @@ public static class People
         HashSet<string> taken = TakenFaces();
         if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && (taken.Contains(HeadOf(sprite)) || !Faces.Exists(sprite)))
         {
-            string face = FreeFace(sprite, taken, person.Name);
+            string face = FreeOrDeadFace(sprite, taken, person.Name);
             if (face != null)
             {
                 person.Sprite = face;

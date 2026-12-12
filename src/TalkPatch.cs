@@ -695,7 +695,7 @@ public static class Talk
     {
         switch (kind)
         {
-            case "family": return "family";
+            case "family": return "relative";
             case "partner": return "partner";
             case "ex": return "ex";
             case "friend": return "friend";
@@ -816,7 +816,7 @@ public static class Talk
                 {
                     { "kin", First(q.Name) },
                     { "kinG", People.Gender(q.Sprite, q.Role).ToString() },
-                    { "rel", RelWord(link.Kind) },
+                    { "rel", Kin.RoleName(link, q) ?? RelWord(link.Kind) },
                     { "me", First(p.Name) },
                     { "fac", People.FactionName(p.Faction) }
                 };
@@ -859,7 +859,7 @@ public static class Talk
                 if (link.Kind == "partner" || link.Kind == "family")
                 {
                     // Lets "Trusted" lines mention a real person.
-                    me["rel"] = RelWord(link.Kind);
+                    me["rel"] = Kin.RoleName(link, q) ?? RelWord(link.Kind);
                 }
             }
         }
