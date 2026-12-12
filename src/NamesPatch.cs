@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 
@@ -141,7 +142,6 @@ public static class Names
 
             if (e.Kind == "killed")
             {
-                kills++;
                 if (today - e.Day <= 7)
                 {
                     killed = e;
@@ -155,6 +155,13 @@ public static class Names
             {
                 wrong = e;
             }
+        }
+
+        // Bodies Security counts against you: non-aug killings (shooting
+        // augs is what they want from you).
+        if (Confiscation.State != null)
+        {
+            kills = Confiscation.State.Kills.Count(day => today - day <= 14);
         }
 
         List<string> options = new List<string>();

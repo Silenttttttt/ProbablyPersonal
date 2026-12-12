@@ -12,6 +12,7 @@
 - **A killing outweighs an older grudge:** the grudge line says what you actually did.
 - **Ties with a missing role** ("my family") take it from the other side when a save loads ("my daughter").
 - **Hover the tags under a customer's name** on the tablet for everything about them: standing, trait, grudge and why, debts, and the ties you know, including tags dropped for room.
+- **Officers count only non-aug killings** when they remark on "bodies near this counter": shooting augs is what Security wants from you.
 - **No more pre-announced visit** from Arthur Lafleur's Revolution contacts; they explain themselves when they arrive.
 
 ## 1.0.30
