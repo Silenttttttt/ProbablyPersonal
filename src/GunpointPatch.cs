@@ -59,6 +59,7 @@ public static class Gunpoint
     // Before DebtCollect's postfix runs: remember whether this person owes money.
     public static void BeforeRaise()
     {
+        DebtCollect.PendingLine = null;
         StoreClient c = Current();
         Person p = People.Of(c);
         _debtorRaise = p != null && DebtCollect.Owed(p) > 0 ? c : null;
@@ -219,6 +220,13 @@ public static class Gunpoint
     // Replace the game's aug-check reaction with a real standoff.
     public static Dialogue OnReaction(Dialogue vanilla)
     {
+        if (DebtCollect.PendingLine != null)
+        {
+            string said = DebtCollect.PendingLine;
+            DebtCollect.PendingLine = null;
+            return new Dialogue().SetText("CLIENT", said);
+        }
+
         StoreClient c = Current();
         Person p = People.Of(c);
         if (!Eligible(c, p))

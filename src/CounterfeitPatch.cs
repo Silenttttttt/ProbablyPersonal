@@ -354,9 +354,37 @@ public static class FakeTrade
         }
 
         p.FakeDenied = true;
-        Notice.Post(p.Name + Pron.Fill(p, " denies selling you a fake. You can report {them}."),
-            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ": \"Never sold you nothing.\" " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + DebtCollect.Owed(p) + "₵ back.",
+        Notice.Say(p.Name, One("Never sold you nothing.", "A fake? Not from me. Check your own stock.", "You can't prove that was mine."));
+        Notice.Post(p.Name + Pron.Fill(p, " denies selling you a fake."),
+            p.Name + " won't admit to " + (p.FakeWhat ?? "the fake") + ". " + Pron.Fill(p, "Report {them} and Security counts it as fraud: {they} get{s} held and you get your ") + DebtCollect.Owed(p) + Pron.Fill(p, "₵ back. Or pull the shotgun on {them} and see if {they} pay{s} up."),
             Notice.Bad);
+    }
+
+    private static string One(params string[] lines)
+    {
+        return lines[Rng.Next(lines.Length)];
+    }
+
+    // Settled in full: they take their fake back if you still have it, and
+    // pay what it's worth on top, so you get back everything you paid.
+    public static int TakeBack(Person p)
+    {
+        int worth = 0;
+        if (p == null || EmporiumEntry.Instance == null)
+        {
+            return 0;
+        }
+
+        foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems(false, false).ToList())
+        {
+            if (item != null && item.IsTag(SellerTag) && item.IsTag(FoundTag) && item.GetTagReadonly(SellerTag).GetString() == p.Id)
+            {
+                worth += (int)Math.Max(0L, item.unitValue);
+                item.Destroy();
+            }
+        }
+
+        return worth;
     }
 
     // They pay up, in full or (broke, first time) in part.
@@ -366,6 +394,7 @@ public static class FakeTrade
         // the same way a tab works; the second time they pay it all.
         string what = p.FakeWhat ?? "the fake";
         bool part = p.Trait == "broke" && p.FakeMisses == 0 && p.FakeDebt >= 4;
+        int total = p.FakeDebt;
         int pay = part ? p.FakeDebt / 2 : p.FakeDebt;
         PlayerStore.Instance.playerCash += pay;
         p.FakeDebt -= pay;
@@ -373,18 +402,23 @@ public static class FakeTrade
         {
             p.FakeMisses++;
             p.FakeDueDay = People.Today() + 2 + Rng.Next(3);
-            Notice.Post(p.Name + " paid part of what " + Pron.Fill(p, "{they} owe{s}") + ".",
-                p.Name + " slid " + pay + "₵ across the counter for " + what + ": \"It's all I've got. The rest soon, I swear.\" Still owed: " + p.FakeDebt + "₵.",
+            Notice.Say(p.Name, "It's all I've got. " + pay + "₵ now, the other " + p.FakeDebt + "₵ in a couple of days. I swear.");
+            Notice.Post(p.Name + " paid half of what " + Pron.Fill(p, "{they} owe{s}") + ".",
+                p.Name + " could only pay " + pay + "₵ of the " + total + "₵ for " + what + ". The other " + p.FakeDebt + "₵ is due by day " + p.FakeDueDay + ".",
                 Notice.Neutral);
-            Slip.Give("Fake: part payment", Slip.Dated(p.Name + " paid " + pay + "₵ toward " + what + ". Still owed: " + p.FakeDebt + "₵, due by day " + p.FakeDueDay + "."));
+            Slip.Give("Fake: half paid", Slip.Dated(p.Name + " could only pay half: " + pay + "₵ of the " + total + "₵ for " + what + ". The other " + p.FakeDebt + "₵ is due by day " + p.FakeDueDay + "."));
             return;
         }
 
         p.FakeMisses = 0;
-        Notice.Post(p.Name + " pays you back " + pay + "₵.",
-            p.Name + " slid " + pay + "₵ across the counter for " + what + ": \"Didn't know it was bad. We're square.\"",
+        int back = TakeBack(p);
+        PlayerStore.Instance.playerCash += back;
+        Notice.Say(p.Name, back > 0 ? "Here. And give me that thing back. We're square." : "Didn't know it was bad. We're square.");
+        string took = back > 0 ? " " + Pron.Fill(p, "{They} took ") + what + " back and paid its " + back + "₵ on top, so you got back everything you paid." : "";
+        Notice.Post(p.Name + " pays you back " + (pay + back) + "₵.",
+            p.Name + " paid " + pay + "₵ for " + what + "." + took,
             Notice.Good);
-        Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + pay + "₵ for " + what + "." + DebtCollect.Left(p)));
+        Slip.Give("Fake paid back", Slip.Dated(p.Name + " paid you " + (pay + back) + "₵ for " + what + "." + took + DebtCollect.Left(p)));
         p.GoodTrades += 1;
     }
 

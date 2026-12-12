@@ -73,6 +73,10 @@ public static class DebtCollect
         return left > 0 ? " Still owed: " + left + "₵." : " Nothing is owed.";
     }
 
+    // What the debtor says when the gun comes up: the game's gun reaction
+    // plays it (GunpointReactionPatch), so it isn't talked over.
+    public static string PendingLine;
+
     // The player picked up the shotgun.
     public static void OnGunRaised()
     {
@@ -93,6 +97,7 @@ public static class DebtCollect
         if (Rng.Next(100) < stand)
         {
             People.Hate(p, "you pulled the shotgun over their debt");
+            PendingLine = "Go on, then. You won't. Not over " + owed + "₵.";
             Notice.Post(p.Name + ": \"Go on, then.\"",
                 p.Name + Pron.Fill(p, " looked down the barrel and didn't move: \"You won't. Not over ") + owed + "₵.\" Still owed: " + owed + "₵.",
                 Notice.Bad);
@@ -111,6 +116,7 @@ public static class DebtCollect
         }
 
         News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
+        PendingLine = paid < owed ? "Okay! Okay! Take it, it's all I have!" : "Okay! Okay! Take it!";
         Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had.") : "") + Left(p)));
         Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
             p.Name + Pron.Fill(p, " emptied {their} pockets the moment the shotgun came up: \"Okay! Okay! Take it!\" ") + paid + "₵ collected" + (paid < owed ? " of " + owed + "₵, the rest still owed" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
