@@ -93,3 +93,4 @@
 | P89 | Muni: Bram neck still bugged; redone (jaw rounded, neck under chin, shadow) and same fix for maleMed5 (same body). maleMed4 neck was a different, redder skin with orange stripes: recoloured to his face | Med | - | done 1.0.38 | 12-12 | 1.0.38 |
 | P90 | Release 1.0.38 | High | P75-P89 | packaged; waiting for Muni upload | 12-12 | |
 | P91 | Senpai (Workshop): compat. OneItemBuyingPatch now Priority.Last so other mods cannot flip it. AddClient refusal stays a prefix skip (deliberate: that customer does not come); other mods should check __runOriginal | Med | - | built, ships next version | 12-12 | Spanish translation offered on Drive: needs Muni OK to download |
+| P92 | Localization: all player text via Tr.T/Tr.L into Localization/en.csv (tools/l10n.py); Spanish es.csv from FastWey (1904/1915); README guide; release 1.0.39 | High | P91 | packaged; waiting for Muni upload | 12-12 | reply to Senpai/FastWey after it is live |
