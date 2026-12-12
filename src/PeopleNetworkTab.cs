@@ -112,10 +112,13 @@ public static class PeopleNetwork
     {
         switch (kind)
         {
-            case "owes": return "owes them";
-            case "owed": return "owed by them";
+            case "owes": return "lent them money";
+            case "owed": return "owes them money";
+            // Under the other person's face: what they are to the one in the middle.
+            case "follows": return "boss";
+            case "leads": return "works for them";
             case "family": case "partner": case "ex": case "friend": case "crew":
-            case "rival": case "follows": case "leads": return kind;
+            case "rival": return kind;
             default: return "knows";
         }
     }

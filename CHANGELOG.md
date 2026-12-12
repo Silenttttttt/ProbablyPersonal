@@ -9,6 +9,7 @@
 - Officer Lun's "left without his pain medication" line no longer ends with "Selling him what he asks for buys the opposite."
 - **Some pleas are a con.** About 1 in 5 hungry, thirsty or sick visitors (1 in 10 for the trusting and loyal, rarer for the sick child) are running an act. Help one and the morning report says what they really did with it: no reputation, trust or repayment comes of it. Their People card remembers.
 - **Lower Levels people keep working clothes.** When the lower-level faces run out, the mod borrows faces from other working-class pools (or a dead person's) before Upper Levels ones. Lower Levels people who were given an Upper Levels face get a working-class one when the save loads.
+- People tab labels read from the other person's side: someone who works for the person in the middle says "works for them" (not "leads"), their boss says "boss", and debts say "owes them money" or "lent them money".
 - Small talk names the relation ("my cousin Rhea", not "my family Rhea").
 
 ## 1.0.33
