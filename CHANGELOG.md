@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.38
+- **Contraband sales go on your Security file only if the buyer reports you.** Addicts buying for themselves and regulars who trust you almost never do; Security always does; the Upper Levels often do. The morning report names who told.
+- **The hold-up menu for everyone it should cover.** Obvious augs get it, in their own stiff voice. Anyone who owes you gets "Pay what you owe." instead of the old automatic collection. "Go." no longer flashes the shoot/holster hint.
+- **Fake debts:** a broke seller's half payment says so ("11₵ of the 22₵"); paying in full, they take the fake back and refund what it's worth; denying it, you can report them or pull the shotgun. Not every seller comes back: 10-45% keep away (reportable after 3 days).
+- **Pleas always offer an honest no**, worded as an apology. Before, "Not my problem." could be the only way to say no.
+- **One-item buyers leave** once they have their item. Augs say the after-sale and goodbye lines in their own voice.
+- **The rent collector is always the last customer of the day.**
+- **Small talk:** a topic someone already raised today isn't repeated by the next customer. Gossip about what happened at your counter is said to your face. Lists of names read "A, B and C".
+- **Portraits:** 13 of the game's own portraits repainted where the neck was broken: hair stopping in a flat cut above the shoulders (10), a head sunk into the collar (2) and a neck in the wrong skin tone (1).
+- The Deck 4 sickness story is about the one person you turned away, not "several".
+
 ## 1.0.37
 - **The tap's flow changes from day to day, in liters.** The water purifier bonus from 1.0.36 is gone. The line's pressure sets each day's allowance: 2-7 L on the gutterflow line, 6-11 L on the rustwater line, so the upgrade gives cleaner water and more of it. The tooltip shows today's pressure and liters left. The game's own tap descriptions no longer promise "unlimited" water.
 - **Water upgrades in Wild's network.** The Water Merchant card gets a row for amount next to the two lines for quality: Roof Tank (+2 L a day), Booster Pump (+2 L) and Wider Main (+3 L, and low-pressure days are never below average). Each has its own icon.
