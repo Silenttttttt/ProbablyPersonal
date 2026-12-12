@@ -34,6 +34,7 @@
 | P49 | Workshop description out of date (1.0.28-1.0.29 features) | Med | - | done 1.0.30 | 12-11 | 6647 bytes |
 | P50 | Kin of the dead: reckoning visit with answers (sorry, blood money 300/450, lie judged by what happened, get out), memory lines, softening; death lines say you shot them; relation in brackets; tablet hover; tie role repair; no Lafleur toast | High | - | done 1.0.31 | 12-12 | tested in game: all 4 answers, toast, no-cash case |
 | P51 | Inspector "N bodies" remark counted aug kills | Low | - | done 1.0.31 | 12-12 | test save had many kills |
+| P52 | Killings stick: permanent grudge, believable apology, statements to Security; difficulty severity; debug loadsave by title | High | - | done 1.0.32 | 12-12 | tested: rejected apology +188 record on hard, warning fired |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
