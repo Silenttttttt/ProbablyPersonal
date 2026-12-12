@@ -40,7 +40,7 @@ public static class Fear
             fear += Wrecked;
         }
 
-        return Math.Min(Max, (int)Math.Round(fear));
+        return Math.Min(Max, (int)Math.Round(fear * Severity.Factor));
     }
 
     // Full on the day, gone after a week.

@@ -553,8 +553,8 @@ public static class Gunpoint
             Name = name,
             Faction = faction,
             Robbery = real,
-            Amount = real ? 100 + cash / 3 + 10 * (goods != null ? goods.Count : 0) : 60,
-            ReportPct = ReportChance(c, p, real),
+            Amount = Severity.Scale(real ? 100 + cash / 3 + 10 * (goods != null ? goods.Count : 0) : 60),
+            ReportPct = Severity.Against(ReportChance(c, p, real)),
             Criminal = Criminal(c)
         });
     }
@@ -683,7 +683,7 @@ public static class Gunpoint
         if (a.Criminal || a.Faction == StoreClient.FACTION_CRIME)
         {
             // Never Security. They get even their own way.
-            if (a.Robbery && !People.State.RetaliationDay.ContainsKey(StoreClient.FACTION_CRIME) && Rng.Next(100) < 45)
+            if (a.Robbery && !People.State.RetaliationDay.ContainsKey(StoreClient.FACTION_CRIME) && Rng.Next(100) < Severity.Against(45))
             {
                 People.State.RetaliationDay[StoreClient.FACTION_CRIME] = today + 1 + Rng.Next(3);
                 Notice.Log(a.Name + " didn't go to Security. People like " + Pron.Fill(p, "{them}") + " send friends instead: expect them at the storefront one of these nights.", Notice.Bad);
@@ -701,7 +701,7 @@ public static class Gunpoint
         {
             // The Revolution doesn't trust Security either: they tell their cell.
             Rep.Mod("FACTION_REVOLUTION", -1);
-            if (a.Robbery && Rng.Next(100) < 30)
+            if (a.Robbery && Rng.Next(100) < Severity.Against(30))
             {
                 People.StartVendetta("FACTION_REVOLUTION", today, 5, false);
                 Notice.Log(a.Name + " told the cell, not Security. The Revolution is keeping its people away from your counter for a while.", Notice.Bad);

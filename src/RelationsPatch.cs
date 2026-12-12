@@ -864,18 +864,8 @@ public static class Kin
         int today = People.Today();
         if (p.Settled)
         {
-            // An apology, accepted money or a story they believed: three weeks
-            // after they'd trade again, the hatred goes. Not forgiveness.
-            bool soft = p.ReckonStance == "sorry" || p.ReckonStance == "paid" || p.ReckonStance == "believed";
-            if (soft && p.MournUntil >= 0 && today >= p.MournUntil + 21)
-            {
-                Notice.Log(p.Name + Pron.Fill(p, " nodded at you today. It isn't forgiveness for " + Names.First(p.BloodFor) + ", but the hatred has gone out of {them}."), Notice.Neutral);
-                p.Grudge = false;
-                p.GrudgeWhy = null;
-                p.BloodFor = null;
-                return true;
-            }
-
+            // A killing isn't forgiven: the grudge stays for good. What you
+            // said only changes how long they keep away.
             return today >= p.MournUntil;
         }
 
@@ -883,7 +873,7 @@ public static class Kin
         p.Settled = true;
         p.MournUntil = today + 14;
         PlayerStore store = PlayerStore.Instance;
-        if (store != null && (returning || Rng.Next(100) < 35))
+        if (store != null && (returning || Rng.Next(100) < Severity.Against(35)))
         {
             int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + " came for " + p.BloodFor + " and wrecked the counter.",
@@ -937,7 +927,24 @@ public static class Kin
     // Enough that it means something: 300, more for someone with standing.
     private static int BloodMoneyFor(Person dead)
     {
-        return dead != null && (dead.Trait == "connected" || dead.Trait == "flush") ? 450 : 300;
+        return Severity.Scale(dead != null && (dead.Trait == "connected" || dead.Trait == "flush") ? 450 : 300);
+    }
+
+    // The family goes to Security: a statement adds to your manslaughter
+    // record and brings the next inspection sooner. Money, a believed story or
+    // an accepted apology keeps them away from Security.
+    private static void Testify(Person p, string first)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.secData == null)
+        {
+            return;
+        }
+
+        store.secData.CommitCrime("MANSLAUGHTER", Severity.Scale(150));
+        Aftermath.AddInspectionPressure(Severity.Scale(5));
+        Notice.Log(p.Name + " gave Security a statement about " + first + "'s death. Your manslaughter record grows, and inspections come sooner.", Notice.Bad);
+        Gunpoint.SentenceWarning();
     }
 
     private static void AddReckoningChoices(Person p, Person dead, Dialogue ask)
@@ -966,12 +973,27 @@ public static class Kin
         bool believes = Rng.Next(100) < lieOdds;
         string money = "Take this, for " + first + ". (" + bloodMoney + "₵)";
         string drew = they("{They} drew on me first.");
+        // An apology lands only if it can be believed: not from someone who
+        // robbed them first, harder with each other body at this counter.
+        int otherKills = Confiscation.State != null ? Math.Max(0, Confiscation.State.Kills.Count(day => People.Today() - day <= 14) - 1) : 0;
+        int sorryOdds = robbedFirst ? 0 : Severity.For(Math.Max(0, (p.Trait == "trusting" ? 60 : p.Trait == "sharp" ? 20 : 40) - 15 * otherKills));
+        bool acceptsSorry = Rng.Next(100) < sorryOdds;
         PleaTalk.AddOption(ask, "ok", "I'm sorry.",
-            reply("I'm sorry.", "Sorry. You say it like it weighs something. I won't be back."),
+            reply("I'm sorry.", acceptsSorry ? "Sorry. You say it like it weighs something. ...I won't come back for more." : "Sorry? " + (robbedFirst ? "You robbed " + they("{them}") + " first. " : "") + "Keep it. I'm going to Security."),
             () =>
             {
-                p.ReckonStance = "sorry";
-                Notice.Post(p.Name + " won't come back for more.", "You told " + p.Name + " you were sorry about " + first + ". It mended nothing, but " + Pron.Fill(p, "{they} won't come back for more, and in time {they} may let it go."), Notice.Neutral);
+                if (acceptsSorry)
+                {
+                    p.ReckonStance = "sorry";
+                    Notice.Post(p.Name + " won't come back for more.", "You told " + p.Name + " you were sorry about " + first + ". It mended nothing, but " + Pron.Fill(p, "{they} won't come back for more. {They} won't forgive you either."), Notice.Neutral);
+                    return;
+                }
+
+                p.ReckonStance = "out";
+                p.Settled = false;
+                p.BloodDay = People.Today() + 5 + Rng.Next(6);
+                Testify(p, first);
+                Notice.Post(p.Name + " didn't believe you.", p.Name + " didn't believe you were sorry about " + first + (robbedFirst ? ": you'd robbed " + they("{them}") + " before you shot " + they("{them}") : "") + ". " + Pron.Fill(p, "{They} went to Security, and {they}'ll be back."), Notice.Bad);
             });
 
         if (PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney)
@@ -1016,6 +1038,7 @@ public static class Kin
                     else
                     {
                         Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
+                        Testify(p, first);
                         Notice.Post(p.Name + " caught your lie. Lower Levels reputation -2.", p.Name + " didn't believe " + first + " drew on you" + (robbedFirst ? ": everyone heard you'd held " + they("{them}") + " at gunpoint first" : "") + ". " + Pron.Fill(p, "Now the whole corridor hears it from {them}: Lower Levels reputation -2."), Notice.Bad);
                     }
                 });
@@ -1027,6 +1050,7 @@ public static class Kin
             {
                 Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
                 p.ReckonStance = "out";
+                Testify(p, first);
                 p.Settled = false; // back to settle it properly
                 List<string> told = new List<string>();
                 foreach (Person q in Close(p))

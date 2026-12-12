@@ -238,7 +238,7 @@ public static class Confiscation
         State.TimesTaken++;
         // A worse record, a longer wait: 3 days, 3 more per recent killing
         // (this one included), 1 per robbery, 2 more each time it's been taken.
-        State.HoldDays = MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1);
+        State.HoldDays = Math.Max(MinHoldDays, Severity.Scale(MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1)));
         Notice.Post("Security took your shotgun.",
             "Security confiscated your shotgun pending the investigation. " + (Investigation() < ReturnBelow
                 ? "They'll bring it back in " + State.HoldDays + " days if the investigation on you stays under " + ReturnBelow + "% (now " + Investigation() + "%)."
@@ -351,7 +351,7 @@ public static class Confiscation
     {
         return "shotgun " + (PlayerStore.Instance != null && PlayerStore.Instance.isShootingUnlocked ? "held" : "not held")
             + ", confiscated " + State.Confiscated + (State.Confiscated ? " since day " + State.ConfiscatedDay + (State.ReturnQueuedDay >= 0 ? ", return officer queued day " + State.ReturnQueuedDay : "") : "")
-            + "; investigation " + Investigation() + "%; record " + (PlayerStore.Instance != null && PlayerStore.Instance.secData != null ? PlayerStore.Instance.secData.GetTotalCrimeValue() : -1) + " (warned band " + State.SentenceBand + "); Security rep " + StoreReputation.GetSecReputation() + (StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED") ? " (ignores calls)" : "") + "; recent kills " + Recent(State.Kills) + ", robberies " + Recent(State.Robberies) + ", reported " + Recent(State.Reported) + ", times taken " + State.TimesTaken
+            + "; investigation " + Investigation() + "%; record " + (PlayerStore.Instance != null && PlayerStore.Instance.secData != null ? PlayerStore.Instance.secData.GetTotalCrimeValue() : -1) + " (warned band " + State.SentenceBand + "); severity x" + Severity.Factor + "; Security rep " + StoreReputation.GetSecReputation() + (StoreReputation.IsPerkUnlocked("SEC_ALARM_IGNORED") ? " (ignores calls)" : "") + "; recent kills " + Recent(State.Kills) + ", robberies " + Recent(State.Robberies) + ", reported " + Recent(State.Reported) + ", times taken " + State.TimesTaken
             + "; next non-aug kill: " + Score() + "% chance they take it";
     }
 

@@ -86,6 +86,33 @@ public static class DebugChannel
                 return ListUi(rest);
             case "click":
                 return Click(rest);
+            case "loadsave":
+            {
+                // loadsave <title>: press Load Latest on the save card with
+                // exactly this title (and only the test save may be named).
+                if (rest != "Rat Wrangler")
+                {
+                    return "refused: only the test save (Rat Wrangler) can be loaded from here";
+                }
+
+                foreach (GameObject g in Clickables())
+                {
+                    if (g.name != "LoadLatest" || g.transform.parent == null)
+                    {
+                        continue;
+                    }
+
+                    Transform title = g.transform.parent.Find("Title");
+                    TMPro.TMP_Text t = title != null ? title.GetComponent<TMPro.TMP_Text>() : null;
+                    string body = TextOf(g.transform.parent.gameObject);
+                    if (t != null && t.text == rest && body.Contains("Day 4"))
+                    {
+                        return Click(PathOf(g.transform) == null ? "" : "#" + Clickables().IndexOf(g));
+                    }
+                }
+
+                return "no save card titled " + rest;
+            }
             case "queue":
                 return Queue(rest);
             case "people":

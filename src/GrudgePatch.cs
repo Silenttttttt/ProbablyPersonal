@@ -5,7 +5,8 @@ using System;
 // the item says why. Built like the game's own Variety buyer bonus.
 public static class GrudgePrice
 {
-    public const int Pct = 15;
+    public const int BasePct = 15;
+    public static int Pct { get { return Severity.Scale(BasePct); } }
     private const string PayLess = "mcGrudgePaysLess";
     private const string AskMore = "mcGrudgeAsksMore";
 
