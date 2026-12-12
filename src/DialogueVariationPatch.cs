@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 
@@ -460,6 +461,38 @@ public static class DialogueVariationPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
 
+    private static readonly System.Random Rng = ModRandom.New();
+
+    // An aug at the counter doesn't say "Was there anything else?": the
+    // game's after-sale and goodbye lines in their own stiff voice.
+    private static string AugUtil(string key)
+    {
+        if (key == null || !key.StartsWith("dialog_util_", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        PlayerStore store = PlayerStore.Instance;
+        StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
+        if (c == null || !c.isAug)
+        {
+            return null;
+        }
+
+        string[] pool;
+        switch (key)
+        {
+            case "dialog_util_after_sell": pool = new[] { "Transaction logged. Present additional inventory.", "Acknowledged. Are further items available?", "Acquisition successful. Continue." }; break;
+            case "dialog_util_after_sell_done": pool = new[] { "Credit reserves depleted. Transaction concluded.", "Funds exhausted. This exchange is complete." }; break;
+            case "dialog_util_after_buy": pool = new[] { "Exchange complete. Do you require further items?", "Credits received. Continue the transaction." }; break;
+            case "dialog_util_all_done_1": pool = new[] { "Objective complete.", "Requirements satisfied.", "Transaction concluded." }; break;
+            case "dialog_util_all_done_2": pool = new[] { "This unit will now depart. I mean: goodbye.", "Disengaging. Have a pleasant cycle.", "Departing. Your cooperation is noted." }; break;
+            default: return null;
+        }
+
+        return pool[Rng.Next(pool.Length)];
+    }
+
     // bool Prefix + ref __result: HarmonyLib's documented way to replace a
     // method's return value and skip its original body (return false) -
     // used here instead of every other patch's void Prefix/Postfix shape
@@ -478,7 +511,8 @@ public static class DialogueVariationPatch
 
         ModSafety.Try("DialogueVariationPatch.Prefix", () =>
         {
-            found = DialogueVariationHelper.TryGetVariant(key, arguments, out variant);
+            variant = AugUtil(key);
+            found = variant != null || DialogueVariationHelper.TryGetVariant(key, arguments, out variant);
         });
 
         if (found && !string.IsNullOrEmpty(variant))

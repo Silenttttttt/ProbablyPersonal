@@ -292,3 +292,22 @@ public static class OneItemTradePatch
         }
     }
 }
+
+// A one-item buyer who got their item is done: they say goodbye and leave
+// instead of asking "Was there anything else?".
+[HarmonyLib.HarmonyPatch(typeof(StoreClientInstance), "IsClientBusinessDone")]
+public static class OneItemDonePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClientInstance currentInstance, ref bool __result)
+    {
+        if (__result || currentInstance == null || currentInstance.GetClientBlueprint() == null)
+        {
+            return;
+        }
+
+        StoreClient c = currentInstance.GetClientBlueprint();
+        __result = ModSafety.TryGet("OneItemDonePatch.Postfix", () => c.clientIntent == StoreClient.ClientIntent.BUY && OneItem.Done(c), false);
+    }
+}
