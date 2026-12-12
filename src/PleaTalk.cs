@@ -11,7 +11,7 @@ using System.Runtime.CompilerServices;
 //                               they need) and it pays more than plain help;
 //                               a token or nothing is worse than a refusal,
 //                               and they and their people remember.
-//   "I've got nothing for you today." / "I can't help today."
+//   "I'm sorry. I don't have anything for you." / "I'm sorry. I can't help you today."
 //                               an honest no. Costs nothing when you truly
 //                               had nothing they need, little when you did.
 //   "Not my problem."           cold. Their faction and people hear it, and
@@ -31,8 +31,8 @@ public static class PleaTalk
     private static readonly ConditionalWeakTable<Dialogue, object> Done = new ConditionalWeakTable<Dialogue, object>();
     private const string ColdLabel = "Not my problem.";
     private const string MoreLabel = "Tell me more.";
-    private const string NothingLabel = "I've got nothing for you today.";
-    private const string CantLabel = "I can't help today.";
+    private const string NothingLabel = "I'm sorry. I don't have anything for you.";
+    private const string CantLabel = "I'm sorry. I can't help you today.";
     // The game writes an answer's bubble from the first line of its reply, so
     // these are both the label and what the player says.
     private const string ClinicLabel = "I'll pay for her place in the clinic queue. (80₵)";
@@ -146,7 +146,13 @@ public static class PleaTalk
             opts.Add(special);
         }
 
-        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Reply(id, empty ? "nothing" : "cant", p), Act = () => Set(id, "honest"), Keep = empty ? 80 : 40 });
+        // The honest no always fits: without it "Not my problem." was the
+        // only way to say no. The vague promise gives way to real offers.
+        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Reply(id, empty ? "nothing" : "cant", p), Act = () => Set(id, "honest"), Keep = 95 });
+        if (special != null)
+        {
+            opts[0].Keep = Math.Min(opts[0].Keep, 60);
+        }
         // Always kept: the trade lock looks for it.
         opts.Add(new Option { Icon = "cancel", Label = ColdLabel, Next = Reply(id, "cold", p), Act = () => Set(id, "cold"), Keep = 100 });
 
@@ -680,7 +686,7 @@ public static class PleaTalk
 
                 Notice.Log(Pron.Fill(who, One(
                     "You told " + who + " you couldn't help. It stings, but a plain no is better than a promise you won't keep.",
-                    who + " took your \"I can't help today\" without a scene. {They} won't count on you, but won't curse you either.",
+                    who + " took your honest \"I can't help you today\" without a scene. {They} won't count on you, but won't curse you either.",
                     "You said no to " + who + ", plainly. {They} went to try somewhere else.",
                     who + " heard a straight no from you and moved on. Nobody's calling it kindness, nobody's calling it a betrayal.")) + (trait == "sharp" ? " " + who + " saw what was on your shelves, though." : ""), Notice.Neutral);
                 return false;
