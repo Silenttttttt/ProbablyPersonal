@@ -36,6 +36,17 @@
 | P51 | Inspector "N bodies" remark counted aug kills | Low | - | done 1.0.31 | 12-12 | test save had many kills |
 | P52 | Killings stick: permanent grudge, believable apology, statements to Security; difficulty severity; debug loadsave by title | High | - | done 1.0.32 | 12-12 | tested: rejected apology +188 record on hard, warning fired |
 | P53 | One-item buyers retuned to +35% (15-55 by standing), 1.5x budget (Chat #19) | Med | - | done 1.0.33 | 12-12 | reply to Chat once 1.0.33 is live |
+| P54 | Old-save "Lower Level Inventor" kept job as name (migration used Contains) | Med | - | done 1.0.34 | 12-12 | Rock Bottom record; fixes on load |
+| P55 | Pointless toasts: Billy "rare face", "is back again"; Officer Lun tail sentence | Low | - | done 1.0.34 | 12-12 | |
+| P56 | Plea bubbles show the reply's first line (cost hidden); Tell me more dead-ended | High | - | done 1.0.34 | 12-12 | tested in game |
+| P57 | Tablet name hover useless/hard to trigger; click opens People | Med | - | done 1.0.34 | 12-12 | click tested mid-trade; hover not testable by debug |
+| P58 | Lower Levels people got Upper Levels faces when the pool ran out (Cosmin Laine) | Med | - | done 1.0.34 | 12-12 | migration on load, unverified on Rock Bottom |
+| P59 | Plea cons (20%, 10% trusting/loyal), no reward; card remembers | Med | - | done 1.0.34 | 12-12 | morning outcome not seen in game |
+| P60 | Wording: my family Rhea, barter offers, aug rumours, People tie labels (leads/boss, debts), rep "The Lower Levels" | Med | - | done 1.0.34 | 12-12 | |
+| P61 | Customer side lines (fakes, plea recall) in their speech bubble, not toasts | Med | - | done 1.0.34 | 12-12 | |
+| P62 | Hold-ups spread only when the victim leaves (or 30% witness); no bounty for a robbed aug; Pull the trigger / Go choices; hint bar hidden in the talk | High | - | done 1.0.34 | 12-12 | tested: no bounty, deferred note, trigger fires |
+| P63 | Upload 1.0.34 to Workshop (Muni, steamcmd); then reply to Chat under #20 with one-item numbers + fixes | Med | - | waiting on Muni | 12-12 | |
+| P64 | Unverified in game: con morning line, no-bounty slip text, witness path, hover tooltip, face/inventor migrations on Rock Bottom, fake-seller bubble | Low | - | todo | 12-12 | |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
