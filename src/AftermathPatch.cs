@@ -1299,7 +1299,7 @@ public static class Aftermath
             if (!State.LunServed)
             {
                 State.LunSpiteUntil = today + 7;
-                Notice.Log("Officer Lun left your store without his \"pain medication\". For the next 7 days inspections come sooner. Selling him what he asks for buys the opposite.", Notice.Bad);
+                Notice.Log("Officer Lun left your store without his \"pain medication\". For the next 7 days inspections come sooner.", Notice.Bad);
             }
 
             State.LunAskedDay = -1;
