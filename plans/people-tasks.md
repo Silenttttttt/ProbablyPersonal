@@ -24,7 +24,8 @@
 | P20 | Nightly report text gets tiny when there are many lines (mod adds a line per death/tie) | High | - | done 1.0.26 | 12-11 | group lines (deaths, who blames you) and/or keep a readable size |
 | P21 | Killing depends on who: Upper Levels (crackdown, investigation), Security (severe), Revolution (rev retaliation / security shrugs), etc. | High | P10 | done 1.0.27 | 12-11 | build on existing faction costs |
 | P22 | Confiscated shotgun switched the aug infection off (Infection.Active gated on isShootingUnlocked) | High | - | done 1.0.27 | 12-11 | found by selftest after a real confiscation |
-| P23 | Reply to Chat #13-#14 on Workshop Bug Reports once 1.0.27 is live | Med | P8 | todo | 12-11 | |
+| P23 | Reply to Chat #13-#14 on Workshop Bug Reports once 1.0.29 is live | Med | P8 | todo | 12-11 | |
+| P43 | Newspaper overflow never ran (cards hidden at SelectLayout) and pushed game events off; divider + headline for extras | High | - | done 1.0.29 | 12-11 | verified in game: 4 mod + 2 game events |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
