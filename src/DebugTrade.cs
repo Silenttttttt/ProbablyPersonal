@@ -100,8 +100,11 @@ public static class DebugTrade
                 // owe <name> <credits> [deny]: give someone a fake debt due today.
                 string[] a = rest.Split(' ');
                 int n;
-                Person p = a.Length >= 2 && int.TryParse(a[a.Length - (a[a.Length - 1] == "deny" ? 2 : 1)], out n)
-                    ? People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(a[0], StringComparison.OrdinalIgnoreCase))
+                int numAt = a.Length - (a[a.Length - 1] == "deny" ? 2 : 1);
+                string who = numAt > 0 ? string.Join(" ", a, 0, numAt) : "";
+                Person p = a.Length >= 2 && int.TryParse(a[numAt], out n)
+                    ? (People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.Equals(who, StringComparison.OrdinalIgnoreCase))
+                        ?? People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(who, StringComparison.OrdinalIgnoreCase)))
                     : null;
                 if (p == null)
                 {
@@ -447,8 +450,40 @@ public static class DebugTrade
                     return "nobody at the counter";
                 }
 
-                AugHelper.MakeDisguisedAug(c, 1);
-                return c.displayName + " is now an aug (tier 1)";
+                int tier;
+                if (!int.TryParse(rest, out tier) || tier < 1 || tier > 4) tier = 1;
+                AugHelper.MakeDisguisedAug(c, tier);
+                return c.displayName + " is now an aug (tier " + tier + ")";
+            }
+            case "contra":
+            {
+                // contra [id]: the game's "contraband sold" check on whoever is at the counter.
+                StoreClient c = Client();
+                GameItem item = ModHelper.SpawnItem(string.IsNullOrEmpty(rest.Trim()) ? "caffeine_pill" : rest.Trim());
+                if (c == null || item == null)
+                {
+                    return "need a client and an item";
+                }
+
+                ContrabandHelper.InitContrabandItem(item);
+                SecData sec = PlayerStore.Instance.secData;
+                int before = sec.GetTotalCrimeValue();
+                int chance = Report.Chance(c, item);
+                sec.CheckSoldContraband(item, c);
+                int after = sec.GetTotalCrimeValue();
+                item.Destroy();
+                return c.displayName + " (" + c.clientFaction + "): report chance " + chance + "%, crime " + before + " -> " + after;
+            }
+            case "sprite":
+            {
+                // sprite <key>: which portrait the game has under that key.
+                UnityEngine.Sprite sp;
+                if (SpriteDict.Instance == null || !SpriteDict.Instance.spriteDictionary.TryGetValue(rest.Trim(), out sp) || sp == null)
+                {
+                    return "no sprite " + rest;
+                }
+
+                return rest + ": " + sp.name + ", rect " + sp.rect.width + "x" + sp.rect.height + ", texture " + sp.texture.width + "x" + sp.texture.height + (sp.texture.width < sp.rect.width * 2 ? " (single image: ours or a portrait mod)" : " (game atlas)");
             }
             case "aim":
                 StoreUIManager.Instance.EnterShootingMode();

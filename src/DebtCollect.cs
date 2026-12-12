@@ -77,50 +77,62 @@ public static class DebtCollect
     // plays it (GunpointReactionPatch), so it isn't talked over.
     public static string PendingLine;
 
-    // The player picked up the shotgun.
+    // At gunpoint over what they owe: decided when the menu is built, so
+    // their answer can be spoken. Returns their line and what happens.
+    public static string Threat(StoreClient c, Person p, out Action act)
+    {
+        int owed = Owed(p);
+        // Hard cases call the bluff.
+        int stand = p.Faction == "FACTION_BLACK_MARKET" ? 35 : p.Trait == "sharp" ? 20 : 5;
+        if (Rng.Next(100) < stand)
+        {
+            act = () =>
+            {
+                People.Hate(p, "you pulled the shotgun over their debt");
+                Notice.Post(p.Name + " called your bluff over the debt.", p.Name + Pron.Fill(p, " looked down the barrel and didn't pay. Still owed: ") + owed + "₵.", Notice.Bad);
+            };
+            return "Go on, then. You won't. Not over " + owed + "₵.";
+        }
+
+        int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
+        act = () =>
+        {
+            PlayerStore.Instance.playerCash += paid;
+            Take(p, paid);
+            People.Hate(p, "you pulled the shotgun to collect their debt");
+            p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
+            p.TrustXp = 0;
+            if (c.clientFaction == "FACTION_LOWER_LEVEL")
+            {
+                Rep.Mod("FACTION_LOWER_LEVEL", -2);
+            }
+
+            News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
+            Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had.") : "") + Left(p)));
+            Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
+                paid + "₵ collected" + (paid < owed ? " of " + owed + "₵, the rest still owed" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
+                Notice.Neutral);
+        };
+        return paid < owed ? "Okay! Okay! Take it, it's all I have!" : "Okay! Okay! Here, " + paid + "₵. Take it!";
+    }
+
+    // The player picked up the shotgun at someone the hold-up menu doesn't
+    // cover (story characters): they settle on the spot.
     public static void OnGunRaised()
     {
         PlayerStore store = PlayerStore.Instance;
         StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
         Person p = People.Of(c);
-        int owed = Owed(p);
         object seen;
-        if (c == null || owed <= 0 || p.Fate != People.Alive || Threatened.TryGetValue(c, out seen))
+        if (c == null || Owed(p) <= 0 || p.Fate != People.Alive || Threatened.TryGetValue(c, out seen) || Gunpoint.Eligible(c, p))
         {
             return;
         }
 
         Threatened.Add(c, new object());
-
-        // Hard cases call the bluff.
-        int stand = p.Faction == "FACTION_BLACK_MARKET" ? 35 : p.Trait == "sharp" ? 20 : 5;
-        if (Rng.Next(100) < stand)
-        {
-            People.Hate(p, "you pulled the shotgun over their debt");
-            PendingLine = "Go on, then. You won't. Not over " + owed + "₵.";
-            Notice.Post(p.Name + ": \"Go on, then.\"",
-                p.Name + Pron.Fill(p, " looked down the barrel and didn't move: \"You won't. Not over ") + owed + "₵.\" Still owed: " + owed + "₵.",
-                Notice.Bad);
-            return;
-        }
-
-        int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
-        store.playerCash += paid;
-        Take(p, paid);
-        People.Hate(p, "you pulled the shotgun to collect their debt");
-        p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
-        p.TrustXp = 0;
-        if (c.clientFaction == "FACTION_LOWER_LEVEL")
-        {
-            Rep.Mod("FACTION_LOWER_LEVEL", -2);
-        }
-
-        News.Add("Shopkeeper pulls a shotgun over a debt", People.Describe(p) + " says a Lower Levels shopkeeper aimed a shotgun at " + Pron.Fill(p, "{them}") + " over money owed. Neighbours are divided: some say debts are debts.", 2);
-        PendingLine = paid < owed ? "Okay! Okay! Take it, it's all I have!" : "Okay! Okay! Take it!";
-        Slip.Give("Debt collected", Slip.Dated(p.Name + " paid " + paid + "₵ at gunpoint." + (paid < owed ? " It was all " + Pron.Fill(p, "{they} had.") : "") + Left(p)));
-        Notice.Post(p.Name + " paid " + paid + "₵ at gunpoint.",
-            p.Name + Pron.Fill(p, " emptied {their} pockets the moment the shotgun came up: \"Okay! Okay! Take it!\" ") + paid + "₵ collected" + (paid < owed ? " of " + owed + "₵, the rest still owed" : "") + ". " + Pron.Fill(p, "{They} won't forget it, and the corridor will hear.") + (c.clientFaction == "FACTION_LOWER_LEVEL" ? " Lower Levels reputation -2." : ""),
-            Notice.Neutral);
+        Action act;
+        PendingLine = Threat(c, p, out act);
+        act();
     }
 
     // Wild's "Collect Debts" favor: everyone overdue pays, minus Wild's cut.

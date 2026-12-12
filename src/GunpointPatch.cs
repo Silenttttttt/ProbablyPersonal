@@ -79,11 +79,6 @@ public static class Gunpoint
             return false;
         }
 
-        if (ReferenceEquals(c, _debtorRaise))
-        {
-            return false;
-        }
-
         // One-of-a-kind characters (Odin, the Butcher...) have their own story.
         if (p.Unique)
         {
@@ -103,6 +98,17 @@ public static class Gunpoint
             default:
                 return false;
         }
+    }
+
+    public static string WhyNot(StoreClient c, Person p)
+    {
+        if (c == null) return "no client";
+        if (p == null) return "not a tracked person";
+        if (p.Fate != People.Alive) return "fate " + p.Fate;
+        if (c.isSecurity || c.isSentenceOfficer) return "Security";
+        if (c.unholsterDialogue != null || c.holsterResumesDialogue) return "story character with its own reaction";
+        if (p.Unique) return "one-of-a-kind character";
+        return "intent " + c.clientIntent;
     }
 
     public static bool Criminal(StoreClient c)
@@ -231,6 +237,7 @@ public static class Gunpoint
         Person p = People.Of(c);
         if (!Eligible(c, p))
         {
+            UnityEngine.Debug.Log("[MoreConsequences] hold-up menu skipped for " + (c != null ? c.identifier + " / " + c.displayName + " (" + c.clientIntent + ")" : "nobody") + ": " + WhyNot(c, p));
             return vanilla;
         }
 
@@ -278,14 +285,24 @@ public static class Gunpoint
         }
 
         ask = ask.NextDialogue().SetText("CLIENT", One("What do you want?", "...What do you want from me?", "Say it, then.", "Well? What is it?", "Name it."));
+        int owed = DebtCollect.Owed(p);
+        int room = max;
+        if (owed > 0)
+        {
+            Action debtAct;
+            string said = DebtCollect.Threat(c, p, out debtAct);
+            AddOption(ask, "coin", new Branch(Line("Pay what you owe. (" + owed + "₵)", said), () => { s.Outcome = said.StartsWith("Go on", StringComparison.Ordinal) ? "defied" : "debt"; debtAct(); }));
+            room--;
+        }
+
         AddOption(ask, "coin", RobBranch(c, p, s, nerve, goods));
-        if (tradeable && max >= 3)
+        if (tradeable && room >= 3)
         {
             AddOption(ask, "ok", DealBranch(c, p, s, nerve));
         }
 
         AddOption(ask, "cancel", OutBranch(c, p, s));
-        if (max >= 4 || (!(tradeable && max >= 3) && max >= 3))
+        if (room >= 4 || (!(tradeable && room >= 3) && room >= 3))
         {
             AddTrigger(ask, c);
         }
@@ -356,7 +373,8 @@ public static class Gunpoint
             Dialogue leave = new Dialogue();
             leave.SetText("PLAYER", GoLabel).NextDialogue().SetText("CLIENT", LeaveLine(s)).SetEndAction(() =>
             {
-                HintBar(true);
+                // No hint back: they're leaving, and the game lowers the gun
+                // when they're gone (it flashed Shoot/Holster otherwise).
                 DialogUIManager.Instance.CurrentClientLeave();
                 ModSafety.Try("Gunpoint.SettleOnLeave", Settle);
             });
