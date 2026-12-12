@@ -26,6 +26,10 @@
 | P22 | Confiscated shotgun switched the aug infection off (Infection.Active gated on isShootingUnlocked) | High | - | done 1.0.27 | 12-11 | found by selftest after a real confiscation |
 | P23 | Reply to Chat #13-#14 on Workshop Bug Reports once 1.0.29 is live | Med | P8 | todo | 12-11 | |
 | P43 | Newspaper overflow never ran (cards hidden at SelectLayout) and pushed game events off; divider + headline for extras | High | - | done 1.0.29 | 12-11 | verified in game: 4 mod + 2 game events |
+| P44 | One-item buyers: no 350+, +100..300% by standing, 2.5x budget, extra items greyed | High | - | done 1.0.29 | 12-11 | Chat #17 + Muni |
+| P45 | Passenger Cabin stuck in scrap; Large Storage Bay removed | Med | - | done 1.0.29 | 12-11 | Chat #16 |
+| P46 | Robbery news folds across days; Security record prison/execution warnings; lighter robbery weight | High | - | done 1.0.29 | 12-11 | test save executed twice |
+| P47 | Not my problem deters pleas; ignored Security calls explained; go-betweens shootable; debug speed/robnews | Med | - | done 1.0.29 | 12-11 | |
 | P24 | Clean up worktrees MC-gunpoint, MC-plea and their branches | Low | - | done | 12-11 | |
 | P25 | Client header tag line wraps under BUYING & SELLING bar (Lena Hossain: 5 tags) | High | - | done 1.0.28 | 12-11 | |
 | P26 | While aiming, clicks shoot instead of advancing the standoff text; risk of accidental shots | High | - | done 1.0.28 | 12-11 | |
