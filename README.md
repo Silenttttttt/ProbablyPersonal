@@ -47,7 +47,6 @@ This is the complete list. Every system, every new character and every kind of n
 - **Customer types remember the shop.** For types you haven't met by name, each shooting cuts the reputation you get from trading with them by 25%, down to a floor of 10%. Repeat business raises it slowly, up to +20%.
 - **Faces fit the role.** Visitors written as a mother or father get a matching face.
 - **Readable notices.** Banners stay up 3–11 seconds depending on length, and every one is also written to the Nightly Report.
-- **Correct pronouns.** Lines say she or he based on the person's face or role, and "they" only when neither tells.
 
 ### New characters
 - **A cast of named regulars.** Hundreds of persistent people over a run, each with a name, face, trait and memory of you.
