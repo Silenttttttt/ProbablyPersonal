@@ -253,6 +253,15 @@ public static class DebugChannel
         foreach (Person p in all.Take(80))
         {
             sb.AppendLine(People.Describe(p) + " | " + p.Sprite + " | visits " + p.Visits + " trust " + p.GoodTrades + " (" + Math.Round(p.TrustXp, 2) + ") | " + People.Standing(p) + " | fate " + p.Fate + (p.AugDay >= 0 ? " | TAKEN day " + p.AugDay : "") + (p.FakeCount > 0 ? " | fakes " + p.FakeCount + " owes " + p.FakeDebt + (p.FakeDenied ? " DENIED" : "") : "") + (p.TabDebt > 0 ? " | tab " + p.TabDebt + " due " + p.TabDueDay + " misses " + p.TabMisses : "") + " | links " + (p.Links != null ? p.Links.Count : 0));
+            if (p.Links != null && p.Links.Count > 0 && p.Links.Count < 12)
+            {
+                sb.AppendLine("   ties: " + string.Join(", ", p.Links.Where(l => l != null && l.To != null && People.State.All.ContainsKey(l.To)).Select(l =>
+                {
+                    Person q = People.State.All[l.To];
+                    string key = Kin.TieKey(p.Id, q.Id);
+                    return l.Kind + " " + q.Name + (Kin.Known(p, q) ? " (known)" : People.State.PendingTies.Contains(key) ? " (tomorrow)" : " (unknown)");
+                }).ToArray()));
+            }
         }
 
         return sb.Length == 0 ? "nobody" : sb.ToString();

@@ -119,6 +119,20 @@ public static class DebugTrade
             case "news":
                 NewsUIManager.Instance.ToggleUI();
                 return "newspaper toggled; mod stories: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            case "headlines":
+            {
+                // headlines <n>: n test stories in today's paper (layout and overflow checks).
+                int n;
+                int.TryParse(rest, out n);
+                n = Math.Max(1, n);
+                int today = People.Today();
+                for (int i = 1; i <= n; i++)
+                {
+                    Aftermath.State.News.Add(new Headline { Day = today, Until = today + 1, Edition = today, Title = "Test story " + i, Body = "A short test story number " + i + " for checking how the paper lays out extra items." });
+                }
+
+                return "added " + n + " test stories; mod stories now: " + string.Join(" | ", News.Current(false).Select(h => h.Title).ToArray());
+            }
             case "fillfront":
             {
                 // Fill the front counter with your own items (to test sellers' goods fitting).
@@ -551,7 +565,7 @@ public static class DebugTrade
         }
     }
 
-    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
+    public const string Help = "oneitem | budget | stock [filter] | put <stock #|name>[,...] | counter | sell | buy | wholesale | accept | give | tablet | cash [n] | spawn <id,...> | spawnwant [n] | wild [upgrade id] | shoot | redeem | fakes | owe <name> <n> [deny] | tab <name> <n> | news | headlines <n> | fillfront | dodge <name> <n> | tap [n] | intelslip | slips | gunpoint | confiscate | gunback [force] | investigation [n]";
 
     private static StoreClient Client()
     {

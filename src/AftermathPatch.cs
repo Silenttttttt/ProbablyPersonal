@@ -1634,17 +1634,23 @@ public static class NewsPaperHeadlinesPatch
             // The layout can be rebuilt on the same list: drop our earlier
             // copies first so nothing is listed twice.
             storeEvents.RemoveAll(e => e != null && (e.identifier == "allQuiet" || e.identifier == "mc_news"));
-            // Real events always stay; ours only fill the free slots (the paper holds 4).
-            // The paper's biggest layout has 4 slots; stories past the fourth
-            // are stacked into the slot with the most empty space (postfix).
-            // One more than the slots: the fifth goes under the shortest card.
-            int room = Math.Min(4, Math.Max(0, 6 - storeEvents.Count));
-            if (room == 0)
+            // The paper has 4 slots, and up to two more stories go into the
+            // empty space under the shorter cards (NewsPaperOverflowPatch).
+            // The game's own events keep real slots: they are negotiation
+            // tools and their countdowns matter.
+            int real = storeEvents.Count;
+            int room = Math.Max(0, 6 - real);
+            int count = Math.Min(room, current.Count);
+            if (count == 0)
             {
                 return;
             }
+
+            int lead = Math.Max(0, Math.Min(count, 4 - real)); // ours that get a slot of their own
             int today = People.Today();
-            for (int i = Math.Min(room, current.Count) - 1; i >= 0; i--)
+            List<StoreEvent> ours = new List<StoreEvent>();
+            NewsPaperOverflowListPatch.Stories.Clear();
+            for (int i = 0; i < count; i++)
             {
                 Headline h = current[i];
                 News.MarkPrinted(h);
@@ -1657,28 +1663,56 @@ public static class NewsPaperHeadlinesPatch
                 e.eventArea = (StoreEvent.EventArea)2;
                 e.importance = 1;
                 e.cooldown = 0;
-                storeEvents.Insert(0, e);
+                ours.Add(e);
+                NewsPaperOverflowListPatch.Stories[e] = h;
             }
 
+            storeEvents.InsertRange(0, ours.GetRange(0, lead));
+            storeEvents.AddRange(ours.GetRange(lead, count - lead));
         });
     }
 }
 
+// The game only fills 4 slots. Stories past the fourth go under the card with
+// the most room, once the page has been filled in (the cards are hidden and
+// empty while the layout is chosen).
 [HarmonyLib.HarmonyPatch(typeof(NewsUIManager), "SelectLayout")]
+public static class NewsPaperOverflowListPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static List<StoreEvent> Last;
+    public static Dictionary<StoreEvent, Headline> Stories = new Dictionary<StoreEvent, Headline>();
+
+    public static void Postfix(List<StoreEvent> storeEvents)
+    {
+        Last = storeEvents;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(NewsUIManager), "PopulateUI")]
 public static class NewsPaperOverflowPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
 
-    public static void Postfix(NewsUIManager __instance, List<StoreEvent> storeEvents)
+    public static void Postfix(NewsUIManager __instance)
     {
         ModSafety.Try("NewsPaperOverflowPatch.Postfix", () =>
         {
+            List<StoreEvent> storeEvents = NewsPaperOverflowListPatch.Last;
+            NewsPaperOverflowListPatch.Last = null;
             if (__instance == null || storeEvents == null || storeEvents.Count <= 4 || __instance.layout4Elements == null)
             {
                 return;
             }
 
             List<NewsUIElement> slots = __instance.layout4Elements;
+            foreach (NewsUIElement slot in slots)
+            {
+                ClearRules(slot);
+            }
+
+            UnityEngine.Canvas.ForceUpdateCanvases();
             for (int i = 4; i < storeEvents.Count; i++)
             {
                 StoreEvent e = storeEvents[i];
@@ -1687,11 +1721,10 @@ public static class NewsPaperOverflowPatch
                     continue;
                 }
 
-                string extra = "\n\n<b><size=112%>" + e.newsName.ToUpperInvariant() + "</size></b>\n" + (e.newsDescription ?? "");
-
-                // The slot with the most room that the story actually fits in.
+                // The card with the most room left once the story is added.
                 NewsUIElement best = null;
-                float bestFree = 0f;
+                float bestFree = float.MinValue;
+                string bestExtra = null;
                 foreach (NewsUIElement slot in slots)
                 {
                     if (slot == null || slot.textContent == null || !slot.gameObject.activeInHierarchy)
@@ -1700,22 +1733,107 @@ public static class NewsPaperOverflowPatch
                     }
 
                     TMPro.TextMeshProUGUI tm = slot.textContent;
+                    string extra = Extra(slot, e);
                     UnityEngine.Rect r = tm.rectTransform.rect;
-                    float used = tm.GetPreferredValues(tm.text + extra, r.width, 0f).y;
-                    float free = r.height - used;
-                    if (free >= 0f && free > bestFree - 0.01f && (best == null || free > bestFree))
+                    float free = r.height - tm.GetPreferredValues(tm.text + extra, r.width, 0f).y;
+                    if (free > bestFree)
                     {
                         best = slot;
                         bestFree = free;
+                        bestExtra = extra;
                     }
                 }
 
-                if (best != null)
+                // Ours only go in where they fit; one that doesn't waits for
+                // tomorrow's paper. The game's own events always go in.
+                Headline story;
+                bool ours = NewsPaperOverflowListPatch.Stories.TryGetValue(e, out story);
+                if (best != null && (bestFree >= 0f || !ours))
                 {
-                    best.textContent.text += extra;
+                    int at = best.textContent.text.Length;
+                    best.textContent.text += bestExtra;
+                    Rule(best.textContent, at);
+                }
+                else if (ours)
+                {
+                    story.Printed = -1;
                 }
             }
         });
+    }
+
+    // A headline set like the card's own: centred, in the card's title size.
+    private static string Extra(NewsUIElement slot, StoreEvent e)
+    {
+        float body = slot.textContent.fontSize;
+        float size = slot.title != null ? Math.Min(slot.title.fontSize, body * 1.35f) : body * 1.2f;
+        return "\n\n<align=center><b><size=" + size.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + ">"
+            + e.newsName.ToUpperInvariant() + "</size></b></align>\n     " + (e.newsDescription ?? "");
+    }
+
+    private const string RuleName = "mcNewsRule";
+
+    private static void ClearRules(NewsUIElement slot)
+    {
+        if (slot == null || slot.textContent == null)
+        {
+            return;
+        }
+
+        foreach (UnityEngine.Transform t in slot.textContent.transform)
+        {
+            if (t.name == RuleName)
+            {
+                UnityEngine.Object.Destroy(t.gameObject);
+            }
+        }
+    }
+
+    // A dividing line in the blank line above the added story, like the
+    // rules between the paper's own cards.
+    private static void Rule(TMPro.TextMeshProUGUI tm, int sourceIndex)
+    {
+        tm.ForceMeshUpdate();
+        TMPro.TMP_TextInfo info = tm.textInfo;
+        int titleLine = -1;
+        for (int c = 0; c < info.characterCount; c++)
+        {
+            TMPro.TMP_CharacterInfo ch = info.characterInfo[c];
+            if (ch.index >= sourceIndex && ch.isVisible)
+            {
+                titleLine = ch.lineNumber;
+                break;
+            }
+        }
+
+        if (titleLine <= 0)
+        {
+            return;
+        }
+
+        // Halfway between the last line of the story above and the headline.
+        float above = info.lineInfo[titleLine - 1].descender;
+        for (int l = titleLine - 1; l >= 0; l--)
+        {
+            if (info.lineInfo[l].visibleCharacterCount > 0)
+            {
+                above = info.lineInfo[l].descender;
+                break;
+            }
+        }
+
+        float y = (above + info.lineInfo[titleLine].ascender) / 2f;
+        UnityEngine.GameObject go = new UnityEngine.GameObject(RuleName, typeof(UnityEngine.RectTransform), typeof(UnityEngine.UI.Image));
+        UnityEngine.RectTransform rt = (UnityEngine.RectTransform)go.transform;
+        rt.SetParent(tm.transform, false);
+        UnityEngine.Rect r = tm.rectTransform.rect;
+        rt.sizeDelta = new UnityEngine.Vector2(r.width, 2f);
+        rt.localPosition = new UnityEngine.Vector3(r.center.x, y, 0f);
+        UnityEngine.UI.Image img = go.GetComponent<UnityEngine.UI.Image>();
+        UnityEngine.Color col = tm.color;
+        col.a = 0.85f;
+        img.color = col;
+        img.raycastTarget = false;
     }
 }
 

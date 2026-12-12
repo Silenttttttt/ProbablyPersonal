@@ -37,7 +37,7 @@ public static class Kin
     // What the player has been told. A tie is known once the walk-in banner
     // named it, news of it reached you (a death, a gift, corridor talk) or
     // someone told you about it; only known ties show on the People tab.
-    private static string TieKey(string a, string b)
+    public static string TieKey(string a, string b)
     {
         return string.CompareOrdinal(a, b) < 0 ? a + "|" + b : b + "|" + a;
     }
