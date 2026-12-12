@@ -6,9 +6,10 @@ using System.Runtime.CompilerServices;
 // that fits and "Variety" buyers who take one of each; this adds a third kind:
 // a walk-in who buys a single item and is done. About 15% of ordinary named
 // buyers, twice that for broke ones. Never pleas, Security, story characters,
-// clearance buyers (already paying under market), or someone the game
-// already marks Variety. Like Variety they pay 15% over market for it, so a
-// small sale is still a good one. Shown on the tablet as "Limit: One item".
+// clearance buyers (already paying under market), someone the game already
+// marks Variety, or anyone with a big budget (it would cost you most of a big
+// sale). They pay 30% over market for the one thing, so the sale is still
+// worth having. Shown on the tablet as "One item".
 public static class OneItem
 {
     private sealed class Visit
@@ -39,6 +40,8 @@ public static class OneItem
     }
 
     private const string BonusId = "oneItemBuyerBonus";
+    public const int Pct = 30;
+    public const int MaxBudget = 350;
 
     private static ItemFeature Bonus()
     {
@@ -46,10 +49,11 @@ public static class OneItem
         f.identifier = BonusId;
         f.category = BonusId;
         f.valueStage = ItemFeature.ValueStage.Market;
-        f.SetPublicDisplay("One-item buyer (+15%)");
-        f.SetActualDisplay("One-item buyer (+15%)");
+        const string label = "One-item buyer"; // the game adds the percentage
+        f.SetPublicDisplay(label);
+        f.SetActualDisplay(label);
         f.isFeatureMatch = true;
-        f.SetPreExposedValueMod(15);
+        f.SetPreExposedValueMod(Pct);
         return f;
     }
 
@@ -81,6 +85,12 @@ public static class OneItem
     private static bool Eligible(StoreClient c)
     {
         if (c.clientIntent != StoreClient.ClientIntent.BUY || c.isRequireVariety || Clearance(c) || c.isSecurity || c == Gift.GiftTo || Aftermath.IsPlea(c.identifier))
+        {
+            return false;
+        }
+
+        // Big spenders (or no budget limit at all) are never held to one item.
+        if (!c.useClientBudget || c.GetBudget() >= MaxBudget)
         {
             return false;
         }
