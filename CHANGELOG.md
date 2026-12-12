@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.39
+- **Spanish translation**, by FastWey (with the newest lines filled in to match). The mod follows the game's language setting.
+- **The whole mod can now be translated from a CSV file:** all of its text is in `Localization/en.csv`; copy it to your language's code and translate. See "Translations" in the README.
+- Compatibility: the one-item rule runs after other mods' patches, so Common Sense or VCE can't let a one-item buyer buy more.
+
 ## 1.0.38
 - **Contraband sales go on your Security file only if the buyer reports you.** Addicts buying for themselves and regulars who trust you almost never do; Security always does; the Upper Levels often do. The morning report names who told.
 - **The hold-up menu for everyone it should cover.** Obvious augs get it, in their own stiff voice. Anyone who owes you gets "Pay what you owe." instead of the old automatic collection. "Go." no longer flashes the shoot/holster hint.

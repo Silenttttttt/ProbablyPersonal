@@ -182,8 +182,34 @@ def texts():
     for f in sorted(glob.glob(os.path.join(SRC, '*.cs'))):
         if os.path.basename(f) == 'Tr.cs':
             continue
-        for m in TCALL.finditer(open(f, encoding='utf-8').read()):
-            t = unescape(m.group(1))
+        src = open(f, encoding='utf-8').read()
+        found = [(m.start(), unescape(m.group(1))) for m in TCALL.finditer(src)]
+        # every literal inside a Tr.L(...) array too
+        i = 0
+        while True:
+            k = src.find('Tr.L(', i)
+            if k < 0:
+                break
+            depth, j = 0, k + 4
+            while True:
+                c = src[j]
+                if c == '"':
+                    j += 1
+                    while src[j] != '"':
+                        if src[j] == '\\':
+                            j += 1
+                        j += 1
+                elif c == '(':
+                    depth += 1
+                elif c == ')':
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            for m in LIT.finditer(src[k:j]):
+                found.append((k + m.start(), unescape(m.group(1))))
+            i = j + 1
+        for _, t in sorted(found):
             if t not in seen:
                 seen.add(t); order.append(t)
     return order
