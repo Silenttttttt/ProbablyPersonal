@@ -224,7 +224,7 @@ public static class Tab
         p.TabMisses = 2;
         p.GoodTrades = Math.Max(0, p.GoodTrades - 3);
         p.TrustXp = 0;
-        p.Grudge = true;
+        People.Hate(p, "they skipped out on their tab and you cut them off");
         Notice.Log(p.Name + what, Notice.Bad);
     }
 

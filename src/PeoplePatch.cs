@@ -29,6 +29,7 @@ public sealed class Person
     public string Trait;
     public bool Unique;
     public bool Grudge;
+    public string GrudgeWhy;
     public int Visits;
     public int Shot;
     public int GoodTrades;
@@ -87,6 +88,7 @@ public sealed class PeopleState
     public Dictionary<string, int> VendettaUntil = new Dictionary<string, int>();
     public Dictionary<string, int> RetaliationDay = new Dictionary<string, int>();
     public HashSet<string> KnownTies = new HashSet<string>();
+    public HashSet<string> PendingTies = new HashSet<string>(); // learned from tomorrow morning's report
     public int KnownVersion;
     public int RoleVersion;
 }
@@ -431,6 +433,21 @@ public static class People
     //             their people retaliate if they are killed or arrested
     //   loyal     every good trade counts twice toward their trust
     private static readonly string[] Traits = { "sharp", "gullible", "flush", "broke", "connected", "loyal" };
+
+    // A grudge, and the first reason for it (what the People tab card shows).
+    public static void Hate(Person p, string why)
+    {
+        if (p == null)
+        {
+            return;
+        }
+
+        p.Grudge = true;
+        if (string.IsNullOrEmpty(p.GrudgeWhy) && !string.IsNullOrEmpty(why))
+        {
+            p.GrudgeWhy = why;
+        }
+    }
 
     public static int Today()
     {
@@ -1306,6 +1323,7 @@ public static class People
         them.GoodTrades += p.GoodTrades;
         them.Shot += p.Shot;
         them.Grudge |= p.Grudge;
+        them.GrudgeWhy = them.GrudgeWhy ?? p.GrudgeWhy;
         if (string.IsNullOrEmpty(them.Sprite))
         {
             them.Sprite = p.Sprite;
@@ -1963,7 +1981,7 @@ public static class People
         if (p != null && p.Trait == "connected")
         {
             StartVendetta(faction, today, 5, true);
-            Notice.Log(label + Pron.Fill(p, " is dead, and {they} knew people. ") + FactionName(faction) + " will answer it.", Notice.Bad);
+            Notice.Log(label + Pron.Fill(p, " is dead, and {they} knew people. ") + Capital(FactionName(faction)) + " will answer it.", Notice.Bad);
         }
         else
         {
@@ -2067,7 +2085,7 @@ public static class People
 
         p.Fate = Jailed;
         p.FateDay = today;
-        p.Grudge = true;
+        Hate(p, "you reported them to Security");
 
         if (guilty)
         {
@@ -2146,7 +2164,7 @@ public static class People
         }
     }
 
-    private static void StartVendetta(string faction, int today, int days, bool retaliate)
+    public static void StartVendetta(string faction, int today, int days, bool retaliate)
     {
         if (string.IsNullOrEmpty(faction) || faction == StoreClient.FACTION_SECURITY)
         {
@@ -2193,7 +2211,7 @@ public static class People
             store.isVandalized = true;
             store.daySinceLastVandalism = 0;
             News.Add("Shop wrecked overnight", "A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: " + FactionName(faction) + " lost one of their own there.", 3);
-            Notice.Log(Capital(FactionName(faction)) + " answered for their own overnight: the storefront has been wrecked." + (Aftermath.PowerOn() ? "" : " The shop was dark; a paid power service keeps the lights and door camera on."), Notice.Bad);
+            Notice.Log(Capital(FactionName(faction)) + " answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it." + (Aftermath.PowerOn() ? "" : " The shop was dark; a paid power service keeps the lights and door camera on."), Notice.Bad);
         }
     }
 
@@ -2506,6 +2524,7 @@ public static class People
                 keep.GoodTrades = Math.Max(keep.GoodTrades, dup.GoodTrades);
                 keep.TrustXp = Math.Max(keep.TrustXp, dup.TrustXp);
                 keep.Grudge = keep.Grudge || dup.Grudge;
+                keep.GrudgeWhy = keep.GrudgeWhy ?? dup.GrudgeWhy;
                 if (keep.Fate == Alive && dup.Fate != Alive)
                 {
                     keep.Fate = dup.Fate;
@@ -2755,6 +2774,30 @@ public static class PeopleReportPatch
     {
         People.ReportingRebel = null;
         ModSafety.Try("PeopleReportPatch.Postfix", () => People.OnReported(__state));
+        ModSafety.Try("PeopleReportPatch.Answer", () => SecurityAnswer.Say(__state));
+    }
+}
+
+// How Security answers your call depends on how they see you.
+public static class SecurityAnswer
+{
+    private static readonly Random Rng = ModRandom.New();
+
+    public static void Say(StoreClient c)
+    {
+        if (c == null || !c.reported)
+        {
+            return;
+        }
+
+        int rep = StoreReputation.GetSecReputation();
+        bool record = Confiscation.State != null && (Confiscation.State.Kills.Count > 0 || Confiscation.State.Robberies.Count > 0) && Confiscation.Investigation() > 0;
+        string[] lines = rep >= 40
+            ? new[] { "Dispatch: \"On our way. Good to hear from you, shopkeeper.\"", "Dispatch: \"Units en route. Thanks for keeping your corridor clean.\"", "Dispatch: \"We know your shop. Two minutes.\"" }
+            : rep <= -30 || record
+                ? new[] { "Dispatch: \"You? Calling us? ...Fine. Someone will come when someone comes.\"", "Dispatch: \"Noted. Funny, your name's on our board too.\"", "Dispatch: \"We'll send someone. Don't touch anything, and don't shoot anyone.\"" }
+                : new[] { "Dispatch: \"Copy. Unit on its way.\"", "Dispatch: \"Hold them there. Officers incoming.\"", "Dispatch: \"Report logged. Stay behind the counter.\"" };
+        Notice.Toast(lines[Rng.Next(lines.Length)]);
     }
 }
 
@@ -3145,6 +3188,7 @@ public static class PeopleAdmitNextPatch
             Aftermath.OnAdmitted(storeClient);
             Barter.OnAdmitted(storeClient);
             Feuds.OnAdmitted(storeClient);
+            GrudgePrice.OnAdmitted(storeClient);
         });
     }
 }

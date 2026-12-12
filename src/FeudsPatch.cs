@@ -176,7 +176,7 @@ public static class Feuds
                 b.Name + " got the worst of it when " + a.Name + " came looking. Nobody called Security."
             };
             Notice.Log("Corridor talk: " + hurt[Rng.Next(hurt.Length)] + (armedByYou ? " " + First(a) + " had " + weapon + " from your shop." : ""), armedByYou ? Notice.Bad : Notice.Neutral);
-            b.Grudge = b.Grudge || (armedByYou && Rng.Next(100) < 40);
+            if (armedByYou && Rng.Next(100) < 40) People.Hate(b, First(a) + " hurt them with a weapon from your shop");
             return;
         }
 
@@ -213,7 +213,7 @@ public static class Feuds
             Kin.Feud(q, a);
             if (armedByYou && Rng.Next(100) < 50)
             {
-                q.Grudge = true;
+                People.Hate(q, "the weapon that killed " + b.Name + " came from your shop");
                 blame.Add(q.Name);
             }
         }

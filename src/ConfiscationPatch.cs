@@ -24,6 +24,9 @@ public sealed class GunpointState
     public int ConfiscatedDay = -1;
     public int ReturnQueuedDay = -1;
     public int TimesTaken;
+    public int HoldDays = 3;
+    public string LastVictim;                      // the latest person you held up (people talk about it)
+    public string LastKilled;                      // the latest non-aug you shot dead                       // how long they keep it this time, at least
 }
 
 public static class Confiscation
@@ -117,6 +120,10 @@ public static class Confiscation
             return;
         }
 
+        StoreClientInstance shotAt = AugHelper.GetShotClient();
+        StoreClient shot = shotAt != null ? shotAt.GetClientBlueprint() : null;
+        Person dead = People.Of(shot);
+        string killed = dead != null ? dead.Name : shot != null ? shot.displayName : null;
         int priorKills = Recent(State.Kills);
         int priorRobs = Recent(State.Robberies);
         int score = Score();
@@ -195,14 +202,15 @@ public static class Confiscation
         d.SetEndAction(() =>
         {
             AugHelper.CleanupKill();
-            ModSafety.Try("Confiscation.AfterKill", () => AfterKill(take));
+            ModSafety.Try("Confiscation.AfterKill", () => AfterKill(take, killed));
         });
     }
 
-    private static void AfterKill(bool take)
+    private static void AfterKill(bool take, string killed)
     {
         int today = People.Today();
         State.Kills.Add(today);
+        State.LastKilled = killed;
         foreach (List<int> days in new[] { State.Kills, State.Robberies, State.Reported })
         {
             days.RemoveAll(k => today - k > 60);
@@ -226,8 +234,11 @@ public static class Confiscation
         State.ConfiscatedDay = People.Today();
         State.ReturnQueuedDay = -1;
         State.TimesTaken++;
+        // A worse record, a longer wait: 3 days, 3 more per recent killing
+        // (this one included), 1 per robbery, 2 more each time it's been taken.
+        State.HoldDays = MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1);
         Notice.Post("Security took your shotgun.",
-            "Security confiscated your shotgun pending the investigation. It comes back once the investigation on you is under " + ReturnBelow + "% (now " + Investigation() + "%), and not before " + MinHoldDays + " days have passed.",
+            "Security confiscated your shotgun pending the investigation. It comes back once the investigation on you is under " + ReturnBelow + "% (now " + Investigation() + "%), and not before " + State.HoldDays + " days have passed.",
             Notice.Bad);
         News.Add("Shopkeeper disarmed after shooting", "Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.", 3);
     }
@@ -255,7 +266,7 @@ public static class Confiscation
         }
 
         int today = People.Today();
-        if (today - State.ConfiscatedDay < MinHoldDays || Investigation() >= ReturnBelow)
+        if (today - State.ConfiscatedDay < Math.Max(MinHoldDays, State.HoldDays) || Investigation() >= ReturnBelow)
         {
             return;
         }

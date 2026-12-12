@@ -50,6 +50,28 @@ public static class Kin
         }
     }
 
+    // Something you'll only read about in the morning report: the tie is
+    // known once the report is in front of you, not before.
+    public static void RevealLater(Person a, Person b)
+    {
+        if (a != null && b != null && a.Id != null && b.Id != null)
+        {
+            People.State.PendingTies.Add(TieKey(a.Id, b.Id));
+        }
+    }
+
+    public static void RevealPending()
+    {
+        if (People.State.PendingTies == null)
+        {
+            People.State.PendingTies = new HashSet<string>();
+            return;
+        }
+
+        People.State.KnownTies.UnionWith(People.State.PendingTies);
+        People.State.PendingTies.Clear();
+    }
+
     public static bool Known(Person a, Person b)
     {
         return a != null && b != null && a.Id != null && b.Id != null && People.State.KnownTies.Contains(TieKey(a.Id, b.Id));
@@ -492,6 +514,7 @@ public static class Kin
         }
 
         p.Grudge = p.Grudge || m.Grudge;
+        p.GrudgeWhy = p.GrudgeWhy ?? m.GrudgeWhy;
         People.State.All.Remove(m.Id);
         return true;
     }
@@ -612,7 +635,7 @@ public static class Kin
             // link.Kind reads "p <kind> q"; from q's side it is the inverse.
             string theirs = Inverse(link.Kind);
             string tie = q.Name + " (" + RolePhrase(theirs, link.Role, q) + " " + p.Name + ")";
-            Reveal(p, q);
+            RevealLater(p, q);
 
             if (IsClose(link.Kind))
             {
@@ -622,7 +645,7 @@ public static class Kin
                     continue;
                 }
 
-                q.Grudge = true;
+                People.Hate(q, killed ? "you killed " + p.Name : what == "arrested" ? "you had " + p.Name + " arrested" : "they blame you for what happened to " + p.Name);
                 if (killed)
                 {
                     q.BloodFor = p.Name;
@@ -658,7 +681,7 @@ public static class Kin
             else if (link.Kind == "owes" && killed)
             {
                 // p owed q money that will now never be paid.
-                q.Grudge = true;
+                People.Hate(q, "you killed " + p.Name + ", who owed them money");
                 Notice.Log(tie + " will never see that money now, and blames you.", Notice.Bad);
             }
         }
@@ -694,7 +717,7 @@ public static class Kin
                 q.GoodTrades += 3;
                 q.Grudge = false;
                 names.Add(q.Name);
-                Reveal(p, q);
+                RevealLater(p, q);
             }
         }
 

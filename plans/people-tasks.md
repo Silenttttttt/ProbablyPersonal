@@ -37,3 +37,10 @@
 | P33 | Card: say why someone holds a grudge | Med | - | todo | 12-11 | |
 | P34 | Heard-of people (Mei Ingram) shown though nobody named them; reveal only when a line names them | High | - | todo | 12-11 | Radu named Obi: fine |
 | P35 | Web: tie label ("crew") crossed by the spoke line | Low | - | todo | 12-11 | |
+| P36 | Shootout officer shows 'Security Officer' instead of the officer's name for that face | Med | - | todo | 12-11 | |
+| P37 | Call Security is disabled on the mod's Revolution contact (Yetunde Ibarra, Lafleur warning) | Med | - | todo | 12-11 | |
+| P38 | Security answers your call differently by your Security standing / record | Med | - | todo | 12-11 | |
+| P39 | Shotgun hold scales with record (kills, robberies, times taken) | Med | - | done | 12-11 | |
+| P40 | Gunpoint: story figures excluded; cash+goods; deferred report; faction reprisals; one report line; Armed robbery crime | High | - | in progress | 12-11 | took over from stopped agent |
+| P41 | People mention what they heard you did (from kin, word of mouth, the paper): robberies, killings, events | High | - | todo | 12-11 | Gus Ingram (kin of robbed Lena) said nothing |
+| P42 | Grudge holders act like it: cold lines, worse prices; currently full price and neutral talk | High | - | todo | 12-11 | |

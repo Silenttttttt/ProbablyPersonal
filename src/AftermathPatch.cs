@@ -150,6 +150,26 @@ public static class News
         }
     }
 
+    // A story that made today's paper runs in no later edition.
+    public static void MarkPrinted(Headline h)
+    {
+        if (h != null && Aftermath.State.News.Contains(h))
+        {
+            h.Printed = People.Today();
+        }
+    }
+
+    // "A", "A and B", "A, B and C".
+    public static string JoinNames(List<string> names)
+    {
+        if (names == null || names.Count == 0)
+        {
+            return "";
+        }
+
+        return names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+    }
+
     // Newest first, still running. The newspaper (paper = true) prints each
     // story in one edition only: the first paper after it happened, and again
     // only if reopened that same day. Customers keep gossiping about it for
@@ -170,12 +190,11 @@ public static class News
 
             if (paper)
             {
+                // Marked by MarkPrinted once it actually makes the page.
                 if (h.Printed >= 0 && h.Printed != today)
                 {
                     continue;
                 }
-
-                h.Printed = today;
             }
 
             result.Add(h);
@@ -484,7 +503,7 @@ public static class Aftermath
 
         if (p != null && (p.Trait == "sharp" || Rng.Next(100) < (p.Trait == "gullible" ? 5 : 20)))
         {
-            p.Grudge = true;
+            People.Hate(p, "you sold them bad goods (" + what + ")");
             ModRep(c.clientFaction, -1);
             Notice.Log(who + " found out the " + what + " " + Pron.Fill(p, "you sold {them} was bad. {They} will not trust you again."), Notice.Bad);
         }
@@ -1254,6 +1273,7 @@ public static class Aftermath
         ModSafety.Try("Kin.Drift", Kin.Drift);
         ModSafety.Try("Feuds.Night", Feuds.Night);
         ModSafety.Try("Kin.BloodVisits", Kin.BloodVisits);
+        ModSafety.Try("Gunpoint.Settle", Gunpoint.Settle);
         ModSafety.Try("Infection.Spread", Infection.Spread);
 
         // Officer Lun asked yesterday (or earlier) and left with nothing.
@@ -1339,6 +1359,9 @@ public static class Aftermath
             State.Queue.Remove(pending);
             Resolve(store, pending);
         }
+
+        // Ties you read about in this morning's report are now known.
+        ModSafety.Try("Kin.RevealPending", Kin.RevealPending);
     }
 
     private static void NoteWeapon(AidRecord aid, GameItem item, List<string> types)
@@ -1455,7 +1478,7 @@ public static class Aftermath
             Person doctor;
             if (!knew && parts.Length > 2 && People.State.All.TryGetValue(parts[2], out doctor))
             {
-                doctor.Grudge = true;
+                People.Hate(doctor, "the fake medicine you sold them hurt their patients");
             }
 
             if (Rng.Next(100) < (40 + 20 * pending.Amount) / (knew ? 2 : 1))
@@ -1610,7 +1633,8 @@ public static class NewsPaperHeadlinesPatch
             // Real events always stay; ours only fill the free slots (the paper holds 4).
             // The paper's biggest layout has 4 slots; stories past the fourth
             // are stacked into the slot with the most empty space (postfix).
-            int room = Math.Min(3, Math.Max(0, 6 - storeEvents.Count));
+            // One more than the slots: the fifth goes under the shortest card.
+            int room = Math.Min(4, Math.Max(0, 6 - storeEvents.Count));
             if (room == 0)
             {
                 return;
@@ -1619,6 +1643,7 @@ public static class NewsPaperHeadlinesPatch
             for (int i = Math.Min(room, current.Count) - 1; i >= 0; i--)
             {
                 Headline h = current[i];
+                News.MarkPrinted(h);
                 StoreEvent e = new StoreEvent();
                 e.identifier = "mc_news";
                 e.newsName = h.Title;
@@ -1733,6 +1758,7 @@ public static class AftermathAdmitPatch
         ModSafety.Try("AftermathAdmitPatch.Postfix", () => Aftermath.OnAdmitted(storeClient));
         ModSafety.Try("Barter.OnAdmitted", () => Barter.OnAdmitted(storeClient));
         ModSafety.Try("Feuds.OnAdmitted", () => Feuds.OnAdmitted(storeClient));
+        ModSafety.Try("GrudgePrice.OnAdmitted", () => GrudgePrice.OnAdmitted(storeClient));
     }
 }
 

@@ -92,7 +92,7 @@ public static class DebtCollect
         int stand = p.Faction == "FACTION_BLACK_MARKET" ? 35 : p.Trait == "sharp" ? 20 : 5;
         if (Rng.Next(100) < stand)
         {
-            p.Grudge = true;
+            People.Hate(p, "you pulled the shotgun over their debt");
             Notice.Post(p.Name + ": \"Go on, then.\"",
                 p.Name + Pron.Fill(p, " looked down the barrel and didn't move: \"You won't. Not over ") + owed + "₵.\" Still owed: " + owed + "₵.",
                 Notice.Bad);
@@ -102,7 +102,7 @@ public static class DebtCollect
         int paid = p.Trait == "broke" ? Math.Max(1, owed * (50 + Rng.Next(51)) / 100) : owed;
         store.playerCash += paid;
         Take(p, paid);
-        p.Grudge = true;
+        People.Hate(p, "you pulled the shotgun to collect their debt");
         p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
         p.TrustXp = 0;
         if (c.clientFaction == "FACTION_LOWER_LEVEL")
@@ -145,7 +145,7 @@ public static class DebtCollect
             int owed = Owed(p);
             total += owed;
             Clear(p);
-            p.Grudge = true;
+            People.Hate(p, "Wild's people collected their debt to you");
             p.GoodTrades = Math.Max(0, p.GoodTrades - 2);
             Notice.Log("Wild's people visited " + p.Name + " about the " + owed + "₵ " + Pron.Fill(p, "{they} owed you. {They} paid.") , Notice.Neutral);
         }

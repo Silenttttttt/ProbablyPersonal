@@ -504,6 +504,15 @@ public static class Talk
             return;
         }
 
+        // Someone with a grudge always lets you know, and says why when it's
+        // something you did to them.
+        if (p.Grudge)
+        {
+            List<string> cold = new List<string> { GrudgeLine(p) };
+            Insert(c, cold);
+            return;
+        }
+
         if (Rng.Next(100) >= 80)
         {
             return;
@@ -525,6 +534,53 @@ public static class Talk
         }
 
         Insert(c, said);
+    }
+
+    private static readonly string[] HeardKilling =
+    {
+        "Heard {kin} didn't walk out of here. I'll be quick.",
+        "So this is the counter where {kin} got shot. Lovely.",
+        "People are saying a customer died right where I'm standing.",
+        "I nearly didn't come. After what happened to {kin}.",
+        "Is that what I think it is on the floor? Never mind. Don't tell me."
+    };
+
+    private static readonly string[] HeardRobbery =
+    {
+        "Word is you held up {kin} with that shotgun. I've got nothing worth taking.",
+        "I heard what you did to {kin}. Keep your hands where I can see them.",
+        "People say you rob customers now. I'll keep this short.",
+        "{kin} told half the corridor about you and that gun.",
+        "Saw the paper. A shopkeeper robbing customers. Didn't think it'd be you."
+    };
+
+    private static readonly string[] HeardDisarmed =
+    {
+        "Heard Security took your shotgun. Can't say I'm sorry.",
+        "No gun behind the counter these days, I hear. Good.",
+        "They say Security's holding your shotgun. Feels safer in here already."
+    };
+
+    private static readonly string[] HeardWrecked =
+    {
+        "Someone really went to town on your storefront.",
+        "Nice paint job on the shutter. Who did you upset?",
+        "Your front's a mess. People are saying you had it coming."
+    };
+
+    private static readonly string[] GrudgeEnds = { "I haven't forgotten.", "Don't think I've let it go.", "So don't expect a smile.", "Remember that when you name your price.", "I'm only here because I have to be." };
+
+    private static string GrudgeLine(Person p)
+    {
+        string why = p.GrudgeWhy;
+        if (string.IsNullOrEmpty(why))
+        {
+            return Fill(Grudge[Rng.Next(Grudge.Length)], new Dictionary<string, string> { { "me", First(p.Name) }, { "fac", People.FactionName(p.Faction) }, { "rel", "family" } });
+        }
+
+        // "you held them at gunpoint" -> "You held me at gunpoint."
+        string said = System.Text.RegularExpressions.Regex.Replace(why, @"\b(them|their|they)\b", m => m.Value == "them" ? "me" : m.Value == "their" ? "my" : "I");
+        return People.Capital(said) + ". " + GrudgeEnds[Rng.Next(GrudgeEnds.Length)];
     }
 
     private static void Insert(StoreClient c, List<string> said)
@@ -683,6 +739,29 @@ public static class Talk
         else
         {
             Add(o, 14, FirstVisit, me);
+        }
+
+        // What the corridor says you've been doing.
+        int now = People.Today();
+        GunpointState rec = Confiscation.State;
+        if (rec != null && rec.Kills.Any(d => now - d <= 6) && !string.Equals(rec.LastKilled, p.Name))
+        {
+            Add(o, 35, HeardKilling, new Dictionary<string, string> { { "kin", rec.LastKilled ?? "someone" } });
+        }
+
+        if (rec != null && rec.Robberies.Any(d => now - d <= 6) && !string.IsNullOrEmpty(rec.LastVictim) && rec.LastVictim != p.Name)
+        {
+            Add(o, 35, HeardRobbery, new Dictionary<string, string> { { "kin", rec.LastVictim } });
+        }
+
+        if (rec != null && rec.Confiscated)
+        {
+            Add(o, 20, HeardDisarmed, me);
+        }
+
+        if (PlayerStore.Instance != null && PlayerStore.Instance.isVandalized)
+        {
+            Add(o, 20, HeardWrecked, me);
         }
 
         // People in their life.

@@ -121,7 +121,7 @@ public static class Bargains
             return;
         }
 
-        p.Grudge = true;
+        People.Hate(p, why.Trim().TrimEnd('.'));
         Notice.Log(p.Name + why, Notice.Bad);
     }
 

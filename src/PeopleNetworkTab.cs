@@ -523,7 +523,11 @@ public static class PeopleNetwork
             float a = Mathf.PI / 2f - i * 2f * Mathf.PI / shown;
             at.Add(centre + new Vector2(Mathf.Cos(a) * 190f, Mathf.Sin(a) * 215f));
             Vector2 dir = (at[i] - centre).normalized;
-            Line(w, centre + dir * 72f, at[i] - dir * 44f, KindColor(ties[i].Kind));
+            // A face above the centre has its name and tie under it, facing
+            // the line: stop the line below that label instead of crossing it.
+            float stop = dir.y > 0.2f ? Math.Max(44f, (FaceH / 2f + 38f) / dir.y) : 44f;
+            stop = Math.Min(stop, Vector2.Distance(centre, at[i]) - 80f);
+            Line(w, centre + dir * 72f, at[i] - dir * stop, KindColor(ties[i].Kind));
         }
 
         for (int i = 0; i < shown; i++)
@@ -771,7 +775,14 @@ public static class PeopleNetwork
 
         if (p.Grudge)
         {
-            you.Add(Red("Holds a grudge against you."));
+            // Older records have no reason kept: name the likeliest one you know of.
+            string why = p.GrudgeWhy;
+            if (string.IsNullOrEmpty(why))
+            {
+                why = p.Shot > 0 ? "you shot them" : !string.IsNullOrEmpty(p.BloodFor) ? null : p.Squeezed > 0 ? "you squeezed them on price" : null;
+            }
+
+            you.Add(Red("Holds a grudge against you" + (string.IsNullOrEmpty(why) ? "." : ": " + why + ".")));
         }
 
         if (!string.IsNullOrEmpty(p.BloodFor) && !p.Settled)

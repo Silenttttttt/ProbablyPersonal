@@ -107,11 +107,22 @@ public class NightReportSizer : UnityEngine.MonoBehaviour
         {
             foreach (TMPro.TextMeshProUGUI t in GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
             {
+                t.enableAutoSizing = false;
+                t.enableWordWrapping = true;
                 if (t.fontSize < Readable)
                 {
-                    t.enableAutoSizing = false;
-                    t.enableWordWrapping = true;
                     t.fontSize = Readable;
+                }
+
+                // A line that wraps needs the height of all its rows, or it
+                // runs into the next one.
+                float width = t.rectTransform.rect.width;
+                if (width > 10f)
+                {
+                    float h = t.GetPreferredValues(t.text, width, 0f).y;
+                    UnityEngine.UI.LayoutElement le = t.GetComponent<UnityEngine.UI.LayoutElement>() ?? t.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+                    le.minHeight = h;
+                    le.preferredHeight = h;
                 }
             }
 

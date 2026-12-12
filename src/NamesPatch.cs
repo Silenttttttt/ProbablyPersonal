@@ -294,9 +294,18 @@ public static class Names
     // The arrest squad's lines in the recorder: the officer on duty today.
     public static bool InSecLine;
 
+    // The officer who speaks in the Security bubble: named by the face on
+    // screen, like officers who walk in, so a face keeps its name.
     public static string DutyOfficer()
     {
-        return "Officer " + People.StableLast(Hash("duty:" + People.Today()));
+        string sprite = null;
+        StoreUIManager ui = StoreUIManager.Instance;
+        if (ui != null && ui.secGameObject != null && ui.secGameObject.gameObject.activeInHierarchy && ui.secGameObject.image != null && ui.secGameObject.image.sprite != null)
+        {
+            sprite = ui.secGameObject.image.sprite.name;
+        }
+
+        return "Officer " + People.StableLast(Hash(string.IsNullOrEmpty(sprite) ? "duty:" + People.Today() : "sec:" + sprite));
     }
 }
 
@@ -330,6 +339,30 @@ public static class NamesSecLinePatch
     public static void Prefix()
     {
         Names.InSecLine = true;
+    }
+
+    // The bubble's own label is a fixed "Security Officer": give it the name.
+    public static void Postfix(DialogUIManager __instance)
+    {
+        ModSafety.Try("NamesSecLinePatch.Postfix", () =>
+        {
+            if (__instance != null && __instance.secNameBubble != null)
+            {
+                TMPro.TextMeshProUGUI label = __instance.secNameBubble.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+                if (label != null)
+                {
+                    foreach (UnityEngine.Behaviour loc in label.GetComponents<UnityEngine.Behaviour>())
+                    {
+                        if (loc != null && loc.GetType().Name.Contains("Locali"))
+                        {
+                            loc.enabled = false;
+                        }
+                    }
+
+                    label.text = Names.DutyOfficer();
+                }
+            }
+        });
     }
 
     public static void Finalizer()

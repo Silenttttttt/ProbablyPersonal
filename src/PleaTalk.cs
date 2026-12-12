@@ -435,7 +435,7 @@ public static class PleaTalk
         Person p = People.Of(c);
         if (p != null)
         {
-            p.Grudge = true;
+            People.Hate(p, "you called Security on them");
         }
 
         Notice.Post("You called Security on the wounded man.", "Security picked him up outside and took him to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1.", Notice.Bad);
@@ -517,7 +517,7 @@ public static class PleaTalk
                         }
                         else
                         {
-                            p.Grudge = true;
+                            People.Hate(p, "you promised to help and gave them nothing");
                         }
 
                         Remember(p, "broke", null);
@@ -526,7 +526,7 @@ public static class PleaTalk
                             q.GoodTrades = Math.Max(0, q.GoodTrades - (trait == "loyal" ? 2 : 1));
                             Remember(q, "heard_broke", p.Name);
                             heard.Add(q.Name);
-                            Kin.Reveal(p, q);
+                            Kin.RevealLater(p, q);
                         }
                     }
 
@@ -608,7 +608,7 @@ public static class PleaTalk
                     {
                         if (trait != "flush")
                         {
-                            p.Grudge = true;
+                            People.Hate(p, "you told them \"Not my problem.\" when they needed help");
                         }
 
                         Remember(p, "cold", null);
@@ -617,7 +617,7 @@ public static class PleaTalk
                             q.GoodTrades = Math.Max(0, q.GoodTrades - 1);
                             Remember(q, "heard_cold", p.Name);
                             heard.Add(q.Name);
-                            Kin.Reveal(p, q);
+                            Kin.RevealLater(p, q);
                         }
                     }
 
@@ -626,7 +626,7 @@ public static class PleaTalk
                         who + " is repeating your \"not my problem\" to anyone who'll listen.",
                         "\"Not my problem.\" " + who + " made sure the whole deck knows you said it.",
                         who + " came to you in need and got \"not my problem\". People who've been there remember that.",
-                        "Word of how you sent " + who + " off is going round.")) + " " + People.FactionName(fac) + " reputation " + hit + "." + ties, Notice.Bad);
+                        "Word of how you sent " + who + " off is going round.")) + " " + People.Capital(People.FactionName(fac)) + " reputation " + hit + "." + ties, Notice.Bad);
                     return false;
                 }
 

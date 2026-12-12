@@ -145,6 +145,7 @@ public static class WantedDepthHelper
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
         client.nonShootable = true;
+        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer
         client.mainDialogue
             .SetText(client.displayName, L("wantedDepth_lafleur_tipoff_1"))
             .NextDialogue()
@@ -163,6 +164,7 @@ public static class WantedDepthHelper
         client.clientFaction = "FACTION_REVOLUTION";
         client.dismissable = true;
         client.nonShootable = true;
+        client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer
         client.mainDialogue.SetText(client.displayName, L("wantedDepth_lafleur_followup_1"));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);

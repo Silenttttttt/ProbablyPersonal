@@ -82,6 +82,12 @@ public static class Gunpoint
             return false;
         }
 
+        // One-of-a-kind characters (Odin, the Butcher...) have their own story.
+        if (p.Unique)
+        {
+            return false;
+        }
+
         switch (c.clientIntent)
         {
             case StoreClient.ClientIntent.BUY:
@@ -299,8 +305,22 @@ public static class Gunpoint
         }
         else if (goods.Count > 0)
         {
-            d = Line(RobLabel, Pron.Fill(p, One("Take it. Take all of it. Just... point that somewhere else.", "Fine! It's yours. It was never worth dying for.", "Here. Here! The whole lot. Happy?", "You're robbing me in your own shop. Unbelievable. Take it.", "Okay. It's on the counter. It's yours. I'm not moving.", "Take the goods. I'll remember the face behind the gun.")));
-            act = () => { s.Outcome = "goods"; TakeGoods(c, p); Consequences(c, p, "goods", true); };
+            // A seller hands over the goods; one who was also buying, the money too.
+            int cash = c.IsClientBuying() ? CashOn(c, p) : 0;
+            d = Line(RobLabel, cash > 0
+                ? One("All of it. The goods and " + cash + "₵. Just point that somewhere else.", "Here! The lot, and " + cash + "₵. That's everything.", "Take the goods. Take the " + cash + "₵. Happy?", "Fine. Everything on the counter and " + cash + "₵. I'll remember your face.")
+                : One("Take it. Take all of it. Just... point that somewhere else.", "Fine! It's yours. It was never worth dying for.", "Here. Here! The whole lot. Happy?", "You're robbing me in your own shop. Unbelievable. Take it.", "Okay. It's on the counter. It's yours. I'm not moving.", "Take the goods. I'll remember the face behind the gun."));
+            act = () =>
+            {
+                s.Outcome = "goods";
+                List<string> taken = TakeGoods(c);
+                if (cash > 0)
+                {
+                    TakeCash(c, cash);
+                }
+
+                Consequences(c, p, "goods", true, cash, taken);
+            };
         }
         else
         {
@@ -371,7 +391,7 @@ public static class Gunpoint
     }
 
     // Their goods on the counter become the player's.
-    private static void TakeGoods(StoreClient c, Person p)
+    private static List<string> TakeGoods(StoreClient c)
     {
         EmporiumEntry e = EmporiumEntry.Instance;
         List<GameItem> goods = e.GetAllNonOwnedItem();
@@ -381,7 +401,19 @@ public static class Gunpoint
             ModSafety.Try("Gunpoint.MoveGoods", () => GraphUtils.TryAcceptAll(e.invElement, item));
         }
 
-        Notice.Log("Taken from " + (p != null ? p.Name : c.displayName) + ": " + string.Join(", ", goods.Select(i => i.GetDisplayName()).ToArray()) + ".", Notice.Neutral);
+        return goods.Select(i => i.GetDisplayName()).ToList();
+    }
+
+    // "7 Nutrifruit, 2 Bottle of Water (Large) and a Wire Cutter".
+    public static string Counted(List<string> names)
+    {
+        List<string> parts = names.GroupBy(n => n).Select(g => g.Count() > 1 ? g.Count() + " " + g.Key : g.Key).ToList();
+        if (parts.Count <= 1)
+        {
+            return parts.Count == 0 ? "" : parts[0];
+        }
+
+        return string.Join(", ", parts.Take(parts.Count - 1).ToArray()) + " and " + parts[parts.Count - 1];
     }
 
     // The game's own threaten rate on every item in this deal.
@@ -427,22 +459,50 @@ public static class Gunpoint
         }
     }
 
-    // Grudge, ties, faction, news and maybe Security.
-    public static void Consequences(StoreClient c, Person p, string outcome, bool robbery, int cash = 0)
+    // A report or a reprisal, settled once they've walked out: nobody runs to
+    // Security with a shotgun still on them.
+    private sealed class Aftershock
+    {
+        public string PersonId;
+        public string Name;
+        public string Faction;
+        public bool Robbery;
+        public int Amount;
+        public int ReportPct;
+        public bool Criminal;
+    }
+
+    private static readonly List<Aftershock> Pending = new List<Aftershock>();
+
+    // Grudge, ties, faction and news now; Security or a reprisal once they leave.
+    public static void Consequences(StoreClient c, Person p, string outcome, bool robbery, int cash = 0, List<string> goods = null)
     {
         string faction = People.FactionOf(c);
         string name = p != null ? p.Name : c.displayName;
         bool connected = p != null && p.Trait == "connected";
-        int rep = outcome == "robbed" || outcome == "goods" ? -4 : outcome == "defied" ? -3 : outcome == "discount" ? -2 : -1;
-        if (connected) rep *= 2;
-        if (People.Stature(c, p) == 2) rep -= 3;
+        bool took = outcome == "robbed" || outcome == "goods";
+        int rep = took ? -3 : outcome == "defied" ? -2 : outcome == "discount" ? -2 : -1;
+        if (connected) rep -= 1;
+        if (People.Stature(c, p) >= 1) rep -= 1;
+        rep = Math.Max(-4, rep);
+
+        string what = outcome == "robbed" ? "robbed " + Pron.Fill(p, "{them}") + " of " + cash + "₵"
+            : outcome == "goods" ? "took " + (goods != null && goods.Count > 0 ? Counted(goods) : Pron.Fill(p, "{their} goods")) + (cash > 0 ? " and " + cash + "₵" : "")
+            : outcome == "discount" ? "forced a better price out of " + Pron.Fill(p, "{them}")
+            : outcome == "defied" ? "tried to rob " + Pron.Fill(p, "{them}") + " and got nothing"
+            : "ran " + Pron.Fill(p, "{them}") + " out of the shop";
 
         if (p != null)
         {
-            p.Grudge = true;
+            // Kept with plain "them": the card shows it, and they say it in the first person.
+            string plain = outcome == "robbed" ? "robbed them of " + cash + "₵"
+                : outcome == "goods" ? "took " + (goods != null && goods.Count > 0 ? Counted(goods) : "their goods") + (cash > 0 ? " and " + cash + "₵" : "")
+                : outcome == "discount" ? "forced a better price out of them"
+                : outcome == "defied" ? "tried to rob them"
+                : "ran them out of the shop";
+            People.Hate(p, "you held them at gunpoint and " + plain);
             p.GoodTrades = Math.Max(0, p.GoodTrades - (robbery ? 3 : 1));
             p.TrustXp = 0;
-            p.Squeezed++;
         }
 
         if (!string.IsNullOrEmpty(faction))
@@ -450,29 +510,17 @@ public static class Gunpoint
             Rep.Mod(faction, rep);
         }
 
-        if (faction != StoreClient.FACTION_LOWER && (outcome == "robbed" || outcome == "goods"))
-        {
-            // The corridor sees it either way.
-            Rep.Mod(StoreClient.FACTION_LOWER, -1);
-        }
-
-        Ties(p, outcome);
-
-        string what = outcome == "robbed" ? "robbed " + Pron.Fill(p, "{them}") + " of " + cash + "₵"
-            : outcome == "goods" ? "took " + Pron.Fill(p, "{their}") + " goods"
-            : outcome == "discount" ? "forced a better price out of " + Pron.Fill(p, "{them}")
-            : outcome == "defied" ? "tried to rob " + Pron.Fill(p, "{them}") + " and got nothing"
-            : "ran " + Pron.Fill(p, "{them}") + " out of the shop";
-        string facName = !string.IsNullOrEmpty(faction) ? People.FactionName(faction) : "the corridor";
+        string heard = Ties(p, outcome);
+        string facName = !string.IsNullOrEmpty(faction) ? People.Capital(People.FactionName(faction)) : "The corridor";
         Notice.Post(name + (outcome == "defied" ? " called your bluff." : " won't forget the shotgun."),
-            "You held " + name + " at gunpoint and " + what + ". " + Pron.Fill(p, "{They} hold{s} a grudge now" + (connected ? ", and {they} know{s} people" : "")) + ". " + facName + " reputation " + rep + ".",
+            "You held " + name + " at gunpoint and " + what + ". " + facName + " " + rep + "." + heard,
             outcome == "defied" ? Notice.Bad : Notice.Neutral);
 
         if (robbery && outcome != "defied")
         {
             Confiscation.State.Robberies.Add(People.Today());
-            News.Add(One("Shopkeeper robs customer at gunpoint", "Armed robbery at a corridor shop", "Customer held up by shopkeeper"),
-                (p != null ? People.Describe(p) : name) + " says a Lower Levels shopkeeper " + (outcome == "goods" ? "took " + Pron.Fill(p, "{their}") + " goods" : "emptied " + Pron.Fill(p, "{their}") + " pockets") + " at the point of a Security-issue shotgun.", 3);
+            Confiscation.State.LastVictim = name;
+            RobberyNews(p != null ? People.Describe(p) : name);
         }
 
         // Running them off is rude, not a crime anyone reports.
@@ -481,13 +529,125 @@ public static class Gunpoint
             return;
         }
 
-        if (Rng.Next(100) < ReportChance(c, p, robbery && outcome != "defied"))
+        bool real = robbery && outcome != "defied";
+        Pending.Add(new Aftershock
         {
-            Report(name, robbery && outcome != "defied" ? 120 + cash / 2 : 60);
+            PersonId = p != null ? p.Id : null,
+            Name = name,
+            Faction = faction,
+            Robbery = real,
+            Amount = real ? 150 + cash / 2 + 15 * (goods != null ? goods.Count : 0) : 60,
+            ReportPct = ReportChance(c, p, real),
+            Criminal = Criminal(c)
+        });
+    }
+
+    // One article for the day's hold-ups, naming everyone, not one each.
+    private static int _robDay = -1;
+    private static readonly List<string> RobVictims = new List<string>();
+    private const string RobTitleOne = "Shopkeeper robs customer at gunpoint";
+    private const string RobTitleMany = "Shopkeeper robs customers at gunpoint";
+
+    private static void RobberyNews(string who)
+    {
+        int today = People.Today();
+        if (_robDay != today)
+        {
+            _robDay = today;
+            RobVictims.Clear();
+        }
+
+        if (!RobVictims.Contains(who))
+        {
+            RobVictims.Add(who);
+        }
+
+        Aftermath.State.News.RemoveAll(h => h.Day == today && (h.Title == RobTitleOne || h.Title == RobTitleMany));
+        bool many = RobVictims.Count > 1;
+        News.Add(many ? RobTitleMany : RobTitleOne,
+            News.JoinNames(RobVictims) + (many ? " all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun, one after another, on the same day."
+                : " says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had."), 3);
+    }
+
+    // They're gone: now they decide what to do about it.
+    public static void Settle()
+    {
+        List<Aftershock> due = new List<Aftershock>(Pending);
+        Pending.Clear();
+        foreach (Aftershock a in due)
+        {
+            Person p = null;
+            if (a.PersonId != null && People.State.All.TryGetValue(a.PersonId, out p) && p.Fate != People.Alive)
+            {
+                continue; // dead or held: nobody is reporting anything
+            }
+
+            ModSafety.Try("Gunpoint.Settle", () => React(a, p));
         }
     }
 
-    private static void Report(string name, int amount)
+    private static void React(Aftershock a, Person p)
+    {
+        int today = People.Today();
+        if (a.Criminal || a.Faction == StoreClient.FACTION_CRIME)
+        {
+            // Never Security. They get even their own way.
+            if (a.Robbery && !People.State.RetaliationDay.ContainsKey(StoreClient.FACTION_CRIME) && Rng.Next(100) < 45)
+            {
+                People.State.RetaliationDay[StoreClient.FACTION_CRIME] = today + 1 + Rng.Next(3);
+                Notice.Log(a.Name + " didn't go to Security. People like " + Pron.Fill(p, "{them}") + " send friends instead: expect them at the storefront one of these nights.", Notice.Bad);
+            }
+            else
+            {
+                Rep.Mod(StoreClient.FACTION_CRIME, -1);
+                Notice.Log(a.Name + " didn't go to Security, but the Black Market heard: your name is worth a little less there.", Notice.Bad);
+            }
+
+            return;
+        }
+
+        if (a.Faction == "FACTION_REVOLUTION")
+        {
+            // The Revolution doesn't trust Security either: they tell their cell.
+            Rep.Mod("FACTION_REVOLUTION", -1);
+            if (a.Robbery && Rng.Next(100) < 30)
+            {
+                People.StartVendetta("FACTION_REVOLUTION", today, 5, false);
+                Notice.Log(a.Name + " told the cell, not Security. The Revolution is keeping its people away from your counter for a while.", Notice.Bad);
+            }
+            else
+            {
+                Notice.Log(a.Name + " told the cell, not Security. The Revolution thinks less of you.", Notice.Bad);
+            }
+
+            return;
+        }
+
+        if (Rng.Next(100) >= a.ReportPct)
+        {
+            return;
+        }
+
+        int amount = a.Amount;
+        int pressure = 3;
+        string how = " went straight to Security about the shotgun.";
+        if (a.Faction == StoreClient.FACTION_SECURITY)
+        {
+            amount *= 2;
+            pressure = 6;
+            Rep.Mod(StoreClient.FACTION_SECURITY, -2);
+            how = " is Security. The report was on the desk before you'd lowered the gun.";
+        }
+        else if (a.Faction == "FACTION_UPPER_LEVEL")
+        {
+            pressure = 6;
+            how = " reported it, and sent a lawyer after the report.";
+        }
+
+        Report(a.Name + how, a.Robbery, Math.Min(600, amount), pressure);
+    }
+
+    private static void Report(string line, bool robbery, int amount, int pressure)
     {
         PlayerStore store = PlayerStore.Instance;
         if (store == null || store.secData == null)
@@ -495,21 +655,25 @@ public static class Gunpoint
             return;
         }
 
-        store.secData.CommitCrime("ENDANGERMENT", Math.Min(400, amount));
-        Aftermath.AddInspectionPressure(3);
+        store.secData.CommitCrime(robbery ? ArmedRobbery : "ENDANGERMENT", amount);
+        Aftermath.AddInspectionPressure(pressure);
         Confiscation.State.Reported.Add(People.Today());
-        Notice.Post(name + " reported you to Security.", name + " went straight to Security about the shotgun. They have opened a file on it: investigation pressure up, inspections sooner.", Notice.Bad);
+        Notice.Post("Someone reported you to Security.", line + " " + (robbery ? "Armed robbery" : "Threatening a customer") + " is on your file now, and inspections come sooner.", Notice.Bad);
     }
 
-    // The people tied to them hear about it.
-    private static void Ties(Person p, string outcome)
+    public const string ArmedRobbery = "MC_ARMED_ROBBERY";
+
+    // The people tied to them hear about it. One sentence for all of them.
+    private static string Ties(Person p, string outcome)
     {
         if (p == null || p.Links == null)
         {
-            return;
+            return "";
         }
 
         bool serious = outcome != "fled" && outcome != "discount";
+        List<string> cold = new List<string>();
+        List<string> glad = new List<string>();
         foreach (Link link in p.Links)
         {
             Person q;
@@ -525,17 +689,30 @@ public static class Gunpoint
                     continue;
                 }
 
-                q.Grudge = true;
-                Kin.Reveal(p, q);
-                Notice.Log(q.Name + Pron.Fill(p, " heard you pulled a gun on " + p.Name + ", and will deal with you coldly from now on."), Notice.Bad);
+                People.Hate(q, "you pulled a gun on " + p.Name);
+                Kin.RevealLater(p, q);
+                cold.Add(q.Name);
             }
             else if (link.Kind == "rival" && serious)
             {
                 q.GoodTrades += 1;
-                Kin.Reveal(p, q);
-                Notice.Log(q.Name + " (rival of " + p.Name + ") enjoyed hearing about it.", Notice.Good);
+                Kin.RevealLater(p, q);
+                glad.Add(q.Name);
             }
         }
+
+        string said = "";
+        if (cold.Count > 0)
+        {
+            said += " " + News.JoinNames(cold) + (cold.Count == 1 ? " has" : " have") + " heard and will deal with you coldly.";
+        }
+
+        if (glad.Count > 0)
+        {
+            said += " " + News.JoinNames(glad) + (glad.Count == 1 ? ", a rival, enjoyed" : ", rivals, enjoyed") + " hearing it.";
+        }
+
+        return said;
     }
 
     // The gun goes down: the game would dismiss them silently. Give them a line.
@@ -580,7 +757,11 @@ public static class Gunpoint
         }
 
         Dialogue d = new Dialogue();
-        d.SetText("CLIENT", line).SetEndAction(() => DialogUIManager.Instance.CurrentClientLeave());
+        d.SetText("CLIENT", line).SetEndAction(() =>
+        {
+            DialogUIManager.Instance.CurrentClientLeave();
+            ModSafety.Try("Gunpoint.SettleOnLeave", Settle);
+        });
         if (!DialogUIManager.Instance.StartDialogue(d, forcedStart: true))
         {
             return false;
@@ -702,7 +883,9 @@ public static class GunpointHolsterPatch
     }
 }
 
-// A click on a choice card is not a trigger pull.
+// While the standoff talk is going, the trigger finger is busy: a click moves
+// the conversation on (or picks a card) instead of firing. Once they've said
+// their piece the gun works as usual; right click still lowers it.
 [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "CanShoot")]
 public static class GunpointChoiceClickPatch
 {
@@ -710,7 +893,28 @@ public static class GunpointChoiceClickPatch
 
     public static bool Prefix(ref bool __result)
     {
-        bool blocked = ModSafety.TryGet("GunpointChoiceClickPatch.Prefix", () => ChoiceHover.Hovered > 0 && DialogUIManager.Instance != null && DialogUIManager.Instance.IsChoice(), false);
+        bool blocked = ModSafety.TryGet("GunpointChoiceClickPatch.Prefix", () =>
+        {
+            DialogUIManager ui = DialogUIManager.Instance;
+            if (ui == null || ui.currentDialog == null)
+            {
+                return false;
+            }
+
+            Gunpoint.Standoff s = Gunpoint.Of(Gunpoint.Current());
+            if (s == null || !s.Raised)
+            {
+                // The game's own scenes: only a click on a card is spared.
+                return ChoiceHover.Hovered > 0 && ui.IsChoice();
+            }
+
+            if (!ui.IsChoice())
+            {
+                ui.OnAdvancePressed();
+            }
+
+            return true;
+        }, false);
         if (blocked)
         {
             __result = false;
@@ -718,5 +922,20 @@ public static class GunpointChoiceClickPatch
         }
 
         return true;
+    }
+}
+
+// The Security file names the mod's crime.
+[HarmonyLib.HarmonyPatch(typeof(SecData), "GetCrimeString")]
+public static class GunpointCrimeNamePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(string crimeID, ref string __result)
+    {
+        if (crimeID == Gunpoint.ArmedRobbery)
+        {
+            __result = "Armed robbery";
+        }
     }
 }
