@@ -1,0 +1,178 @@
+UI:78076277735424	The current customer has already been reported
+UI:78589987700736	The current customer can't be reported
+UI:78608509747200	Call Security for assistance
+UI:79608394072064	Recorder
+UI:79732914569216	Feedback Box
+UI:79830084009984	Go To Sleep
+UI:79925714141184	You can't sleep while the Store is open
+UI:79972023451648	You can't sleep right now
+UI:80315113324544	Check Marketplace Requests
+UI:174603755110400	Saving...
+UI:93578349003980800	Wanted
+UI:93578396634497024	Security
+UI:93578957761069056	Security Department
+UI:93579052590088192	Security Record
+UI:93579553721335808	Profile
+UI:93579670658531328	NAME
+UI:93579693173555200	LOCATION
+UI:93579716393222144	OCCUPATION
+UI:93579789374111744	ASSIGNED OFFICER'S NOTE
+UI:93579754880155648	SUSPECTED CRIMINAL ACTIVITIES
+UI:93580455396032512	THE SHOPKEEPER
+UI:93580519317225472	LOWER LEVELS
+UI:93580721717559296	MERCHANT
+UI:93580866337161216	ADDITIONAL INFORMATION
+UI:93581231879143424	RECOMMENDED ACTION
+UI:93581300363739136	ASSIGNED CASE OFFICER
+UI:93581591477796864	ACTIVE OPERATION
+UI:93581674730536960	INVESTIGATION PROGRESS
+UI:93581707546771456	EXPECTED SENTENCE
+UI:93581860617895936	///CONFIDENTIAL///DO NOT DISTRIBUTE///
+UI:93587912008712192	SCRATCH 2 WIN
+UI:93588131404365824	HOW 2 WIN
+UI:93588417753694208	ANY 2 MATCH = 10 CREDITS
+UI:93588465635868672	ANY 3 MATCH = 75 CREDITS
+UI:93588481234485248	NUTRIFRUIT 2 MATCH = 30 CREDITS
+UI:93588581063114752	NUTRIFRUIT 3 MATCH = 350 CREDITS
+UI:93598206919491584	Wild's Network
+UI:93598467398352896	Unlock
+UI:96051782333808640	Labeler
+UI:96052992709279744	Station Trade Commission
+UI:96053216886439936	Hemingway Cigarette Authenticity Handbook
+UI:96053359593439232	Counterfeit Hemingway Cigarettes are common on the station. Their value, as their quality, is significantly lower than genuine Hemingway cigarettes. 
+UI:96053451670994944	Lettering Issues
+UI:96054067961053184	The differences should be obvious at a glance.
+UI:96053659368734720	Logo Issues
+UI:96053957164318720	Color Issues
+UI:96053984980942848	Security Seal Issues
+UI:96054690999746560	Spelling errors, misaligned text or uneven print quality on the pack, differences in color, font or missing lettering all indicate fraud.
+UI:96054818166849536	Genuine
+UI:96054861590478848	Incorrect Font
+UI:96054893702070272	Incorrect Spelling
+UI:96056281177833472	Utilise color card to compare
+UI:96054988258459648	Incorrect
+UI:96054942020452352	Incorrect Example
+UI:96056565048328192	Hemingway Cigarettes are never sold without a security seal. If the security seal is missing or broken, the cigarette is a counterfeit.
+UI:96057260392628224	Republic Food Stamp Authenticity Handbook
+UI:96057349144100864	As part of the Republic's very generous welfare initiative, Food Stamps are routinely distributed among the most needy in the Lower Levels. These can be used to buy essential items in stores backed by the Republic. Be warned, however: counterfeit Food Stamps are not unusual in the Lower Levels.
+UI:96057513896361984	Look for spelling errors, obvious misaligned text. Differences in color, font or missing lettering are also common in forgeries.
+UI:96057755253391360	(Incorrect if logo missing)
+UI:96058034761809920	If the Food Stamp has a printed value of 160 Credits or higher, it will have a security seal. Food Stamps under 160 Credits will not have a security seal.
+UI:96058168140677120	Stamp Value
+UI:96058204379463680	Food Stamps are ONLY issued with values of:\n40 Credits, 80 Credits,\n120 Credits, 160 Credits,\n200 Credits, 240 Credits
+UI:96058228136001536	Chip
+UI:96058254006468608	All Food Stamps contain a chip. If the chip is missing or damaged, the Food Stamp is unusable, even if it is genuine. 
+UI:96059018745528320	Immunivax Injector User Handbook
+UI:96059108805623808	A high-precision immuno-regulator developed to temporarily suppress the effects associated with the deadly auto-immune condition Sentinel Collapse.
+UI:96059345028825088	Indicator Issues
+UI:96059529305571328	Example:
+UI:96059675703558144	Expired
+UI:96059701712437248	Empty
+UI:96059889814388736	Label Issues
+UI:96059996320350208	(Counterfeit if label is missing)
+UI:96060274918604800	Correct Case ONLY
+UI:96060400747724800	Possible Errors:\n -Spelling\n -Missing Company Name\n -Missing Product Name\n -Significant Font Discrepancy
+UI:96060752268148736	Serial Number
+UI:96060973857423360	All Immunivax Injector MUST have a valid seven-digit serial number. The first three digits are the batch numbers. Valid range: 1250000-4559999.
+UI:96061056065781760	Product Recall Notice (Batch Number): 250, 251, 301, 355, 385, 386, 421\n
+UI:96061186227617792	Recalled Example (UNUSABLE)
+UI:96061727754207232	Body Issues
+UI:96061800735096832	If any damaged such as clearly visible cracks can be seen on the injector. It is considered to be Unusable
+UI:96061957102944256	Correct Main Colors
+UI:96062623657541632	Commissary
+UI:96062734018068480	Buy
+UI:96062866713264128	Redeemed Commissary Token:
+UI:96063002021511168	Redeem Valid Food Stamps
+UI:96063130195247104	Redeem All Eligible Lottery
+UI:96063415374364672	"Power exists to uplift, not to oppress."
+UI:96064079886336000	Confront
+UI:96064044792594432	Match Label
+UI:96064603201257472	Chem Finisher
+UI:96065702779994112	Deed of Ownership
+UI:96065787035172864	This document certifies the holder as the lawful owner of the commercial property located at:\n\nLower Level, Sector 14\n\nThis deed hereby grants full ownership rights of the aforementioned property to the holder, effective immediately upon settlement of the debt as outlined in the Deeds of Agreement and upon full payment of the agreed purchase price.\n\nThe ownership of the property includes the following rights:\n\nRight to Operation and Management - Full control over, and assumed responsibility for, daily operations and activities.\nRight to Renovation or Alteration - Subject to applicable sector zoning laws and regulations.\nRight to Sell or Transfer - Subject to approval by the station’s governing authority and in accordance with all applicable rules and regulations.
+UI:96065848574001152	The Shopkeeper
+UI:96065889678180352	The Landlord
+UI:96066893626785792	Lease Agreement
+UI:96067891871137792	SECTION 1: PARTIES\nThe Landlord: ("Landlord"),\nThe Shopkeeper: ("Tenant").\n\nSECTION 2: PREMISES\nThe Landlord leases to the Tenant for the operation of a commercial business, subject to the terms and conditions outlined herein.\n\nSECTION 3: RENTAL TERMS\nRent Amount: Undetermined        \nPayment Schedule: Every Seven Days\n\nSECTION 4: FAILURE TO PAY RENT\nIf Rent is not paid by the due date, the Tenant shall be granted a one-time grace period during the term of this Agreement. Any missed Rent will be added to the following week’s Rent. Failure to pay the full adjusted amount by the following due date will constitute a breach of this Agreement.\n\nEviction Clause: If the Tenant fails to pay Rent or the adjusted Rent as outlined, the Landlord reserves the right to terminate this agreement, and initiate eviction procedures as per Station Ordinances.\n\nSECTION 5: RENT ADJUSTMENT\nRent Increase: The Landlord retains the right to adjust the Rent by up to 5% of the current Rent amount for the subsequent week.
+UI:96068981312241664	Lower Levels Lottery Information
+UI:96069071271673856	The Lower Levels Lottery is finally back! Your fortune starts with a single ticket. Grab yours now!
+UI:96069114858881024	How The Lottery Works
+UI:96069224581873664	The Lottery winning numbers are drawn every Saturday morning. Winning Numbers will be announced in the newspaper.
+UI:96069304206540800	Lottery System
+UI:96069332459372544	6 unique numbers from 1-49 will be drawn. You win prizes based on how many of your numbers match the six numbers drawn.
+UI:96069469126574080	Example Winning Numbers
+UI:96069476978311168	Example Ticket Numbers (3 Matching Numbers)
+UI:96069672667758592	6 unique numbers from 1-49 will be drawn. You win prizes based on how many of your numbers match the six numbers drawn.
+UI:96070226617876480	6/6 Matches (Jackpot)
+UI:96070259631243264	5/6 Matches
+UI:96070272549699584	4/6 Matches
+UI:96070284029509632	3/6 Matches
+UI:97530854868041728	Mentor's Note: Trading
+UI:97530854897401856	 1. Drag the item to the Negotiation Counter and the Negotiation Interface will appear.\n 2. A button will appear if you are able to buy or sell the item.\n\n Clients only have a limited budget to spend at your Store.\n\nYou will automatically sell your items with a retail markup.
+UI:97530854897401857	Mentor's Note: Food
+UI:97530854897401858	 Food is the most traded commodity on the station.\n Keeping Food in stock is highly recommended, as Food and water prices can rise sharply during shortages. Everyone has to eat.
+UI:97530854897401859	Mentor's Note: After-Hours Activity
+UI:97530854897401860	 After closing the Store for the day, you should have time to visit one of the various locations around the Sector.\n You can always return to the Dumping Grounds to scavenge. You won't be able to bring much back to the Store without a backpack.\n You should also bring a bandage to patch yourself up in case you get wounded while scavenging. If you are badly hurt, you won't be able to go out for a few days.
+UI:97530854897401861	Mentor's Note: Buying Wholesale
+UI:97530854897401862	 Sometimes sellers offer a discount if you buy all of their items. (This is called buying "Wholesale".)\n\n You can still inspect each item in the offer individually.
+UI:97530854897401863	Mentor's Note: Contraband
+UI:97530854897401864	 Contraband includes any item that is considered illegal by the Republic. The possession or sale of Contraband carries a high risk... and a higher profit margin.\n There are 4 tiers of Contraband:\nLow Level (+{0}% Profit Margin): While technically illegal, they are generally ignored by Security unless they are out to get you.\n Mid Level (+{1}% Profit Margin): If found during Inspection, this item will be seized.\n High Level (+{2}% Profit Margin): If found during Inspection, this item will be seized and you will receive a fine.\n Critical Level (+{3}% Profit Margin): If found during Inspection, the Store will be shut down permanently and you will be immediately arrested.\n Additionally, you will lose Reputation with Security if any Contraband is found.
+UI:97530854897401865	Mentor's Note: Stolen Items
+UI:97530854897401866	 It is illegal to trade in [Stolen] items. Each stolen item has Heat value, the higher the Heat, the more likely Security will recognize it on inspection. Sellers will offer a discount based on the Heat value.\n Heat slowly decreases over time.
+UI:97530854897401867	Mentor's Note: Security Inspection
+UI:97530854897401868	 Station Security will conduct random inspections for Contraband. Your Reputation with Security will affect the severity of your punishment when Contraband is found. Events can affect how often the Store is inspected.\n\n Additionally, different Officers will conduct inspections differently. Some may be open to a bribe; others may not search every container.
+UI:97530854897401869	Appraisal Service
+UI:97530854897401870	 Some valuable items marked as [Appraisal Item] have complex price structures. Customers will visit the Store and use your appraisal service to determine the value of their item.\n\n You will receive a base service fee for the appraisal, plus a bonus based on the precision of the appraisal.\nYou will be able to pass appraisal examinations and receive a certification that will improve your base service fee and unlock new item types to appraise.
+UI:97530854897401871	-The Board
+UI:97530854897401872	Mentor's Note: Events
+UI:97530854897401873	 Certain events will effect the market price of items, temporarily causing them to rise, or fall. The Newspaper will list most ongoing events.\n Some insiders can sell you tips for events before they happen.
+UI:97530854897401874	Mentor's Note: Barter Offer
+UI:97530854897401875	 Sometimes customers will arrive and offer to exchange items, rather than Credits.\n Barter offers cannot be negotiated unlike regular buy and sell offers.\n They are also not impacted by ongoing events.
+UI:97530854897401876	Mentor's Note: Display Case
+UI:97530854897401877	 On the left side of the Shutter Door, you'll find the Display Case, one of the key features of your Store.\n Depending on the type of items you place inside, you can attract one client per day looking to buy that type of item.\n For example, if you put many [Food] items and one low-value [Medical] item, a food-buying client will visit the store the next day.\n The total value of the items stored will impact the social class of the attracted client.\nUpgrading your Display Case will allow you to attract more clients.\n\n <b>Make sure to stock the Display Case before opening the Store each day.</b>\n Do not keep Contraband inside the Display Case or you will be arrested.
+UI:97530854897401878	Mentor's Note: Upgrades
+UI:97530854897401879	 As the days go by, you will meet various persons of interest who will offer to upgrade your Store for a price.\n These upgrades can be useful, but you must be careful when managing your cash flow and keep an eye out for the next rent payment.
+UI:97530854897401880	Mentor's Note: Visual Inspection
+UI:97530854897401881	 Certain items will be marked as inspectable using a Magnifying Glass.\n Use the Magnifying Glass on an inspectable item to open the Inspection Tray.\n If there's an issue with the item, you can select a reason at the bottom of the Inspection Tray UI to confront the client about it.\n <b>If the item is counterfeit, one issue is enough to confront the client.</b>\n\n If you are right, the client will adjust the price. If you are wrong, you will lose Reputation and the client may take their business elsewhere.
+UI:97530854897401882	Mentor's Note: Food Stamps
+UI:97530854897401883	 Food Stamps are part of a social program to help eligible Lower Level citizens and prevent civil unrest.\n Food Stamps can be redeemed and are used at the Commissary to buy Food.\n Food Stamps can carry various values. Since they can only be used to buy Food, they are often traded at a lower value for Credits.\n The Stamps are sometimes forged and sold to unsuspecting victims, who only find out after failing to redeem the Stamp.
+UI:97530854897401884	Mentor's Note: The Commissary
+UI:97530854897401885	 The Commissary is run by the Republic. The prices of all items sold here are fixed, and unaffected by the market.\n\n Nevertheless, while the price of goods is fixed, the availability of items is very much affected by the market.\n Only Food Stamps can be used to purchase goods at the Commissary.\n\n<u>Visit the Commissary after closing the Store to purchase goods.</u>
+UI:97530854897401886	Mentor's Note: Item Labels
+UI:97530854897401887	 Certain items can be relabeled. For example, you can label a counterfeit box of cigarettes as genuine to raise its price.\n\n Beware — most workers, Security Officers, and Lower Level citizens are familiar with common item fraud. Scam attempts will fail and result in a penalty to your Reputation.\n While Scavengers are also familiar with item fraud, they often don't carry the equipment required to test for authenticity, if any is needed.\n Tourists and Upper Level citizens, however, are generally less aware.\n But sooner or later, people will find out.
+UI:97530854897401888	Mentor's Note: Sentinel Collapse Disorder
+UI:97530854897401889	 I am sorry to hear that you have SCD... It's a serious health condition that you will live with for the rest of your life.\n You will need to take regular Immunivax shots or your health will deteriorate and suffer permanent damage. You can afford to miss a few days at the start, but the damage adds up over time.
+UI:97530854897401890	Codeword List
+UI:97530854897401891	 \n The following codewords will be used in Marketplace Requests:\nUpcoming Operation, Birthday Party\n Oxymore Injector, Refreshment\n Raid, Gathering\nSafehouse, Garden\n Security Access Card, Housewarming Gift\n Extraction, Vacation\nCompromised, Decrepit\n High Priority Emergency, Last-Minute\n
+UI:97530854897401892	An inconspicuous slip of paper with a hastily written key for the code used by revolutionaries.
+UI:97530854897401893	-The Mentor
+UI:97553554441289728	Ribwich Appraisal Guide
+UI:97553663073763328	Base Value
+UI:97553741188481024	All Ribwichs start at 150 Credits. Different conditions can affect its price.
+UI:97553814270033920	1. Packaging, Counterfeit and Minimum Value
+UI:97553878459662336	2. Production Date
+UI:97554477146226688	A limited edition sandwich from Davre. Now discontinued, it's price now steadily increasing due to people still eating it.
+UI:97553856145965056	If the plastic packaging is missing, torn open or counterfeit, the final value will always be 40 credits regardless of anything else. \nRibwichs can't have a final value lower than 40 credits, regardless of any condition.
+UI:97553920436256768	All Ribwichs will have their production date displayed on the packaging. The Ribwich were only ever produced on the following runs:
+UI:97553955567747072	1st Production Run: January 425 - December 429\n2nd Production Run: January 432 - December 438
+UI:97555086788313088	The Ribwich produced on the very first month (01/425) and the very last month (12/438) are worth +50 Credits for historical reasons.
+UI:97555078433259520	The first production run Ribwich were made using better material and are worth +80 Credits
+UI:97555062360686592	If the production date is missing, invalid or outside the range, then it is counterfeit.
+UI:97556559559442432	Davre used a number of facility to produce and package the Ribwich, some are known to have higher or lower quality control standard which can affect the Ribwich shelf life.
+UI:97556520833433600	3. Packing Facility
+UI:97556791819026432	High Quality Packing Facility: 01, 02, 05, 08, 21, 34\nLow Quality Packing Facility: 07, 15, 18, 26, 31
+UI:97556578551250944	There's 35 total packing facilities that were used. If the packing facility number is missing or invalid, then the Ribwich is counterfeit.
+UI:97556665188794368	Ribwich from the high quality packing facility are worth +50 Credits
+UI:97556679042580480	Ribwich from the low quality packing facility are worth -50 Credits
+UI:97556690048434176	Example of a genuine Ribwich from the second production run:
+UI:97558344047050752	4. Deluxe Edition
+UI:97558370148204544	Ribwich with sesame bun and extra pickles were also released along the normal Ribwich and was marketed as Deluxe Edition
+UI:97558401722925056	The Deluxe edition ribwich must have both the sesame bun and extra pickles. if only one is present then it is counterfeit.
+UI:97558426083442688	Valid deluxe edition are worth +300 Credits
+UI:97558450448154624	5. Double Meat Patty
+UI:97558478566768640	In rare instances, it has been reported that Davre’s packing machine malfunctioned and produced Ribwiches with two meat patties. These Ribwiches are typically removed and destroyed by the quality control team, making double-patty Ribwiches extremely rare.
+UI:97558496883294208	Valid double patty Ribwich are worth +800 Credits
+UI:97558508056920064	6. Davre Logo
+UI:97558545474306048	All Ribwich must have the Davre Logo, if missing or incorrect, then it is counterfeit.
+UI:97558562889056256	7. Ribwich Logo
+UI:97558698344103936	All 2nd production ribwich will have a Ribwich sticker, if missing or incorrect, then it is counterfeit. 1st production will not have the Ribwich sticker.

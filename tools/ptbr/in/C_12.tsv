@@ -1,0 +1,135 @@
+Item:103097265589895209	.22 SR Projectiles (AP)
+Item:103097265589895210	Armor-piercing bullets for the Ammo Reloading Press. One use per handful.
+Item:103097265589895211	.22 SR Projectiles (Non-Lethal)
+Item:103097265589895212	Non-lethal bullets for the Ammo Reloading Press. One use per handful.
+Item:103097265589895213	10mm Projectiles
+Item:103097265589895214	Bullets for the Ammo Reloading Press. One use per handful.
+Item:103097265589895215	10mm Projectiles (AP)
+Item:103097265589895216	Armor-piercing bullets for the Ammo Reloading Press. One use per handful.
+Item:103097265589895217	10mm Projectiles (Non-Lethal)
+Item:103097265589895218	Non-lethal bullets for the Ammo Reloading Press. One use per handful.
+Item:103097265589895219	3D Printer Chip (x{0} .22 SR Non-Lethal Projectiles)
+Item:103097265589895220	3D Printer Chip (x{0} 10mm Non-Lethal Projectiles)
+Item:103097265589895221	3D Printer Chip (x{0} .22 SR Projectiles)
+Item:103097265589895222	3D Printer Chip (x{0} 10mm Projectiles)
+Item:103097265589895223	3D Printer Chip (.22 SR AP Projectiles)
+Item:103097265589895224	3D Printer Chip (10mm AP Projectiles)
+Item:103097265589895225	3D Printer Chip (x{0} .22 SR Brass Casings)
+Item:103097265589895226	3D Printer Chip (x{0} 10mm Brass Casings)
+Item:103097265589895227	12 Gauge Ammunition
+Item:103097265589895228	A handful of 12 gauge shells. Loaded with buckshot, it is devastating at close range.
+Item:103097265589895229	12 Gauge Ammunition (AP)
+Item:103097265589895230	A handful of 12 gauge Armor-Piercing shells. Each one fires a cluster of steel flechettes, capable of piercing body armor.
+Item:103097265589895231	12 Gauge Ammunition (Non-Lethal)
+Item:103097265589895232	A handful of 12 gauge Non-Lethal shells. Loaded with rubber shot, it is designed to incapacitate.
+Item:103097265589895233	25mm Grenade
+Item:103097265589895234	A 25mm high-explosive grenade for a launcher. It clears a room, and most of what was in it.
+Item:103097265589895235	25mm Grenade (AP)
+Item:103097265589895236	A 25mm Armor-Piercing grenade for a launcher. Its shaped charge is capable of piercing heavy armor.
+Item:103097265589895237	25mm Grenade (Less-Than-Lethal)
+Item:103097265589895238	This was classed as non-lethal until Officer Jenkins shot a protester in the head with it. Damn it, Jenkins!
+Item:103097265589895239	12 Gauge Hulls
+Item:103097265589895240	Empty 12 gauge hulls for the Ammo Reloading Press. One use per handful.
+Item:103097265589895241	12 Gauge Projectiles
+Item:103097265589895242	Buckshot for the Ammo Reloading Press. One use per handful.
+Item:103097265589895243	12 Gauge Projectiles (Flechettes)
+Item:103097265589895244	Armor-piercing flechettes for the Ammo Reloading Press. One use per handful.
+Item:103097265589895245	12 Gauge Projectiles (Non-Lethal)
+Item:103097265589895246	Rubber shot for the Ammo Reloading Press. One use per handful.
+Item:103097265589895247	3D Printer Chip (x{0} 12 Gauge Non-Lethal Projectiles)
+Item:103097265589895248	3D Printer Chip (x{0} 12 Gauge Projectiles)
+Item:103097265589895249	3D Printer Chip (12 Gauge Flechettes)
+Item:103097265589895250	3D Printer Chip (x{0} 12 Gauge Hulls)
+Item:103097265589895251	Precision Tools
+Item:103097265589895252	While in your inventory, adds {0}% to the success chance of refurbishing firearms with Gun Parts. Can also be used on a firearm to disassemble it without losing any material.
+Item:103097265589895253	Advanced Precision Tools
+Item:103097265589895254	While in your inventory, adds {0}% to the success chance of refurbishing firearms with Gun Parts. Can also be used on a firearm to disassemble it without losing any material.
+Item:103097265589895255	Used .22 SR Casings
+Item:103097265589895256	Spent .22 SR casings. They must be cleaned in the Ammo Reloading Press before they can be used.
+Item:103097265589895257	Used 10mm Casings
+Item:103097265589895258	Spent 10mm casings. They must be cleaned in the Ammo Reloading Press before they can be used.
+Item:103097265589895259	Compacted Junk
+Item:103097265589895260	Junk pressed into a block.
+Item:103097265589895261	Screw Box
+Item:103097265589895262	Metal screws sorted into a box.
+Item:103097265589895263	Filament Spool
+Item:103097265589895264	3D printing filament wound onto a spool.
+Item:103097265589895265	Ruined Machine ({0})
+Item:103097265589895266	A small wrecked machine. Open it up and strip it for parts, carefully.
+Item:103097265589895267	A medium wrecked machine. More to strip out of it, and more guarding it.
+Item:103097265589895268	A large wrecked machine. Two live circuits inside; strip it slowly.
+Item:103097265589895269	Card Swiper
+Item:103097265589895270	Junker Neon Sign
+Item:103097265589895271	A neon sign that, when placed in the Display Case, will attract Scavengers willing to sell Ruined Machines.
+Item:103097265589895272	Deconstructor
+Item:103097265589895273	Works overnight to take apart Ruined Machines. It can safely disable anti-tamper devices and keycard locks, and extract stuck modules.
+Item:103097265589895274	Deconstructor Instructions
+Item:103097265589895275	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Parts Deconstructed per Night\n  Quality: Basic Material Yield
+Item:103097265589895276	Advanced Chemistry Manual
+Item:103097265589895277	A handy manual that contains advanced chemistry recipes.
+Item:103448636310732800	Programmable 3D Printer Chip
+Item:103448636344287232	A blank 3D Printer Chip with a memory. Use it on another 3D Printer Chip to scan its recipe, then activate this to select a recipe.
+Item:103448636344287233	Hidden Stash
+Item:103448636344287234	A forgotten compartment someone buried under the junk of the Dumping Ground a long time ago. It can be used to safely store items.
+Item:103448636344287235	3D Printer Chip (x{0} Primers)
+Item:103448636344287236	Pipette
+Item:103448636344287237	A high-precision pipette. Toggle it while empty to switch between 0.1 ml and 0.05 ml.
+Item:103448636344287238	Express Foregrip
+Item:103448636344287239	1-8x Variable Scope
+Item:103448636344287240	Compact Scope
+Item:103448636344287241	HIVEMIND AR Reflex Sight
+Item:103448636344287242	An augmented reality reflex sight with an encrypted uplink. It exchanges targeting data with every HIVEMIND unit in range and overlays it on the optic in real time, marking targets behind cover whenever another unit holds line of sight. Tactical response units use it in conjunction with HIVEMIND-capable assault bots and aerial drones.
+Item:103448636344287243	A low-power variable optic with 1-8x magnification. Sightlines on the station rarely exceed a few hundred meters, so higher-power optics are not fielded.
+Item:103448636344287244	Double Barrel Shotgun
+Item:103448636344287245	A trusty double barrel. Its simplicity makes it timeless. A favorite of every shopkeeper in the Lower Levels.
+Item:103448636344287246	Double Barrel Stock
+Item:103448636344287247	Double Barrel Pistol Grip
+Item:103448636344287248	Decker Heavy SMG
+Item:103448636344287249	Hacked Blank Keycard
+Item:103448636344287250	A discreet modified keycard that can scan and cache the unique one-time authentication codes of other disposable keycards.
+Item:103448636344287251	25mm Grenade (High Explosive Airburst)
+Item:103448636344287252	A 25mm programmable anti-personnel airburst grenade. Its sensor suite tracks the target and detonates at the optimal point of flight, bursting above anyone hunkered down behind hard cover.
+Item:103448636344287253	Stinger SMG
+Item:103448636344287254	3D Printer Chip (x{0} Double Barrel Stock)
+Item:103448636344287255	3D Printer Chip (x{0} Double Barrel Pistol Grip)
+Item:103448636344287256	3D Printer Chip (x{0} Express Foregrip)
+Item:103448636344287257	3D Printer Chip (x{0} Compact Scope)
+Item:103448636344287258	3D Printer Chip (x{0} Attachable Extended Barrel)
+Item:103448636344287259	3D Printer Chip (x{0} 1-8x Variable Scope)
+Item:103448636344287260	3D Printer Chip (x{0} HIVEMIND AR Reflex Sight)
+Item:103448636344287261	Double Barrel Shotgun 3D Printer Chip
+Item:103448636344287262	Stinger SMG Frame
+Item:103448636344287263	Decker Heavy SMG Frame
+Item:103448636344287264	Stinger SMG Frame 3D Printer Chip
+Item:103448636344287265	Decker Heavy SMG Frame 3D Printer Chip
+Item:103448636344287266	25mm Cartridge Case
+Item:103448636344287267	An empty 25mm cartridge case for the Ammo Reloading Press. Makes one grenade.
+Item:103448636344287268	25mm Projectile (Less-Than-Lethal)
+Item:103448636344287269	A less-than-lethal grenade projectile for the Ammo Reloading Press. Takes {0} uses of Gunpowder.
+Item:103448636344287270	25mm Projectile (High Explosive)
+Item:103448636344287271	A high-explosive grenade projectile for the Ammo Reloading Press. Takes {0} uses of Gunpowder.
+Item:103448636344287272	25mm Projectile (AP)
+Item:103448636344287273	An armor-piercing grenade projectile for the Ammo Reloading Press. Takes {0} uses of Gunpowder.
+Item:103448636344287274	25mm Projectile (High Explosive Airburst)
+Item:103448636344287275	A programmable airburst grenade projectile for the Ammo Reloading Press. Takes {0} uses of Gunpowder.
+Item:103448636344287276	3D Printer Chip (25mm Cartridge Cases)
+Item:103448636344287277	3D Printer Chip (25mm Less-Than-Lethal Projectiles)
+Item:103448636344287278	3D Printer Chip (25mm High Explosive Projectiles)
+Item:103448636344287279	3D Printer Chip (25mm AP Projectiles)
+Item:103448636344287280	3D Printer Chip (25mm High Explosive Airburst Projectiles)
+Item:103448636344287281	Bottle of Sulfur
+Item:103448636344287282	Pure yellow sulfur powder. Burns with a blue flame.
+Item:103448636344287283	Bottle of Catalytic Culture
+Item:103448636344287284	Some reactions require it. It is not consumed in the reaction. Heat, chlorine and UV can neutralize it.
+Item:103448636344287285	Bottle of Saltpeter
+Item:103448636344287286	Classified as a restricted chemical because it is a key ingredient of gunpowder.
+Item:103448636344287287	Screw (Set)
+Item:103448636344287288	Access Panel
+Item:103448636344287289	Wire (Set)
+Item:103448636344287290	Structural Panel
+Item:103448636344287291	Reinforced Panel
+Item:103448636344287292	Anti-Tamper Device
+Item:103826597476089856	This machine breaks items down into basic materials, and gives back part of what they were made of. Insert Junk, Glass Shards, empty bottles, ammunition or 3D printed items. Small items can take several to make one material. Requires a power source with enough energy. This is an overnight process. This machine can be improved with Modules.
+Item:103826597501255680	Works overnight when power and a Ruined Machine are provided. It takes the machines in its input apart one part at a time, without setting off any anti-tamper device. It automatically defeats keycard locks and extracts stuck modules.
+Item:103826597501255681	A budget SMG chambered in .22 SR with a very high rate of fire. It is a weapon of choice for spray and pray, but it has limited penetration against armored opponents. Its reliability issues make potential buyers think twice before choosing it.
+Item:103826597501255682	A respectable SMG chambered in 10mm. It is very similar to the Peacemaker Heavy SMG, with slightly lower performance, but it is a cheaper, lighter and more compact choice.

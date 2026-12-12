@@ -1,0 +1,327 @@
+UI:127279034052427776	Dá para ganhar reputação com uma facção negociando com os membros dela. Negociar com clientes especiais rende mais reputação. Denunciar um cliente à Segurança pode fazer você perder reputação com a facção dele.
+UI:127290448741711872	Certos itens têm rótulos que podem ser editados. Use isso para rotular itens honestamente, ou para rotulá-los errado e vender mais caro. Cuidado: alguns clientes percebem rótulos falsos melhor que outros. Se você for pego vendendo um item que vale menos do que diz o rótulo, sua reputação pode sofrer.
+UI:127290448741711873	O cliente diz que este item é original e está funcionando. Use este painel para confrontá-lo se achar qualquer sinal de que é falsificado ou quebrado. Um problema basta. Se você estiver errado, sua reputação pode sofrer.
+UI:127290448741711874	O cliente está vendendo este item e diz que é falsificado ou quebrado. Se você acha que ele está errado, use este painel para dizer isso. Ele vai aumentar o preço pedido e te dar reputação.
+UI:127545175467409408	Estimativa Enviada: {0}
+UI:127545175496769536	Valor Real: {0}
+UI:127569025076871168	Item de Avaliação
+UI:127569025110425600	Valor Base: +300\nRachaduras: -150\nReforçado: +60\nSem Bônus de Fabricante (Não pode ter rachaduras): +0 \n----------------------\n<b>Total: 210</b>
+UI:127569025110425601	Valor Base: +300\nDesgaste Pesado: -90\nParafusos Expostos: -30\nCor de Baixo Grau: -150\n------------------\nSubtotal: 30\n------------------\nEste item não pode ficar abaixo de 90\n<b>Valor Final: 90</b>
+UI:127570132838694912	Exemplo de Avaliação
+UI:131679029870510080	Desativado, o texto dos diálogos aparece na hora em vez de ser digitado.
+UI:131679029870510081	Desativado, o diálogo não avança sozinho. Aperte Espaço para ir para a próxima fala.
+UI:131684622186364928	Configurações de Diálogo e Digitação
+UI:131684622186364929	Estas configurações podem ser alteradas a qualquer momento no menu de Opções do Jogo.
+UI:131947430014664704	Atraído Por:
+UI:131947430056607744	{0} na Vitrine
+UI:133010627870113792	Barganha
+UI:133010627912056832	Venda: Dar Desconto
+UI:133010627912056833	Compra: Exigir Desconto
+UI:133010627912056834	Venda: Cobrar a Mais
+UI:133010627912056835	Compra: Pagar a Mais
+UI:133010627912056836	Chantagem (Criminoso)
+UI:133010627912056837	Ameaçar (Aug)
+UI:133010627912056838	Multiplicador de Reputação
+UI:133010627912056839	Dê desconto ao vender para este cliente. Rende reputação extra a cada item vendido e aumenta o orçamento do cliente.
+UI:133010627912056840	Exija desconto ao comprar deste cliente. Custa reputação a cada item comprado se der certo. O sucesso depende da sua reputação com a facção.
+UI:133010627912056841	Cobre a mais ao vender para este cliente, reduzindo o orçamento total dele e custando reputação extra a cada item vendido. O sucesso depende da sua reputação atual.
+UI:133010627912056842	Pague a mais ao comprar deste cliente. Rende reputação extra a cada item comprado.
+UI:133010627912056843	Ameace denunciar este cliente à Segurança se ele não oferecer preços melhores. Sempre falha com clientes que não são criminosos.
+UI:133010627912056844	Acuse este cliente de ser um Aug e ameace atirar nele, exigindo preços melhores. Se tentar com um cliente normal, a acusação sempre falha e você perde reputação.
+UI:133010627912056845	Este multiplicador determina a taxa com que você ganha ou perde reputação com a facção ao negociar com este cliente.
+UI:133010627912056846	Reputação estimada ganha ou perdida com a facção deste cliente a cada 1.000 Créditos negociados.
+UI:135547655149109248	Guia de Avaliação de Mãos Cibernéticas
+UI:135547655178469376	As mãos cibernéticas variam muito na Estação, e os preços também. Este guia ajuda a determinar o valor justo de mercado de qualquer mão cibernética.
+UI:135547655178469377	Valor Base e Valor Mínimo
+UI:135547655178469378	Toda mão cibernética começa em 100 Créditos. Várias condições podem afetar o preço. Seja qual for a condição, o valor mínimo de uma mão cibernética é 50 Créditos.
+UI:135547655178469379	1. Material
+UI:135547655178469380	Liga de Alumínio
+UI:135547655178469381	Compósito de Carbono
+UI:135547655178469382	Banhada a Ouro
+UI:135547655178469383	2. Condição
+UI:135547655178469384	Nenhum
+UI:135547655178469385	Desgastes
+UI:135547655178469386	Danos
+UI:135547655178469387	3. Interface de Controle
+UI:135547655178469388	Interface Neural
+UI:135547655178469389	Não Especificada
+UI:135547655178469390	4. Acessórios
+UI:135547655178469391	Blindada
+UI:135547655178469392	Lâmina
+UI:135547655178469393	Os bônus de acessórios são independentes e cada um pode valer.
+UI:135547655178469394	5. Bônus de Conjunto
+UI:135547655178469395	Certas combinações de mãos cibernéticas podem aumentar o valor delas.
+UI:135547655178469396	Tática:\n- Compósito de Carbono\n- EMG+ ou Interface Neural\n- Sem desgaste ou dano\n- Blindada e com lâmina
+UI:135547655178469397	Deluxe:\n- Banhada a Ouro\n- Interface Neural\n- Sem desgaste ou dano\n- Com ou sem acessórios
+UI:135547655178469398	Exemplos
+UI:135547655178469399	Base: +100\nCompósito de Carbono: +50\nDesgaste: -35\nEMG+: +45\nTotal: 160 Créditos
+UI:135547655178469400	Base: +100\nDano: -85\nControle Não Especificado: -60\nSubtotal: -45 Créditos\nNÃO PODE FICAR ABAIXO DE 50 CRÉDITOS\nTotal: 50 Créditos\n
+UI:135589004225331200	A qualidade da água afeta a qualidade do vinho. Use Água de Alta Qualidade ou Água Básica. A Água Pura não tem os minerais necessários para a fermentação. Águas de grau inferior reduzem muito a qualidade do vinho.
+UI:135589004225331201	A levedura padrão é opcional, mas muito recomendada. Sem ela, leveduras selvagens do ar fermentam o vinho, com resultados irregulares. A levedura padrão também acelera muito a fermentação.
+UI:135589004225331202	A qualidade das frutas é o fator mais importante. Um punhado basta para um vinho de grau inferior. Dois punhados são necessários para um vinho de alto grau. Evite frutas maduras demais, verdes ou mofadas. As melhores frutas para vinho geralmente são menores que o normal.
+UI:135589004225331203	Identificação de BloomBerry
+UI:135589004225331204	Normal
+UI:135589004225331205	Verde
+UI:135589004225331206	Mofada
+UI:135589004225331207	Pequena
+UI:144609586749161472	Guia de Identificação de Aumentados
+UI:144609586782715904	Características Visuais
+UI:144609586782715905	Características Não Visuais
+UI:144609586782715906	Pupilas Estranhas
+UI:144609586782715907	Expressão Bizarra
+UI:144609586782715908	Chip Aug Visível
+UI:144609586782715909	-Imobilidade Antinatural\n-Tremores\n-Roupa Não Combina com a Facção\n-Vocabulário robótico\n-Frases Formais Demais
+UI:144625511170883584	Trocas Permanentes
+UI:144625511191855104	Trocas Promocionais (Renovam na Segunda)
+UI:144625511191855105	Presidente S.
+UI:144625511191855106	Autoridade da Bolsa Clandestina
+UI:144625511191855107	Uma Vez por Noite
+UI:144625511191855108	Qualquer Condição
+UI:144625511191855109	Novo
+UI:144625511191855110	Aleatório
+UI:144625511191855111	Mercadoria Legal Aleatória
+UI:144633287955759104	Reputação no Mercado Negro
+UI:147149026554068992	Obrigado por Jogar a Demo!
+UI:147157085242310656	Considere adicionar o jogo à sua lista de desejos na Steam e responder à pesquisa de feedback. Leva só 5 minutos e nos ajuda a melhorar o jogo!
+UI:147534582517645312	Condição
+UI:147534582559588352	Mercado e Comerciante
+UI:148918918580060160	Atirar
+UI:148918918580060161	Guardar Arma
+UI:148918918580060162	Mirar
+UI:148918918580060163	Sair
+UI:154783458152726528	Tem certeza de que quer apagar este save?
+UI:170512356412801024	2/6 Acertos
+UI:172187061448392704	Ganhar Reputação com os Níveis Inferiores ou usar serviços noturnos liberados pelo Joe Wild aumenta o Favor do Wild, que é gasto primeiro nas melhorias do Wild.
+UI:172202336608632832	Chão
+UI:172529243283832832	Discagem Rápida
+UI:179814690208923648	Abra e feche recipientes, examine, selecione e alterne itens com um clique em vez de dois. A ativação tem sua própria configuração abaixo.
+UI:179814690238283776	Ative itens com um clique em vez de dois.
+UI:179814690238283777	Básico
+UI:180502134193438720	INATIVOS
+UI:180502134231187456	ATIVOS
+UI:180502134231187457	Buscar mods
+UI:180502134231187458	Steam Workshop
+UI:180502134231187459	Cancelar Inscrição dos Selecionados
+UI:180502134231187460	Ordenar Mods
+UI:180502134231187461	Reordenar os mods ativos para que cada um carregue depois dos mods dos quais depende? Sua ordem atual será substituída.
+UI:180502134231187462	Cancelar a inscrição em '{0}'? A Steam remove os arquivos e o mod some depois de reiniciar.
+UI:180502134231187463	Restaurar Padrões
+UI:180502134231187464	Os mods são feitos por outros jogadores, não pela Questing Goose Studio nem pela tinyBuild. Um mod pode conter código que roda com o mesmo acesso ao seu computador que o próprio jogo. O jogo verifica os mods antes de ativá-los, mas não consegue torná-los seguros. Só ative mods de autores em quem você confia. Você usa mods por sua conta e risco. A Questing Goose Studio e a tinyBuild não se responsabilizam por danos, perda de dados ou outros prejuízos causados por um mod, e não podem dar suporte a problemas que ocorram com mods ativos.
+UI:180502134231187465	As mudanças nos mods valem depois que o jogo reiniciar.
+UI:180502134231187466	Dependências
+UI:180502134231187467	Ativar
+UI:180502134231187468	Desativar
+UI:180502134231187469	Autor: {0}
+UI:180502134231187470	Versão do Mod: {0}
+UI:180502134231187471	Versões do Jogo: {0}
+UI:180502134231187472	Dependência faltando: {0}
+UI:180502134231187473	Dependência inativa: {0}
+UI:180502134231187474	Não foi feito para a versão {0} do jogo
+UI:180502134231187475	Abrir Pasta de Mods
+UI:180502134231187476	[{0}] Erro: {1}
+UI:180502134231187477	Também inscrito na Workshop; a cópia local é usada.
+UI:180502134231187478	Cancelar a inscrição na cópia da Workshop de '{0}'? Sua cópia local na pasta Mods continua e segue sendo usada.
+UI:180502134231187479	{0} item(ns) da Workshop ainda baixando. Eles aparecem depois de reiniciar.
+UI:180859801898369024	Restrições:
+UI:180859801936117760	Interesses:
+UI:180859801936117761	Este cliente recusa contrabando. Mantenha-o fora do balcão.
+UI:180859801936117762	Agente da Segurança. Contrabando no balcão será confiscado e você será multado.
+UI:180859801936117763	Sem interesse
+UI:180859801936117764	Total
+UI:180859801936117765	Seus Fundos
+UI:180859801936117766	Total / Atacado
+UI:180859801936117767	Oferecendo {0}% de Desconto no Atacado
+UI:180859801936117768	Info. da Compra
+UI:180859801936117769	Escolha a oferta: {0} / {1}
+UI:180859801936117770	Requisitos Básicos
+UI:180859801936117771	Requisitos Bônus
+UI:180859801936117772	Selecione os serviços noturnos de que sua loja precisa.
+UI:181040779480580096	1.1. Valor do Empréstimo: {0} Créditos
+UI:181040779514134528	1.2. Entrada: {0} Créditos
+UI:181040779514134529	1.3. Taxa de Juros: {0}% ao ano (taxa semanal {1}%)
+UI:181040779514134530	1.4. Pagamento: {0} parcelas semanais de {1}.
+UI:181040779514134531	Abre automaticamente a interface de negociação quando um cliente chega à loja.
+UI:181040779514134532	Sistema de Transporte Rápido da Estação
+UI:181040779514134533	Viajar
+UI:181040779514134534	Indisponível
+UI:181040779514134535	Lixão
+UI:181040779514134536	Escolha opções de eventos, equipamentos e outras seleções com um clique, em vez de clicar uma vez para selecionar e outra para confirmar.
+UI:182082734612332544	Preço de mercado
+UI:182082734658469888	O melhor do tipo, +{0}%
+UI:182822235953479680	Resumo
+UI:182822235991228416	Despesas
+UI:182822235991228417	Estação
+UI:182822235991228418	Noites Fora
+UI:182822235991228419	Fim de Jogo
+UI:182822235991228420	{0} h {1} min jogados
+UI:182822235991228421	Dias Sobrevividos
+UI:182822235991228422	Clientes Atendidos
+UI:182822235991228423	Vendas Totais
+UI:182822235991228424	Melhor Dia
+UI:182822235991228425	Dia {0}: {1} em mercadorias vendidas
+UI:182822235991228426	Melhor Revenda
+UI:182822235991228427	{0}: comprado por {1}, vendido por {2}
+UI:182822235991228428	Maior Venda
+UI:182822235991228429	{0} para {1}: {2}
+UI:182822235991228430	Melhor Achado
+UI:182822235991228431	{0}, valendo {1} (Dia {2})
+UI:182822235991228432	Pior Noite
+UI:182822235991228433	Arrombamento no Dia {0}: {1} em estoque levados
+UI:182822235991228434	Por um Triz
+UI:182822235991228435	Pago no Dia {0} com {1} de sobra
+UI:182822235991228436	Destaques
+UI:182822235991228437	Estoque Comprado
+UI:182822235991228438	Aluguel Pago ao Senhorio
+UI:182822235991228439	Comprado no Dia {0} por {1}
+UI:182822235991228440	Subornos
+UI:182822235991228441	Alvará e Subornos
+UI:182822235991228442	Para Onde Foi o Dinheiro
+UI:182822235991228443	{0} de {1}, nenhum perdido
+UI:182822235991228444	{0} de {1}, {2} perdidos
+UI:182822235991228445	Semanas de Aluguel Pagas
+UI:182822235991228446	Comprado à vista no Dia {0} por {1}
+UI:182822235991228447	Financiamento feito no Dia {0} por um preço de {1}, quitado no Dia {2}
+UI:182822235991228448	Financiamento feito no Dia {0} por um preço de {1}: {2} de {3} parcelas semanais pagas
+UI:182822235991228449	Pago {0}: entrada de {1} e {2} parcelas semanais de {3}
+UI:182822235991228450	Ainda no aluguel. Preço da loja no último dia: {0}
+UI:182822235991228452	{0} de {1}
+UI:182822235991228453	Visitas
+UI:182822235991228454	Comprado Dele
+UI:182822235991228455	Emprestado a Ele
+UI:182822235991228456	Devolvido
+UI:182822235991228457	Reputação
+UI:182822235991228458	Onde Foram Suas Noites
+UI:182822235991228459	{0} noites
+UI:182822235991228460	Tentativas de Catar
+UI:182822235991228461	Valor dos Itens Catados
+UI:182822235991228462	Vezes Ferido
+UI:182822235991228463	{0} leves, {1} graves
+UI:182822235991228464	Melhor achado: {0}, valendo {1} (Dia {2})
+UI:182822235991228465	Máquinas e Módulos Comprados
+UI:182822235991228466	Inspeções Aprovadas
+UI:182822235991228467	Mercadorias Apreendidas pelos Inspetores
+UI:182822235991228468	Subornos Pagos aos Inspetores
+UI:182822235991228469	Criminosos Procurados Pegos
+UI:182822235991228470	Denúncias Falsas
+UI:182822235991228471	Augs Abatidos
+UI:184204471172726784	AVISO
+UI:184204471172726785	Não mostrar de novo
+UI:184204471172726786	Entendi
+UI:184275725351436288	Ler e gravar arquivos em qualquer lugar deste computador
+UI:184275725380796416	Acessar a internet
+UI:184275725380796417	Iniciar outros programas ou abrir links
+UI:184275725380796418	Carregar ou gerar código em tempo de execução
+UI:184275725380796419	Chamar bibliotecas nativas do sistema
+UI:184275725380796420	Acessar internos do sistema e da engine via reflexão
+UI:184275725380796421	{0} pede estas permissões:\n{1}\n\nUm mod com essas permissões pode fazer qualquer coisa neste computador que você pode. Só ative mods de autores em quem você confia. Ativar?
+UI:184275725380796422	{0} foi bloqueado pelos desenvolvedores: {1}
+UI:184275725380796423	{0} lista {1} no manifesto, mas o arquivo está faltando.
+UI:184275725380796424	Não foi possível verificar {0}: {1}
+UI:184275725380796425	{0} inclui assemblies com o mesmo nome dos do jogo e não pode ser ativado: {1}
+UI:184275725384990720	{0} foi recusado pelo verificador de mods:\n{1}
+UI:184275725384990721	{0} usa permissões que o manifesto não declara:\n{1}\n\nO autor do mod precisa atualizar o manifesto. Detalhes no console (mod-scan).
+UI:184275725384990722	{0} tem DLLs na pasta que o manifesto não lista, então não pode ser ativado: {1}
+UI:184275725384990723	O carregamento de mods foi pausado pelos desenvolvedores. {0}
+UI:184275725384990724	Revisar e ativar
+UI:184275725384990725	Permissões: {0}
+UI:184275725384990726	nenhuma
+UI:184275725384990727	Bloqueado
+UI:184275725384990728	Modo desenvolvedor: ligado
+UI:184275725384990729	Modo desenvolvedor: desligado
+UI:184275725384990730	Bloqueado pelos desenvolvedores: {0}
+UI:184275725384990731	Não carregado: o carregamento de mods foi pausado pelos desenvolvedores.
+UI:184275725384990732	Não carregado: ainda não aprovado neste computador. Use Revisar e ativar para carregá-lo.
+UI:184275725384990733	Não carregado: mudou desde que você aprovou ({0}). Use Revisar e ativar para aprovar de novo.
+UI:184275725384990734	{0} atualizado sem novas permissões. Aprovado {1}.
+UI:184275725384990735	Modo desenvolvedor: toda alteração desta pasta é confiável.
+UI:184275725384990736	Verificado pelos desenvolvedores.
+UI:184275725384990737	Aprovado neste computador {0}.
+UI:184275725384990738	A lista de segurança de mods não pôde ser atualizada recentemente; mods bloqueados há pouco podem ainda não ser conhecidos.
+UI:184275725384990739	{0} está na pasta do mod, mas não consta no manifesto e não foi carregado
+UI:184275725384990740	não foi possível verificar os arquivos dele
+UI:184275725384990741	ele agora vem de um lugar diferente da cópia aprovada
+UI:184275725384990742	é um item diferente da Workshop
+UI:184275725384990743	a pasta dele contém DLLs que o manifesto não lista: {0}
+UI:184275725384990744	a nova versão foi recusada pelo verificador de mods
+UI:184275725384990745	a nova versão usa permissões que não declara: {0}
+UI:184275725384990746	a nova versão pede novas permissões: {0}
+UI:184275725384990747	Itens de Avaliação
+UI:184275725384990748	Escolha quais itens os clientes de avaliação podem trazer.
+UI:184275725384990749	Permitido
+UI:184275725384990750	Este item só pode ser bloqueado depois da próxima promoção.
+UI:184275725384990751	Este item não pode ser bloqueado no seu cargo.
+UI:184282387198033920	Itens adicionados por um mod mostram o nome do mod no fim da dica.
+UI:184282387198033921	Clientes adicionados por um mod ganham uma linha com o nome do mod no gravador de conversas, antes da primeira fala.
+UI:184282387198033922	De {0}:
+UI:185623050438467584	Quantos dos últimos dias cada partida guarda no disco, incluindo o mais recente. Os dias anteriores podem ser carregados na tela Carregar Jogo; o mais antigo é apagado quando um novo dia é salvo.
+UI:185623050438467585	Procurar na pasta de saves arquivos adicionados manualmente
+UI:185637425564663808	Suas peças na arma
+UI:186842463947505664	Presente de agradecimento do Serpico: escolha um.
+UI:187082072463818752	Presente de agradecimento da Eleanor: escolha um.
+UI:187385628563652608	Avançado
+UI:187385628601401344	Coordenador de Depósito
+UI:187385628601401345	Criar nova predefinição
+UI:187385628601401346	Adiciona uma linha de predefinição vazia.
+UI:187385628601401347	Predefinição {0}
+UI:187385628601401348	Nenhuma predefinição ainda. Clique em Criar nova predefinição para começar.
+UI:187385628601401349	Nome da predefinição
+UI:187385628601401350	Adicionar
+UI:187385628601401351	Parar
+UI:187385628601401352	Clique num recipiente da loja para adicioná-lo a esta predefinição. Esc ou clique direito para parar de adicionar.
+UI:187385628601401353	Aperte uma tecla...
+UI:187385628601401354	Clique e depois aperte uma tecla para defini-la como atalho desta predefinição. Algumas teclas não podem ser usadas.
+UI:187385628601401355	Apaga esta predefinição.
+UI:187385628601401356	{0}: clique para removê-lo desta predefinição.
+UI:187385628601401357	(faltando)
+UI:187385628601401358	Este item não está mais na loja.
+UI:187385628601401359	Adicionando a {0}: clique num recipiente da loja. Esc ou clique direito para parar.
+UI:187385628601401360	Aperte a tecla para {0}. Esc ou clique direito cancela.
+UI:187385628601401361	{0} já é usada pelo jogo. Aperte outra tecla. Esc ou clique direito cancela.
+UI:187385628601401362	Adicionando a {0}: clique num recipiente. Esc ou clique direito para parar.
+UI:187385628601401363	Não dá para adicionar {0} a {1}.
+UI:187385628601401364	{0} já está em {1}.
+UI:187385628601401365	Clique para adicionar {0} a {1}.
+UI:187385628601401366	[ativa]
+UI:187385628601401367	Remover
+UI:187385628601401368	Adicionar
+UI:187385628601401369	Incompatível com {0}.
+UI:187856895863472128	O jornal da manhã vai para a lixeira em vez do balcão. Você ainda pode tirá-lo de lá para ler.
+UI:187856895897026560	Doar ({0})
+UI:188164055981240320	Limita o jogo à taxa de atualização do seu monitor (pelo menos 60 quadros por segundo). Gasta menos energia e deixa sua placa de vídeo mais fria e silenciosa. Desligado, o jogo desenha quantos quadros conseguir.
+UI:188509160777498624	Desenha um quadro por atualização do monitor, para a imagem nunca travar nem rasgar. Gasta menos energia e deixa sua placa de vídeo mais fria e silenciosa. Desligado, o jogo desenha quantos quadros conseguir.
+UI:188903740813688832	Abrir links no navegador
+UI:188903740813688833	Usar recursos da Steam com sua conta (conquistas, amigos, overlay)
+UI:188903740813688834	o verificador de mods atualizado do jogo o recusa
+UI:188903740813688835	o verificador de mods atualizado do jogo achou permissões que ele não declara: {0}
+UI:188903740813688836	o verificador de mods atualizado do jogo achou permissões que você não aprovou: {0}
+UI:188903740813688837	ele tentou usar sua conta Steam de um jeito que mods nunca podem ({0})
+UI:188903740813688838	ele tentou iniciar outro programa, o que mods nunca podem fazer
+UI:188903740813688839	Parado e desativado pelo jogo: {0}. Apague ou cancele a inscrição neste mod e troque sua senha da Steam se ele rodou neste computador.
+UI:188903740813688840	{0} foi parado pelo jogo neste computador porque {1}. Esta versão não pode ser ativada de novo.
+UI:189286048303202304	Presente de agradecimento da Lou: escolha um.
+UI:189289306782482432	Personagens inspirados na cultura pop, como o Case Enjoyer e o Foodie Tourist, não visitam mais a loja.
+UI:189289306782482433	Itens que você compra ou recebe em troca vão direto para o seu inventário. Desligado, ficam no balcão. Itens que não cabem sempre ficam no balcão.
+UI:189289306782482434	Não instalado pela Steam Workshop: a data de envio e as avaliações não podem ser verificadas.
+UI:189289306782482435	Consultando a Workshop pela data de envio e avaliações...
+UI:189289306782482436	A Workshop não respondeu: a data de envio e as avaliações são desconhecidas.
+UI:189289306782482437	Enviado à Workshop pela primeira vez em {0} ({1})
+UI:189289306782482438	há menos de uma hora
+UI:189289306782482439	há 1 hora
+UI:189289306782482440	há {0} horas
+UI:189289306782482441	há 1 dia
+UI:189289306782482442	há {0} dias
+UI:189289306782482443	há {0} semanas
+UI:189289306782482444	há {0} meses
+UI:189289306782482445	há 1 ano
+UI:189289306782482446	há {0} anos
+UI:189289306782482447	Número de usuários que avaliaram: {0}
+UI:189289306782482448	Este mod não pode ser ativado.
+UI:189289306782482449	Copie o log e envie ao autor do mod, ou anexe a um relatório de bug.
+UI:189289306782482450	Copiar log
+UI:189289306782482451	Copiado
+UI:189289306782482452	POTENCIALMENTE PERIGOSO: {0}
+UI:189289306782482453	Tamanho dos balões de fala, etiquetas de nome e opções de resposta na loja e no telefone. 100% é o tamanho normal.
+UI:189702702328123392	{0} pede estas permissões:
+UI:189702702328123393	Um mod com essas permissões pode fazer qualquer coisa neste computador que você pode. Só ative mods de autores em quem você confia.
+UI:189702702328123394	Só ative mods de autores em quem você confia.
+UI:190128458793009152	Quando o jogo volta do Alt-Tab como uma janela pequena em vez de tela cheia, ele retorna ao modo de tela cheia que você escolheu. Desligue isto se a tela ficar preta depois do Alt-Tab, por exemplo no Linux.

@@ -1,0 +1,519 @@
+Mechanic:193096479195136	Fonte de Energia
+Mechanic:193096500166656	Módulos
+Mechanic:193096500166657	Nota
+Mechanic:193096500166658	Taxa de Prevenção de Roubo: {0}%
+Mechanic:193096504360960	Transmitir para a mesma facção mais de uma vez não tem efeito adicional.
+Mechanic:193096504360961	Transmitindo para: <b>Segurança da Estação</b>
+Mechanic:193096504360962	Transmitindo para: <b>Mercado Negro</b>
+Mechanic:193096504360963	Transmitindo para: <b>Níveis Superiores</b>
+Mechanic:193096504360964	Transmitindo para: <b>QG da Revolução</b>
+Mechanic:193096504360965	Módulo Químico
+Mechanic:193096504360966	Entrada
+Mechanic:193096504360967	Recipiente
+Mechanic:193096504360968	Controle
+Mechanic:193096504360969	Iniciar
+Mechanic:193096504360970	Conteúdo Perdido: {0}%
+Mechanic:193096504360971	Módulo Químico
+Mechanic:193096504360972	Recipiente
+Mechanic:193096504360973	Saída
+Mechanic:193096504360974	Painel de Controle
+Mechanic:193096504360975	Configurar
+Mechanic:193096504360976	Saída
+Mechanic:193096504360977	Sem Alvo
+Mechanic:193096504360978	Contaminante Introduzido: {0}%
+Mechanic:193096504360979	Fonte de Energia
+Mechanic:193096504360980	Módulos
+Mechanic:193096504360981	Slot de Chip
+Mechanic:193096504360982	Entrada
+Mechanic:193096504360983	Saída
+Mechanic:193096504360984	Dessequenciando... (Progresso: {0}/{1})
+Mechanic:193096504360985	Status: Dessequenciando...
+Mechanic:193096504360986	(Progresso: {0}/{1})
+Mechanic:193096504360987	Status: Pronto
+Mechanic:193096504360988	Bateria
+Mechanic:193096504360989	Módulo
+Mechanic:193096504360990	Recipiente
+Mechanic:193096504360991	Destilado
+Mechanic:193096504360992	Nota
+Mechanic:193096504360993	Fonte de Energia
+Mechanic:193096504360994	Módulos
+Mechanic:193096504360995	Entrada
+Mechanic:193096504360996	Saída
+Mechanic:193096504360997	Nota
+Mechanic:193096504360998	Módulo Químico
+Mechanic:193096504360999	Placa de Aquecimento
+Mechanic:193096504361000	Temperatura
+Mechanic:193096504361001	Controle
+Mechanic:193096504361002	Temp. Alvo
+Mechanic:193096504361003	Desl.
+Mechanic:193096504361004	Baixa
+Mechanic:193096504361005	Alta
+Mechanic:193096504361006	-
+Mechanic:193096504361007	+
+Mechanic:193096504361009	N/D
+Mechanic:193096504361010	Nenhum
+Mechanic:193096504361011	Temp. Máx.: {0}°C, 
+Mechanic:193096504361012	Aquecimento: Lento
+Mechanic:193096504361013	Aquecimento: Rápido
+Mechanic:193096504361014	Aquecimento: Muito Rápido
+Mechanic:193096504361015	Fonte de Energia
+Mechanic:193096504361016	Saída
+Mechanic:193096504361017	Status
+Mechanic:193096504361018	Iniciar Impressão
+Mechanic:193096504361019	Depósito
+Mechanic:193096504361020	Fita Cassete
+Mechanic:193096504361021	Controles
+Mechanic:193096504361022	Volume
+Mechanic:193096504361023	<
+Mechanic:193096504361024	P
+Mechanic:193096504361025	S
+Mechanic:193096504361026	>
+Mechanic:193096504361027	-
+Mechanic:193096504361028	+
+Mechanic:193096504361029	50%
+Mechanic:193096504361030	{0}%
+Mechanic:193096504361031	Células de Energia
+Mechanic:193096504361032	Fonte de Energia
+Mechanic:193096504361033	Status: {0}
+Mechanic:193096504361034	Pronto
+Mechanic:193096504361035	Carregando
+Mechanic:193096504361036	({0}/{1})
+Mechanic:193096504361037	Fonte de Energia
+Mechanic:193096504361038	Módulos
+Mechanic:193096504361039	Nota
+Mechanic:193096504361040	Atratividade (Ativo): {0}%
+Mechanic:193096504361041	Atratividade (Inativo): {0}%
+Mechanic:193096504361042	Energia
+Mechanic:193096504361043	Módulo
+Mechanic:193096504361044	Entrada
+Mechanic:193096504361045	Chip
+Mechanic:193096504361046	Saída
+Mechanic:193096504361047	Nota
+Mechanic:193096504361048	Bateria
+Mechanic:193096504361049	Módulo
+Mechanic:193096504361050	Água
+Mechanic:193096504361051	Entrada de Sementes
+Mechanic:193096504361052	Saída de Colheita
+Mechanic:193096504361053	Nota
+Mechanic:193096504361054	Água e energia insuficientes
+Mechanic:193096504361055	Energia insuficiente
+Mechanic:193096504361056	Água insuficiente
+Mechanic:193096504361057	Iniciando...
+Mechanic:193096504361058	Aguardando Semente
+Mechanic:193096504361059	Crescendo...
+Mechanic:193096504361060	Status: {0}
+Mechanic:193096504361062	Status: Pronto.
+Mechanic:193096504361063	Cultivando {0}
+Mechanic:193096504361064	Fonte de Energia
+Mechanic:193096504361065	Módulos
+Mechanic:193096504361066	Reservatório de Água
+Mechanic:193096504361067	Nota
+Mechanic:193096504361068	Volume de Saída: {0}ml {1}/Dia
+Mechanic:193096504361069	Fonte de Energia
+Mechanic:193096504361070	Módulos
+Mechanic:193096504361071	Reservatório de Água
+Mechanic:193096504361072	Nota
+Mechanic:193096504361073	Contaminante Removido (Última Noite): {0}ml
+Mechanic:193096504361074	Fonte de Energia
+Mechanic:193096504361075	Inventário
+Mechanic:193096504361076	Controle
+Mechanic:193096504361077	Núcleo
+Mechanic:193096504361078	{0} Créditos
+Mechanic:193096504361079	Transferir Tudo
+Mechanic:193096504361080	A máquina de venda vende com margem a preço fixo, independente dos eventos ativos.
+Mechanic:193096504361081	Certos tipos de item fazem mais sucesso na máquina de venda.
+Mechanic:193096504361082	Pode ser melhorada com Peças Eletrônicas para aumentar a atratividade
+Mechanic:193096504361083	Pode ser melhorada com Lingote de Metal para aumentar a capacidade
+Mechanic:193096504361084	Atratividade Atual: {0}
+Mechanic:193096504361085	Fonte de Energia
+Mechanic:193096504361086	Tanque de Água Básica
+Mechanic:193096504361087	Tanque de Água de Alta Qualidade
+Mechanic:193096504361088	Tanque de Água Pura
+Mechanic:193096504361089	Controle
+Mechanic:193096504361090	Núcleo
+Mechanic:193096504361091	Pode ser melhorada com Peças Eletrônicas para aumentar a atratividade
+Mechanic:252552609054720	Comida
+Mechanic:252552609054721	Médico
+Mechanic:252552609054722	Material
+Mechanic:252552609054723	Utilidade Doméstica
+Mechanic:252552609054724	Substância
+Mechanic:252552609054725	Arma
+Mechanic:252552609054726	Não Revendável
+Mechanic:252552609054727	Caixa de Suprimentos
+Mechanic:252552609054728	Ferramenta
+Mechanic:252552609054729	Ferramenta Médica
+Mechanic:252552609054730	Todos os Tipos
+Mechanic:252552609054731	Todos Exceto Contrabando
+Mechanic:252552609054732	Contrabando
+Mechanic:252552609054733	Restrito I
+Mechanic:252552609054734	Restrito II
+Mechanic:252552609054735	Restrito III
+Mechanic:252552609054736	Improvisado
+Mechanic:252552609054737	Baixa Tecnologia
+Mechanic:252552609054738	Intermediário
+Mechanic:252552609054739	Topo de Linha
+Mechanic:252552609054740	Raro
+Mechanic:252552609054741	Item de Luxo
+Mechanic:252552609054742	Arte
+Mechanic:252552609054743	Água
+Mechanic:252552609054744	Ração de Água
+Mechanic:252552609054745	Suprimento Médico
+Mechanic:252552609054746	Suprimento Agrícola
+Mechanic:252552609054747	Suprimento Químico
+Mechanic:252552609054748	Comida Fresca
+Mechanic:252552609054749	Comida Processada
+Mechanic:252552609054750	Guloseima
+Mechanic:252552609054751	Bebida
+Mechanic:252552609054752	Documento
+Mechanic:252552609054753	Cartão de Acesso
+Mechanic:252552609054754	Semente
+Mechanic:252552609054755	Material Básico
+Mechanic:252552609054756	Material Refinado
+Mechanic:252552609054757	Célula de Energia
+Mechanic:252552609054758	Narcótico
+Mechanic:252552609054759	Veneno
+Mechanic:252552609054760	Armazenamento
+Mechanic:252552609054761	Suprimento de Purificação de Água
+Mechanic:252552609054762	Suprimento de Oxigênio
+Mechanic:252552609054763	Álcool
+Mechanic:252552609054764	Arma Branca
+Mechanic:252552609054765	Arma de Fogo
+Mechanic:252552609054766	Modificável
+Mechanic:252552609054767	Munição
+Mechanic:252552609054768	Artefato Bélico
+Mechanic:252552609054769	Mod de Arma
+Mechanic:252552609054770	Módulos
+Mechanic:252552609054771	Nó
+Mechanic:252552609054772	Módulo Hidropônico
+Mechanic:252552609054773	Módulo de Alarme
+Mechanic:252552609054774	Módulo de Impressora
+Mechanic:252552609054775	Módulo Evaporador
+Mechanic:252552609054776	Máquina
+Mechanic:252552609054777	Órgão
+Mechanic:252552609054778	Armadura
+Mechanic:252552609054779	Filtro
+Mechanic:252552609054780	Loteria
+Mechanic:273500078915584	[Roubado({0}% de Calor)]
+Mechanic:273500078915585	Contrabando de Nível Baixo
+Mechanic:273500078915586	Contrabando de Nível Médio
+Mechanic:273500078915587	Contrabando de Nível Alto
+Mechanic:273500078915588	Contrabando de Nível Crítico
+Mechanic:273500078915589	(Desativado)
+Mechanic:273500078915590	[Bloqueado - Máquina em Uso] 
+Mechanic:273500078915591	[Bloqueado]
+Mechanic:273500078915592	[OCULTO] 
+Mechanic:273500078915593	[IMPORTANTE] 
+Mechanic:273500078915594	[PENHORA] 
+Mechanic:273500078915595	Valor de Troca Unitário: {0}
+Mechanic:273500078915596	Valor de Troca Total: {0}
+Mechanic:273500078915597	Valor Est.: {0}, Valor Base: {1}
+Mechanic:273500078915598	Preço de Compra: {0}
+Mechanic:273500078915599	 Clique Duas Vezes Para Resgatar
+Mechanic:273500078915600	Serviço de Energia
+Mechanic:273500078915601	Serviço de Limpeza
+Mechanic:273500078915602	Serviço de Seguro
+Mechanic:273500078915603	Proteção do Cartel
+Mechanic:273500078915604	Aviso Prévio de Inspeção
+Mechanic:273500078915605	Indicação de Comprador
+Mechanic:273500078915606	Indicação de Vendedor
+Mechanic:273500078915607	Indicação de Comprador de Contrabando
+Mechanic:273500078915608	Faz-Tudo do Wild
+Mechanic:273500078915609	Aluguel
+Mechanic:273500078915610	Pagamento
+Mechanic:273500078915611	{0} Vence Hoje
+Mechanic:273500078915612	{0} Vence Amanhã
+Mechanic:273500078915613	{0} em {1} Dias
+Mechanic:273500078915614	Dia {0} {1}
+Mechanic:273500078915615	Domingo
+Mechanic:273500078915616	Segunda
+Mechanic:273500078915617	Terça
+Mechanic:273500078915618	Quarta
+Mechanic:273500078915619	Quinta
+Mechanic:273500078915620	Sexta
+Mechanic:273500078915621	Sábado
+Mechanic:273500078915622	Neutra
+Mechanic:273500078915623	Conhecida
+Mechanic:273500078915624	Estabelecida
+Mechanic:273500078915625	Reconhecida
+Mechanic:273500083109888	Confiável
+Mechanic:273500083109889	Recomendada
+Mechanic:273500083109890	De Confiança
+Mechanic:273500083109891	Bem Avaliada
+Mechanic:273500083109892	Renomada
+Mechanic:273500083109893	Estimada
+Mechanic:273500083109894	Prestigiada
+Mechanic:273500083109895	Inconsistente
+Mechanic:273500083109896	Malvista
+Mechanic:273500083109897	Duvidosa
+Mechanic:273500083109898	Suspeita
+Mechanic:273500083109899	Dúbia
+Mechanic:273500083109900	Questionável
+Mechanic:273500083109901	Notória
+Mechanic:273500083109902	Mal-Afamada
+Mechanic:273500083109903	Evitada
+Mechanic:273500083109904	Boicotada
+Mechanic:273500083109905	Na Lista Negra
+Mechanic:273500083109906	Atratividade da Loja
+Mechanic:273500083109907	Créditos
+Mechanic:273500083109908	Dia {0}
+Mechanic:292818283970560	hoje
+Mechanic:292818292359168	amanhã
+Mechanic:292818292359169	em {0} Dias
+Mechanic:292818292359170	O Agiota virá cobrar {0} Créditos de pagamento {1}
+Mechanic:292818292359171	O Senhorio virá cobrar {0} Créditos de aluguel {1}
+Mechanic:292818292359172	O Senhorio virá cobrar {0} + {1} (Aluguel Atrasado da Semana Passada) Créditos de aluguel {2}
+Mechanic:292818292359173	O valor atual do imóvel é {0} Créditos.
+Mechanic:292818292359174	Poder de Fogo
+Mechanic:292818292359175	Estilo
+Mechanic:292818292359176	Confiabilidade
+Mechanic:292818292359177	Controle de Recuo
+Mechanic:292818292359178	Ergonomia
+Mechanic:292818292359179	Precisão
+Mechanic:292818292359180	Tamanho
+Mechanic:292818292359181	Silenciada
+Mechanic:292818292359182	Faixa Ideal de Nutrientes: {0}%-{1}% de Minerais
+Mechanic:292818292359183	Uso de Minerais: {0}ml/Estágio
+Mechanic:292818292359184	Sensibilidade a Contaminantes: {0}
+Mechanic:292818292359185	Uso de Água: {0}ml/Dia
+Mechanic:292818292359186	Índice de Crescimento: {0}%
+Mechanic:292818292359187	Média
+Mechanic:292818292359188	Muito Sensível
+Mechanic:292818292359189	Sensível
+Mechanic:292818292359190	Pouco Sensível
+Mechanic:292818292359191	Muito Resistente
+Mechanic:292818292359192	Resistente
+Mechanic:292818292359193	Pouco Resistente
+Mechanic:292818292359194	Imune
+Mechanic:292818292359195	Desconhecida
+Mechanic:292818292359196	[Pronto]
+Mechanic:292818292359197	[Em {0} Dia]
+Mechanic:292818292359198	[Em {0} Dias]
+Mechanic:292818292359199	Desconhecido
+Mechanic:292818292359200	Volume Necessário: {0} ml
+Mechanic:292818292359201	Não Aceita Ingrediente Úmido
+Mechanic:292818292359202	{0} Créditos
+Mechanic:292818292359203	{0} (Em Recarga {1})
+Mechanic:292818292359204	De {0}
+Mechanic:292818292359206	{0} Dia Restante
+Mechanic:292818292359207	{0} Dias Restantes
+Mechanic:292818292359208	- {0} Créditos
+Mechanic:292818292359209	\n- {0} de Reputação com {1}
+Mechanic:292818292359210	{0} em Estoque
+Mechanic:292818292359211	Todos os Bilhetes de Loteria Premiados Resgatados por {0} Créditos!
+Mechanic:337141968977920	Pode ser examinado com uma Lupa
+Mechanic:337141981560832	Clique Duas Vezes Para Abrir
+Mechanic:337141981560833	Efeito do Módulo:
+Mechanic:337141981560834	Desempenho
+Mechanic:337141981560835	Eficiência
+Mechanic:337141981560836	Qualidade
+Mechanic:337141981560837	 [Emperrado. Requer um Extrator de Módulo.]
+Mechanic:337141981560838	Básico
+Mechanic:337141981560839	Premium
+Mechanic:337141981560840	Este Módulo tem atributos base {0}% maiores, mas custa bem mais caro.
+Mechanic:337141981560841	Inferior
+Mechanic:337141981560842	Este Módulo tem atributos base {0}% menores, mas custa bem mais barato.
+Mechanic:337141981560843	Receptor
+Mechanic:337141981560844	Este Módulo recebe um bônus temporário de {0}% nos atributos para cada [Nó] adjacente.
+Mechanic:337141981560845	Montagem Superior
+Mechanic:337141981560846	Este Módulo recebe um bônus temporário de {0}% nos atributos se pelo menos um lado dele tocar a borda SUPERIOR da baia de módulos.
+Mechanic:337141981560847	Montagem Lateral
+Mechanic:337141981560848	Este Módulo recebe um bônus temporário de {0}% nos atributos se pelo menos um lado dele tocar a borda ESQUERDA da baia de módulos.
+Mechanic:337141981560849	Sobrecarregado
+Mechanic:337141981560850	Este Módulo tem atributos base {0}% maiores, mas tem {1}% de chance de se estragar de vez a cada uso.
+Mechanic:337141981560851	Desgastável
+Mechanic:337141981560852	Este Módulo começa com o dobro dos atributos base, mas perde {0} pontos percentuais positivos a cada uso.
+Mechanic:337141981560853	Algoritmo de Aprendizado
+Mechanic:337141981560854	Este Módulo começa sem atributos positivos, mas ganha {0} de base positiva em um atributo a cada uso (até um máximo).
+Mechanic:337141981560855	Realimentação Negativa
+Mechanic:337141981560856	Este Módulo tem atributos base positivos {0}% maiores, mas recebe {1}% dos atributos base negativos dos módulos adjacentes.
+Mechanic:337141981560857	Nó de Suporte
+Mechanic:337141981560858	Este Módulo recebe {0}% dos atributos base de cada [Módulo] adjacente como bônus temporários.
+Mechanic:337141981560859	Proporção
+Mechanic:337141981560860	Efeito dos Módulos:
+Mechanic:337141981560861	Energia Necessária: 
+Mechanic:337141981560862	{0}/Dia
+Mechanic:337141981560863	 (Base {0}/Dia)
+Mechanic:337141981560864	Velocidade de Progresso: 
+Mechanic:337141981560865	Acumulador Interno:
+Mechanic:337141981560866	Carga Pausada
+Mechanic:337141981560867	Pronto
+Mechanic:337141981560868	Energia Insuficiente Para Carregar
+Mechanic:337141981560869	Carregando...
+Mechanic:337141981560870	Progresso:
+Mechanic:337141981560871	Modo Econômico
+Mechanic:591808787431424	Seus ferimentos se estabilizaram e estão sarando aos poucos.
+Mechanic:591808800014336	Seus ferimentos sararam por completo.
+Mechanic:591808800014337	Seus ferimentos estão sarando e você recuperou sua mobilidade.
+Mechanic:591808800014338	Seus ferimentos leves estão sarando.
+Mechanic:591808800014339	Seu ferimento sem tratamento piorou e você perdeu sua mobilidade.
+Mechanic:591808800014340	Seus ferimentos graves sem tratamento pioraram.
+Mechanic:591808800014341	Seus ferimentos leves sem tratamento pioraram.
+Mechanic:591808804208640	Você sofreu um ferimento leve enquanto catava sucata!
+Mechanic:591808804208641	Você sofreu um ferimento grave enquanto catava sucata!
+Mechanic:591808804208642	Você superou seu vício em nicotina!
+Mechanic:591808804208643	Você superou seu vício em álcool!
+Mechanic:591808804208644	Você superou seu vício em narcóticos!
+Mechanic:591808804208645	Você está em abstinência de nicotina, o que prejudica sua negociação!
+Mechanic:591808804208646	Você está em abstinência de álcool, o que prejudica sua negociação!
+Mechanic:591808804208647	Você está em abstinência de narcóticos, o que prejudica sua negociação!
+Mechanic:591808804208648	Os efeitos da abstinência passaram. Por enquanto.
+Mechanic:591808804208649	Parece que seu corpo inteiro está se voltando contra você. Seu estado está piorando muito rápido.
+Mechanic:591808804208650	Você mal consegue respirar. Seus músculos têm espasmos. Seu estado está piorando rápido.
+Mechanic:591808804208651	Você se sente febril e fraco. Seu estado está piorando.
+Mechanic:591808804208652	Você está começando a se sentir meio estranho. Vai precisar de uma injeção de Immunivax logo.
+Mechanic:591808804208653	Seu Colapso Sentinela está quase no estágio final, não perca nenhuma injeção.
+Mechanic:591808804208654	Seu Colapso Sentinela está em estágio avançado, você não pode pular injeções!
+Mechanic:591808804208655	 Você se sente bem melhor agora
+Mechanic:591808804208656	 Você se sente melhor agora
+Mechanic:591808804208657	 Você se sente um pouco melhor agora
+Mechanic:591808804208658	 Você não se sente muito diferente
+Mechanic:591808804208659	A injeção entrou bem suave.
+Mechanic:591808804208660	A injeção entrou quase sem problemas.
+Mechanic:591808804208661	A injeção pareceu meio estranha.
+Mechanic:591808804208662	Seu {0} foi curado!
+Mechanic:591808804208663	 e 
+Mechanic:591808804208664	, 
+Mechanic:591808804208665	Nenhum crime registrado
+Mechanic:591808804208666	Não Aplicável
+Mechanic:591808804208667	Nenhum
+Mechanic:591808804208668	Tráfico (Armas)
+Mechanic:591808804208669	Tráfico (Narcóticos)
+Mechanic:591808804208670	Tráfico (Cartões de Acesso Restrito)
+Mechanic:591808804208671	Tráfico (Contrabando em Geral)
+Mechanic:591808804208672	Suborno de Agentes da Segurança
+Mechanic:591808804208673	Falsidade Ideológica
+Mechanic:591808804208674	Risco ao Consumidor
+Mechanic:591808804208675	Posse (Mercadoria Roubada)
+Mechanic:591808804208676	Operar Sem Licença
+Mechanic:591808804208677	Outros
+Mechanic:591808804208678	Multa
+Mechanic:591808804208679	Prisão
+Mechanic:591808804208680	Execução
+Mechanic:591808804208681	Apenas Inspetor Confiável
+Mechanic:591808804208682	Inspeção Adicional
+Mechanic:591808804208683	Operação Armadilha
+Mechanic:591808804208684	Investigação
+Mechanic:591808804208685	Planejando Execução da Sentença
+Mechanic:591808804208686	Executar Sentença
+Mechanic:591808804208687	Cadete Jeff
+Mechanic:591808804208688	Oficial Valentine
+Mechanic:591808804208689	Detetive Huang
+Mechanic:591808804208690	Inspetor Page
+Mechanic:591808804208691	Inspetor-Chefe Carlson
+Mechanic:591808804208692	\nTotal Estimado ({0}<sprite name="c" tint=1 >)
+Mechanic:591808804208693	A investigação da Segurança sobre o seu negócio está avançando mais rápido por causa do aumento da sua atividade criminosa.
+Mechanic:591808804208694	A investigação da Segurança sobre o seu negócio está avançando muito mais rápido por causa do grande aumento da sua atividade criminosa.
+Mechanic:591808804208695	(<b>Não É Seu</b>) 
+Mechanic:591808804208696	Você achou algo enquanto catava sucata!
+Mechanic:591808804208697	Pode ser melhorado com Peças Eletrônicas.
+Mechanic:591808804208698	Chance de Saque Duplo: {0}%
+Mechanic:916830324310016	Novas ofertas promocionais disponíveis na Bolsa Clandestina
+Mechanic:916830336892928	O Wild indicou um cliente comprador para a Loja amanhã.
+Mechanic:916830336892929	O Wild indicou um cliente vendedor para a Loja amanhã.
+Mechanic:916830336892930	O Wild indicou um comprador de contrabando endinheirado para a Loja amanhã.
+Mechanic:916830336892931	Seu informante na Segurança avisou que sua Loja será inspecionada em 2 dias
+Mechanic:916830336892932	Seu informante na Segurança avisou que há uma inspeção marcada para amanhã.
+Mechanic:916830336892933	Seu informante na Segurança avisou que uma inspeção é iminente
+Mechanic:916830336892934	Um dos seus contatos informou que um criminoso procurado, {0}, visitou a Loja ontem.
+Mechanic:916830336892935	Você está bem de grana e deveria pensar em investir em melhorias ou em ampliar seus contatos.
+Mechanic:916830336892936	Por causa do alto volume de contrabando, a Segurança pode estar armando operações contra você.
+Mechanic:916830336892937	Uma investigação ativa da Segurança contra você está quase concluída.
+Mechanic:916830336892938	Você abriu a loja tarde por causa do que rolou ontem à noite e perdeu um cliente.
+Mechanic:916830336892939	O Faz-Tudo do Wild saiu esta noite para calar testemunhas e sumir com provas. Seu nível de suspeita criminal diminuiu.
+Mechanic:916830336892940	A fachada da loja não foi limpa ontem à noite, {0}
+Mechanic:916830336892941	A fachada da loja foi limpa e o lixo foi recolhido.
+Mechanic:916830336892942	O Serviço de Limpeza arrumou a bagunça deixada pelo vandalismo recente. Os clientes devem se sentir seguros para visitar a Loja de novo.
+Mechanic:916830336892943	mas não tinha nada para limpar mesmo.
+Mechanic:916830336892944	há sacos de lixo na frente da loja, alguns clientes podem desistir de entrar.
+Mechanic:916830336892945	tem tanto lixo e entulho na frente da loja que está afastando possíveis clientes!
+Mechanic:916830341087232	está um caos total! Tem tanto lixo e entulho que é difícil até chegar perto da loja, mesmo para quem quer.
+Mechanic:916830341087233	A energia foi cortada por falta de pagamento da conta de luz. Sua fraca luz de emergência acende.
+Mechanic:916830341087234	A conta de luz foi paga.
+Mechanic:916830341087235	O Cartel está protegendo a Loja. Nenhum ladrão se atreveria a roubar você.
+Mechanic:916830341087236	Você não está coberto pelo serviço de seguro no momento. Faz {0} dias desde sua última cobertura.
+Mechanic:916830341087237	O serviço de seguro foi pago, você está coberto!
+Mechanic:916830341087238	Houve uma invasão! Por sorte, o alarme disparou e o ladrão saiu de mãos vazias.
+Mechanic:916830341087239	Houve um arrombamento ontem à noite! Que porra é essa?! O alarme falhou! Roubaram {0}!
+Mechanic:916830341087240	Você foi roubado! Levaram {0}!
+Mechanic:916830341087241	Houve um arrombamento. Roubaram {0}, mas os homens do Joe Wild acharam o ladrão e trouxeram o item de volta de manhã.
+Mechanic:916830341087242	Sua loja foi vandalizada por clientes revoltados dos Níveis Inferiores!
+Mechanic:916830341087243	Sua loja foi vandalizada por simpatizantes da Segurança!
+Mechanic:916830341087244	Sua Loja foi vandalizada por capangas contratados por clientes dos Níveis Superiores!
+Mechanic:916830341087245	Sua Loja foi vandalizada por simpatizantes da Revolução!
+Mechanic:916830341087246	Sua Loja foi vandalizada pelo Cartel como ameaça!
+Mechanic:916830341087247	Sua Loja foi vandalizada por clientes revoltados!
+Mechanic:916830341087248	Sua Loja foi vandalizada! Os clientes vão aparecer menos, e vai custar bem mais caro limpar a bagunça.
+Mechanic:916830341087249	Graças à sua Reputação, uma facção compartilhou com você a data de uma operação futura.
+Mechanic:916830341087250	Seu contato, {0}, já pode aceitar um novo pedido.
+Mechanic:916830341087251	Deu apagão, mas graças ao Desvio de Energia você ainda tem luz!
+Mechanic:916830341087252	Deu apagão. A energia caiu! Sua fraca luz de emergência acende.
+Mechanic:916830341087253	Boletim de Ocorrência
+Mechanic:916830341087254	{0} Créditos foram depositados na sua conta. A Segurança capturou {1} graças à sua ajuda.
+Mechanic:916830341087255	<i>Sua Reputação com a Segurança melhorou.</i>
+Mechanic:916830341087256	{0} Créditos foram depositados na sua conta. A Segurança capturou um traficante de contrabando graças à sua ajuda.
+Mechanic:916830341087257	{0} Créditos foram depositados na sua conta. A Segurança capturou um ladrão graças à sua ajuda.
+Mechanic:916830341087258	<i>Sua Reputação com a Segurança melhorou um pouco.</i>
+Mechanic:916830341087259	\n<i>Sua reputação com {0} piorou.</i>
+Mechanic:916830341087260	 Você fez uma denúncia falsa à Segurança. 
+Mechanic:916830341087261	 {0} Créditos foram descontados da sua conta como multa. 
+Mechanic:916830341087262	 Sua próxima denúncia falsa vai levar à sua prisão. 
+Mechanic:916830341087263	 Novas denúncias falsas podem ter consequências graves. 
+Mechanic:916830341087264	<i>Sua Reputação com a Segurança caiu.</i>
+Mechanic:916830341087265	Status de Energia
+Mechanic:916830341087266	 -Energia: 
+Mechanic:916830341087267	Autorrecarga ({0})
+Mechanic:916830341087268	Preço de Mercado de {0} Mudou Devido a {1}
+Mechanic:951840624394240	Aluguel Vencendo
+Mechanic:951840641171456	Prestação do Financiamento
+Mechanic:951840641171457	Visita do Cartel
+Mechanic:951840641171458	Guerra de Gangues nos Níveis Inferiores!
+Mechanic:951840641171459	Guerra de Gangues nos Níveis Inferiores
+Mechanic:951840641171460	Gangues rivais declararam guerra entre si! Tiroteios e confrontos estouraram pelos Níveis Inferiores. Espere mais procura por Suprimentos Médicos.
+Mechanic:951840641171461	Chega Carregamento de Armas Ilegais!
+Mechanic:951840641171462	Carregamento de Armas Ilegais
+Mechanic:951840641171463	Um grande carregamento de armas ilegais passou pelas patrulhas da Segurança e entrou nos Níveis Inferiores. Espere mais oferta de armas e queda nos preços.
+Mechanic:951840641171464	Aumento na Procura por Armas
+Mechanic:951840641171465	Relatos indicam um leve aumento na procura por armas de compradores secretos por todos os Níveis Inferiores.
+Mechanic:951840641171466	Mobilização da Revolução
+Mechanic:951840641171467	Grandes atividades revolucionárias foram detectadas nos Níveis Inferiores. As células da Revolução estão nos preparativos finais para uma grande operação. Espere alta nos preços de Armas, Suprimentos Médicos e Armaduras.
+Mechanic:951840641171468	Ataque da Revolução aos Níveis Superiores!
+Mechanic:951840641171469	Ataque da Revolução aos Níveis Superiores
+Mechanic:951840641171470	Revolucionários lançaram ataques ousados nos Níveis Superiores, saqueando casas e comércios para vender nos Níveis Inferiores e financiar suas operações. Espere mais oferta de Utilidades Domésticas
+Mechanic:951840641171471	Ataque da Revolução à Segurança!
+Mechanic:951840641171472	Ataque da Revolução à Segurança
+Mechanic:951840641171473	Revolucionários emboscaram um grande posto da Segurança nos Níveis Inferiores. Os confrontos causaram baixas dos dois lados, além de cidadãos dos Níveis Inferiores pegos no fogo cruzado, aumentando a procura por suprimentos médicos e enfraquecendo a influência da Segurança.
+Mechanic:951840641171474	Patrulhas da Segurança Reforçadas!
+Mechanic:951840641171475	Mais Patrulhas e Barreiras
+Mechanic:951840641171476	A Segurança ampliou temporariamente as patrulhas e montou novas barreiras pelos Níveis Inferiores. Parte das atividades da Revolução e do Mercado Negro foi contida, trazendo um pouco de ordem aos Níveis Inferiores.
+Mechanic:951840641171477	Repressão em Toda a Estação
+Mechanic:951840641171478	Diante da preocupação crescente com o avanço do mercado negro e a entrada de mercadorias ilegais em toda a estação, o Comando anunciou uma ampla repressão ao contrabando. A partir de agora, inspeções mais rigorosas serão aplicadas em todos os setores.
+Mechanic:951840641171479	Batida no Mercado Negro!
+Mechanic:951840641171480	Batida da Segurança no Mercado Negro
+Mechanic:951840641171481	As forças da Segurança fizeram uma batida surpresa nos pontos do mercado negro. Uma grande quantidade de armas e narcóticos foi apreendida, atrapalhando o comércio ilegal.
+Mechanic:951840641171482	Esconderijo da Revolução Descoberto!
+Mechanic:951840641171483	Batida contra Revolucionários
+Mechanic:951840641171484	A Segurança invadiu um esconderijo revolucionário descoberto. As prisões e apreensões enfraqueceram a revolução.
+Mechanic:951840641171485	Lei Marcial Declarada!
+Mechanic:951840641171486	Lei Marcial
+Mechanic:951840641171487	Por causa dos eventos recentes, foi declarada lei marcial nos Níveis Inferiores. Toque de recolher, barreiras e vigilância cobrem o distrito. As atividades da Revolução e do Mercado Negro foram contidas.
+Mechanic:951840641171488	Aumento no Orçamento da Segurança
+Mechanic:951840641171489	O Comando aprovou um grande aumento no orçamento da Segurança, permitindo novas operações.
+Mechanic:951840641171490	Estouram Tumultos!
+Mechanic:951840641171491	Tumulto nos Níveis Inferiores
+Mechanic:951840641171492	Por causa dos eventos recentes, multidões de cidadãos dos Níveis Inferiores partiram para tumultos violentos. Lojas foram saqueadas, postos da Segurança atacados, e o caos se espalha rápido. Comida e Armas estão em alta procura.
+Mechanic:951840641171493	Trabalhadores em Greve!
+Mechanic:951840641171494	Greve dos Trabalhadores
+Mechanic:951840641171495	Por causa dos eventos recentes, trabalhadores insatisfeitos dos Níveis Inferiores entraram em greve. O abastecimento de comida e água está sendo prejudicado.
+Mechanic:951840641171496	Ajuda Médica Distribuída!
+Mechanic:951840641171497	Ajuda Médica Emergencial
+Mechanic:951840641171498	Instituições de caridade dos Níveis Superiores levaram mais equipe médica e suprimentos aos Níveis Inferiores. Alguns moradores continuam desconfiados, mas a iniciativa diminui a agitação.
+Mechanic:951840641171499	Ajuda Alimentar Distribuída!
+Mechanic:951840641171500	Campanha de Alimentos
+Mechanic:951840641171501	Num raro gesto de boa vontade, o Comando distribuiu rações e cestas de comida pelos bairros dos Níveis Inferiores. A iniciativa alivia as tensões, mas alguns veem isso como tática de propaganda.
+Mechanic:951840641171502	Ajuda Doméstica Distribuída!
+Mechanic:951840641171503	Campanha de Utilidades Domésticas
+Mechanic:951840641171504	Uma instituição de caridade dos Níveis Superiores fez uma generosa doação de Utilidades Domésticas essenciais para os moradores dos Níveis Inferiores. Alguns continuam desconfiados das intenções, mas a ajuda deve melhorar as condições de vida e acalmar a agitação crescente.
+Mechanic:951840641171505	Sorteio da Loteria!
+Mechanic:951840641171506	Sorteio da Loteria
+Mechanic:951840641171507	{0} é o número sorteado! Resgate seu bilhete com seu representante da loteria! Se tiver pelo menos 3 dígitos iguais, você ganha um prêmio! Boa sorte!
+Mechanic:951840645365760	Revolucionário dos Níveis Inferiores Capturado!

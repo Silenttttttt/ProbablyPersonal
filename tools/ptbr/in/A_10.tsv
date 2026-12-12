@@ -1,0 +1,209 @@
+PerkTable:9267625902130	Proficient Scavenger
+PerkTable:9267625902131	You can perform up to 2 additional Search actions in the Dumping Grounds every time you visit.
+PerkTable:9267625902132	Revolution Sympathizer
+PerkTable:9267625902133	Start with an additional {0} Reputation with The Revolution. You will receive Marketplace Requests from The Revolution more frequently.
+PerkTable:9267625902134	Gambling Addiction
+PerkTable:9267625902135	You will always buy some Lottery Tickets when possible. All lottery content is unlocked from the start. The addiction can be cured.
+PerkTable:9267625902136	Tapehead
+PerkTable:9267625902137	You start with all music cassettes available inside the cassette player.
+PerkTable:9267625902138	Expedition Organizer
+PerkTable:9267625902139	You can hire certain characters and organize expeditions. Unlock Expedition content from the start along with a Hireling.
+PerkTable:9267625902140	Vending Machine
+PerkTable:9267625902141	Start with a vending machine installed in front of your store. Allow customers to purchase items automatically during after-hours.
+PerkTable:12200241315840	Perk Point
+PerkTable:18833313910013952	Short Sleeper
+PerkTable:18833313926791168	You won't miss out on any customers when going out during after-hours activities the night before.
+PerkTable:18833313926791169	Working Pipes
+PerkTable:18833313926791170	You will start with the water lines already connected with unlimited Rustwater.
+PerkTable:18833313926791171	Illiterate
+PerkTable:18833313926791172	You won't be able to read any guide.
+PerkTable:18833313926791173	Prime Real Estate
+PerkTable:18833313930985472	1 more normal customer will visit everyday but starting rent cost {0} credit more. 
+PerkTable:74930876391931904	Degenerative Osteoarthritis
+PerkTable:74930876442263552	Scavenging in the dumping ground works normally for the first week. After that, you lose 1 max scavenging attempt every week that passes. Once your max attempts fall below {0}, you can no longer scavenge at all. Normal shopkeepers start with {1} daily max attempts. Start with {2} additional topical medication bandages.
+PerkTable:74930876442263553	Known Snitch
+PerkTable:74930876442263554	Customers from the wanted poster will never visit your store. Start with {0} reputation with the Revolution and the Black Market.
+PerkTable:88102180758536192	Handy
+PerkTable:88102180804673536	Start with a shabby toolbox and a set of shabby tools: a screwdriver, a wire cutter, a crowbar and a plasma cutter.
+PerkTable:88102180804673537	Public Enemy
+PerkTable:88102180804673538	Start with {0} Reputation with all factions.
+PerkTable:88102180804673539	Ascetic
+PerkTable:88102180804673540	Your main inventory is reduced to {0}x10 instead of 24x10.
+PerkTable:88102180804673541	Maimed
+PerkTable:88102180804673542	The Dumping Ground is not available. You cannot scavenge at all.
+PerkTable:88102180804673543	Wild's Favorite
+PerkTable:88102180804673544	All upgrades from Wild's Network cost {0}% less. Insurance costs {1}% less.
+PerkTable:88102180804673545	On Wild's Bad Side
+PerkTable:88102180804673546	All upgrades from Wild's Network cost {0}% more. Insurance costs {1}% more.
+PerkTable:88102180804673547	Aug Menace
+PerkTable:88102180804673548	The Augmented content is unlocked at the start of the game. Earn {0}% more credits for killing an aug. The aug menace never ends, and letting too many augs get away ends the game on every difficulty.
+PerkTable:88102180804673549	Lucky
+PerkTable:88102180804673550	Increases your luck. Probably.
+PerkTable:88102180804673551	Unlucky
+PerkTable:88102180804673552	Decreases your luck. Probably.
+PerkTable:89630520854233088	You are unable leave the Store to visit any after-hours locations.
+PerkTable:89630520883593216	Tinkerer
+PerkTable:89630520883593217	When you upgrade an item, there is a {0}% chance the material used is not consumed.
+PerkTable:89630520883593218	Careful Scavenger
+PerkTable:89630520883593219	You can perform {0} fewer actions in the Dumping Grounds every time you visit, but you never get injured while searching.
+PerkTable:89630520883593220	Sycophant
+PerkTable:89630520883593221	Start with an additional +{0} Upper Levels Reputation. Reputation gained with the Upper Levels is increased by {1}%, and Upper Level customers have {2}% more budget.
+PerkTable:89630520883593222	After visiting an after-hours location, you must rest at the Store for {0} nights before going out again.
+PerkTable:89630520883593223	Awful Negotiator
+PerkTable:89630520883593224	You cannot bargain with customers, and you suffer a permanent trade penalty of {0}%.
+PerkTable:89630520883593225	Banned from the Commissary
+PerkTable:89630520883593226	The Commissary is not available, and food stamps are never introduced.
+PerkTable:89630520883593227	Hoarder
+PerkTable:89630520883593228	Start with three piles of immovable debris along the bottom of your inventory. Each pile can be removed.
+PerkTable:89630520883593229	Makeshift Reactor
+PerkTable:89630520883593230	You are permanently disconnected from the station power grid and are not affected by blackouts. Start with an upgradable Makeshift Micro Nuclear Reactor sold to you by Dr. Jackson. It powers the Store but needs regular repairs.
+PerkTable:108147984357441536	Your Store has {0} less Store Attractiveness.
+PerkTable:108499355006976000	Secret Stash
+PerkTable:108499355040530432	Start with a Mini Smuggler's Bay.
+PerkTable:108499355040530433	Supplier Connection
+PerkTable:108499355040530434	Start with every supplier from Joe Wild already unlocked, but you do not receive any free samples. Every order arrives 1 day sooner. A next day order only arrives the same day if it is placed before you open the Shutter Door.
+PerkTable:108499355040530435	Indiscriminate Night Eating Disorder
+PerkTable:108499355040530436	Occasionally, you will eat a random item that has a calorie value during the night. Taking a ZeroChew Tab helps curb your appetite.
+PerkTable:108499355040530437	Specialist
+PerkTable:108499355040530438	Allows you to have {0} additional starting perk slots. Start with an Out of Stock Neon Sign. In Wild's Network, the first upgrade you unlock from another profession's content costs {1}% of its normal price, and the rest of that profession's upgrades cost the normal price. The first upgrade of the next profession costs {2}%, then {3}%, and so on. Joining the Appraiser Board costs {4}% of the normal fee, except for the Apprentice and Rock Bottom.
+RepPerkTable:1034312007680	Referral
+RepPerkTable:1174275932160	{0}% chance that {1} additional random customer will visit the Store per day.
+RepPerkTable:1214239260672	Word travels fast in the Lower Levels. A satisfied customer is more than just a sale, they're your best advertisement.
+RepPerkTable:10773368455168	Word on the Street
+RepPerkTable:10773372649472	You will occasionally receive tips from the Lower Levels about upcoming events.
+RepPerkTable:10773372649473	The people of the Lower Levels have their ears to the ground. If they trust you, they'll keep you in the loop, too.
+RepPerkTable:10773372649474	Rare Goods
+RepPerkTable:10773372649475	New types of customers offering Rare or Contraband goods will start to visit your Store.
+RepPerkTable:10773372649476	With the right connections, even the Lower Levels can offer up something worth your while.
+RepPerkTable:10773372649477	Tight Lips
+RepPerkTable:10773372649478	Selling Contraband to customers from the Lower Levels will only create {0:P0} of its value in available evidence.
+RepPerkTable:10773372649479	You've earned their trust. They know you're good for it, and they're not going to rat you out.
+RepPerkTable:10773372649480	Pillar of the Lower Levels
+RepPerkTable:10773372649481	You will now receive {0}% discount from Joe Wild and Dr. Jackson.
+RepPerkTable:10773372649482	You've earned the respect of the Lower Levels. Even other Lower Levels leaders recognize the good you do.
+RepPerkTable:10773372649483	Poor Reviews
+RepPerkTable:10773372649484	{0}% chance that {1} less random customer will visit your Store per day.
+RepPerkTable:10773372649485	All it takes is a few dissatisfied customers, and your Reputation in the Lower Levels takes a hit.
+RepPerkTable:10773372649486	Mistrusted
+RepPerkTable:10773372649487	Customers from the Lower Levels will no longer sell you Contraband items.
+RepPerkTable:10773372649488	You are known throughout the Lower Levels as a liability. Those with contraband to sell will take it elsewhere.
+RepPerkTable:10773372649489	Marked
+RepPerkTable:10773372649490	You will be targeted more frequently by thieves. Insurance will now cost {0}x.
+RepPerkTable:10773372649491	Your poor reputation has put a target on your back. The Lower Levels never forget.
+RepPerkTable:10773372649492	Shunned
+RepPerkTable:10773372649493	All suppliers will refuse to take your calls. Dr. Jackson will no longer visit your Store, except under special circumstances.
+RepPerkTable:10773372649494	No one want to associate with you anymore. Fearing for their own reputation.
+RepPerkTable:10773372649495	Mob Justice
+RepPerkTable:10773372649496	A mob from the Lower Levels will attack your Store and lynch you.
+RepPerkTable:10773372649497	The people of the Lower Levels have had enough, they'll take matters into their own hands.
+RepPerkTable:10773372649498	Requisition Order
+RepPerkTable:10773372649499	A Security Requisition Officer will occasionally visit your Store to purchase Food and Medical Supplies. Trading with them will increase your Reputation.
+RepPerkTable:10773372649500	Even Station Security has to get their supplies from someone. They will pay you a fair price.
+RepPerkTable:10773372649501	Must Be The Wind
+RepPerkTable:10773372649502	Security will not longer respond to your alarms.
+RepPerkTable:10773372649503	You've cried wolf one too many times, or maybe you're just not worth the trouble anymore. Either way, when things go south, you're on your own.
+RepPerkTable:10773372649504	Watchlist
+RepPerkTable:10773372649505	Security has added you on their watchlist. Any investigation on you will progress x{0} times faster.
+RepPerkTable:10773372649506	Your notoriety has caught the eye of Station Security. Keep your head down, or lose it.
+RepPerkTable:10773372649507	Most Wanted
+RepPerkTable:10773372649508	Any investigation on you will progress x{0} times faster.
+RepPerkTable:10773372649509	Another day, another case file with your name on it on the desk of the Head of Station Security...
+RepPerkTable:10773372649510	No Stone Unturned
+RepPerkTable:10773372649511	Security will no longer sent you lazy or shady inspectors. Additionally, inspections will be more frequent.
+RepPerkTable:10773372649512	No more easy passes or conveniently blind inspectors. Every visit is now a full sweep.
+RepPerkTable:10773372649513	No Quarter
+RepPerkTable:10773372649514	Security will prosecute you to the maximum extent of the law regarding contraband found during inspection.
+RepPerkTable:10773372649515	No more warnings. No more bribes. Even the smallest contraband could land you in serious trouble.
+RepPerkTable:10773372649516	By Any Means
+RepPerkTable:10773372649517	Security will immediately arrest and jail you, regardless of any evidence they have (or don't have).
+RepPerkTable:10773372649518	When they want you gone, the truth doesn't matter. They'll make sure the "evidence" says exactly what they need it to.
+RepPerkTable:10773376843776	Security Protection
+RepPerkTable:10773376843777	Due to your good Reputation with Security, Thieves are more reluctant to target your Store.
+RepPerkTable:10773376843778	Having the eyes of Station Security on you isn't always a bad thing.
+RepPerkTable:10773376843779	Security Surplus
+RepPerkTable:10773376843780	A Security Surplus Merchant will occasionally visit the Store.
+RepPerkTable:10773376843781	Station Security has agreed to sell you their decommissioned equipment, including weapons and armor.
+RepPerkTable:10773376843782	Reliable Vendor
+RepPerkTable:10773376843783	The Security Surplus Merchant will have improved wares, and Security customers will have {0}% more credits to spend.
+RepPerkTable:10773376843784	You've proven yourself to be a reliable vendor. Station Security is willing to do more business with you.
+RepPerkTable:10773376843785	VIP
+RepPerkTable:10773376843786	Due to your excellent Reputation with Security, Thieves will no longer target your Store. You will no longer be subject to inspection.
+RepPerkTable:10773376843787	You're untouchable. Security has your back, and they're not going to let anyone mess with you.
+RepPerkTable:10773376843788	Trusted
+RepPerkTable:10773376843789	Inspections will be less frequent, and any investigations will progress slower. You will receive advanced warning of any impending Security Operation.
+RepPerkTable:10773376843790	Being trusted means less hassle from Security. Inspections are now few and far between.
+RepPerkTable:10773376843791	Underground Network
+RepPerkTable:10773376843792	You will receive advanced notice of most Black Market events.
+RepPerkTable:10773376843793	It's who you know that matters.
+RepPerkTable:10773376843794	Blacklisted
+RepPerkTable:10773376843795	Customers from the Black Market will no longer sell you Contraband items. You are barred from the Underground Exchange. The Janitorial Service cost double.
+RepPerkTable:10773376843796	Your credits aren't worth a thing if nobody trusts you enough to sell.
+RepPerkTable:10773376843797	Uninsurable
+RepPerkTable:10773376843798	Insurance services will not longer be available to you.
+RepPerkTable:10773376843799	Due to your infamy with the Black Market, even Joe Wild can't insure you anymore. You're on your own now.
+RepPerkTable:10773376843800	Small Time Broker
+RepPerkTable:10773376843801	Petty Thieves have an increased chance of visiting your Store. Their wares will now improve with higher Black Market Reputation.
+RepPerkTable:10773376843802	You are starting to build a reputation with the Black Market.
+RepPerkTable:10773376843803	Honor Amongst Thieves
+RepPerkTable:10773376843804	Reputation is lost with the Black Market at a rate of x{0}, regardless of your current Reputation.
+RepPerkTable:10773376843805	Trust is our currency.
+RepPerkTable:10773376843806	Safe Hands
+RepPerkTable:10773376843807	You are guaranteed a visit from a Thief once per week. All thieves will now offer improved wares.
+RepPerkTable:10773376843808	The Thieves of the Black Market know you're good for it, and more are willing to deal with you.
+RepPerkTable:10773376843809	Gossipmonger
+RepPerkTable:10773376843810	You will receive advanced notice of most Upper Levels events.
+RepPerkTable:10773376843811	They never stop talking up there... sometimes they even say something useful.
+RepPerkTable:10773376843812	Pourboire
+RepPerkTable:10773376843813	You will receive {0}% bonus when selling items to customers from the Upper Levels.
+RepPerkTable:10773376843814	They don't haggle. They just drop a few extra credits and call it etiquette.
+RepPerkTable:10773376843815	Upper Level Charity
+RepPerkTable:10773376843816	A benefactor from the Upper Levels will occasionally donate goods to your Store.
+RepPerkTable:10773376843817	Publicity stunts or genuine kindness? You won't argue with free goods.
+RepPerkTable:10773376843818	Household Name
+RepPerkTable:10773376843819	You have {0}% chance of receiving {1} additional daily customer from the Upper Levels.
+RepPerkTable:10773376843820	Your Store has become the talk of the Upper Levels.
+RepPerkTable:10773376843821	Rave Reviews
+RepPerkTable:10773376843822	All customers from the Upper Levels have {0}% more credits to spend.
+RepPerkTable:10773376843823	Your Store is the worst kept secret in the Upper Levels. Customers from the Upper Levels are willing to spend more when they visit.
+RepPerkTable:10773376843824	Tourist Trap
+RepPerkTable:10773376843825	Customers from the Upper Levels are less likely to visit your Store.
+RepPerkTable:10773376843826	Upper Levels clients expect better. Lately, you're not delivering.
+RepPerkTable:10773376843827	Petition to Security
+RepPerkTable:10773376843828	You lose Reputation with Security {0}x faster and active investigations progress {1:P0} faster.
+RepPerkTable:10773376843829	Using their influence, the Upper Levels have petitioned Security to keep a closer eye on you.
+RepPerkTable:10773376843830	Hired Hitman
+RepPerkTable:10773376843831	A hit will be immediately placed on you by the Upper Levels.
+RepPerkTable:10773376843832	A contract has been signed in a luxury suites above. You've made the wrong enemies.
+RepPerkTable:10773376843833	Friend of the Revolution
+RepPerkTable:10773376843834	You will receive advanced notice of most Revolution events.
+RepPerkTable:10773376843835	The revolution will make sure you are not caught in the crossfire.
+RepPerkTable:10773376843836	Hit list
+RepPerkTable:10773376843837	A revolution hit squad will be immediately tasked with eliminating you.
+RepPerkTable:10773376843838	You have been declared an enemy of the revolution. They will stop at nothing to see you gone.
+RepPerkTable:10773376843839	Blacklisted
+RepPerkTable:10773376843840	Customers sympathetic to the Revolution are less likely to visit your Store.
+RepPerkTable:10773376843841	Notice has been circulated among revolutionary cells, warning members to avoid doing business with you.
+RepPerkTable:10773376843842	Revolution Marketplace Request
+RepPerkTable:10773376843843	You will occasionally receive Marketplace Requests from various Revolution cells.
+RepPerkTable:10773376843844	From each according to his ability, to each according to his needs.
+RepPerkTable:10773376843845	Raid Loot
+RepPerkTable:10773376843846	Members of the Revolution will occasionally visit to sell off their loot from raids. Prices will improve with higher Reputation.
+RepPerkTable:10773376843847	The liberation of people requires the liberation of supplies.
+RepPerkTable:10773376843848	Revolution Quartermaster
+RepPerkTable:10773376843849	A Revolution Quartermaster will occasionally visit your Store to sell Materials at a discount. The discount will improve with higher Reputation.
+RepPerkTable:10773376843850	Revolutions can't run on ideals alone. The Quartermaster sells cheap stock to quietly fund the next move.
+RepPerkTable:10773376843851	Forced Retirement
+RepPerkTable:10773376843852	A Cartel Hitman has been dispatched to eliminate you.
+RepPerkTable:10773376843853	Sometimes what is best for the dog is to put it down.
+RepPerkTable:10773376843854	Increased Stipend
+RepPerkTable:10773376843855	Your weekly stipend now scales with your Cartel Reputation.
+RepPerkTable:10773376843856	Don't mistake it for kindness, it's an investment.
+RepPerkTable:10773376843857	Reliable Chemist
+RepPerkTable:10773376843858	Requesting additional Materials now costs {0}% of the usual Reputation.
+RepPerkTable:10773376843859	The Cartel will reward consistency, and service.
+RepPerkTable:10773376843860	Authorized Exit
+RepPerkTable:10773376843861	Your handler will start to process your authorized exit from the Cartel.
+RepPerkTable:10773376843862	You're lucky, not many get to leave without a body bag...
+RepPerkTable:89280314774175744	Discerning Taste
+RepPerkTable:89280314807730176	While a Luxury Item is in your display case, you have {0}% chance each day of receiving an additional customer looking to buy Luxury Items. Rises with Reputation. This customer can only visit once every {1} days.
+RepPerkTable:89280314807730177	Something expensive in a Lower Levels window? The Upper Levels will come down just to say they found it first.

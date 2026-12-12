@@ -1,0 +1,348 @@
+Mechanic:84419578428178438	A equipe de remoção levou embora parte da pilha de entulho ({0}/{1}).
+Mechanic:84419578428178439	A pilha de entulho sumiu de vez.
+Mechanic:84419578428178440	Integridade: {0}/{1}
+Mechanic:84419578428178441	Perda de integridade por noite: {0}
+Mechanic:84419578428178442	Melhorias: {0}/{1}
+Mechanic:84419578428178443	Carrega as baterias e máquinas adjacentes em {0} toda noite.
+Mechanic:84419578428178444	Seu reator está danificado demais para abastecer a Loja.
+Mechanic:84419578428178445	Seu reator vai explodir na próxima noite se você não consertá-lo!
+Mechanic:84419578428178446	Fusão do Núcleo
+Mechanic:84419578428178447	O reator improvisado finalmente pifou por um descaso criminoso. A explosão levou a Loja e o quarteirão em volta. A Segurança está abrindo uma investigação sobre o envolvimento do Dr. Jackson.
+Mechanic:85507791880241152	Avaliador Júnior
+Mechanic:85507791909601280	Avaliador
+Mechanic:85507791909601281	Avaliador Sênior
+Mechanic:85507791909601282	Avaliador Mestre
+Mechanic:85507791909601283	Taxa Base: {0} Créditos
+Mechanic:85507791909601284	{0}: +{1}% da estimativa
+Mechanic:85507791909601285	{0}: Recusado
+Mechanic:85507791909601286	Chance de cliente de avaliação: {0}% por dia
+Mechanic:85507791909601287	Itens qualificados:
+Mechanic:85507791909601288	Progresso da promoção: {0}%
+Mechanic:85507791909601289	Promoção pronta: a Diretoria vai te visitar.
+Mechanic:85507791909601290	Ative para escolher quais itens os clientes trazem.
+Mechanic:85514338266038272	Aquilo era quase só enchimento. Sua abstinência não aliviou nada.
+Mechanic:85514338266038273	A abstinência aliviou, mas a dose foi fraca. Não vai segurar por muito tempo.
+Mechanic:85514338266038274	Isso era coisa forte. A abstinência não volta tão cedo.
+Mechanic:86858013764009984	Imprimir Garrafa Pequena
+Mechanic:86869480580104192	Clientes encontraram {0} item(ns) com rótulo errado no que você entregou para os pedidos do mercado.
+Mechanic:86973051770290176	Conversor de Corrente
+Mechanic:86973051799650304	Status: Ligado
+Mechanic:86973051799650305	Status: Desligado
+Mechanic:86973051799650306	Eficiência: 1 kJ custa {0} créditos
+Mechanic:86973051799650307	Conectado a: {0} ({1} kJ)
+Mechanic:86973051799650308	Custo por noite: {0} créditos
+Mechanic:87694833481465856	Nomore
+Mechanic:87694833510825984	- Bata alguns Dream Caps para obter Pasta de Dream Cap
+Mechanic:87694833510825985	- Adicione Álcool igual a 5 vezes o volume da Pasta de Dream Cap\n- Aqueça a mistura a 40-50C para obter Extrato de Dream Cap
+Mechanic:87694833510825986	- Filtre com um Tecido Kotton e depois use o Evaporador\n- (OBRIGATÓRIO) Toda a água e o álcool devem evaporar
+Mechanic:87694833510825987	Passo 4: Reação
+Mechanic:87694833510825988	- Adicione Agente Redutor igual ao Extrato de Dream Cap\n- Adicione Agente Lipobond igual a um quarto disso\n- Aqueça a mistura a 45-55C para obter Nomore
+Mechanic:87694833510825989	AVISO: O EXTRATO DE DREAM CAP SE DEGRADA ACIMA DE 60C
+Mechanic:87694833510825990	Passo 5: Embalagem
+Mechanic:87694833510825991	- Filtre de novo e evapore o Agente Lipobond\n- Selecione Injetor de Nomore no Finalizador Químico
+Mechanic:87694833510825992	Sua loja foi vandalizada. Alguém escreveu "CARNE" na fachada... com sangue!?
+Mechanic:87694833510825993	É bom você arrumar uma arma.
+Mechanic:87694833510825994	Eu sou paciente. Vou estar esperando no momento em que você pisar fora da loja.
+Mechanic:87694833510825995	Mais cedo ou mais tarde, você vai ter que sair.
+Mechanic:87694833510825996	Você precisa levar uma arma, senão {0} vai te matar.
+Mechanic:87694833510825997	Você sente uma presença incômoda te observando. Ainda bem que trouxe uma arma.
+Mechanic:87694833510825998	Serviço de Caça ao Açougueiro
+Mechanic:87694833510825999	A equipe do Sawyer fez uma visitinha a {0} ontem à noite. Ele não vai mais vender carne fresca de ninguém.
+Mechanic:87694833510826000	A Lou mandou você não mexer nos brinquedos dela. Ela deixou outro presentinho no seu balcão, e esse era de verdade. A explosão destruiu a loja e matou você.
+Mechanic:87729210584252416	O efeito da Sorte Líquida passa.
+Mechanic:88074413656555520	Deve ser comida suficiente para o Serpico.
+Mechanic:88074413698498560	Você deixou {0} kcal de comida para o Serpico no Lixão ({1} / {2} kcal).
+Mechanic:88074413698498561	Aqui é o Serpico. Levei um tiro tentando fugir. Agora estou no Lixão. Um catador gente boa me remendou e topou deixar esta carta com você.
+Mechanic:88074413698498562	Peguei umas provas comprometedoras antes de sair. Preciso de um tempo para organizar tudo, mas não vou conseguir sem comida.
+Mechanic:88074413698498563	Tenho um favor grande para te pedir. Pode deixar {0} kcal de comida no Lixão? É só largar no chão. Eu pego quando não tiver ninguém por perto.
+Mechanic:88074413698498564	Acho que não aguento mais de {0} dias.
+Mechanic:88074413698498565	Oficial da Segurança Encontrado Morto no Lixão
+Mechanic:88074413698498566	O Cadete Serpico, que estava sendo investigado por corrupção, foi encontrado morto no Lixão. O Departamento de Segurança não deu mais detalhes até o momento.
+Mechanic:88074413698498567	Corrupção na Segurança Exposta
+Mechanic:88074413698498568	Documentos que expõem a corrupção dentro da Segurança da Estação foram divulgados por toda a estação. Vários oficiais de baixa patente agora respondem a processos criminais. Nenhum oficial de alta patente sofreu qualquer consequência.
+Mechanic:88074413698498569	Acusações de Corrupção Chegam à Cúpula da Segurança
+Mechanic:88074413698498570	Provas entregues a um oficial graduado levaram a processos criminais contra oficiais da Segurança de todas as patentes. Uma nova força-tarefa anticorrupção foi criada.
+Mechanic:88074413698498571	Você não conseguiu pagar o que devia à Lou, então ela acertou as contas do jeito dela: um presentinho no seu balcão, e esse era de verdade. A explosão destruiu a loja e matou você.
+Mechanic:88074413698498572	Almirante Visitante de Alta Patente Assassinado!
+Mechanic:88074413698498573	Um almirante da República em visita e sua escolta foram fuzilados perto das baias de atracação ontem à noite. Testemunhas dizem que a atiradora, uma loira com um uniforme roubado da Segurança, foi direto até a comitiva do almirante antes de abrir fogo. Os oficiais no local a acertaram várias vezes, mas ela fugiu, e nenhum rastro dela foi encontrado.
+Mechanic:88101797344624640	Bilhetes raspados: {0}
+Mechanic:88101797344624641	Prêmio médio: {0} créditos
+Mechanic:88101797344624642	Sua loja foi vandalizada durante a noite. "JOHN SMITH" está pichado na fachada em letras enormes.
+Mechanic:88101797344624643	Modo fixar: clique em um item para fixá-lo ou desafixá-lo.
+Mechanic:88101797344624644	Não dá para fixar {0}: só seus próprios itens em um inventário podem ser fixados.
+Mechanic:88101797344624645	Clique para fixar {0}.
+Mechanic:88101797344624646	Clique para desafixar {0}.
+Mechanic:88314022676185088	Recarrega 1 uso a cada {0} dias
+Mechanic:88314022701350912	Próximo uso em {0} dias
+Mechanic:88314022701350913	Próximo uso amanhã
+Mechanic:88314022701350914	Usado
+Mechanic:88314022701350915	O Mercado Negro te pagou {0} Créditos pelo drive da Eleanor.
+Mechanic:88314022701350916	Segredo da Nutrifruta da pastel Vaza!
+Mechanic:88314022701350917	Foi publicado um artigo científico mostrando como fazer a Nutrifruta comum voltar a dar sementes. Biohackers de toda a estação já estão cultivando a nova variedade, e o preço das sementes despencou. Na mesma manhã, a ex-diretora da maior fazenda hidropônica da estação, presa por desvio de dinheiro, foi encontrada morta na cela. A pastel não quis comentar.
+Mechanic:88314022701350918	Aba {0}
+Mechanic:88314022705545216	Abas do depósito: {0}/{1}
+Mechanic:88617575454130176	Contrabandista Hypertech
+Mechanic:88617575483490304	Nenhuma predefinição ainda. Ative para configurar algumas.
+Mechanic:88617575483490305	{0}: {1} ({2} itens)
+Mechanic:88617575483490306	{0}: {1} (1 item)
+Mechanic:88617575483490307	sem tecla
+Mechanic:88617575483490308	Saída: {0} kJ por ciclo, ilimitado
+Mechanic:88617575483490309	Melhoria: Peças Eletrônicas (Hypertech), +{0} kJ de saída cada ({1} aplicadas)
+Mechanic:88617575483490310	Conectado a: {0} ({1} kJ)
+Mechanic:88617575483490311	Consumo da máquina dentro da saída
+Mechanic:88617575483490312	Consumo da máquina acima da saída: sem energia
+Mechanic:88617575483490313	Carga: {0} / {1}
+Mechanic:88617575483490314	Impulsos armazenados: {0}
+Mechanic:88617575483490315	Velocidade de carga: {0} por ciclo (nível {1}), puxando {0} kJ da Célula de Energia
+Mechanic:88617575483490316	Use um Turbo Booster Avançado nele para aumentar de vez a velocidade de carga e o consumo de energia.
+Mechanic:88617575487684608	Carga: {0}
+Mechanic:88617575487684609	Recarga: faltam {0} dias
+Mechanic:88617575487684610	Recarga: falta 1 dia
+Mechanic:88617575487684611	Pronto
+Mechanic:88617575487684612	Use Peças Eletrônicas (Hypertech) nele para adicionar 1 carga.
+Mechanic:88695150750777344	Configurações
+Mechanic:88695150750777345	Saída
+Mechanic:88695150750777346	Gaiola
+Mechanic:88695150750777347	Tanque
+Mechanic:88695150750777348	Abater agora
+Mechanic:88695150750777349	Abater conteúdo
+Mechanic:88695150750777350	Copiar config.
+Mechanic:88695150750777351	Colar config.
+Mechanic:88695150750777352	Solte para abater
+Mechanic:88695150750777353	Só matar e guardar
+Mechanic:88695150750777354	Colher
+Mechanic:88695150750777355	Manter reprodutores
+Mechanic:88695150750777356	Desligado
+Mechanic:88695150750777357	Só carcaças
+Mechanic:88695150750777358	Peso
+Mechanic:88695150763360256	Idade
+Mechanic:88695150763360257	Peso: {0} a {1} g
+Mechanic:88695150763360258	Peso: {0} g ou mais
+Mechanic:88695150763360259	Idade: {0} a {1} dias
+Mechanic:88695150763360260	Idade: {0} dias ou mais
+Mechanic:88695150763360261	Fêmeas
+Mechanic:88695150763360262	Machos
+Mechanic:88695150763360263	Contar nomeados e marcados
+Mechanic:88695150763360264	Conta todo animal marcado ou nomeado entre as fêmeas e machos mantidos.
+Mechanic:88695150763360265	Poupar prenhes
+Mechanic:88695150763360266	Abater doentes
+Mechanic:88695150763360267	Abater portadores de príon
+Mechanic:88695150763360268	Poupar poedeiras
+Mechanic:88695150763360269	Filetar carcaças
+Mechanic:88695150763360270	Cortes para o comedouro
+Mechanic:88695150763360271	Coletar ovas não fertilizadas
+Mechanic:88695150763360272	Última rodada: {0} abatidos
+Mechanic:88695150763360273	Última rodada: {0} abatidos, {1} ovas coletadas
+Mechanic:88695150763360274	A bandeja do Abatedor Automático está cheia.
+Mechanic:88695150763360275	Abatedor
+Mechanic:88695150763360276	Tinta
+Mechanic:88695150763360277	Vermelho
+Mechanic:88695150763360278	Roxo
+Mechanic:88695150763360279	Verde
+Mechanic:88695150763360280	Azul
+Mechanic:88695150763360281	Laranja
+Mechanic:88695150763360282	Borracha
+Mechanic:88695150763360283	Tinta: {0}
+Mechanic:88777052836904960	Desvinculado
+Mechanic:88777052862070784	Vinculado a {0}
+Mechanic:88777052862070785	Conectado a {0} em {1}
+Mechanic:88777052862070786	a loja
+Mechanic:88777052862070787	Ordem de Execução: {0} ({1})
+Mechanic:88777052862070788	Antes das Máquinas
+Mechanic:88777052862070789	Depois das Máquinas
+Mechanic:88777052862070790	Depois de Tudo
+Mechanic:88777052862070791	Move tudo
+Mechanic:88777052862070792	Move só os tipos de item listados ({0})
+Mechanic:88777052862070793	Move tudo exceto os tipos de item listados ({0})
+Mechanic:88777052862070794	Manter {0} de cada tipo de item
+Mechanic:88777052862070795	Manter: nada, mover tudo
+Mechanic:88777052862070796	Também executar quando um item for adicionado
+Mechanic:88777052862070797	Também executar quando este funil for movido
+Mechanic:88777052862070798	Transferir agora
+Mechanic:88777052862070799	Desvincular
+Mechanic:88777052862070800	Adicionar itens
+Mechanic:88777052862070801	Filtro
+Mechanic:88777052862070802	Mover tudo
+Mechanic:88777052862070803	Só a lista permitida
+Mechanic:88777052862070804	Tudo exceto a lista bloqueada
+Mechanic:88777052862070805	Clique em um item para adicioná-lo à lista.
+Mechanic:88777052862070806	A lista permitida está vazia: nada se move até você adicionar itens.
+Mechanic:88777052862070807	A lista bloqueada está vazia: tudo se move.
+Mechanic:88777052862070808	Clique para remover {0} da lista
+Mechanic:88777052862070809	{0} não pode ser adicionado à lista.
+Mechanic:88777052862070810	{0} já está na lista.
+Mechanic:88777052862070811	Clique para adicionar {0} à lista.
+Mechanic:89088954657980416	Alimentar até: {0}% de fome
+Mechanic:89091263672664064	{0}: {1} ul (-{2} ul/dia)
+Mechanic:89091263672664065	Relatório de Inspeção
+Mechanic:89091263672664066	1 item confiscado: {0}.
+Mechanic:89091263672664067	{0} itens confiscados: {1}.
+Mechanic:89091263672664068	{0} e mais {1}
+Mechanic:89091263672664069	{0} ({1} Créditos)
+Mechanic:89091263672664070	, 
+Mechanic:89091263672664071	Sobe a cada dia sem um, a partir de {0}%
+Mechanic:89359339031252992	Pureza Máx.: {0}%
+Mechanic:90521366424240128	A comida garante mais um dia ao Serpico. Noites restantes para trazer o resto: {0}
+Mechanic:90521366449405952	O Georgio deixou uma caixa de Nutrifrutas para o Serpico no Lixão.
+Mechanic:90934939390533632	O alarme não armou: a célula dele não consegue fornecer os {0} kJ que ele consome por noite.
+Mechanic:91360522599710720	Seu corpo ficou com sequelas permanentes da doença. Ainda não é perigoso, mas não vai passar.
+Mechanic:91360522629070848	Seu corpo não aguenta mais nenhuma injeção perdida. Mais uma injeção atrasada vai te matar.
+Mechanic:91360522629070849	ENERGIA INSUFICIENTE
+Mechanic:91360522629070850	Cor
+Mechanic:91360522629070851	Configurar
+Mechanic:91360522629070852	{0} Créditos foram depositados na sua conta. {1} foi neutralizado no seu balcão e registrado como captura.
+Mechanic:91360522629070853	Nutrifrutinha. Essa doeu. Não tô brava, tô IMPRESSIONADA. Mas uma garota tem suas despesas. Enche este armário com {0} Créditos em mercadorias e deixa no balcão da frente quando fechar. Você tem {1} noites. Na noite seguinte, a loja inteira vai pelos ares. Beijos.
+Mechanic:91360522629070854	Nutrifrutinha! Você cumpriu. Eu sabia que você conseguia. Um mimo para a loja. Beijos.
+Mechanic:91360522629070855	Tiroteio nos Níveis Inferiores
+Mechanic:91360522629070856	Moradores dos Níveis Inferiores relataram tiros constantes vindos de um armazém abandonado no antigo distrito de cargas ontem à noite. A Segurança encontrou o prédio cheio de armadilhas e, lá dentro, os corpos de vários indivíduos fortemente armados à paisana, nenhum com identificação da estação. Ninguém apareceu para reclamá-los.
+Mechanic:92020230687866880	{0} / {1} Créditos em mercadorias pedidos pela Lou.
+Mechanic:92020230721421312	Noites restantes: {0}.
+Mechanic:93331566923399168	Nutrifrutinha. Já perdeu meu armário? Que desleixo. Toma outro, mesmo acordo: {0} Créditos em mercadorias, no balcão da frente quando fechar, {1} noites. Não vai ter terceiro. Beijos.
+Mechanic:96623541547274240	Sistema Hidropônico Decrépito
+Mechanic:96658800383934464	Cancelar
+Mechanic:96658800446849024	Tem certeza de que quer cancelar?
+Mechanic:96658800446849025	Tem certeza de que quer cancelar? Os materiais usados nesta impressão serão perdidos.
+Mechanic:96658800446849026	Pontos de melhoria: {0}
+Mechanic:96658800446849027	Um nó é liberado quando um nó conectado estiver totalmente melhorado.
+Mechanic:96658800446849028	Integridade {0}
+Mechanic:96658800446849029	Cada nível reduz a perda de integridade por noite em {0}.
+Mechanic:96658800446849030	Carga {0}
+Mechanic:96658800446849031	Carrega as baterias e máquinas adjacentes em mais {0} toda noite.
+Mechanic:96658800446849032	Reparo com Tralha
+Mechanic:96658800446849033	Cada nível reduz em {0} a integridade máxima perdida por reparo com tralha.
+Mechanic:96658800446849034	Integridade máxima perdida por reparo com tralha: {0}
+Mechanic:96658800446849035	Energia Industrial
+Mechanic:96658800446849036	O Recarregador e o PowerBloc carregam {0}% mais rápido.
+Mechanic:96658800446849037	Geração {0}
+Mechanic:96658800446849038	Cada nível aumenta o ganho de carga armazenada por noite em {0} kJ.
+Mechanic:96658800446849039	Carga armazenada: {0}/{1} kJ
+Mechanic:96658800446849040	Ganho de carga armazenada por noite: {0} kJ
+Mechanic:96658800446849041	Seu reator forneceu {0} kJ de carga armazenada aos seus Conversores de Corrente.
+Mechanic:96658800451043328	Os ladrões deixaram sua loja nova em paz uma última vez: o período de trégua acabou.
+Mechanic:102937043189678080	Descartável: não pode ser recarregado
+Mechanic:102937043219038208	Capacidade de Reciclagem: {0} Itens por noite
+Mechanic:102937043219038209	Bônus de Rendimento: {0}%
+Mechanic:102937043219038210	Itens Reciclados (Última Noite): {0}
+Mechanic:102937043219038211	Módulo
+Mechanic:102937043219038212	Reescrever Característica 1 do Módulo
+Mechanic:102937043219038213	Reescrever Característica 2 do Módulo
+Mechanic:102937043219038214	Característica 1
+Mechanic:102937043219038215	Característica 2
+Mechanic:102937043219038216	Nenhuma
+Mechanic:102937043219038217	Cargas: {0}/{1}
+Mechanic:102937043219038218	Cargas: {0}
+Mechanic:102937043219038219	Cargas por Noite: {0}
+Mechanic:102937043219038220	Use um Programador de Módulo nele para ganhar de vez mais uma carga por noite, com um consumo de energia maior.
+Mechanic:102937043219038221	Redução de Calor: {0}% por lado em contato, até {1}% por item a cada noite
+Mechanic:102937043219038222	Redução de Calor ({0}): {1}/{2}
+Mechanic:102937043219038223	Prensa de Gutterflow: {0} kcal de ração por mL de Resíduo Orgânico removido
+Mechanic:102937043219038224	Ração Prensada (Última Noite): {0} kcal
+Mechanic:102937043219038225	{0}: {1}/{2}
+Mechanic:102937043219038226	Ative para tirar um.
+Mechanic:102937043219038227	Carregando isto, catar no Lixão rende {0}% mais {1}.
+Mechanic:102937043219038228	Projétil
+Mechanic:102937043219038229	Pólvora
+Mechanic:102937043219038230	Estojo
+Mechanic:102937043219038231	Espoleta
+Mechanic:102937043219038232	Prensando: {0}
+Mechanic:102937043219038233	Velocidade de Progresso ({0}): {1}/{2}
+Mechanic:102937043219038234	Produz: {0}
+Mechanic:102937043219038235	Imprime de {0} a {1}, dependendo da pureza do Lingote de Metal.
+Mechanic:102937043219038236	Suprimento da Segurança
+Mechanic:102937043219038237	Funciona no lugar de {0}, em máquinas e quando usado em itens, um por vez.
+Mechanic:102937043219038238	25mm
+Mechanic:102937043219038239	Entrada de Limpeza
+Mechanic:102937043219038240	Saída de Limpeza
+Mechanic:102937043219038241	Limpando: {0} ({1}%)
+Mechanic:102937043219038242	Vira, após limpeza: {0}
+Mechanic:102937043219038243	Rendimento da Limpeza: {0} estojos a cada {1} estojos usados
+Mechanic:102937043219038244	Use {0} nele para adicionar um.
+Mechanic:102937043219038245	Funciona no lugar de {0} em máquinas, um por vez.
+Mechanic:102937043219038246	Pequeno
+Mechanic:102937043219038247	Médio
+Mechanic:102937043219038248	Grande
+Mechanic:102937043219038249	um parafuso
+Mechanic:102937043219038250	um leitor de cartão travado
+Mechanic:102937043223232512	um parafuso e um leitor de cartão travado
+Mechanic:102937043223232513	cartão de acesso
+Mechanic:102937043223232514	A seção interna está lacrada atrás de um painel de acesso.
+Mechanic:102937043223232515	Lacra um esconderijo de saque.
+Mechanic:102937043223232516	Lacra a seção interna.
+Mechanic:102937043223232517	Clique duas vezes para arrancá-lo. A moldura fica.
+Mechanic:102937043223232518	Preso por {0}. Tire isso primeiro.
+Mechanic:102937043223232519	Trava no lugar todo item que encosta nele: nada ao lado pode ser movido ou ativado.
+Mechanic:102937043223232520	Remova com {0}. Pequena chance de render parafusos.
+Mechanic:102937043223232521	Leva energia ao longo do trajeto para tudo que toca.
+Mechanic:102937043223232522	Corte com {0}. Chance de render fio.
+Mechanic:102937043223232523	Cortar um circuito energizado dispara o antiviolação, a menos que o corte seja o que corta a energia dele.
+Mechanic:102937043223232524	Chapa soldada.
+Mechanic:102937043223232525	Remova com {0}. Rende sucata de metal.
+Mechanic:102937043223232526	Preenchimento reforçado. Não pode ser removido.
+Mechanic:102937043223232527	TRAVADO. Itens encostados nele não podem ser movidos nem ativados.
+Mechanic:102937043223232528	Passe {0} nele para abri-lo. O cartão é consumido.
+Mechanic:102937043223232529	ABERTO. Itens encostados nele se movem livremente.
+Mechanic:102937043223232530	ACIONADO. Itens encostados nele não podem ser movidos.
+Mechanic:102937043223232531	LIBERADO. Itens encostados nele se movem livremente.
+Mechanic:102937043223232532	Eletromagnético: segura enquanto recebe energia. Corte a energia para soltá-lo.
+Mechanic:102937043223232533	Com mola: segura até a energia forçá-lo a abrir. Forneça energia para soltá-lo.
+Mechanic:102937043223232534	DESARMADO. Totalmente seguro.
+Mechanic:102937043223232535	ARMADO. Tocar em qualquer coisa do circuito dele destrói o circuito inteiro.
+Mechanic:102937043223232536	OFFLINE. Sem energia conectada, mas restaurar a energia o rearma.
+Mechanic:102937043223232537	Alimentação externa: funciona com uma bateria conectada.
+Mechanic:102937043223232538	Extraia com {0}. Ele dispara, a menos que esteja desarmado ou sem energia; um inativo rende uma peça eletrônica.
+Mechanic:102937043223232539	Alimentado por {0} células: tirar uma o mantém energizado. Só um corte que o isole é seguro.
+Mechanic:102937043223232540	Também corta os painéis estruturais de uma Máquina Arruinada, como um Cortador de Plasma, e arranca seus painéis de acesso.
+Mechanic:102937043223232541	Também corta os fios de uma Máquina Arruinada: o fio em que é usado e todos os fios ligados a ele, de uma vez só.
+Mechanic:102937043223232542	Alterne para cortar um fio por vez.
+Mechanic:102937043223232543	Também corta os fios de uma Máquina Arruinada, um fio por vez, como um Alicate de Corte.
+Mechanic:102937043223232544	Alterne para cortar todos os fios ligados de uma vez só.
+Mechanic:102937043223232545	Capacidade de Desmontagem: {0} Peças por noite
+Mechanic:102937043223232546	Rendimento de Material: {0}%
+Mechanic:103288413667246080	Receita Ativa: {0}
+Mechanic:103288413692411904	Nenhuma Receita Ativa
+Mechanic:103288413692411905	Receitas na Memória: {0}
+Mechanic:103288413692411906	Emperrado. Use {0} nele para consertar: {1}/{2}
+Mechanic:103288413692411907	Você achou um esconderijo!
+Mechanic:103288413692411908	-{0}: {1} usos
+Mechanic:103288413692411909	Você comeu dormindo: {0}.
+Mechanic:103288413692411910	Nenhum acesso armazenado
+Mechanic:103288413692411911	Acessos armazenados:
+Mechanic:103288413692411912	{0}: {1}
+Mechanic:103288413692411913	Vai para o slot de saída do Dessequenciador
+Mechanic:103288413692411914	Fica no slot de entrada do Dessequenciador
+Mechanic:103288413692411915	Alterne para trocar.
+Mechanic:103288413692411916	Carvão
+Mechanic:103288413692411917	Salitre
+Mechanic:103288413692411918	Cultura Catalítica
+Mechanic:103288413692411919	Enxofre
+Mechanic:103288413692411920	Pólvora
+Mechanic:103288413692411921	Impuro demais (abaixo de {0}%)
+Mechanic:103666392918441984	<b>Desmontar</b> {0}
+Mechanic:103666392918441985	Tudo que sobrar dentro será destruído.
+Mechanic:103666392918441986	Uma seção desta Máquina Arruinada nunca foi aberta. Se você desmontar agora, tudo que ainda estiver dentro será destruído junto. Tem certeza de que quer fazer isso?
+Mechanic:103666392918441987	Esta Máquina Arruinada ainda guarda itens que valem cerca de {0} Créditos. Se você desmontá-la, eles serão destruídos junto. Tem certeza de que quer fazer isso?
+Mechanic:103666392918441988	Você pode desmontá-la com {0} para virar sucata. Tudo que sobrar dentro será destruído.
+Mechanic:103666392918441989	Também remove os parafusos de uma Máquina Arruinada e extrai seus dispositivos antiviolação, como uma Chave de Fenda.
+Mechanic:103666392918441990	Pólvora necessária: {0} usos
+UI:55710344593408	Continuar
+UI:55727805480960	Sobreposição do Tutorial (O)
+UI:55768439898112	Opções
+UI:55807065243648	Menu Principal
+UI:55856922935296	Sair do Jogo
+UI:58797314588672	Seu saldo atual de Créditos
+UI:59349180137472	Aguarde
+UI:59446253109248	Dispensar todos os clientes restantes e encerrar o dia
+UI:59613819748352	Ainda não dá para encerrar o dia, tem gente importante na fila
+UI:59636871643136	Começar o dia
+UI:59652143104000	O dia acabou
+UI:60775671316480	Ver o Calendário
+UI:62907535376384	Abrir o Tablet
+UI:63130466828288	Você não pode chamar o próximo cliente agora
+UI:63189254193152	Você não pode chamar o próximo cliente, a Loja está fechada
+UI:63233680261120	Dispensar o cliente atual e chamar o próximo
+UI:63266530050048	Você não pode dispensar o cliente atual agora
+UI:63322666614784	Chamar o próximo cliente
+UI:64156087402496	Há {count} clientes esperando na fila.
+UI:77168739401728	Transferir todos os itens
+UI:77365632614400	Você não pode dispensar o cliente atual agora
+UI:77786434551808	Dispensar o cliente atual sem chamar o próximo

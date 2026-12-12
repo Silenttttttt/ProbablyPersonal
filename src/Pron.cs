@@ -30,14 +30,19 @@ public static class Pron
         if (lang != null && lang.StartsWith("pt", StringComparison.Ordinal))
         {
             bool f = g > 0;
-            return text
+            text = text
                 .Replace("{They}", f ? "Ela" : "Ele")
                 .Replace("{they}", f ? "ela" : "ele")
                 .Replace("{them}", f ? "ela" : "ele")
+                .Replace("{theirs}", f ? "dela" : "dele")
                 .Replace("{their}", f ? "dela" : "dele")
                 .Replace("{O}", f ? "A" : "O")
                 .Replace("{o}", f ? "a" : "o")
                 .Replace("{um}", f ? "uma" : "um");
+            if (text.IndexOf('{') < 0)
+            {
+                return text;
+            }
         }
 
         bool one = g != 0;
@@ -47,6 +52,7 @@ public static class Pron
             .Replace("{They}", g > 0 ? "She" : g < 0 ? "He" : "They")
             .Replace("{they}", g > 0 ? "she" : g < 0 ? "he" : "they")
             .Replace("{them}", g > 0 ? "her" : g < 0 ? "him" : "them")
+            .Replace("{theirs}", g > 0 ? "hers" : g < 0 ? "his" : "theirs")
             .Replace("{their}", g > 0 ? "her" : g < 0 ? "his" : "their")
             .Replace("{are}", one ? "is" : "are")
             .Replace("{were}", one ? "was" : "were")

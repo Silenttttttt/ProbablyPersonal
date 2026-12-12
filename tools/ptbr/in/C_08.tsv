@@ -1,0 +1,289 @@
+UI:190128458822369280	At least one item must stay allowed.
+UI:190128458822369281	Shopkeeper
+UI:190788156584148992	Prove that you own the game to this mod's online service
+UI:195426843716534272	{0} declares capabilities mods can no longer use:\\n{1}\\n\\nThe mod author needs to update it. Details are in the console (mod-scan).
+UI:195426843792031744	Uses capabilities the next game update refuses ({0}). The mod author needs to update it.
+UI:195426843792031745	Keep running code in the background, even after the game switches the mod off
+UI:195426843792031746	Move and resize the game window on your monitors
+UI:195426843792031747	it tried to run developer console commands from its own code, which mods are never allowed to do
+UI:195426843792031748	Pinned
+UI:195426843792031749	Pinned items are not sold. Unpin it to offer it.
+UI:195426843792031750	No retired merchant visits your store yet.
+UI:195426843792031751	Visits: {0}
+UI:195426843792031752	General scavenger
+UI:195426843792031753	Barter customers
+UI:195426843792031754	Inspectable item seller
+UI:195426843792031755	Visits: at random
+UI:195426843792031756	Food buyers
+UI:195426843792031757	Weapon buyers
+UI:195426843792031758	Household goods buyers
+UI:195426843792031759	Retired Merchants:
+UI:195426843792031760	Buyers:
+UI:195426843792031761	Sellers:
+UI:195426843792031762	Special:
+UI:195426843792031763	Bulk food scavenger
+UI:195426843792031764	Water sellers
+UI:195426843792031765	Material sellers
+UI:195426843792031766	Medical sellers
+UI:195426843792031767	Checking the mod uploader's Steam account...
+UI:195426843792031768	The mod uploader's Steam profile is private.
+UI:195426843792031769	Mod uploader's Steam account created on {0} ({1})
+UI:195426843792031770	The mod uploader's Steam account could not be checked.
+UI:195426843792031771	today
+UI:195426843792031772	Inspectable Items:
+UI:201705094353043456	An item that is not allowed is no longer brought by any random seller. A seller who only sells that item stops visiting.
+UI:201705094382403584	Stock page: {0} / {1}
+UI:201705094382403585	{0} offer: {1}% off for reputation
+UI:201705094382403586	Discount given
+UI:201705094382403587	Reputation
+UI:201705094382403588	+{0} rep
+UI:201705094382403589	Give {0}% Discount
+UI:201705094382403590	Charge Full Price
+UI:201705094382403591	Paid in goods: {0}% of the reward
+UI:201705094382403592	Reward in goods
+UI:201705094382403593	Choose your reward
+UI:201705094382403594	Dismiss the customer when you are done.
+UI:201705094382403595	Reward left
+UI:201705094382403596	Selected
+UI:201705094382403597	Take Items ({0})
+UI:201705094382403598	External
+UI:201705094382403599	Internal
+UI:201705094382403600	Cache
+UI:201705094382403601	Advanced Chemistry Guide
+UI:201705094382403602	Charcoal Recipe
+UI:201705094382403604	- Attach a liquid container to the Blender\n- Add a few Meal Caps, Dream Caps or Nutrifruits\n- Blend the ingredients
+UI:201705094382403605	Step 2: Evaporation
+UI:201705094382403606	- (Optional) For Nutrifruits only: add Acidic Solution equal to the volume of Protein, then filter the solution with a Water Filter to remove large sized contaminants\n- Insert the container into the Evaporator\n- Make sure the Evaporator is powered with an Energy Cell\n- Wait until the next day for the Evaporator to work
+UI:201705094382403607	Step 3: Charring
+UI:201705094382403608	- (REQUIRED) The container must be completely dry\n- Insert it into an upgraded Heating Plate\n- Heat the container to 130-150C to turn Plant Matter and Starch into Charcoal
+UI:201705094382403609	WARNING: CHARCOAL WILL BURN ABOVE 150°C
+UI:201705094382403610	Saltpeter Recipe
+UI:201705094382403611	Premade Saltpeter with impurities, can be found in Restricted Chemical Supplies
+UI:201705094382403613	- Attach a liquid container to the Blender\n- Add a few Animal Feces\n- Blend the ingredients to get Organic Waste
+UI:201705094382403614	Step 2: Cultivation
+UI:201705094382403615	- Add Catalytic Culture (Found in Common Chemical Supplies) equal to 1/20 the volume of Organic Waste\n- Add Mineral equal to 1/40 the volume of Organic Waste (Hydroponic Nutrient Tablet)\n- Keep the container at 20-40C
+UI:201705094382403616	WARNING: HEAT ABOVE 70°C, CHLORINE AND UV WILL DESTROY THE CATALYTIC CULTURE
+UI:201705094382403618	- Add water, then filter the solution with a Water Filter to remove large sized contaminants\n- Heat the solution to 100C to destroy the Catalytic Culture\n- Insert the container into the Evaporator and wait until the next day for the Evaporator to work
+UI:201705094382403619	Gunpowder Recipe
+UI:201705094382403621	- Prepare Saltpeter and Charcoal (see the previous pages)\n- Sulfur can be found in Common Chemical Supplies
+UI:201705094382403622	Step 2: Mixing
+UI:201705094382403623	- Add Saltpeter, Charcoal and Sulfur to a container in a 75/15/10 ratio\n- For one batch: 37.5 ml Saltpeter, 7.5 ml Charcoal and 5 ml Sulfur\n- The ingredients will combine into Gunpowder
+UI:201705094382403624	Note: Do not filter the mixture, Charcoal and Sulfur would be removed
+UI:201705094382403625	Step 3: Packaging
+UI:201705094382403626	- (REQUIRED) Make sure the mixture is dry, then insert the container into the Chem Finisher\n- Select Gunpowder as the recipe\n- Press the "Output" button\n- Each press uses 50 ml of the mixture
+UI:201705094382403627	Step 4: Yield
+UI:201705094382403628	- Higher purity will yield additional usable Gunpowder\n- The Chem Finisher will not accept Gunpowder below 45% purity
+UI:202056463987556352	Recipes in Memory: {0}
+UI:202056464012722176	Scan All Owned Chips
+UI:202056464012722177	Active
+UI:202056464012722178	Delete
+UI:202056464012722179	Unknown recipe ({0})
+UI:202434314658168832	{0}: your first upgrade from another profession costs {1}% of its normal price.
+Item:5225789046784	ETERNAL Rejuvenation Serum
+Item:5296811196416	A sleek glass jar containing a shimmering serum.
+Item:5267547537408	A sought-after luxurious serum designed to rejuvenate and restore skin using ethically sourced stem cells.
+Item:140582820036608	Box of PAX Tampons
+Item:140582824230912	Promising protection and discretion, sanitary products like these are a luxury that few in the Lower Levels can afford.
+Item:140582824230913	Pack of Hemingway Cigarettes
+Item:140582824230914	The most luxurious smoking experience one can have, with a flavor, and a price tag, that makes sure you remember it.
+Item:140582824230915	Box of REX Condoms
+Item:140582824230916	Surprisingly common in the Lower Levels thanks to a subsidised distribution program. Population control, after all, is cheaper than riot control.
+Item:140582824230917	Bottle of 4 In 1 Wash
+Item:140582824230918	Shampoo, conditioner, body wash and toothpaste, all in one convenient bottle, with rejuvenating Nutrifruit extract.
+Item:140582824230919	Tube of Toothpaste
+Item:140582824230920	A minty gel that promises fresh breath.
+Item:140582824230921	Roll of Paper Towels
+Item:140582824230922	Roll of Toilet Paper
+Item:140582824230923	Affordable toilet paper that offers strength and reliability. Two-ply is a luxury in the Lower Levels.
+Item:140582824230924	Water Testing Kit
+Item:140582824230925	A small bottle of color strips used to test water quality.
+Item:140582824230926	Water Testing Strip
+Item:140582824230927	A testing strip used to accurately determine the quality of a water sample.
+Item:140582824230928	UV Lamp
+Item:140582824230929	Can be used on a water container.
+Item:140582824230930	A lamp that emits ultraviolet light to kill bacteria and other microorganisms.
+Item:140582824230931	AquaScan
+Item:140582824230932	A device used to accurately determine the quality of a water sample. Displays detected impurities.
+Item:140582824230933	Scav Scanner
+Item:140582824230934	A device that improves your chance of finding valuables when scavenging. (You can only benefit from one Scav Scanner at a time.)
+Item:140582824230935	Ever wanted a third eye? Or a second nose? Cut through the clutter with a Scav Scanner!
+Item:140582824230936	Bottle of Water Purification Tablets
+Item:140582824230937	A small bottle of tablets used to purify water.
+Item:140582824230938	Water Purification Tablet
+Item:140582824230939	Eliminate large amount of microbial contaminants and partially reduce chemical contaminants. No effect against other types of contaminants.
+Item:140582824230940	Hydroponic Nutrient Tablet
+Item:140582824230941	Contains minerals that are essential for plant growth. Can be added to a water container.
+Item:140582824230942	Do Not Consume. For hydroponic use only.
+Item:140582824230943	Hydroponic Nutrient Tablet Bottle
+Item:140582824230944	A bottle containing hydroponic nutrient tablets
+Item:140582824230945	Do Not Consume. For hydroponic use only.
+Item:140582824230946	Kotton Fabric
+Item:140582824230947	Used in chemistry to strain large particles from liquids. Far too coarse for water purification.
+Item:140582824230948	A versatile fabric made of organic fibers. Commonly used for reinforced workwear and shock-insulating wraps.
+Item:140582824230949	Water Filter
+Item:140582824230950	Slightly improves water purity when used inside a filter system. Ineffective above a certain threshold.
+Item:140582824230951	A lightweight, consumer grade filter.
+Item:140582824230952	Hydroreed Filter
+Item:140582828425216	Remove certain type of contaminants when used inside a filter system
+Item:140582828425217	A biological filter grown from Hydroreed.
+Item:140582828425218	Lottery Ticket
+Item:140582828425219	The winning numbers are revealed each Saturday morning.
+Item:140582828425220	A jackpot ticket could buy you a lifetime in the Upper Levels' safety and comfort.
+Item:140582828425221	Old Lottery Ticket
+Item:140582828425222	A worthless ticket from the Lower Levels Lottery. No winning numbers, just faded hope.
+Item:140582828425223	A jackpot ticket could buy you a lifetime in the Upper Levels' safety and comfort.
+Item:140582828425224	SYNC Neuroactive Perfume
+Item:140582828425225	Use to boost trading bonus by 15% with the current customer. You can only benefit from the effects of one perfume at a time.
+Item:140582828425226	Developed from grief therapy research, this perfume use adaptive scent-mapping tech to evoke positive personal memories. Common in high-end hospitality venues, where workers found that the tips earned by wearing the perfume more than make up for the price tag.
+Item:140582828425227	L'ESSENCE Pheromone Perfume
+Item:140582828425228	Use to boost trading bonus by 25% with the current customer. You can only benefit from the effects of one perfume at a time.
+Item:140582828425229	An illegal fragrance formulated from engineered human pheromones. It pushes attraction and emotional receptivity. Despite being illegal, it is highly sought after by social climbers in the Upper Levels.
+Item:140582828425230	Screwdriver
+Item:140582828425231	The humble screwdriver, a common fixture of the spare drawers of citizens in the Upper and Lower Levels alike.
+Item:140582828425232	While carrying this, scavenging in the Dumping Grounds yields 10% more Screws.
+Item:140582828425233	Plasma Cutter
+Item:140582828425234	High frequency ignition plasma cutter. Manufactured for guaranteed stability, and a fast, strong and smooth cut.
+Item:140582828425235	Can be used to salvage Scrap Metal by disassembling broken machines. While carrying this, scavenging in the Dumping Grounds yields 10% more Scrap Metal.
+Item:140582828425236	Wire Cutter
+Item:140582828425237	Spring action ensures good leverage and reduces strain on the user, while the soft rubber handles give good grip and comfort.
+Item:140582828425238	Can be used to salvage Wire by disassembling broken machines. While carrying this, scavenging in the Dumping Grounds yields 10% more Wire.
+Item:140582828425239	Portable XRay Scanner
+Item:140582828425240	Can be use to see what's inside sealed containers.
+Item:140582828425241	Labeler
+Item:140582828425242	Used to edit the label of an item.
+Item:140582828425243	Magnifying Glass
+Item:140582828425244	Used to inspect certain items more closely.
+Item:140582828425245	Water Neon Sign
+Item:140582828425246	A neon sign that, when placed in the Display Case, will attract customers willing to sell Water.
+Item:140582828425247	Expedition Sign
+Item:140582828425248	Place it in the display case to attract new hirelings for hire and current hirelings ready for expedition.
+Item:140582828425249	Disposable Turbo Booster
+Item:140582828425250	A tool that can immediately power machines that require time to operate. Ensure the target machine has all the necessary inputs before using. Consumed upon use.
+Item:140582828425251	Advanced Turbo Booster
+Item:140582828425252	A tool that can immediately power machines that require time to operate. Ensure the target machine has all the necessary inputs before using. Recharges over time. This advanced version will not be consumed upon use.
+Item:140582828425253	Plastic Explosive
+Item:140582828425254	Handle with care.
+Item:140582828425255	Plastic Explosive (Armed)
+Item:140582828425256	3... 2... 1... KABOOM!!
+Item:140582828425257	Backpack (Small)
+Item:140582828425258	A compact, well-worn backpack with reinforced stitching. Lightweight but roomy enough for essential supplies.
+Item:140582828425259	Backpack (Basic)
+Item:140582828425260	Backpack (Army-Issue)
+Item:140582828425261	A heavy duty backpack designed for military use. The fabric are very durable and some soldier wear it in the front to use it as additional armor when in battle.
+Item:140582828425262	Backpack (Large)
+Item:140582828425263	Large Military Backpack
+Item:140582828425264	A heavy duty backpack designed for military use. The fabric are very durable and some soldier wear it in the front to use it as additional armor when in battle.
+Item:140582828425265	Satchel (Small)
+Item:140582828425266	Packet of Nutrifruit Seeds
+Item:140582828425267	Security Department Supply Crate
+Item:140582828425268	A locked crate. Labeled for the Station Security Armory. Full of supplies. Access card required.
+Item:140582828425269	Engineering Foundry Supply Crate
+Item:140582828425270	A locked crate. Labeled for the Station Engineering Foundry. Full of supplies. Access card required.
+Item:140582828425271	Those hard hats will regret losing their tools...
+Item:140582828425272	Medical Bay Supply Crate
+Item:140582828425273	A locked crate. Labeled for the Station Medical Bay. Full of supplies. Access card required.
+Item:140582828425274	Surely these missing supplies won't cost anyone their lives... right?
+Item:140582828425275	Security Department Evidence Locker
+Item:140582828425276	There's enough here to put the entire Lower Levels behind bars.
+Item:140582828425277	A locked crate. Labeled for the Station Security Evidence Locker. Valuable. Access card required.
+Item:140582828425278	Service Department Supply Crate
+Item:140582828425279	A secure crate. Labeled for the Station Service Department. Full of supplies. Access card required.
+Item:140582828425280	The Station Service Department distributes utility supplies to those who need, or pay, for them.
+Item:140582828425281	Red Imp Beer Case
+Item:140582828425282	High Durability Internal Springs
+Item:140582828425283	A set of advanced internal springs that improve the cycling and resistance to failure under stress.
+Item:140582828425284	Tuned Trigger Group
+Item:140582828425285	A trigger group that improves the trigger pull. Reduces trigger pull weight and creep.
+Item:140582828425286	Match Grade Barrel
+Item:140582828425287	A high precision barrel that improves accuracy.
+Item:140582828425288	Pistol Auto Sear
+Item:140582828425289	A special handgun mod. When installed, it alters the internal mechanics so that the gun fires continuously as long as the trigger is held down.
+Item:140582828425290	Ammo Display
+Item:140582828425291	A smart display that shows the current ammo count and ammo type.
+Item:140582828425292	Tactile Memory Grip Gel
+Item:140582828425293	Bio-reactive gel under grip surface conforms subtly to user's hand.
+Item:140582828425294	Red Dot Sight
+Item:140582828425295	A legacy compact red dot sight for quick target acquisition.
+Item:140582828425296	Makeshift Red Dot Sight
+Item:140582828425297	A 3D printed RDS with a red LED and plastic lens. It is not very reliable, but it works surprising well.
+Item:140582828425298	Suppressor
+Item:140582828425299	A simple multi-caliber suppressor that reduces the noise of gunfire, making it harder to detect.
+Item:140582828425300	Night Owl Suppressor
+Item:140582828425301	A sophisticated multi-caliber suppressor that reduces the noise of gunfire, making it harder to detect.
+Item:140582828425302	Makeshift Suppressor
+Item:140582828425303	A makeshift suppressor made from a plastic bottle and scrap metal.
+Item:140582828425304	Attachable Extended Barrel
+Item:140582828425305	A multi-caliber extended barrel that improve bullet velocity and accuracy.
+Item:140582828425306	Compensator
+Item:140582828425307	A muzzle device that reduce muzzle rise when firing by redirecting escaping gases
+Item:140582828425308	Laser Sight
+Item:140582828425309	A simple laser sight that projects a beam onto the target, improving ergonomic.
+Item:140582828425310	Target Acquisition Device
+Item:140582828425311	A smart tactical device that projects a beam onto the target based on various conditions.
+Item:140582828425312	Toy Laser Pointer
+Item:140582828425313	A low powered toy laser pointer.
+Item:140582828425314	Bipod
+Item:140582828425315	A bipod that can be attached to firearms, providing stability.
+Item:140582828425316	Underbarrel 25mm Grenade Launcher
+Item:140582828425317	A compact 25mm underbarrel grenade launcher.
+Item:140582828425318	Foregrip
+Item:140582828425319	10mm Magazine
+Item:140582828425320	A 9 round compact 10mm magazine.
+Item:140582828425321	High Capacity 10mm Magazine
+Item:140582828425322	A 14 round high capacity 10mm magazine.
+Item:140582828425323	Extended 10mm Magazine
+Item:140582828425324	A 19 round extended 10mm magazine.
+Item:140582828425325	10mm SMG Magazine
+Item:140582828425326	A 20 round 10mm magazine specially made for the Peacemaker Heavy SMG.
+Item:140582828425327	10mm High Capacity SMG Magazine
+Item:140582828425328	A 35 round 10mm magazine specially made for the Peacemaker Heavy SMG.
+Item:140582828425329	10mm SMG Box Magazine
+Item:140582828425330	A 150 round 10mm magazine specially made for the Peacemaker Heavy SMG.
+Item:140582828425331	.22 Magazine
+Item:140582828425332	A cheap 3D printed 12 round compact .22 magazine.
+Item:140582828425333	High Capacity .22 Magazine
+Item:140582828425334	A cheap 3D 24 round compact .22 magazine.
+Item:140582828425335	Extended .22 Magazine
+Item:140582828425336	A cheap 3D 48 round compact .22 magazine.
+Item:140582828425337	Guardian Stock
+Item:140582828425338	A sturdy stock compatible with Meridian firearms, designed to improve recoil handling.
+Item:140582828425339	Buckler Stock
+Item:140582828425340	A short stock compatible with Meridian firearms, designed to improve recoil control without sacrificing ergonomic.
+Item:140582828425341	Metal Ingot
+Item:140582828425342	Chemical Supplies (Common)
+Item:140582828425343	Can be unpacked into items that are useful for basic chemical crafting.
+Item:140582828425344	A collection of common chemical supplies you could likely find in the Station Hardware Depot.
+Item:140582828425345	Chemical Supplies (Restricted)
+Item:140582828425346	Can be unpacked into items that are useful for advanced chemical crafting.
+Item:140582828425347	A collection of restricted chemical supplies needed for crafting narcotics, or explosives.
+Item:140582828425348	Medical Supplies (Common)
+Item:140582828425349	A collection of common medical supplies, mostly over-the-counter pharmacy items.
+Item:140582828425350	Medical Supplies (Restricted)
+Item:140582828425351	A collection of restricted medical supplies, necessary for the care of the Station's infirm.
+Item:140582828425352	Scrap Metal
+Item:140582828425353	Can be smelted into Metal Ore. With limited resources available on the Station, salvage and recycling are important habits.
+Item:140582828425354	Junk
+Item:140582828425355	Broken scraps and useless rubbish. Barely recyclable, worth next to nothing.
+Item:140582828425356	Metal Ore
+Item:140582828425357	Rare Metal Ore
+Item:140582828425358	Electronic Parts (Common)
+Item:140582828425359	An assortment of all kinds of useful, if common, electronics: connectors, switches, capacitors, processors and processing units...
+Item:140582828425360	Electronic Parts (Rare)
+Item:140582828425361	An assortment of uncommon, high-end electronic parts. A certain inventor would be very interested in this...
+Item:140582828425362	Wire
+Item:140582828425363	A bundle of electrical wires. From the looks of it, it was harvested from somewhere...
+Item:140582828425364	3D Printing Filament
+Item:140582828425365	A spool of premium filament for use in a 3D printer. Made from recycled plastics where possible. 
+Item:140582828425366	Gun Parts
+Item:140582828425367	Obtained from disassembling firearm with a screwdriver. Can be used to refurbish used firearms. Repeated attempts will increase refurbish chance.
+Item:140582828425368	A collection of internal gun parts, including screws, springs, and other small components.
+Item:140582828425369	Radioactive Waste
+Item:140582828425370	Radioactive waste material. Handle with care.
+Item:140582828425371	A collection of hazardous nuclear waste. No one wants to deal with this stuff.
+Item:140582828425372	Flux Smelting Agent (Basic)
+Item:140582828425373	A useful additive that improves the purity of Metal Ore when used during smelting. It is consumed in the process.
+Item:140582828425374	Flux Smelting Agent (Advanced)
+Item:140582828425375	A useful additive that improves the purity of Metal Ore when used during smelting. Reusable. 
+Item:140582828425376	Liberator 3D Printed Pistol
+Item:140582828425377	A low cost plastic 3D printed pistol.
+Item:140582828425378	Doesn't get cheaper than this. It's good for a few shots.

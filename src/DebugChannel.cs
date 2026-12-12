@@ -90,7 +90,7 @@ public static class DebugChannel
             {
                 // loadsave <title>: press Load Latest on the save card with
                 // exactly this title (and only the test save may be named).
-                if (rest != "Rat Wrangler")
+                if (rest != "Rat Wrangler" && rest != "Criador de Ratos")
                 {
                     return "refused: only the test save (Rat Wrangler) can be loaded from here";
                 }

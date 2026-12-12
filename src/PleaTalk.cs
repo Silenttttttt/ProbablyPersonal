@@ -410,7 +410,7 @@ public static class PleaTalk
                 Person q;
                 if ((l.Kind == "family" || l.Kind == "partner" || l.Kind == "friend") && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive)
                 {
-                    string rel = Kin.RoleName(l, q) ?? (l.Kind == "family" ? "relative" : l.Kind);
+                    string rel = Kin.RoleName(l, q) ?? (l.Kind == "family" ? Tr.T("relative") : l.Kind);
                     tail = One(Tr.T("My ") + rel + " " + q.Name + Tr.T(" will hear how this goes."), q.Name + Tr.T("'s my ") + rel + Tr.T(". We look out for each other."), Tr.T("My ") + rel + ", " + q.Name + Tr.T(", told me to try your shop."));
                     break;
                 }
@@ -571,7 +571,7 @@ public static class PleaTalk
             return false;
         }
 
-        string who = aid != null && !string.IsNullOrEmpty(aid.Name) ? aid.Name : "They";
+        string who = aid != null && !string.IsNullOrEmpty(aid.Name) ? aid.Name : Tr.T("They");
         Person p = Aftermath.PersonFor(aid);
         string trait = p != null ? p.Trait : null;
         int tier = aided && aid != null ? aid.Tier(Aftermath.NeedFor(id)) : -1;

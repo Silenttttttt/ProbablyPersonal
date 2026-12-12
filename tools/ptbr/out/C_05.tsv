@@ -1,0 +1,178 @@
+UI:78076277735424	O cliente atual já foi denunciado
+UI:78589987700736	O cliente atual não pode ser denunciado
+UI:78608509747200	Chamar a Segurança
+UI:79608394072064	Gravador
+UI:79732914569216	Caixa de Sugestões
+UI:79830084009984	Ir Dormir
+UI:79925714141184	Você não pode dormir com a Loja aberta
+UI:79972023451648	Você não pode dormir agora
+UI:80315113324544	Ver Pedidos do Mercado
+UI:174603755110400	Salvando...
+UI:93578349003980800	Procurado
+UI:93578396634497024	Segurança
+UI:93578957761069056	Departamento de Segurança
+UI:93579052590088192	Ficha na Segurança
+UI:93579553721335808	Perfil
+UI:93579670658531328	NOME
+UI:93579693173555200	LOCAL
+UI:93579716393222144	OCUPAÇÃO
+UI:93579789374111744	NOTA DO OFICIAL RESPONSÁVEL
+UI:93579754880155648	ATIVIDADES CRIMINOSAS SUSPEITAS
+UI:93580455396032512	O LOJISTA
+UI:93580519317225472	NÍVEIS INFERIORES
+UI:93580721717559296	COMERCIANTE
+UI:93580866337161216	INFORMAÇÕES ADICIONAIS
+UI:93581231879143424	AÇÃO RECOMENDADA
+UI:93581300363739136	OFICIAL DO CASO
+UI:93581591477796864	OPERAÇÃO ATIVA
+UI:93581674730536960	ANDAMENTO DA INVESTIGAÇÃO
+UI:93581707546771456	PENA PREVISTA
+UI:93581860617895936	///CONFIDENCIAL///NÃO DISTRIBUIR///
+UI:93587912008712192	RASPE E GANHE
+UI:93588131404365824	COMO GANHAR
+UI:93588417753694208	2 IGUAIS = 10 CRÉDITOS
+UI:93588465635868672	3 IGUAIS = 75 CRÉDITOS
+UI:93588481234485248	2 NUTRIFRUTAS = 30 CRÉDITOS
+UI:93588581063114752	3 NUTRIFRUTAS = 350 CRÉDITOS
+UI:93598206919491584	Rede do Wild
+UI:93598467398352896	Desbloquear
+UI:96051782333808640	Rotuladora
+UI:96052992709279744	Comissão de Comércio da Estação
+UI:96053216886439936	Manual de Autenticidade dos Cigarros Hemingway
+UI:96053359593439232	Cigarros Hemingway falsificados são comuns na estação. O valor deles, assim como a qualidade, é bem menor que o dos cigarros Hemingway originais. 
+UI:96053451670994944	Problemas nas Letras
+UI:96054067961053184	As diferenças devem ser óbvias à primeira vista.
+UI:96053659368734720	Problemas no Logo
+UI:96053957164318720	Problemas na Cor
+UI:96053984980942848	Problemas no Lacre de Segurança
+UI:96054690999746560	Erros de ortografia, texto desalinhado ou impressão irregular no maço, diferenças de cor, fonte ou letras faltando indicam fraude.
+UI:96054818166849536	Original
+UI:96054861590478848	Fonte Incorreta
+UI:96054893702070272	Ortografia Incorreta
+UI:96056281177833472	Use a cartela de cores para comparar
+UI:96054988258459648	Incorreto
+UI:96054942020452352	Exemplo Incorreto
+UI:96056565048328192	Cigarros Hemingway nunca são vendidos sem lacre de segurança. Se o lacre estiver faltando ou rompido, o cigarro é falsificado.
+UI:96057260392628224	Manual de Autenticidade do Vale-Refeição da República
+UI:96057349144100864	Como parte da generosíssima iniciativa de bem-estar social da República, Vales-Refeição são distribuídos regularmente entre os mais necessitados dos Níveis Inferiores. Eles podem ser usados para comprar itens essenciais em lojas apoiadas pela República. Mas fique atento: Vales-Refeição falsificados não são raros nos Níveis Inferiores.
+UI:96057513896361984	Procure erros de ortografia e texto obviamente desalinhado. Diferenças de cor, fonte ou letras faltando também são comuns em falsificações.
+UI:96057755253391360	(Incorreto se faltar o logo)
+UI:96058034761809920	Se o Vale-Refeição tiver valor impresso de 160 Créditos ou mais, ele terá lacre de segurança. Vales-Refeição abaixo de 160 Créditos não têm lacre de segurança.
+UI:96058168140677120	Valor do Vale
+UI:96058204379463680	Vales-Refeição SÓ são emitidos nos valores de:\n40 Créditos, 80 Créditos,\n120 Créditos, 160 Créditos,\n200 Créditos, 240 Créditos
+UI:96058228136001536	Chip
+UI:96058254006468608	Todo Vale-Refeição tem um chip. Se o chip estiver faltando ou danificado, o Vale-Refeição é inutilizável, mesmo sendo original. 
+UI:96059018745528320	Manual do Usuário do Injetor de Immunivax
+UI:96059108805623808	Um imunorregulador de alta precisão desenvolvido para suprimir temporariamente os efeitos da doença autoimune mortal Colapso Sentinela.
+UI:96059345028825088	Problemas no Indicador
+UI:96059529305571328	Exemplo:
+UI:96059675703558144	Vencido
+UI:96059701712437248	Vazio
+UI:96059889814388736	Problemas no Rótulo
+UI:96059996320350208	(Falsificado se faltar o rótulo)
+UI:96060274918604800	SÓ Estojo Correto
+UI:96060400747724800	Erros Possíveis:\n -Ortografia\n -Falta Nome da Empresa\n -Falta Nome do Produto\n -Diferença Grande na Fonte
+UI:96060752268148736	Número de Série
+UI:96060973857423360	Todo Injetor de Immunivax DEVE ter um número de série válido de sete dígitos. Os três primeiros dígitos são o número do lote. Faixa válida: 1250000-4559999.
+UI:96061056065781760	Aviso de Recall (Número do Lote): 250, 251, 301, 355, 385, 386, 421\n
+UI:96061186227617792	Exemplo de Recall (INUTILIZÁVEL)
+UI:96061727754207232	Problemas no Corpo
+UI:96061800735096832	Se houver qualquer dano visível no injetor, como rachaduras, ele é considerado Inutilizável
+UI:96061957102944256	Cores Principais Corretas
+UI:96062623657541632	Comissariado
+UI:96062734018068480	Comprar
+UI:96062866713264128	Ficha do Comissariado Resgatada:
+UI:96063002021511168	Resgatar Vales-Refeição Válidos
+UI:96063130195247104	Resgatar Toda Loteria Premiada
+UI:96063415374364672	"O poder existe para elevar, não para oprimir."
+UI:96064079886336000	Confrontar
+UI:96064044792594432	Igualar Rótulo
+UI:96064603201257472	Finalizador Químico
+UI:96065702779994112	Escritura de Propriedade
+UI:96065787035172864	Este documento certifica o portador como legítimo proprietário do imóvel comercial localizado em:\n\nNível Inferior, Setor 14\n\nEsta escritura concede ao portador plenos direitos de propriedade sobre o referido imóvel, com efeito imediato após a quitação da dívida conforme descrito nas Escrituras de Acordo e o pagamento integral do preço de compra acordado.\n\nA propriedade do imóvel inclui os seguintes direitos:\n\nDireito de Operação e Gestão - Controle total e responsabilidade assumida sobre as operações e atividades diárias.\nDireito de Reforma ou Alteração - Sujeito às leis e normas de zoneamento do setor aplicáveis.\nDireito de Venda ou Transferência - Sujeito à aprovação da autoridade governante da estação e de acordo com todas as regras e normas aplicáveis.
+UI:96065848574001152	O Lojista
+UI:96065889678180352	O Senhorio
+UI:96066893626785792	Contrato de Locação
+UI:96067891871137792	SEÇÃO 1: PARTES\nO Senhorio: ("Locador"),\nO Lojista: ("Locatário").\n\nSEÇÃO 2: IMÓVEL\nO Locador aluga ao Locatário para a operação de um negócio comercial, sujeito aos termos e condições aqui descritos.\n\nSEÇÃO 3: CONDIÇÕES DO ALUGUEL\nValor do Aluguel: Indeterminado        \nPeriodicidade: A Cada Sete Dias\n\nSEÇÃO 4: FALTA DE PAGAMENTO\nSe o Aluguel não for pago até o vencimento, o Locatário terá direito a um único período de carência durante a vigência deste Contrato. Qualquer Aluguel não pago será somado ao Aluguel da semana seguinte. Não pagar o valor total reajustado até o vencimento seguinte constituirá violação deste Contrato.\n\nCláusula de Despejo: Se o Locatário não pagar o Aluguel ou o Aluguel reajustado conforme descrito, o Locador se reserva o direito de rescindir este contrato e iniciar o procedimento de despejo conforme os Regulamentos da Estação.\n\nSEÇÃO 5: REAJUSTE DO ALUGUEL\nAumento do Aluguel: O Locador se reserva o direito de reajustar o Aluguel em até 5% do valor atual para a semana seguinte.
+UI:96068981312241664	Informações da Loteria dos Níveis Inferiores
+UI:96069071271673856	A Loteria dos Níveis Inferiores finalmente voltou! Sua fortuna começa com um único bilhete. Garanta o seu agora!
+UI:96069114858881024	Como a Loteria Funciona
+UI:96069224581873664	Os números da Loteria são sorteados todo sábado de manhã. Os Números Sorteados serão anunciados no jornal.
+UI:96069304206540800	Sistema da Loteria
+UI:96069332459372544	Serão sorteados 6 números diferentes de 1 a 49. Você ganha prêmios conforme quantos dos seus números batem com os seis sorteados.
+UI:96069469126574080	Exemplo de Números Sorteados
+UI:96069476978311168	Exemplo de Números do Bilhete (3 Acertos)
+UI:96069672667758592	Serão sorteados 6 números diferentes de 1 a 49. Você ganha prêmios conforme quantos dos seus números batem com os seis sorteados.
+UI:96070226617876480	6/6 Acertos (Prêmio Máximo)
+UI:96070259631243264	5/6 Acertos
+UI:96070272549699584	4/6 Acertos
+UI:96070284029509632	3/6 Acertos
+UI:97530854868041728	Nota do Mentor: Negociação
+UI:97530854897401856	 1. Arraste o item até o Balcão de Negociação e a Interface de Negociação vai aparecer.\n 2. Um botão vai aparecer se você puder comprar ou vender o item.\n\n Os clientes têm um orçamento limitado para gastar na sua Loja.\n\nVocê vende seus itens automaticamente com margem de varejo.
+UI:97530854897401857	Nota do Mentor: Comida
+UI:97530854897401858	 Comida é a mercadoria mais negociada da estação.\n É muito recomendável manter Comida em estoque, já que os preços de Comida e água podem disparar em tempos de escassez. Todo mundo precisa comer.
+UI:97530854897401859	Nota do Mentor: Atividades Pós-Expediente
+UI:97530854897401860	 Depois de fechar a Loja, você deve ter tempo para visitar um dos vários lugares do Setor.\n Você sempre pode voltar ao Lixão para catar coisas. Sem mochila, não vai conseguir trazer muita coisa para a Loja.\n Leve também uma atadura para se remendar caso se fira enquanto cata. Se você se machucar feio, não vai poder sair por alguns dias.
+UI:97530854897401861	Nota do Mentor: Compra no Atacado
+UI:97530854897401862	 Às vezes os vendedores oferecem desconto se você comprar todos os itens deles. (Isso se chama comprar no "Atacado".)\n\n Você ainda pode examinar cada item da oferta individualmente.
+UI:97530854897401863	Nota do Mentor: Contrabando
+UI:97530854897401864	 Contrabando é qualquer item considerado ilegal pela República. Ter ou vender Contrabando é muito arriscado... e dá uma margem de lucro maior.\n Há 4 níveis de Contrabando:\nNível Baixo (+{0}% de Margem de Lucro): Tecnicamente ilegal, mas a Segurança geralmente ignora, a não ser que esteja na sua cola.\n Nível Médio (+{1}% de Margem de Lucro): Se for encontrado na Inspeção, o item será apreendido.\n Nível Alto (+{2}% de Margem de Lucro): Se for encontrado na Inspeção, o item será apreendido e você vai levar uma multa.\n Nível Crítico (+{3}% de Margem de Lucro): Se for encontrado na Inspeção, a Loja será fechada para sempre e você será preso na hora.\n Além disso, você perde Reputação com a Segurança se encontrarem qualquer Contrabando.
+UI:97530854897401865	Nota do Mentor: Itens Roubados
+UI:97530854897401866	 Negociar itens [Roubados] é ilegal. Cada item roubado tem um valor de Calor; quanto maior o Calor, maior a chance de a Segurança reconhecê-lo na inspeção. Os vendedores dão desconto com base no Calor.\n O Calor diminui aos poucos com o tempo.
+UI:97530854897401867	Nota do Mentor: Inspeção da Segurança
+UI:97530854897401868	 A Segurança da Estação faz inspeções aleatórias atrás de Contrabando. Sua Reputação com a Segurança afeta a gravidade da punição quando encontram Contrabando. Eventos podem afetar a frequência das inspeções na Loja.\n\n Além disso, cada Oficial inspeciona de um jeito. Alguns aceitam suborno; outros podem não revistar todos os recipientes.
+UI:97530854897401869	Serviço de Avaliação
+UI:97530854897401870	 Alguns itens valiosos marcados como [Item de Avaliação] têm estruturas de preço complexas. Clientes vão visitar a Loja e usar seu serviço de avaliação para descobrir o valor do item.\n\n Você recebe uma taxa base pela avaliação, mais um bônus conforme a precisão.\nVocê poderá passar em exames de avaliação e receber uma certificação que aumenta sua taxa base e libera novos tipos de item para avaliar.
+UI:97530854897401871	-A Diretoria
+UI:97530854897401872	Nota do Mentor: Eventos
+UI:97530854897401873	 Certos eventos afetam o preço de mercado dos itens, fazendo-os subir ou cair temporariamente. O Jornal lista a maioria dos eventos em andamento.\n Alguns informantes podem te vender dicas de eventos antes que aconteçam.
+UI:97530854897401874	Nota do Mentor: Oferta de Troca
+UI:97530854897401875	 Às vezes os clientes chegam oferecendo trocar itens em vez de Créditos.\n Diferente das ofertas normais de compra e venda, ofertas de troca não podem ser negociadas.\n Elas também não são afetadas pelos eventos em andamento.
+UI:97530854897401876	Nota do Mentor: Vitrine
+UI:97530854897401877	 Do lado esquerdo da Porta de Enrolar fica a Vitrine, um dos recursos mais importantes da sua Loja.\n Dependendo do tipo de item que você coloca nela, você pode atrair um cliente por dia procurando aquele tipo de item.\n Por exemplo, se você colocar muitos itens de [Comida] e um item [Médico] barato, um cliente comprador de comida vai visitar a loja no dia seguinte.\n O valor total dos itens guardados afeta a classe social do cliente atraído.\nMelhorar a Vitrine permite atrair mais clientes.\n\n <b>Abasteça a Vitrine antes de abrir a Loja todo dia.</b>\n Não deixe Contrabando na Vitrine, ou você será preso.
+UI:97530854897401878	Nota do Mentor: Melhorias
+UI:97530854897401879	 Com o passar dos dias, você vai conhecer várias figuras interessantes que vão oferecer melhorias para a sua Loja, por um preço.\n Essas melhorias podem ser úteis, mas cuidado com o fluxo de caixa e fique de olho no próximo aluguel.
+UI:97530854897401880	Nota do Mentor: Inspeção Visual
+UI:97530854897401881	 Certos itens vêm marcados como examináveis com uma Lupa.\n Use a Lupa em um item examinável para abrir a Bandeja de Inspeção.\n Se houver algum problema com o item, você pode escolher um motivo na parte de baixo da Bandeja de Inspeção para confrontar o cliente.\n <b>Se o item for falsificado, um problema basta para confrontar o cliente.</b>\n\n Se você estiver certo, o cliente ajusta o preço. Se estiver errado, você perde Reputação e o cliente pode ir fazer negócio em outro lugar.
+UI:97530854897401882	Nota do Mentor: Vales-Refeição
+UI:97530854897401883	 Os Vales-Refeição fazem parte de um programa social para ajudar cidadãos elegíveis dos Níveis Inferiores e evitar revoltas.\n Os Vales-Refeição podem ser resgatados e usados no Comissariado para comprar Comida.\n Eles podem ter vários valores. Como só servem para comprar Comida, costumam ser trocados por Créditos abaixo do valor.\n Às vezes os Vales são falsificados e vendidos a vítimas desavisadas, que só descobrem quando não conseguem resgatá-los.
+UI:97530854897401884	Nota do Mentor: O Comissariado
+UI:97530854897401885	 O Comissariado é administrado pela República. Os preços de tudo que é vendido lá são fixos e não são afetados pelo mercado.\n\n Mesmo assim, embora o preço seja fixo, a disponibilidade dos itens é bastante afetada pelo mercado.\n Só Vales-Refeição podem ser usados para comprar no Comissariado.\n\n<u>Visite o Comissariado depois de fechar a Loja para fazer compras.</u>
+UI:97530854897401886	Nota do Mentor: Rótulos
+UI:97530854897401887	 Certos itens podem ser rotulados de novo. Por exemplo, você pode rotular um maço de cigarros falsificado como original para aumentar o preço.\n\n Cuidado — a maioria dos trabalhadores, Oficiais da Segurança e cidadãos dos Níveis Inferiores conhece as fraudes mais comuns. Tentativas de golpe vão falhar e prejudicar sua Reputação.\n Os Scavs também conhecem fraudes, mas muitas vezes não têm o equipamento necessário para testar a autenticidade, quando é preciso.\n Já os Turistas e cidadãos dos Níveis Superiores costumam ser menos atentos.\n Mas, mais cedo ou mais tarde, as pessoas descobrem.
+UI:97530854897401888	Nota do Mentor: Síndrome do Colapso Sentinela
+UI:97530854897401889	 Sinto muito saber que você tem SCS... É uma condição de saúde grave com a qual você vai conviver pelo resto da vida.\n Você vai precisar tomar doses regulares de Immunivax, ou sua saúde vai se deteriorar e sofrer danos permanentes. Dá para pular alguns dias no começo, mas o dano se acumula com o tempo.
+UI:97530854897401890	Lista de Códigos
+UI:97530854897401891	 \n Os seguintes códigos serão usados nos Pedidos do Mercado:\nOperação Futura, Festa de Aniversário\n Injetor de Oxymore, Bebidas\n Ataque, Reunião\nEsconderijo, Horta\n Cartão de Acesso da Segurança, Presente de Casa Nova\n Extração, Férias\nComprometido, Caindo aos Pedaços\n Emergência de Alta Prioridade, Em Cima da Hora\n
+UI:97530854897401892	Um papelzinho discreto com uma chave escrita às pressas do código usado pelos revolucionários.
+UI:97530854897401893	-O Mentor
+UI:97553554441289728	Guia de Avaliação do Ribwich
+UI:97553663073763328	Valor Base
+UI:97553741188481024	Todo Ribwich começa em 150 Créditos. Diferentes condições podem afetar o preço.
+UI:97553814270033920	1. Embalagem, Falsificação e Valor Mínimo
+UI:97553878459662336	2. Data de Produção
+UI:97554477146226688	Um sanduíche de edição limitada da Davre. Hoje fora de linha, o preço não para de subir porque as pessoas continuam comendo.
+UI:97553856145965056	Se a embalagem plástica estiver faltando, rasgada ou for falsificada, o valor final será sempre 40 créditos, independente de qualquer outra coisa. \nNenhum Ribwich pode ter valor final abaixo de 40 créditos, seja qual for a condição.
+UI:97553920436256768	Todo Ribwich tem a data de produção impressa na embalagem. O Ribwich só foi produzido nas seguintes tiragens:
+UI:97553955567747072	1ª Tiragem: Janeiro 425 - Dezembro 429\n2ª Tiragem: Janeiro 432 - Dezembro 438
+UI:97555086788313088	Os Ribwiches produzidos no primeiríssimo mês (01/425) e no último mês (12/438) valem +50 Créditos por razões históricas.
+UI:97555078433259520	Os Ribwiches da primeira tiragem foram feitos com material melhor e valem +80 Créditos
+UI:97555062360686592	Se a data de produção estiver faltando, for inválida ou estiver fora da faixa, ele é falsificado.
+UI:97556559559442432	A Davre usou várias fábricas para produzir e embalar o Ribwich; algumas são conhecidas por ter controle de qualidade melhor ou pior, o que pode afetar a validade do Ribwich.
+UI:97556520833433600	3. Centro de Embalagem
+UI:97556791819026432	Centros de Embalagem de Alta Qualidade: 01, 02, 05, 08, 21, 34\nCentros de Embalagem de Baixa Qualidade: 07, 15, 18, 26, 31
+UI:97556578551250944	Foram usados 35 centros de embalagem no total. Se o número do centro estiver faltando ou for inválido, o Ribwich é falsificado.
+UI:97556665188794368	Ribwiches de centros de alta qualidade valem +50 Créditos
+UI:97556679042580480	Ribwiches de centros de baixa qualidade valem -50 Créditos
+UI:97556690048434176	Exemplo de Ribwich original da segunda tiragem:
+UI:97558344047050752	4. Edição Deluxe
+UI:97558370148204544	Ribwiches com pão de gergelim e picles extra também foram lançados junto com o Ribwich normal e vendidos como Edição Deluxe
+UI:97558401722925056	O Ribwich Edição Deluxe precisa ter pão de gergelim e picles extra. Se tiver só um dos dois, é falsificado.
+UI:97558426083442688	Edições deluxe válidas valem +300 Créditos
+UI:97558450448154624	5. Hambúrguer Duplo
+UI:97558478566768640	Em casos raros, há relatos de que a máquina de embalagem da Davre deu defeito e produziu Ribwiches com dois hambúrgueres. Esses Ribwiches normalmente são retirados e destruídos pela equipe de controle de qualidade, o que torna os Ribwiches de hambúrguer duplo raríssimos.
+UI:97558496883294208	Ribwiches válidos de hambúrguer duplo valem +800 Créditos
+UI:97558508056920064	6. Logo da Davre
+UI:97558545474306048	Todo Ribwich precisa ter o Logo da Davre; se estiver faltando ou incorreto, é falsificado.
+UI:97558562889056256	7. Logo do Ribwich
+UI:97558698344103936	Todo Ribwich da 2ª tiragem tem um adesivo do Ribwich; se estiver faltando ou incorreto, é falsificado. A 1ª tiragem não tem o adesivo do Ribwich.

@@ -1,0 +1,268 @@
+Item:140582832619739	Módulo Hidropônico de Produção de Fillerweed
+Item:140582832619740	Um módulo que aumenta a produção de Fillerweed ao custo de perder as sementes. O efeito único deste módulo não afeta outras plantas. Este efeito não acumula
+Item:140582832619741	Módulo Hidropônico Dream Cap Pesadelo
+Item:140582832619742	Um módulo que concentra as propriedades psicoativas do Dream Cap no cultivo, transformando-o em Nightmare Cap, uma variante tóxica. O efeito único deste módulo não afeta outras plantas.
+Item:140582832619743	Módulo Hidropônico Neutralizador de Dream Cap
+Item:140582832619744	Um módulo que neutraliza todas as propriedades psicoativas do Dream Cap no cultivo, transformando-o em Meal Cap. O efeito único deste módulo acumula, mas não afeta outras plantas.
+Item:140582832619745	Módulo Hidropônico de Nutrifruta
+Item:140582832619746	Um módulo da pastel que faz o Sistema Hidropônico produzir mais Nutrifruta no cultivo. O efeito único deste módulo não afeta outras plantas.
+Item:140582832619747	Módulo Hidropônico Tear Automático de Kotton
+Item:140582832619748	Um módulo que tece a Fibra de Kotton em tecido no cultivo. O efeito único deste módulo não afeta outras plantas.
+Item:140582832619749	Módulo de Recuperação de Solvente do Evaporador
+Item:140582832619750	Módulo de Impressora de Metal
+Item:140582832619751	Um módulo que permite à impressora usar chips de impressão de metal.
+Item:140582832619752	Módulo Transmissor de Alarme
+Item:140582832619753	Transmitindo para: <b>{0}</b> \n Transmitir duas vezes para a mesma facção não tem efeito adicional.
+Item:140582832619754	Este módulo transmite as imagens das suas câmeras de segurança para a facção escolhida.
+Item:140582832619755	Módulo de Fornalha (Alto-Forno)
+Item:140582832619756	Um Módulo especial que modifica a Fornalha, permitindo que {0} Materiais criem {1} Lingotes de Metal (com pureza um pouco menor). Não acumula.
+Item:140582832619757	Módulo de Fornalha (Processamento de Tralha)
+Item:140582832619758	Um Módulo especial que modifica a Fornalha, permitindo processar Tralha em Sucata de Metal.
+Item:140582832619759	Extrator de Módulo (Básico)
+Item:140582832619760	Permite extrair módulos emperrados das máquinas sem quebrá-los. Tem {0} usos. Pode ser parcialmente recondicionado com Peças Eletrônicas.
+Item:140582832619761	Extrator de Módulo (Avançado)
+Item:140582832619762	Permite extrair módulos emperrados das máquinas sem quebrá-los. Este modelo avançado não se desgasta com o uso.
+Item:140582832619763	Kit de Expansão da Baia de Módulos
+Item:140582832619764	Um kit de uso único que permite ampliar a capacidade de Módulos de uma Máquina. Não é compatível com Máquinas Químicas ou outras especiais.
+Item:140582832619765	Módulo de Equipamento Químico
+Item:140582832619766	Depois de instalado, só sai com um extrator de módulo. Um módulo especial que pode melhorar o Liquidificador, a Placa de Aquecimento e o Finalizador Químico
+Item:140582832619767	Um circuito especializado que pode dar ou receber bônus de Módulos adjacentes quando instalado em certas Máquinas.
+Item:140582832619768	Nó (Pequeno)
+Item:140582832619769	Nó (Médio)
+Item:140582832619770	Caixa de Suprimentos da Expedição
+Item:140582832619771	Coloque suprimentos e equipamentos nesta caixa para seu contratado usar nas expedições. O que não for usado volta para você.
+Item:140582832619772	Primária
+Item:140582832619773	Secundária
+Item:140582832619774	Bolso nº 1
+Item:140582832619775	Bolso nº 2
+Item:140582836813824	Mochila
+Item:140582836813825	Forro de Kotton
+Item:140582836813826	Tecido Kotton transformado em acolchoado. Dá uma proteção modesta a quem usa. Pode proteger contra armas leves se várias camadas forem sobrepostas.
+Item:140582836813827	Feito para trabalhadores em ambientes perigosos. Também é equipamento essencial para scavs.
+Item:140582836813828	Remove o Status de Contrabando de Sementes em Crescimento
+Item:140582836813829	Só recupera Solvente
+Item:140582836813830	Impressão de Metal
+Item:140582836813831	Ganha +{0} de reputação por noite
+Item:140582836813832	Mais Insumo Usado \n -Mais Produção por Noite\n -Menos Pureza
+Item:140582836813833	Converte {0} Tralha em {1} Sucata de Metal
+Item:140582836813834	Rendimento de Filtro de Hidrojunco +{0}
+Item:140582836813835	Fillerweed não produz mais sementes \n -Rendimento de Fillerweed +{0}
+Item:140582836813836	Dream Cap cultivado vira Nightmare Cap
+Item:140582836813837	Remove o Status de Contrabando do Dream Cap \n -Define o tipo como Comida \n -Rendimento de Dream Cap +{0}
+Item:140582836813838	Rendimento de Nutrifruta +{0}
+Item:140582836813839	Produz Tecido Kotton em vez de Fibra de Kotton
+Item:140582836813840	Pilk
+Item:140582836813841	Uma caixinha de leite processado, ou melhor, uma bebida doce e gaseificada "à base de leite". O gosto é melhor do que você imagina.
+Item:140582836813842	Puice
+Item:140582836813843	Uma caixinha de suco processado. Todos os açúcares naturais foram extraídos e trocados por açúcar refinado. Contém 0,1% de suco de fruta de verdade!
+Item:140582836813844	Peat
+Item:140582836813845	Uma lata de carne processada salgada feita pela Davre. É barata, fácil de achar e enche a barriga. Desde que você não ligue para que tipo de carne é.
+Item:140582836813846	Molho Apimentado
+Item:140582836813847	Garrafa de Água de Nascente
+Item:140582836813848	Uma garrafa lacrada de água supostamente tirada de uma nascente natural num planeta distante, intocado por qualquer atividade industrial.
+Item:140582836813849	Ninguém nos Níveis Inferiores beberia isto, nem morrendo de sede, de tão valioso que é.
+Item:140582836813850	Cerveja Red Imp
+Item:140582836813851	Uma cerveja popular fabricada nos Níveis Inferiores. Cada lote tem um gosto um pouco diferente, mas não existe nada mais barato. 3,5% de teor alcoólico.
+Item:140582836813852	Garrafa de Cerveja Vazia
+Item:140582836813853	Nem uma gota. Para evitar desperdício, as cervejarias costumam ter algum programa de "recompra" das garrafas.
+Item:140582836813854	Garrafa de Água (Padrão)
+Item:140582836813855	Garrafa de Água (Pequena)
+Item:140582836813856	Garrafa de Água (Micro)
+Item:140582836813857	Frasco de Solução Ácida
+Item:140582836813858	Aviso: Corrosivo. Manuseie com cuidado.
+Item:140582836813859	Pode ser usada para aglomerar Proteína e Agente Estabilizante e facilitar a filtragem. Também neutraliza bases.
+Item:140582836813860	Frasco de Solução Básica
+Item:140582836813861	Aviso: Cáustico. Manuseie com cuidado.
+Item:140582836813862	Pode ser usada para aglomerar Proteína e Agente Estabilizante e facilitar a filtragem. Também neutraliza ácidos.
+Item:140582836813863	Frasco de Base N-Metilol
+Item:140582836813864	Uma base química versátil usada em muita fabricação química legítima, mas também um precursor comum da Phanta.
+Item:140582836813865	Frasco de Agente Redutor
+Item:140582836813866	Doa elétrons a outra substância, mudando o estado químico dela.
+Item:140582836813867	Essencial para certas reações químicas.
+Item:140582836813868	Frasco de Agente Lipobond
+Item:140582836813869	Aglomera Óleos e Gorduras para que possam ser filtrados com facilidade. Depois, o agente pode ser evaporado.
+Item:140582836813870	Conta-Gotas de 1ml
+Item:140582836813871	Um conta-gotas de alta precisão para dosar pequenas quantidades de líquido.
+Item:140582836813872	Conta-Gotas de 5ml
+Item:140582836813873	Proveta de 25ml
+Item:140582836813874	Proveta de 50ml
+Item:140582836813875	Proveta de 100ml
+Item:140582836813876	Garrafa de Água (Grande)
+Item:140582836813877	Galão de Água
+Item:140582836813878	Refrigerante
+Item:140582836813879	Uma bebida doce e gaseificada. Em algumas partes da Estação, é mais barata que água limpa.
+Item:140582836813880	Energético
+Item:140582836813881	Nudka
+Item:140582836813882	Uma bebida destilada forte feita de Nutrifruta. Originalmente criada como removedor de tinta industrial.
+Item:140582836813883	Galaxy Blend
+Item:140582836813884	Um purê nutritivo feito da Nutrifruta da pastel Inc. e enriquecido com vitaminas e minerais extras. Um dos alimentos mais saudáveis, e menos populares, dos Níveis Inferiores.
+Item:140582836813885	Barra de Chocolate Cat
+Item:140582836813886	Um wafer coberto de chocolate. Feito para dividir, quase sempre comido sozinho.
+Item:140582836813887	Barrinha Li-Eat
+Item:140582836813888	Uma barrinha sabor chocolate rica em proteína.
+Item:140582836813889	Carne Crua (Pequena)
+Item:140582836813890	Um pedaço pequeno de carne crua.
+Item:140582836813891	Carne fresca é coisa rara nos Níveis Inferiores, e de onde ela vem pouco importa por lá.
+Item:140582836813892	Carne Crua (Padrão)
+Item:140582836813893	Um pedaço de carne crua.
+Item:140582836813894	Carne fresca é coisa rara nos Níveis Inferiores, e de onde ela vem pouco importa por lá.
+Item:140582836813895	Gordura Animal
+Item:140582836813896	Meio quilo de sebo. Barato, muito usado para fazer gordura derretida ou dar sabor a caldos.
+Item:140582836813897	Miúdos
+Item:140582836813898	Órgãos, vísceras, cartilagem e aparas. Comestíveis e nutritivos, mas considerados indesejáveis pela maioria das culinárias.
+Item:140582836813899	Lámen Instantâneo
+Item:140582836813900	Vem com um aquecedor sem chama de uso único. É só adicionar água para cozinhar.
+Item:140582836813901	Sabor Artificial de Carne Ensopada. Um clássico certificado dos Níveis Inferiores. Glutamato, pimenta-branca e pimenta de Sichuan dão a este miojo um toque picante.
+Item:140582836813902	Ração de Água Lacrada (Padrão)
+Item:140582836813903	Pode ser despejada num recipiente de líquido para render 750ml de Água Básica.
+Item:140582836813904	Ração de Água Lacrada (Pequena)
+Item:140582836813905	Pode ser despejada num recipiente de líquido para render 375ml de Água Básica.
+Item:158976881508352	"Relíquias Alienígenas Antigas"
+Item:158979263873024	Água Desidratada 100% Pura
+Item:158981042257920	Página do diário de um scav
+Item:159203780771840	Parece sucata de metal... Sucata de metal "Alienígena Antiga"?
+Item:159205794037760	   Cá estou eu, no fundo das Seções Abandonadas. O resto da estação já foi todo saqueado, mas este lugar... é diferente. Ouvi as histórias, mas até agora o saque tem sido bom. Mesmo assim, tem um peso estranho no ar, como se algo invisível estivesse à espreita, logo fora de vista.
+Item:412772018733056	Sistema de Alarme
+Item:412772035510272	Um sistema de alarme inteligente, com um conjunto de sensores, ligado às câmeras instaladas pelo antigo dono.
+Item:412772035510273	Reduz muito a chance de roubo durante a noite. Precisa de uma fonte de energia própria para funcionar.
+Item:412772035510274	Manual de Instruções do Alarme
+Item:412772035510275	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Bônus na Taxa de Prevenção\n  Qualidade: Sem Efeito
+Item:412772035510276	Liquidificador
+Item:412772035510277	Um liquidificador de aparência frágil
+Item:412772035510278	Finalizador Químico
+Item:412772035510279	Embala produtos químicos em pílulas, frascos e outros recipientes.
+Item:412772035510280	Dessequenciador Criptográfico
+Item:412772035510281	Pode ser usado para gravar várias permissões em Cartões de Acesso Virgens.
+Item:412772035510282	Requer um Chip de Dessequenciador e um Cartão de Acesso. Requer Energia. Durante a noite.
+Item:412772035510283	Cartão de Acesso Modificado
+Item:412772035510284	Como Usar: O Dessequenciador
+Item:412772035510285	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Velocidade\n  Qualidade: Sem Efeito\nColoque um Chip de Dessequenciador e um Cartão de Acesso. Requer Energia. Durante a noite.
+Item:412772035510286	Evaporador
+Item:412772035510287	Uma máquina lenta que trabalha durante a noite para evaporar líquidos de uma solução usando calor baixo e ar seco.
+Item:412772035510288	Instruções do Evaporador
+Item:412772035510289	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Volume Evaporado por Noite\n  Qualidade: Volume de Vapor Capturado\nFunciona durante a noite quando há energia e um recipiente de água.
+Item:412772035510290	Fornalha
+Item:412772035510291	Refina 2 peças de sucata de metal ou minério num lingote de metal. Requer Energia. Durante a noite.
+Item:412772035510292	Como Usar: A Fornalha
+Item:412772035510293	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Sem Efeito\n  Qualidade: Pureza Máxima
+Item:412772035510294	Coloque (2) Minérios de Metal ou Sucatas de Metal para produzir (1) Lingote de Metal. A qualidade do lingote depende da pureza dos materiais usados. Minério rende pureza maior que sucata. Durante a noite.
+Item:412772035510295	Placa de Aquecimento
+Item:412772035510296	Uma placa de aquecimento surrada, fraca e imprecisa.
+Item:412772035510297	Impressora de Garrafas
+Item:412772035510298	Uma impressora 3D pré-programada capaz de criar Garrafas de Água pequenas.
+Item:412772035510299	Toca-Fitas
+Item:412772035510300	Recarregador
+Item:412772035510301	Um aparelho para recarregar Células de Energia. Recarrega aos poucos uma Célula de Energia desde que o serviço de energia esteja pago. Durante a noite.
+Item:412772035510302	Projetor Miragem
+Item:412772035510303	Um aparelho sofisticado que emite projeções holográficas cativantes, deixando sua Loja mais atraente para os clientes.
+Item:412772035510304	Precisa de uma noite para carregar, mas aumenta a atratividade da sua Loja na rua no dia seguinte.
+Item:412772035510305	Como Usar: O Projetor
+Item:412772035510306	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho (Proporção 0,25): Atratividade\n  Qualidade (Proporção 0,5): Atratividade
+Item:412772035510307	Impressora 3D
+Item:412772035510308	Uma máquina que imprime vários itens usando plástico. Trabalha durante a noite.
+Item:412772035510309	Instruções da Impressora 3D
+Item:412772035510310	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Velocidade de Impressão\n  Qualidade (Proporção 0,25): Qualidade da Impressão em Itens Elegíveis
+Item:412772035510311	Coloque a fonte de energia, o chip de impressão e os materiais. A impressora trabalha sozinha durante a noite se os requisitos forem cumpridos.
+Item:412772035510312	Sistema Hidropônico
+Item:412772035510313	Um sistema hidropônico compacto. Precisa de uma fonte de energia própria para funcionar. Trabalha durante a noite.
+Item:412772035510314	Instruções da Hidroponia
+Item:412772035510315	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho  (Proporção 0,5): Taxa de Crescimento\n  Qualidade (Proporção 0,5): % de Produção Máxima
+Item:412772035510316	Coloque um recipiente com a água mais limpa que conseguir, uma semente e uma fonte de energia com carga suficiente. A hidroponia trabalha durante a noite. Esta máquina aceita módulos opcionais para melhorar suas capacidades.
+Item:412772035510317	Fazenda de Umidade
+Item:412772035510318	Uma máquina feita para extrair Água do ar úmido da Estação.
+Item:412772035510319	Produz Água quando recebe um recipiente. Requer Energia. Durante a noite.
+Item:412772035510320	Como Usar: A Fazenda de Umidade
+Item:412772035510321	Esta máquina produz Água coletando-a da atmosfera e a deposita num recipiente fornecido. Requer uma fonte de energia com carga suficiente. O processo acontece durante a noite. Esta máquina pode ser melhorada com Módulos.
+Item:412772035510322	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Volume Produzido\n  Qualidade: Pureza
+Item:412772035510323	Purificador de Água
+Item:412772035510324	Uma máquina que usa osmose reversa para purificar Água.
+Item:412772035510325	Purifica o conteúdo do recipiente de Água colocado. Requer Energia. Durante a noite.
+Item:412772035510326	Instruções do Purificador de Água
+Item:412772035510327	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Quantidade Removida por Noite\n  Qualidade (Proporção 0,5): Pureza Máxima
+Item:412772035510328	Esta máquina purifica a Água num recipiente fornecido. Bem mais eficaz com Água muito contaminada. Requer uma fonte de energia com carga suficiente. O processo acontece durante a noite. Esta máquina pode ser melhorada com Módulos.
+Item:412772035510329	Núcleo da Máquina de Venda
+Item:412772035510330	Máquina de Venda
+Item:412772035510331	Uma máquina de venda que vende itens sozinha durante a noite.
+Item:412772035510332	Os itens são vendidos com +10% de valor e com Margem de Varejo, se houver, mas não são afetados por modificadores de eventos.
+Item:412772035510333	Núcleo do Bebedouro de Venda
+Item:412772035510334	Bebedouro de Venda
+Item:412772035510335	Um bebedouro de venda que vende água sozinho durante a noite. Só Água Básica, Água de Alta Qualidade e Água Pura podem ser vendidas.
+Item:412772035510336	Os itens são vendidos com +10% de valor e com Margem de Varejo, se houver, mas não são afetados por modificadores de eventos.
+Item:1241747959889920	Fita de Teste de Água (Usada)
+Item:1241747976667136	Uma fita de teste de qualidade da água já usada.
+Item:1420594865029120	Nutrifruta
+Item:1420594881806336	Criada pela pastel Inc., a Nutrifruta é um tubérculo altamente modificado e resistente a pragas e doenças. É barata, rende muito, é fácil de cultivar e extremamente nutritiva, mas não tem sementes de propósito.
+Item:1420594881806337	Fibra de Kotton
+Item:1420594881806338	Uma variante modificada do Algodão tradicional. Pode ser tecida num tecido muito resistente e versátil
+Item:1420594881806339	Semente de Nutrifruta
+Item:1420594881806340	Um tubérculo geneticamente modificado para ser resistente e crescer rápido. Precisa de nutrientes e água para crescer.
+Item:1420594881806341	Semente de Kotton
+Item:1420594881806342	Uma semente difícil de cultivar que pode ser plantada para produzir mais Fibra de Kotton. É um Algodão modificado que pode ser tecido num tecido resistente.
+Item:1420594881806343	Esporos de Dream Cap
+Item:1420594881806344	Grãos de Café
+Item:1420594881806345	Um punhado de grãos de café.
+Item:1420594881806346	Dream Cap
+Item:1420594881806347	Causa leve euforia e dor de estômago quando consumido. Ingrediente-chave do Dream Dust
+Item:1420594881806348	Nightmare Cap
+Item:1420594881806349	Variante altamente venenosa do Dream Cap comum. Pode ser processada num veneno mortal. Sobreviventes relatam alucinações horríveis depois de ingeri-la.
+Item:1420594881806350	Analisador de Plantas
+Item:1420594881806351	Uma ferramenta especializada para analisar o crescimento das plantas. Pode ser usada para determinar as condições ideais de cultivo de uma planta.
+Item:1420594881806352	Semente de Fillerweed
+Item:1420594881806353	Uma semente fácil para iniciantes, de crescimento rápido, que não é afetada pela qualidade dos nutrientes ou da água.
+Item:1420594881806354	Fillerweed
+Item:1420594881806355	Uma folhosa amarelada de crescimento rápido, cultivada principalmente nos Níveis Inferiores. Quase sem valor nutricional, é usada para encher as refeições e esticar as rações
+Item:1420594881806356	Tem textura pastosa e um retrogosto meio amargo.
+Item:1420594881806357	Semente de Hidrojunco
+Item:1420594881806358	Uma planta utilitária que não produz comida. O Hidrojunco purifica a água onde está enquanto cresce
+Item:6113839712878592	Parafusos de Metal
+Item:10266073686130688	Queijo Processado
+Item:10266073715490816	Os buracos são feitos no queijo para o visual clássico e, de quebra, cortar custos de produção.
+Item:10266073715490817	Robô Faxineiro
+Item:10266073715490818	Recolhe sozinho as Fezes de Animal ao redor durante a noite. Também pode ser ativado manualmente para uma limpeza imediata.
+Item:10266073715490819	Fezes de Animal (Pequenas)
+Item:10266073715490820	Fezes de Animal
+Item:10266073715490821	Rato
+Item:10266073715490822	Este soro acelera um pouco o crescimento de um animal, mas aumenta a fome e reduz a imunidade.
+Item:10266073715490823	Este soro aumenta um pouco a imunidade de um animal, mas aumenta a fome
+Item:10511196139339776	Rotuladora Azul
+Item:10511196160311296	Usada para renomear um item.
+Item:13006343674576896	Comedouro para Criação
+Item:13006343699742720	Uma máquina que bate comida em calorias armazenadas para a criação.
+Item:16446070918529024	Scanner de Aug
+Item:16446070939500544	Um detector de campo eletromagnético que gasta muita energia, calibrado para captar a assinatura única do chip de Aumento.
+Item:16446070939500545	Usado para confirmar com 100% de precisão a presença de um suspeito de ser Aug.
+Item:16446070939500546	Kit Cirúrgico
+Item:16446070939500547	Um conjunto de instrumentos cirúrgicos de alta qualidade.
+Item:21347726051295232	Scanner Genético
+Item:21347726118404096	Pode ser ligado para revelar a composição genética completa de um animal.
+Item:27515960660115456	Granada de Atordoamento
+Item:27515960681086976	Granada de Fumaça
+Item:27515960681086977	Letreiro Neon Médico
+Item:27515960681086978	Letreiro Neon de Comida
+Item:27515960681086979	Letreiro Neon de Utilidades Domésticas
+Item:27515960681086980	Letreiro Neon de Itens de Luxo
+Item:27515960681086981	Letreiro Neon de Materiais
+Item:27515960681086982	Coloque na vitrine para atrair clientes que vão vender {0}
+Item:28624308168081408	Pochete
+Item:28624308205830144	Ratoeira
+Item:28624308205830145	Colocar um pouco de queijo dentro provavelmente ajuda.
+Item:36943149553991680	Um guia para determinar o valor adequado de mãos cibernéticas.
+Item:36943149583351808	Mão Cibernética
+Item:36943149583351809	Uma maravilha da engenharia biomecânica, feita para imitar a forma e a função da mão que substitui.
+Item:36961915897692160	AgeWell
+Item:36961915897692161	Acelera o envelhecimento de certos itens dentro dele. Envelhece itens como Vinho e Queijo um dia extra a cada ciclo.
+Item:36961915897692162	Instruções do AgeWell
+Item:36961915897692163	[Impacto dos Módulos]: \n  Eficiência: Consumo de Energia\n  Desempenho: Consumo de Energia\n  Qualidade: +1 Dia de idade a cada 125 de Qualidade\nFunciona durante a noite quando há energia e uma garrafa de vinho pronta.
+Item:36961915897692164	Vinho de BloomBerry
+Item:36961915897692165	Uma bebida alcoólica popular tanto nos Níveis Superiores quanto nos Inferiores. Tirar uma boa safra das humildes BloomBerries é considerado uma arte.
+Item:36981174904340480	Levedura
+Item:36981174929506304	Uma cultura de levedura versátil com inúmeros usos, de fermentar pão a fazer cerveja. Na produção de vinho, acelera a fermentação e melhora a qualidade.
+Item:36981174929506305	Superlevedura
+Item:36981174929506306	Uma cultura de levedura multiuso muito potente, valorizada em inúmeros ofícios. Na produção de vinho, acelera drasticamente a fermentação.
+Item:36981174929506307	Biorreator de Levedura
+Item:36981174929506308	Uma fonte infinita de levedura. Volta para o inventário quando a fermentação começa, em vez de ser consumido.
+Item:36981174929506309	Um tanque de cultura autossustentável que regenera a própria levedura sem parar.
+Item:36981174929506310	Garrafa de Vinho
+Item:36981174929506311	Uma garrafa de vidro chique usada para fermentar vinho. Esta tem um airlock integrado.
+Item:36981174929506312	BloomBerry
+Item:36981174929506313	Uma fruta doce modificada para cultivo hidropônico. Não enche muito a barriga, mas é uma das poucas frutas acessíveis nos Níveis Inferiores. Boa para fazer vinho.

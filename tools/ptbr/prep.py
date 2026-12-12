@@ -30,7 +30,7 @@ def game_rows(tables):
     return rows
 
 def esc(s):
-    return s.replace('\\', '\\\\').replace('\t', '\\t').replace('\n', '\\n')
+    return s.replace('\\', '\\\\').replace('\t', '\\t').replace('\r', '').replace('\n', '\\n')
 
 def chunks(name, rows, words=2500):
     os.makedirs(os.path.join(HERE, 'in'), exist_ok=True)

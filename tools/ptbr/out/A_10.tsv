@@ -1,0 +1,209 @@
+PerkTable:9267625902130	Catador Habilidoso
+PerkTable:9267625902131	Você pode fazer até 2 ações de Busca a mais no Lixão a cada visita.
+PerkTable:9267625902132	Simpatizante da Revolução
+PerkTable:9267625902133	Comece com {0} de Reputação a mais com a Revolução. Você vai receber Pedidos do Mercado da Revolução com mais frequência.
+PerkTable:9267625902134	Vício em Jogo
+PerkTable:9267625902135	Você sempre vai comprar alguns Bilhetes de Loteria quando puder. Todo o conteúdo de loteria fica desbloqueado desde o início. O vício pode ser curado.
+PerkTable:9267625902136	Fitólatra
+PerkTable:9267625902137	Você começa com todas as fitas cassete disponíveis no toca-fitas.
+PerkTable:9267625902138	Organizador de Expedições
+PerkTable:9267625902139	Você pode contratar certos personagens e organizar expedições. Desbloqueia o conteúdo de Expedição desde o início, junto com um Contratado.
+PerkTable:9267625902140	Máquina de Venda
+PerkTable:9267625902141	Comece com uma máquina de venda instalada na frente da sua loja. Permite que os clientes comprem itens automaticamente fora do expediente.
+PerkTable:12200241315840	Ponto de Vantagem
+PerkTable:18833313910013952	Dorme Pouco
+PerkTable:18833313926791168	Você não perde nenhum cliente quando sai para atividades fora do expediente na noite anterior.
+PerkTable:18833313926791169	Encanamento Funcionando
+PerkTable:18833313926791170	Você começa com a linha d'água já ligada, com Rustwater ilimitada.
+PerkTable:18833313926791171	Analfabeto
+PerkTable:18833313926791172	Você não consegue ler nenhum guia.
+PerkTable:18833313926791173	Ponto Nobre
+PerkTable:18833313930985472	Mais 1 cliente normal vai visitar todo dia, mas o aluguel inicial custa {0} crédito a mais. 
+PerkTable:74930876391931904	Osteoartrite Degenerativa
+PerkTable:74930876442263552	Catar no lixão funciona normalmente na primeira semana. Depois disso, você perde 1 tentativa máxima de catar a cada semana que passa. Quando suas tentativas máximas caírem abaixo de {0}, você não consegue mais catar. Lojistas normais começam com {1} tentativas máximas diárias. Comece com {2} curativos de medicação tópica a mais.
+PerkTable:74930876442263553	Dedo-Duro Conhecido
+PerkTable:74930876442263554	Clientes do cartaz de procurados nunca vão visitar sua loja. Comece com {0} de reputação com a Revolução e o Mercado Negro.
+PerkTable:88102180758536192	Habilidoso
+PerkTable:88102180804673536	Comece com uma caixa de ferramentas surrada e um conjunto de ferramentas surradas: uma chave de fenda, um alicate de corte, um pé de cabra e um cortador de plasma.
+PerkTable:88102180804673537	Inimigo Público
+PerkTable:88102180804673538	Comece com {0} de Reputação com todas as facções.
+PerkTable:88102180804673539	Asceta
+PerkTable:88102180804673540	Seu inventário principal é reduzido para {0}x10 em vez de 24x10.
+PerkTable:88102180804673541	Mutilado
+PerkTable:88102180804673542	O Lixão não está disponível. Você não pode catar nada.
+PerkTable:88102180804673543	Queridinho do Wild
+PerkTable:88102180804673544	Todas as melhorias da Rede do Wild custam {0}% menos. O seguro custa {1}% menos.
+PerkTable:88102180804673545	Na Lista Negra do Wild
+PerkTable:88102180804673546	Todas as melhorias da Rede do Wild custam {0}% mais. O seguro custa {1}% mais.
+PerkTable:88102180804673547	Ameaça Aug
+PerkTable:88102180804673548	O conteúdo Aumentado fica desbloqueado desde o início do jogo. Ganhe {0}% mais créditos por matar um aug. A ameaça aug nunca acaba, e deixar augs demais escaparem encerra o jogo em qualquer dificuldade.
+PerkTable:88102180804673549	Sortudo
+PerkTable:88102180804673550	Aumenta sua sorte. Provavelmente.
+PerkTable:88102180804673551	Azarado
+PerkTable:88102180804673552	Diminui sua sorte. Provavelmente.
+PerkTable:89630520854233088	Você não consegue sair da Loja para visitar nenhum local fora do expediente.
+PerkTable:89630520883593216	Inventor
+PerkTable:89630520883593217	Quando você melhora um item, há {0}% de chance de o material usado não ser consumido.
+PerkTable:89630520883593218	Catador Cuidadoso
+PerkTable:89630520883593219	Você pode fazer {0} ações a menos no Lixão a cada visita, mas nunca se machuca enquanto procura.
+PerkTable:89630520883593220	Puxa-Saco
+PerkTable:89630520883593221	Comece com +{0} de Reputação a mais com os Níveis Superiores. A reputação ganha com os Níveis Superiores aumenta {1}%, e os clientes dos Níveis Superiores têm {2}% mais orçamento.
+PerkTable:89630520883593222	Depois de visitar um local fora do expediente, você precisa descansar na Loja por {0} noites antes de sair de novo.
+PerkTable:89630520883593223	Péssimo Negociador
+PerkTable:89630520883593224	Você não pode pechinchar com clientes, e sofre uma penalidade permanente de {0}% no comércio.
+PerkTable:89630520883593225	Banido do Comissariado
+PerkTable:89630520883593226	O Comissariado não está disponível, e os vales-refeição nunca são introduzidos.
+PerkTable:89630520883593227	Acumulador
+PerkTable:89630520883593228	Comece com três pilhas de entulho imóvel na parte de baixo do seu inventário. Cada pilha pode ser removida.
+PerkTable:89630520883593229	Reator Improvisado
+PerkTable:89630520883593230	Você fica permanentemente desligado da rede elétrica da Estação e não é afetado por apagões. Comece com um Micro Reator Nuclear Improvisado melhorável, vendido pelo Dr. Jackson. Ele alimenta a Loja, mas precisa de reparos regulares.
+PerkTable:108147984357441536	Sua Loja tem {0} a menos de Atratividade.
+PerkTable:108499355006976000	Esconderijo Secreto
+PerkTable:108499355040530432	Comece com uma Mini Baia de Contrabandista.
+PerkTable:108499355040530433	Conexão com Fornecedores
+PerkTable:108499355040530434	Comece com todos os fornecedores do Joe Wild já desbloqueados, mas sem receber amostras grátis. Toda encomenda chega 1 dia antes. Uma encomenda para o dia seguinte só chega no mesmo dia se for feita antes de você abrir a Porta de Enrolar.
+PerkTable:108499355040530435	Transtorno de Compulsão Alimentar Noturna
+PerkTable:108499355040530436	De vez em quando, você vai comer durante a noite um item aleatório que tenha valor calórico. Tomar um Comprimido ZeroChew ajuda a controlar o apetite.
+PerkTable:108499355040530437	Especialista
+PerkTable:108499355040530438	Te dá {0} espaços extras de vantagem inicial. Comece com um Letreiro Neon de Esgotado. Na Rede do Wild, a primeira melhoria que você desbloquear do conteúdo de outra profissão custa {1}% do preço normal, e as demais melhorias dessa profissão custam o preço normal. A primeira melhoria da próxima profissão custa {2}%, depois {3}%, e assim por diante. Entrar na Junta de Avaliação custa {4}% da taxa normal, exceto para o Aprendiz e o Fundo do Poço.
+RepPerkTable:1034312007680	Indicação
+RepPerkTable:1174275932160	{0}% de chance de {1} cliente aleatório a mais visitar a Loja por dia.
+RepPerkTable:1214239260672	As notícias correm rápido nos Níveis Inferiores. Um cliente satisfeito é mais que uma venda, é sua melhor propaganda.
+RepPerkTable:10773368455168	O Papo da Rua
+RepPerkTable:10773372649472	De vez em quando você vai receber dicas dos Níveis Inferiores sobre eventos que estão por vir.
+RepPerkTable:10773372649473	O povo dos Níveis Inferiores tem ouvido no chão. Se confiarem em você, vão te manter informado também.
+RepPerkTable:10773372649474	Mercadorias Raras
+RepPerkTable:10773372649475	Novos tipos de clientes oferecendo mercadorias Raras ou de Contrabando vão começar a visitar sua Loja.
+RepPerkTable:10773372649476	Com os contatos certos, até os Níveis Inferiores podem oferecer algo que valha a pena.
+RepPerkTable:10773372649477	Boca Fechada
+RepPerkTable:10773372649478	Vender Contrabando para clientes dos Níveis Inferiores só vai gerar {0:P0} do valor dele em provas disponíveis.
+RepPerkTable:10773372649479	Você conquistou a confiança deles. Eles sabem que você é de palavra, e não vão te dedurar.
+RepPerkTable:10773372649480	Pilar dos Níveis Inferiores
+RepPerkTable:10773372649481	Agora você recebe {0}% de desconto do Joe Wild e do Dr. Jackson.
+RepPerkTable:10773372649482	Você conquistou o respeito dos Níveis Inferiores. Até outros líderes dos Níveis Inferiores reconhecem o bem que você faz.
+RepPerkTable:10773372649483	Avaliações Ruins
+RepPerkTable:10773372649484	{0}% de chance de {1} cliente aleatório a menos visitar sua Loja por dia.
+RepPerkTable:10773372649485	Bastam alguns clientes insatisfeitos e sua Reputação nos Níveis Inferiores leva um golpe.
+RepPerkTable:10773372649486	Desacreditado
+RepPerkTable:10773372649487	Clientes dos Níveis Inferiores não vão mais te vender itens de Contrabando.
+RepPerkTable:10773372649488	Você é conhecido nos Níveis Inferiores como um risco. Quem tem contrabando pra vender vai levar pra outro lugar.
+RepPerkTable:10773372649489	Marcado
+RepPerkTable:10773372649490	Você vai ser alvo de ladrões com mais frequência. O seguro agora vai custar {0}x.
+RepPerkTable:10773372649491	Sua má reputação colocou um alvo nas suas costas. Os Níveis Inferiores nunca esquecem.
+RepPerkTable:10773372649492	Rejeitado
+RepPerkTable:10773372649493	Todos os fornecedores vão se recusar a atender suas ligações. O Dr. Jackson não vai mais visitar sua Loja, exceto em circunstâncias especiais.
+RepPerkTable:10773372649494	Ninguém quer mais se associar a você. Têm medo pela própria reputação.
+RepPerkTable:10773372649495	Justiça das Ruas
+RepPerkTable:10773372649496	Uma multidão dos Níveis Inferiores vai atacar sua Loja e te linchar.
+RepPerkTable:10773372649497	O povo dos Níveis Inferiores cansou. Vão fazer justiça com as próprias mãos.
+RepPerkTable:10773372649498	Ordem de Requisição
+RepPerkTable:10773372649499	Um Oficial de Requisição da Segurança vai visitar sua Loja de vez em quando para comprar Comida e Suprimentos Médicos. Negociar com ele aumenta sua Reputação.
+RepPerkTable:10773372649500	Até a Segurança da Estação precisa comprar suprimentos de alguém. Eles vão te pagar um preço justo.
+RepPerkTable:10773372649501	Deve Ser o Vento
+RepPerkTable:10773372649502	A Segurança não vai mais responder aos seus alarmes.
+RepPerkTable:10773372649503	Você gritou "lobo" vezes demais, ou talvez só não valha mais o incômodo. De um jeito ou de outro, quando a coisa apertar, você tá por conta própria.
+RepPerkTable:10773372649504	Lista de Vigilância
+RepPerkTable:10773372649505	A Segurança te colocou na lista de vigilância. Qualquer investigação sobre você vai avançar x{0} vezes mais rápido.
+RepPerkTable:10773372649506	Sua fama chamou a atenção da Segurança da Estação. Mantenha a cabeça baixa, ou perca ela.
+RepPerkTable:10773372649507	Mais Procurado
+RepPerkTable:10773372649508	Qualquer investigação sobre você vai avançar x{0} vezes mais rápido.
+RepPerkTable:10773372649509	Mais um dia, mais uma ficha com seu nome na mesa do Chefe da Segurança da Estação...
+RepPerkTable:10773372649510	Pente-Fino
+RepPerkTable:10773372649511	A Segurança não vai mais te mandar inspetores preguiçosos ou corruptos. Além disso, as inspeções vão ser mais frequentes.
+RepPerkTable:10773372649512	Acabou o jeitinho e os inspetores convenientemente cegos. Cada visita agora é uma varredura completa.
+RepPerkTable:10773372649513	Sem Trégua
+RepPerkTable:10773372649514	A Segurança vai te processar com o máximo rigor da lei por qualquer contrabando encontrado durante a inspeção.
+RepPerkTable:10773372649515	Chega de avisos. Chega de propina. Até o menor contrabando pode te meter em encrenca séria.
+RepPerkTable:10773372649516	Por Todos os Meios
+RepPerkTable:10773372649517	A Segurança vai te prender e te jogar na cadeia na hora, independente das provas que tiverem (ou não tiverem).
+RepPerkTable:10773372649518	Quando querem você fora, a verdade não importa. Eles garantem que as "provas" digam exatamente o que precisam.
+RepPerkTable:10773376843776	Proteção da Segurança
+RepPerkTable:10773376843777	Graças à sua boa Reputação com a Segurança, os Ladrões ficam mais relutantes em mirar sua Loja.
+RepPerkTable:10773376843778	Ter os olhos da Segurança da Estação em você nem sempre é ruim.
+RepPerkTable:10773376843779	Excedente da Segurança
+RepPerkTable:10773376843780	Um Comerciante de Excedentes da Segurança vai visitar a Loja de vez em quando.
+RepPerkTable:10773376843781	A Segurança da Estação aceitou te vender equipamento desativado, incluindo armas e armaduras.
+RepPerkTable:10773376843782	Fornecedor Confiável
+RepPerkTable:10773376843783	O Comerciante de Excedentes da Segurança vai ter mercadorias melhores, e os clientes da Segurança vão ter {0}% mais créditos para gastar.
+RepPerkTable:10773376843784	Você provou ser um fornecedor confiável. A Segurança da Estação está disposta a fazer mais negócios com você.
+RepPerkTable:10773376843785	VIP
+RepPerkTable:10773376843786	Graças à sua excelente Reputação com a Segurança, os Ladrões não vão mais mirar sua Loja. Você não vai mais passar por inspeções.
+RepPerkTable:10773376843787	Você é intocável. A Segurança tá do seu lado, e não vai deixar ninguém mexer com você.
+RepPerkTable:10773376843788	De Confiança
+RepPerkTable:10773376843789	As inspeções vão ser menos frequentes, e qualquer investigação vai avançar mais devagar. Você vai receber aviso antecipado de qualquer Operação da Segurança iminente.
+RepPerkTable:10773376843790	Ser de confiança significa menos dor de cabeça com a Segurança. As inspeções agora são raras.
+RepPerkTable:10773376843791	Rede Subterrânea
+RepPerkTable:10773376843792	Você vai receber aviso antecipado da maioria dos eventos do Mercado Negro.
+RepPerkTable:10773376843793	O que importa é quem você conhece.
+RepPerkTable:10773376843794	Lista Negra
+RepPerkTable:10773376843795	Clientes do Mercado Negro não vão mais te vender itens de Contrabando. Você está barrado no Câmbio Subterrâneo. O Serviço de Limpeza custa o dobro.
+RepPerkTable:10773376843796	Seus créditos não valem nada se ninguém confia em você o bastante pra vender.
+RepPerkTable:10773376843797	Sem Seguro
+RepPerkTable:10773376843798	Os serviços de seguro não vão mais estar disponíveis pra você.
+RepPerkTable:10773376843799	Por causa da sua má fama com o Mercado Negro, nem o Joe Wild consegue mais te segurar. Agora você tá por conta própria.
+RepPerkTable:10773376843800	Receptador de Quinta
+RepPerkTable:10773376843801	Ladrões de galinha têm mais chance de visitar sua Loja. As mercadorias deles melhoram conforme sua Reputação com o Mercado Negro sobe.
+RepPerkTable:10773376843802	Você está começando a construir uma reputação com o Mercado Negro.
+RepPerkTable:10773376843803	Honra Entre Ladrões
+RepPerkTable:10773376843804	A Reputação com o Mercado Negro é perdida a uma taxa de x{0}, independente da sua Reputação atual.
+RepPerkTable:10773376843805	Confiança é a nossa moeda.
+RepPerkTable:10773376843806	Mãos Seguras
+RepPerkTable:10773376843807	Você tem garantida a visita de um Ladrão uma vez por semana. Todos os ladrões vão oferecer mercadorias melhores.
+RepPerkTable:10773376843808	Os Ladrões do Mercado Negro sabem que você é de palavra, e mais deles estão dispostos a negociar com você.
+RepPerkTable:10773376843809	Fofoqueiro
+RepPerkTable:10773376843810	Você vai receber aviso antecipado da maioria dos eventos dos Níveis Superiores.
+RepPerkTable:10773376843811	Eles nunca param de falar lá em cima... às vezes até dizem algo útil.
+RepPerkTable:10773376843812	Pourboire
+RepPerkTable:10773376843813	Você recebe {0}% de bônus ao vender itens para clientes dos Níveis Superiores.
+RepPerkTable:10773376843814	Eles não pechincham. Só deixam uns créditos a mais e chamam isso de etiqueta.
+RepPerkTable:10773376843815	Caridade dos Níveis Superiores
+RepPerkTable:10773376843816	Um benfeitor dos Níveis Superiores vai doar mercadorias à sua Loja de vez em quando.
+RepPerkTable:10773376843817	Jogada de marketing ou bondade genuína? Você não vai discutir com mercadoria de graça.
+RepPerkTable:10773376843818	Nome Conhecido
+RepPerkTable:10773376843819	Você tem {0}% de chance de receber {1} cliente diário a mais dos Níveis Superiores.
+RepPerkTable:10773376843820	Sua Loja virou o assunto dos Níveis Superiores.
+RepPerkTable:10773376843821	Elogios Rasgados
+RepPerkTable:10773376843822	Todos os clientes dos Níveis Superiores têm {0}% mais créditos para gastar.
+RepPerkTable:10773376843823	Sua Loja é o segredo mais mal guardado dos Níveis Superiores. Os clientes de lá estão dispostos a gastar mais quando visitam.
+RepPerkTable:10773376843824	Pega-Turista
+RepPerkTable:10773376843825	Clientes dos Níveis Superiores têm menos chance de visitar sua Loja.
+RepPerkTable:10773376843826	Os clientes dos Níveis Superiores esperam mais. Ultimamente, você não tem entregado.
+RepPerkTable:10773376843827	Petição à Segurança
+RepPerkTable:10773376843828	Você perde Reputação com a Segurança {0}x mais rápido e as investigações ativas avançam {1:P0} mais rápido.
+RepPerkTable:10773376843829	Usando a influência deles, os Níveis Superiores fizeram uma petição para a Segurança ficar mais de olho em você.
+RepPerkTable:10773376843830	Matador de Aluguel
+RepPerkTable:10773376843831	Os Níveis Superiores vão colocar a sua cabeça a prêmio na hora.
+RepPerkTable:10773376843832	Um contrato foi assinado numa suíte de luxo lá em cima. Você arrumou os inimigos errados.
+RepPerkTable:10773376843833	Amigo da Revolução
+RepPerkTable:10773376843834	Você vai receber aviso antecipado da maioria dos eventos da Revolução.
+RepPerkTable:10773376843835	A Revolução vai garantir que você não fique no fogo cruzado.
+RepPerkTable:10773376843836	Lista de Alvos
+RepPerkTable:10773376843837	Um esquadrão da Revolução vai ser enviado na hora para te eliminar.
+RepPerkTable:10773376843838	Você foi declarado inimigo da Revolução. Eles não vão parar até te ver fora do caminho.
+RepPerkTable:10773376843839	Lista Negra
+RepPerkTable:10773376843840	Clientes simpatizantes da Revolução têm menos chance de visitar sua Loja.
+RepPerkTable:10773376843841	Um aviso circulou entre as células revolucionárias, alertando os membros a evitar negócios com você.
+RepPerkTable:10773376843842	Pedidos do Mercado da Revolução
+RepPerkTable:10773376843843	Você vai receber de vez em quando Pedidos do Mercado de várias células da Revolução.
+RepPerkTable:10773376843844	De cada um segundo sua capacidade, a cada um segundo suas necessidades.
+RepPerkTable:10773376843845	Espólio de Ataques
+RepPerkTable:10773376843846	Membros da Revolução vão visitar de vez em quando para vender o espólio dos ataques. Os preços melhoram com Reputação mais alta.
+RepPerkTable:10773376843847	A libertação do povo exige a libertação dos suprimentos.
+RepPerkTable:10773376843848	Intendente da Revolução
+RepPerkTable:10773376843849	Um Intendente da Revolução vai visitar sua Loja de vez em quando para vender Materiais com desconto. O desconto melhora com Reputação mais alta.
+RepPerkTable:10773376843850	Revoluções não vivem só de ideais. O Intendente vende estoque barato pra financiar discretamente o próximo passo.
+RepPerkTable:10773376843851	Aposentadoria Forçada
+RepPerkTable:10773376843852	Um Matador do Cartel foi enviado para te eliminar.
+RepPerkTable:10773376843853	Às vezes o melhor para o cão é sacrificá-lo.
+RepPerkTable:10773376843854	Mesada Maior
+RepPerkTable:10773376843855	Sua mesada semanal agora cresce com sua Reputação com o Cartel.
+RepPerkTable:10773376843856	Não confunda com bondade, é um investimento.
+RepPerkTable:10773376843857	Químico Confiável
+RepPerkTable:10773376843858	Pedir Materiais adicionais agora custa {0}% da Reputação de costume.
+RepPerkTable:10773376843859	O Cartel recompensa constância, e serviço.
+RepPerkTable:10773376843860	Saída Autorizada
+RepPerkTable:10773376843861	Seu contato vai começar a processar sua saída autorizada do Cartel.
+RepPerkTable:10773376843862	Você tem sorte, pouca gente sai sem ser num saco de cadáver...
+RepPerkTable:89280314774175744	Paladar Refinado
+RepPerkTable:89280314807730176	Enquanto houver um Item de Luxo na sua vitrine, você tem {0}% de chance por dia de receber um cliente a mais procurando Itens de Luxo. Aumenta com a Reputação. Esse cliente só pode visitar uma vez a cada {1} dias.
+RepPerkTable:89280314807730177	Algo caro numa vitrine dos Níveis Inferiores? Os Níveis Superiores descem só pra dizer que acharam primeiro.

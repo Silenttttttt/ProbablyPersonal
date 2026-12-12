@@ -148,7 +148,7 @@ public static class Kin
         string role = l == null ? null : RoleName(l, p);
         if (role == null && l != null)
         {
-            role = l.Kind == "friend" ? "friend" : l.Kind == "crew" ? "crewmate" : l.Kind == "partner" ? "partner" : l.Kind == "family" ? "relative" : null;
+            role = l.Kind == "friend" ? Tr.T("friend") : l.Kind == "crew" ? Tr.T("crewmate") : l.Kind == "partner" ? Tr.T("partner") : l.Kind == "family" ? Tr.T("relative") : null;
         }
 
         return role == null ? p.Name : p.Name + " (" + Names.First(otherName) + "'s " + role + ")";
@@ -432,17 +432,17 @@ public static class Kin
             case "family":
                 switch (role)
                 {
-                    case "sibling": return g > 0 ? "sister" : g < 0 ? "brother" : "sibling";
-                    case "parent": return g > 0 ? "mother" : g < 0 ? "father" : "parent";
-                    case "child": return g > 0 ? "daughter" : g < 0 ? "son" : "child";
-                    case "cousin": return "cousin";
-                    default: return "family";
+                    case "sibling": return g > 0 ? Tr.T("sister") : g < 0 ? Tr.T("brother") : Tr.T("sibling");
+                    case "parent": return g > 0 ? Tr.T("mother") : g < 0 ? Tr.T("father") : Tr.T("parent");
+                    case "child": return g > 0 ? Tr.T("daughter") : g < 0 ? Tr.T("son") : Tr.T("child");
+                    case "cousin": return Tr.T("cousin");
+                    default: return Tr.T("family");
                 }
 
             case "partner":
-                return role == "married" ? (g > 0 ? "wife" : g < 0 ? "husband" : "spouse") : (g > 0 ? "girlfriend" : g < 0 ? "boyfriend" : "partner");
+                return role == "married" ? (g > 0 ? Tr.T("wife") : g < 0 ? Tr.T("husband") : Tr.T("spouse")) : (g > 0 ? Tr.T("girlfriend") : g < 0 ? Tr.T("boyfriend") : Tr.T("partner"));
             case "ex":
-                return role == "married" ? (g > 0 ? "ex-wife" : g < 0 ? "ex-husband" : "ex") : (g > 0 ? "ex-girlfriend" : g < 0 ? "ex-boyfriend" : "ex");
+                return role == "married" ? (g > 0 ? Tr.T("ex-wife") : g < 0 ? Tr.T("ex-husband") : Tr.T("ex")) : (g > 0 ? Tr.T("ex-girlfriend") : g < 0 ? Tr.T("ex-boyfriend") : Tr.T("ex"));
             default: return null;
         }
     }

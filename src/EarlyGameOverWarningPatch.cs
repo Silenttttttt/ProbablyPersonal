@@ -80,7 +80,7 @@ public static class EarlyGameOverWarningPatch
 
     private static string Days(int n)
     {
-        return n == 1 ? "1 day" : n + " days";
+        return n == 1 ? Tr.T("1 day") : n + Tr.T(" days");
     }
 
     public static void Postfix(PlayerStore __instance)

@@ -866,7 +866,7 @@ public static class Aftermath
 
     private static string Kind(AidRecord aid)
     {
-        return aid.MostlyGiven ? "gave" : "sold";
+        return aid.MostlyGiven ? Tr.T("gave") : Tr.T("sold");
     }
 
     private static void ResolveHelp(PlayerStore store, string id, AidRecord aid)
@@ -875,7 +875,7 @@ public static class Aftermath
         const string Market = "FACTION_BLACK_MARKET";
         string Sec = StoreClient.FACTION_SECURITY;
         int tier = aid.Tier(Need(id));
-        string who = string.IsNullOrEmpty(aid.Name) ? "They" : aid.Name;
+        string who = string.IsNullOrEmpty(aid.Name) ? Tr.T("They") : aid.Name;
         _pron = PersonFor(aid);
         _kept = aid.KeptWord && !aid.WordSaid ? Vary(Tr.T(" You kept your word, too (+") + PleaTalk.KeptRep + ").", Tr.T(" You said you'd see what you could do, and you did (+") + PleaTalk.KeptRep + ").", Tr.T(" Your promise held (+") + PleaTalk.KeptRep + ").", Tr.T(" People noticed you kept your word (+") + PleaTalk.KeptRep + ").") : null;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
@@ -1429,7 +1429,7 @@ public static class Aftermath
 
     private static string WeaponOf(AidRecord aid)
     {
-        return aid != null && !string.IsNullOrEmpty(aid.WeaponName) ? aid.WeaponName : "weapon";
+        return aid != null && !string.IsNullOrEmpty(aid.WeaponName) ? aid.WeaponName : Tr.T("weapon");
     }
 
     private static void Mistake(AidRecord aid, string who, string sec, string lower)

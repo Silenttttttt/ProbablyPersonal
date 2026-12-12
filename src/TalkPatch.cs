@@ -733,15 +733,15 @@ public static class Talk
     {
         switch (kind)
         {
-            case "family": return "relative";
-            case "partner": return "partner";
-            case "ex": return "ex";
-            case "friend": return "friend";
-            case "crew": return "crewmate";
-            case "rival": return "rival";
-            case "follows": return "boss";
-            case "leads": return "people";
-            default: return "acquaintance";
+            case "family": return Tr.T("relative");
+            case "partner": return Tr.T("partner");
+            case "ex": return Tr.T("ex");
+            case "friend": return Tr.T("friend");
+            case "crew": return Tr.T("crewmate");
+            case "rival": return Tr.T("rival");
+            case "follows": return Tr.T("boss");
+            case "leads": return Tr.T("people");
+            default: return Tr.T("acquaintance");
         }
     }
 

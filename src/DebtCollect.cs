@@ -180,7 +180,7 @@ public static class DebtCollect
 
         Slip.Give(Tr.T("Wild: debts collected"), Slip.Dated(Tr.T("Collected ") + total + Tr.T("₵ from ") + d.Count + (d.Count == 1 ? Tr.T(" person") : Tr.T(" people")) + Tr.T(". Wild's cut: ") + (total - yours) + Tr.T("₵. Paid to you: ") + yours + "₵." + (lost > 0 ? Tr.T("\n\nWord travels: Lower Levels reputation -") + lost + "." : "")));
         Notice.Post(Tr.T("Wild collected ") + yours + Tr.T("₵ you were owed."),
-            Tr.T("Wild's people collected ") + total + Tr.T("₵ from ") + d.Count + (d.Count == 1 ? " person" : " people") + Tr.T(" who owed you and kept ") + (total - yours) + Tr.T("₵. They all hold it against you now.") + (lost > 0 ? Tr.T(" Lower Levels reputation -") + lost + "." : ""),
+            Tr.T("Wild's people collected ") + total + Tr.T("₵ from ") + d.Count + (d.Count == 1 ? Tr.T(" person") : Tr.T(" people")) + Tr.T(" who owed you and kept ") + (total - yours) + Tr.T("₵. They all hold it against you now.") + (lost > 0 ? Tr.T(" Lower Levels reputation -") + lost + "." : ""),
             Notice.Good);
     }
 }

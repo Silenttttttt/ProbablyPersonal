@@ -112,14 +112,18 @@ public static class PeopleNetwork
     {
         switch (kind)
         {
-            case "owes": return "lent them money";
-            case "owed": return "owes them money";
+            case "owes": return Tr.T("lent them money");
+            case "owed": return Tr.T("owes them money");
             // Under the other person's face: what they are to the one in the middle.
-            case "follows": return "boss";
-            case "leads": return "works for them";
-            case "family": case "partner": case "ex": case "friend": case "crew":
-            case "rival": return kind;
-            default: return "knows";
+            case "follows": return Tr.T("boss");
+            case "leads": return Tr.T("works for them");
+            case "family": return Tr.T("family");
+            case "partner": return Tr.T("partner");
+            case "ex": return Tr.T("ex");
+            case "friend": return Tr.T("friend");
+            case "crew": return Tr.T("crew");
+            case "rival": return Tr.T("rival");
+            default: return Tr.T("knows");
         }
     }
 
@@ -827,7 +831,7 @@ public static class PeopleNetwork
         {
             List<string> deals = new List<string>();
             if (p.Favoured > 0) deals.Add(Tr.T("gave them ") + p.Favoured + (p.Favoured == 1 ? Tr.T(" good deal") : Tr.T(" good deals")));
-            if (p.Squeezed > 0) deals.Add(Tr.T("squeezed them ") + p.Squeezed + (p.Squeezed == 1 ? " time" : " times"));
+            if (p.Squeezed > 0) deals.Add(Tr.T("squeezed them ") + p.Squeezed + (p.Squeezed == 1 ? Tr.T(" time") : Tr.T(" times")));
             you.Add(People.Capital(Tr.T("you ") + News.JoinNames(deals)) + ".");
         }
 

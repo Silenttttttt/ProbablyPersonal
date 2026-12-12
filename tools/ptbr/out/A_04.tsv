@@ -1,0 +1,370 @@
+pp.f0b9e830	Não me faz voltar aqui por mais nada.
+pp.da61b97a	Pode ficar com a arma por enquanto. A gente não pode se dar ao luxo de perder alguém que derruba Augs.
+pp.1a5af705	Fica com a escopeta. Por enquanto. Os Augs são um problema maior que você.
+pp.7b1ede5a	Eu devia tirar essa arma de você. Mas a gente precisa de todo cano apontado pros Augs.
+pp.bbdb1226	A escopeta fica com você. Garante que o próximo em quem você atirar seja um Aug.
+pp.6aae476e	A gente tá com pouca gente. Fica com a arma. Não me faz me arrepender.
+pp.f0bead2e	As ordens dizem que lojista armado continua armado enquanto os Augs tiverem por aí. Sorte sua.
+pp.d4f07c18	Fica com ela. Mas da próxima vez, escaneia antes de atirar.
+pp.455db043	A Segurança levou sua escopeta.
+pp.b2be7301	A Segurança confiscou sua escopeta enquanto durar a investigação. 
+pp.629c9ad9	Vão devolver em 
+pp.4183e9d4	 dias se a investigação sobre você ficar abaixo de 
+pp.a075fb20	% (agora 
+pp.c418711c	Ela volta quando a investigação sobre você ficar abaixo de 
+pp.3d89ab4c	%), e não antes de 
+pp.a4c520bc	 dias.
+pp.1a6a89c5	Lojista desarmado após tiroteio
+pp.e0195e14	A Segurança confiscou a escopeta de um lojista dos Níveis Inferiores depois que um cliente foi morto a tiros no balcão. Uma investigação por homicídio culposo está em andamento.
+pp.26e63776	A emergência dos Augs acabou. A Segurança vai ficar com sua escopeta de vez.
+pp.9b38ceea	Um oficial deixou sua escopeta na porta de enrolar durante a noite com um bilhete: "A investigação esfriou. Se comporta."
+pp.c7f9b424	A investigação da Segurança sobre você caiu para 
+pp.939d25a0	%. Um oficial vai trazer sua escopeta de volta hoje.
+pp.c3705abb	A Segurança devolveu sua escopeta.
+pp.e1bdebbf	Lojista. Tenho uma coisa sua aqui.
+pp.0393e1f8	Bom dia. Sua ficha ficou quieta, então isso volta pra você.
+pp.1abe8413	A investigação esfriou. Tá aqui sua escopeta.
+pp.628c344d	O sargento assinou. Uma escopeta, devolvida ao dono.
+pp.73a44360	Você ficou na sua. Mérito seu. Toma.
+pp.c39bdafc	O depósito de provas precisava de espaço. Pega.
+pp.bbbb096b	Aponta pros Augs. Só pros Augs.
+pp.ab22f245	Primeiro escaneia. Depois atira. Entendeu?
+pp.7d9a733e	Próximo corpo que não for Aug, você nunca mais vê ela.
+pp.8455cb97	A gente vai ficar de olho no que você faz com ela.
+pp.4df91f0a	Não me faz escrever esse relatório duas vezes.
+pp.70ca2b5e	Tenta deixar os corpos na coluna certa dessa vez.
+pp.1ba07b5d	não retida
+pp.ffc63bf8	, confiscada 
+pp.89f70077	 desde o dia 
+pp.18b337b8	, oficial de devolução agendado pro dia 
+pp.13acf134	; investigação 
+pp.a7dc1c46	%; ficha 
+pp.16efdac5	 (faixa de aviso 
+pp.f2d41a20	); gravidade x
+pp.863b5b21	; rep. Segurança 
+pp.2db9ec80	 (ignora chamados)
+pp.0771984c	; mortes recentes 
+pp.6a0a3364	, assaltos 
+pp.ffd1037a	, denúncias 
+pp.a353bffe	, vezes confiscada 
+pp.64a5838c	; próxima morte não-aug: 
+pp.3fea9852	% de chance de confiscarem
+pp.3faf97d6	Falsificado. Claro que é. Então eu pago preço de falsificado.
+pp.08af981d	Falso? Não ligo. Ninguém pra quem eu vendo vai conferir.
+pp.fd6ab286	É uma cópia. Boa cópia, mas cópia. Cobra como tal.
+pp.3c184e83	Eu sei o que é isso. É por isso que eu tô aqui.
+pp.cee77329	Esse aí é falsificado, aliás. Cobrei como tal.
+pp.431a3637	Não vou mentir: esse aí é cópia.
+pp.c5a340a4	Te aviso, esse aí não é original. Você sempre foi direto comigo.
+pp.dfc322de	Não precisa olhar muito de perto. Tá bom.
+pp.1a30b1f4	Peguei de um amigo. Totalmente legítimo.
+pp.38dd760f	Vai comprar ou fazer perícia? Não tenho o dia todo.
+pp.51a839f4	 te vendeu uma falsificação e te deve 
+pp.79bf386e	 te vendeu 
+pp.6bc125fe	 por 
+pp.f4b0bb9b	₵. Vale 
+pp.cf0d6b46	A confiança n{o} cliente cai, e {they} te deve 
+pp.fb859750	₵. Pode aparecer pra pagar ou negar, ou simplesmente sumir. Se negar ou sumir, você pode denunciar {them} por fraude.
+pp.dc021407	Nunca te vendi nada.
+pp.c5b056b8	Falsificado? Não fui eu. Confere teu próprio estoque.
+pp.6bb25802	Você não consegue provar que era meu.
+pp.1f979bb8	 nega que te vendeu uma falsificação.
+pp.c15ff35c	 não admite que vendeu 
+pp.14e897ad	a falsificação
+pp.3efa916e	Denuncie e a Segurança trata como fraude: {they} fica detid{o} e você recebe seus 
+pp.0c129d60	₵ de volta. Ou saca a escopeta pra cima {their} e vê se {they} paga.
+pp.18ef59d6	É tudo que eu tenho. 
+pp.ae3bc3ff	₵ agora, os outros 
+pp.f4d7268f	₵ em uns dois dias. Eu juro.
+pp.57ffd001	 pagou metade do que 
+pp.d1c35037	{they} deve
+pp.5570f184	 só conseguiu pagar 
+pp.abeae192	₵ dos 
+pp.110d2a6d	₵ por 
+pp.c5b6d810	. Os outros 
+pp.e9c35c9f	₵ vencem no dia 
+pp.9e55d3eb	Falsificação: metade paga
+pp.e957259f	 só conseguiu pagar metade: 
+pp.94daf924	Toma. E me devolve aquela coisa. Estamos quites.
+pp.6702df16	Não sabia que era ruim. Estamos quites.
+pp.96e5ed2a	{They} pegou 
+pp.88484fa9	 de volta e pagou os 
+pp.c428425a	₵ do valor por cima, então você recuperou tudo que pagou.
+pp.be3d48f6	 te devolve 
+pp.fb6d3c5b	 pagou 
+pp.d63bb7a5	Falsificação reembolsada
+pp.0efcad4e	 te pagou 
+pp.e364e0cc	 anda evitando sua loja desde que você descobriu a falsificação. Se aparecer de novo, você pode denunciar {them} por fraude e recuperar seus 
+pp.330dbdff	₵.
+pp.3b32394b	A Segurança recuperou os 
+pp.2215829b	 te devia.
+pp.c99075f1	Dívida recuperada
+pp.0f9659aa	A Segurança recuperou 
+pp.36d37980	₵ de 
+pp.7bdd8a22	 pelo fiado que 
+pp.e0ca9d98	 se recusou a pagar
+pp.31e9ae78	 e 
+pp.c90d019d	uma falsificação
+pp.61fd1af6	. Creditado na sua conta.
+pp.0194d4a0	Prisão por fraude nos Níveis Inferiores
+pp.565a7110	 foi detido por vender mercadoria falsificada depois que um lojista prestou queixa.
+pp.12a576e0	 te devia por 
+pp.4c436bf6	 fiado
+pp.092d2428	Fraude: dinheiro recuperado
+pp.1d308a1e	₵) e 
+pp.20ab66f9	 fiado não pago (
+pp.7fd88c10	Te deve 
+pp.e80021f5	₵ por uma falsificação
+pp.cf3ce56e	 · Denunciável
+pp.11ec51a7	Já te vendeu falsificação
+pp.37ddb277	Demanda de rua por falsificados
+pp.5f812b17	A rua te chama de receptador.
+pp.68fcc8a0	Ladrões e o Mercado Negro confiam em você agora: preço de amigo dos ladrões, bolsos mais fundos dos compradores criminosos.
+pp.e9597071	Os ladrões estão começando a confiar em você.
+pp.b1a0bc17	Você compra o que eles trazem e não chama a Segurança. Ladrões te dão preço de amigo; compradores criminosos trazem mais dinheiro.
+pp.35c49b27	Os ladrões não te consideram mais amigo.
+pp.f3e7979b	A rua parou de te chamar de dedo-duro. Quase toda.
+pp.a6e8834f	O papo na rua: você é dedo-duro.
+pp.43bb0e58	Você anda chamando a Segurança pra cima das pessoas. Ladrões te cobram um adicional de risco, compradores criminosos trazem menos, e alguns falam isso na sua cara.
+pp.32c31987	O corredor inteiro sabe que você fala com a Segurança.
+pp.ce7c2bdc	Muitos ladrões e compradores criminosos ficam longe, e em algumas noites alguém deixa um recado na sua porta de enrolar.
+pp.1e6179bc	Foragido entregue no balcão de loja
+pp.febae81b	 foi entregue à Segurança numa loja dos Níveis Inferiores ontem. 
+pp.ef182ebc	Não é a primeira vez que essa loja ajuda a Segurança, dizem por aí.
+pp.804d6d59	Dizem que os ladrões do corredor estão perguntando quem deu a dica pro lojista.
+pp.9e27d62a	Preço de amigo
+pp.51649127	Adicional de risco
+pp.b578afc5	Dizem que você não faz perguntas. Gosto disso.
+pp.4b58cf5c	Um amigo meu disse que você é direto com gente como a gente.
+pp.356077bc	Você é quem não chama a Segurança. Ótimo. Preço de amigo, então.
+pp.f1407ea9	O papo corre. O seu é bom, aqui embaixo.
+pp.f9a31985	Vim aqui primeiro. Todo mundo diz que você é de confiança.
+pp.a9df946d	Ouvi dizer que você fala com a Segurança. Então isso vai te custar mais.
+pp.2ff1e498	Não me olha assim. Todo mundo sabe o que você fez.
+pp.087e6a09	Eu não taria aqui se tivesse outro lugar pra vender.
+pp.2de95d85	Mãos onde eu possa ver, e boca fechada.
+pp.eb790176	Engraçado como as pessoas acabam numa cela depois de comprar aqui.
+pp.ad83691d	Alguém entupiu a fechadura da sua porta de enrolar com cola durante a noite. O chaveiro custou 
+pp.86fd06e3	 créditos. Ninguém viu nada.
+pp.e18e8d2c	Alguém pichou X9 na sua porta de enrolar durante a noite. Ninguém viu nada.
+pp.f235557c	 Ainda deve: 
+pp.c707c4ab	 Não deve mais nada.
+pp.f2575c54	 pagou pra ver o seu blefe sobre a dívida.
+pp.2d4b56ae	 encarou o cano e não pagou. Ainda deve: 
+pp.947be144	Vai, então. Você não vai. Não por 
+pp.1a7b4a14	Lojista saca escopeta por causa de dívida
+pp.0476bdec	 diz que um lojista dos Níveis Inferiores apontou uma escopeta para 
+pp.7aa3ef7e	 por causa de dinheiro devido. Os vizinhos estão divididos: alguns dizem que dívida é dívida.
+pp.109d9357	Dívida cobrada
+pp.7e66b697	₵ sob a mira da arma.
+pp.f5617004	 Era tudo que 
+pp.8fe82014	{they} tinha.
+pp.8bacbf63	₵ cobrados
+pp.3060dc98	₵, o resto ainda em aberto
+pp.a3adb98c	{They} não vai esquecer isso, e o corredor vai ficar sabendo.
+pp.9fe95991	 Reputação com os Níveis Inferiores -2.
+pp.d1256169	Tá bom! Tá bom! Pega, é tudo que eu tenho!
+pp.76e467b3	Tá bom! Tá bom! Toma, 
+pp.d4e93d79	₵. Pega!
+pp.9babf604	ninguém te deve dinheiro atrasado. O Wild te devolveria o valor.
+pp.cac8f890	 pessoa te deve
+pp.d88bbeed	 pessoas te devem
+pp.0d6fad8d	₵ em atraso: 
+pp.199dc3ac	. Você receberia uns 
+pp.2ec29ce0	O pessoal do Wild visitou 
+pp.f2cc0935	 por causa dos 
+pp.a8b6f685	que {they} te devia. {They} pagou.
+pp.229a874c	Wild: dívidas cobradas
+pp.728ec898	Cobrados 
+pp.f887c102	 pessoa
+pp.480baa14	 pessoas
+pp.1318b3bb	. Parte do Wild: 
+pp.7f16c31c	₵. Pago a você: 
+pp.a69335d6	\n\nA notícia corre: reputação com os Níveis Inferiores -
+pp.602af5ee	O Wild cobrou 
+pp.b122f933	₵ que te deviam.
+pp.d8b3790f	O pessoal do Wild cobrou 
+pp.0c97ae32	 que te deviam e ficou com 
+pp.e1532799	₵. Agora todos guardam isso contra você.
+pp.0be96895	 Reputação com os Níveis Inferiores -
+pp.20b1deeb	Não é problema meu.
+pp.39b8f4f5	A parcela do financiamento vence HOJE e você ainda não tem como cobrir. O agiota não aceita bem pagamento atrasado.
+pp.7f3969ab	A parcela do financiamento vence em 
+pp.828fc2c2	 e você ainda não tem como cobrir. Atrasar pode custar a loja.
+pp.91b3be3a	O aluguel vence HOJE e você ainda não tem como cobrir. Atrasar pode custar a loja.
+pp.820e05a9	O aluguel vence em 
+pp.48c611a5	Rostos extras de clientes
+pp.1ae2dfca	83 rostos a mais para clientes aleatórios, feitos a partir dos próprios retratos do jogo. Desative se usar um mod de retratos. Vale depois de reiniciar.
+pp.43d46654	Implante em rostos tomados
+pp.59fc761b	Quem foi tomado por um aug mostra o implante verde do jogo perto da orelha no próprio rosto. Desligado: mantém o rosto normal e só os outros sinais entregam.
+pp.ed9a2441	Caixa d'Água no Teto
+pp.04490237	Bomba de Pressão
+pp.1ba7efb5	Tubulação Mais Larga
+pp.d3638d76	\nA linha está seca enquanto a estação de tratamento estiver parada.
+pp.c2f50099	Pressão baixa hoje
+pp.9402ee72	Pressão boa hoje
+pp.a57e2d74	Pressão normal hoje
+pp.6d72beae	 A linha Rustwater dá água mais limpa e em maior quantidade.
+pp.b4b9d929	 daria mais (rede do Wild).
+pp.8f7412e6	 de 
+pp.6b359d74	 L restantes.
+pp.a42ff342	 Suas melhorias somam 
+pp.277c6210	Não sai nada. A estação de tratamento parou, e a sua linha d'água também.
+pp.52b374ba	A torneira engasga e para. Você já usou a água de hoje; a linha volta amanhã.
+pp.2e3a3942	 me deve e fica rindo da minha cara. Preciso de algo que acabe com a risada.
+pp.96db570f	Emprestei pra 
+pp.910b6a51	 uma grana. Cansei de pedir com educação. Tem alguma coisa com lâmina? Ou com gatilho?
+pp.d8695246	 não paga. Talvez 
+pp.8eadc727	, com a ferramenta certa, preste atenção. Você vende disso?
+pp.f497236b	Se você tivesse uma lâmina, ou algo mais barulhento, eu levava. 
+pp.62ecc7ab	 e eu precisamos conversar sobre o que 
+pp.748cf325	 pra mim.
+pp.28bd1edd	 tá transformando minha vida num inferno. Se você tiver algo que faça 
+pp.fe863352	 pensar duas vezes, eu compro.
+pp.0faaf9fd	Conhece 
+pp.c87084a5	? Então sabe por que eu preciso de uma arma.
+pp.88a20dfe	Quero algo que encerre discussões. A minha é com 
+pp.2af86434	Não pergunta pra que é. ...Tá bom. É pra 
+pp.b8883ea8	. Tem alguma coisa?
+pp.77050bb7	Toda vez que eu passo por 
+pp.648c61f0	{they} arruma
+pp.26045da8	 encrenca. Agora chega. O que você tem que corta ou atira?
+pp.13be0ffe	uma arma
+pp.caf1592e	uma lâmina
+pp.b48e6c87	as próprias mãos
+pp.f4238d6a	 finalmente se pegaram. 
+pp.7a972229	 tá na clínica.
+pp.f4af2738	 alcançou 
+pp.addb43fc	 numa escadaria. 
+pp.45ff8fb7	 vai sobreviver, mas não vai esquecer.
+pp.86143c44	Briga no corredor: 
+pp.196615cc	 mandou 
+pp.38d81d99	 pra clínica.
+pp.60fc484d	 levou a pior quando 
+pp.d189e026	 veio procurar. Ninguém chamou a Segurança.
+pp.cb131d4d	Papo do corredor: 
+pp.3b357578	 tinha 
+pp.96d67cb8	 da sua loja.
+pp.0852fc03	Morto por causa de rixa
+pp.4ed1659f	 foi encontrado morto nos Níveis Inferiores. Os vizinhos dizem que 
+pp.18b1ef28	 vinha perseguindo 
+pp.cfa05683	 fazia semanas
+pp.1f9b2610	, e veio com 
+pp.bc9a5490	 comprada numa loja do corredor
+pp.54622d27	 está na detenção da Segurança.
+pp.1597cc2b	A Segurança não prendeu ninguém.
+pp.606bd942	 foi morto por 
+pp.96bb0b7f	, com 
+pp.651e6346	 da sua loja
+pp.03c7a505	 está na detenção.
+pp.53b941df	 continua solto por aí.
+pp.e9018cf5	 sabe
+pp.1bad6c24	 sabem
+pp.05e41cf3	 de onde veio a arma que matou 
+pp.a9484d7b	 — e anda comentando.
+pp.35d7ed57	 Uma nota sobre isso foi adicionada às suas anotações.
+pp.c0b3f4f8	Atirar num cliente custa reputação com a facção dele, e o pessoal dele lembra. Uma nota sobre isso foi adicionada às suas anotações.
+pp.8bbe34dc	Segundo tiroteio em poucos dias: as inspeções da Segurança vão vir mais cedo até as coisas esfriarem.
+pp.6d855c88	Seu informante na Segurança avisou tarde: com este mod o informante avisa com menos antecedência que no jogo base.
+pp.06654f3c	Agora você tem equipamento de produção, então um fornecedor desse tipo de mercadoria vai começar a aparecer.
+pp.77a6b702	Os clientes lembram de você. Negocie com justiça com a mesma pessoa e ela te dá condições melhores a cada visita; atire nela ou denuncie e ela esfria.
+pp.ece1230b	Um evento em toda a Estação começou. Eventos mudam os clientes e a frequência das inspeções da Segurança: confira o jornal.
+pp.0430782f	suprimentos médicos
+pp.aad1af3c	utilidades domésticas
+pp.c2fe2d8f	O banco de alimentos distribuiu a comida que você vendeu pra eles (uns 
+pp.40049bbc	₵ em valor). Ninguém no seu corredor precisa roubar comida de você até o dia 
+pp.6f0e55ed	um saco de 
+pp.1e51df51	Correu a notícia de que você tá com falta de 
+pp.4611b871	. Um catador que gosta da sua loja vai trazer 
+pp.361b9f12	 hoje.
+pp.6b86a214	Ninguém te traz 
+pp.a91496e7	 faz dias, e os Níveis Inferiores não gostam muito de você. Um catador vai vir hoje mesmo assim, com 
+pp.8215e987	Correu a notícia de que ninguém te traz 
+pp.967fd1e0	 faz dias. Um catador com 
+pp.87413c97	 vem hoje.
+pp.e8c56f55	Dado a 
+pp.16f5b1f2	 até agora: 
+pp.f94863f2	 créditos em valor.
+pp.26bdbde7	Você deu a 
+pp.bfa2efae	 o item 
+pp.c8154ed6	 de graça.
+pp.2d069f86	Ela tá andando de novo. Até comendo.
+pp.485c376d	A clínica disse que ela não passava da semana. Você nem me cobrou.
+pp.0d9b5c02	Não é muito. É tudo que eu juntei desde então. Pega.
+pp.6f71e99b	Ela fez um desenho pra você. Falei pra não fazer, que é vergonhoso. Tá aqui mesmo assim.
+pp.c7695469	A febre baixou na noite seguinte. Passei a noite em claro vendo ela respirar.
+pp.ddd3e904	E isso aqui. Não discute comigo.
+pp.70f0eed2	Lembra de mim? Da menina com febre?
+pp.747458f7	Ela voltou pra escola. Reclamando, o que quer dizer que tá bem.
+pp.b548d4da	Prometi que voltaria. Toma.
+pp.27a97ce9	Lembra de mim? Você me remendou e não pediu nada.
+pp.bb23516c	Meu pessoal perguntou quem me ajudou. Eu contei.
+pp.1e539d43	Isso é deles. E se alguém te der problema aqui embaixo, fala meu nome.
+pp.993b96fd	Os pontos saíram ontem. Cicatriz feia. Gostei.
+pp.64ed69f0	Quem atirou em mim teve uma semana ruim depois. Não é da sua conta.
+pp.70a9ffb1	Essa é a sua parte. A gente paga o que deve.
+pp.7b6e497b	Você deve ter achado que eu morri em algum duto.
+pp.5a121a04	Quase. Aí lembrei que devia pra um lojista.
+pp.b29f6048	Pega. E deixa a porta dos fundos trancada nas sextas. Confia em mim.
+pp.794868aa	Tô melhor. Não sei o que eu tava pensando naquela noite.
+pp.94ddf9aa	Você me tratou como gente quando eu não tava agindo como uma.
+pp.6014dfc2	Arrumei trabalho. Toma, pelo que você me deu.
+pp.7aa33b92	Tô saindo com alguém novo. Devagar. Com cuidado.
+pp.cb1d0b42	Aquela noite... Ainda bem que você não me vendeu primeiro o que eu pedi.
+pp.77d522c6	Isso é por ter me ouvido. Ninguém mais ouviu.
+pp.aafb6e64	Mudei de deck. Cabine nova, vizinhos novos, eu novo. Quase.
+pp.9487e96d	Eu não parava de pensar em como você foi gentil.
+pp.cee633bf	Por favor. Pra você.
+pp.fc07d5cd	Tô limpo. Onze dias.
+pp.2e87b3f5	Ninguém nunca me deu nada de graça antes. Nem uma vez.
+pp.2bb98379	Não tenho muito. Pega isso mesmo assim.
+pp.2432c030	Três semanas. Ainda tremendo, mas três semanas.
+pp.dd69b3ad	Arrumei um trampo separando sucata. Não paga nada. Mas é honesto.
+pp.6eaf3c4a	Toma. Os primeiros créditos que eu não gastei com droga.
+pp.b1d236cf	Tive uma recaída. Aí lembrei que você não desistiu de mim.
+pp.ded9fa1f	Então eu também não desisti.
+pp.cbb3564f	Isso é seu.
+pp.91cab99e	Eles voltaram, os que me assaltaram. Dessa vez eu tava preparado.
+pp.7c23fa20	Lojista tem que se proteger aqui embaixo.
+pp.3d6cb750	Te devo uma. Toma.
+pp.5b3b9142	Ninguém tentou mais nada desde então. O papo corre.
+pp.048ab56f	Minha banca tá melhor do que nunca.
+pp.d3b9f40b	Sua parte. Parceiro cuida de parceiro.
+pp.def89e35	As crianças comeram todo dia desde então.
+pp.0c55678e	Meus vizinhos vivem perguntando onde eu consegui ajuda. Eu conto.
+pp.91b1bd18	Por favor, pega isso. Não discute.
+pp.6f739199	O dinheiro do pai deles finalmente saiu.
+pp.9535b78c	Contei pras crianças do lojista que ajudou. Elas querem te conhecer.
+pp.b7ef9390	A primeira coisa que eu fiz foi vir aqui. Pega.
+pp.f0d8bfe0	Você provavelmente não lembra de mim.
+pp.6f11217a	Você me ajudou quando eu não podia pagar. Agora tô de pé de novo.
+pp.36ba47fa	Isso é pra você. Obrigado.
+pp.2a0b9a7b	Eu disse que ia voltar. Ninguém nunca acredita.
+pp.b783d959	As coisas mudaram. Devagar, e depois tudo de uma vez.
+pp.dbdd3f79	Toma. Com juros.
+pp.ce1dc1bf	Lembra do dia em que eu entrei sem nada?
+pp.2e4aae38	Você não me fez implorar. Isso importa mais do que você imagina.
+pp.5ec466e4	Pega isso. Por favor.
+pp.86396f4a	 Reputação com o Mercado Negro +4.
+pp.752b2f4f	 Os vizinhos estão comentando: reputação com os Níveis Inferiores +4.
+pp.4f47b068	 {They} também cobrou um favor com a Segurança: qualquer pressão extra de inspeção sobre você acabou.
+pp.851f13e8	A gentileza discreta de uma loja do corredor
+pp.5c6a1dfa	 diz que um lojista dos Níveis Inferiores deu o que {they} precisava quando não tinha como pagar, e voltou essa semana pra acertar a dívida.
+pp.d1217bd6	 voltou e te pagou 
+pp.096bb75b	 créditos.
+pp.8dcc4cc1	 voltou pra retribuir seu presente: 
+pp.a335c806	Presente retribuído
+pp.aac58bf7	 te pagou de volta 
+pp.0e62ae07	₵ pelo que você deu para 
+pp.ea448949	 quando 
+pp.735e3085	{they} não tinha como pagar.
+pp.de897825	Vender
+pp.6e24ba52	Guarda rancor
+pp.bf58dd79	Passa pra cá.
+pp.b25a548b	Preço melhor. Agora.
+pp.f67c2193	Some daqui.
+pp.54e3074d	sem cliente
+pp.c2fe21db	Segurança
+pp.10c6a3ff	Sua arma foi registrada. Declare o propósito desta interação.
+pp.4c6dd3bb	Hostilidade detectada. Este corpo prefere permanecer intacto.
+pp.3d9e0a89	Abaixe a arma. Esta transação estava ocorrendo dentro de parâmetros aceitáveis.

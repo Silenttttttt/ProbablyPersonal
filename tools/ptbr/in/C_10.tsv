@@ -1,0 +1,268 @@
+Item:140582832619739	Fillerweed Production Hydroponic Module
+Item:140582832619740	A module will improve yield of Fillerweed at the cost of losing seeds. This module's unique effect doesn't affect other plants. This effect is not stackable
+Item:140582832619741	Dream Cap Nightmare Hydroponic Module
+Item:140582832619742	A module that concentrate psychoactive propreties of Dream Cap when farming them, turning them into Nightmare Cap, a toxic variant. This module's unique effect doesn't affect other plants.
+Item:140582832619743	Dream Cap Neutralizer Hydroponic Module
+Item:140582832619744	A module that neutralize all psychoactive propreties of Dream Cap when farming them, turning them into Meal Cap. This module's unique effect can be stacked but doesn't affect other plants.
+Item:140582832619745	Nutrifruit Hydroponic Module
+Item:140582832619746	A module by pastel that allow Hydroponic System to yield more Nutrifruit when farming them. This module's unique effect doesn't affect other plants.
+Item:140582832619747	Kotton Auto Loom Hydroponic Module
+Item:140582832619748	A module that wove the Kotton Fiber into a fabric when farming them. This module's unique effect doesn't affect other plants.
+Item:140582832619749	Evaporator Solvent Recovery Module
+Item:140582832619750	Metal Printer Module
+Item:140582832619751	A module that allows the printer to use metal printer chips.
+Item:140582832619752	Alarm Transmitter Module
+Item:140582832619753	Currently Transmitting To: <b>{0}</b> \n Transmitting twice to the same faction has no additional effect.
+Item:140582832619754	This module will transmit security camera footage captured by your cameras to the set faction.
+Item:140582832619755	Furnace Module (Blast)
+Item:140582832619756	A special Module that modifies the Furnace, allowing {0} Materials to create {1} Metal Ingots (at slightly lower purity). Does not stack.
+Item:140582832619757	Furnace Module (Junk Processing)
+Item:140582832619758	A special Module that modifies the Furnace, allowing Junk to be processed into Scrap Metal.
+Item:140582832619759	Module Extractor (Basic)
+Item:140582832619760	Allows you to extract stuck modules from machines without breaking them. Has {0} uses. Can be partially refurbished with Electronic Parts.
+Item:140582832619761	Module Extractor (Advanced)
+Item:140582832619762	Allows you to extract stuck modules from machines without breaking them. This advanced model will not degrade with use.
+Item:140582832619763	Module Bay Expansion Kit
+Item:140582832619764	A one time use kit that will allow you to expand Machine's Module capacity. This kit is not compatible with Chemical or other special Machines.
+Item:140582832619765	Chemical Equipment Module
+Item:140582832619766	Require a module extractor to remove once installed. A special module that can improve the Blender, the Heating Plate and the Chem Finisher
+Item:140582832619767	A specialized circuit that can provide or receive bonuses from adjacent Modules when installed in certain Machines.
+Item:140582832619768	Node (Small)
+Item:140582832619769	Node (Medium)
+Item:140582832619770	Expedition Supply Box
+Item:140582832619771	Put supplies and equipments in this box for your hireling to use during expeditions. Unused gear will be returned to you.
+Item:140582832619772	Primary
+Item:140582832619773	Secondary
+Item:140582832619774	Pocket #1
+Item:140582832619775	Pocket #2
+Item:140582836813824	Backpack
+Item:140582836813825	Kotton Lining
+Item:140582836813826	Kotton fabric made into padding. Provide modest protection to its wearer. Can protect against small arms if multiple layers are stacked.
+Item:140582836813827	Designed for workers in hazardous environment. Also an essential piece of equipment for scavs.
+Item:140582836813828	Remove Contraband Status of Growing Seeds
+Item:140582836813829	Will only recover Solvent
+Item:140582836813830	Metal Printing
+Item:140582836813831	Gain +{0} reputation per night
+Item:140582836813832	Increased Input Used \n -Increased Output Per Night\n -Decreased Purity
+Item:140582836813833	Convert {0} Junk into {1} Scrap Metal
+Item:140582836813834	Hydroreed Filter Yield +{0}
+Item:140582836813835	Fillerweed will no longer yield seeds \n -Fillerweed yield +{0}
+Item:140582836813836	Farmed Dream Cap will be Nightmare Cap
+Item:140582836813837	Remove Dream Cap Contraband Status \n -Set type to Food \n -Dream Cap Yield +{0}
+Item:140582836813838	Nutrifruit Yield +{0}
+Item:140582836813839	Produce Kotton Fabric instead of Kotton Fiber
+Item:140582836813840	Pilk
+Item:140582836813841	A carton of processed milk, or rather, a sweet, carbonated 'milk-based' beverage. Tastes better than you'd expect.
+Item:140582836813842	Puice
+Item:140582836813843	A carton of processed juice. All the natural sugars have been extracted and replaced with refined sugars. Contains 0.1% real fruit juice!
+Item:140582836813844	Peat
+Item:140582836813845	A can of salty processed meat made by Davre. It is cheap, available and filling. As long as one does not care about what type of meat it is made of.
+Item:140582836813846	Hot Sauce
+Item:140582836813847	Bottle of Spring Water
+Item:140582836813848	A sealed bottle of water supposedly drawn from a natural spring on a distant planet untouched by any industrial activity.
+Item:140582836813849	No one in the Lower Levels would drink this, even if they were dying of thirst, such is its value.
+Item:140582836813850	Red Imp Beer
+Item:140582836813851	A popular beer brewed in the Lower Levels. Every batch tastes a bit different, but there is nothing cheaper. 3.5% ABV.
+Item:140582836813852	Empty Beer Bottle
+Item:140582836813853	Not a drop left. To prevent waste, brewers typically offer some kind of "buyback" program for their bottles.
+Item:140582836813854	Bottle of Water (Standard)
+Item:140582836813855	Bottle of Water (Small)
+Item:140582836813856	Bottle of Water (Micro)
+Item:140582836813857	Bottle of Acidic Solution
+Item:140582836813858	Warning: Corrosive. Handle with care.
+Item:140582836813859	Can be used to clump Protein and Stabilizing Agent for easier filtering. Also counteracts bases.
+Item:140582836813860	Bottle of Basic Solution
+Item:140582836813861	Warning: Caustic. Handle with care.
+Item:140582836813862	Can be used to clump Protein and Stabilizing Agent for easier filtering. Also counteracts acid.
+Item:140582836813863	Bottle of N-Methylol Base
+Item:140582836813864	A versatile chemical base used in many legitimate chemical manufacturing but also a common precursor for Phanta.
+Item:140582836813865	Bottle of Reducing Agent
+Item:140582836813866	Donates electrons to another substance, changing the other substance's chemical state.
+Item:140582836813867	Essential for certain chemical reaction.
+Item:140582836813868	Bottle of Lipobond Agent
+Item:140582836813869	Clump Oils and Fat together allowing them to be filtered off easily. This agent can then be evaporate off.
+Item:140582836813870	1ml Dropper
+Item:140582836813871	A high-precision dropper for dispensing small amount of liquid.
+Item:140582836813872	5ml Dropper
+Item:140582836813873	25ml Graduated Cylinder
+Item:140582836813874	50ml Graduated Cylinder
+Item:140582836813875	100ml Graduated Cylinder
+Item:140582836813876	Bottle of Water (Large)
+Item:140582836813877	Jug of Water
+Item:140582836813878	Soda
+Item:140582836813879	A sweet carbonated beverage. On some parts of the Station, it's cheaper than clean water.
+Item:140582836813880	Energy Drink
+Item:140582836813881	Nudka
+Item:140582836813882	A strong spirit made from Nutrifruit. Originally developed to be a heavy-duty paint stripper.
+Item:140582836813883	Galaxy Blend
+Item:140582836813884	A nutritious puree made from pastel Inc.'s Nutrifruit and fortified with additional vitamins and minerals. One of the healthiest, and least popular foods available in the Lower Levels.
+Item:140582836813885	Cat Chocolate Bar
+Item:140582836813886	A chocolate-covered wafer bar. Made to share, mostly eaten alone.
+Item:140582836813887	Li-Eat Snack Bar
+Item:140582836813888	A high protein chocolate flavored candy bar.
+Item:140582836813889	Raw Meat (Small)
+Item:140582836813890	A small piece of raw meat.
+Item:140582836813891	Fresh meat is a rare sight in the Lower Levels, where it comes from is of little interest to them.
+Item:140582836813892	Raw Meat (Standard)
+Item:140582836813893	A piece of raw meat.
+Item:140582836813894	Fresh meat is a rare sight in the Lower Levels, where it comes from is of little interest to them.
+Item:140582836813895	Animal Fat
+Item:140582836813896	A pound of suet. Cheap, and commonly used for rendering into tallow, or adding flavor to broths.
+Item:140582836813897	Offal
+Item:140582836813898	Organs, entrails, cartilage and trimming. While comestible and nutritious, is considered undesirable by most cuisines.
+Item:140582836813899	Instant Ramen
+Item:140582836813900	Contains a single use, flameless heater. Just add water for cooking.
+Item:140582836813901	Artificial Braised Beef Flavored. A certified Lower Levels classic. MSG, white pepper and Sichuan peppercorns give this instant noodle a spicy kick.
+Item:140582836813902	Sealed Water Ration (Standard)
+Item:140582836813903	Can be poured into a liquid container for 750ml of Basewater.
+Item:140582836813904	Sealed Water Ration (Small)
+Item:140582836813905	Can be poured into a liquid container for 375ml of Basewater.
+Item:158976881508352	"Ancient Alien Relics"
+Item:158979263873024	100% Pure Dehydrated Water
+Item:158981042257920	Scav's journal entry
+Item:159203780771840	Looks like scrap metal... "Ancient Alien" scrap metal?
+Item:159205794037760	   Here I am, deep in the Abandoned Sections. Everywhere else on the station has been picked clean, but this place... it's different. I've heard the stories, but so far, the loot's been good. Still, there's an eerie weight in the air, like something unseen is lurking just out of sight.
+Item:412772018733056	Alarm System
+Item:412772035510272	A smart security alarm system, equipped with a suite of sensors and connects to cameras installed by the previous owner.
+Item:412772035510273	Greatly reduces the chance of theft during the night. Requires a dedicated power source to function.
+Item:412772035510274	Alarm Instruction Manual
+Item:412772035510275	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Prevention Rate Bonus\n  Quality: No Effect
+Item:412772035510276	Blender
+Item:412772035510277	A flimsy looking blender
+Item:412772035510278	Chem Finisher
+Item:412772035510279	Package chemicals into pills, vials and other containers.
+Item:412772035510280	Cryptographic Desequencer
+Item:412772035510281	Can be used to write various permissions to Blank Keycards.
+Item:412772035510282	Requires a Desequencer Chip and an Access Keycard. Requires Energy. Overnight.
+Item:412772035510283	Modified Access Card
+Item:412772035510284	How To: The Desequencer
+Item:412772035510285	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Speed\n  Quality: No Effect\nInsert a Desequencer Chip, and an Access Keycard. Requires Energy. Overnight.
+Item:412772035510286	Evaporator
+Item:412772035510287	A slow machine that works overnight to evaporate liquids out of a solution using low heat and dry air.
+Item:412772035510288	Evaporator Instruction
+Item:412772035510289	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Volume Evaporate Per Night\n  Quality: Volume of Vapor Captured\nWorks overnight when power and a water container are provided.
+Item:412772035510290	Furnace
+Item:412772035510291	Refines 2 pieces of either metal scrap or ores into a metal ingot. Requires Energy. Overnight.
+Item:412772035510292	How To: The Furnace
+Item:412772035510293	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: No Effect\n  Quality: Maximum Purity
+Item:412772035510294	Insert (2) Metal Ore or Scrap Metal to produce (1) Metal Ingot. The quality of the ingot is determined by the purity of the materials used. Using ore results in a higher purity than scrap. Overnight.
+Item:412772035510295	Heating Plate
+Item:412772035510296	A shabby looking underpowered and inaccurate heating plate.
+Item:412772035510297	Bottle Printer
+Item:412772035510298	A pre-programmed 3D printer that is capable of creating small Water Bottles.
+Item:412772035510299	Cassette Player
+Item:412772035510300	Recharger
+Item:412772035510301	A device for recharging Energy Cell. Will slowly recharge an Energy Cell as long as the power service has been paid. Overnight.
+Item:412772035510302	Mirage Projector
+Item:412772035510303	A sophisticated device that emits captivating holographic projections, making your Store more attractive to customers.
+Item:412772035510304	Requires a night to charge, but improves the street attractiveness of your Store on the next day.
+Item:412772035510305	How To: The Projector
+Item:412772035510306	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance (0.25 Ratio): Attractiveness\n  Quality (0.5 Ratio): Attractiveness
+Item:412772035510307	3D Printer
+Item:412772035510308	A machine that can print various items using plastic. Works overnight.
+Item:412772035510309	3D Printer Instruction
+Item:412772035510310	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Printer Speed Rate\n  Quality (0.25 Ratio): Print Quality On Eligible Items
+Item:412772035510311	Insert power source, printer chip and materials. Printer will work automatically overnight if requirements are met.
+Item:412772035510312	Hydroponic System
+Item:412772035510313	A compact hydroponic system. Requires a dedicated power source to function. Works overnight.
+Item:412772035510314	Hydroponic Instruction
+Item:412772035510315	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance  (0.5 Ratio): Growth Rate\n  Quality (0.5 Ratio): Max Yield %
+Item:412772035510316	Insert a water container with the cleanest water you can get, a seed, and a power source with enough energy. The hydroponic works overnight. This machine can accept optional modules to improve its capabilities.
+Item:412772035510317	Moisture Farm
+Item:412772035510318	A machine designed to extract Water from the humid ambient air of the Station.
+Item:412772035510319	Produces Water when provided with a container. Requires Energy. Overnight.
+Item:412772035510320	How To: The Moisture Farm
+Item:412772035510321	This machine produces Water by harvesting it from the atmosphere, and deposits it into a provided container. Requires a power source with enough energy. This is an overnight process. This machine can be improved with Modules.
+Item:412772035510322	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Volume Produced\n  Quality: Purity
+Item:412772035510323	Water Purifier
+Item:412772035510324	A machine that uses reverse osmosis to purify Water.
+Item:412772035510325	Purifies the contents of an inserted Water container. Requires Energy. Overnight.
+Item:412772035510326	Water Purifier Instructions
+Item:412772035510327	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Amount Removed Per Night\n  Quality (0.5 Ratio): Maximum Purity
+Item:412772035510328	This machine purifies Water inside a provided container. Significantly more effective for highly contaminated Water. Requires a power source with enough energy. This is an overnight process. This machine can be improved with Modules.
+Item:412772035510329	Vending Machine Core
+Item:412772035510330	Vending Machine
+Item:412772035510331	A vending machine that sells items automatically overnight.
+Item:412772035510332	Items will be sold at +10% additional value and with Retail Markup if applicable but is not affected by event related modifiers.
+Item:412772035510333	Vending Fountain Core
+Item:412772035510334	Vending Fountain
+Item:412772035510335	A vending water fountain machine that sells water automatically overnight. Only Basewater, High Quality Water and Pure Water can be sold.
+Item:412772035510336	Items will be sold at +10% additional value and with Retail Markup if applicable but is not affected by event related modifiers.
+Item:1241747959889920	Water Testing Strip (Used)
+Item:1241747976667136	A used water quality testing strip.
+Item:1420594865029120	Nutrifruit
+Item:1420594881806336	Created by pastel Inc., the Nutrifruit is a highly modified tuber that is resistant to pests and diseases. It is cheap, has a high yield and is easy to grow, extremely nutritious, but purposefully seedless.
+Item:1420594881806337	Kotton Fiber
+Item:1420594881806338	A modified variant of traditional Cotton. Can be woven into highly durable and versatile fabric
+Item:1420594881806339	Nutrifruit Seed
+Item:1420594881806340	A tuber, genetically modified to be hardy and fast growing. Requires nutrients and water to grow.
+Item:1420594881806341	Kotton Seed
+Item:1420594881806342	A hard to grow seed that can be planted to grow more Kotton Fiber. It is a modified Cotton that can be woven into a durable fabric.
+Item:1420594881806343	Dream Cap Spores
+Item:1420594881806344	Coffee Beans
+Item:1420594881806345	A handful of coffee beans.
+Item:1420594881806346	Dream Cap
+Item:1420594881806347	Cause a slight euphoria and stomach pain when consumed. A key ingredient in Dream Dust
+Item:1420594881806348	Nightmare Cap
+Item:1420594881806349	Highly poisonous variant of the common Dream Cap. Can be processed into a deadly poison. Survivors report having horrible hallucinations after ingesting it.
+Item:1420594881806350	Plant Analyzer
+Item:1420594881806351	A specialized tool that can be used to analyse the growth of plants. It can be used to determine the optimal growing conditions for a plant.
+Item:1420594881806352	Fillerweed Seed
+Item:1420594881806353	A beginner-friendly, fast-growing seed that is not affected by nutrient or water quality.
+Item:1420594881806354	Fillerweed
+Item:1420594881806355	A fast-growing, yellowish leafy crop cultivated primarily in the Lower Levels. Offers almost no nutritional value, it is used as a filler in meals to stretch rations
+Item:1420594881806356	Has a mushy texture with a slightly bitter aftertaste.
+Item:1420594881806357	Hydroreed Seed
+Item:1420594881806358	A utility crops that produce no food. The Hydroreed will purify the water it is in while growing
+Item:6113839712878592	Metal Screws
+Item:10266073686130688	Processed Cheese
+Item:10266073715490816	Holes are drilled into the cheese for the classic look, whilst also cutting production costs.
+Item:10266073715490817	Cleaner Robot
+Item:10266073715490818	Automatically collects Animal Feces from its surroundings during the night. Can also be activated manually for an immediate cleanup.
+Item:10266073715490819	Animal Feces (Small)
+Item:10266073715490820	Animal Feces
+Item:10266073715490821	Rat
+Item:10266073715490822	This serum will slightly boost an animal's growth rate, but at the cost of increased hunger and reduced immunity.
+Item:10266073715490823	This serum will slightly boost an animal's immunity but at the cost of increased hunger
+Item:10511196139339776	Blue Labeler
+Item:10511196160311296	Used to rename an item.
+Item:13006343674576896	Livestock Feed Dispenser
+Item:13006343699742720	A machine that blends food into stored calories for livestock.
+Item:16446070918529024	Aug Scanner
+Item:16446070939500544	An energy hungry electromagnetic field detector fine tuned to pick up on the unique signatures of the Augmentation chip.
+Item:16446070939500545	Used to confirm the presence of a suspected Aug with 100% accuracy.
+Item:16446070939500546	Surgery Toolset
+Item:16446070939500547	A set of high quality surgery tools.
+Item:21347726051295232	Gene Scanner
+Item:21347726118404096	Can be toggled on to reveal the full genetic makeup of an animal.
+Item:27515960660115456	Flashbang Grenade
+Item:27515960681086976	Smoke Grenade
+Item:27515960681086977	Medical Neon Sign
+Item:27515960681086978	Food Neon Sign
+Item:27515960681086979	Household Item Neon Sign
+Item:27515960681086980	Luxury Item Neon Sign
+Item:27515960681086981	Material Neon Sign
+Item:27515960681086982	Place it in the display case to attract customer that will sell {0}
+Item:28624308168081408	Fanny Pack
+Item:28624308205830144	Mouse Trap
+Item:28624308205830145	Putting some cheese inside will probably help.
+Item:36943149553991680	A guide for determining the appropriate value of cybernetic hands.
+Item:36943149583351808	Cybernetic Hand
+Item:36943149583351809	A marvel of biomechanical engineering, designed to mirror the form and function of the hand it replaces.
+Item:36961915897692160	AgeWell
+Item:36961915897692161	Accelerates the aging process of certain items inside. Ages items such as Wine and Cheese by an extra day each cycle.
+Item:36961915897692162	AgeWell Instructions
+Item:36961915897692163	[Module Impact]: \n  Efficiency: Power Consumption\n  Performance: Power Consumption\n  Quality: +1 Day age per 125 Quality\nWorks overnight when power and a finished bottle of wine are provided.
+Item:36961915897692164	BloomBerry Wine
+Item:36961915897692165	A popular alcoholic beverage in both the Upper and Lower Levels. Coaxing a fine vintage out of humble BloomBerries is considered an art.
+Item:36981174904340480	Yeast
+Item:36981174929506304	A versatile yeast culture with countless uses, from leavening bread to brewing. For winemaking, it speeds up fermentation and improves the quality of the brew.
+Item:36981174929506305	Super Yeast
+Item:36981174929506306	A highly potent, all-purpose yeast culture prized across countless crafts. For winemaking, it dramatically speeds up the fermentation process.
+Item:36981174929506307	Yeast Bioreactor
+Item:36981174929506308	An infinite source of yeast. Will be returned to inventory when fermentation starts instead of being consumed.
+Item:36981174929506309	A self-sustaining culture vat that continuously regrows its own yeast.
+Item:36981174929506310	Wine Bottle
+Item:36981174929506311	A fancy glass bottle used for fermenting wine. This one has a integrated airlock.
+Item:36981174929506312	BloomBerry
+Item:36981174929506313	A sweet berry modified for hydroponic growth. While not particularly filling, it's one of few fruits that is accessible in the Lower Levels. Good for making wine.

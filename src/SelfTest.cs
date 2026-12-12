@@ -601,8 +601,19 @@ public static class SelfTest
 
         Check("names.pronouns", () =>
         {
-            string she = Pron.Apply(1, "{They} {are} grateful; {they} {were} kind to {them}.");
-            string they = Pron.Apply(0, "{They} {are} grateful.");
+            // English tokens, checked in English whatever the game's language.
+            string was = Tr.Override;
+            Tr.Override = "en";
+            string she, they;
+            try
+            {
+                she = Pron.Apply(1, "{They} {are} grateful; {they} {were} kind to {them}.");
+                they = Pron.Apply(0, "{They} {are} grateful.");
+            }
+            finally
+            {
+                Tr.Override = was;
+            }
             if (she == "She is grateful; she was kind to her." && they == "They are grateful.")
             {
                 Pass("names.pronouns", she + " / " + they);
@@ -615,6 +626,7 @@ public static class SelfTest
 
         Check("report.slip", () =>
         {
+            string thief = LocHelper.GetLocalizedMechanic("mech_report_thief_body", 75);
             RebelReportSlipPatch.SlipKind = "rebel";
             string text;
             try
@@ -626,7 +638,8 @@ public static class SelfTest
                 RebelReportSlipPatch.SlipKind = null;
             }
 
-            if (text.Contains("Revolution sympathizer"))
+            // Any language: the rebel slip must not read like the thief one.
+            if (text != thief)
             {
                 Pass("report.slip", text);
             }

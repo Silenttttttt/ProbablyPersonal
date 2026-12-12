@@ -1,0 +1,519 @@
+Mechanic:193096479195136	Power Source
+Mechanic:193096500166656	Modules
+Mechanic:193096500166657	Note
+Mechanic:193096500166658	Theft Prevention Rate: {0}%
+Mechanic:193096504360960	Transmitting to the same faction more than once has no additional effect.
+Mechanic:193096504360961	Transmitting To: <b>Station Security</b>
+Mechanic:193096504360962	Transmitting To: <b>The Black Market</b>
+Mechanic:193096504360963	Transmitting To: <b>The Upper Levels</b>
+Mechanic:193096504360964	Transmitting To: <b>Revolution HQ</b>
+Mechanic:193096504360965	Chem Module
+Mechanic:193096504360966	Input
+Mechanic:193096504360967	Container
+Mechanic:193096504360968	Control
+Mechanic:193096504360969	Start
+Mechanic:193096504360970	Content Lost: {0}%
+Mechanic:193096504360971	Chem Module
+Mechanic:193096504360972	Container
+Mechanic:193096504360973	Output
+Mechanic:193096504360974	Control Panel
+Mechanic:193096504360975	Configure
+Mechanic:193096504360976	Output
+Mechanic:193096504360977	No Target
+Mechanic:193096504360978	Contaminant Introduced: {0}%
+Mechanic:193096504360979	Power Source
+Mechanic:193096504360980	Modules
+Mechanic:193096504360981	Chip Slot
+Mechanic:193096504360982	Input
+Mechanic:193096504360983	Output
+Mechanic:193096504360984	Desequencing... (Progress: {0}/{1})
+Mechanic:193096504360985	Status: Desequencing...
+Mechanic:193096504360986	(Progress: {0}/{1})
+Mechanic:193096504360987	Status: Ready
+Mechanic:193096504360988	Battery
+Mechanic:193096504360989	Module
+Mechanic:193096504360990	Container
+Mechanic:193096504360991	Distillate
+Mechanic:193096504360992	Note
+Mechanic:193096504360993	Power Source
+Mechanic:193096504360994	Modules
+Mechanic:193096504360995	Input
+Mechanic:193096504360996	Output
+Mechanic:193096504360997	Note
+Mechanic:193096504360998	Chem Module
+Mechanic:193096504360999	Heating Plate
+Mechanic:193096504361000	Temperature
+Mechanic:193096504361001	Control
+Mechanic:193096504361002	Target Temp
+Mechanic:193096504361003	Off
+Mechanic:193096504361004	Low
+Mechanic:193096504361005	High
+Mechanic:193096504361006	-
+Mechanic:193096504361007	+
+Mechanic:193096504361009	N/A
+Mechanic:193096504361010	None
+Mechanic:193096504361011	Max Temp: {0}°C, 
+Mechanic:193096504361012	Heat Speed: Slow
+Mechanic:193096504361013	Heat Speed: Fast
+Mechanic:193096504361014	Heat Speed: Very Fast
+Mechanic:193096504361015	Power Source
+Mechanic:193096504361016	Output
+Mechanic:193096504361017	Status
+Mechanic:193096504361018	Start Print Process
+Mechanic:193096504361019	Storage
+Mechanic:193096504361020	Cassette
+Mechanic:193096504361021	Controls
+Mechanic:193096504361022	Volume
+Mechanic:193096504361023	<
+Mechanic:193096504361024	P
+Mechanic:193096504361025	S
+Mechanic:193096504361026	>
+Mechanic:193096504361027	-
+Mechanic:193096504361028	+
+Mechanic:193096504361029	50%
+Mechanic:193096504361030	{0}%
+Mechanic:193096504361031	Energy Cells
+Mechanic:193096504361032	Power Source
+Mechanic:193096504361033	Status: {0}
+Mechanic:193096504361034	Ready
+Mechanic:193096504361035	Charging
+Mechanic:193096504361036	({0}/{1})
+Mechanic:193096504361037	Power Source
+Mechanic:193096504361038	Modules
+Mechanic:193096504361039	Note
+Mechanic:193096504361040	Attractiveness (Active): {0}%
+Mechanic:193096504361041	Attractiveness (Inactive): {0}%
+Mechanic:193096504361042	Power
+Mechanic:193096504361043	Module
+Mechanic:193096504361044	Input
+Mechanic:193096504361045	Chip
+Mechanic:193096504361046	Output
+Mechanic:193096504361047	Note
+Mechanic:193096504361048	Battery
+Mechanic:193096504361049	Module
+Mechanic:193096504361050	Water
+Mechanic:193096504361051	Seed Input
+Mechanic:193096504361052	Produce Output
+Mechanic:193096504361053	Note
+Mechanic:193096504361054	Not enough water and power
+Mechanic:193096504361055	Not enough power
+Mechanic:193096504361056	Not enough water
+Mechanic:193096504361057	Starting...
+Mechanic:193096504361058	Awaiting Seed
+Mechanic:193096504361059	Growing...
+Mechanic:193096504361060	Status: {0}
+Mechanic:193096504361062	Status: Ready.
+Mechanic:193096504361063	Growing {0}
+Mechanic:193096504361064	Power Source
+Mechanic:193096504361065	Modules
+Mechanic:193096504361066	Water Container
+Mechanic:193096504361067	Note
+Mechanic:193096504361068	Output Volume: {0}ml {1}/Day
+Mechanic:193096504361069	Power Source
+Mechanic:193096504361070	Modules
+Mechanic:193096504361071	Water Container
+Mechanic:193096504361072	Note
+Mechanic:193096504361073	Contaminant Removed (Last Night): {0}ml
+Mechanic:193096504361074	Power Source
+Mechanic:193096504361075	Inventory
+Mechanic:193096504361076	Control
+Mechanic:193096504361077	Core
+Mechanic:193096504361078	{0} Credits
+Mechanic:193096504361079	Transfer All
+Mechanic:193096504361080	Vending machine will sell with a markup at a fixed price regardless of active events.
+Mechanic:193096504361081	Certain types of item are more popular in the vending machine.
+Mechanic:193096504361082	Can be upgraded with Electronic Parts to increase attractiveness
+Mechanic:193096504361083	Can be upgraded with Metal Ingot to increase capacity
+Mechanic:193096504361084	Current Attractiveness: {0}
+Mechanic:193096504361085	Power Source
+Mechanic:193096504361086	Basewater Tank
+Mechanic:193096504361087	High Quality Water Tank
+Mechanic:193096504361088	Pure Water Tank
+Mechanic:193096504361089	Control
+Mechanic:193096504361090	Core
+Mechanic:193096504361091	Can be upgraded with Electronic Parts to increase attractiveness
+Mechanic:252552609054720	Food
+Mechanic:252552609054721	Medical
+Mechanic:252552609054722	Material
+Mechanic:252552609054723	Household Good
+Mechanic:252552609054724	Substance
+Mechanic:252552609054725	Weapon
+Mechanic:252552609054726	Not For Resale
+Mechanic:252552609054727	Supply Crate
+Mechanic:252552609054728	Tool
+Mechanic:252552609054729	Medical Tool
+Mechanic:252552609054730	All Types
+Mechanic:252552609054731	All Types Except Contraband
+Mechanic:252552609054732	Contraband
+Mechanic:252552609054733	Restricted I
+Mechanic:252552609054734	Restricted II
+Mechanic:252552609054735	Restricted III
+Mechanic:252552609054736	Makeshift
+Mechanic:252552609054737	Low-Tech
+Mechanic:252552609054738	Midline
+Mechanic:252552609054739	High-End
+Mechanic:252552609054740	Rare
+Mechanic:252552609054741	Luxury Item
+Mechanic:252552609054742	Art
+Mechanic:252552609054743	Water
+Mechanic:252552609054744	Water Ration
+Mechanic:252552609054745	Medical Supply
+Mechanic:252552609054746	Farming Supply
+Mechanic:252552609054747	Chemical Supply
+Mechanic:252552609054748	Fresh Food
+Mechanic:252552609054749	Processed Food
+Mechanic:252552609054750	Treat
+Mechanic:252552609054751	Beverage
+Mechanic:252552609054752	Document
+Mechanic:252552609054753	Access Card
+Mechanic:252552609054754	Seed
+Mechanic:252552609054755	Basic Material
+Mechanic:252552609054756	Refined Material
+Mechanic:252552609054757	Energy Cell
+Mechanic:252552609054758	Narcotic
+Mechanic:252552609054759	Poison
+Mechanic:252552609054760	Storage
+Mechanic:252552609054761	Water Purification Supply
+Mechanic:252552609054762	Oxygen Supply
+Mechanic:252552609054763	Alcohol
+Mechanic:252552609054764	Melee Weapon
+Mechanic:252552609054765	Firearm
+Mechanic:252552609054766	Moddable
+Mechanic:252552609054767	Ammunition
+Mechanic:252552609054768	Munition
+Mechanic:252552609054769	Gun Mod
+Mechanic:252552609054770	Modules
+Mechanic:252552609054771	Node
+Mechanic:252552609054772	Hydroponic Module
+Mechanic:252552609054773	Alarm Module
+Mechanic:252552609054774	Printer Module
+Mechanic:252552609054775	Evaporator Module
+Mechanic:252552609054776	Machine
+Mechanic:252552609054777	Organ
+Mechanic:252552609054778	Armor
+Mechanic:252552609054779	Filter
+Mechanic:252552609054780	Lottery
+Mechanic:273500078915584	[Stolen({0}% Heat)]
+Mechanic:273500078915585	Low-Level Contraband
+Mechanic:273500078915586	Mid-Level Contraband
+Mechanic:273500078915587	High-Level Contraband
+Mechanic:273500078915588	Critical-Level Contraband
+Mechanic:273500078915589	(Disabled)
+Mechanic:273500078915590	[Locked - Machine Is Working] 
+Mechanic:273500078915591	[Locked]
+Mechanic:273500078915592	[HIDDEN] 
+Mechanic:273500078915593	[IMPORTANT] 
+Mechanic:273500078915594	[REPO] 
+Mechanic:273500078915595	Unit Barter Value: {0}
+Mechanic:273500078915596	Total Barter Value: {0}
+Mechanic:273500078915597	Est. Value: {0}, Base Value: {1}
+Mechanic:273500078915598	Purchase Price: {0}
+Mechanic:273500078915599	 Double-Click To Redeem
+Mechanic:273500078915600	Power Service
+Mechanic:273500078915601	Janitorial Service
+Mechanic:273500078915602	Insurance Service
+Mechanic:273500078915603	Cartel Protection
+Mechanic:273500078915604	Inspection Early Warning
+Mechanic:273500078915605	Buyer Referral
+Mechanic:273500078915606	Seller Referral
+Mechanic:273500078915607	Contraband Buyer Referral
+Mechanic:273500078915608	Wild's Fixers
+Mechanic:273500078915609	Rent
+Mechanic:273500078915610	Payment
+Mechanic:273500078915611	{0} Due Today
+Mechanic:273500078915612	{0} Due Tomorrow
+Mechanic:273500078915613	{0} In {1} Days
+Mechanic:273500078915614	Day {0} {1}
+Mechanic:273500078915615	Sunday
+Mechanic:273500078915616	Monday
+Mechanic:273500078915617	Tuesday
+Mechanic:273500078915618	Wednesday
+Mechanic:273500078915619	Thursday
+Mechanic:273500078915620	Friday
+Mechanic:273500078915621	Saturday
+Mechanic:273500078915622	Neutral
+Mechanic:273500078915623	Known
+Mechanic:273500078915624	Established
+Mechanic:273500078915625	Recognized
+Mechanic:273500083109888	Dependable
+Mechanic:273500083109889	Recommended
+Mechanic:273500083109890	Trusted
+Mechanic:273500083109891	Highly Rated
+Mechanic:273500083109892	Renowned
+Mechanic:273500083109893	Esteemed
+Mechanic:273500083109894	Prestigious
+Mechanic:273500083109895	Inconsistent
+Mechanic:273500083109896	Disfavored
+Mechanic:273500083109897	Unreliable
+Mechanic:273500083109898	Shady
+Mechanic:273500083109899	Dubious
+Mechanic:273500083109900	Questionable
+Mechanic:273500083109901	Notorious
+Mechanic:273500083109902	Disreputable
+Mechanic:273500083109903	Avoided
+Mechanic:273500083109904	Boycotted
+Mechanic:273500083109905	Blacklisted
+Mechanic:273500083109906	Store Attractiveness
+Mechanic:273500083109907	Credits
+Mechanic:273500083109908	Day {0}
+Mechanic:292818283970560	today
+Mechanic:292818292359168	tomorrow
+Mechanic:292818292359169	in {0} Days
+Mechanic:292818292359170	The Loan Shark will come collect {0} Credit in payment {1}
+Mechanic:292818292359171	The Landlord will come to collect {0} Credit in Rent {1}
+Mechanic:292818292359172	The Landlord will come to collect {0} + {1} (Missed Rent From Previous Week) Credit in Rent {2}
+Mechanic:292818292359173	The current value of the property is {0} Credits.
+Mechanic:292818292359174	Firepower
+Mechanic:292818292359175	Style
+Mechanic:292818292359176	Reliability
+Mechanic:292818292359177	Recoil Control
+Mechanic:292818292359178	Ergonomics
+Mechanic:292818292359179	Accuracy
+Mechanic:292818292359180	Size
+Mechanic:292818292359181	Suppressed
+Mechanic:292818292359182	Optimal Nutriment Range: {0}%-{1}% Minerals
+Mechanic:292818292359183	Mineral Use: {0}ml/Growth Stage
+Mechanic:292818292359184	Contaminant Sensitivity: {0}
+Mechanic:292818292359185	Water Usage: {0}ml/Day
+Mechanic:292818292359186	Growth Score: {0}%
+Mechanic:292818292359187	Average
+Mechanic:292818292359188	Very Sensitive
+Mechanic:292818292359189	Sensitive
+Mechanic:292818292359190	Slightly Sensitive
+Mechanic:292818292359191	Very Resistant
+Mechanic:292818292359192	Resistant
+Mechanic:292818292359193	Slightly Resistant
+Mechanic:292818292359194	Immune
+Mechanic:292818292359195	Unknown
+Mechanic:292818292359196	[Ready]
+Mechanic:292818292359197	[In {0} Day]
+Mechanic:292818292359198	[In {0} Days]
+Mechanic:292818292359199	Unknown
+Mechanic:292818292359200	Required Volume: {0} ml
+Mechanic:292818292359201	Cannot Include Wet Ingredient
+Mechanic:292818292359202	{0} Credits
+Mechanic:292818292359203	{0} (On Cooldown {1})
+Mechanic:292818292359204	From {0}
+Mechanic:292818292359206	{0} Day Left
+Mechanic:292818292359207	{0} Days Left
+Mechanic:292818292359208	- {0} Credits
+Mechanic:292818292359209	\n- {0} {1} Reputation
+Mechanic:292818292359210	{0} In Stock
+Mechanic:292818292359211	Redeemed All Winning Lottery Tickets for {0} Credits!
+Mechanic:337141968977920	Can be inspected with a Magnifying Glass
+Mechanic:337141981560832	Double-Click To Open
+Mechanic:337141981560833	Module Effect:
+Mechanic:337141981560834	Performance
+Mechanic:337141981560835	Efficiency
+Mechanic:337141981560836	Quality
+Mechanic:337141981560837	 [Stuck. Requires a Module Extractor.]
+Mechanic:337141981560838	Base
+Mechanic:337141981560839	Premium
+Mechanic:337141981560840	This Module has {0}% higher base stats, but costs significantly more.
+Mechanic:337141981560841	Inferior
+Mechanic:337141981560842	This Module has {0}% lower base stats, but costs significantly less.
+Mechanic:337141981560843	Receiver
+Mechanic:337141981560844	This Module receives a {0}% temporary bonus to its stats for each adjacent [Node].
+Mechanic:337141981560845	Top Mount
+Mechanic:337141981560846	This Module receives a {0}% temporary bonus to its stats if at least one side of it is touching the TOP edge of the module bay.
+Mechanic:337141981560847	Side Mount
+Mechanic:337141981560848	This Module receives a {0}% temporary bonus to its stats if at least one side of it is touching the LEFT edge of the module bay.
+Mechanic:337141981560849	Overcharged
+Mechanic:337141981560850	This Module has {0}% higher base stats, but there's {1}% chance of being permanently ruined on use.
+Mechanic:337141981560851	Degrading
+Mechanic:337141981560852	This Module starts with double the base stats but lose {0} positive percentage points each time it is used.
+Mechanic:337141981560853	Learning Algorithm
+Mechanic:337141981560854	This Module starts with no positive stats but gains {0} base positive to a stat each time it's used (up to a maximum).
+Mechanic:337141981560855	Negative Feedback
+Mechanic:337141981560856	This Module has {0}% higher positive base stats, but receives {1}% of the negative base stats from adjacent modules.
+Mechanic:337141981560857	Support Node
+Mechanic:337141981560858	This Module receives {0}% of the base stats from each adjacent [Module] as temporary bonuses.
+Mechanic:337141981560859	Ratio
+Mechanic:337141981560860	Effect From Modules:
+Mechanic:337141981560861	Required Energy: 
+Mechanic:337141981560862	{0}/Day
+Mechanic:337141981560863	 (Base {0}/Day)
+Mechanic:337141981560864	Progress Speed: 
+Mechanic:337141981560865	Internal Accumulator:
+Mechanic:337141981560866	Charging Paused
+Mechanic:337141981560867	Ready
+Mechanic:337141981560868	Insufficient Power To Charge
+Mechanic:337141981560869	Charging...
+Mechanic:337141981560870	Progress:
+Mechanic:337141981560871	Low Power Mode
+Mechanic:591808787431424	Your wounds have stabilized and are slowly healing.
+Mechanic:591808800014336	Your wounds have completely healed.
+Mechanic:591808800014337	Your wounds are healing and you have regained your mobility.
+Mechanic:591808800014338	Your minor wounds are healing.
+Mechanic:591808800014339	Your untreated wound has worsened and you have lost your mobility.
+Mechanic:591808800014340	Your untreated major wounds have worsened.
+Mechanic:591808800014341	Your untreated minor wounds have worsened.
+Mechanic:591808804208640	You received a minor wound while scavenging!
+Mechanic:591808804208641	You received a major wound while scavenging!
+Mechanic:591808804208642	You have overcome your nicotine addiction!
+Mechanic:591808804208643	You have overcome your alcohol addiction!
+Mechanic:591808804208644	You have overcome your narcotic addiction!
+Mechanic:591808804208645	You are suffering from nicotine addiction withdrawal, resulting in a negotiation penalty!
+Mechanic:591808804208646	You are suffering from alcohol addiction withdrawal, resulting in a negotiation penalty!
+Mechanic:591808804208647	You are suffering from narcotic addiction withdrawal, resulting in a negotiation penalty!
+Mechanic:591808804208648	Any effects of addiction withdrawal have abated. For now.
+Mechanic:591808804208649	Your whole body feels like it's turning against you. Your condition is deteriorating very quickly.
+Mechanic:591808804208650	You struggle to breathe. Your muscles spasm. Your condition is deteriorating quickly.
+Mechanic:591808804208651	You feel feverish and weak. Your condition is deteriorating.
+Mechanic:591808804208652	You are starting to feel a bit off. You will need to get an Immunivax injection soon.
+Mechanic:591808804208653	Your Sentinel Collapse is almost the final stage, do not miss any injection.
+Mechanic:591808804208654	Your Sentinel Collapse is in an advanced stage, you must avoid skipping injections!
+Mechanic:591808804208655	 You feel much better now
+Mechanic:591808804208656	 You feel better now
+Mechanic:591808804208657	 You feel slightly better now
+Mechanic:591808804208658	 You don't feel much different
+Mechanic:591808804208659	The injection felt very smooth.
+Mechanic:591808804208660	The injection felt mostly smooth.
+Mechanic:591808804208661	The injection felt somewhat off.
+Mechanic:591808804208662	Your {0} has been cured!
+Mechanic:591808804208663	 and 
+Mechanic:591808804208664	, 
+Mechanic:591808804208665	No crimes recorded
+Mechanic:591808804208666	Not Applicable
+Mechanic:591808804208667	None
+Mechanic:591808804208668	Trafficking (Weapons)
+Mechanic:591808804208669	Trafficking (Narcotics)
+Mechanic:591808804208670	Trafficking (Restricted Access Cards)
+Mechanic:591808804208671	Trafficking (General Contraband)
+Mechanic:591808804208672	Bribery of Security Personnel
+Mechanic:591808804208673	Fraudulent Misrepresentation
+Mechanic:591808804208674	Consumer Endangerment
+Mechanic:591808804208675	Possession (Stolen Goods)
+Mechanic:591808804208676	Operating Without a License
+Mechanic:591808804208677	Other
+Mechanic:591808804208678	Fine
+Mechanic:591808804208679	Incarceration
+Mechanic:591808804208680	Execution
+Mechanic:591808804208681	Reliable Inspector Only
+Mechanic:591808804208682	Additional Inspection
+Mechanic:591808804208683	Sting Operation
+Mechanic:591808804208684	Investigation
+Mechanic:591808804208685	Planning Sentence Execution
+Mechanic:591808804208686	Execute Sentence
+Mechanic:591808804208687	Cadet Jeff
+Mechanic:591808804208688	Officer Valentine
+Mechanic:591808804208689	Detective Huang
+Mechanic:591808804208690	Inspector Page
+Mechanic:591808804208691	Chief Inspector Carlson
+Mechanic:591808804208692	\nEstimated Total ({0}<sprite name="c" tint=1 >)
+Mechanic:591808804208693	Security's investigation into your business is progressing at a faster rate due to your increased criminal activity.
+Mechanic:591808804208694	Security's investigation into your business is progressing at a much faster due to your significantly increased criminal activity.
+Mechanic:591808804208695	(<b>Not Owned</b>) 
+Mechanic:591808804208696	You found something while scavenging!
+Mechanic:591808804208697	Can be upgraded with Electronic Parts.
+Mechanic:591808804208698	Double Loot Chance: {0}%
+Mechanic:916830324310016	New promotional offers are available from the Underground Exchange
+Mechanic:916830336892928	Wild has referred a buying customer to the Store for tomorrow.
+Mechanic:916830336892929	Wild has referred a selling customer to the Store for tomorrow.
+Mechanic:916830336892930	Wild has referred a high-budget contraband buyer to the Store for tomorrow.
+Mechanic:916830336892931	Your Security informant has sent word that your Store will be inspected in 2 days
+Mechanic:916830336892932	Your Security informant has sent word that an inspection is scheduled for tomorrow.
+Mechanic:916830336892933	Your Security informant has sent word that an inspection is imminent
+Mechanic:916830336892934	One of your contacts has informed you that a wanted criminal: {0}, visited the Store yesterday.
+Mechanic:916830336892935	You are doing well on cash and should consider investing your money into upgrades or expanding your contacts.
+Mechanic:916830336892936	Due to high levels of contraband trading, Security is running possible sting operations against you.
+Mechanic:916830336892937	An active Security investigation against you is almost complete.
+Mechanic:916830336892938	You open up the store late due to last night's activities and missed out on one customer.
+Mechanic:916830336892939	Wild's Fixer went out to silence witnesses and remove evidence tonight. Your suspected crime level has decreased.
+Mechanic:916830336892940	The storefront was not cleaned last night, {0}
+Mechanic:916830336892941	The storefront has been cleaned and garbage has been collected.
+Mechanic:916830336892942	The Janitorial Service has cleaned up the mess caused by recent vandalism. Customers should feel safe again to visit the Store now.
+Mechanic:916830336892943	but there was nothing to clean anyway.
+Mechanic:916830336892944	there are garbage bags in front of the store, a few customers may be deterred from visiting.
+Mechanic:916830336892945	there's so much garbage and junk left in front of the store, that it is deterring potential customers from visiting the Store!
+Mechanic:916830341087232	it's a complete mess! There's so much garbage and rubble that it's hard to even approach the store, even for those who want to.
+Mechanic:916830341087233	The power has been cut off due to an unpaid power bill. Your dim emergency light flicks on.
+Mechanic:916830341087234	The power bill has been paid.
+Mechanic:916830341087235	The Cartel is protecting the Store. Thieves wouldn't dare try to rob you.
+Mechanic:916830341087236	You aren't currently covered by the insurance service. It has been {0} days since you were last covered.
+Mechanic:916830341087237	The insurance service has been paid, you are covered!
+Mechanic:916830341087238	There's been a break in! Luckily, the security alarm was triggered and the thief left empty handed.
+Mechanic:916830341087239	There was a burglary last night! What the hell?! The security alarm failed! {0} was stolen!
+Mechanic:916830341087240	You've been robbed! {0} was stolen!
+Mechanic:916830341087241	There was a burglary. {0} was stolen, but Joe Wild's men found the thief and brought back the stolen item in the morning.
+Mechanic:916830341087242	Your store has been vandalized by angry Lower Level customers!
+Mechanic:916830341087243	Your store has been vandalized by Security sympathizers!
+Mechanic:916830341087244	Your Store has been vandalized by thugs hired by Upper Level customers!
+Mechanic:916830341087245	Your Store has been vandalized by Revolution sympathizers!
+Mechanic:916830341087246	Your Store has been vandalized by the Cartel as a threat!
+Mechanic:916830341087247	Your Store has been vandalized by angry customers!
+Mechanic:916830341087248	Your Store has been vandalized! Customers are less likely to visit, and it will cost significantly more to clean up the mess.
+Mechanic:916830341087249	Due to your Reputation, a faction has shared the date of an upcoming operation with you.
+Mechanic:916830341087250	Your contact, {0}, is now ready to take on a new order.
+Mechanic:916830341087251	There's a blackout, but thanks to the Power Hijack, you still have power!
+Mechanic:916830341087252	There's a blackout. The power is out! Your dim emergency light flicks on.
+Mechanic:916830341087253	Incident Report
+Mechanic:916830341087254	{0} Credits has been added to your account. Security has captured {1} thanks to your assistance.
+Mechanic:916830341087255	<i>Your Reputation with Security has improved.</i>
+Mechanic:916830341087256	{0} Credits has been added to your account. Security has captured a contraband dealer thanks to your assistance.
+Mechanic:916830341087257	{0} Credits has been added to your account. Security has captured a thief thanks to your assistance.
+Mechanic:916830341087258	<i>Your Reputation with Security has slightly improved.</i>
+Mechanic:916830341087259	\n<i>Your reputation with {0} has degraded.</i>
+Mechanic:916830341087260	 You have made a wrongful report to Security. 
+Mechanic:916830341087261	 {0} Credits has been deducted from your account as fine. 
+Mechanic:916830341087262	 Your next wrongful report will lead to your arrest. 
+Mechanic:916830341087263	 Further wrongful reports might have severe consequences. 
+Mechanic:916830341087264	<i>Your Reputation with Security has decreased.</i>
+Mechanic:916830341087265	Energy Status
+Mechanic:916830341087266	 -Energy: 
+Mechanic:916830341087267	Self Recharging ({0})
+Mechanic:916830341087268	{0} Market Price Changed Due To {1}
+Mechanic:951840624394240	Rent Due
+Mechanic:951840641171456	Mortgage Payment
+Mechanic:951840641171457	Cartel Visit
+Mechanic:951840641171458	Gang war In The Lower Levels!
+Mechanic:951840641171459	Lower Levels Gang War
+Mechanic:951840641171460	Rival gangs has declared war on each other! Shootouts and skirmishes have erupted across the Lower Levels. Expect increased demand for Medical Supplies.
+Mechanic:951840641171461	Illegal Weapon Shipment Arrives!
+Mechanic:951840641171462	Illegal Weapon Shipment
+Mechanic:951840641171463	A large shipment of illegal weapons has slipped past Security patrols and entered the Lower Levels. Expect a surge in weapon availability and drop in prices.
+Mechanic:951840641171464	Increased Weapons Demand
+Mechanic:951840641171465	Reports indicate a minor surge in demands for weapons from secret buyers all over the Lower Levels.
+Mechanic:951840641171466	Revolution Mobilization
+Mechanic:951840641171467	Major revolution activities have been detected in the Lower Levels. Revolution cells are making final preparations for a major operation. Expected Weapon, Medical Supplies and Armor prices to surge.
+Mechanic:951840641171468	Revolution Raid on Upper Level!
+Mechanic:951840641171469	Revolution Raid on Upper Level
+Mechanic:951840641171470	Revolutionaries have launched daring raids in the Upper Levels. Looting goods from homes and businesses to sell in the Lower Levels to fund their operations. Expected increase supply for Household Goods
+Mechanic:951840641171471	Revolution Raid on Security!
+Mechanic:951840641171472	Revolution Raid on Security
+Mechanic:951840641171473	Revolutionaries have ambushed a major Lower Levels Security outpost. The clashes have led to losses on both sides along with Lower Levels Citizens caught in the crossfire, driving up demand for medical supplies and weakening Security influence.
+Mechanic:951840641171474	Security Patrols Intensified!
+Mechanic:951840641171475	Increased Patrols & Checkpoints
+Mechanic:951840641171476	Security has temporarily expanded patrols and set up new checkpoints across the Lower Levels. Some Revolutionary and Black Market activities are suppressed, bringing back some order in the Lower Levels.
+Mechanic:951840641171477	Station-wide Crackdown
+Mechanic:951840641171478	In response to growing concerns over the rise in black market activity and the influx of illegal goods across the station, Command has announced a comprehensive crackdown on contraband. Effective immediately, the enforcement of stricter inspections will be implemented across all sectors.
+Mechanic:951840641171479	Black Market Raid!
+Mechanic:951840641171480	Security Raid on Black Market
+Mechanic:951840641171481	Security forces launched a surprise raid on black market hubs. Large amount of weapon and narcotic were seized, disrupting illegal trade.
+Mechanic:951840641171482	Revolution Hideout Busted!
+Mechanic:951840641171483	Raid on Revolutionaries
+Mechanic:951840641171484	Security has raided a uncovered revolutionary safehouse. The arrests and confiscations has weaken the revolution.
+Mechanic:951840641171485	Martial Law Declared!
+Mechanic:951840641171486	Martial Law
+Mechanic:951840641171487	Due to recent events, Martial law has been declared across the Lower Levels. Curfews, checkpoints, and surveillance blanket the district. Revolutionary and Black Market activities are suppressed.
+Mechanic:951840641171488	Security Budget Increase
+Mechanic:951840641171489	Command allocates a major budget increase to Security, allowing additional operations to be launched.
+Mechanic:951840641171490	Riots Break Out!
+Mechanic:951840641171491	Lower Levels Riot
+Mechanic:951840641171492	Due to recent event, crowds of Lower Levels citizens erupt into violent riots across the Lower Levels. Shops are looted, Security outposts attacked, and chaos spreads quickly. Food and Weapon are in high demands.
+Mechanic:951840641171493	Workers on Strike!
+Mechanic:951840641171494	Worker Strike
+Mechanic:951840641171495	Due to recent events, disgruntled Lower Level workers have gone on strike. Food and water supplies are being disrupted.
+Mechanic:951840641171496	Medical Aid Distributed!
+Mechanic:951840641171497	Emergency Medical Aid
+Mechanic:951840641171498	Upper Level charities have gather additional medical staff and supplies to the Lower Levels. While some residents remain skeptical, the effort reduces unrest.
+Mechanic:951840641171499	Food Aid Distributed!
+Mechanic:951840641171500	Food Drive
+Mechanic:951840641171501	In a rare gesture of goodwill, Command has distributed rations and food packages across Lower Levels neighborhoods. The initiative eases tensions but some view it as a propaganda tactic.
+Mechanic:951840641171502	Household Aid Distributed!
+Mechanic:951840641171503	Household Relief Drive
+Mechanic:951840641171504	A charity in the Upper Levels has made a generous donation of essential Household Goods to Lower Levels residents. While some remain skeptical of the motives, the aid should helps improve living conditions and settle any growing unrest.
+Mechanic:951840641171505	Lottery Draw!
+Mechanic:951840641171506	Lottery Draw
+Mechanic:951840641171507	{0} is the winning number! Redeem your ticket with your lottery representative! If you have at least 3 matching digits, you win a prize! Good Luck!
+Mechanic:951840645365760	Lower Level Revolutionary Captured!

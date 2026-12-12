@@ -1,0 +1,495 @@
+MainMenu:181875959619436558	Modo Desafio
+MainMenu:181875959619436559	Sem margem de varejo ao vender
+MainMenu:181875959619436560	Margem de varejo de {0}% ao vender
+MainMenu:181875959619436561	O aluguel aumenta {0}% a cada vez
+MainMenu:181875959619436562	Taxas padrão dos serviços noturnos
+MainMenu:181875959623630848	Taxas maiores dos serviços noturnos
+MainMenu:181875959623630849	Taxas menores dos serviços noturnos
+MainMenu:181875959623630850	Licença comercial custa {0}
+MainMenu:181875959623630851	Preços padrão das melhorias
+MainMenu:181875959623630852	Melhorias custam {0}% a mais
+MainMenu:181875959623630853	Melhorias custam {0}% a menos
+MainMenu:181875959623630854	Margem padrão dos fornecedores
+MainMenu:181875959623630855	Fornecedores cobram margem maior
+MainMenu:181875959623630856	Fornecedores cobram margem menor
+MainMenu:181875959623630857	Preço padrão do imóvel
+MainMenu:181875959623630858	Preço do imóvel mais alto
+MainMenu:181875959623630859	Preço do imóvel mais baixo
+MainMenu:181875959623630860	Ganhos de reputação x{0}
+MainMenu:181875959623630861	Perdas de reputação x{0}
+MainMenu:181875959623630862	Ganhos padrão de favor do Wild
+MainMenu:181875959623630863	Ganhos de favor do Wild aumentados
+MainMenu:181875959623630864	Ganhos de favor do Wild reduzidos
+MainMenu:182605126153584640	Designer de Interface
+MainMenu:182786102989209600	Volume Ambiente
+MainMenu:182786103022764032	Abrir Interface de Negociação Automaticamente
+MainMenu:182786103022764033	Clique único pra confirmar a escolha do item
+MainMenu:186027709276405760	Mostrar Nome do Mod na Descrição dos Itens
+MainMenu:186027709318348800	Mostrar Nome do Mod no Gravador de Conversas
+MainMenu:187368377626693632	Carregar o Mais Recente
+MainMenu:187368377626693633	Cancelar
+MainMenu:187368377626693634	Apagar Save
+MainMenu:187368377626693635	Arquivo de save não encontrado. A entrada foi removida.
+MainMenu:187368377626693636	Versão: {0}
+MainMenu:187368377626693637	{0} (cópia)
+MainMenu:187368377626693638	Não foi possível copiar o save.
+MainMenu:187368377626693639	Nenhum arquivo de save novo foi encontrado na pasta de saves.
+MainMenu:187368377626693640	{0} arquivo(s) de save adicionado(s) à lista.
+MainMenu:187368377626693641	Dias salvos por partida
+MainMenu:187368377626693642	Bloqueado pela vantagem: {0}
+MainMenu:189602199839227904	Mandar o Jornal pra Lixeira
+MainMenu:189604507520122880	Você está prestes a carregar um save da demo. O save é compatível, mas você vai <color=#CC4849><b>perder as histórias dos novos personagens e outros conteúdos novos</b></color>, e o jogo <color=#CC4849><b>pode ficar instável</b></color>. <color=#CC4849><b>Recomendamos fortemente começar um novo jogo</b></color>. Carregar mesmo assim?
+MainMenu:189909383209533440	Limite de Taxa de Quadros
+MainMenu:190254464770031616	VSync
+MainMenu:190254464807780352	Chamar próximo cliente (Sino)
+MainMenu:190649068024328192	Esc (tecla alternativa)
+MainMenu:191034611836174336	Localização
+MainMenu:191034611886505984	Diretor e Gerente de Projeto
+MainMenu:191034611886505985	Gerente de Comunidade
+MainMenu:191034611886505986	Mascote da Equipe
+MainMenu:191034611886505987	Publicação
+MainMenu:191034611886505988	CEO
+MainMenu:191034611886505989	Diretor Financeiro
+MainMenu:191034611886505990	Assistente Executivo
+MainMenu:191034611886505991	Diretor de Desenvolvimento de Negócios e Licenciamento de Parceiros
+MainMenu:191034611886505992	Diretor de Vendas
+MainMenu:191034611886505993	Chefe de Publicação
+MainMenu:191034611886505994	Produtor Executivo
+MainMenu:191034611886505995	Produtor
+MainMenu:191034611886505996	Produtor Associado
+MainMenu:191034611886505997	Gerente Sênior de Marketing
+MainMenu:191034611886505998	Gerente de Marketing
+MainMenu:191034611886505999	Chefe de Gestão de Influenciadores
+MainMenu:191034611886506000	Gerente Sênior de Influenciadores
+MainMenu:191034611886506001	Gerente Sênior de Comunidade
+MainMenu:191034611886506002	Gerente de Marketing em Redes Sociais
+MainMenu:191034611886506003	Gerente de Aquisição de Usuários
+MainMenu:191034611886506004	Produtor de Portabilidade
+MainMenu:191034611886506005	Produtor de LiveOps
+MainMenu:191034611886506006	Chefe de Serviços de Desenvolvimento
+MainMenu:191034611886506007	Gerente de Lançamento
+MainMenu:191034611886506008	Gerente de Localização
+MainMenu:191034611886506009	Gerente do Discord
+MainMenu:191034611886506010	Gerente de Suporte ao Cliente
+MainMenu:191034611886506011	Gerente de QA
+MainMenu:191034611886506012	Chefe de Produção de Mídia
+MainMenu:191034611886506013	Gerente de Projetos de Mídia
+MainMenu:191034611886506014	Produtor de Trailers
+MainMenu:191034611886506015	Editor de Vídeo
+MainMenu:191034611886506016	Designer Gráfico
+MainMenu:191034611886506017	Chefe de RH
+MainMenu:191034611886506018	Administrador de Sistemas / Engenheiro DevOps
+MainMenu:191034611886506019	Desativar Personagens da Cultura Pop
+MainMenu:191034611886506020	Mover Itens Comprados pro Inventário
+MainMenu:191034611886506021	Tamanho do balão de diálogo
+MainMenu:191873762898788352	O save mais recente de {0} foi danificado (o computador desligou enquanto ele era gravado) e foi separado. A partida continua do dia {1}.
+MainMenu:191873762932342784	O save de {0} foi danificado (o computador desligou enquanto ele era gravado) e não sobrou nenhum dia anterior. Os arquivos foram separados na pasta de saves, não apagados.
+MainMenu:191873762932342785	Este arquivo de save está danificado (o computador desligou enquanto ele era gravado) e não pode ser carregado. Ele foi separado na pasta de saves.
+MainMenu:191873762932342786	Restaurar Tela Depois do Alt-Tab
+MainMenu:191873762932342787	Menu do item, cancelar (clique direito)
+MainMenu:191873762932342788	Espelhar item (tecla alternativa)
+MainMenu:197172166419857408	Branch Beta
+MainMenu:197172166486966272	Você está jogando uma versão beta do jogo. A tradução de alguns textos pode ainda não estar disponível ou não ser definitiva.
+MainMenu:203801784916688896	Regras da Casa
+MainMenu:203801784958631936	Modo Personalizado
+MainMenu:203801784958631937	Defina sua própria dificuldade
+MainMenu:203801784958631938	Joga como: {0}
+MainMenu:203801784958631939	Configurações alteradas: {0}
+MainMenu:203801784958631940	Conquistas desativadas
+MainMenu:203801784958631941	Dificuldade Personalizada
+MainMenu:203801784958631942	Começar a partir de:
+MainMenu:203801784958631943	Importar
+MainMenu:203801784958631944	Exportar
+MainMenu:203801784958631945	Configurações copiadas pra área de transferência.
+MainMenu:203801784958631946	Configurações importadas da área de transferência.
+MainMenu:203801784958631947	Comércio
+MainMenu:203801784958631948	Aluguel e Serviços
+MainMenu:203801784958631949	Imóvel
+MainMenu:203801784958631950	Reputação e Favor
+MainMenu:203801784958631951	Segurança
+MainMenu:203801784958631952	Assistência
+MainMenu:203801784958631953	Margem de varejo (%)
+MainMenu:203801784958631954	Margem dos fornecedores (multiplicador)
+MainMenu:203801784958631955	Margem dos comerciantes aposentados (%)
+MainMenu:203801784958631956	Desconto de liquidação (%)
+MainMenu:203801784958631957	Margens do contrabando (multiplicador)
+MainMenu:203801784958631958	Margem do Dr. Jackson (%)
+MainMenu:203801784958631959	Preços da Rede do Wild (multiplicador)
+MainMenu:203801784958631960	Aluguel inicial
+MainMenu:203801784958631961	O aluguel semanal no início da partida. Algumas especializações têm seu próprio modificador.
+MainMenu:203801784958631962	Aumento do aluguel (%)
+MainMenu:203801784958631963	Começar com Carência no Aluguel
+MainMenu:203801784958631964	Permite deixar de pagar um aluguel e pagá-lo junto com o próximo.
+MainMenu:203801784958631965	Taxas dos serviços noturnos (multiplicador)
+MainMenu:203801784958631966	Preço da licença comercial
+MainMenu:203801784958631967	Propina do fiscal de licenças (multiplicador)
+MainMenu:203801784958631968	Preço do imóvel
+MainMenu:203801784958631969	Dia em que o preço do imóvel começa a subir
+MainMenu:203801784958631970	Aumento do preço do imóvel por dia
+MainMenu:203801784958631971	Preço máximo do imóvel
+MainMenu:203801784958631972	Juros do financiamento (%)
+MainMenu:203801784958631973	A taxa de juros anual do financiamento da loja feito pelo agiota.
+MainMenu:203801784958631974	Duração do financiamento (semanas)
+MainMenu:203801784958631975	Entrada do financiamento (%)
+MainMenu:203801784958631976	A parte do preço do imóvel paga adiantada. O financiamento é oferecido quando você tiver o dobro desse valor.
+MainMenu:203801784958631977	Ganhos de reputação (multiplicador)
+MainMenu:203801784958631978	Perdas de reputação (multiplicador)
+MainMenu:203801784958631979	Ganho de progresso na Junta de Avaliadores (multiplicador)
+MainMenu:203801784958631980	Perda de progresso na Junta de Avaliadores (multiplicador)
+MainMenu:203801784958631981	Ganhos de favor do Wild (multiplicador)
+MainMenu:203801784958631982	Ajusta o favor ganho com negociações e com as taxas dos serviços do Wild.
+MainMenu:203801784958631983	Ganhar favor do Wild negociando
+MainMenu:203801784958631984	Suspeita de crime ganha (multiplicador)
+MainMenu:203801784958631985	Velocidade da investigação (multiplicador)
+MainMenu:203801784958631986	Custo da propina do inspetor (multiplicador)
+MainMenu:203801784958631987	População de Augs removida por Aug abatido
+MainMenu:203801784958631988	População de Augs adicionada por Aug que escapa
+MainMenu:203801784958631989	Aviso na noite anterior à visita de um Aug
+MainMenu:203801784958631990	Fim de jogo quando a população de Augs chegar a 100
+MainMenu:203801784958631991	Resgate do Wild
+MainMenu:203801784958631992	O Wild manda ajuda, uma única vez, se seu patrimônio continuar caindo.
+MainMenu:203801784958631993	Visitas de lembrete do Joe Wild
+MainMenu:203801784958631994	Dica sobre o horário da vitrine
+MainMenu:203801784958631995	Mostrar quando os eventos das notícias terminam
+Tutorial:77637327044608	Abra a Porta de Enrolar
+Tutorial:77925890965504	Chame o Próximo Cliente
+Tutorial:78096183902208	Clique com o botão direito num item pra exibir o Menu de Interação
+Tutorial:78169366118400	[Ler] Anotação
+Tutorial:78248890122240	Feche a Loja
+Tutorial:78312341553152	Você também pode clicar duas vezes pra Interagir com um item
+Tutorial:78375725875200	Arraste a Anotação pro Manual pra guardá-la
+Tutorial:78436396482560	Transfira um item rapidamente com CTRL + Clique
+Tutorial:78492965060608	Reveja o diálogo usando o Gravador
+Tutorial:78592827244544	Guarde o Caderno dentro do Dossiê
+Tutorial:79031484334080	Use Ctrl-Clique ou Arraste o item que deseja COMPRAR pro Balcão de Negociação
+Tutorial:79115106172928	Abra o Tablet
+Tutorial:79156038385664	Use Ctrl-Clique ou Arraste o item que deseja VENDER pro Balcão de Negociação
+Tutorial:79206000934912	Vá dormir
+Tutorial:79264989626368	Transferir TUDO
+Tutorial:79332098490368	[Troca]: Mova o item pedido pro Balcão
+Tutorial:122047477033254912	Os Serviços Podem Ser Ativados ou Desativados Toda Noite
+Tutorial:131546472440971264	Saia da Loja
+Tutorial:132251115471028224	Coloque mercadorias dentro da Vitrine pra atrair compradores antes de abrir a porta de enrolar.
+Tutorial:132251115471028225	Confira a Interface de Clientela
+Tutorial:136284761458786304	Confira sua reputação
+Tutorial:136284761496535040	Abra a Interface de Barganha
+Tutorial:136290261554479104	Na Interface de Barganha, você pode exigir mais ou oferecer preços melhores aos clientes, o que pode afetar o orçamento deles e a reputação ganha na negociação.
+Tutorial:141925777155080192	Aperte Espaço pra avançar o diálogo quando estiver pronto
+Tutorial:177308046187085824	Segure o botão esquerdo do mouse e arraste pra selecionar vários itens.
+Tutorial:177308046216445952	Clique com o botão direito num espaço vazio do inventário pra abrir o menu de organização.
+Hint:79625502720	Telefone
+Hint:104598388736	Ligue pros seus contatos usando o telefone
+Hint:125435691008	Vitrine
+Hint:146742755328	Coloque itens aqui pra atrair clientes interessados
+Hint:188882927616	Mostra quantos clientes ainda restam na fila do dia
+Hint:166976077824	Clientes Restantes
+Hint:202543775744	Balcão de Negociação
+Hint:256063094784	Coloque aqui o item que você quer comprar ou vender e abra a Interface de Negociação
+Hint:292633231360	Aperte a Tecla O pra Ocultar/Mostrar as Dicas
+Hint:352905379840	Você não vai poder encerrar o dia se ainda houver pessoas importantes na fila
+Hint:309112651776	Iniciar/Encerrar Dia
+Hint:411323645952	Chame o próximo cliente ou dispense o cliente atual
+Hint:388569546752	Chamar próximo cliente
+Hint:465782489088	Itens colocados no Balcão de Negociação podem ser vendidos/comprados pela Interface de Negociação
+Hint:432559407104	Interface de Negociação
+Hint:511542345728	Rever diálogos anteriores
+Hint:486678511616	Gravador de Conversas
+Hint:523219288064	Saco de Dormir
+Hint:559659401216	Durma pra Encerrar o Dia
+Hint:576273039360	O Jogo SALVA AUTOMATICAMENTE depois de dormir.
+Hint:594551816192	Fechar Dicas
+Hint:1083674771456	Atalhos de Teclado
+Hint:1803182456832	Transferência Rápida pro Inventário
+Hint:1841333846016	Transferência Rápida pra Vitrine
+Hint:1862678659072	Transferência Rápida pro Balcão
+Hint:1883302051840	Girar Item (Esquerda)
+Hint:1916290252800	Girar Item (Direita)
+Hint:1944815714304	Fechar Interface/ Abrir Menu Principal
+Hint:1978437255168	Pular Diálogo
+Hint:72260938283925504	Espelhar Item
+Hint:96180185099714560	Clique
+Hint:96180234504421376	Arrastando Item
+Hint:125495997362913280	Interface de Reputação
+Hint:125495997396467712	Confira sua reputação com as facções
+NewGame:1489972805632	Aprendiz
+NewGame:1550517583872	Sucateiro
+NewGame:1562228080640	Comerciante de Água
+NewGame:1579307286528	Receptador
+NewGame:1593098158080	Agricultor Hidropônico
+NewGame:1636114939904	Químico
+NewGame:1694201856000	Traficante de Órgãos
+NewGame:1713894113280	Farmacêutico
+NewGame:1736983756800	Vendedor de Comida de Rua
+NewGame:1777781751808	Destilador Clandestino
+NewGame:33510552027136	Selecione uma especialização inicial...
+NewGame:36113511923712	Durante seu treinamento com o Mentor, nenhuma especialização em particular despertou seu interesse. Em vez disso, você passou mais tempo otimizando sua operação, o que reduziu o gasto pra montar a loja.
+NewGame:36412188311552	Mais créditos iniciais
+NewGame:38817957199872	Recomendado Para Novos Jogadores
+NewGame:39721708077056	Começa com um estoque de Utilidades Domésticas e Comida
+NewGame:39719812251648	Equipamento adicional (Baia de Depósito)
+NewGame:41091349659648	Em Desenvolvimento
+NewGame:44792365760512	Durante seu treinamento com o Mentor, você se interessou especialmente pelo comércio de Água. Água limpa é um recurso escasso na estação, e quem controla a torneira tem dinheiro a ganhar.
+NewGame:69123699425280	Manual de Comércio de Água
+NewGame:69167391490048	Equipamento de Teste e Purificação de Água
+NewGame:69177692700672	Armazenamento adicional (Galões de Água)
+NewGame:70344103477248	Antes de o Mentor te encontrar, você era um catador, pobre mas com uma reputação sólida. Apesar do treinamento, você nunca esqueceu seu passado, e até reaproveitou seu equipamento antigo pra nova ocupação.
+NewGame:70401448001536	Equipamento e Ferramentas de Catador
+NewGame:70434029355008	Mais reputação inicial (Catadores)
+NewGame:70436172644352	Equipamento adicional (Fornalha)
+NewGame:72090364198912	Início Avançado
+NewGame:72394300243968	Durante seu treinamento com o Mentor, você se interessou especialmente por contrabando. Você é um nome conhecido do mercado negro, e até instalou um compartimento secreto na loja pra fugir dos olhos curiosos da segurança da estação.
+NewGame:73142996090880	Equipamento adicional (Baia de Contrabandista)
+NewGame:73278484692992	Começa com um estoque de Contrabando
+NewGame:73328950558720	Mais reputação inicial (Mercado Negro)
+NewGame:73330057854976	Menos reputação inicial (Segurança)
+NewGame:73331030933504	Acesso imediato à Troca Clandestina dos Faxineiros
+NewGame:73389046546432	Aluguel inicial maior
+NewGame:74131299942400	Durante seu treinamento com o Mentor, você pegou gosto pela bebida destilada clandestina. Você sabe negociar, avaliar e até destilar seu próprio álcool. A Moonshine é popular nos Níveis Inferiores pelo preço baixo, mas também é irregular e ilegal.
+NewGame:74164715962368	Manual de Comércio de Moonshine
+NewGame:74261122039808	Kit Inicial de Destilação de Moonshine
+NewGame:74542706638848	Durante seu treinamento com o Mentor, você desenvolveu faro pra narcóticos. Você é especialista no comércio ilegal, viciante e lucrativo de substâncias controladas. E também se vira bem no laboratório, se o estoque acabar.
+NewGame:74698969628672	Manual de Química
+NewGame:74729940369408	Equipamento de Laboratório Químico
+NewGame:75185236262912	Durante seu treinamento com o Mentor, você desenvolveu um fascínio sombrio pelo comércio de órgãos humanos. Órgãos certificados e de origem ética podem ser vendidos legalmente... mas o dinheiro de verdade está no estoque ilícito colhido de pacientes vivos.
+NewGame:75262713446400	Manual de Comércio de Órgãos
+NewGame:75305663119360	Equipamento adicional (Contêiner de Armazenamento de Órgãos)
+NewGame:75308548800512	Kit de Transfusão de Sangue
+NewGame:75463129874432	Durante seu treinamento com o Mentor, você se interessou especialmente por remédios de venda livre. Aprendeu o básico de tocar uma farmácia, atender clientes doentes e sintetizar medicamentos.
+NewGame:75501117685760	Manual de Comércio de Medicamentos
+NewGame:75502254342144	Manual de Primeiros Socorros
+NewGame:75503260975104	Começa com um estoque de Suprimentos Médicos
+NewGame:75997584867328	Durante seu treinamento com o Mentor, você desenvolveu paixão pela cozinha e pela comida de rua. Você sabe preparar refeições rápidas e saborosas pros moradores apressados dos níveis inferiores. Tocar uma barraca de comida de rua é um jeito popular e flexível de ganhar a vida e, com os ingredientes certos, dá pra ter um belo lucro.
+NewGame:76052249231360	Manual de Culinária
+NewGame:76054665150464	Equipamento adicional (Fogão)
+NewGame:76056204460032	Começa com um estoque de Ingredientes
+NewGame:76194914287616	Durante seu treinamento com o Mentor, você aprimorou seu conhecimento de cultivo hidropônico, um jeito eficiente de plantar no espaço limitado da estação. Com sua experiência, você pode ajudar a alimentar os níveis inferiores e ainda ter um bom lucro.
+NewGame:76197867077632	Manual de Cultivo Hidropônico
+NewGame:76201893609472	Equipamento adicional (Sistemas Hidropônicos)
+NewGame:76203508416512	Começa com um estoque de Suprimentos Agrícolas e Sementes
+NewGame:76509856186368	Aluguel inicial maior
+NewGame:16229462627368960	Armeiro
+NewGame:16229510593429504	Durante seu treinamento com o Mentor, você pegou gosto por armas de fogo e munições. Aprendeu a modificar armas, de pistolas artesanais a metralhadoras potentes. Com licença em mãos, agora você atende encomendas personalizadas e tem uma renda fixa armando os moradores da estação.
+NewGame:16230746092781568	Porte de Arma Classe I
+NewGame:16230752501678080	Começa com um estoque de Armas de Fogo e Mods de Armas
+NewGame:16230769882873856	Começa com um estoque de Munição
+NewGame:99065213836115968	Fundo do Poço
+NewGame:99069202615025664	O Mentor não te ajudou em nada além de negociar seu contrato com o Senhorio. Você não tem nada além da Loja e da vontade de sobreviver.
+NewGame:99069229261438976	Nenhum.
+NewGame:99069305866207232	Modo Desafio Extremo
+NewGame:99670006883467264	Save Corrompido
+NewGame:108073004236062720	Criador de Ratos
+NewGame:108073004273811456	Gaiola de Animais
+NewGame:108073004273811457	Ratos
+NewGame:108073004273811458	Comida
+NewGame:108082834627674112	Pra irritação do Mentor, você desenvolveu uma grande paixão pela criação de animais. Ratos, mais especificamente. Você aprendeu o básico de criar ratos pra carne.
+NewGame:112700634117750784	Você é lojista nos Níveis Inferiores de uma enorme estação espacial. Antes um catador pobre, você foi acolhido por uma figura misteriosa conhecida como o Mentor, que te adiantou um empréstimo generoso e te ensinou o básico de tocar uma loja. Os verdadeiros motivos dele continuam obscuros.\nAgora você precisa atender às exigências implacáveis do Senhorio ou será despejado. Tenha lucro, consiga um financiamento e compre a loja pra garantir seu lugar na estação.\n Sobreviva a qualquer custo. Conquiste seu futuro.
+NewGame:180521517629915136	Aquicultor
+NewGame:180521517629915137	Durante seu treinamento com o Mentor, você aprendeu a criar peixes em tanques pra carne. Você começa com um pequeno sistema de recirculação e um estoque de peixes iniciais.
+NewGame:180521517629915138	Sistemas de Aquicultura com Recirculação
+NewGame:180521517629915139	Começa com um estoque de Tilápia e Ração de Peixe
+NewGame:180521517629915140	Aluguel inicial maior
+NewGame:202015302279282688	Letreiro Neon de Sucateiro
+Interactable:292150886400	Sair da Loja
+Interactable:513538834432	Já é tarde demais pra ir a qualquer lugar...
+Interactable:834927378432	Você não pode sair da Loja até o dia acabar!
+Interactable:972131450880	Você não pode sair da Loja durante uma repressão!
+Interactable:1160036270080	Você não pode sair da Loja com ferimentos graves!
+Interactable:10070226944000	Abrir a Interface do Telefone
+Interactable:10956307218432	Máquina de Venda de Água
+Interactable:10909502980096	Máquina de Venda Automática
+Interactable:55379932566306816	Visão do Cliente
+Interactable:89648645691719680	Você não pode sair da loja por causa da sua agorafobia!
+Interactable:89648645729468416	Sua agorafobia te prende na Loja! Descanse aqui mais {0} noites antes de sair de novo.
+Interactable:89648645729468417	Sua agorafobia te prende na Loja! Você pode sair de novo amanhã.
+ClientName:1256899526656	Ashish
+ClientName:1293192839168	Caulson
+ClientName:1385803071488	Dale
+ClientName:1402513178624	Odin Haraldsson
+ClientName:1490727780352	Oficial Lun
+ClientName:1565721935872	Joe Wild
+ClientName:1601390297088	Sawyer
+ClientName:1638467944448	O Mentor
+ClientName:1662761353216	O Senhorio
+ClientName:2041150488576	Georgio
+ClientName:96070660967415808	Assistente do Joe Wild
+ClientName:96070596811341824	Rep. da Red Imp
+ClientName:96393252068704256	James Bailey
+ClientName:96393311434883072	Arthur Lafleur
+ClientName:96394096562454528	Lou
+ClientName:96394134080503808	Li Bei Wen
+ClientName:96394240880066560	Juan
+ClientName:96394291748585472	John Smith
+ClientName:96394655776423936	Leroy
+ClientName:96396315055669248	Vovô Cheng
+ClientName:96396442461847552	Engenheiro-Chefe Nellis
+ClientName:96396618454843392	Cadete Serpico
+ClientName:96396678919929856	Eleanor
+ClientName:96403726340505600	Turista Gastronômico
+ClientName:96403726340505601	Ladrão
+ClientName:96403726340505602	Cidadão dos Níveis Inferiores
+ClientName:96403726340505603	Cidadão dos Níveis Inferiores
+ClientName:96403726340505604	Oficial da Segurança
+ClientName:96407527839547392	Scav
+ClientName:96407527852130304	Trabalhador dos Níveis Inferiores
+ClientName:96407527852130305	O Açougueiro
+ClientName:96412990354276352	Cidadão
+ClientName:96412990358470656	Viciado Desesperado
+ClientName:96412990358470657	Fornecedor de Expedições
+ClientName:96412990358470658	Espacial Faminto
+ClientName:96412990358470659	Espacial Ferido
+ClientName:96412990358470660	Médico dos Níveis Inferiores
+ClientName:96412990362664960	Reparador dos Níveis Inferiores
+ClientName:96412990362664961	Inventor dos Níveis Inferiores
+ClientName:96412990362664962	Pai dos Níveis Inferiores
+ClientName:96412990362664963	Técnico de Manutenção
+ClientName:96412990362664964	Enfermeiro dos Níveis Médios
+ClientName:96412990362664965	Segurança Particular Contratado
+ClientName:96412990362664966	Catador
+ClientName:96412990362664967	Comprador de Sucata
+ClientName:96412990362664968	Entusiasta de Autodefesa
+ClientName:96412990362664969	Cuidador de Criança Doente
+ClientName:96412990362664970	Espacial
+ClientName:96412990362664971	Cozinheiro Espacial
+ClientName:96412990362664972	Engenheiro da Estação
+ClientName:96412990362664973	Espacial Sedento
+ClientName:96412990362664974	Fornecedor de Hospital dos Níveis Superiores
+ClientName:96412990362664975	Chef Particular dos Níveis Superiores
+ClientName:96412990362664976	Criado dos Níveis Superiores
+ClientName:96412990362664977	Estocador de Água
+ClientName:96412990362664978	Espacial Exausto
+ClientName:96412990362664979	Jovem Espacial
+ClientName:96412990362664980	Entregador
+ClientName:96412990362664981	Entregador da GP Mining
+ClientName:96412990362664982	Vendedor de Armas dos Níveis Inferiores
+ClientName:96412990362664983	Comerciante dos Níveis Inferiores
+ClientName:96412990362664984	Vendedor dos Níveis Inferiores
+ClientName:96412990362664985	Mercenário
+ClientName:96412990362664986	Entregador da Red Imp
+ClientName:96412990362664987	Combatente Revolucionário
+ClientName:96412990362664988	Sucateiro
+ClientName:96412990362664989	Viciado Suspeito
+ClientName:96412990362664990	Traficante Malandro
+ClientName:96412990362664991	Morador Tenso
+ClientName:96412990362664992	Cidadão dos Níveis Superiores
+ClientName:96412990362664993	Morador Preocupado
+ClientName:96434149120589824	Engenheiro Irritado
+ClientName:96434149128978432	Gerente do Cartel
+ClientName:96434149128978433	Soldado do Cartel
+ClientName:96434149128978434	Teórico da Conspiração
+ClientName:96434149128978435	Gestor de Resíduos Corporativo
+ClientName:96434149128978436	Traficante
+ClientName:96434149128978437	Namorado Desesperado
+ClientName:96434149128978438	Agricultor Hidropônico
+ClientName:96434149128978439	Enfermeiro dos Níveis Inferiores
+ClientName:96434149128978440	Ancião dos Níveis Inferiores
+ClientName:96434149128978441	Minerador
+ClientName:96434149128978442	Scav Velho
+ClientName:96434149128978443	Intendente da Revolução
+ClientName:96434149128978444	Saqueador da Revolução
+ClientName:96434149128978445	Piloto de Nave de Salvamento
+ClientName:96434149128978446	Agricultor Suspeito
+ClientName:96434149128978447	Cidadão Doente dos Níveis Inferiores
+ClientName:96434149128978448	Scav Doente
+ClientName:96434149128978449	Homem Ferido
+ClientName:96434149128978450	Cidadão Furioso
+ClientName:96434149128978451	Mendigo
+ClientName:96434149128978452	Chantagista
+ClientName:96434149128978453	Voluntário da Clínica
+ClientName:96434149128978454	Representante Corporativo
+ClientName:96434149128978455	Agricultor
+ClientName:96434149128978456	Comprador de Comida
+ClientName:96434149128978457	Mestre de Obras
+ClientName:96434149128978458	Minerador de Gelo
+ClientName:96434149128978459	Lojista em Pânico
+ClientName:96434149128978460	Farmacêutico
+ClientName:96434149128978461	Químico Aposentado
+ClientName:96434149128978462	Agricultor Aposentado
+ClientName:96434149128978463	Armeiro Aposentado
+ClientName:96434149128978464	Sucateiro Aposentado
+ClientName:96434149128978465	Comerciante de Água Aposentado
+ClientName:96434149128978466	Cliente Suspeito
+ClientName:96434149128978467	Morador dos Níveis Superiores
+ClientName:96434149128978468	Líder da Turba
+ClientName:96434149128978469	Assassino de Aluguel
+ClientName:96434149128978470	Assassino do Cartel
+ClientName:96434149128978471	Scav Viciado
+ClientName:96434149128978472	Scav Pobre
+ClientName:96434149128978473	Viciado
+ClientName:96434149128978474	Químico dos Níveis Inferiores
+ClientName:96434149128978475	O Mentor
+ClientName:96434149128978476	Joe Wild
+ClientName:96434149128978477	Oficial Lun
+ClientName:96434149128978478	Membro da Junta de Avaliadores
+ClientName:96434149128978479	Oficial de Folga
+ClientName:96434149128978480	Atendente de Empréstimos
+ClientName:96434149128978481	Dr. Jackson
+ClientName:96434149128978482	Sucateiro
+ClientName:96434149128978483	O Senhorio
+ClientName:96434149128978484	Comerciante
+ClientName:96434149128978485	Voluntário dos Níveis Superiores
+ClientName:96434149128978486	Agiota
+ClientName:96434149128978487	Fornecedor
+ClientName:96434149128978489	Comerciante Suspeito
+ClientName:96434149128978491	Oficial de Almoxarifado da Segurança
+ClientName:96434149128978493	Turista da Estação
+ClientName:96434149128978494	Farmacêutico dos Níveis Superiores
+ClientName:96434149128978495	Sucateiro
+ClientName:96434149128978497	Ladrão de Comida
+ClientName:96434149128978498	Contrabandista de Suprimentos
+ClientName:96434149128978499	Mercenário às Compras
+ClientName:96434149128978500	Scav Pálido
+ClientName:96434149128978502	Inspetor da Segurança
+ClientName:96434149128978503	Fiscal da Junta Comercial
+ClientName:96434149128978504	Visitante dos Níveis Superiores
+ClientName:96434149128978505	Inspetor da Segurança Suspeito
+ClientName:96434149128978506	Inspetor da Segurança Preguiçoso
+ClientName:96434149128978507	Fornecedor do Banco de Alimentos
+ClientName:96434149128978508	Representante da Loteria
+ClientName:96434149128978509	Comprador Suspeito
+ClientName:96434149128978510	Comerciante Raro
+ClientName:96434149128978512	Armeiro dos Níveis Inferiores
+ClientName:96434149128978513	Ladrão às Compras
+ClientName:96434149133172736	Turista
+ClientName:96434149133172737	Comerciante de Água
+ClientName:96434149133172738	Ladrãozinho
+ClientName:98626784342097920	pastel Inc.
+ClientName:98626784358875136	Carmicheal Pharmaceutical
+ClientName:98626784358875137	Davre Food Ltd.
+ClientName:98626784358875138	MNSL Holdings
+ClientName:98626784358875139	Eminence Power Company
+ClientName:98626784358875140	Eninence Power Company
+ClientName:98626784358875141	Escritório de Projetos da República 13
+ClientName:98626784358875142	Marinha da República
+ClientName:98626784358875143	Igreja Neural
+ClientName:98626784358875144	Vigília Neural
+ClientName:98626784358875145	Frente Socialista
+ClientName:98626784358875146	Sokolov Heavy Industry
+ClientName:98626784358875147	One Vision Lab
+ClientName:98626784358875148	Zhonghua Shipbuilding
+ClientName:98626784358875149	Espacial
+ClientName:98626784358875150	Meridian Ballistics
+ClientName:98626784358875151	Echelon Tactical Systems
+ClientName:98626784358875152	Blue Shield Munitions
+ClientName:98626784358875153	Frontier Arms
+ClientName:98626784358875154	Ashvin Medical
+ClientName:98626784358875155	Solana Biogenics
+ClientName:98626784358875156	A.L.I.S.O.N
+ClientName:98647732051034112	Níveis Inferiores
+ClientName:98647732059422720	Níveis Superiores
+ClientName:98647732059422721	Segurança
+ClientName:98647732059422722	Mercado Negro
+ClientName:98647732059422723	Revolução
+ClientName:98647732059422724	Cartel do Setor 13
+ClientName:102613085076635648	Inspetor da Segurança Corporativa
+ClientName:103108984169086976	Lixão
+ClientName:107368985712705536	Criador de Ratos Aposentado
+ClientName:136975101362749440	Vinicultor Aposentado
+ClientName:136975101396303872	Hedonista dos Níveis Superiores
+ClientName:177674309933514752	Aquicultor Aposentado
+ClientName:183888579314630656	Cambista
+ClientName:184153730559295488	M. Harvey Bee
+ClientName:186448655309127680	Fã de Caixas
+ClientName:186688265071149056	Tio da Eleanor
+ClientName:186688265100509184	Capanga do Mercado Negro
+ClientName:186991818453073920	Contrabandista de Hipertecnologia
+ClientName:189734698179411968	Agente da República

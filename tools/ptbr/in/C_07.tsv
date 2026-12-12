@@ -1,0 +1,327 @@
+UI:127279034052427776	Reputation with a faction can be gained by trading with their members. Trading with special customers grants increased reputation. Reporting a customer to Security may result in lost reputation with their faction.
+UI:127290448741711872	Certain items can have labels, which can be edited. Use this to label items honestly, or to mislabel them and sell at a higher price. Beware: different customers are better or worse at spotting mislabeled goods. If you are caught selling an item worth less than its label, your reputation may take a hit.
+UI:127290448741711873	The customer claims this item is genuine and in working condition. Use this panel to confront them if you find any sign that it's counterfeit or broken. One issue is enough. If you are wrong, your reputation may take a hit.
+UI:127290448741711874	The customer is selling this item and claims it's counterfeit or broken. If you believe they're wrong, use this panel to say so. They will raise their asking price accordingly and grant you reputation.
+UI:127545175467409408	Estimate Sent: {0}
+UI:127545175496769536	True Value: {0}
+UI:127569025076871168	Appraisal Item
+UI:127569025110425600	Base Value: +300\nCracks: -150\nReinforced: +60\nNo Manufacturer Bonus (Can't have cracks): +0 \n----------------------\n<b>Total: 210</b>
+UI:127569025110425601	Base Value: +300\nHeavy Wears: -90\nExposed Screws: -30\nLow Grade Color: -150\n------------------\nSubtotal: 30\n------------------\nThis item cannot go below 90\n<b>Final Value: 90</b>
+UI:127570132838694912	Appraisal Example
+UI:131679029870510080	When disabled, dialogue text appears instantly instead of typing out.
+UI:131679029870510081	When disabled, dialogue does not advance automatically. Press Space to continue to the next line.
+UI:131684622186364928	Dialogue and Typewriter Settings
+UI:131684622186364929	These settings can be changed at any time in the Game Options menu.
+UI:131947430014664704	Attracted By:
+UI:131947430056607744	{0} in the Display Case
+UI:133010627870113792	Bargain
+UI:133010627912056832	Selling: Offer Discount
+UI:133010627912056833	Buying: Demand Discount
+UI:133010627912056834	Selling: Add Markup
+UI:133010627912056835	Buying: Offer Markup
+UI:133010627912056836	Blackmail (Criminal)
+UI:133010627912056837	Threaten (Aug)
+UI:133010627912056838	Reputation Multiplier
+UI:133010627912056839	Offer a discount when selling to this customer. Grants additional reputation on each item sold and increases customer budget.
+UI:133010627912056840	Demand a discount when buying from this customer. Costs reputation on each item bought if successful. Success depends on your faction reputation.
+UI:133010627912056841	Charge extra when selling to this customer, reducing their total budget and costing additional reputation on each item sold. Success depends on your current reputation.
+UI:133010627912056842	Pay extra when buying from this customer. Grants additional reputation on each item purchased.
+UI:133010627912056843	Threaten to report this customer to Security unless they offer better prices when trading. Always fails on non-criminal customers.
+UI:133010627912056844	Accuse this customer of being an Aug and threaten to shoot them, demanding better prices when trading. If attempted on a normal customer, the accusation will always fail and you will lose reputation.
+UI:133010627912056845	This multiplier determines the rate at which faction reputation is gained or lost when trading with this customer.
+UI:133010627912056846	Estimated reputation gained or lost with this customer's faction for every 1,000 Credits traded.
+UI:135547655149109248	Cybernetic Hand Appraisal Guide
+UI:135547655178469376	Cybernetic hands vary widely on the Station, and so do their prices. This guide will help determine the fair market value of any cybernetic hand.
+UI:135547655178469377	Base Value and Minimum Value
+UI:135547655178469378	All cybernetic hands start at 100 Credits. Various conditions can affect their price. Regardless of condition, the minimum value of a cybernetic hand is 50 Credits.
+UI:135547655178469379	1. Material
+UI:135547655178469380	Aluminum Alloy
+UI:135547655178469381	Carbon Composite
+UI:135547655178469382	Gold Plated
+UI:135547655178469383	2. Condition
+UI:135547655178469384	None
+UI:135547655178469385	Wears
+UI:135547655178469386	Damages
+UI:135547655178469387	3. Control Interface
+UI:135547655178469388	Neural Interface
+UI:135547655178469389	Unspecified
+UI:135547655178469390	4. Add-ons
+UI:135547655178469391	Armored
+UI:135547655178469392	Blade
+UI:135547655178469393	Add-ons bonus are independent and each can apply.
+UI:135547655178469394	5. Set Bonus
+UI:135547655178469395	Specific combinations of cybernetic hands can increase their value.
+UI:135547655178469396	Tactical:\n- Carbon Composite\n- EMG+ or Neural Interface\n- No wear or damage\n- Armored and blade
+UI:135547655178469397	Deluxe:\n- Gold Plated\n- Neural Interface\n- No wear or damage\n- With or without any add-ons
+UI:135547655178469398	Examples
+UI:135547655178469399	Base: +100\nCarbon Composite: +50\nWear: -35\nEMG+: +45\nTotal: 160 Credits
+UI:135547655178469400	Base: +100\nDamage: -85\nUnspecified Control: -60\nSubtotal: -45 Credits\nCANNOT GO BELOW 50 CREDITS\nTotal: 50 Credits\n
+UI:135589004225331200	Water quality affects wine quality. Use High Quality Water or Basewater. Pure Water lacks the minerals needed for fermentation. Lower grades of water will greatly reduce wine quality.
+UI:135589004225331201	Standard yeast is optional but highly recommended. Without it, wild yeast from the air will ferment the wine instead, producing inconsistent results. Standard yeast also greatly accelerates fermentation.
+UI:135589004225331202	Berry quality is the most important factor. One handful is enough for lower-grade wine. Two handfuls are necessary for high-grade wine. Avoid overripe, underripe, or moldy berries. The best berries for winemaking are usually smaller than normal.
+UI:135589004225331203	BloomBerry Identification
+UI:135589004225331204	Normal
+UI:135589004225331205	Underripe
+UI:135589004225331206	Moldy
+UI:135589004225331207	Small
+UI:144609586749161472	Augmented Identification Guide
+UI:144609586782715904	Visual Features
+UI:144609586782715905	Non-Visual Features
+UI:144609586782715906	Unusual Pupils
+UI:144609586782715907	Uncanny Expression
+UI:144609586782715908	Visible Aug Chip
+UI:144609586782715909	-Unnatural Stillness\n-Twitching\n-Outfit Not Matching Their Faction\n-Robotic vocabulary\n-Overly Formal Phrasing
+UI:144625511170883584	Permanent Exchanges
+UI:144625511191855104	Promotional Exchanges (Reset On Monday)
+UI:144625511191855105	Chairman S.
+UI:144625511191855106	Underground Exchange Authority
+UI:144625511191855107	Once Per Night
+UI:144625511191855108	Any Condition
+UI:144625511191855109	New
+UI:144625511191855110	Random
+UI:144625511191855111	Random Legal Goods
+UI:144633287955759104	Blackmarket Reputation
+UI:147149026554068992	Thanks For Playing The Demo!
+UI:147157085242310656	Please consider wishlisting the game on Steam and filling out the feedback survey. It only takes 5 minutes and would help us make the game better!
+UI:147534582517645312	Condition
+UI:147534582559588352	Market and Merchant
+UI:148918918580060160	Shoot
+UI:148918918580060161	Holster
+UI:148918918580060162	Zoom
+UI:148918918580060163	Exit
+UI:154783458152726528	Are you sure you want to delete this save slot?
+UI:170512356412801024	2/6 Matches
+UI:172187061448392704	Gaining Reputation with the Lower Levels or using nightly services unlocked through Joe Wild increases Wild Favor, which is spent first on Wild's upgrades.
+UI:172202336608632832	Ground
+UI:172529243283832832	Quick Dial
+UI:179814690208923648	Open and close containers, examine, select and toggle items with one click instead of a double click. Activation keeps its own setting below.
+UI:179814690238283776	Activate items with one click instead of a double click.
+UI:179814690238283777	Basic
+UI:180502134193438720	INACTIVE
+UI:180502134231187456	ACTIVE
+UI:180502134231187457	Search mods
+UI:180502134231187458	Steam Workshop
+UI:180502134231187459	Unsubscribe Selected
+UI:180502134231187460	Auto-Sort Mods
+UI:180502134231187461	Reorder the active mods so each one loads after the mods it depends on? Your current order will be replaced.
+UI:180502134231187462	Unsubscribe from '{0}'? Steam removes its files and the mod is gone after the next restart.
+UI:180502134231187463	Reset to Defaults
+UI:180502134231187464	Mods are made by other players, not by Questing Goose Studio or tinyBuild. A mod can contain code that runs with the same access to your computer as the game itself. The game checks mods before activation, but cannot make them safe. Only activate mods from authors you trust. You use mods at your own risk. Questing Goose Studio and tinyBuild are not responsible for any damage, data loss or other harm caused by a mod, and cannot support problems that occur while mods are active.
+UI:180502134231187465	Mod changes take effect after the game restarts.
+UI:180502134231187466	Dependencies
+UI:180502134231187467	Activate
+UI:180502134231187468	Deactivate
+UI:180502134231187469	Author: {0}
+UI:180502134231187470	Mod Version: {0}
+UI:180502134231187471	Game Versions: {0}
+UI:180502134231187472	Missing dependency: {0}
+UI:180502134231187473	Dependency not active: {0}
+UI:180502134231187474	Not made for game version {0}
+UI:180502134231187475	Open Mods Folder
+UI:180502134231187476	[{0}] Error: {1}
+UI:180502134231187477	Also subscribed on the Workshop; the local copy is used.
+UI:180502134231187478	Unsubscribe from the Workshop copy of '{0}'? Your local copy in the Mods folder stays and keeps being used.
+UI:180502134231187479	{0} Workshop item(s) still downloading. They appear after the next restart.
+UI:180859801898369024	Restrictions:
+UI:180859801936117760	Interests:
+UI:180859801936117761	This customer refuses contraband. Keep it off the counter.
+UI:180859801936117762	Security personnel. Contraband on the counter will be confiscated and you will be fined.
+UI:180859801936117763	Not interested
+UI:180859801936117764	Total
+UI:180859801936117765	Your Funds
+UI:180859801936117766	Total / Wholesale
+UI:180859801936117767	Offering Wholesale {0}% Discount
+UI:180859801936117768	Purchase Info
+UI:180859801936117769	Choose offer: {0} / {1}
+UI:180859801936117770	Base Requirements
+UI:180859801936117771	Bonus Requirements
+UI:180859801936117772	Select any overnight services your shop requires.
+UI:181040779480580096	1.1. Loan Amount: {0} Credits
+UI:181040779514134528	1.2. Down Payment: {0} Credits
+UI:181040779514134529	1.3. Interest Rate: {0}% annual (weekly rate {1}%)
+UI:181040779514134530	1.4. Repayment: {0} weekly payments of {1}.
+UI:181040779514134531	Automatically opens the negotiation UI when a customer arrives at the store.
+UI:181040779514134532	Station Rapid Transit System
+UI:181040779514134533	Travel
+UI:181040779514134534	Unavailable
+UI:181040779514134535	Dumping Ground
+UI:181040779514134536	Choose event options, loadout picks and other selections with one click instead of clicking once to select and again to confirm.
+UI:182082734612332544	Market price
+UI:182082734658469888	Best of its kind, +{0}%
+UI:182822235953479680	Overview
+UI:182822235991228416	Expenses
+UI:182822235991228417	Station
+UI:182822235991228418	Nights Out
+UI:182822235991228419	Game Over
+UI:182822235991228420	{0} h {1} min played
+UI:182822235991228421	Days Survived
+UI:182822235991228422	Customers Served
+UI:182822235991228423	Total Sales
+UI:182822235991228424	Best Day
+UI:182822235991228425	Day {0}: {1} of goods sold
+UI:182822235991228426	Best Flip
+UI:182822235991228427	{0}: bought for {1}, sold for {2}
+UI:182822235991228428	Biggest Sale
+UI:182822235991228429	{0} to {1}: {2}
+UI:182822235991228430	Best Find
+UI:182822235991228431	{0}, worth {1} (Day {2})
+UI:182822235991228432	Worst Night
+UI:182822235991228433	Burglary on Day {0}: {1} of stock taken
+UI:182822235991228434	Closest Call
+UI:182822235991228435	Paid on Day {0} with {1} to spare
+UI:182822235991228436	Highlights
+UI:182822235991228437	Stock Bought
+UI:182822235991228438	Rent Paid to the Landlord
+UI:182822235991228439	Bought on Day {0} for {1}
+UI:182822235991228440	Bribes
+UI:182822235991228441	Permit and Bribes
+UI:182822235991228442	Where the Money Went
+UI:182822235991228443	{0} of {1}, none missed
+UI:182822235991228444	{0} of {1}, {2} missed
+UI:182822235991228445	Rent Weeks Paid
+UI:182822235991228446	Bought with cash on Day {0} for {1}
+UI:182822235991228447	Mortgage taken on Day {0} for a price of {1}, paid off on Day {2}
+UI:182822235991228448	Mortgage taken on Day {0} for a price of {1}: {2} of {3} weekly payments made
+UI:182822235991228449	Paid {0}: a {1} down payment and {2} weekly payments of {3}
+UI:182822235991228450	Still renting. The store's price on the last day: {0}
+UI:182822235991228452	{0} of {1}
+UI:182822235991228453	Visits
+UI:182822235991228454	Bought from Him
+UI:182822235991228455	Lent to Him
+UI:182822235991228456	Paid Back
+UI:182822235991228457	Reputation
+UI:182822235991228458	Where Your Nights Went
+UI:182822235991228459	{0} nights
+UI:182822235991228460	Scavenge Attempts
+UI:182822235991228461	Value of Scavenged Items
+UI:182822235991228462	Times Injured
+UI:182822235991228463	{0} minor, {1} major
+UI:182822235991228464	Best find: {0}, worth {1} (Day {2})
+UI:182822235991228465	Machines and Modules Bought
+UI:182822235991228466	Inspections Passed
+UI:182822235991228467	Goods Seized by Inspectors
+UI:182822235991228468	Bribes Paid to Inspectors
+UI:182822235991228469	Wanted Criminals Caught
+UI:182822235991228470	Wrongful Reports
+UI:182822235991228471	Augs Shot
+UI:184204471172726784	WARNING
+UI:184204471172726785	Don't show this again
+UI:184204471172726786	I understand
+UI:184275725351436288	Read and write files anywhere on this computer
+UI:184275725380796416	Access the internet
+UI:184275725380796417	Start other programs or open links
+UI:184275725380796418	Load or generate code at runtime
+UI:184275725380796419	Call native system libraries
+UI:184275725380796420	Reach into system and engine internals through reflection
+UI:184275725380796421	{0} asks for these capabilities:\n{1}\n\nA mod with these capabilities can do anything on this computer that you can. Only enable mods from authors you trust. Enable it?
+UI:184275725380796422	{0} is blocked by the developers: {1}
+UI:184275725380796423	{0} lists {1} in its manifest but the file is missing.
+UI:184275725380796424	{0} could not be scanned: {1}
+UI:184275725380796425	{0} ships assemblies with the same name as the game's own and cannot be enabled: {1}
+UI:184275725384990720	{0} was refused by the mod scanner:\n{1}
+UI:184275725384990721	{0} uses capabilities its manifest does not declare:\n{1}\n\nThe mod author needs to update the manifest. Details are in the console (mod-scan).
+UI:184275725384990722	{0} has DLLs in its folder that its manifest does not list, so it cannot be enabled: {1}
+UI:184275725384990723	Mod loading is paused by the developers. {0}
+UI:184275725384990724	Review and enable
+UI:184275725384990725	Capabilities: {0}
+UI:184275725384990726	none
+UI:184275725384990727	Blocked
+UI:184275725384990728	Developer mode: on
+UI:184275725384990729	Developer mode: off
+UI:184275725384990730	Blocked by the developers: {0}
+UI:184275725384990731	Not loaded: mod loading is paused by the developers.
+UI:184275725384990732	Not loaded: not yet approved on this computer. Use Review and enable to load it.
+UI:184275725384990733	Not loaded: changed since you approved it ({0}). Use Review and enable to approve it again.
+UI:184275725384990734	Updated {0} with no new capabilities. Approved {1}.
+UI:184275725384990735	Developer mode: every change of this folder is trusted.
+UI:184275725384990736	Verified by the developers.
+UI:184275725384990737	Approved on this computer {0}.
+UI:184275725384990738	The mod safety list could not be refreshed recently; newly blocked mods may not be known yet.
+UI:184275725384990739	{0} is in the mod folder but not listed in its manifest and was not loaded
+UI:184275725384990740	its files could not be checked
+UI:184275725384990741	it now comes from a different place than the approved copy
+UI:184275725384990742	it is a different Workshop item
+UI:184275725384990743	its folder contains DLLs the manifest does not list: {0}
+UI:184275725384990744	the new version was refused by the mod scanner
+UI:184275725384990745	the new version uses capabilities it does not declare: {0}
+UI:184275725384990746	the new version asks for new capabilities: {0}
+UI:184275725384990747	Appraisal Items
+UI:184275725384990748	Choose which items appraisal customers may bring.
+UI:184275725384990749	Allowed
+UI:184275725384990750	This item can only be blocked after the next promotion.
+UI:184275725384990751	This item cannot be blocked at your rank.
+UI:184282387198033920	Items added by a mod show the mod's name at the bottom of their tooltip.
+UI:184282387198033921	Customers added by a mod get a line naming the mod in the conversation recorder, before their first line.
+UI:184282387198033922	From {0}:
+UI:185623050438467584	How many of the last days each run keeps on disk, the latest included. The earlier days can be loaded from the Load Game screen; the oldest is deleted when a new day is saved.
+UI:185623050438467585	Scan the save folder for save files added by hand
+UI:185637425564663808	Your parts on the gun
+UI:186842463947505664	Serpico's thank-you gift: pick one.
+UI:187082072463818752	Eleanor's thank-you gift: pick one.
+UI:187385628563652608	Advanced
+UI:187385628601401344	Storage Coordinator
+UI:187385628601401345	Create new preset
+UI:187385628601401346	Adds an empty preset line.
+UI:187385628601401347	Preset {0}
+UI:187385628601401348	No presets yet. Click Create new preset to start.
+UI:187385628601401349	Preset name
+UI:187385628601401350	Add
+UI:187385628601401351	Stop
+UI:187385628601401352	Click a container in the store to add it to this preset. Escape or right-click stops adding.
+UI:187385628601401353	Press a key...
+UI:187385628601401354	Click, then press a key to assign it as this preset's hotkey. Certain keys cannot be used.
+UI:187385628601401355	Deletes this preset.
+UI:187385628601401356	{0}: click to remove it from this preset.
+UI:187385628601401357	(missing)
+UI:187385628601401358	This item is no longer in the store.
+UI:187385628601401359	Adding to {0}: click a container in the store. Escape or right-click to stop.
+UI:187385628601401360	Press the key for {0}. Escape or right-click cancels.
+UI:187385628601401361	{0} is already used by the game. Press another key. Escape or right-click cancels.
+UI:187385628601401362	Adding to {0}: click a container. Escape or right-click to stop.
+UI:187385628601401363	Can't add {0} to {1}.
+UI:187385628601401364	{0} is already in {1}.
+UI:187385628601401365	Click to add {0} to {1}.
+UI:187385628601401366	[active]
+UI:187385628601401367	Remove
+UI:187385628601401368	Add
+UI:187385628601401369	Incompatible with {0}.
+UI:187856895863472128	The morning newspaper is put in the trash can instead of on the counter. You can still take it out to read it.
+UI:187856895897026560	Donate ({0})
+UI:188164055981240320	Limits the game to your monitor's refresh rate (at least 60 frames per second). Uses less power and keeps your graphics card cooler and quieter. When off, the game draws as many frames as it can.
+UI:188509160777498624	Draws one frame per refresh of your monitor, so the picture never stutters or tears. Uses less power and keeps your graphics card cooler and quieter. When off, the game draws as many frames as it can.
+UI:188903740813688832	Open web links in your browser
+UI:188903740813688833	Use Steam features with your account (achievements, friends, overlay)
+UI:188903740813688834	the game's updated mod scanner refuses it
+UI:188903740813688835	the game's updated mod scanner found capabilities it does not declare: {0}
+UI:188903740813688836	the game's updated mod scanner found capabilities you did not approve: {0}
+UI:188903740813688837	it tried to use your Steam account in a way mods are never allowed to ({0})
+UI:188903740813688838	it tried to start another program, which mods are never allowed to do
+UI:188903740813688839	Stopped and deactivated by the game: {0}. Delete or unsubscribe this mod, and change your Steam password if it ran on this computer.
+UI:188903740813688840	{0} was stopped by the game on this computer because {1}. This version cannot be enabled again.
+UI:189286048303202304	Lou's thank-you gift: pick one.
+UI:189289306782482432	Characters inspired by pop culture, such as the Case Enjoyer and the Foodie Tourist, no longer visit the store.
+UI:189289306782482433	Items you buy or get in a barter go straight into your inventory. When off, they stay on the counter. Items that do not fit always stay on the counter.
+UI:189289306782482434	Not installed from the Steam Workshop: its upload date and ratings cannot be verified.
+UI:189289306782482435	Checking the Workshop for the upload date and ratings...
+UI:189289306782482436	The Workshop did not answer: the upload date and ratings are unknown.
+UI:189289306782482437	First uploaded to the Workshop on {0} ({1})
+UI:189289306782482438	less than an hour ago
+UI:189289306782482439	1 hour ago
+UI:189289306782482440	{0} hours ago
+UI:189289306782482441	1 day ago
+UI:189289306782482442	{0} days ago
+UI:189289306782482443	{0} weeks ago
+UI:189289306782482444	{0} months ago
+UI:189289306782482445	1 year ago
+UI:189289306782482446	{0} years ago
+UI:189289306782482447	Number of users who rated it: {0}
+UI:189289306782482448	This mod cannot be activated.
+UI:189289306782482449	Copy the log and send it to the mod's author, or attach it to a bug report.
+UI:189289306782482450	Copy log
+UI:189289306782482451	Copied
+UI:189289306782482452	POTENTIALLY DANGEROUS: {0}
+UI:189289306782482453	Size of the speech bubbles, name tags and reply choices in the store and on the phone. 100% is the normal size.
+UI:189702702328123392	{0} asks for these capabilities:
+UI:189702702328123393	A mod with these capabilities can do anything on this computer that you can. Only activate mods from authors you trust.
+UI:189702702328123394	Only activate mods from authors you trust.
+UI:190128458793009152	When the game comes back from Alt-Tab as a small window instead of fullscreen, it switches back to the fullscreen mode you chose. Turn this off if the screen stays black after Alt-Tab, for example on Linux.

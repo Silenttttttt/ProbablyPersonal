@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.40
+- **Brazilian Portuguese, the whole game.** The game ships an empty Portuguese (Brazil) slot and leaves it out of the language menu. The mod adds "Português (Brasil)" to the menu (top right of the main menu) and fills it: the game's own text (dialogue, items, menus, perks, 7,373 lines) and all of the mod's text. Saves started in another language keep the item names and night-report lines they already stored.
+- **Price changes on every item in the trade list.** With two or more items on the counter, each row now shows what changes its price (events, stolen discount, bargains, perfume...) next to the price: green when it works for you, red when against. Before, you had to open each row.
+- **Compatible with Pen's QoL Tweaks' scrolling morning report:** the mod no longer resizes report lines that are already in a scroll view.
+- Relation words, faction names and a few other words joined into sentences are translatable now (sister, the Lower Levels, gave/sold...).
+
 ## 1.0.39
 - **Spanish translation**, by FastWey (with the newest lines filled in to match). The mod follows the game's language setting.
 - **The whole mod can now be translated from a CSV file:** all of its text is in `Localization/en.csv`; copy it to your language's code and translate. See "Translations" in the README.

@@ -2305,13 +2305,13 @@ public static class People
     {
         switch (faction)
         {
-            case "FACTION_LOWER_LEVEL": return "the Lower Levels";
-            case "FACTION_UPPER_LEVEL": return "the Upper Levels";
-            case "FACTION_MIDDLE": return "the Mid Levels";
-            case "FACTION_SECURITY": return "Security";
-            case "FACTION_BLACK_MARKET": return "the Black Market";
-            case "FACTION_REVOLUTION": return "the Revolution";
-            case "FACTION_TOURIST": return "the tourists";
+            case "FACTION_LOWER_LEVEL": return Tr.T("the Lower Levels");
+            case "FACTION_UPPER_LEVEL": return Tr.T("the Upper Levels");
+            case "FACTION_MIDDLE": return Tr.T("the Mid Levels");
+            case "FACTION_SECURITY": return Tr.T("Security");
+            case "FACTION_BLACK_MARKET": return Tr.T("the Black Market");
+            case "FACTION_REVOLUTION": return Tr.T("the Revolution");
+            case "FACTION_TOURIST": return Tr.T("the tourists");
             default: return Tr.T("their people");
         }
     }

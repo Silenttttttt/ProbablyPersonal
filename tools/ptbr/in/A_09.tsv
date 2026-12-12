@@ -1,0 +1,219 @@
+pp.15b97f10	inspections are coming about 
+pp.18040bb5	no extra pressure on you. Wild would refund you.
+pp.6b8612f4	Wild cleaned your file.
+pp.3282c12b	Security's extra attention on your shop is gone: inspections are back to their normal schedule.
+pp.aac0f1ea	 is in holding for 
+pp.01dcf86d	the official is dead. Nobody can get her out. Wild would refund you.
+pp.029d0d84	the official is not in holding. Wild would refund you.
+pp.07443b9a	Extortion charges against Trade Board official dropped
+pp.b0cc440d	 walked out of holding this week after witnesses withdrew their statements. Security calls it "a procedural matter".
+pp.628d5859	 is out, and knows who to thank.
+pp.e2b5ca8f	 is back on your corridor. She owes you: no bribe debt and the permit stays 25% cheaper. Security noticed the case fell apart: Security reputation -3.
+pp.aafc7f7b	nobody Wild can talk round holds a grudge. Wild would refund you.
+pp.3f0ab3ed	Wild smoothed things over.
+pp.e3be1c5f	 doesn't
+pp.a570809f	 don't
+pp.9244085f	 hold it against you any more. Wild's round cost more than the drinks.
+pp.2a63cda2	Wild calmed the corridor.
+pp.48bb72a5	The story going round now is that whoever got hurt at your counter had it coming. People stop staying away over it.
+pp.9d1dd2df	 more day(s))
+pp.84b3a458	 plans to hit your storefront in about 
+pp.15aab4a5	 day(s)
+pp.a7b58460	Keeping their people away from you: 
+pp.f8882b93	out any day now
+pp.b7f5e92c	 more day(s)
+pp.4d786459	In holding and blaming you: 
+pp.e67e9e7f	Holding a grudge: 
+pp.f44380ee	, and 
+pp.5b22be0a	 more
+pp.6a3acd52	Nobody is angry at you. Enjoy it while it lasts.
+pp.66637dac	Wild sent word on who is angry at you. See the Nightly Report.
+pp.ffc93be7	Wild: 
+pp.89839f25	Wild heard you turned in 
+pp.4be84bb2	 over money owed. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -
+pp.41783493	a Revolution sympathizer
+pp.ce7b3961	one of the Lower Levels
+pp.76df75a2	Wild heard you handed 
+pp.39fecc92	 to Security. He does not like snitches: Favor -
+pp.39ca6a26	Wild's Network has a Favors tab now.
+pp.84da266b	 is over
+pp.0c2f2b31	 (expected to last about 
+pp.6f248868	 day(s).)
+pp.8f0afe88	 (no fixed end in sight.)
+pp.badc86e6	 is over. Things on the station return to normal.
+NetworkUpgrade:70813270016	Red Imp Brewery
+NetworkUpgrade:1077454618624	Wild will introduce you to the sales representative of the Red Imp Brewery, allowing you immediate and consistent access to their beer supply. A business card will be given to you to contact this supplier.
+NetworkUpgrade:5617922916352	Introduction
+NetworkUpgrade:5617922916353	Favor
+NetworkUpgrade:5617922916354	Informant
+NetworkUpgrade:5617922916355	Referral
+NetworkUpgrade:5617922916356	Service
+NetworkUpgrade:5617922916357	Permit
+NetworkUpgrade:5617922916358	Supplier
+NetworkUpgrade:5617922916359	Lower Levels Chemist
+NetworkUpgrade:5617922916360	Wild will introduce you to a Lower Levels Chemist who produces cheap but illegal drugs for both recreational and medical uses. A business card will be given to you to contact this supplier.
+NetworkUpgrade:5617922916361	Upper Level Pharmacist
+NetworkUpgrade:5617922916362	Wild will introduce you to the Inventory Manager for an unnamed Upper Levels Pharmacist, allowing you immediate and consistent access to legal, but hard to source, medications. A business card will be given to you to contact this supplier.
+NetworkUpgrade:5617922916363	GP Mining Coop
+NetworkUpgrade:5617922916364	Wild will introduce you to the leader of GP Mining Coop, who will allow you to order large amounts of mineral ores. A business card will be given to you to contact this supplier.
+NetworkUpgrade:5617922916365	Rent Grace
+NetworkUpgrade:5617922916366	Wild will convince the Landlord that if you missed a rent payment, it's acceptable to pay the missing rent together with the next week's rent. This is a one time favor.
+NetworkUpgrade:5617922916367	You are already in the Landlord's good graces.
+NetworkUpgrade:5617922916368	Clemency
+NetworkUpgrade:5617922916369	Wild will use his political influence to ensure that if a Security Inspector finds contraband that would normally result in imprisonment, you will instead be let off with a warning. This is a one time favor.
+NetworkUpgrade:5617922916370	Wild has already performed this favor for you.
+NetworkUpgrade:5617922916371	Inspection Early Warning Service
+NetworkUpgrade:5617922916372	Wild will introduce you to his informant within the Security Department. As long as you pay a nightly fee, the informant will notify you of any regular Security inspection. The informant won't be able to help with any surprise inspections.
+NetworkUpgrade:5617922916373	Wild's Fixers
+NetworkUpgrade:5617922916374	Wild will allow you to hire his fixers. As long as you pay a nightly fee, the fixers will silence witnesses and clean up evidence not yet collected by Security, lowering your suspected crime level at an increased rate.
+NetworkUpgrade:5617922916375	Evidence Removal
+NetworkUpgrade:5617922916376	Wild will order his security contacts to destroy all collected evidence and tamper with any ongoing investigation against you. This favor has a cooldown of {0} days.
+NetworkUpgrade:5617922916377	Buyer Referral Service
+NetworkUpgrade:5617922916378	Wild will agree to refer buyers from his network to your Store, if a nightly fee is paid. Additionally, more customers will be attracted to items in the display case.
+NetworkUpgrade:5617922916379	Seller Referral Service
+NetworkUpgrade:5617922916380	Wild will agree to refer sellers from his network to your Store, if a nightly fee is paid.
+NetworkUpgrade:5617922916381	Criminal Networking
+NetworkUpgrade:5617922916382	Wild will agree to refer high-budget contraband buyers from his network to your Store, if a nightly fee is paid. Using this service also grants you a small amount of Black Market reputation ({0} days cooldown)
+NetworkUpgrade:5617922916383	Power Line Hijack
+NetworkUpgrade:5617922916384	Your power will be supplied by an external solar panel owned by someone who (probably) doesn't need it. The nightly Power Service is now free. Current Converters are still billed, since the solar panel's output is not enough to run them, but they cost 15% less. Blackouts no longer affect your store or your Current Converters.
+NetworkUpgrade:5617922916385	Commercial Grade Power Supply Unit
+NetworkUpgrade:5617922916386	Your power supply unit will be upgraded to accommodate more power. The Recharger and PowerBloc will charge {0}% quicker.
+NetworkUpgrade:5617927110656	Display Case Expansion I
+NetworkUpgrade:5617927110657	Your Display Case will be expanded to allow more items to be displayed. {0} more customers will be visiting to buy items from the Display Case per day.
+NetworkUpgrade:5617927110658	Display Case Expansion II
+NetworkUpgrade:5617927110659	Your Display Case will be expanded even more. {0} additional customers will be visiting to buy items from the Display Case per day.
+NetworkUpgrade:5617927110660	Gutterflow On Tap
+NetworkUpgrade:5617927110661	Wild will connect your water line to a sewer, allowing you access to unlimited Gutterflow. The purity of the water changes every day.
+NetworkUpgrade:5617927110662	Rustwater On Tap
+NetworkUpgrade:5617927110663	Wild will connect your water line to an industrial discharge pipe, allowing you access to unlimited Rustwater. The purity of the water changes every day.
+NetworkUpgrade:5617927110664	Ruined Machine Scrapping
+NetworkUpgrade:5617927110665	A Junker who will introduce you to scrapping ruined machines for parts will visit you the next day. (Unlocks Ruined Machine Content)
+NetworkUpgrade:5617927110666	Retired Farmer
+NetworkUpgrade:5617927110667	Immediately receive a Hydroponic Starter Kit. A retired farmer will visit you the next day and, subsequently, once a week, selling seeds and hydroponic equipment. (Unlocks Advanced Farming Content.)
+NetworkUpgrade:5617927110668	Retired Gunsmith
+NetworkUpgrade:5617927110669	Immediately receive a Gunsmith Starter Kit. A retired gunsmith will visit you the next day and, subsequently, once a week, selling gun mods and ammo. (Unlocks Advanced Gunsmith Content.)
+NetworkUpgrade:5617927110670	Weapon Permit I
+NetworkUpgrade:5617927110671	Wild will negotiate on your behalf to secure you a firearms permit usually reserved for Lower Level Merchants, allowing you to legally trade low level contraband firearms and ammunition. The permit is delivered once you reach {0} Security Reputation and revoked if it drops below 0. Security lets you keep a shotgun for self defence, once you acquired it.
+NetworkUpgrade:5617927110672	Weapon Permit II
+NetworkUpgrade:5617927110673	Wild will negotiate on your behalf to secure you a firearms permit usually reserved for Upper Level Merchants, allowing you to legally trade mid level contraband firearms and ammunition. The permit will only be delivered after reaching at least {0} Security Reputation.
+NetworkUpgrade:5617927110674	Weapon Permit III
+NetworkUpgrade:5617927110675	Wild will negotiate on your behalf to secure you a weapon permit usually reserved for Station Security Quartermasters, allowing you to legally trade high level contraband firearms and ammunition. The permit will only be delivered after reaching at least {0} Security Reputation.
+NetworkUpgrade:5617927110676	Retired Chemist
+NetworkUpgrade:5617927110677	Immediately receive a Chemist Starter Kit. A retired chemist will visit you the next day and, subsequently, once a week, selling chemical supplies and equipment. (Unlocks Advanced Chemistry Content.)
+NetworkUpgrade:5617927110678	Water Trading
+NetworkUpgrade:5617927110679	Immediately receive a Water Trading Starter Kit. A Water Trader will start visiting the Store. (Unlocks Water Trading Content.)
+NetworkUpgrade:5617927110680	Marketplace Requests
+NetworkUpgrade:5617927110681	Wild will connect you with the Marketplace Request network, allowing you to browse and fulfill various requests from buyers. Rewards for requested items are usually higher than regular market value.
+NetworkUpgrade:5617927110682	Jackson Investment I
+NetworkUpgrade:5617927110683	Wild will convince Dr. Jackson to accept a small investment from you, permanently increasing his budget, and the available stock when visiting him. Dr. Jackson will always have Modules in stock.
+NetworkUpgrade:5617927110684	Jackson Investment II
+NetworkUpgrade:5617927110685	Wild will convince Dr. Jackson to accept another investment from you, permanently increasing his budget, and the available stock when visiting him. Dr. Jackson will always have additional Modules in stock.
+NetworkUpgrade:5617927110686	Store Renovation I
+NetworkUpgrade:5617927110687	Wild will hire contractors to make modest renovations to the Store, improving its base attractiveness by {0} points.
+NetworkUpgrade:5617927110688	Store Renovation II
+NetworkUpgrade:5617927110689	Wild will hire contractors to make substantial renovations to the Store, improving its base attractiveness by another {0} points.
+NetworkUpgrade:5617927110690	Store Renovation III
+NetworkUpgrade:5617927110691	Wild will hire contractors to make transformative renovations to the Store, improving its base attractiveness by another {0} points.
+NetworkUpgrade:14152759671308288	Ranching
+NetworkUpgrade:14152759692279808	Wild will refer you to a Rat Rancher who will visit you once a week. Immediately receive a Rat Ranching Starter Kit. (Unlock Rancher Content)
+NetworkUpgrade:38007088798810112	Retired Winemaker
+NetworkUpgrade:38007088832364544	Immediately receive a Winemaking Starter Kit. A retired winemaker will visit you the next day and, subsequently, once a week, selling winemaking supplies and equipment. (Unlocks Winemaking Content.)
+NetworkUpgrade:84458081375535104	Aquaculture
+NetworkUpgrade:84458081438449664	Wild will refer you to a retired aquafarmer who will visit you once a week, selling fish farming equipment and fertilized roe. Immediately receive an Aquaculture Starter Kit. (Unlocks Aquaculture Content.)
+NetworkUpgrade:84884217368723456	Aquaculture II
+NetworkUpgrade:84884217402277888	The retired aquafarmer will also bring bigger, more profitable fish to raise on each visit. Immediately receive two young eels.
+NetworkUpgrade:86607919055683584	Plant Genetics
+NetworkUpgrade:86607919089238016	Immediately receive a DNA manipulator, a gene scanner and blank DNA data disks. Dr. Jackson will now keep DNA manipulation equipment in stock.
+NetworkUpgrade:86607919089238017	Upgraded Dossier
+NetworkUpgrade:86607919089238018	Expand the size of the dossier.
+NetworkUpgrade:86607919089238019	Upgraded Trash Can
+NetworkUpgrade:86607919089238020	Expand the size of the trash can.
+NetworkUpgrade:86607919089238021	Vending Machine
+NetworkUpgrade:86607919089238022	A vending machine will be immediately installed outside the store. Allowing goods to be sold during the night.
+NetworkUpgrade:86607919089238023	Vending Fountain
+NetworkUpgrade:86607919089238024	A vending fountain will be immediately installed outside the store. Allowing water to be sold during the night.
+NetworkUpgrade:86607919089238025	Store
+NetworkUpgrade:88049254073679872	Minor Shareholder: Red Imp Brewery
+NetworkUpgrade:88049254111428608	Buy a minor share of the Red Imp Brewery. Their courier's wholesale discount grows by {0}%, and every Thursday morning a dividend of {1} case of beer is waiting on the counter.
+NetworkUpgrade:88049254111428609	Minor Shareholder: GP Mining Coop
+NetworkUpgrade:88049254111428610	Buy a minor share of the GP Mining Coop. Their courier's wholesale discount grows by {0}%, and every Friday morning a dividend of {1} ore is waiting on the counter.
+NetworkUpgrade:88049254111428611	Minor Shareholder: Lower Levels Chemist
+NetworkUpgrade:88049254111428612	Buy a minor share of the Lower Levels Chemist's operation. Their courier's wholesale discount grows by {0}%, and every Saturday morning a dividend of {1} street grade Dream Dust is waiting on the counter.
+NetworkUpgrade:88049254111428613	Minor Shareholder: Upper Level Pharmacist
+NetworkUpgrade:88049254111428614	Buy a minor share of the Upper Level Pharmacist's practice. Their courier's wholesale discount grows by {0}%, and every Sunday morning a dividend of {1} Oxymore injectors is waiting on the counter.
+NetworkUpgrade:88049254111428615	Monday's Special Stock
+NetworkUpgrade:88049254111428616	Dr. Jackson opens on Mondays for you alone, offering a special stock of rarer items at a premium.
+NetworkUpgrade:93775592013217792	Hypertech Smuggler
+NetworkUpgrade:93775592042577920	Joe Wild refers you to a smuggler who deals in Hypertech items, technology far beyond what the station's industry can produce. Unlocks the Hypertech Smuggler nightly service.
+NetworkUpgrade:93775592042577921	Endorsement
+NetworkUpgrade:93775592042577922	Wild's Endorsement I
+NetworkUpgrade:93775592042577923	Joe Wild personally endorses your store. Visiting customers have {0}% more budget to spend.
+NetworkUpgrade:93775592042577924	Wild's Endorsement II
+NetworkUpgrade:93775592042577925	Joe Wild talks up your store to his best contacts. Visiting customers have another {0}% more budget to spend.
+NetworkUpgrade:93775592042577926	Wild's Endorsement III
+NetworkUpgrade:93775592042577927	Joe Wild puts his own name behind your store. Visiting customers have another {0}% more budget to spend.
+NetworkUpgrade:93775592042577928	Wild's Fixers II
+NetworkUpgrade:93775592042577929	Wild assigns you his more experienced fixers. They clear evidence faster, so your suspected crime level drops more each night. The nightly fee increases.
+NetworkUpgrade:93775592042577930	Wild's Fixers III
+NetworkUpgrade:93775592042577931	Wild puts his best crew on your store. Witnesses forget, evidence disappears, and your suspected crime level drops even faster each night. The nightly fee increases.
+NetworkUpgrade:95679291312619520	Power Line Hijack II
+NetworkUpgrade:95679291337785344	Wild's crew splices a bigger solar array into your line. It now carries part of your Current Converters' load: they cost {0}% less to run.
+NetworkUpgrade:95679291337785345	Power Line Hijack III
+NetworkUpgrade:95679291337785346	Wild's crew taps a whole rooftop of panels for you. Your Current Converters now cost {0}% less to run in total.
+NetworkUpgrade:108095057609670656	Ammo Reloading
+NetworkUpgrade:108095057634836480	Immediately receive an Ammo Reloading Starter Kit. The retired gunsmith now stocks ammo reloading supplies. (Unlocks Ammo Reloading Content.)
+NetworkUpgrade:108095057634836481	Ruined Machine Scrapping I
+NetworkUpgrade:108095057634836482	Immediately receive a Junker Neon Sign and a Junker Starter Kit. A retired junker will visit you the next day and, subsequently, once a week, selling salvage tools. When placed in the Display Case, the Junker Neon Sign can attract Scavengers who sell small Ruined Machines. (Unlocks Ruined Machine Content.)
+NetworkUpgrade:108095057634836483	Ruined Machine Scrapping II
+NetworkUpgrade:108095057634836484	The Scavengers your Junker Neon Sign attracts now also sell medium Ruined Machines.
+NetworkUpgrade:108095057634836485	Ruined Machine Scrapping III
+NetworkUpgrade:108095057634836486	The Scavengers your Junker Neon Sign attracts now also sell large Ruined Machines.
+NetworkUpgrade:108824302296285184	Counterfeit Spotting
+NetworkUpgrade:108824302296285185	Immediately receive the tools and guides you need to tell genuine goods from counterfeits. Sellers will start bringing inspectable items to the Store. (Unlocks Visual Inspection Content.)
+NetworkUpgrade:108824302296285186	Underground Exchange Access
+NetworkUpgrade:108824302296285187	Wild will vouch for you with the Black Market. Immediately gain access to the Underground Exchange and receive an Underground Exchange Directive. Dr. Jackson will start stocking the Black Lamp.
+PerkTable:1443059515392	Savings
+PerkTable:9267617513472	Start with an additional {0} Credits.
+PerkTable:9267625902080	Bad Lease
+PerkTable:9267625902081	Your starting rent is increased by {0} Credits.
+PerkTable:9267625902086	Convict
+PerkTable:9267625902087	Start with an additional {0} Security Reputation and will receive {1}% less reward for reporting customers on the Wanted List.
+PerkTable:9267625902088	Model Citizen
+PerkTable:9267625902089	Start with an additional +{0} Security Reputation and will receive {1}% more reward for reporting customers on the Wanted List.
+PerkTable:9267625902090	Well Connected
+PerkTable:9267625902091	Start with an additional {0} Reputation with all factions.
+PerkTable:9267625902092	Vigilant
+PerkTable:9267625902093	You will never get robbed during the night.
+PerkTable:9267625902094	Sawyer's Crew
+PerkTable:9267625902095	The Underground Exchange is available from the start. Janitorial Service is always free,  unless the Store is vandalized. Vandalism clean up cost is significantly reduced.
+PerkTable:9267625902096	Diplomatic
+PerkTable:9267625902097	Reputation generated from trade is increased by {0}%.
+PerkTable:9267625902098	Intimidating
+PerkTable:9267625902099	All committed crimes generate {0}% less available evidence.
+PerkTable:9267625902100	Side Street
+PerkTable:9267625902101	You get one less random customer per day.
+PerkTable:9267625902102	Nicotine Addiction
+PerkTable:9267625902103	You will suffer a trade penalty of {0}% if you don't consume nicotine regularly. The addiction can be cured.
+PerkTable:9267625902104	Narcotic Addiction
+PerkTable:9267625902105	You will suffer a trade penalty of {0}% if you don't consume narcotics regularly. The addiction can be cured.
+PerkTable:9267625902106	Alcohol Addiction
+PerkTable:9267625902107	You will suffer a trade penalty of {0}% if you don't consume alcohol regularly. The addiction can be cured.
+PerkTable:9267625902108	Secret Admirer
+PerkTable:9267625902109	You will occasionally receive random items from a secret admirer when opening the Store.
+PerkTable:9267625902110	Colorful Character
+PerkTable:9267625902111	Allows you to have {0} additional starting perk slots.
+PerkTable:9267625902112	Blackmail
+PerkTable:9267625902113	You have a questionable past and a blackmailer is threatening to expose your secret. You will have to pay them a small weekly fee or they will expose you,  leading to a major one-time loss to your reputation across most factions.
+PerkTable:9267625902114	Blabbermouth
+PerkTable:9267625902115	All committed crimes generate {0}% more available evidence. You will gain 50% less reputation with the Black Market and the Revolution.
+PerkTable:9267625902116	Unsubscribed
+PerkTable:9267625902117	You will not receive the daily newspaper that informs you about ongoing events.
+PerkTable:9267625902118	Minimalist
+PerkTable:9267625902119	Your main inventory is reduced 20x10 instead of 24x10.
+PerkTable:9267625902120	Sentinel Collapse Disorder
+PerkTable:9267625902121	You suffer from a deadly, incurable auto-immune condition and must take a weekly Immunivax injection to stay alive. Start the game with 1 Immunivax Injector.
+PerkTable:9267625902124	Speedy
+PerkTable:9267625902125	You can visit up to 2 after-hours locations every night.
+PerkTable:9267625902126	Agoraphobia
+PerkTable:9267625902128	Welfare Program
+PerkTable:9267625902129	The Commissary is available from the start.  On Mondays, you may receive Food Stamps depending on your total wealth.

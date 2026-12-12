@@ -1,0 +1,348 @@
+Mechanic:84419578428178438	The debris removal crew hauled away part of the pile of debris ({0}/{1}).
+Mechanic:84419578428178439	The pile of debris is gone for good.
+Mechanic:84419578428178440	Integrity: {0}/{1}
+Mechanic:84419578428178441	Integrity loss per night: {0}
+Mechanic:84419578428178442	Upgrades: {0}/{1}
+Mechanic:84419578428178443	Charges adjacent batteries and machines by {0} each night.
+Mechanic:84419578428178444	Your reactor is too damaged to power the Store.
+Mechanic:84419578428178445	Your reactor will explode during the next night unless you repair it!
+Mechanic:84419578428178446	Meltdown
+Mechanic:84419578428178447	The makeshift reactor finally gave out due to a criminal level of neglect. The blast took the Store and the block around it. Security is opening an investigation into Dr. Jackson's involvement.
+Mechanic:85507791880241152	Junior Appraiser
+Mechanic:85507791909601280	Appraiser
+Mechanic:85507791909601281	Senior Appraiser
+Mechanic:85507791909601282	Master Appraiser
+Mechanic:85507791909601283	Base Fee: {0} Credits
+Mechanic:85507791909601284	{0}: +{1}% of the estimate
+Mechanic:85507791909601285	{0}: Refused
+Mechanic:85507791909601286	Appraisal customer chance: {0}% per day
+Mechanic:85507791909601287	Qualified items:
+Mechanic:85507791909601288	Promotion progress: {0}%
+Mechanic:85507791909601289	Promotion ready: the Board will visit you.
+Mechanic:85507791909601290	Activate to choose which items customers bring.
+Mechanic:85514338266038272	That was mostly filler. Your withdrawal hasn't eased at all.
+Mechanic:85514338266038273	The withdrawal eased, but that dose was weak. It won't hold for long.
+Mechanic:85514338266038274	That was strong stuff. The withdrawal won't be back for a while.
+Mechanic:86858013764009984	Print Small Bottle
+Mechanic:86869480580104192	Customers found {0} mislabelled item(s) in what you delivered for their marketplace requests.
+Mechanic:86973051770290176	Current Converter
+Mechanic:86973051799650304	Status: On
+Mechanic:86973051799650305	Status: Off
+Mechanic:86973051799650306	Efficiency: 1 kJ costs {0} credits
+Mechanic:86973051799650307	Connected to: {0} ({1} kJ)
+Mechanic:86973051799650308	Nightly cost: {0} credits
+Mechanic:87694833481465856	Nomore
+Mechanic:87694833510825984	- Blend a few Dream Caps to get Dream Cap Mush
+Mechanic:87694833510825985	- Add Alcohol equal to 5 times the volume of Dream Cap Mush\n- Heat the mixture to 40-50C to get Dream Cap Extract
+Mechanic:87694833510825986	- Filter with a Kotton Fabric, then use the Evaporator\n- (REQUIRED) All water and alcohol are evaporated
+Mechanic:87694833510825987	Step 4: Reaction
+Mechanic:87694833510825988	- Add Reducing Agent equal to the Dream Cap Extract\n- Add Lipobond Agent equal to a quarter of it\n- Heat the mixture to 45-55C to get Nomore
+Mechanic:87694833510825989	WARNING: DREAM CAP EXTRACT WILL DEGRADE ABOVE 60C
+Mechanic:87694833510825990	Step 5: Packaging
+Mechanic:87694833510825991	- Filter again and evaporate the Lipobond Agent\n- Select Nomore Injector in the Chem Finisher
+Mechanic:87694833510825992	Your store has been vandalized. Someone wrote "MEAT" across the front... in blood!?
+Mechanic:87694833510825993	You'd better get yourself a gun.
+Mechanic:87694833510825994	I'm patient. I'll be waiting the moment you step outside your store.
+Mechanic:87694833510825995	Sooner or later, you'll have to come out.
+Mechanic:87694833510825996	You need to bring a gun with you, otherwise {0} will kill you.
+Mechanic:87694833510825997	You feel an uneasy presence watching you. Good thing you brought a gun.
+Mechanic:87694833510825998	Butcher Hunting Service
+Mechanic:87694833510825999	Sawyer's crew paid {0} a visit last night. He will not be selling anyone's fresh meat again.
+Mechanic:87694833510826000	Lou told you not to touch her toys. She left another little present on your counter, and this one was real. The explosion destroyed the store and killed you.
+Mechanic:87729210584252416	The Liquid Luck wears off.
+Mechanic:88074413656555520	That should be enough food for Serpico.
+Mechanic:88074413698498560	You left {0} kcal of food for Serpico at the Dumping Ground ({1} / {2} kcal).
+Mechanic:88074413698498561	This is Serpico. I got shot while trying to escape. I'm at the Dumping Ground now. A kind scavenger patched me up and agreed to drop this letter off to you.
+Mechanic:88074413698498562	I grabbed some incriminating evidence before I left. I need some time to organize everything, but I'm not gonna make it without food.
+Mechanic:88074413698498563	I have a big favor to ask you. Can you drop off {0} kcal worth of food at the Dumping Ground? Just leave it on the ground. I'll pick it up when no one's around.
+Mechanic:88074413698498564	I don't think I'll last more than {0} days.
+Mechanic:88074413698498565	Security Officer Found Dead in the Dumping Ground
+Mechanic:88074413698498566	Cadet Serpico, who was under investigation on corruption charges, was found dead in the Dumping Ground. The Security Department has given no further details at this time.
+Mechanic:88074413698498567	Security Corruption Exposed
+Mechanic:88074413698498568	Documents exposing corruption inside Station Security have been published across the station. Several low-ranking officers now face criminal charges. No high-ranking officer has faced any consequence.
+Mechanic:88074413698498569	Corruption Charges Reach Security Leadership
+Mechanic:88074413698498570	Evidence handed to a senior officer has led to criminal charges against Security officers of every rank. A new anti-corruption task force has been formed.
+Mechanic:88074413698498571	You couldn't pay what you owed Lou, so she settled the score her own way: a little present on your counter, and this one was real. The explosion destroyed the store and killed you.
+Mechanic:88074413698498572	High-Ranking Visiting Admiral Assassinated!
+Mechanic:88074413698498573	A visiting Republic admiral and his escort were gunned down near the docking bays last night. Witnesses say the shooter, a blonde woman in a stolen Security uniform, walked right up to the admiral's party before opening fire. Officers on the scene hit her several times, but she escaped, and no trace of her has been found.
+Mechanic:88101797344624640	Tickets scratched: {0}
+Mechanic:88101797344624641	Average winnings: {0} credits
+Mechanic:88101797344624642	Your store was vandalized overnight. "JOHN SMITH" is spray-painted across the front in huge letters.
+Mechanic:88101797344624643	Pin mode: click an item to pin or unpin it.
+Mechanic:88101797344624644	Can't pin {0}: only your own items in an inventory can be pinned.
+Mechanic:88101797344624645	Click to pin {0}.
+Mechanic:88101797344624646	Click to unpin {0}.
+Mechanic:88314022676185088	Refills 1 use every {0} days
+Mechanic:88314022701350912	Next use in {0} days
+Mechanic:88314022701350913	Next use tomorrow
+Mechanic:88314022701350914	Second Hand
+Mechanic:88314022701350915	The Black Market paid you {0} Credits for Eleanor's drive.
+Mechanic:88314022701350916	pastel's Nutrifruit Secret Leaked!
+Mechanic:88314022701350917	A research paper has been published showing how to make standard Nutrifruit grow seeds again. Biohackers across the station are already growing the new strain, and seed prices have collapsed. The same morning, the former director of the station's largest hydroponics farm, jailed for embezzlement, was found dead in her cell. pastel has declined to comment.
+Mechanic:88314022701350918	Tab {0}
+Mechanic:88314022705545216	Storage tabs: {0}/{1}
+Mechanic:88617575454130176	Hypertech Smuggler
+Mechanic:88617575483490304	No presets yet. Activate it to set some up.
+Mechanic:88617575483490305	{0}: {1} ({2} items)
+Mechanic:88617575483490306	{0}: {1} (1 item)
+Mechanic:88617575483490307	no key
+Mechanic:88617575483490308	Output: {0} kJ per cycle, unlimited
+Mechanic:88617575483490309	Upgrade: Electronic Parts (Hypertech), +{0} kJ output each ({1} applied)
+Mechanic:88617575483490310	Connected to: {0} ({1} kJ)
+Mechanic:88617575483490311	Machine draw within output
+Mechanic:88617575483490312	Machine draw exceeds output: no power
+Mechanic:88617575483490313	Charge: {0} / {1}
+Mechanic:88617575483490314	Stored boosts: {0}
+Mechanic:88617575483490315	Charge speed: {0} per cycle (level {1}), drawing {0} kJ from its Energy Cell
+Mechanic:88617575483490316	Use an Advanced Turbo Booster on it to permanently increase its charge speed and power draw.
+Mechanic:88617575487684608	Charge: {0}
+Mechanic:88617575487684609	Cooldown: {0} days left
+Mechanic:88617575487684610	Cooldown: 1 day left
+Mechanic:88617575487684611	Ready
+Mechanic:88617575487684612	Use Electronic Parts (Hypertech) on it to add 1 charge.
+Mechanic:88695150750777344	Settings
+Mechanic:88695150750777345	Output
+Mechanic:88695150750777346	Cage
+Mechanic:88695150750777347	Tank
+Mechanic:88695150750777348	Butcher now
+Mechanic:88695150750777349	Butcher content
+Mechanic:88695150750777350	Copy settings
+Mechanic:88695150750777351	Paste settings
+Mechanic:88695150750777352	Drop to butcher
+Mechanic:88695150750777353	Kill and store only
+Mechanic:88695150750777354	Harvest
+Mechanic:88695150750777355	Keep breeders
+Mechanic:88695150750777356	Off
+Mechanic:88695150750777357	Carcasses only
+Mechanic:88695150750777358	Weight
+Mechanic:88695150763360256	Age
+Mechanic:88695150763360257	Weight: {0} to {1} g
+Mechanic:88695150763360258	Weight: {0} g and up
+Mechanic:88695150763360259	Age: {0} to {1} days
+Mechanic:88695150763360260	Age: {0} days and up
+Mechanic:88695150763360261	Females
+Mechanic:88695150763360262	Males
+Mechanic:88695150763360263	Count named and marked
+Mechanic:88695150763360264	Count every marked or named animal toward the females and males kept.
+Mechanic:88695150763360265	Spare pregnant
+Mechanic:88695150763360266	Cull sick
+Mechanic:88695150763360267	Cull prion carriers
+Mechanic:88695150763360268	Spare egg layers
+Mechanic:88695150763360269	Fillet carcasses
+Mechanic:88695150763360270	Cuts to feed dispenser
+Mechanic:88695150763360271	Collect unfertilized roe
+Mechanic:88695150763360272	Last run: {0} butchered
+Mechanic:88695150763360273	Last run: {0} butchered, {1} roe collected
+Mechanic:88695150763360274	The Auto Butcher's tray is full.
+Mechanic:88695150763360275	Butcher
+Mechanic:88695150763360276	Ink
+Mechanic:88695150763360277	Red
+Mechanic:88695150763360278	Purple
+Mechanic:88695150763360279	Green
+Mechanic:88695150763360280	Blue
+Mechanic:88695150763360281	Orange
+Mechanic:88695150763360282	Eraser
+Mechanic:88695150763360283	Ink: {0}
+Mechanic:88777052836904960	Unlinked
+Mechanic:88777052862070784	Linked to {0}
+Mechanic:88777052862070785	Connected to {0} in {1}
+Mechanic:88777052862070786	the store
+Mechanic:88777052862070787	Run Order: {0} ({1})
+Mechanic:88777052862070788	Before Machines
+Mechanic:88777052862070789	After Machines
+Mechanic:88777052862070790	After Everything
+Mechanic:88777052862070791	Moves everything
+Mechanic:88777052862070792	Moves only the listed item kinds ({0})
+Mechanic:88777052862070793	Moves everything except the listed item kinds ({0})
+Mechanic:88777052862070794	Keep {0} of each item kind
+Mechanic:88777052862070795	Keep: nothing, move all
+Mechanic:88777052862070796	Also run whenever an item is added
+Mechanic:88777052862070797	Also run when this hopper is moved
+Mechanic:88777052862070798	Transfer now
+Mechanic:88777052862070799	Unlink
+Mechanic:88777052862070800	Add items
+Mechanic:88777052862070801	Filter
+Mechanic:88777052862070802	Move everything
+Mechanic:88777052862070803	Only the allow list
+Mechanic:88777052862070804	Everything except the blacklist
+Mechanic:88777052862070805	Click an item to add it to the list.
+Mechanic:88777052862070806	The allow list is empty: nothing moves until you add items.
+Mechanic:88777052862070807	The blacklist is empty: everything moves.
+Mechanic:88777052862070808	Click to remove {0} from the list
+Mechanic:88777052862070809	{0} cannot be added to the list.
+Mechanic:88777052862070810	{0} is already on the list.
+Mechanic:88777052862070811	Click to add {0} to the list.
+Mechanic:89088954657980416	Feed up to: {0}% hunger
+Mechanic:89091263672664064	{0}: {1} ul (-{2} ul/day)
+Mechanic:89091263672664065	Inspection Report
+Mechanic:89091263672664066	1 item confiscated: {0}.
+Mechanic:89091263672664067	{0} items confiscated: {1}.
+Mechanic:89091263672664068	{0} and {1} more
+Mechanic:89091263672664069	{0} ({1} Credits)
+Mechanic:89091263672664070	, 
+Mechanic:89091263672664071	Rises every day without one, from {0}%
+Mechanic:89359339031252992	Max Purity: {0}%
+Mechanic:90521366424240128	The food buys Serpico one more day. Nights left to bring the rest: {0}
+Mechanic:90521366449405952	Georgio left a crate of Nutrifruits for Serpico at the Dumping Ground.
+Mechanic:90934939390533632	The security alarm did not arm: its cell cannot supply the {0} kJ it draws per night.
+Mechanic:91360522599710720	Your body carries some lasting damage from the disorder. It is not dangerous yet, but it will not go away.
+Mechanic:91360522629070848	Your body cannot take another missed injection. One more late injection will kill you.
+Mechanic:91360522629070849	INSUFFICIENT ENERGY
+Mechanic:91360522629070850	Color
+Mechanic:91360522629070851	Configure
+Mechanic:91360522629070852	{0} Credits has been added to your account. {1} was neutralized at your counter and logged as a capture.
+Mechanic:91360522629070853	Nutrifruit. That stung. I'm not mad, I'm IMPRESSED. But a girl has expenses. Fill this locker with {0} Credits' worth of goods and leave it on your front counter when you close. You have {1} nights. The night after that, the whole store goes boom. Kisses.
+Mechanic:91360522629070854	Nutrifruit! You came through. I knew you had it in you. A little something for the shop. Kisses.
+Mechanic:91360522629070855	Shootout in the Lower Levels
+Mechanic:91360522629070856	Residents of the Lower Levels reported sustained gunfire from an abandoned warehouse in the old freight district last night. Security found the building rigged with tripwires and, inside, the bodies of several heavily armed individuals in plain clothes, none carrying station identification. Nobody has come forward to claim them.
+Mechanic:92020230687866880	{0} / {1} Credits' worth Lou asked for.
+Mechanic:92020230721421312	Nights left: {0}.
+Mechanic:93331566923399168	Nutrifruit. Lost my locker already? Sloppy. Here's another one, same deal: {0} Credits' worth of goods, on your front counter when you close, {1} nights. There won't be a third. Kisses.
+Mechanic:96623541547274240	Decrepit Hydroponic System
+Mechanic:96658800383934464	Cancel
+Mechanic:96658800446849024	Are you sure you want to cancel?
+Mechanic:96658800446849025	Are you sure you want to cancel? The materials used for this print are lost.
+Mechanic:96658800446849026	Upgrade points: {0}
+Mechanic:96658800446849027	A node unlocks once a connected node is fully upgraded.
+Mechanic:96658800446849028	Integrity {0}
+Mechanic:96658800446849029	Each level lowers the integrity loss per night by {0}.
+Mechanic:96658800446849030	Charge {0}
+Mechanic:96658800446849031	Charges adjacent batteries and machines by {0} more each night.
+Mechanic:96658800446849032	Junk Repair
+Mechanic:96658800446849033	Each level lowers the maximum integrity lost per junk repair by {0}.
+Mechanic:96658800446849034	Maximum integrity lost per junk repair: {0}
+Mechanic:96658800446849035	Industrial Power
+Mechanic:96658800446849036	The Recharger and PowerBloc charge {0}% quicker.
+Mechanic:96658800446849037	Generation {0}
+Mechanic:96658800446849038	Each level raises the stored charge gain per night by {0} kJ.
+Mechanic:96658800446849039	Stored charge: {0}/{1} kJ
+Mechanic:96658800446849040	Stored charge gain per night: {0} kJ
+Mechanic:96658800446849041	Your reactor supplied {0} kJ of stored charge to your Current Converters.
+Mechanic:96658800451043328	Burglars left your new shop alone one last time: the grace period is over.
+Mechanic:102937043189678080	Disposable: cannot be recharged
+Mechanic:102937043219038208	Recycling Capacity: {0} Items per night
+Mechanic:102937043219038209	Yield Bonus: {0}%
+Mechanic:102937043219038210	Items Recycled (Last Night): {0}
+Mechanic:102937043219038211	Module
+Mechanic:102937043219038212	Rewrite Module Trait 1
+Mechanic:102937043219038213	Rewrite Module Trait 2
+Mechanic:102937043219038214	Trait 1
+Mechanic:102937043219038215	Trait 2
+Mechanic:102937043219038216	None
+Mechanic:102937043219038217	Charges: {0}/{1}
+Mechanic:102937043219038218	Charges: {0}
+Mechanic:102937043219038219	Charges per Night: {0}
+Mechanic:102937043219038220	Use a Module Programmer on it to permanently gain one more charge per night, at a higher power draw.
+Mechanic:102937043219038221	Heat Reduction: {0}% per side in contact, up to {1}% per item each night
+Mechanic:102937043219038222	Heat Reduction ({0}): {1}/{2}
+Mechanic:102937043219038223	Gutterflow Press: {0} kcal of pellets per mL of Organic Waste removed
+Mechanic:102937043219038224	Pellets Pressed (Last Night): {0} kcal
+Mechanic:102937043219038225	{0}: {1}/{2}
+Mechanic:102937043219038226	Activate to take one out.
+Mechanic:102937043219038227	While carrying this, scavenging in the Dumping Grounds yields {0}% more {1}.
+Mechanic:102937043219038228	Projectile
+Mechanic:102937043219038229	Powder
+Mechanic:102937043219038230	Casing
+Mechanic:102937043219038231	Primer
+Mechanic:102937043219038232	Pressing: {0}
+Mechanic:102937043219038233	Progress Speed ({0}): {1}/{2}
+Mechanic:102937043219038234	Makes: {0}
+Mechanic:102937043219038235	Prints {0} to {1}, depending on the purity of the Metal Ingot.
+Mechanic:102937043219038236	Security Supply
+Mechanic:102937043219038237	Works in place of {0}, in machines and when used on items, one at a time.
+Mechanic:102937043219038238	25mm
+Mechanic:102937043219038239	Cleaning Input
+Mechanic:102937043219038240	Cleaning Output
+Mechanic:102937043219038241	Cleaning: {0} ({1}%)
+Mechanic:102937043219038242	Cleans into: {0}
+Mechanic:102937043219038243	Cleaning Yield: {0} casings per {1} used casings
+Mechanic:102937043219038244	Use {0} on it to add one.
+Mechanic:102937043219038245	Works in place of {0} in machines, one at a time.
+Mechanic:102937043219038246	Small
+Mechanic:102937043219038247	Medium
+Mechanic:102937043219038248	Large
+Mechanic:102937043219038249	a screw
+Mechanic:102937043219038250	a locked card swiper
+Mechanic:102937043223232512	a screw and a locked card swiper
+Mechanic:102937043223232513	keycard
+Mechanic:102937043223232514	The internal section is sealed behind an access panel.
+Mechanic:102937043223232515	Seals off a loot cache.
+Mechanic:102937043223232516	Seals off the internal section.
+Mechanic:102937043223232517	Double-click to pry it off. Its frame stays behind.
+Mechanic:102937043223232518	Held shut by {0}. Clear that first.
+Mechanic:102937043223232519	Pins every touching item in place: nothing next to it can be moved or activated.
+Mechanic:102937043223232520	Remove with a {0}. Small chance to yield screws.
+Mechanic:102937043223232521	Carries power along its run to everything it touches.
+Mechanic:102937043223232522	Cut with a {0}. Chance to yield wire.
+Mechanic:102937043223232523	Cutting a live circuit sets off its anti-tamper unless the cut is what kills its power.
+Mechanic:102937043223232524	Welded plating.
+Mechanic:102937043223232525	Remove with a {0}. Yields scrap metal.
+Mechanic:102937043223232526	Reinforced filler. Cannot be removed.
+Mechanic:102937043223232527	LOCKED. Items touching it cannot be moved or activated.
+Mechanic:102937043223232528	Swipe a {0} on it to open it. The card is used up.
+Mechanic:102937043223232529	OPEN. Items touching it move freely.
+Mechanic:102937043223232530	ENGAGED. Items touching it cannot be moved.
+Mechanic:102937043223232531	RELEASED. Items touching it can move freely.
+Mechanic:102937043223232532	Electromagnetic: grips while it receives power. Cut its power to release it.
+Mechanic:102937043223232533	Spring loaded: grips until power forces it open. Feed it power to release it.
+Mechanic:102937043223232534	DISARMED. Completely safe.
+Mechanic:102937043223232535	ARMED. Touching anything on its circuit destroys the whole circuit.
+Mechanic:102937043223232536	OFFLINE. No connected power, but restoring power rearms it.
+Mechanic:102937043223232537	Externally powered: runs off a connected battery.
+Mechanic:102937043223232538	Extract with a {0}. It fires unless it is disarmed or powered down; a dead one yields an electronic part.
+Mechanic:102937043223232539	Fed by {0} cells: pulling one leaves it live. Only a cut that isolates it is safe.
+Mechanic:102937043223232540	Also cuts the structural panels of a Ruined Machine, like a Plasma Cutter, and pries its access panels open.
+Mechanic:102937043223232541	Also cuts the wires of a Ruined Machine: the wire it is used on and every wire connected to it, in one cut.
+Mechanic:102937043223232542	Toggle to cut one wire at a time.
+Mechanic:102937043223232543	Also cuts the wires of a Ruined Machine, one wire at a time, like a Wire Cutter.
+Mechanic:102937043223232544	Toggle to cut every connected wire in one cut.
+Mechanic:102937043223232545	Deconstruction Capacity: {0} Parts per night
+Mechanic:102937043223232546	Material Yield: {0}%
+Mechanic:103288413667246080	Active Recipe: {0}
+Mechanic:103288413692411904	No Active Recipe
+Mechanic:103288413692411905	Recipes in Memory: {0}
+Mechanic:103288413692411906	Jammed shut. Use {0} on it to repair it: {1}/{2}
+Mechanic:103288413692411907	You found a hidden stash!
+Mechanic:103288413692411908	-{0}: {1} uses
+Mechanic:103288413692411909	You ate in your sleep: {0}.
+Mechanic:103288413692411910	No access stored
+Mechanic:103288413692411911	Stored access:
+Mechanic:103288413692411912	{0}: {1}
+Mechanic:103288413692411913	Moves to the Desequencer's output slot
+Mechanic:103288413692411914	Stays in the Desequencer's input slot
+Mechanic:103288413692411915	Toggle to switch.
+Mechanic:103288413692411916	Charcoal
+Mechanic:103288413692411917	Saltpeter
+Mechanic:103288413692411918	Catalytic Culture
+Mechanic:103288413692411919	Sulfur
+Mechanic:103288413692411920	Gunpowder
+Mechanic:103288413692411921	Too impure (under {0}%)
+Mechanic:103666392918441984	<b>Dismantle</b> {0}
+Mechanic:103666392918441985	Anything left inside will be destroyed.
+Mechanic:103666392918441986	A section of this Ruined Machine was never opened. If you dismantle it now, everything still inside will be destroyed with it. Are you sure you want to do that?
+Mechanic:103666392918441987	This Ruined Machine still holds items worth about {0} Credits. If you dismantle it, they will be destroyed with it. Are you sure you want to do that?
+Mechanic:103666392918441988	You can dismantle it with a {0} for scrap. Anything left inside will be destroyed.
+Mechanic:103666392918441989	Also removes the screws of a Ruined Machine and extracts its anti-tamper devices, like a Screwdriver.
+Mechanic:103666392918441990	Gunpowder required: {0} uses
+UI:55710344593408	Resume
+UI:55727805480960	Tutorial Overlay (O)
+UI:55768439898112	Options
+UI:55807065243648	Main Menu
+UI:55856922935296	Exit Game
+UI:58797314588672	Your current Credit count
+UI:59349180137472	Please Wait
+UI:59446253109248	Dismiss all remaining customers and end the day
+UI:59613819748352	You can't end the day yet, there are important people in the queue
+UI:59636871643136	Start the day
+UI:59652143104000	The day is over
+UI:60775671316480	Check the Calendar
+UI:62907535376384	Open the Tablet
+UI:63130466828288	You can't call the next customer right now
+UI:63189254193152	You can't call the next customer, the Store is closed
+UI:63233680261120	Dismiss the current customer and call the next one
+UI:63266530050048	You can't dismiss the current customer right now
+UI:63322666614784	Call the next customer
+UI:64156087402496	There are {count} customers waiting in line.
+UI:77168739401728	Transfer all items
+UI:77365632614400	You can't dismiss the current customer right now
+UI:77786434551808	Dismiss the current customer without calling the next one

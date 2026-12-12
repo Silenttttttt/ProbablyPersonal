@@ -1,0 +1,289 @@
+UI:190128458822369280	Pelo menos um item precisa continuar permitido.
+UI:190128458822369281	Lojista
+UI:190788156584148992	Provar ao serviço online deste mod que você tem o jogo
+UI:195426843716534272	{0} declara permissões que os mods não podem mais usar:\\n{1}\\n\\nO autor do mod precisa atualizá-lo. Detalhes no console (mod-scan).
+UI:195426843792031744	Usa permissões que a próxima atualização do jogo recusa ({0}). O autor do mod precisa atualizá-lo.
+UI:195426843792031745	Continuar rodando código em segundo plano, mesmo depois que o jogo desliga o mod
+UI:195426843792031746	Mover e redimensionar a janela do jogo nos seus monitores
+UI:195426843792031747	ele tentou rodar comandos do console de desenvolvedor pelo próprio código, o que mods nunca podem fazer
+UI:195426843792031748	Fixado
+UI:195426843792031749	Itens fixados não são vendidos. Desafixe para oferecê-lo.
+UI:195426843792031750	Nenhum comerciante aposentado visita sua loja ainda.
+UI:195426843792031751	Visitas: {0}
+UI:195426843792031752	Catador geral
+UI:195426843792031753	Clientes de troca
+UI:195426843792031754	Vendedor de itens examináveis
+UI:195426843792031755	Visitas: aleatórias
+UI:195426843792031756	Compradores de comida
+UI:195426843792031757	Compradores de armas
+UI:195426843792031758	Compradores de utilidades domésticas
+UI:195426843792031759	Comerciantes Aposentados:
+UI:195426843792031760	Compradores:
+UI:195426843792031761	Vendedores:
+UI:195426843792031762	Especiais:
+UI:195426843792031763	Catador de comida no atacado
+UI:195426843792031764	Vendedores de água
+UI:195426843792031765	Vendedores de materiais
+UI:195426843792031766	Vendedores de itens médicos
+UI:195426843792031767	Verificando a conta Steam de quem enviou o mod...
+UI:195426843792031768	O perfil Steam de quem enviou o mod é privado.
+UI:195426843792031769	Conta Steam de quem enviou o mod criada em {0} ({1})
+UI:195426843792031770	Não foi possível verificar a conta Steam de quem enviou o mod.
+UI:195426843792031771	hoje
+UI:195426843792031772	Itens Examináveis:
+UI:201705094353043456	Um item não permitido deixa de ser trazido por vendedores aleatórios. Um vendedor que só vende esse item para de aparecer.
+UI:201705094382403584	Página do estoque: {0} / {1}
+UI:201705094382403585	Oferta de {0}: {1}% de desconto por reputação
+UI:201705094382403586	Desconto dado
+UI:201705094382403587	Reputação
+UI:201705094382403588	+{0} rep
+UI:201705094382403589	Dar {0}% de Desconto
+UI:201705094382403590	Cobrar Preço Cheio
+UI:201705094382403591	Pago em mercadorias: {0}% da recompensa
+UI:201705094382403592	Recompensa em mercadorias
+UI:201705094382403593	Escolha sua recompensa
+UI:201705094382403594	Dispense o cliente quando terminar.
+UI:201705094382403595	Recompensa restante
+UI:201705094382403596	Selecionado
+UI:201705094382403597	Pegar Itens ({0})
+UI:201705094382403598	Externo
+UI:201705094382403599	Interno
+UI:201705094382403600	Esconderijo
+UI:201705094382403601	Guia de Química Avançada
+UI:201705094382403602	Receita de Carvão
+UI:201705094382403604	- Acople um recipiente de líquido ao Liquidificador\n- Adicione alguns Meal Caps, Dream Caps ou Nutrifrutas\n- Bata os ingredientes
+UI:201705094382403605	Passo 2: Evaporação
+UI:201705094382403606	- (Opcional) Só para Nutrifrutas: adicione Solução Ácida igual ao volume de Proteína e depois filtre a solução com um Filtro de Água para remover contaminantes grandes\n- Coloque o recipiente no Evaporador\n- Garanta que o Evaporador esteja ligado a uma Célula de Energia\n- Espere até o dia seguinte para o Evaporador fazer o trabalho
+UI:201705094382403607	Passo 3: Carbonização
+UI:201705094382403608	- (OBRIGATÓRIO) O recipiente precisa estar completamente seco\n- Coloque-o numa Placa de Aquecimento melhorada\n- Aqueça o recipiente a 130-150C para transformar Matéria Vegetal e Amido em Carvão
+UI:201705094382403609	AVISO: O CARVÃO QUEIMA ACIMA DE 150°C
+UI:201705094382403610	Receita de Salitre
+UI:201705094382403611	Salitre pronto, com impurezas, pode ser encontrado em Suprimentos Químicos Restritos
+UI:201705094382403613	- Acople um recipiente de líquido ao Liquidificador\n- Adicione algumas Fezes de Animal\n- Bata os ingredientes para obter Resíduo Orgânico
+UI:201705094382403614	Passo 2: Cultivo
+UI:201705094382403615	- Adicione Cultura Catalítica (encontrada em Suprimentos Químicos Comuns) igual a 1/20 do volume de Resíduo Orgânico\n- Adicione Mineral igual a 1/40 do volume de Resíduo Orgânico (Pastilha de Nutrientes Hidropônicos)\n- Mantenha o recipiente a 20-40C
+UI:201705094382403616	AVISO: CALOR ACIMA DE 70°C, CLORO E UV DESTROEM A CULTURA CATALÍTICA
+UI:201705094382403618	- Adicione água e depois filtre a solução com um Filtro de Água para remover contaminantes grandes\n- Aqueça a solução a 100C para destruir a Cultura Catalítica\n- Coloque o recipiente no Evaporador e espere até o dia seguinte para o Evaporador fazer o trabalho
+UI:201705094382403619	Receita de Pólvora
+UI:201705094382403621	- Prepare Salitre e Carvão (veja as páginas anteriores)\n- O Enxofre pode ser encontrado em Suprimentos Químicos Comuns
+UI:201705094382403622	Passo 2: Mistura
+UI:201705094382403623	- Adicione Salitre, Carvão e Enxofre a um recipiente na proporção 75/15/10\n- Para um lote: 37,5 ml de Salitre, 7,5 ml de Carvão e 5 ml de Enxofre\n- Os ingredientes se combinam em Pólvora
+UI:201705094382403624	Obs.: Não filtre a mistura, senão o Carvão e o Enxofre serão removidos
+UI:201705094382403625	Passo 3: Embalagem
+UI:201705094382403626	- (OBRIGATÓRIO) Garanta que a mistura esteja seca e coloque o recipiente no Finalizador Químico\n- Selecione Pólvora como receita\n- Aperte o botão "Saída"\n- Cada apertada usa 50 ml da mistura
+UI:201705094382403627	Passo 4: Rendimento
+UI:201705094382403628	- Quanto maior a pureza, mais Pólvora utilizável\n- O Finalizador Químico não aceita Pólvora abaixo de 45% de pureza
+UI:202056463987556352	Receitas na Memória: {0}
+UI:202056464012722176	Escanear Todos os Chips
+UI:202056464012722177	Ativa
+UI:202056464012722178	Apagar
+UI:202056464012722179	Receita desconhecida ({0})
+UI:202434314658168832	{0}: sua primeira melhoria de outra profissão custa {1}% do preço normal.
+Item:5225789046784	Sérum Rejuvenescedor ETERNAL
+Item:5296811196416	Um elegante pote de vidro com um sérum cintilante.
+Item:5267547537408	Um sérum de luxo muito cobiçado, feito para rejuvenescer e restaurar a pele com células-tronco de origem ética.
+Item:140582820036608	Caixa de Absorventes Internos PAX
+Item:140582824230912	Prometendo proteção e discrição, produtos de higiene como estes são um luxo que poucos nos Níveis Inferiores podem pagar.
+Item:140582824230913	Maço de Cigarros Hemingway
+Item:140582824230914	A experiência de fumo mais luxuosa possível, com um sabor, e um preço, que você não vai esquecer.
+Item:140582824230915	Caixa de Preservativos REX
+Item:140582824230916	Surpreendentemente comuns nos Níveis Inferiores graças a um programa de distribuição subsidiado. Controle populacional, afinal, sai mais barato que controle de motim.
+Item:140582824230917	Frasco de Sabonete 4 em 1
+Item:140582824230918	Xampu, condicionador, sabonete líquido e pasta de dente, tudo num frasco prático, com extrato rejuvenescedor de Nutrifruta.
+Item:140582824230919	Tubo de Pasta de Dente
+Item:140582824230920	Um gel mentolado que promete hálito fresco.
+Item:140582824230921	Rolo de Papel-Toalha
+Item:140582824230922	Rolo de Papel Higiênico
+Item:140582824230923	Papel higiênico barato, resistente e confiável. Folha dupla é luxo nos Níveis Inferiores.
+Item:140582824230924	Kit de Teste de Água
+Item:140582824230925	Um frasquinho de fitas coloridas para testar a qualidade da água.
+Item:140582824230926	Fita de Teste de Água
+Item:140582824230927	Uma fita de teste para determinar com precisão a qualidade de uma amostra de água.
+Item:140582824230928	Lâmpada UV
+Item:140582824230929	Pode ser usada num recipiente de água.
+Item:140582824230930	Uma lâmpada que emite luz ultravioleta para matar bactérias e outros micro-organismos.
+Item:140582824230931	AquaScan
+Item:140582824230932	Um aparelho para determinar com precisão a qualidade de uma amostra de água. Mostra as impurezas detectadas.
+Item:140582824230933	Scanner de Scav
+Item:140582824230934	Um aparelho que aumenta sua chance de achar coisas de valor ao catar. (Só um Scanner de Scav faz efeito por vez.)
+Item:140582824230935	Sempre quis um terceiro olho? Ou um segundo nariz? Ache o que importa no meio da bagunça com um Scanner de Scav!
+Item:140582824230936	Frasco de Pastilhas de Purificação de Água
+Item:140582824230937	Um frasquinho de pastilhas para purificar água.
+Item:140582824230938	Pastilha de Purificação de Água
+Item:140582824230939	Elimina grande quantidade de contaminantes microbianos e reduz parcialmente os químicos. Sem efeito contra outros tipos de contaminantes.
+Item:140582824230940	Pastilha de Nutrientes Hidropônicos
+Item:140582824230941	Contém minerais essenciais para o crescimento das plantas. Pode ser adicionada a um recipiente de água.
+Item:140582824230942	Não Consumir. Só para uso hidropônico.
+Item:140582824230943	Frasco de Pastilhas de Nutrientes Hidropônicos
+Item:140582824230944	Um frasco com pastilhas de nutrientes hidropônicos
+Item:140582824230945	Não Consumir. Só para uso hidropônico.
+Item:140582824230946	Tecido Kotton
+Item:140582824230947	Usado em química para coar partículas grandes de líquidos. Grosso demais para purificar água.
+Item:140582824230948	Um tecido versátil feito de fibras orgânicas. Muito usado em roupas de trabalho reforçadas e em envoltórios isolantes contra impacto.
+Item:140582824230949	Filtro de Água
+Item:140582824230950	Melhora um pouco a pureza da água quando usado num sistema de filtragem. Não funciona acima de certo limite.
+Item:140582824230951	Um filtro leve, de uso doméstico.
+Item:140582824230952	Filtro de Hidrojunco
+Item:140582828425216	Remove certos tipos de contaminantes quando usado num sistema de filtragem
+Item:140582828425217	Um filtro biológico cultivado a partir de Hidrojunco.
+Item:140582828425218	Bilhete de Loteria
+Item:140582828425219	Os números sorteados são revelados todo sábado de manhã.
+Item:140582828425220	Um bilhete premiado pode te comprar uma vida inteira de segurança e conforto nos Níveis Superiores.
+Item:140582828425221	Bilhete de Loteria Velho
+Item:140582828425222	Um bilhete sem valor da Loteria dos Níveis Inferiores. Nenhum número premiado, só esperança desbotada.
+Item:140582828425223	Um bilhete premiado pode te comprar uma vida inteira de segurança e conforto nos Níveis Superiores.
+Item:140582828425224	Perfume Neuroativo SYNC
+Item:140582828425225	Use para aumentar em 15% o bônus de negociação com o cliente atual. Só um perfume faz efeito por vez.
+Item:140582828425226	Criado a partir de pesquisas de terapia do luto, este perfume usa tecnologia de mapeamento olfativo adaptativo para evocar boas lembranças pessoais. Comum em estabelecimentos de luxo, onde os funcionários descobriram que as gorjetas ganhas usando o perfume compensam o preço com folga.
+Item:140582828425227	Perfume de Feromônio L'ESSENCE
+Item:140582828425228	Use para aumentar em 25% o bônus de negociação com o cliente atual. Só um perfume faz efeito por vez.
+Item:140582828425229	Uma fragrância ilegal formulada com feromônios humanos sintéticos. Aumenta a atração e a receptividade emocional. Apesar de ilegal, é muito procurada pelos alpinistas sociais dos Níveis Superiores.
+Item:140582828425230	Chave de Fenda
+Item:140582828425231	A humilde chave de fenda, presença garantida nas gavetas de bagunça dos cidadãos dos Níveis Superiores e Inferiores.
+Item:140582828425232	Carregando isto, catar no Lixão rende 10% mais Parafusos.
+Item:140582828425233	Cortador de Plasma
+Item:140582828425234	Cortador de plasma com ignição de alta frequência. Fabricado para garantir estabilidade e um corte rápido, forte e preciso.
+Item:140582828425235	Pode ser usado para recuperar Sucata de Metal desmontando máquinas quebradas. Carregando isto, catar no Lixão rende 10% mais Sucata de Metal.
+Item:140582828425236	Alicate de Corte
+Item:140582828425237	A ação de mola garante boa alavanca e reduz o esforço, enquanto os cabos de borracha macia dão firmeza e conforto.
+Item:140582828425238	Pode ser usado para recuperar Fio desmontando máquinas quebradas. Carregando isto, catar no Lixão rende 10% mais Fio.
+Item:140582828425239	Scanner de Raio-X Portátil
+Item:140582828425240	Pode ser usado para ver o que há dentro de recipientes lacrados.
+Item:140582828425241	Rotuladora
+Item:140582828425242	Usada para editar o rótulo de um item.
+Item:140582828425243	Lupa
+Item:140582828425244	Usada para examinar certos itens mais de perto.
+Item:140582828425245	Letreiro Neon de Água
+Item:140582828425246	Um letreiro neon que, colocado na Vitrine, atrai clientes dispostos a vender Água.
+Item:140582828425247	Placa de Expedição
+Item:140582828425248	Coloque na vitrine para atrair novos mercenários para contratar e os já contratados prontos para uma expedição.
+Item:140582828425249	Turbo Booster Descartável
+Item:140582828425250	Uma ferramenta que energiza na hora máquinas que levam tempo para trabalhar. Garanta que a máquina tenha todos os insumos necessários antes de usar. Consumido ao usar.
+Item:140582828425251	Turbo Booster Avançado
+Item:140582828425252	Uma ferramenta que energiza na hora máquinas que levam tempo para trabalhar. Garanta que a máquina tenha todos os insumos necessários antes de usar. Recarrega com o tempo. Esta versão avançada não é consumida ao usar.
+Item:140582828425253	Explosivo Plástico
+Item:140582828425254	Manuseie com cuidado.
+Item:140582828425255	Explosivo Plástico (Armado)
+Item:140582828425256	3... 2... 1... KABUM!!
+Item:140582828425257	Mochila (Pequena)
+Item:140582828425258	Uma mochila compacta e bem gasta, com costuras reforçadas. Leve, mas espaçosa o bastante para o essencial.
+Item:140582828425259	Mochila (Básica)
+Item:140582828425260	Mochila (Militar)
+Item:140582828425261	Uma mochila reforçada feita para uso militar. O tecido é muito resistente, e alguns soldados a usam na frente como blindagem extra em combate.
+Item:140582828425262	Mochila (Grande)
+Item:140582828425263	Mochila Militar Grande
+Item:140582828425264	Uma mochila reforçada feita para uso militar. O tecido é muito resistente, e alguns soldados a usam na frente como blindagem extra em combate.
+Item:140582828425265	Bolsa (Pequena)
+Item:140582828425266	Pacote de Sementes de Nutrifruta
+Item:140582828425267	Caixa de Suprimentos do Departamento de Segurança
+Item:140582828425268	Uma caixa trancada. Etiquetada para o Arsenal da Segurança da Estação. Cheia de suprimentos. Requer cartão de acesso.
+Item:140582828425269	Caixa de Suprimentos da Fundição de Engenharia
+Item:140582828425270	Uma caixa trancada. Etiquetada para a Fundição de Engenharia da Estação. Cheia de suprimentos. Requer cartão de acesso.
+Item:140582828425271	Esses peões de capacete vão se arrepender de perder as ferramentas...
+Item:140582828425272	Caixa de Suprimentos da Enfermaria
+Item:140582828425273	Uma caixa trancada. Etiquetada para a Enfermaria da Estação. Cheia de suprimentos. Requer cartão de acesso.
+Item:140582828425274	Com certeza a falta desses suprimentos não vai custar a vida de ninguém... né?
+Item:140582828425275	Caixa do Depósito de Provas da Segurança
+Item:140582828425276	Tem coisa aqui para pôr os Níveis Inferiores inteiros atrás das grades.
+Item:140582828425277	Uma caixa trancada. Etiquetada para o Depósito de Provas da Segurança da Estação. Valiosa. Requer cartão de acesso.
+Item:140582828425278	Caixa de Suprimentos do Departamento de Serviços
+Item:140582828425279	Uma caixa segura. Etiquetada para o Departamento de Serviços da Estação. Cheia de suprimentos. Requer cartão de acesso.
+Item:140582828425280	O Departamento de Serviços da Estação distribui suprimentos básicos a quem precisa deles, ou paga por eles.
+Item:140582828425281	Engradado de Cerveja Red Imp
+Item:140582828425282	Molas Internas de Alta Durabilidade
+Item:140582828425283	Um conjunto de molas internas avançadas que melhora o ciclo e a resistência a falhas sob estresse.
+Item:140582828425284	Grupo do Gatilho Ajustado
+Item:140582828425285	Um grupo do gatilho que melhora o acionamento. Reduz o peso e a folga do gatilho.
+Item:140582828425286	Cano de Competição
+Item:140582828425287	Um cano de alta precisão que melhora a pontaria.
+Item:140582828425288	Kit Automático para Pistola
+Item:140582828425289	Um mod especial para pistola. Instalado, altera o mecanismo interno para que a arma dispare sem parar enquanto o gatilho estiver apertado.
+Item:140582828425290	Mostrador de Munição
+Item:140582828425291	Um mostrador inteligente que exibe a quantidade e o tipo de munição atuais.
+Item:140582828425292	Gel de Empunhadura com Memória Tátil
+Item:140582828425293	Um gel biorreativo sob a empunhadura que se molda sutilmente à mão do usuário.
+Item:140582828425294	Mira Red Dot
+Item:140582828425295	Uma mira red dot compacta antiga para pegar o alvo rápido.
+Item:140582828425296	Mira Red Dot Improvisada
+Item:140582828425297	Uma red dot impressa em 3D com LED vermelho e lente de plástico. Não é muito confiável, mas funciona surpreendentemente bem.
+Item:140582828425298	Silenciador
+Item:140582828425299	Um silenciador simples multicalibre que reduz o barulho dos tiros, dificultando a detecção.
+Item:140582828425300	Silenciador Night Owl
+Item:140582828425301	Um silenciador sofisticado multicalibre que reduz o barulho dos tiros, dificultando a detecção.
+Item:140582828425302	Silenciador Improvisado
+Item:140582828425303	Um silenciador improvisado feito de garrafa plástica e sucata de metal.
+Item:140582828425304	Extensor de Cano Acoplável
+Item:140582828425305	Um extensor de cano multicalibre que melhora a velocidade da bala e a precisão.
+Item:140582828425306	Compensador
+Item:140582828425307	Um dispositivo de boca que reduz a subida do cano ao atirar redirecionando os gases
+Item:140582828425308	Mira Laser
+Item:140582828425309	Uma mira laser simples que projeta um feixe no alvo, melhorando a ergonomia.
+Item:140582828425310	Dispositivo de Aquisição de Alvo
+Item:140582828425311	Um dispositivo tático inteligente que projeta um feixe no alvo conforme várias condições.
+Item:140582828425312	Laser de Brinquedo
+Item:140582828425313	Um apontador laser de brinquedo de baixa potência.
+Item:140582828425314	Bipé
+Item:140582828425315	Um bipé que pode ser acoplado a armas de fogo, dando estabilidade.
+Item:140582828425316	Lança-Granadas 25mm Sob o Cano
+Item:140582828425317	Um lança-granadas compacto de 25mm para montar sob o cano.
+Item:140582828425318	Empunhadura Frontal
+Item:140582828425319	Carregador 10mm
+Item:140582828425320	Um carregador compacto de 10mm com 9 tiros.
+Item:140582828425321	Carregador 10mm de Alta Capacidade
+Item:140582828425322	Um carregador de 10mm de alta capacidade com 14 tiros.
+Item:140582828425323	Carregador 10mm Estendido
+Item:140582828425324	Um carregador estendido de 10mm com 19 tiros.
+Item:140582828425325	Carregador 10mm para SMG
+Item:140582828425326	Um carregador de 10mm com 20 tiros feito especialmente para a SMG Pesada Peacemaker.
+Item:140582828425327	Carregador 10mm de Alta Capacidade para SMG
+Item:140582828425328	Um carregador de 10mm com 35 tiros feito especialmente para a SMG Pesada Peacemaker.
+Item:140582828425329	Carregador Caixa 10mm para SMG
+Item:140582828425330	Um carregador de 10mm com 150 tiros feito especialmente para a SMG Pesada Peacemaker.
+Item:140582828425331	Carregador .22
+Item:140582828425332	Um carregador .22 compacto e barato, impresso em 3D, com 12 tiros.
+Item:140582828425333	Carregador .22 de Alta Capacidade
+Item:140582828425334	Um carregador .22 compacto e barato, impresso em 3D, com 24 tiros.
+Item:140582828425335	Carregador .22 Estendido
+Item:140582828425336	Um carregador .22 compacto e barato, impresso em 3D, com 48 tiros.
+Item:140582828425337	Coronha Guardian
+Item:140582828425338	Uma coronha robusta compatível com armas Meridian, feita para melhorar o controle do recuo.
+Item:140582828425339	Coronha Buckler
+Item:140582828425340	Uma coronha curta compatível com armas Meridian, feita para melhorar o controle do recuo sem sacrificar a ergonomia.
+Item:140582828425341	Lingote de Metal
+Item:140582828425342	Suprimentos Químicos (Comuns)
+Item:140582828425343	Podem ser desembalados em itens úteis para química básica.
+Item:140582828425344	Um conjunto de suprimentos químicos comuns que você provavelmente acharia no Depósito de Ferragens da Estação.
+Item:140582828425345	Suprimentos Químicos (Restritos)
+Item:140582828425346	Podem ser desembalados em itens úteis para química avançada.
+Item:140582828425347	Um conjunto de suprimentos químicos restritos, necessários para fabricar narcóticos ou explosivos.
+Item:140582828425348	Suprimentos Médicos (Comuns)
+Item:140582828425349	Um conjunto de suprimentos médicos comuns, quase todos itens de farmácia sem receita.
+Item:140582828425350	Suprimentos Médicos (Restritos)
+Item:140582828425351	Um conjunto de suprimentos médicos restritos, necessários para cuidar dos enfermos da Estação.
+Item:140582828425352	Sucata de Metal
+Item:140582828425353	Pode ser fundida em Minério de Metal. Com recursos limitados na Estação, recuperar e reciclar são hábitos importantes.
+Item:140582828425354	Tralha
+Item:140582828425355	Restos quebrados e lixo inútil. Mal dá para reciclar, não vale quase nada.
+Item:140582828425356	Minério de Metal
+Item:140582828425357	Minério de Metal Raro
+Item:140582828425358	Peças Eletrônicas (Comuns)
+Item:140582828425359	Um sortimento de todo tipo de eletrônico útil, ainda que comum: conectores, interruptores, capacitores, processadores e unidades de processamento...
+Item:140582828425360	Peças Eletrônicas (Raras)
+Item:140582828425361	Um sortimento de peças eletrônicas incomuns e de alto nível. Certo inventor teria muito interesse nisso...
+Item:140582828425362	Fio
+Item:140582828425363	Um maço de fios elétricos. Pelo jeito, foi arrancado de algum lugar...
+Item:140582828425364	Filamento para Impressão 3D
+Item:140582828425365	Um carretel de filamento premium para impressora 3D. Feito de plástico reciclado sempre que possível. 
+Item:140582828425366	Peças de Arma
+Item:140582828425367	Obtidas desmontando armas de fogo com uma chave de fenda. Podem ser usadas para recondicionar armas usadas. Tentativas repetidas aumentam a chance de recondicionar.
+Item:140582828425368	Um conjunto de peças internas de arma, incluindo parafusos, molas e outros componentes pequenos.
+Item:140582828425369	Lixo Radioativo
+Item:140582828425370	Material de lixo radioativo. Manuseie com cuidado.
+Item:140582828425371	Um monte de lixo nuclear perigoso. Ninguém quer lidar com isso.
+Item:140582828425372	Agente Fundente (Básico)
+Item:140582828425373	Um aditivo útil que melhora a pureza do Minério de Metal quando usado na fundição. É consumido no processo.
+Item:140582828425374	Agente Fundente (Avançado)
+Item:140582828425375	Um aditivo útil que melhora a pureza do Minério de Metal quando usado na fundição. Reutilizável. 
+Item:140582828425376	Pistola Liberator Impressa em 3D
+Item:140582828425377	Uma pistola de plástico barata impressa em 3D.
+Item:140582828425378	Mais barato que isso, impossível. Aguenta uns poucos tiros.

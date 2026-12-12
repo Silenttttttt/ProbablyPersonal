@@ -1,0 +1,274 @@
+UI:97559369936060416	Guia de Avaliação de Cartuchos de Plasma
+UI:97578536374419456	Cartuchos de Plasma são o combustível padrão do Propulsor de Plasma Pulsado, uma instalação comum em naves pequenas e médias.\nPor causa da alta procura e da pouca regulação, Cartuchos de Plasma são fabricados tanto em fábricas de fundo de quintal quanto em laboratórios industriais. O local de fabricação afeta a qualidade do Cartucho.\n\nEste guia traz tudo que você precisa saber para avaliar o valor de qualquer Cartucho de Plasma.
+UI:97578620231139328	ILUSTRAÇÃO DE UM CARTUCHO DE PLASMA
+UI:97578666938908672	Há quatro fabricantes comuns na Estação:\n\n\t- Wild's Rides ("WLD"),\n\t- Requisição Naval da República ("RNR"),\n\t- ZhongHua Shipbuilding ("ZHS"),\n\t- Ignition Lab ("IGN")
+UI:97578677403697152	Independente do fabricante ou da condição, Cartuchos de Plasma têm valor base de 300 Créditos e valor mínimo de 90 Créditos.
+UI:97578837257011200	Condição do Cartucho
+UI:97578934199959552	O valor de um Cartucho de Plasma é determinado pela condição dele. A condição é a soma total dos atributos do cartucho.
+UI:97578995805896704	Padrão (Sem Alteração)
+UI:97579017947627520	Desgaste Leve (-45 Créditos)
+UI:97579023517663232	Desgaste Pesado (-90 Créditos)
+UI:97579295308562432	Condição do Cartucho
+UI:97579324266037248	Rachado (-150 Créditos)
+UI:97579339571052544	Parafusos Expostos (-30 Créditos)
+UI:97579346848169984	Reforçado (+60 Créditos)
+UI:97579654009634816	Cor do Plasma
+UI:97579702764224512	A cor do plasma é o maior indicador de qualidade.\nQualquer cor que não seja Padrão ou Alto Grau é considerada Baixo Grau.
+UI:97579718635470848	Padrão (Sem Alteração)
+UI:97579734468968448	Exemplo de Baixo Grau (-150 Créditos)
+UI:97579741716725760	Alto Grau (+150 Créditos)
+UI:97579997401497600	Fabricante do Cartucho
+UI:97580560818159616	Wild's Rides ("WLD")
+UI:97580794755465216	Exemplo Possível
+UI:97580685535789056	Os Cartuchos de Plasma WLD são fabricados nos Níveis Inferiores e têm qualidade muito variável.\nCondição Possível: Qualquer\nCor Possível: Baixo Grau, Padrão\nLacre: Sempre
+UI:97580739558424576	Se TODAS as condições baterem: +60 Créditos
+UI:97581029770706944	ZhongHua Shipbuilding ("ZHS")
+UI:97581052319285248	Os Cartuchos de Plasma ZHS têm preço mais razoável, sem abrir mão da qualidade.\n\nCondição Possível: Nenhuma ou Reforçado\nCor Possível: Padrão\nLacre: Sempre
+UI:97581069801144320	Se TODAS as condições baterem: +120 Créditos
+UI:97581604390354944	Configuração Correta
+UI:97581588955316224	Se TODAS as condições baterem: +750 Créditos
+UI:97581576204632064	Feitos por um laboratório especializado de P&D, os Cartuchos de Plasma IGN são fabricados no mais alto grau possível.\nCondição Possível: Nenhuma\nCor Possível:  Alto Grau\nLacre: Sempre
+UI:97581555937755136	Ignition Lab ("IGN")
+UI:97581540766957568	Se TODAS as condições baterem: +120 Créditos
+UI:97581527986913280	Financiados pela própria República, os Cartuchos de Plasma RNR costumam ser recolhidos e reciclados.\n\nCondição Possível: Qualquer, Exceto Rachaduras\nCor Possível: Padrão\nLacre: Sempre
+UI:97581506910535680	Requisição Naval da República ("RNR")
+UI:97582745979240448	Manual de Comércio de Água
+UI:97583244593905664	1. Classificação
+UI:97583389582606336	A qualidade da água é determinada pela pureza:
+UI:97583739890876416	Água Pura (99,9%+)
+UI:97583769452331008	Alta Qualidade (99%-99,9%)
+UI:97583797470281728	Água Básica (98%-99%)
+UI:97583810321629184	Água Fantasma (96%-98%)
+UI:97583830152298496	Rustwater (90%-96%)
+UI:97583849882304512	Gutterflow (90%-)
+UI:97583541718401024	Própria para beber
+UI:97583590137446400	Consuma se necessário, uso prolongado não recomendado
+UI:97583638321610752	Imprópria e arriscada para consumo humano
+UI:97583660907937792	Aviso: Altamente Tóxica, Não Consuma
+UI:97585811071746048	2. Identificação
+UI:97585845494398976	A água vendida na estação pode não estar rotulada corretamente, de propósito ou não. Sempre confira a qualidade da água antes de comprar e consumir.
+UI:97585867443191808	Uma Fita de Teste de Água é um jeito barato e fácil de testar a pureza da água.
+UI:97586321032003584	3. Purificação
+UI:97587194655195136	A água da estação pode conter vários tipos de contaminantes. Cada método de purificação só funciona contra certos tipos de contaminantes.\n\nSe tentativas repetidas não melhorarem a pureza da água, o método escolhido não consegue remover os contaminantes restantes.
+UI:97587213072384000	Pastilhas de Purificação de Água reduzem primeiro os contaminantes químicos e depois eliminam os microbianos com o que sobra. Uma pastilha basta para uma garrafa grande de Rustwater; água mais suja pode precisar de várias.
+UI:97587223478452224	Filtro de Água: Instalado numa jarra, filtra a água conforme ela é despejada.\nRemove impurezas, microplásticos e resíduos orgânicos. Os filtros têm durabilidade limitada.
+UI:97587234954067968	Usar Pastilhas de Purificação e um Filtro de Água juntos deve levar a maior parte da água até Água Básica, ou até Água de Alta Qualidade, dependendo da pureza inicial. Água muito contaminada pode precisar de várias pastilhas.
+UI:97587251731283968	Para chegar à Água Pura, é preciso um Purificador de Água dedicado com Módulos instalados corretamente.
+UI:97587259113259008	Purificar Gutterflow com métodos básicos não é recomendado, pois desgasta rapidamente o Filtro de Água.
+UI:97587744406814720	4. Tipos de Água
+UI:97589248253542400	Difícil de conseguir até para quem mora nos Níveis Superiores. Caríssima e usada principalmente em ambientes sensíveis, como Hospitais e Laboratórios. Na sociedade dos Níveis Superiores, oferecer água pura às visitas mostra status social elevado.
+UI:97589392676012032	O padrão dos Níveis Superiores. Própria para beber, cozinhar e a maioria dos usos domésticos; é mais acessível, mas ainda cara.
+UI:97589410753462272	O padrão dos Níveis Inferiores. Serve para uso de curto prazo, mas a exposição prolongada pode contribuir para doenças crônicas.
+UI:97589447902412800	Impossível de distinguir a olho nu de águas de qualidade superior, mas imprópria para beber sem filtrar. A Água Fantasma é mais usada na agricultura e na indústria.\n<b>Vender Água Fantasma com rótulo errado é um golpe comum nos Níveis Inferiores.</b>
+UI:97589459784876032	Imprópria para agricultura e perigosa para beber.\n\t<b>Pode ser identificada a olho nu.</b>
+UI:97589471994494976	Muito contaminada e tóxica. Procure atendimento médico imediato se consumir. \n\t<b>Pode ser identificada a olho nu.</b>
+UI:97589767374159872	5. Golpes Comuns no Comércio de Água
+UI:97589894516097024	Rustwater e Gutterflow
+UI:97589953840332800	Rustwater e Gutterflow são mais difíceis de rotular errado, já que a cor as diferencia visualmente dos outros tipos de água.
+UI:97589976489574400	Água Fantasma
+UI:97589998794883072	Vender Água Fantasma rotulada como Água Básica é um golpe comum nos Níveis Inferiores. Vender grandes volumes de Água Fantasma com rótulo errado é crime.
+UI:97590016012500992	Comportamento dos Clientes
+UI:97590039429300224	Os Scavs geralmente são pobres demais para ter um Kit de Teste de Água.\nAlguns Cidadãos dos Níveis Inferiores e Scavs não compram Água Pura.\nTuristas e Cidadãos dos Níveis Superiores muitas vezes são desligados demais para testar a pureza da água que compram.\nClientes que pedem grandes quantidades de água normalmente têm um Kit de Teste de Água.
+UI:97593349360107520	Manual de Cultivo Hidropônico
+UI:97593399297490944	Guia Rápido
+UI:97593457183080448	'1. Coloque um recipiente cheio de Água Fantasma ou Água Básica.\n2. Adicione alguns Minerais para garantir nutrientes suficientes.\n3. Coloque a fonte de energia e a semente.\n4. Depois de um ou dois dias, a plantação deve estar pronta para colher.
+UI:97593494038429696	Adicione água e troque a célula de energia quando precisar para manter a hidroponia funcionando!
+UI:97593544877588480	Dicas para Agricultores Iniciantes
+UI:97593590079602688	Comece a aprender hidroponia cultivando Nutrifruta. Ela é geneticamente modificada para ser fácil de cultivar.\n\nMantenha água limpa suficiente e adicione uma pastilha de nutrientes à água quando a produção cair.
+UI:97593921744191488	Guia Avançado
+UI:97593996276973568	Qualidade da Água:
+UI:97594053361451008	Certos contaminantes podem prejudicar o crescimento da planta. Use água com baixa concentração de contaminantes, a não ser que esteja cultivando uma planta com necessidades específicas. (OBS.: Minerais NÃO são contaminantes.)
+UI:97594074400079872	Nutrientes:
+UI:97594109267329024	As plantas precisam de Minerais para crescer. Pouco ou muito pode prejudicar a produção. Cada planta tem uma tolerância específica de concentração de nutrientes. Geralmente é melhor ter Minerais demais do que de menos.
+UI:97594128330440704	Analisador de Plantas:
+UI:97594182365659136	Pode ser usado numa semente para ver as necessidades e a saúde atual dela.
+UI:97595269432786944	Guia de Química Básica
+UI:97595449448120320	Ferramentas e Máquinas
+UI:97595523578249216	Suprimentos Químicos
+UI:97595595292459008	Podem ser desembalados para obter vários produtos químicos essenciais
+UI:97595998973247488	Espectrômetro de Composição (Scanner Químico)
+UI:97596026353664000	Use num recipiente de líquido ou num produto químico para ver a composição
+UI:97596200966733824	Liquidificador
+UI:97596256537067520	Pode ser melhorado para aumentar o rendimento da extração
+UI:97596274690015232	Placa de Aquecimento
+UI:97596300736643072	Pode ser melhorada para aumentar a temperatura máxima, o controle de temperatura e a velocidade de aquecimento.
+UI:97597227497472000	Evaporador
+UI:97597248573849600	Funciona durante a noite para remover certos líquidos, como água e álcool. Usa módulos normais
+UI:97597267469189120	Finalizador Químico
+UI:97597291829706752	Pode ser melhorado para reduzir a quantidade de impurezas introduzidas
+UI:97597525024620544	Diferente de outras máquinas, a maioria das máquinas de química só pode ser melhorada com o Módulo de Equipamento Químico especial.
+UI:97597821708713984	Dream Dust
+UI:97598475139334144	Passo 1: Preparo dos Ingredientes
+UI:97598541489029120	- Acople um recipiente de líquido ao Liquidificador\n- Adicione alguns Dream Caps\n- Bata os ingredientes para obter Pasta de Dream Cap
+UI:97598561487470592	Passo 2: Extração
+UI:97598580814823424	- Pegue o recipiente do passo anterior\n- Coloque-o na Placa de Aquecimento\n- Adicione solvente (Álcool) igual a 3-6 vezes o volume da Pasta de Dream Cap\n- Aqueça a mistura a 40-60C para transformar a Pasta de Dream Cap em Extrato de Dream Cap
+UI:97598598804193280	Não superaqueça, ou o Dream Cap será destruído
+UI:97598620887203840	Passo 3: Evaporação
+UI:97598636930416640	- (Opcional) Filtre a solução do passo anterior usando um Tecido Kotton como filtro para remover contaminantes grandes\n- Coloque o recipiente no Evaporador\n- Garanta que o Evaporador esteja ligado a uma Célula de Energia\n- Espere até o dia seguinte para o Evaporador fazer o trabalho
+UI:97598650855505920	Passo 4: Embalagem
+UI:97598681629114368	- (OBRIGATÓRIO) Quando toda a água e o álcool tiverem evaporado, coloque o recipiente no Finalizador Químico\n- Selecione Dream Dust como receita\n- Aperte o botão "Saída" \n- (Opcional) Confira a pureza com um Espectrômetro de Composição
+UI:97599907884220416	Receita de Pílula de Cafeína
+UI:97601984458964992	Passo 1: Preparo dos Ingredientes
+UI:97602024158052352	- Acople um recipiente de líquido ao Liquidificador\n- Adicione alguns Grãos de Café\n- Bata os ingredientes para obter Pasta de Grão de Café
+UI:97602038418685952	Passo 2: Extração
+UI:97602053216190464	- Pegue o recipiente do passo anterior\n- Coloque-o na Placa de Aquecimento\n- (Opcional, mas Recomendado) Adicione solvente (Álcool) igual a 3-6 vezes o volume da Pasta de Grão de Café\n- Aqueça a mistura a no mínimo 80C
+UI:97602068449902592	Obs.: A cafeína é muito resistente ao calor
+UI:97602088817442816	Passo 3: Evaporação
+UI:97602105129091072	- (Opcional) Filtre a solução do passo anterior usando um Tecido Kotton como filtro para remover contaminantes grandes\n- Coloque o recipiente no Evaporador\n- Garanta que o Evaporador esteja ligado a uma Célula de Energia\n- Espere até o dia seguinte para o Evaporador fazer o trabalho
+UI:97602117913329664	Passo 4: Embalagem
+UI:97602136741560320	- (OBRIGATÓRIO) Quando toda a água e o álcool tiverem evaporado, coloque o recipiente no Finalizador Químico\n- Selecione Pílula de Cafeína como receita\n- Aperte o botão "Saída" \n- (Opcional) Confira a pureza com um Espectrômetro de Composição
+UI:97602620424503296	Informações sobre a Pílula de Phanta
+UI:97602698144956416	A receita exata da Phanta continua sendo um segredo muito bem guardado. A seguir, uma compilação das informações disponíveis publicamente.
+UI:97603346156535808	Ingrediente Base
+UI:97603389408198656	A Base N-Metilol é um precursor conhecido da Phanta. Pode ser encontrada em Suprimentos Químicos Restritos
+UI:97603407972188160	Preparo
+UI:97603424577437696	A Base N-Metilol contém um Agente Estabilizante que protege o produto químico da degradação, mas também impede a reação química. Ele precisa ser removido de alguma forma.
+UI:97603439643377664	Reação
+UI:97603456760332288	Agora precisamos de uma substância que doe elétrons à Base N-Metilol para transformá-la quimicamente em Phanta. \n\nSuspeitamos que esse processo também precise ser feito em alta temperatura, exigindo uma Placa de Aquecimento melhorada
+UI:97603474208636928	Embalagem
+UI:97603490314764288	Depois disso, filtre a solução e embale como de costume.
+UI:97603523869196288	AVISO: A PHANTA SE DEGRADA ACIMA DE 130°C
+UI:97604487388905472	Classificação de Pureza Química
+UI:97604571547615232	Alguns clientes andam com Scanner Químico para conferir a pureza rotulada dos seus produtos.
+UI:97604774765838336	Grau Puro (99%+)
+UI:97604854067544064	Grau Farmacêutico (90-99%)
+UI:97604877522092032	Quase Farmacêutico (80-90%)
+UI:97605855394709504	Padrão de Rua (60-80%)
+UI:97605903411101696	Produto Batizado (45-60%)
+UI:97606068243054592	Grau Lixo (30-45%)
+UI:97606095426338816	Grau Amido (30%-)
+UI:97607396725932032	+135% do Valor Base
+UI:97607458839379968	+85% do Valor Base
+UI:97607466187800576	+40% do Valor Base
+UI:97607474714820608	Sem Alteração de Preço
+UI:97607483707408384	-45% do Valor Base
+UI:97607492393811968	-75% do Valor Base
+UI:97607502728577024	-95% do Valor Base
+UI:97608845849575424	Manual de Metalurgia
+UI:97608911280717824	1. Introdução
+UI:97609007955230720	Lingotes de Metal podem ser fundidos numa Fornalha usando DUAS peças de Sucata de Metal ou de Minério de Metal. Eles podem ter vários níveis de pureza. Quanto maior a pureza, mais valioso o lingote.
+UI:97609040402366464	2. Fundição
+UI:97609058861498368	A pureza de um lingote é determinada pelos materiais usados na fundição. Sucata de Metal rende pureza menor, enquanto Minério de Metal rende pureza maior. Além disso, dá para adicionar Agente Fundente à fornalha para melhorar a pureza. Todo agente adicionado é consumido.\n\nA Fornalha precisa de uma fonte de energia. A fundição acontece durante a noite.
+UI:99297345539981312	Calendário
+UI:99297458144460800	Relatório Noturno
+UI:99297493984788480	Status
+UI:99297743428435968	Lembre-se de abastecer a Vitrine!
+UI:99298365355638784	100: As mercadorias na Vitrine não atraem nenhum cliente extra
+UI:99298573393117184	200: Um cliente normal aleatório visita a Loja todo dia
+UI:99298632482471936	250: +2 clientes visitam a Loja todo dia
+UI:99302142137647104	300: Todos os clientes têm 10% mais Créditos para gastar
+UI:99302218809524224	400: Clientes pobres têm menos chance de visitar a Loja
+UI:99303976218705920	450: Todos os clientes têm 25% mais Créditos para gastar
+UI:99304027657650176	500: +3 clientes visitam a Loja todo dia
+UI:99304075942477824	650: Clientes pobres têm ainda menos chance de visitar a Loja
+UI:99304116245544960	750: Todos os clientes têm 75% mais Créditos para gastar
+UI:99304161569193984	900: Todos os clientes têm 100% mais Créditos para gastar
+UI:99304721999511552	Vantagens Ativas
+UI:99304878828732416	Patrimônio Total Estimado
+UI:99322042457571328	Fim
+UI:99359809166163968	Créditos Disponíveis: {0}
+UI:99359809166163969	Favor do Wild: {0}
+UI:99359809166163970	Ligando...
+UI:99359809166163971	Sem Resposta
+UI:99359809166163972	Chamada em Andamento
+UI:99359809166163973	Pronto
+UI:99359809166163974	Discando...
+UI:99359809166163975	aluguel
+UI:99359809166163976	prestação do financiamento
+UI:99359809166163977	{0} Créditos de {1} vencem em {2} dias!
+UI:99359809166163978	{0} Créditos de {1} vencem amanhã!
+UI:99359809166163979	{0} Créditos de {1} vencem hoje!
+UI:99660465626202112	Fim do Dia
+UI:99660630688841728	Você não tem dinheiro para todos os serviços selecionados...
+UI:99660720610525184	Encerrar o Dia
+UI:99684834008154112	Custo Total    {0} Créditos
+UI:99684834024931328	Saldo Atual    {0} Créditos
+UI:99684834024931329	Novo Saldo    {0} Créditos
+UI:99684834024931330	[Ativo]
+UI:99684834024931331	[Inativo]
+UI:99684834024931332	Sua Loja Ganhou Reputação com {0}
+UI:99684834024931333	Sua Loja Perdeu Reputação com {0}
+UI:99719841703575552	Termina Hoje
+UI:99719841728741376	Termina em {0} Dias
+UI:99837908869758976	Base
+UI:99838035407716352	Lixo
+UI:99837983167660032	Projetor
+UI:99838688112721920	Checar Falsificação
+UI:99838923694194688	Confrontar
+UI:99849530774437888	Original
+UI:99849530778632192	Problema nas Letras
+UI:99849530778632193	Problema na Cor
+UI:99849530778632194	Problema no Lacre
+UI:99849530778632195	Problema no Logo
+UI:99849530778632196	Problema na Caixa
+UI:99849530778632197	Problema no Valor
+UI:99849530778632198	Problema no Chip
+UI:99849530778632199	Problema no Indicador
+UI:99849530778632200	Problema no Rótulo
+UI:99849530778632201	Problema no Nº de Série
+UI:99849530778632202	Problema no Corpo
+UI:99858351332835328	O Boletim Bottomline
+UI:99858297700270080	Notícias do Dia
+UI:100038754609971200	Tem certeza de que quer fechar a Loja?\n\nAinda tem gente esperando na fila.
+UI:100049217611677696	Recompensa:
+UI:100049185151959040	Entregar Item
+UI:100049984930234368	Enviar Estimativa
+UI:100049935101902848	Estimativa do Cliente
+UI:100050444726616064	Aceitar Oferta
+UI:100050525357916160	Aceitar Atacado
+UI:100050603476828160	Orçamento do Cliente
+UI:100050722725085184	Segurança
+UI:100050755004448768	Variedade
+UI:100050772217872384	Sem Contrabando
+UI:100401275929935872	O cliente só tem {0} Créditos sobrando.\nVocê vai deixar de ganhar {1} Créditos.
+UI:100401275955101696	Oferta de Troca
+UI:100401275955101697	Vendedor de Informações
+UI:100401275955101698	Encomenda de Arma
+UI:100401275955101699	Serviço de Avaliação
+UI:100401275955101700	Vendendo
+UI:100401275955101701	Comprando e Vendendo
+UI:100401275955101702	Comprando {0} Itens
+UI:100401275955101703	O cliente não tem interesse neste tipo de item
+UI:100401275955101704	O cliente não tem mais créditos para gastar
+UI:100401275955101705	O cliente não quer comprar o mesmo item duas vezes
+UI:100401275955101706	Vendendo {0} Itens
+UI:100401275955101707	Oferta de Informação
+UI:100401275955101708	Informações Úteis sobre o Mercado
+UI:100401275955101709	Comprar {0} Itens
+UI:100401275955101710	Vender {0} Itens
+UI:101871974884360192	Negociar
+UI:101872055226253312	Voltar
+UI:101872108007374848	Catar
+UI:101900443089420288	Recarga ({0} Dias)
+UI:101900443097808896	{0} Créditos
+UI:101900443097808897	Esta melhoria requer {0}.
+UI:101900443097808898	Indisponível na Versão Demo
+UI:103435254421569536	Tela Cheia
+UI:103435254446735360	Tela Cheia sem Bordas
+UI:103435254446735361	Janela
+UI:103435254446735362	Recomendado
+UI:96069631127371776	Prêmios da Loteria
+UI:113902867563986944	Nota do Mentor: Os Aumentados
+UI:113902867589152768	Os Augs são humanos dominados por uma IA rebelde dentro de um implante cerebral. O corpo deles já não lhes pertence, e no momento não existe jeito seguro de remover o implante sem matar o hospedeiro. Os Augs são hostis e extremamente perigosos, e tentam ativamente sequestrar pessoas e instalar mais implantes de Aumento. Os lojistas são a primeira linha de defesa, já que os Augs dependem de matérias-primas para fabricar novos implantes e de suprimentos médicos para implantar cirurgicamente mais vítimas. Eles ainda não dominam totalmente o comportamento humano normal e podem usar frases formais demais ou um vocabulário robótico. Só atire se tiver certeza absoluta. Não tente chamar a Segurança: os Augs hackearam as comunicações deles e vão fugir antes de a Segurança chegar.
+UI:121794940631826432	Página {0}/{1}
+UI:121794940661186560	AVISO: SE CONSUMIR GUTTERFLOW, PROCURE ATENDIMENTO MÉDICO IMEDIATO
+UI:123280221805527040	Comprando
+UI:124710930575310848	Resgatar todos os bilhetes de loteria premiados em Créditos (não em Fichas do Comissariado)
+UI:125432946643222528	Clientela
+UI:125432946680971264	Abrir a Interface de Clientela
+UI:125432946680971265	Compradores Esperados pelas Mercadorias Expostas
+UI:125432946680971266	Clientes Normais Esperados ({0})
+UI:125432946680971267	Os clientes aparecem conforme as condições da Loja quando a Porta de Enrolar é aberta.
+UI:125432946680971268	A condição da sua loja atrai um número de clientes aleatórios por dia. Certos itens especiais guardados na Vitrine podem influenciar quais clientes aparecem. Cada um dos clientes a seguir pode aparecer uma vez por dia. As vagas restantes são preenchidas com clientes aleatórios.
+UI:125452799789809664	A maioria das mercadorias guardadas na Vitrine atrai compradores. O orçamento dos compradores depende do valor das mercadorias guardadas.
+UI:125452799794003968	Nenhuma mercadoria detectada na vitrine.
+UI:125454821289148416	Cliente Aleatório
+UI:125458918834749440	Comprador
+UI:126544338016321536	Vendedor
+UI:126616720672342016	Este cliente só compra cada item uma vez, mas paga mais caro.
+UI:126616720672342017	Este cliente não aceita nenhum contrabando.
+UI:126616720672342018	Este cliente faz parte da Segurança da Estação. Mostrar itens Roubados ou Contrabando pode ter consequências.
+UI:126624901758763008	Mantém a loja iluminada e os aparelhos da rede funcionando. Se não for pago, só as Máquinas que usam Células de Energia vão funcionar. As luzes da loja vão ficar fracas.
+UI:126847250407931904	Se for pago, qualquer item roubado durante a noite será devolvido na manhã seguinte.
+UI:126847250441486336	Se for pago, a lixeira será esvaziada e a fachada da loja será limpa. Se a fachada ficar suja por vários dias, a atratividade da loja vai cair. Se a loja estiver vandalizada, a limpeza vai custar mais caro.
+UI:127279034018873344	A Atratividade da Loja é afetada por quão recentemente o Faxineiro limpou a fachada e por certas máquinas e melhorias.

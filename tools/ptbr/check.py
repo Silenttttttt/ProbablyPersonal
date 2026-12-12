@@ -8,7 +8,7 @@ TAG = re.compile(r'<[^<>]*>')
 
 def load(p):
     rows = []
-    for n, l in enumerate(open(p, encoding='utf-8'), 1):
+    for n, l in enumerate(open(p, encoding='utf-8', newline='').read().split('\n'), 1):
         l = l.rstrip('\n')
         if not l:
             continue

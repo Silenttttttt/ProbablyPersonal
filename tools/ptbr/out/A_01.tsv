@@ -1,0 +1,160 @@
+wantedDepth_name_revolution_contact	Contato da Revolução
+wantedDepth_lafleur_arrest_client	Vai em frente. Acha que uma jaula muda o que eu acredito? Alguém já tá fazendo meu trabalho a essa altura.
+wantedDepth_lafleur_arrest_sec	Poupa a gente do discurso. Anda.
+wantedDepth_lafleur_tipoff_1	Você tem o Arthur Lafleur no seu quadro de procurados. O homem da Revolução. Um conselho: o que você ouvir sobre ele, guarda pra você e continua vendendo. Ninguém precisa saber que você ouviu de alguém.
+wantedDepth_lafleur_tipoff_2	Só... pensa bem antes de chamar a Segurança pra cima dele. Era só isso que eu vim dizer.
+wantedDepth_lafleur_followup_1	A conta tá acertada. Os carregamentos do Lafleur passam por outra pessoa agora. Sem ressentimentos, isso era negócio, como sempre foi pra ele. Não espera uma segunda visita.
+wantedDepth_name_juan_hardened	Juan
+wantedDepth_juan_arrest_client	De novo? Qual é, eu nem peguei muita coisa dessa vez. Você sabe como é aqui embaixo.
+wantedDepth_juan_arrest_sec	É esse aí. Mesma ficha da última vez - e da vez antes dessa.
+wantedDepth_juan_hardened_1	Você de novo. É, eu sei, eu sei - lá vamos nós de novo, né? Só que dessa vez eu não tô pedindo com educação.
+wantedDepth_juan_hardened_2	Implorar nunca mudou nada pra mim aqui embaixo, então eu parei de tentar. Pega o que você vai pegar.
+wantedDepth_name_real_security_officer	Oficial da Segurança
+wantedDepth_leroy_tipoff_1	Um aviso rápido, já que você toca uma loja aqui: não tem nenhuma inspeção VIP na agenda de hoje. Nenhuma. Se alguém mostrar um distintivo e disser o contrário, não é um dos nossos.
+wantedDepth_leroy_tipoff_2	Só achei que você ia preferir ouvir isso de um oficial de verdade do que descobrir do jeito difícil.
+wantedDepth_leroy_followup_1	Aquele impostor que tentou o golpe da 'inspeção VIP de rotina' com você? Pego. Terceira loja onde ele tentou essa conversa esse mês. O cara se dedicou ao papel, isso eu admito.
+wantedDepth_name_lower_levels_neighbor	Vizinho dos Níveis Inferiores
+wantedDepth_bailey_followup_1	Você que entregou o James Bailey? O cara dos cartazes de procurado. O apartamento dele já foi esvaziado. O senhorio não perdeu tempo.
+wantedDepth_bailey_followup_2	Nada pessoal. Só achei que você ia querer saber que acabou.
+varDlg_merchant_normal_1	Mais um dia, mais um livro-caixa pra fechar. Mostra o que você tem, eu tô comprando.
+varDlg_merchant_normal_2	Não esperava voltar tão cedo, mas cá estou. Negócio é negócio.
+varDlg_merchant_normal_3	Você mantém as prateleiras cheias, eu mantenho o dinheiro girando. Vamos ver o que você tem.
+varDlg_merchant_normal_4	Sem papo furado hoje, ainda tenho mais três paradas antes do fim do turno. O que tem aí?
+varDlg_merchant_normal_5	Os preços em todo lugar tão uma piada ultimamente. Pelo menos você é direto comigo.
+varDlg_merchant_good_1	Você de novo - ótimo. Sinceramente, parei de perder tempo com as outras lojas. Aqui é minha parada agora.
+varDlg_merchant_good_2	Achei melhor vir direto até você dessa vez. Você nunca tentou me passar a perna, e isso é mais raro do que devia.
+varDlg_merchant_good_3	Meu orçamento tá maior do que era, e a maior parte tá acabando com você. Lembra disso.
+varDlg_merchant_good_4	Eu falo desse lugar pros outros compradores da minha rota. Não deixa subir à cabeça.
+varDlg_merchant_good_5	O mesmo esquema de sempre, né? A essa altura confio mais nos seus números do que na minha calculadora.
+varDlg_merchant_bad_1	Vamos fazer isso rápido e com educação. Não esqueci o que aconteceu aqui da última vez.
+varDlg_merchant_bad_2	Só voltei porque minha rota não me dá escolha. Deixa as mãos onde eu possa ver.
+varDlg_merchant_bad_3	Nada de movimento brusco, beleza? Já ouvi histórias sobre essa loja, e vivi pelo menos uma delas.
+varDlg_merchant_bad_4	Eu entrava aqui sem pensar duas vezes. Isso mudou. Vamos acabar logo com isso.
+varDlg_merchant_bad_5	Minha supervisora perguntou por que eu me encolho toda vez que passo por essa banca. Não tive uma boa resposta pra ela.
+varDlg_merchant_heat_1	As notícias correm rápido nesses corredores. O pessoal anda nervoso, e pelo jeito com razão.
+varDlg_merchant_heat_2	Ouvi dizer que teve confusão por aqui recentemente. Não me impediu de vir, mas tá na minha cabeça.
+varDlg_merchant_heat_3	Todo mundo na minha rota tá comentando como as coisas ficaram pesadas. Espero que isso não esteja chegando em você.
+varDlg_merchant_heat_4	Confesso que olhei as saídas quando entrei. Todo cuidado é pouco do jeito que as coisas andam.
+varDlg_merchant_heat_5	Negócio como sempre, acho, mesmo com toda a confusão recente. Não vamos piorar.
+varDlg_merchant_eventharsh_1	A Segurança tá infestando os corredores ultimamente. Minha rota inteira levou o dobro do tempo hoje.
+varDlg_merchant_eventharsh_2	Acho que você também reparou nas patrulhas extras. Comprar e vender virou um sacrifício.
+varDlg_merchant_eventharsh_3	Difícil chegar em qualquer lugar hoje em dia sem ser parado e revistado. Pelo menos aqui é rapidinho.
+varDlg_merchant_eventharsh_4	Todo mundo tá tenso com a Segurança apertando do jeito que tá. Não vamos fazer um ao outro esperar.
+varDlg_merchant_eventharsh_5	Quase não consegui chegar - posto de controle pra todo lado. Vamos fazer a viagem valer a pena.
+varDlg_merchant_eventlenient_1	Mal vi uma patrulha no caminho. Uma boa mudança de ritmo, não que eu esteja reclamando.
+varDlg_merchant_eventlenient_2	A Segurança tá sobrecarregada ultimamente, pelo que ouvi. Bom pros negócios, ruim pro resto, acho.
+varDlg_merchant_eventlenient_3	Menos postos de controle significa que finalmente consigo fazer minhas rondas no horário.
+varDlg_merchant_eventlenient_4	As coisas deram uma acalmada por aqui ultimamente. Deixa negócios assim bem menos estressantes.
+varDlg_merchant_eventlenient_5	Não que eu ligue pro sossego, mas me faz pensar no que não tá sendo vigiado.
+varDlg_junker_normal_1	Tenho um lote de sucata que dá mais trabalho do que vale pra carregar adiante. Vai comprar?
+varDlg_junker_normal_2	Não pergunta de onde veio. Pergunta quanto vale.
+varDlg_junker_normal_3	Eu reviro o que todo mundo joga fora. Parte disso vale alguma coisa, acredite se quiser.
+varDlg_junker_normal_4	Lixo é lixo até alguém pagar por ele. Vamos ver se hoje é esse dia.
+varDlg_junker_normal_5	Passei a semana toda rastejando pelos túneis de baixo. Tenho a sucata pra provar.
+varDlg_junker_good_1	Você é um dos poucos que não me oferece mixaria por princípio. Eu lembro disso.
+varDlg_junker_good_2	Guardei as coisas boas especialmente pra sua banca. Achei que você ia pagar justo.
+varDlg_junker_good_3	Nos túneis dizem que dá pra negociar numa boa com você. Já tava na hora de alguém falar isso na sua cara.
+varDlg_junker_good_4	Não confio meus achados a muitas lojas. A sua conquistou isso, até agora.
+varDlg_junker_good_5	De volta, como sempre. Você sabe que eu só volto onde o negócio não fede.
+varDlg_junker_bad_1	Vou ser rápido. Da última vez que eu tava num lugar assim, alguém sacou uma arma. Não tô a fim de repeteco.
+varDlg_junker_bad_2	Nada de gracinha, beleza? Já vi o que pode acontecer em lojas tipo essa.
+varDlg_junker_bad_3	Deixa as mãos à vista e a gente sai dessa numa boa.
+varDlg_junker_bad_4	Só voltei porque a sucata vale mais que meus nervos agora. Não testa essa conta.
+varDlg_junker_bad_5	Ouvi o que aconteceu aqui. Vim ver com meus próprios olhos se ainda é verdade. Vamos só negociar e eu vou embora.
+varDlg_junker_heat_1	Os túneis tão fervendo com papo de confusão lá em cima. Deixa um scav nervoso carregando qualquer coisa de valor.
+varDlg_junker_heat_2	Muito papo ultimamente sobre lojas pegando pesado com cliente. Espero que seja exagero.
+varDlg_junker_heat_3	Escolhi uma semana ruim pra carregar sucata a céu aberto, pelo que tô ouvindo.
+varDlg_junker_heat_4	Todo mundo lá embaixo tá tenso. Pelo jeito tá subindo pra cá também.
+varDlg_junker_heat_5	Vou negociar rápido e voltar pro subsolo. Prefiro não ser pego na rua com essa tensão toda.
+varDlg_junker_eventharsh_1	A Segurança tá varrendo os Níveis Inferiores pesado ultimamente. Tive que dar a volta longa só pra chegar aqui.
+varDlg_junker_eventharsh_2	Não dá pra mover um carrinho de sucata sem ser parado duas vezes hoje em dia. Ridículo.
+varDlg_junker_eventharsh_3	Ouvi dizer que tão apertando em todo lugar. Claro - justo quando eu tô com o carrinho cheio.
+varDlg_junker_eventharsh_4	Tem patrulha pra todo lado agora. Melhor não enrolar.
+varDlg_junker_eventharsh_5	Todo mundo lá embaixo tá de cabeça baixa com essa Segurança extra por aí. Esperto, provavelmente.
+varDlg_junker_eventlenient_1	As patrulhas sumiram ultimamente. Faz semanas que eu não tinha uma corrida tão tranquila.
+varDlg_junker_eventlenient_2	Acho que a Segurança tem problemas maiores que um sucateiro agora. Por mim tudo bem.
+varDlg_junker_eventlenient_3	Ninguém tá revistando carrinho como antes. Timing bom do meu lado.
+varDlg_junker_eventlenient_4	As coisas ficaram quietas lá em cima. Facilita o transporte, no mínimo.
+varDlg_junker_eventlenient_5	Não tô reclamando das patrulhas mais leves, mas faz pensar no que eles não tão vigiando.
+varDlg_charity_normal_1	Os preços subiram de novo. Achei que uma loja como essa podia precisar de uma mão pra manter as prateleiras cheias.
+varDlg_charity_normal_2	Ofereço meu tempo onde mais precisam hoje em dia. Parece que é aqui, por enquanto.
+varDlg_charity_normal_3	Alguém precisa garantir que os Níveis Inferiores não fiquem com as prateleiras vazias. Pode muito bem ser eu.
+varDlg_charity_normal_4	Não liga pra mim - só vou deixar o que eu puder e sigo meu caminho.
+varDlg_charity_normal_5	Sei que é um gesto pequeno diante de tudo. Ainda assim é melhor que não fazer nada.
+varDlg_charity_good_1	Sempre me sinto melhor sabendo que o que eu trago chega mesmo nas pessoas, logo aqui.
+varDlg_charity_good_2	Você toca uma loja honesta. Isso importa mais pra mim do que você imagina.
+varDlg_charity_good_3	Indiquei esse lugar pra algumas pessoas do meu círculo. Achei que elas deviam saber onde o bem é feito de verdade.
+varDlg_charity_good_4	Toda vez que eu passo aqui, lembro por que continuo escolhendo essa loja em vez das outras.
+varDlg_charity_good_5	Confiança é rara hoje em dia. Você conquistou a minha, se é que isso vale alguma coisa.
+varDlg_charity_bad_1	Ouvi o que aconteceu aqui. Confesso que quase não vim. Mas as pessoas ainda precisam de ajuda, de qualquer jeito.
+varDlg_charity_bad_2	Não vou fingir que tô totalmente à vontade aqui, pelo que ouvi. Mesmo assim, as prateleiras não se enchem sozinhas.
+varDlg_charity_bad_3	Tô confiando que o que aconteceu antes foi um caso isolado. Pelo bem de todo mundo, espero que sim.
+varDlg_charity_bad_4	Um amigo me alertou sobre esse lugar. Vim mesmo assim. Digamos que vou ser breve.
+varDlg_charity_bad_5	Vou ser sincero, hesitei lá fora antes de entrar. A necessidade venceu os nervos, por pouco.
+varDlg_charity_heat_1	Tem uma tensão de verdade no ar ultimamente, não acha? Mais um motivo pras pessoas terem o básico garantido.
+varDlg_charity_heat_2	Ouvi coisas preocupantes sobre a agitação recente por aqui. É parte do motivo de eu continuar fazendo essas rondas.
+varDlg_charity_heat_3	Todo mundo parece tenso ultimamente. O mínimo que posso fazer é garantir que ninguém fique sem nada também.
+varDlg_charity_heat_4	As coisas tão mais tensas que o normal nos Níveis Inferiores. Espero que isso não esteja subindo pra cá.
+varDlg_charity_heat_5	Com tudo que tá rolando ultimamente, achei que passar aqui era mais importante do que nunca.
+varDlg_charity_eventharsh_1	A Segurança tá apertando pesado pra onde quer que eu olhe. Até chegar aqui deu trabalho.
+varDlg_charity_eventharsh_2	Com todos esses postos de controle, quase dei meia-volta. Mas as pessoas ainda precisam do que eu trago.
+varDlg_charity_eventharsh_3	É uma época estranha pra andar por aí com suprimentos, com a Segurança apertada desse jeito.
+varDlg_charity_eventharsh_4	Tive que me explicar pra três oficiais diferentes só pra chegar nesse nível. Valeu a pena, acho.
+varDlg_charity_eventharsh_5	Todo mundo tá meio tenso com tanta Segurança por perto. Espero que uma prateleira cheia ajude, nem que seja um pouco.
+varDlg_charity_eventlenient_1	A Segurança tá surpreendentemente ausente ultimamente. Pelo menos deixa essas rondas bem mais fáceis.
+varDlg_charity_eventlenient_2	Menos patrulhas significa que finalmente posso focar em levar suprimentos onde precisam.
+varDlg_charity_eventlenient_3	Tá mais calmo lá fora do que fazia tempo. Vou aproveitar a calmaria enquanto dura.
+varDlg_charity_eventlenient_4	Ninguém me parou nenhuma vez no caminho. Pequenas bênçãos, imagino.
+varDlg_charity_eventlenient_5	As coisas acalmaram o bastante pra eu fazer uma parada extra hoje. Sorte no timing, eu diria.
+varDlg_thief_normal_1	Tenho umas mercadorias que caíram da traseira de um cargueiro, se é que você me entende. Tem interesse?
+varDlg_thief_normal_2	Sem perguntas sobre de onde veio, e eu não pergunto o que você faz com isso. Fechado?
+varDlg_thief_normal_3	Tô com pressa hoje, tenho compromisso. Quanto você me dá por isso?
+varDlg_thief_normal_4	Meia Estação compra de gente como eu, admitindo ou não. Você não é diferente.
+varDlg_thief_normal_5	Mercadoria de qualidade, papelada duvidosa. Você já sabe como funciona.
+varDlg_thief_good_1	Você nunca me fez as perguntas erradas. Isso vale a volta.
+varDlg_thief_good_2	Achei melhor trazer as coisas boas pra você primeiro dessa vez. Você mereceu.
+varDlg_thief_good_3	Os outros receptadores me pechincham até o osso. Você não. Eu lembro quem me trata justo.
+varDlg_thief_good_4	De volta. A essa altura você é basicamente meu comprador fixo, e eu não falo isso de muitos lugares.
+varDlg_thief_good_5	Eu não confio fácil, mas confio em você com essas coisas. Rapidinho, como sempre.
+varDlg_thief_bad_1	Não vamos repetir a última vez. Troca rápida, sem confusão, e eu sumo.
+varDlg_thief_bad_2	Ouvi o que aconteceu aqui. Só voltei porque o preço ainda é melhor que em qualquer lugar.
+varDlg_thief_bad_3	Deixa essa arma onde eu possa ver ela parada. A gente sabe por que eu tô falando isso.
+varDlg_thief_bad_4	Eu não me assusto fácil, mas esse lugar me dá motivo. Vamos só resolver isso.
+varDlg_thief_bad_5	Meus contatos me falaram pra ficar longe dessa banca. Vim mesmo assim, contra o bom senso.
+varDlg_thief_heat_1	Dizem nas ruas que a Estação inteira anda nervosa ultimamente. Boa hora pra mover mercadoria rápido e na moita.
+varDlg_thief_heat_2	Ouvi que teve confusão por aqui. Mais um motivo pra ser rápido.
+varDlg_thief_heat_3	Todo mundo tá tenso agora, o que normalmente significa preço melhor pra gente como eu.
+varDlg_thief_heat_4	Tempos tensos são bons pros negócios, se você sabe onde vender. Achei que era aqui.
+varDlg_thief_heat_5	Muita energia nervosa no ar ultimamente. Não vamos piorar - só a troca, depois eu vazo.
+varDlg_thief_eventharsh_1	A Segurança tá infestando tudo ultimamente. Tive que pegar três caminhos diferentes só pra chegar aqui limpo.
+varDlg_thief_eventharsh_2	Hora ruim pra carregar mercadoria assim, com as patrulhas do jeito que tão. Vamos ser rápidos.
+varDlg_thief_eventharsh_3	Todo mundo tá na moita com a Segurança apertando desse jeito. Jogada esperta, sinceramente.
+varDlg_thief_eventharsh_4	Posto de controle pra todo lado agora. Tô correndo um risco de verdade só de estar parado aqui.
+varDlg_thief_eventharsh_5	Ouvi que tão apertando o cerco de verdade ultimamente. Claro que eu ia estar com a carga cheia agora.
+varDlg_thief_eventlenient_1	A Segurança tá praticamente fazendo vista grossa ultimamente. Boa hora pra quem tá no meu ramo.
+varDlg_thief_eventlenient_2	As patrulhas sumiram. Fazia tempo que eu não tinha uma corrida tão tranquila.
+varDlg_thief_eventlenient_3	Ninguém tá revistando quase nada hoje em dia. Bom pra nós dois.
+varDlg_thief_eventlenient_4	As coisas ficaram quietas lá em cima, o que significa que o movimento aumenta aqui embaixo.
+varDlg_thief_eventlenient_5	Não tô reclamando da Segurança mais leve, mas faz pensar no que tá passando batido.
+varDlg_supplier_normal_1	Tenho um lote fresco de suprimentos, direto das rotas dos Níveis Inferiores. Vai comprar hoje?
+varDlg_supplier_normal_2	Tô carregando essa carga metade do dia. Faz a viagem valer a pena e a gente sai os dois satisfeitos.
+varDlg_supplier_normal_3	A mesma entrega confiável de sempre. O que você precisa repor?
+varDlg_supplier_normal_4	Fazendo meu circuito de sempre. Achei que suas prateleiras precisavam de um reforço.
+varDlg_supplier_normal_5	Fornecimento honesto, preço honesto. Vamos ver o que você precisa.
+varDlg_supplier_good_1	Você é uma das paradas mais fáceis da minha rota toda. Valorizo um lojista que não me pechincha até o chão.
+varDlg_supplier_good_2	Guardei pra você a primeira escolha do lote bom dessa vez. Você já mereceu.
+varDlg_supplier_good_3	Eu falo pros outros entregadores que essa é uma parada confiável. Não me faz passar por mentiroso.
+varDlg_supplier_good_4	De volta, mesmo horário de sempre. Dá pra acertar o relógio por essa entrega a essa altura.
+varDlg_supplier_good_5	Confiança é via de mão dupla na minha rota, e você mais que conquistou a sua.
+varDlg_supplier_bad_1	Vou fazer a entrega curta hoje. Ouvi o bastante sobre esse lugar pra querer ser rápido.
+varDlg_supplier_bad_2	Quase desviei dessa parada depois do que ouvi. Vamos só mover os suprimentos.
+varDlg_supplier_bad_3	Sem confusão hoje, beleza? Ainda tenho uma rota inteira pela frente.
+varDlg_supplier_bad_4	Meu supervisor marcou essa loja depois do que aconteceu aqui. Ainda tô vindo, mas tô de olho.
+varDlg_supplier_bad_5	As notícias correm na minha rota mais rápido do que você imagina. Vamos só fazer a entrega.
+varDlg_supplier_heat_1	Ouvi que teve confusão séria por aqui ultimamente. Não muda o cronograma de entrega, mas tá na minha cabeça.
+varDlg_supplier_heat_2	Todo mundo na minha rota tá comentando como as coisas ficaram pesadas. Se cuida por aí.
+varDlg_supplier_heat_3	Semana tensa pra todo lado, pelo que tô ouvindo. Vamos só terminar essa entrega.
+varDlg_supplier_heat_4	Confesso que conferi o manifesto duas vezes antes de vir, com todo esse falatório recente.
+varDlg_supplier_heat_5	As coisas tão um pouco mais pesadas que o normal ultimamente. Espero que isso não esteja chegando na sua loja.
+varDlg_supplier_eventharsh_1	A Segurança tá parando todo carrinho na minha rota ultimamente. Essa entrega levou o dobro do tempo.
+varDlg_supplier_eventharsh_2	Tive que mostrar meu manifesto em três postos de controle diferentes só pra chegar aqui. Ridículo, sinceramente.
