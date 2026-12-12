@@ -33,6 +33,10 @@ public static class PleaTalk
     private const string MoreLabel = "Tell me more.";
     private const string NothingLabel = "I've got nothing for you today.";
     private const string CantLabel = "I can't help today.";
+    // The game writes an answer's bubble from the first line of its reply, so
+    // these are both the label and what the player says.
+    private const string ClinicLabel = "I'll pay her place in the clinic queue. (80₵)";
+    private const string BedLabel = "I'll pay for a detox bed at the clinic. (60₵)";
     private const string Lower = "FACTION_LOWER_LEVEL";
     private const string Market = "FACTION_BLACK_MARKET";
 
@@ -107,16 +111,17 @@ public static class PleaTalk
         bool empty = matching == 0;
         List<Option> opts = new List<Option>();
         opts.Add(new Option { Icon = "ok", Label = "I'll see what I can do.", Next = Reply(id, "promise", p), Act = () => Set(id, "promise"), Keep = empty ? 50 : 90 });
-        opts.Add(new Option { Icon = "question", Label = MoreLabel, Next = MoreAbout(c), Act = () => Set(id, "asked"), Keep = 10 });
+        Option more = new Option { Icon = "question", Label = MoreLabel, Next = MoreAbout(c), Act = () => Set(id, "asked"), Keep = 10 };
+        opts.Add(more);
 
         Option special = null;
         switch (id)
         {
             case "sickChildCaretaker":
-                special = new Option { Icon = "coin", Label = "I'll pay her clinic queue fee. (80₵)", Next = Reply(id, "clinic", p), Act = () => PayClinic(c, id, 80), Enabled = () => Cash() >= 80 };
+                special = new Option { Icon = "coin", Label = ClinicLabel, Next = Reply(id, "clinic", p), Act = () => PayClinic(c, id, 80), Enabled = () => Cash() >= 80 };
                 break;
             case "desperateAddict":
-                special = new Option { Icon = "coin", Label = "I'll pay for a clinic bed. (60₵)", Next = Reply(id, "bed", p), Act = () => PayBed(id, 60), Enabled = () => Cash() >= 60 };
+                special = new Option { Icon = "coin", Label = BedLabel, Next = Reply(id, "bed", p), Act = () => PayBed(id, 60), Enabled = () => Cash() >= 60 };
                 break;
             case "lover":
                 special = new Option { Icon = "question", Label = "Sit down. Talk to me first.", Next = Reply(id, "talk", p), Act = () => TalkDown(id) };
@@ -149,6 +154,20 @@ public static class PleaTalk
         // too many throws inside the game. Drop the least needed first
         // ("Tell me more." always goes first), keeping the order shown.
         int max = MaxChoices();
+        AddKept(ask, opts, max);
+
+        // After their story the same answers come back, without "Tell me more."
+        Dialogue end = more.Next;
+        while (end.nextDialogue != null)
+        {
+            end = end.nextDialogue;
+        }
+
+        AddKept(end, opts.Where(o => o != more).ToList(), max);
+    }
+
+    private static void AddKept(Dialogue ask, List<Option> opts, int max)
+    {
         List<Option> kept = opts.OrderByDescending(o => o.Keep).Take(max).ToList();
         foreach (Option o in opts)
         {
@@ -312,11 +331,11 @@ public static class PleaTalk
                     ? One("Fair. Straight answers are rare down here.", "Huh. At least you didn't waste my time.", "Right. Nobody's problem. That's how people die down here.", "No promises, no lies. My crew can live with that.")
                     : One("...Right. Of course it isn't.", "It never is, for people like you.", "I'll remember that. So will everyone I know.", "Fine. Fine. I'll figure it out myself."));
             case "clinic":
-                return Line("Take this to the clinic. Tell them it covers her place in the queue.", One("You'd do that? For someone you don't know? I... thank you.", "The queue fee? That's... that's tonight, then. Not three weeks.", "I'll go straight there. Straight there.", "Nobody's ever paid for anything of ours. Thank you."));
+                return Line(ClinicLabel, One("You'd do that? For someone you don't know? I... thank you.", "The queue fee? That's... that's tonight, then. Not three weeks.", "I'll go straight there. Straight there.", "Nobody's ever paid for anything of ours. Thank you."));
             case "bed":
-                return Line("I'll pay for a bed at the clinic. Detox, not a fix.", One("A bed. Yeah. Maybe. I'll... I'll think about it.", "Detox. Right. Sure. ...Thanks, I guess.", "You're paying? For me? ...I'll try. I'll try.", "That's not what I asked for. But okay."));
+                return Line(BedLabel, One("A bed. Yeah. Maybe. I'll... I'll think about it.", "Detox. Right. Sure. ...Thanks, I guess.", "You're paying? For me? ...I'll try. I'll try.", "That's not what I asked for. But okay."));
             case "kind":
-                return Line(id == "sickLowers" ? "Medicine's at cost for you today." : id == "thirstySpacer" ? "Water's at cost for you today." : "Food's at cost for you today.", One("At cost? ...Thank you. I mean it.", "You're not having me on? Thanks.", "That's decent of you. Really.", "At cost. Huh. I'll tell the others."));
+                return Line(KindLabel(id), One("At cost? ...Thank you. I mean it.", "You're not having me on? Thanks.", "That's decent of you. Really.", "At cost. Huh. I'll tell the others."));
             case "talk":
                 return Line("Sit down a minute. Tell me what actually happened.", One("...", "...Fine. One minute.", "Why do you even care?", "...Okay. Okay. From the start."));
             case "sec":

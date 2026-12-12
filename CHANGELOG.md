@@ -3,6 +3,8 @@
 ## 1.0.34
 - **Lower Level Inventors from older saves get a name.** 1.0.14 made them ordinary people, but records created before that kept "Lower Level Inventor" as their name. They now get a real name when the save loads.
 - **No "has turned up today" toast** when a cut character like Billy comes in. They show up at the counter like anyone else.
+- **Plea answers say what they are.** The answer bubbles now read "I'll pay her place in the clinic queue. (80₵)", "I'll pay for a detox bed at the clinic. (60₵)" and "Medicine at cost for you. (-40%)", with the cost shown.
+- **"Tell me more." keeps the conversation going.** After their story you get the same answers again.
 
 ## 1.0.33
 - **One-item buyers retuned.** +35% over market for the one item (+55% from a friendly regular, +15% if they or their faction dislike you), and 1.5× their usual budget. 1.0.29's +100–300% and 2.5× budget were far too generous.
