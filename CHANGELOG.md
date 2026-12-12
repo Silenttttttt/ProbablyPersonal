@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.32
+- **Killing someone sticks.** Their family never forgives you: the grudge is permanent (worse prices, cold lines); blood money only shortens how long they stay away.
+- **An apology has to be believed.** About 40% of the time (60% from a trusting relative, 20% from a sharp-eyed one, 15 less for each other killing in the last two weeks), and never if you'd robbed the person you shot. Not believed: they go to Security and come back angry later.
+- **Families talk to Security.** Unless they took your money, believed your story or accepted your apology, the relative gives Security a statement: it adds to your manslaughter record and brings inspections sooner.
+- **Difficulty scales the mod's consequences.** Reputation already did (it goes through the game). Now the rest does too: Cozy ×0.6, Normal ×1, Hard ×1.25, Challenge ×1.5, Custom by its reputation-loss setting. That covers crime filed for robberies and statements, how long Security keeps the shotgun, grudge prices, Fear, blood money, and how likely people are to report you, wreck your counter, hit back or believe your apology.
+
 ## 1.0.31
 - **Facing the family of someone you killed.** The relative who "knows who killed them" no longer walks in to trade. They come to face you: they name who they lost and what they were to them, and you answer:
   - **"I'm sorry."** Mends nothing, but they won't come back for more, and a few weeks later the hatred goes out of them.

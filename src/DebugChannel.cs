@@ -54,7 +54,7 @@ public static class DebugChannel
         string[] parts = command.Split(new[] { ' ' }, 2);
         string verb = parts[0].Trim().ToLowerInvariant();
         string rest = parts.Length > 1 ? parts[1].Trim() : "";
-        bool menuSafe = verb == "ping" || verb == "ui" || verb == "click" || verb == "screenshot";
+        bool menuSafe = verb == "ping" || verb == "ui" || verb == "click" || verb == "screenshot" || verb == "loadsave";
         if (!menuSafe && !Loaded())
         {
             return "no save loaded (scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ")";
