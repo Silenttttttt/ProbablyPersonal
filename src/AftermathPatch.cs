@@ -272,10 +272,21 @@ public static class Aftermath
 
     // ----- power bill ----------------------------------------------------
 
+    // Power Hijack replaces the power bill (the game hides the service row and
+    // the shop runs on the tapped line), so it counts as power on.
     public static bool PowerOn()
     {
+        bool hijack = false;
+        try
+        {
+            hijack = NetworkUpgrade.IsPowerHijackUnlocked();
+        }
+        catch (Exception)
+        {
+        }
+
         StoreService power = StoreService.GetPowerService();
-        return power != null && power.IsActive();
+        return hijack || (power != null && power.IsActive());
     }
 
     // A dark shop loses some of the better-off walk-in trade.

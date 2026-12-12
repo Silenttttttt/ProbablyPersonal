@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.30
+- **Power Hijack counts as power.** With the hijack the game drops the power bill, but the mod still called the shop dark: it showed the "power service off" line and turned some better-off customers away. A hijacked line now keeps the lights on for everything the mod checks (dark-shop customers, storefront attacks).
+
 ## 1.0.29
 - **Newspaper keeps the game's own news.** With several of the mod's stories, the game's events (price surges, shortages, contests) could be pushed off the page. They now always keep a card of their own. Up to two extra stories go into the empty space under a short card, with a dividing line and a headline like the paper's own, and a story that doesn't fit runs the next morning.
 - **People tab portraits** of some engineers and other packed portraits were zoomed in and cut off; they're framed like everyone else's.
