@@ -2661,9 +2661,10 @@ public static class People
                 continue;
             }
 
-            // Filed as one-of-a-kind by an older version although only a job.
+            // Filed as one-of-a-kind by an older version although only a job
+            // (before 1.0.14 every "Lower Level Inventor" walk-in was kept as a story character).
             string arch = (p.Archetype ?? "").ToLowerInvariant();
-            if (p.Unique && p.Name == p.Role && !IsCharacterName(p.Name) && arch.IndexOf("wanted", StringComparison.Ordinal) < 0 && !KeyTokens.Any(t => arch.Contains(t)))
+            if (p.Unique && p.Name == p.Role && !IsCharacterName(p.Name) && arch.IndexOf("wanted", StringComparison.Ordinal) < 0 && TokenOf(arch) == null)
             {
                 p.Unique = false;
             }
