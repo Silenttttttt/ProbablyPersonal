@@ -218,18 +218,19 @@ public static class Barter
         Terms deal = TermsFor(c);
         int StepPercent = deal.Step;
         int MaxExtra = deal.Cap;
+        string S = StepPercent + "%", M = MaxExtra + "%";
         string[] offers =
         {
-            "Got any " + what + "? Each one you bring me, I knock another " + StepPercent + "% off. Up to " + MaxExtra + "% more.",
-            "Tell you what: sell me some " + what + " and the discount gets better. " + StepPercent + "% per piece, " + MaxExtra + "% at most.",
-            "I'm short on " + what + ". Help me out and I'll sweeten the deal, " + StepPercent + "% a piece.",
-            "Trade me " + what + " and I'll go lower. Every piece is another " + StepPercent + "% off, up to " + MaxExtra + "%.",
-            "Here's the thing. I need " + what + ". You've got " + what + "? Then we both win: " + StepPercent + "% off for each, stops at " + MaxExtra + "%.",
-            "Price is the price. Unless you've got " + what + " back there. Then it drops " + StepPercent + "% a piece. Not past " + MaxExtra + "%, don't get greedy.",
-            "My people are short on " + what + ". Bring some to the counter and I'll take " + StepPercent + "% off per piece, as far as " + MaxExtra + "%.",
-            "I'd rather trade than haggle. " + Capital(what) + " for a better price: " + StepPercent + "% each, " + MaxExtra + "% tops.",
-            "Credits are fine. " + Capital(what) + " is better. Every one knocks " + StepPercent + "% off what I'm selling, up to " + MaxExtra + "%.",
-            "You want a discount? Everyone does. Give me " + what + " and you'll get one: " + StepPercent + "% for each piece, capped at " + MaxExtra + "%."
+            "Got any " + what + "? Each one you sell me takes another " + S + " off what I'm selling, up to " + M + ".",
+            "Tell you what: sell me some " + what + " and I'll take " + S + " off my prices for each one, " + M + " at most.",
+            "I'm short on " + what + ". Sell me some and I'll knock " + S + " off my goods per piece, up to " + M + ".",
+            "Trade me " + what + " and I'll go lower: " + S + " off my prices for every piece, up to " + M + ".",
+            "I need " + what + ". You've got " + what + "? Then we both win: " + S + " off my goods for each one, stops at " + M + ".",
+            "Price is the price. Unless you sell me " + what + ": then it drops " + S + " a piece. Not past " + M + ", don't get greedy.",
+            "My people are short on " + what + ". Sell me some and my prices drop " + S + " per piece, as far as " + M + ".",
+            "I'd rather trade than haggle. Sell me " + what + " and every piece takes " + S + " off what I'm selling, up to " + M + ".",
+            "Credits are fine. " + Capital(what) + " is better: each one you sell me knocks " + S + " off my prices, up to " + M + ".",
+            "You want a discount? Sell me " + what + ". " + S + " off my goods for each piece, capped at " + M + "."
         };
 
         // Find the line where they offer the wholesale discount.

@@ -365,9 +365,9 @@ public static class Talk
     {
         "People keep saying their neighbours aren't themselves anymore. You hear that too?",
         "My block put a lock on the stairwell. Nobody says why. Everybody knows why.",
-        "I check people's eyes now. Did you check mine?",
-        "They say it moves through families. I stopped visiting mine.",
-        "Somebody's cousin came home wrong last week. Smiling. Always smiling."
+        "I check people's eyes for aug tells now. Did you check mine?",
+        "They say the augs spread through families. I stopped visiting mine.",
+        "A neighbour's cousin got taken over by an aug last week. Still smiles at everyone like nothing happened."
     };
 
     // ----- temperament ----------------------------------------------------
