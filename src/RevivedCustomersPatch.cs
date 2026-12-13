@@ -389,6 +389,7 @@ public static class RevivedCustomersHelper
         // result: no gap existed here to begin with - a revived archetype
         // that was previously shot (or traded well) already gets the same
         // trade-trust bias as any other archetype, no fix needed.
+        ModSafety.Try("RevivedText.Localize", () => RevivedText.Localize(client));
         manager.AddClient(client);
         _lastSpawnDayCounter = today;
     }

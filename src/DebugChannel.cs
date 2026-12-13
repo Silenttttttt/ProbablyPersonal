@@ -266,6 +266,7 @@ public static class DebugChannel
         { "board2", StoreClientListStory.CreateStoryAppraisalBoard2 },
         { "promo", StoreClientListAppraisal.CreatePromotionOffer },
         { "volunteer", StoreClientListEvent.CreateClinicVolunteerClient },
+        { "manifesto", StoreClientListUnused.CreateRevManifesto },
         { "foodseller", StoreClientListSupplier.CreateScavFoodSeller },
         { "wanted3", StoreClientListWanted.CreateWanted3 },
         { "medseller", StoreClientListSupplier.CreateScavMedSeller },

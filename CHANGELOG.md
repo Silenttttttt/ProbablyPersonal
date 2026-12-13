@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.47
+- **The Revolution recruiter gets a name and no longer promises a gift.** He is unfinished content from the game's files that the mod brings back: the game files him as wanted with no poster of his own, so the mod took him for a fugitive and kept "Revolutionary" as his name; now he is a person like any other recruiter. His last line was "Here, take this. Read it when you have a quiet moment." and he handed over nothing (the game never finished him); he now ends without promising anything.
+- **The customers the mod brings back from the game's files now speak your language.** Their lines were written in English straight into the game's code; they go through the mod's translations now (all five languages).
+- **No line twice in the night report.** "One of your contacts has informed you that an Aug has visited your store yesterday." came once per aug that left alive; a line already in the report is not added again.
+
 ## 1.0.46
 - **Nobody wears someone else's uniform.** Every person gets a head of their own, and when the faces of their class ran out the mod handed out any free face, lab coats, scrubs and overalls included: a scav in a medic's coat, a citizen in a chemist's. Uniforms now go only to the jobs the game itself dresses that way (nurses, chemists, repairmen, farmers, chefs, mercs...); everyone else stays in their own clothes, sharing a face if they must. Saves are fixed on load.
 - **The choker under a grey-haired woman's chin is gone.** Her head came from a portrait wearing one, and the band floated under her jaw on the lab-coat faces she was put on.

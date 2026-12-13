@@ -918,7 +918,11 @@ public static class People
         }
 
         int today = Today();
-        bool wanted = !string.IsNullOrEmpty(c.wantedPosterId);
+        // The game files anyone it marks wanted under a poster; with no poster
+        // of their own it uses their type. The Revolution recruiter the mod
+        // brings back is wanted that way (for "inciting a riot"), but he is
+        // one of many recruiters, not a fugitive: he gets a name like anyone.
+        bool wanted = !string.IsNullOrEmpty(c.wantedPosterId) && c.identifier != "revManifesto";
         Person person;
 
         if (IsUnique(c) || wanted)
