@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 
@@ -222,6 +223,28 @@ public static class Infection
         Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The morgue found the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
             + (eased.Count > 0 ? " " + string.Join(", ", eased.ToArray()) + Tr.T(" no longer blame you.") : "")
             + (withdrawn ? Tr.T(" Security dropped the manslaughter statements.") : ""), Notice.Good);
+    }
+
+    // Saves from before 1.0.42: a taken person shot unseen stayed an
+    // innocent for good. Anyone still blamed for one gets the morgue too.
+    public static void OnLoaded()
+    {
+        int today = People.Today();
+        foreach (Person p in People.State.All.Values)
+        {
+            if (p.Fate != People.Dead || p.AugDay < 0 || p.AugTruthDay >= 0)
+            {
+                continue;
+            }
+
+            string killed = "you killed " + p.Name;
+            bool blamed = People.State.All.Values.Any(q => q.Fate == People.Alive
+                && (q.BloodFor == p.Name || (q.GrudgeWhy != null && q.GrudgeWhy.StartsWith(killed, StringComparison.Ordinal))));
+            if (blamed)
+            {
+                p.AugTruthDay = Math.Max(today + 1, p.FateDay + 2 + Rng.Next(4));
+            }
+        }
     }
 
     // Each morning: truths whose day has come.

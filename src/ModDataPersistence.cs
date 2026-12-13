@@ -164,6 +164,7 @@ public static class ModDataPersistence
         }
 
         People.Load(modData);
+        ModSafety.Try("Infection.OnLoaded", Infection.OnLoaded);
         Aftermath.Load(modData);
         Clerk.Load(modData);
         Naloxgone.Load(modData);
