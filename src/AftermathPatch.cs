@@ -1307,6 +1307,7 @@ public static class Aftermath
         ModSafety.Try("Gunpoint.Settle", Gunpoint.Settle);
         ModSafety.Try("Gunpoint.SentenceWarning", Gunpoint.SentenceWarning);
         ModSafety.Try("Infection.Spread", Infection.Spread);
+        ModSafety.Try("Infection.RevealDue", Infection.RevealDue);
 
         // Officer Lun asked yesterday (or earlier) and left with nothing.
         if (State.LunAskedDay >= 0 && today > State.LunAskedDay)

@@ -21,6 +21,22 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "augtruth":
+            {
+                // Bring forward every pending "it was an aug" reveal.
+                int n = 0;
+                foreach (Person q in People.State.All.Values)
+                {
+                    if (q.AugTruthDay >= 0)
+                    {
+                        q.AugTruthDay = People.Today();
+                        n++;
+                    }
+                }
+
+                Infection.RevealDue();
+                return "revealed " + n;
+            }
             case "patience":
                 return "board postponed " + Clerk.State.Postponed + " promo " + Clerk.State.PromoPostponed + " | join fee " + PlayerStore.Instance.GetAppraisalJoinCost() + " introduced " + PlayerStore.Instance.isAppraisalIntroduced + " declined " + PlayerStore.Instance.appraisalPromotionDeclined + " | naloxgone out " + Naloxgone.Out() + " saved " + Naloxgone.State.Saved + " | queued " + string.Join(",", PlayerStore.Instance.futurStoreClientIdQueue.ToArray());
             case "event":

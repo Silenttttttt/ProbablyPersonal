@@ -148,9 +148,93 @@ public static class Infection
             return;
         }
 
-        // Nobody could tell: to them, you shot their family.
+        // Nobody could tell: to them, you shot their family. Not for good:
+        // the body goes to the morgue, and the implants are found there.
         Kin.OnFate(p, "killed");
-        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent. Augs taken longer are easier to prove; an Aug Scanner proves it outright."), Notice.Bad);
+        p.AugTruthDay = today + 2 + Rng.Next(4);
+        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent, until the morgue finds the implants in a few days. If they come to you before that, you can tell them what it was. An Aug Scanner proves it on the spot."), Notice.Bad);
+    }
+
+    // The truth about a taken person you shot comes out: the people who
+    // blamed you learn it was no longer them.
+    public static void RevealTruth(Person dead, bool toldByYou)
+    {
+        if (dead == null || dead.AugTruthDay < 0)
+        {
+            return;
+        }
+
+        dead.AugTruthDay = -1;
+        string killed = "you killed " + dead.Name;
+        List<string> eased = new List<string>();
+        foreach (Person q in People.State.All.Values)
+        {
+            if (q.Fate != People.Alive)
+            {
+                continue;
+            }
+
+            bool blood = q.BloodFor == dead.Name;
+            bool grudge = q.GrudgeWhy != null && q.GrudgeWhy.StartsWith(killed, StringComparison.Ordinal);
+            if (!blood && !grudge)
+            {
+                continue;
+            }
+
+            if (blood)
+            {
+                q.BloodFor = null;
+                q.BloodDay = -1;
+                q.Settled = true;
+                q.MournUntil = -1;
+                q.ReckonStance = null;
+            }
+
+            if (grudge)
+            {
+                q.Grudge = false;
+                q.GrudgeWhy = null;
+            }
+
+            q.GoodTrades += 1;
+            eased.Add(q.Name);
+        }
+
+        PlayerStore store = PlayerStore.Instance;
+        bool withdrawn = false;
+        if (dead.AugCharged > 0 && store != null && store.secData != null)
+        {
+            int i = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
+            if (i >= 0)
+            {
+                store.secData.crimeAmount[i] = Math.Max(0, store.secData.crimeAmount[i] - dead.AugCharged);
+                withdrawn = true;
+            }
+
+            dead.AugCharged = 0;
+        }
+
+        if (!toldByYou)
+        {
+            News.Add(Tr.T("Corridor shooting victim was an aug"), Tr.T("The morgue found aug implants in ") + dead.Name + Tr.T(", shot at a Lower Levels shop last week. The family says ") + Pron.Fill(dead, Tr.T("{they} had not been right for a while.")), 3);
+        }
+
+        Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The morgue found the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
+            + (eased.Count > 0 ? " " + string.Join(", ", eased.ToArray()) + Tr.T(" no longer blame you.") : "")
+            + (withdrawn ? Tr.T(" Security dropped the manslaughter statements.") : ""), Notice.Good);
+    }
+
+    // Each morning: truths whose day has come.
+    public static void RevealDue()
+    {
+        int today = People.Today();
+        foreach (Person p in new List<Person>(People.State.All.Values))
+        {
+            if (p.AugTruthDay >= 0 && today >= p.AugTruthDay)
+            {
+                RevealTruth(p, false);
+            }
+        }
     }
 
     // Turned in: held, and spreading nothing, until Security lets them go.

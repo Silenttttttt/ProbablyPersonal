@@ -961,7 +961,14 @@ public static class Kin
             return;
         }
 
-        store.secData.CommitCrime("MANSLAUGHTER", Severity.Scale(150));
+        int charge = Severity.Scale(150);
+        store.secData.CommitCrime("MANSLAUGHTER", charge);
+        Person dead = People.State.All.Values.FirstOrDefault(q => q.Name == p.BloodFor);
+        if (dead != null && dead.AugTruthDay >= 0)
+        {
+            dead.AugCharged += charge;
+        }
+
         Aftermath.AddInspectionPressure(Severity.Scale(5));
         Notice.Log(Tagged(p, p.BloodFor) + Tr.T(" gave Security a statement about ") + first + Tr.T("'s death. Your manslaughter record grows, and inspections come sooner."), Notice.Bad);
         Gunpoint.SentenceWarning();
@@ -1044,7 +1051,31 @@ public static class Kin
                 () => PlayerStore.Instance != null && PlayerStore.Instance.playerCash >= bloodMoney);
         }
 
-        if (PleaTalk.MaxChoices() >= 4)
+        if (dead != null && dead.AugTruthDay >= 0)
+        {
+            // It was not them any more, and the longer it had them, the more
+            // the family saw it too.
+            int days = Math.Max(0, dead.FateDay - dead.AugDay);
+            bool sees = Rng.Next(100) < Math.Min(85, 40 + 8 * days);
+            string augLine = they(Tr.T("That wasn't {them} any more. It was an aug wearing {their} face."));
+            PleaTalk.AddOption(ask, "question", augLine,
+                reply(augLine, sees ? they(Tr.T("...The way {they} talked, at the end. The nights {they} didn't sleep. ...I think I knew.")) : Tr.T("Don't you dare. ") + they(Tr.T("{They} were tired, that's all."))),
+                () =>
+                {
+                    if (sees)
+                    {
+                        p.ReckonStance = "believed";
+                        Infection.RevealTruth(dead, true);
+                        return;
+                    }
+
+                    p.ReckonStance = "out";
+                    p.Settled = false;
+                    p.BloodDay = Math.Max(p.BloodDay, dead.AugTruthDay + 1);
+                    Notice.Post(p.Name + Tr.T(" won't hear it."), Tagged(p, p.BloodFor) + Tr.T(" won't believe ") + first + Tr.T(" was an aug. Not yet."), Notice.Neutral);
+                });
+        }
+        else if (PleaTalk.MaxChoices() >= 4)
         {
             PleaTalk.AddOption(ask, "question", drew,
                 reply(drew, believes ? Tr.T("...Maybe. I'll ask around. If you're lying, I'll know.") : Tr.T("Liar. Everyone on this deck is going to hear what you are.")),

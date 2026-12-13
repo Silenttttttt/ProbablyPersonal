@@ -110,3 +110,4 @@
 | P106 | Muni: make the mod interact with the clinic volunteer's free Naloxgone: trust for recipients, handed-out injectors rescue overdoses for 14 days, wave raises addict OD | Med | - | coded 1.0.42 (NaloxgonePatch.cs + Aftermath), needs in-game test | 12-12 | |
 | P107 | Muni: "Sick Child Caretaker left your store..." used job title as name; use real name, clearer child line | Med | - | coded 1.0.42 (People.NameOrNull) | 12-12 | |
 | P108 | Muni: taken aug (Keziah) mixed human and robot lines. Util lines now a rare, self-corrected slip (25%/line, max 1 per visit); partner/family line translated | Med | - | coded 1.0.42 (DialogueVariationPatch AugUtil) | 12-12 | |
+| P109 | Muni: shooting an unseen taken aug = permanent family penalty. Morgue reveal in 2-5 days clears grudges/blood/manslaughter; "it was an aug" choice at the reckoning | High | - | coded 1.0.42 (Infection.RevealTruth, mcdbg augtruth) | 12-12 | needs in-game test |
