@@ -8,7 +8,7 @@
   - **The officer.** A few days later Security asks whether anyone has been selling meds. Name him, or say you've seen nothing.
   - **After.** Name him: he is arrested, loses the job, and comes by once after his release to look you in the eye. Cover for him: maybe Security closes the case and he comes back to thank you with credits and stays a friend on the night shift, dropping by to shop on payday. Or someone on the shift talks and he is fired anyway, and when they ask him who bought the meds, he keeps your name out of it only if you fed him back when he was hungry (otherwise: Security -3 and earlier inspections). Fired, he ends up back at your counter asking for food.
   - Each step has its own lines in the night report and the paper, his hover card says where he is in it, and every line is translated.
-- **Billy has a face of his own.** The game names a portrait for him that it never drew, so he got a random face (in some saves an armoured mercenary's). He now has his own: sandy hair, a worn hoodie, a patched vest, a few days of stubble.
+- **Billy has a face of his own.** The game names a portrait for him that it never drew, so he got a random face (in some saves an armoured mercenary's). He now has his own, put together from the game's art: an old man with a grey beard under a worn brown cap, a ragged shawl and a satchel.
 - **Billy has no family.** The mod's family ties gave him a wife; he sleeps in the vents and has nobody. Older saves drop those ties on load.
 - **Story visits skip the small talk.** Billy and the Security officer asking about the Medbay no longer stop mid-scene for a line about someone else.
 
