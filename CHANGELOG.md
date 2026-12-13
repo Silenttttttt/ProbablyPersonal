@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.46
+- **Nobody wears someone else's uniform.** Every person gets a head of their own, and when the faces of their class ran out the mod handed out any free face, lab coats, scrubs and overalls included: a scav in a medic's coat, a citizen in a chemist's. Uniforms now go only to the jobs the game itself dresses that way (nurses, chemists, repairmen, farmers, chefs, mercs...); everyone else stays in their own clothes, sharing a face if they must. Saves are fixed on load.
+- **The choker under a grey-haired woman's chin is gone.** Her head came from a portrait wearing one, and the band floated under her jaw on the lab-coat faces she was put on.
+
 ## 1.0.45
 - **Korean (한국어), for the whole game.** The game ships an empty Korean slot and its Korean fonts but leaves it out of the language menu; the mod adds it to the menu and fills in every line of the game and of the mod.
 - **French (Français)** for all of the mod's text, with the game's own French terms (strates inférieures, Sécurité, Fureteur...).

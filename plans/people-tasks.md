@@ -128,4 +128,4 @@
 | P122 | Muni: drop the morgue sentence from the aug-kill notice | Low | - | done 1.0.45 | 12-13 | |
 | P123 | Muni: water buyers (Irina Koroma, Elke Ramos, both sharp-eyed) refuse Basewater bottles; Would buy flashes | High | - | done 1.0.45: LineRepeatPatch hit Mechanic pools (water grades); Dialogue only + selftest; tested sale | 12-13 | |
 | P124 | Muni: Billy sells nothing (empty panel) | Med | - | done 1.0.45: Billy3 out of revived pool | 12-13 | |
-| P125 | Muni: Irina Koroma broken face; Elke Ramos scav in lab coat + bugged neck | Med | - | femaleSci4 repainted (tested); Elke Ramos sprite unknown, needs her save | 12-13 | |
+| P125 | Muni: Irina Koroma broken face; Elke Ramos scav in lab coat + bugged neck | Med | - | done 1.0.46: femaleSci4 repainted; Elke = femaleMed7 choker removed (+aug, fix); uniform faces only for uniform jobs (migration, selftest faces.uniform) | 12-13 | |

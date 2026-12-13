@@ -1163,6 +1163,31 @@ public static class People
         return first == null ? 0 : Array.IndexOf(FemaleNames, first) >= 0 ? 1 : Array.IndexOf(MaleNames, first) >= 0 ? -1 : 0;
     }
 
+    // Work clothes that say what the job is: a borrowed face from these (a
+    // scav in a medic's coat) reads as the wrong person. Only the customers
+    // the game itself dresses this way get them.
+    private static bool Uniform(string pool)
+    {
+        return pool.EndsWith("Eng", StringComparison.Ordinal) || pool.EndsWith("Sci", StringComparison.Ordinal) || pool.EndsWith("Med", StringComparison.Ordinal)
+            || pool.EndsWith("Chef", StringComparison.Ordinal) || pool.EndsWith("Farmer", StringComparison.Ordinal) || pool.EndsWith("Merc", StringComparison.Ordinal);
+    }
+
+    // Self-test: people wearing a job's uniform without the job.
+    public static List<string> WrongUniforms()
+    {
+        return State.All.Values.Where(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && !string.IsNullOrEmpty(q.Archetype)
+            && Uniform(PoolOf(q.Sprite)) && !UniformJobs.Contains(q.Archetype)).Select(q => q.Name + " (" + q.Archetype + ", " + q.Sprite + ")").ToList();
+    }
+
+    private static readonly HashSet<string> UniformJobs = new HashSet<string>
+    {
+        "annoyedEngineer", "clinicNurse", "clinicVolunteer", "criminalBuyerMerc", "farmerMinor", "farmerSeedBuyer", "farmer_standard",
+        "foreman", "lowLevelDoctor", "lowerInventor", "lowerLevelChemist", "lowerRepairman", "machinistProcurementOffer", "maintenanceWorker",
+        "merc_gun_buyer", "merc_gun_seller", "mercenaryBuyer", "minorMerc", "morningULHitman", "nurseMinor", "nurseMinor2", "pharmacist",
+        "privateChef", "privateSecurityContractor", "rareLowerLevelChemist", "retired_chemist", "retired_farmer", "retired_rancher",
+        "retired_winemaker", "shadyFarmer", "shadyPharma", "spacerChef", "stationEngineer", "stationEngineerMinor", "trailerChemist", "ul_gun_seller"
+    };
+
     // Upper Levels clothes: a borrowed face from these on a working-class
     // customer (or the other way round) reads as the wrong person.
     private static bool Dressy(string pool)
@@ -1193,7 +1218,7 @@ public static class People
         }
 
         bool dressy = Dressy(prefix);
-        pools.AddRange((gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]).Where(f => wide || Dressy(f) == dressy));
+        pools.AddRange((gender > 0 ? FemaleFaces : gender < 0 ? MaleFaces : new string[0]).Where(f => (wide || Dressy(f) == dressy) && (!Uniform(f) || f == prefix)));
         foreach (string pool in pools.Distinct())
         {
             // GetPool names "<pool>1" even for a pool with no faces at all.
@@ -1466,8 +1491,14 @@ public static class People
         bool female = named != 0 ? named > 0 : Gender(hint ?? "", null) > 0;
         string best = null;
         int fewest = int.MaxValue;
+        string own = PoolOf(hint ?? "");
         foreach (string pool in female ? FemaleFaces : MaleFaces)
         {
+            if (Uniform(pool) && pool != own)
+            {
+                continue;
+            }
+
             foreach (string f in SpriteDict.GetPool(pool) ?? new List<string>())
             {
                 int n;
@@ -1499,6 +1530,24 @@ public static class People
         foreach (Person p in State.All.Values.Where(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && !Faces.Exists(q.Sprite)).ToList())
         {
             string face = FreeOrDeadFace(p.Sprite, taken, p.Name, living);
+            if (face != null)
+            {
+                p.Sprite = face;
+                taken.Add(HeadOf(face));
+                living.Add(HeadOf(face));
+            }
+        }
+
+        // Older versions lent anyone a job's uniform (a scav in a medic's coat)
+        // once the faces of their own class ran out: give them their own class
+        // back, sharing a face if they must.
+        foreach (Person p in State.All.Values.Where(q => !q.Unique && !string.IsNullOrEmpty(q.Sprite) && !string.IsNullOrEmpty(q.Archetype)
+            && Uniform(PoolOf(q.Sprite)) && !UniformJobs.Contains(q.Archetype)).ToList())
+        {
+            bool female = Gender(p.Sprite, null) > 0;
+            bool scav = p.Archetype.IndexOf("scav", StringComparison.OrdinalIgnoreCase) >= 0 || p.Archetype.IndexOf("miner", StringComparison.OrdinalIgnoreCase) >= 0;
+            string hint = (female ? "female" : "male") + (scav ? "Scav0" : p.Faction == "FACTION_UPPER_LEVEL" ? "Upper0" : "Lower0");
+            string face = FreeOrDeadFace(hint, taken, p.Name, living) ?? LeastWorn(hint, p.Name);
             if (face != null)
             {
                 p.Sprite = face;

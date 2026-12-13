@@ -234,6 +234,13 @@ public static class SelfTest
 
     private static void NamesChecks()
     {
+        Check("faces.uniform", () =>
+        {
+            People.DedupeFaces();
+            List<string> wrong = People.WrongUniforms();
+            if (wrong.Count == 0) Pass("faces.uniform", "only the jobs the game dresses that way wear a uniform");
+            else Fail("faces.uniform", wrong.Count + " in someone else's uniform: " + string.Join(", ", wrong.Take(4).ToArray()));
+        });
         Check("names.officer", () =>
         {
             StoreClient a = StoreClientListSecurity.CreateSecurityOfficer();
