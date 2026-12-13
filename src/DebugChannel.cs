@@ -90,7 +90,7 @@ public static class DebugChannel
             {
                 // loadsave <title>: press Load Latest on the save card with
                 // exactly this title (and only the test save may be named).
-                if (rest != "Rat Wrangler" && rest != "Criador de Ratos")
+                if (rest != "Rat Wrangler" && rest != "Criador de Ratos" && rest != "쥐 사육사" && rest != "养鼠人")
                 {
                     return "refused: only the test save (Rat Wrangler) can be loaded from here";
                 }
@@ -105,7 +105,7 @@ public static class DebugChannel
                     Transform title = g.transform.parent.Find("Title");
                     TMPro.TMP_Text t = title != null ? title.GetComponent<TMPro.TMP_Text>() : null;
                     string body = TextOf(g.transform.parent.gameObject);
-                    if (t != null && t.text == rest && (body.Contains("Day 4") || body.Contains("Dia 4")))
+                    if (t != null && t.text == rest && (body.Contains("Day 4") || body.Contains("Dia 4") || System.Text.RegularExpressions.Regex.IsMatch(body, @"(^|\s)4\d(일차|天)")))
                     {
                         return Click(PathOf(g.transform) == null ? "" : "#" + Clickables().IndexOf(g));
                     }

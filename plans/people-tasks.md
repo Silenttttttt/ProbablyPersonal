@@ -118,14 +118,14 @@
 | P96 | zh (Chinese) translation of all mod text (tools/zh, 2454 lines, game glossary, zh pronouns in Pron) | Med | - | done 1.0.44, tested in game (renders, self-test 26/0) | 12-13 | |
 | P113 | Muni: killing reactions should depend on the tie (family/friend/work), robbery and trait. Kin.Fury; friend may only stay away, work tie often keeps out; reckoning odds by fury | Med | - | done 1.0.44, tested (brother visit, friend stays away) | 12-13 | |
 | P114 | Muni: maleMed3 (Quentin Xu) neck still bugged: 'fix' repaints skipped the mod's own faces (11 of 12 never applied). Loader now repaints ours too | High | - | done 1.0.44, all 12 verified in game | 12-13 | |
-| P115 | ko (whole game + mod) and fr (mod) translations; Korean menu entry; ko/fr pronouns | High | - | in progress: ko A done-ish, B/C running; fr F_01-06 | 12-13 | |
+| P115 | ko (whole game + mod) and fr (mod) translations; Korean menu entry; ko/fr pronouns | High | - | done 1.0.45, ko tested in game (menu, UI, dialogue), fr tested (standoff, report) | 12-13 | |
 | P116 | Muni: can I threaten a relative at a reckoning? Own standoff (let it go / get out / trigger), stances cowed/gun | Med | - | done (1.0.45), tested 3 paths | 12-13 | |
-| P117 | Muni: short-money popup ("only has 112 left, miss 17") should sometimes go on the tab, with the customer agreeing | Med | - | todo | 12-13 | |
-| P118 | Muni: Water Filter shows +40% water crisis and -40% household relief drive at once: contradictory | Low | - | todo | 12-13 | |
-| P119 | Muni: recorder header "From Probably Personal:" over Billy's lines | Low | - | todo | 12-13 | |
-| P120 | Muni: Lottery Representative shows Would buy + errand line (Shopping for Ivo) though he only sells | Med | - | todo | 12-13 | |
-| P121 | Muni: does "New transit line opens on mid-level" news do anything? | Low | - | todo | 12-13 | |
-| P122 | Muni: drop the morgue sentence from the aug-kill notice | Low | - | todo | 12-13 | |
-| P123 | Muni: water buyers (Irina Koroma, Elke Ramos, both sharp-eyed) refuse Basewater bottles; Would buy flashes | High | - | todo | 12-13 | |
-| P124 | Muni: Billy sells nothing (empty panel) | Med | - | todo | 12-13 | |
-| P125 | Muni: Irina Koroma broken face; Elke Ramos scav in lab coat + bugged neck | Med | - | todo | 12-13 | |
+| P117 | Muni: short-money popup ("only has 112 left, miss 17") should sometimes go on the tab, with the customer agreeing | Med | - | done 1.0.45 (agree odds by trait, why-no-tab line) | 12-13 | |
+| P118 | Muni: Water Filter shows +40% water crisis and -40% household relief drive at once: contradictory | Low | - | vanilla: event modifiers stack per item type; explained, no change | 12-13 | |
+| P119 | Muni: recorder header "From Probably Personal:" over Billy's lines | Low | - | game labels customers a mod adds; Billy is revived cut content (explained) | 12-13 | |
+| P120 | Muni: Lottery Representative shows Would buy + errand line (Shopping for Ivo) though he only sells | Med | - | done 1.0.45 | 12-13 | |
+| P121 | Muni: does "New transit line opens on mid-level" news do anything? | Low | - | vanilla cosmetic event, no effect (explained) | 12-13 | |
+| P122 | Muni: drop the morgue sentence from the aug-kill notice | Low | - | done 1.0.45 | 12-13 | |
+| P123 | Muni: water buyers (Irina Koroma, Elke Ramos, both sharp-eyed) refuse Basewater bottles; Would buy flashes | High | - | done 1.0.45: LineRepeatPatch hit Mechanic pools (water grades); Dialogue only + selftest; tested sale | 12-13 | |
+| P124 | Muni: Billy sells nothing (empty panel) | Med | - | done 1.0.45: Billy3 out of revived pool | 12-13 | |
+| P125 | Muni: Irina Koroma broken face; Elke Ramos scav in lab coat + bugged neck | Med | - | femaleSci4 repainted (tested); Elke Ramos sprite unknown, needs her save | 12-13 | |
