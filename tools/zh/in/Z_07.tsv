@@ -1,3 +1,10 @@
+pp.f4bf487f	Armed robbery
+pp.1b9b88f3	Threatening a customer
+pp.d524a2bf	 is on your file now, and inspections come sooner.
+pp.0d21f509	Your Security record now means execution.
+pp.771d16d0	Your Security record now means prison.
+pp.0aa1222e	If Security arrests you now, they will execute you: your record is that bad. It only fades slowly, a little each day you stay clean.
+pp.e472283c	If Security arrests you now, you go to prison: your record is that bad. A few more crimes and it would be an execution.
 pp.5d371918	 heard and will deal with you coldly.
 pp.3d650fd6	, a rival, enjoyed
 pp.7a167e46	, rivals, enjoyed
@@ -8,6 +15,8 @@ pp.0b7f9e05	Fine. Let's trade. Carefully.
 pp.15873bf4	I'm still here. Don't make me regret it.
 pp.ed4ba2ad	Business. Just business. Okay.
 pp.1b64946a	Aug confirmed and neutralized. No bounty is paid: you robbed it at gunpoint before you shot it, and what it carried is already in your till.
+pp.2e056454	The people who knew 
+pp.5510c972	 aren't angry with you. They say {they} hadn't been right for a while.
 pp.f614156e	Aug put down at corridor shop
 pp.c0046f16	A Lower Levels shopkeeper shot an aug wearing the face of 
 pp.578241a1	. The family says the real 
@@ -32,6 +41,10 @@ pp.a68c9758	The morgue found the implants:
 pp.a9c215e5	 was an aug when you shot {them}.
 pp.a33da901	 no longer blame you.
 pp.7c2f8861	 Security dropped the manslaughter statements.
+pp.c061169e	 Security dropped the manslaughter charge and paid the aug bounty: +
+pp.0bc3a1cb	The autopsy cleared you, and an officer brought the shotgun back.
+pp.820af7b5	The morgue finished with 
+pp.470237cf	: no implants. {They} {were} exactly who {they} said. The manslaughter charge stands.
 pp.c86065ed	 is in Security holding as an aug. Whatever came in with {them} stays in the cell, for now.
 pp.109a481a	You should meet 
 pp.0d36a4a6	 is... better now. Like me.
@@ -235,16 +248,3 @@ pp.09b3b1ee	Dad came to the passing-out. Stood at the back in his dock jacket.
 pp.7d3ccc53	Dad pretends he isn't proud. He's bad at it.
 pp.3928ca0d	Listen. If your shop ever comes up on the inspection board, you'll hear it from me first.
 pp.0edff542	Cadet Leroy will tip you off before inspections for a month: they come later.
-pp.a254f0f5	My old sergeant, Mercer, was third on my list. He counts crates at the docks now.
-pp.9a26a6ca	Mercer, my old sergeant, got suspended. The captain who signed my warrant is still at his desk.
-pp.e1ee84f8	Mercer and the rest of my old shift pay the Black Market every month now. It isn't justice. But they're scared.
-pp.9d339ce0	The Trade Board has a new official on your corridor: 
-pp.44754403	. Same uniform, same desk, a new face behind it.
-pp.380b486e	Sits on both the Appraiser and Trade Boards
-pp.2f740afa	Has never taken a bribe from you
-pp.7503be44	Has taken 
-pp.74e06452	 works for both the Appraiser Board and the Trade Board. She can be bribed instead of buying the permit, and each bribe makes her greedier.
-pp.3956d2ba	 has taken 
-pp.e9d52c78	 bribe(s) from you, 
-pp.8705b2e6	₵ in all.
-pp.dbc752d4	 That is enough to make an extortion report stick: press the alarm and Security takes her in.

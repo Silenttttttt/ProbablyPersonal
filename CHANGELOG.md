@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.50
 - **Faces survive going back to the main menu.** Loading a save after returning to the main menu lost the mod's extra customer faces, the implant on taken faces and Billy's portrait until the game was restarted. They're added back every time the game rebuilds its portraits.
 - **"[Pull the trigger]" is an action now,** in brackets like the game's own "[Refuse]", instead of a line your shopkeeper says out loud.
 - **Security's field scan proves nothing on its own.** While takeovers walk the station, a clean scan at the counter can't tell a person from a hidden aug, so after any shooting the officer says so ("Scanner reads nothing... if it was an aug, the morgue will find it") and rules it manslaughter for now; they may take the shotgun. Two to five days later the autopsy reports. Implants: the charge is dropped, the standing you lost comes back, the aug bounty is paid and the shotgun is returned. None: the charge stands. If you scanned them before you fired, or you own an Aug Scanner, Security is certain on the spot, either way. The game's visibly augmented augs are recognised on the spot as before.

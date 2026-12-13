@@ -1,3 +1,4 @@
+pp.9ceebb40	A Lower Levels shopkeeper drove off two armed robbers with a weapon bought from a fellow trader the same week.
 pp.737d7bfd	The Panicked Shopkeeper
 pp.1923a12b	 used your weapon to stop a robbery. The corridor is grateful: reputation up.
 pp.5bd41546	Shopkeeper beaten in robbery
@@ -43,6 +44,7 @@ pp.e4e96963	Shopkeeper attacks customer by mistake
 pp.f44bf640	Shopkeeper shoots customer by mistake
 pp.170b83eb	A jumpy Lower Levels shopkeeper 
 pp.3499e705	lashed out at
+pp.ac47e6f5	shot
 pp.0b7a6c18	 a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.
 pp.00c73ee6	 hurt
 pp.e0eefe3f	 shot
@@ -63,6 +65,7 @@ pp.d1919458	Lover's quarrel ends in gunfire
 pp.9dbb05cb	A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier.
 pp.3093513a	A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier.
 pp.a251c12d	 you sold. Two people are dead, and Security traced 
+pp.f9c7041e	the blade
 pp.16fe798e	the gun
 pp.ed03fd23	 to you: Security and Lower Levels reputation down, inspections sooner for 5 days.
 pp.84288d5e	Overdose reversed on Deck 4
@@ -129,6 +132,7 @@ pp.4691a532	 is better: each one you sell me knocks
 pp.27ed18da	 off my prices, up to 
 pp.d3e99631	You want a discount? Sell me 
 pp.e2ed971c	 off my goods for each piece, capped at 
+pp.f8e72653	 shrugs: that one's not worth a better price.
 pp.75f95028	 is pleased: wholesale discount now 
 pp.6291b70c	Let me see what I have.
 pp.7a7f1448	Anything helps. Really.
@@ -138,94 +142,73 @@ pp.6c8ce30d	Thanks anyway.
 pp.9ec63b8f	Go get a job.
 pp.1cf1efed	This is not a charity.
 pp.9775678d	Fine, I'll be back.
+pp.cf076c10	That looks good!
+pp.0592775a	Can you spare some food?
+pp.71f9e9cc	Security guard held over Medbay theft
+pp.421f4d24	A Lower Levels recruit, three weeks on the night shift, was taken into holding over the theft of bandages, injectors and antibiotics from the Upper Levels Medbay. "We clean our own house," a spokesperson said.
+pp.09f25a15	Billy was arrested for the Medbay theft and lost his Security job. He'll be in holding for a while.
+pp.31ad0a3a	Security closed the Medbay theft without a name. Billy still has his job.
+pp.9013ac0a	Medbay thief dismissed
+pp.13c4693c	Security has dismissed a night-shift guard over the Upper Levels Medbay theft. No charges have been filed. The stolen stock has not been recovered.
+pp.e9e928a3	You vouched for Billy when he applied, and you told the officer you'd seen nothing. Security remembers both: -2.
+pp.9bac7fe3	Billy was fired over the Medbay theft, and he told Security where the meds went: your shop. Security -3, and inspections come sooner for a week.
+pp.4ce4ab3f	Billy was fired over the Medbay theft. They asked him who bought the meds. He didn't say.
+pp.78f11044	Billy was fired over the Medbay theft.
+pp.a5cc9916	Hey. It's Billy.
+pp.eb9213c3	No badge, no pay, no bunk. Back where I started.
+pp.9b610641	They took the badge. I sold the uniform to some young guy, Leroy. Fifty credits and a hot meal.
+pp.bc94d7f4	They asked me who bought the meds. I told them. I was scared, I'm sorry.
+pp.3cc2d12c	They asked me who bought the meds. I didn't say. Figured I owed you that.
+pp.4953f29e	Somebody on the shift talked. Can't even blame him.
+pp.7cfdb355	Can you spare some food? Like before?
+pp.da0f3a30	I wore the shirt you paid for. They still said no.
+pp.e5e78a53	They said no. No reference, no badge.
+pp.9994dd26	So it's the vents again. At least I know which ones stay warm. I installed half of them.
+pp.a84e5845	Could you spare anything?
+pp.225d6900	Cold week. The Upper Levels turned the heat down on Deck 4 again.
+pp.cd25c4a0	Thirty years I was the one they called to turn it back up.
+pp.d092a183	Anything to eat?
+pp.3dd8b223	Still here. Mostly.
+pp.e79183d0	I have a daughter in the Upper Levels. Nine years. She doesn't know where I sleep.
+pp.77632961	Sorry. You didn't ask. Food?
 pp.d675abc4	Hello, I am Billy
 pp.23e8b9c4	Can you please spare some food?
 pp.49d4ef20	I don't have any money.
-pp.cf076c10	That looks good!
-pp.0592775a	Can you spare some food?
-pp.9bb15ed3	The fee has gone up since last time. The Board does not like being kept waiting.
-pp.506771f5	The fee has gone up since last time. Seats on the Board do not get cheaper while you think.
-pp.72f4dd81	The fee went up again. And this is the last time I bring it up.
-pp.6f2f68db	The fee went up again. And this is the last time I come down here about it.
-pp.da0ca6cd	Then you will stay where you are. The Board will not ask again.
-pp.78dd2dbe	Then don't expect me back. The Board has other shops to choose from.
-pp.59174b36	 will come back about the Appraiser Board one last time, and the entry fee has gone up again.
-pp.57247bdb	 will come back about the Appraiser Board in a week. Every time you put her off, the entry fee goes up.
-pp.e22f9213	 will not come back about the Appraiser Board. You kept her waiting too long.
-pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for a higher fee.
-pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
-pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
-pp.cf080bc4	One item (bought)
-pp.6615e31e	One item
-pp.d1c22706	Would buy
-pp.57136a53	nothing you have right now
-pp.daa5d690	Dream Dust
-pp.d6db8d82	Nightmare Dust
-pp.6f6dea01	Caffeine Pill
-pp.0e819240	Zyanide Pill
-pp.19e1007a	Birth Control Pill
-pp.00aef8b0	Fanta Pill
-pp.8a26dfcd	Nomore Injector
-pp.b359d482	Lab-Grade 
-pp.b1036bcd	Street-Cut 
-pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
-pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
-pp.d049fadc	<color=#6ecf5f>Player:</color> 
-pp.c9e573f4	Hey, what the hell?! You just killed a real person!
-pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
-pp.017b9328	No implants. No nothing. This was a person, Shopkeeper!
-pp.2a82d43f	Scanner's clean. You just put down an innocent customer.
-pp.8169a62e	Oh, for... That's blood. Real blood. What have you done?
-pp.f23ff684	Not an Aug. Not even close. You just murdered someone in your own shop.
-pp.2e2f3a96	Stop. Put it down. That was a human being.
-pp.bfc27765	And this isn't the first body out of this shop, is it?
-pp.1397d168	Again. Your name is already on my screen for the last one.
-pp.6955c6ac	How many is that now? Don't answer.
-pp.84260073	We just finished the paperwork on your last 'mistake'.
-pp.b240ef2e	Twice in a few days. That's not an accident, that's a habit.
-pp.fe83561d	The morgue knows your address by now.
-pp.9e80afac	First the hold-ups, now this. We've heard about your counter.
-pp.1d6ce7fa	People say you've been waving that thing at customers for their wallets.
-pp.36007611	We had complaints about you and that shotgun. Now we have a corpse.
-pp.1e04c1a5	Robbing people wasn't enough, then?
-pp.f75f1933	I read the complaints about you this morning. I should have come sooner.
-pp.609a4ae1	Customers have been reporting you. Now I see why.
-pp.dd9f9e87	We will start a manslaughter investigation on you.
-pp.71562971	There'll be a manslaughter case. Don't leave the station.
-pp.477ae634	This goes on your file as manslaughter. Expect questions.
-pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
-pp.d0d6487d	Manslaughter. That's the word that'll be on the report.
-pp.06969672	Someone upstairs will want to know about this. Manslaughter, at least.
-pp.a62c560a	Hand over the shotgun. You'll get it back when this is cleared up.
-pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
-pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
-pp.b5398f7b	That weapon is evidence now. Hand it over.
-pp.51129f86	You're done carrying that. Hand it here.
-pp.28e1cf6a	Shotgun on the counter. You've lost the right to it for now.
-pp.ead67a3c	When the investigation cools off, an officer will bring it back.
-pp.d6219cf0	Keep your nose clean and you'll see it again.
-pp.3607808a	Augs or not, we're not arming a killer.
-pp.443036fc	If the Augs come knocking, call us. Like everyone else.
-pp.aa5df763	It comes back when your file says you can be trusted with it.
-pp.f0b9e830	Don't make me come back for anything else.
-pp.da61b97a	You can keep the gun for now. We can't afford missing out on taking out the Augs.
-pp.1a5af705	Keep the shotgun. For now. The Augs are a bigger problem than you.
-pp.7b1ede5a	I should take that gun off you. But we need every barrel pointed at the Augs.
-pp.bbdb1226	The shotgun stays with you. Make sure the next one you shoot is an Aug.
-pp.6aae476e	We're stretched thin. Keep the weapon. Don't make me regret it.
-pp.f0bead2e	Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you.
-pp.d4f07c18	Hold on to it. But next time, scan before you shoot.
-pp.455db043	Security took your shotgun.
-pp.b2be7301	Security confiscated your shotgun pending the investigation. 
-pp.629c9ad9	They'll bring it back in 
-pp.4183e9d4	 days if the investigation on you stays under 
-pp.a075fb20	% (now 
-pp.c418711c	It comes back once the investigation on you is under 
-pp.3d89ab4c	%), and not before 
-pp.a4c520bc	 days have passed.
-pp.1a6a89c5	Shopkeeper disarmed after shooting
-pp.e0195e14	Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.
-pp.26e63776	The Aug emergency is over. Security is keeping your shotgun for good.
-pp.9b38ceea	An officer left your shotgun at the shutter overnight with a note: "Investigation cooled off. Behave."
-pp.c7f9b424	Security's investigation on you is down to 
-pp.939d25a0	%. An officer is bringing your shotgun back today.
+pp.f1525efb	Hi again. It's Billy.
+pp.b9e1357e	What you gave me last time, I made it last two days.
+pp.49b3a5a2	Thirty-one years I fixed the pipes on Deck 4. Then the Upper Levels sold the maintenance contract, and me with it.
+pp.c4a0306d	Could you spare a little more?
+pp.3e2e9657	Billy again. I'm looking for a job, I swear.
+pp.d930753d	Nobody hires someone who sleeps in the vents.
+pp.8ee54cb6	So... food?
+pp.31dccaae	It's Billy again. I know you said you can't.
+pp.6735df5c	I just haven't eaten since.
+pp.fae4bb3c	Anything at all?
+pp.c3ba1cb6	Nellis, the Chief Engineer, was my foreman back then. He fought the sale. Lost.
+pp.4b333ceb	Billy left without a word. Nobody on the corridor has seen him since.
+pp.a7ecb434	Security hiring in the Lower Levels
+pp.6d0d708d	Security is taking on night-shift guards from the Lower Levels. No experience needed. A bunk and two meals a day come with the badge.
+pp.90a12733	You fed Billy again, after everything. He said he'd pay you back one day, and left before you could answer.
+pp.29fd54a7	You're the only one who ever gave me anything. Would you put your name down for me?
+pp.8ec253bd	You told me to get a job. Well. They want someone to vouch for me.
+pp.b8c23f13	I know you don't owe me anything. But you're the only shopkeeper who knows my name.
+pp.cb43991a	I'll vouch for you.
+pp.4d7b2442	You... thank you. I won't make you regret it.
+pp.1140a16e	You vouched for Billy with Security. Your name is on his application now, for better or worse.
+pp.439ca634	Here's 20₵ for a clean shirt. Try without me.
+pp.953e5a6a	A clean shirt. They might still say yes.
+pp.ac03a8a3	I don't vouch for people.
+pp.547cb6f1	Right. Of course. Sorry I asked.
+pp.bbaf185a	Billy again. No, not food this time.
+pp.4c85b41b	Security is hiring for the night shift. A bunk and two meals a day.
+pp.06c0a343	They want a reference. Somebody with a business license.
+pp.c3e3d35b	Nobody on the corridor has seen Billy for a while. The vent he slept by is empty.
+pp.5e248c10	Man found dead in Deck 4 ventilation
+pp.ac6f2537	Maintenance crews found the body of an elderly man in a Deck 4 ventilation shaft during a routine heat-flow check. He had no ID. A former maintenance worker identified him as a pipe-fitter laid off years ago.
+pp.3ad97bf8	The man they found in the Deck 4 vents was Billy.
+pp.0025a595	Look at me! Still ugly, but fed.
+pp.2346c447	A scav crew took me on. They needed someone who knows the vents, and nobody knows them like I do.
+pp.2f9d65ac	First wage I've had in two years. You kept me alive long enough to earn it.
+pp.268f156b	Here. From my first haul.
+pp.3869172c	Billy found work with a scav crew, running the vents he used to fix. He left {0}₵ on the counter from his first haul.
+pp.dcf7d5fe	Your name got me this. They said a shopkeeper's word still counts for something down here.

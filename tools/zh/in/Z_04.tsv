@@ -42,6 +42,13 @@ pp.36c387b4	I've got a few credits. Is that enough for anything?
 pp.5a098b0d	Grandpa Cheng's regulars tell the corridor your shop kept his prices. Lower Levels reputation +2.
 pp.c7ee6ccc	Grandpa Cheng's regulars have found somewhere else to go, or nowhere.
 pp.d049fadc	<color=#6ecf5f>Player:</color> 
+pp.476e16d4	Scanner reads nothing. No implants I can see.
+pp.ccdbba8f	Field scan's clean. That doesn't mean much, but it's what I've got.
+pp.0292f542	Nothing on the scanner. Looks like a person to me.
+pp.3551fcc6	I can't find a thing on this scan. No implants, no aug.
+pp.e5c144a9	If it was an aug, the morgue will find it. Until then, it's a dead citizen on your floor.
+pp.1352b38e	The body goes to the morgue. They'll open it up. Until they say otherwise, this is a killing.
+pp.493dde51	Autopsy will settle it. Today, as far as I'm concerned, you shot a person.
 pp.c9e573f4	Hey, what the hell?! You just killed a real person!
 pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
 pp.017b9328	No implants. No nothing. This was a person, Shopkeeper!
@@ -241,10 +248,3 @@ pp.8fe82014	{they} had.
 pp.8bacbf63	₵ collected
 pp.3060dc98	₵, the rest still owed
 pp.a3adb98c	{They} won't forget it, and the corridor will hear.
-pp.9fe95991	 Lower Levels reputation -2.
-pp.d1256169	Okay! Okay! Take it, it's all I have!
-pp.76e467b3	Okay! Okay! Here, 
-pp.d4e93d79	₵. Take it!
-pp.9babf604	nobody owes you money that's overdue. Wild would refund you.
-pp.cac8f890	 person owes
-pp.d88bbeed	 people owe

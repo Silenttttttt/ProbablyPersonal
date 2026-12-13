@@ -1,68 +1,283 @@
-pp.ba7a696f	Security is holding your shotgun.
-pp.4945fdd1	you have your shotgun. Wild would refund you.
-pp.c97324b6	Wild's contact in the evidence locker signed it out. Nobody at Security will say how.
-pp.3ae719af	Wild got your shotgun back.
-pp.112c9366	Smooth Things Over
-pp.e5fc1c0f	Wild buys a round for the 
-pp.69a5220b	 regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: 
-pp.7f41c0c5	Calm the Corridor
-pp.34756b1e	Wild's people tell a better story about the shooting and the hold-ups at your counter. Customers stop staying away over them. A wrecked storefront still scares them off.\n\nRight now: 
-pp.58018a0e	people are avoiding your counter (Fear on the attractiveness meter).
-pp.26edf85d	nobody is staying away over a shooting or robbery. Wild would refund you.
-pp.2e85e4fc	A tank above the shop fills overnight from your water line.
-pp.b41b6a9e	A pump on your water line pulls harder than the station meant you to.
-pp.3b4e7b37	A wider pipe from the main. Low-pressure days are never as bad.
-pp.3ba8c517	 The tap gives 
-pp.43f96a0a	 more liters every day.
-pp.c9af670c	Wild: "Nothing to fix. Keep your money."
-pp.e670a453	There was nothing for Wild to do there, so he gave the price back as Favor.
-pp.0d84d00c	 more days)
-pp.657e0ac3	 plans a hit
-pp.ba61d5fd	nobody is after you. Wild would refund you.
-pp.69f67e9c	Corridor feud quietly ends
-pp.28be1dc4	A dispute between a Lower Levels shop and several station crews ended this week without a shot fired. Nobody will say who brokered it.
-pp.88c4b77f	Wild made it go away.
-pp.b03e493d	Every vendetta against you is over and no one is planning a hit on your storefront. The people involved still remember what happened; they have just agreed to let it go.
-pp.15b97f10	inspections are coming about 
-pp.18040bb5	no extra pressure on you. Wild would refund you.
-pp.6b8612f4	Wild cleaned your file.
-pp.3282c12b	Security's extra attention on your shop is gone: inspections are back to their normal schedule.
-pp.aac0f1ea	 is in holding for 
-pp.01dcf86d	the official is dead. Nobody can get her out. Wild would refund you.
-pp.029d0d84	the official is not in holding. Wild would refund you.
-pp.07443b9a	Extortion charges against Trade Board official dropped
-pp.b0cc440d	 walked out of holding this week after witnesses withdrew their statements. Security calls it "a procedural matter".
-pp.628d5859	 is out, and knows who to thank.
-pp.e2b5ca8f	 is back on your corridor. She owes you: no bribe debt and the permit stays 25% cheaper. Security noticed the case fell apart: Security reputation -3.
-pp.aafc7f7b	nobody Wild can talk round holds a grudge. Wild would refund you.
-pp.3f0ab3ed	Wild smoothed things over.
-pp.e3be1c5f	 doesn't
-pp.a570809f	 don't
-pp.9244085f	 hold it against you any more. Wild's round cost more than the drinks.
-pp.2a63cda2	Wild calmed the corridor.
-pp.48bb72a5	The story going round now is that whoever got hurt at your counter had it coming. People stop staying away over it.
-pp.9d1dd2df	 more day(s))
-pp.84b3a458	 plans to hit your storefront in about 
-pp.15aab4a5	 day(s)
-pp.a7b58460	Keeping their people away from you: 
-pp.f8882b93	out any day now
-pp.b7f5e92c	 more day(s)
-pp.4d786459	In holding and blaming you: 
-pp.e67e9e7f	Holding a grudge: 
-pp.f44380ee	, and 
-pp.5b22be0a	 more
-pp.6a3acd52	Nobody is angry at you. Enjoy it while it lasts.
-pp.66637dac	Wild sent word on who is angry at you. See the Nightly Report.
-pp.ffc93be7	Wild: 
-pp.89839f25	Wild heard you turned in 
-pp.4be84bb2	 over money owed. Cheats are bad for business, but he still doesn't like Security in the corridor: Favor -
-pp.41783493	a Revolution sympathizer
-pp.ce7b3961	one of the Lower Levels
-pp.76df75a2	Wild heard you handed 
-pp.39fecc92	 to Security. He does not like snitches: Favor -
-pp.39ca6a26	Wild's Network has a Favors tab now.
-pp.84da266b	 is over
-pp.0c2f2b31	 (expected to last about 
-pp.6f248868	 day(s).)
-pp.8f0afe88	 (no fixed end in sight.)
-pp.badc86e6	 is over. Things on the station return to normal.
+pp.046169ef	 backed down. Lower Levels reputation -2.
+pp.fc721a62	{0} backed down from the shotgun and won't come about {1} again.
+pp.0876a2b8	{They} went to Security anyway, the moment {they} were out the door.
+pp.3d9ed8d2	{They} kept away from Security, out of fear.
+pp.64c502d7	 The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2.
+pp.7a4f9134	 ran to Security. Lower Levels reputation -3.
+pp.ff936607	 called your bluff. Lower Levels reputation -3.
+pp.0ce827fe	 ran from the shotgun straight to Security, and told everyone on the way how you answer for {0} (Lower Levels reputation -3).
+pp.61a3bbcf	 stared down the shotgun over {0}, went to Security, and {they}'ll be back. Lower Levels reputation -3.
+pp.c51ad21f	Take this, for 
+pp.3c2a49aa	{They} drew on me first.
+pp.b3d2e4fd	I'm sorry.
+pp.3374c3c3	Sorry. You say it like it weighs something. ...I won't come back for more.
+pp.b9c34afd	Sorry? 
+pp.bb2c16b2	You robbed 
+pp.fdd93b9d	 first. 
+pp.6a5ffad5	Keep it. I'm going to Security.
+pp.722ce1df	 won't come back for more.
+pp.8bf8fca9	 you were sorry about 
+pp.ef93a1ab	. It mended nothing, but 
+pp.0ef342be	{they} won't come back for more. {They} won't forgive you either.
+pp.f160aa20	 didn't believe you.
+pp.e70cf071	 didn't believe you were sorry about 
+pp.12d7f4b7	: you'd robbed 
+pp.c6bd80eb	 before you shot 
+pp.5a53317a	{They} went to Security, and {they}'ll be back.
+pp.7881520b	...For the burial. Not for you.
+pp.6b44a027	Keep your money. I didn't come to sell 
+pp.65ffd91d	 to you.
+pp.6b2d5315	 threw your money back.
+pp.e84ee199	 threw your money back
+pp.2e505b1d	{They} won't deal with you for a couple of weeks.
+pp.d229aebf	You didn't have the money.
+pp.00bf6354	 watched you count out less than you offered for 
+pp.0293418f	, and left.
+pp.67d8db9c	 took the money. -
+pp.ad574cc4	 took 
+pp.42109a20	 credits for 
+pp.5043591e	's burial. 
+pp.d3ffe8b4	{They} still won't forgive you, but {they}'ll trade again in a few days.
+pp.d93de795	That wasn't {them} any more. It was an aug wearing {their} face.
+pp.2e295da7	...The way {they} talked, at the end. The nights {they} didn't sleep. ...I think I knew.
+pp.2730eafa	Don't you dare. 
+pp.efae3cf8	{They} were tired, that's all.
+pp.cc7f2bbf	 won't hear it.
+pp.afe1ebda	 won't believe 
+pp.1a7dd299	 was an aug. Not yet.
+pp.ad78bfc3	...Maybe. I'll ask around. If you're lying, I'll know.
+pp.2767837c	Liar. Everyone on this deck is going to hear what you are.
+pp.4f9a3993	 half believes you, for now.
+pp.12141a85	 half believes 
+pp.1cdf8c6b	 drew on you. 
+pp.4298cc68	{They}'ll ask around.
+pp.eee680ba	 caught your lie. Lower Levels reputation -2.
+pp.101a93e7	 didn't believe 
+pp.313c413d	 drew on you
+pp.e35ce717	: everyone heard you'd held 
+pp.f8d99ae4	 at gunpoint first
+pp.5f1d4491	Now the whole corridor hears it from {them}: Lower Levels reputation -2.
+pp.3d553d2b	I'm going. You'll see me again.
+pp.2511cf97	 will be back. Lower Levels reputation -2.
+pp.aa95dd66	You threw 
+pp.1ba066d7	 out. 
+pp.2497abe4	{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.
+pp.70b1f15d	 has
+pp.a411f581	 have
+pp.eda1af0f	 turned on you too.
+pp.24d01e11	glad 
+pp.91c8ac42	 is gone
+pp.b322f36e	 has not come to see you yet about 
+pp.d3837e59	{They} will.
+pp.6197ab88	Touch 
+pp.60712eb0	 and you answer to 
+pp.7bb53370	 told Security what you sold {them}. It's on your file now.
+pp.7758c804	 told Security what you sold them. It's on your file now.
+pp.8137ba5d	' (group weight 
+pp.73dc04ba	I am here to buy some equipments.
+pp.584937df	it's for my new job!
+pp.e9bab7e9	It's in security.
+pp.efa9ea4f	If you don't have any,
+pp.d0d27e5f	I'll find it somewhere else.
+pp.fd5b211f	Wish me luck for my first day!
+pp.cf49bc0d	Security Officer
+pp.d02f2475	Hello friend.
+pp.00284b37	Does your landlord raise your rent every week?
+pp.c385bf76	You know that the clinics here barely have the essential medicine.
+pp.8f307fb6	While the Upper Levels are trying to extend their lifespan.
+pp.ba416cb2	We break our backs just to survive, yet somehow, it is never enough.
+pp.c77e2321	This isn't bad luck. It's injustice.
+pp.afffa241	The MegaCorps are milking us dry.
+pp.8e05bbf4	Station Command does nothing to help us.
+pp.23e28c61	And Security? They uphold the law, which mean protecting the status quo.
+pp.c009c021	They have so much, yet they share so little.
+pp.4ab5b9b2	But there are more of us than there are of them. 
+pp.820593fb	Together, we could change things.
+pp.0b5d58d4	You snitched on me?
+pp.724c2068	You can't arrest me! I didn't do anything illegal!
+pp.94ca64f3	How about inciting a riot?
+pp.f8b4d520	You are coming with us!
+pp.e8e446ac	Revolutionary
+pp.7efdd499	Hey man, do you have anything to take the edge off?
+pp.b8bd60a0	<i>*SPASM*</i>
+pp.c9d3558b	Oxymore, Dream dust, anything.
+pp.267c70fc	I said I want to barter these for drugs
+pp.2530d77b	Do you have some or not?!
+pp.0c2c29f6	That's the stuff!
+pp.747fe288	Addict
+pp.7f2bef3b	The true flower has bloom in the edge of the night.
+pp.7bcac794	???
+pp.3d3dc21e	You got guns?
+pp.28ce8004	I need them without serial numbers
+pp.839654c5	Sorry, Can't help you.
+pp.158c24ba	Militiaman
+pp.88099c89	I just cooked up a new batch.
+pp.e520881b	You want some?
+pp.0c3358b6	Lower Levels Chemist
+pp.34b694bd	<i>Greeting shopkeeper.</i>
+pp.d6c6cd74	<i>We require more blood.</i>
+pp.2a559d5b	Cultist
+pp.9f29fac4	How much I can get for these?
+pp.37dc99b5	Lower Levels Citizen
+pp.aff7d850	That's all I came to say. Think about it.
+pp.08f7afaa	no roll seen yet
+pp.5ff0cf00	nobody at the counter
+pp.a4c2a14f	, tier 
+pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
+pp.a95fc9dd	no budget warning yet
+pp.974c9d78	no person record
+pp.135fbb8f	, grudge 
+pp.3d3cba87	, fake debt 
+pp.b6f86758	, tab 
+pp.0ce0ce53	, misses 
+pp.4d49fbe8	, archetype 
+pp.7b3ca354	 (known 
+pp.98a6857f	no frame
+pp.5a826e3b	not offered: 
+pp.7f08c611	no shortfall (
+pp.b19133d5	too small for a tab (
+pp.cf29a33f	over the limit (
+pp.21b7b530	's credit with you only goes to 
+pp.85afe3c4	₵. Too much for a tab.
+pp.0bd7ecfd	offered (limit 
+pp.5b116993	 could owe you the 
+pp.884639da	₵ instead
+pp.4328195a	 (credit up to 
+pp.322e1323	On their tab
+pp.f732370c	No tab: {0} already owes you {1}₵.
+pp.7d385d53	No tab: {0} didn't pay you last time.
+pp.187cbaf0	No tab: {0} holds a grudge against you.
+pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
+pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
+pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
+pp.4972c5fa	A debt to you? No. Take something off the counter instead.
+pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
+pp.ee07655e	 owes you 
+pp.dd05a524	₵ on tab.
+pp.2ce0c5e3	 took the goods and owes you 
+pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
+pp.5f6d026c	 still owes you 
+pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
+pp.c18ce53d	Tab settled
+pp.0dff9d88	 paid off 
+pp.689e3c4c	 tab: 
+pp.25abd2d3	, plus 
+pp.1751b719	₵ "for trusting me"
+pp.22f0562f	. Nothing is owed.
+pp.4a87d4ce	 settled the tab: 
+pp.3edf96b9	 paid off the 
+pp.a73556af	₵ tab
+pp.870e97fb	 and put 
+pp.a5873055	₵ on top: "For trusting me."
+pp.32a7a76c	: "Told you I was good for it."
+pp.82ed4bb9	Tab: part payment
+pp.112b2025	₵ toward 
+pp.e5162e27	 tab. Still owed: 
+pp.beac44cb	₵, due by day 
+pp.8b6a5cfb	 paid part of the tab.
+pp.e1e01dcd	 counted out 
+pp.4a62a1b9	₵ in small change: "It's all I've got this week. The rest soon, I swear." Still owed: 
+pp.2ae8443d	 shrugged when you brought up the tab: "What tab?" 
+pp.9b5ee101	Your trust in 
+pp.f7c8f1b8	{them} is gone, but the 
+pp.2547afaa	₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect.
+pp.b907d9d6	 can't pay the tab yet.
+pp.cebdf134	 couldn't pay the 
+pp.4e7451b8	₵: "Next week. Things are tight." That's the one extension; 
+pp.0e92e1a4	skip again and it's a debt {they're} dodging.
+pp.3893f82a	 never came back to settle 
+pp.7c3daa08	 tab. You won't extend 
+pp.a0dd8d96	 credit again, but the 
+pp.fb4d0a52	₵ is still owed: report {them} if {they} show{s} up, or have Wild collect.
+pp.6b94b7c7	's tab of 
+pp.21a2c162	₵ died with 
+pp.4a8fb4dd	Dodged a 
+pp.1015d718	₵ tab · Reportable
+pp.bcadbac1	Owes 
+pp.6633a847	Let's keep this short. I haven't forgotten.
+pp.e4caa967	I'm only here because nobody else has what I need.
+pp.55a13c0c	Don't smile at me. Just trade.
+pp.f82b9a62	I told myself I'd never come back here. Yet here we are.
+pp.0fcb56d8	Count everything twice. I will.
+pp.501b4468	You and I both know how the last time went.
+pp.2ace20aa	I'll take my business elsewhere the day there's an elsewhere.
+pp.116e9ccc	Funny how you need customers and I need supplies. Nothing more than that.
+pp.9c34621e	My friends asked why I'd come to you of all people. Good question.
+pp.467b7acf	Don't try anything clever with me again.
+pp.ac2c2dce	Still got the scar from your counter. Thought you'd like to know.
+pp.b65a78fd	Hands where I can see them this time, yeah?
+pp.8f003a28	Last time I was here, I left bleeding. Let's not repeat that.
+pp.5d11867e	The clinic patched me up. Cost me more than anything you sell.
+pp.011e6b8b	I flinch every time that door chimes now. Thanks for that.
+pp.3bc5f538	I keep coming back. Maybe I'm stupid. Maybe you're just the closest.
+pp.c1769f5b	You ever think about the people you shoot? I think about you.
+pp.8c78a372	Same prices as last time? Or are you feeling greedy again?
+pp.20e05264	I checked what you charged me last time. I know what that stuff's worth.
+pp.da78aa37	Let's keep it honest today. I still remember the last deal.
+pp.ca4862b8	You squeezed me last time. I'm only here because the next shop's worse.
+pp.000ed2f9	You gave me a good price last time. I haven't forgotten.
+pp.1c1b7e51	I told my people you were fair with me. Don't prove me wrong.
+pp.0133114d	Came back because you treated me right last time.
+pp.1eaa6161	Last time you went easy on me. Least I can do is buy here again.
+pp.76dea28b	Brought more than usual. You've never cheated me.
+pp.d18e36ee	Got paid this week. Thought I'd spend it somewhere I like.
+pp.136326b4	I skip the other counters now. Don't tell them.
+pp.60256940	Saved up for this visit. Show me the good stuff.
+pp.2c291d89	I always bring a bit extra when I'm coming here.
+pp.3b449350	There's my favourite shopkeeper.
+pp.58ef4752	Told three people about you this week. Don't make me a liar.
+pp.210a4d4a	You're the only honest counter on this deck. Don't let it go to your head.
+pp.317a045f	Saved you some gossip, if you want it later.
+pp.c3f26a9a	I don't even check your prices anymore. Probably a mistake.
+pp.16e2c282	My {rel} says hello, by the way. Wants to meet the famous shopkeeper.
+pp.1784aa2f	Usual business, usual faces. That's how I like it.
+pp.53c37860	If anyone gives you trouble, you tell me.
+pp.7397bde1	Feels good to walk in somewhere and not watch my back.
+pp.c131a916	Brought my good mood today. Don't ruin it.
+pp.6fb24f29	Back again. Don't get used to it.
+pp.f4224a04	Same counter, same face. You haven't moved an inch.
+pp.c6bb2b02	Thought I'd see what's new. Nothing ever is.
+pp.c1e35cd2	Remember me? No? Doesn't matter.
+pp.5ad46cc7	Business has been slow. Yours?
+pp.5bf1f4b3	You've rearranged the shelves. Or I'm going blind.
+pp.4a604722	This place still smells of solder and bad coffee.
+pp.bbc4e8cb	Last time went fine. Let's keep it that way.
+pp.51de23ef	You were the cheapest last time. Still?
+pp.10f0a767	Never been in here before. Someone said you're fair.
+pp.49a1b8f5	New place for me. Don't make me regret it.
+pp.9368675d	Found you by accident. Took the wrong corridor.
+pp.6d086afc	So this is the shop people keep mentioning.
+pp.731dc581	First time here. Is it always this quiet?
+pp.3215d73e	A friend pointed me your way. We'll see if they owe me a drink.
+pp.dcd722b6	Didn't know there was a shop down this corridor.
+pp.185c0eff	I'm told you don't ask too many questions.
+pp.beb9a89f	You killed {kin}. I came anyway. That should tell you how desperate things are.
+pp.df062ead	{kin} was my {rel}. I want you to remember that while you count my change.
+pp.0520cb6d	Every time I see this counter I see {kin} on the floor.
+pp.0389c1bd	I'm not here for {kin}. Not today. Today I just need supplies.
+pp.caea1dfc	They buried {kin} with nothing. You know that? Nothing.
+pp.db105465	Don't say you're sorry about {kin}. You don't get to say that.
+pp.f091f174	{kin} is still in a cell because of you. Just so we're clear.
+pp.a915eab4	I visit {kin} on Tuesdays. Through glass. You did that.
+pp.e89698f9	My {rel} says the holding cells are freezing. Thought you should know.
+pp.6ce354d9	{kin} gets out soon. I'd stay behind the counter if I were you.
+pp.669afac0	We lost {kin}. Still setting a plate for {them} out of habit.
+pp.04c53f7b	Haven't been sleeping since {kin} passed.
+pp.b4384d46	{kin} used to shop here, you know. Before.
+pp.8a405903	I'm carrying {kin}'s debts now on top of mine. Life down here.
+pp.5f5a6ab1	{kin} is in holding. I'm trying to put together enough for a lawyer.
+pp.a40fbfbe	Security picked up my {rel}, {kin}. Nobody will tell me what for.
+pp.3f0e8874	I'm saving every credit for {kin}'s release fee.
+pp.9a8ad717	My {rel}, {kin}... {they're} not right lately. Don't sleep. Don't eat. Just smile.
+pp.763d21fb	Something's wrong with {kin}. {They} look{s} at me like {they're} measuring me.
+pp.cc2d1cfd	{kin} came home with new eyes. Says {they're} the same. {They're} not the same.
+pp.7ae059cc	If {kin} comes in here, look closely. Please. Tell me I'm imagining it.
+pp.b8f9a91b	{kin} keeps saying I'd feel better if I let {them} 'help me'. I don't know what that means.
+pp.f5c3274e	{kin} and I are trying to save for a cabin with an actual door.
+pp.37f28033	Shopping for {kin} today. They have expensive taste for someone this broke.
+pp.98a1499d	If {kin} asks, I was never here and I didn't buy anything fun.
+pp.a67dc5a9	{kin} says I spend too much here. {kin} is right.
+pp.31904f73	Anniversary coming up. What do you get someone on this station?
+pp.88f02539	If {kin} comes in, I wasn't here.
+pp.743a0ebc	Ran into {kin} on the stairs. Still hurts.
+pp.6dae2b6b	{kin} kept the good blanket when we split. Petty, but I remember.

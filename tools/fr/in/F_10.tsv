@@ -1,224 +1,282 @@
-pp.f8d99ae4	 at gunpoint first
-pp.5f1d4491	Now the whole corridor hears it from {them}: Lower Levels reputation -2.
-pp.3b40ea14	Get out of my shop.
-pp.3d553d2b	I'm going. You'll see me again.
-pp.2511cf97	 will be back. Lower Levels reputation -2.
-pp.aa95dd66	You threw 
-pp.1ba066d7	 out. 
-pp.2497abe4	{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.
-pp.70b1f15d	 has
-pp.a411f581	 have
-pp.eda1af0f	 turned on you too.
-pp.24d01e11	glad 
-pp.91c8ac42	 is gone
-pp.b322f36e	 has not come to see you yet about 
-pp.d3837e59	{They} will.
-pp.6197ab88	Touch 
-pp.60712eb0	 and you answer to 
-pp.7bb53370	 told Security what you sold {them}. It's on your file now.
-pp.7758c804	 told Security what you sold them. It's on your file now.
-pp.8137ba5d	' (group weight 
-pp.08f7afaa	no roll seen yet
-pp.5ff0cf00	nobody at the counter
-pp.a4c2a14f	, tier 
-pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
-pp.a95fc9dd	no budget warning yet
-pp.974c9d78	no person record
-pp.135fbb8f	, grudge 
-pp.3d3cba87	, fake debt 
-pp.b6f86758	, tab 
-pp.0ce0ce53	, misses 
-pp.4d49fbe8	, archetype 
-pp.7b3ca354	 (known 
-pp.98a6857f	no frame
-pp.5a826e3b	not offered: 
-pp.7f08c611	no shortfall (
-pp.b19133d5	too small for a tab (
-pp.cf29a33f	over the limit (
-pp.21b7b530	's credit with you only goes to 
-pp.85afe3c4	₵. Too much for a tab.
-pp.0bd7ecfd	offered (limit 
-pp.5b116993	 could owe you the 
-pp.884639da	₵ instead
-pp.4328195a	 (credit up to 
-pp.ee07655e	 owes you 
-pp.dd05a524	₵ on tab.
-pp.2ce0c5e3	 took the goods and owes you 
-pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
-pp.5f6d026c	 still owes you 
-pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
-pp.c18ce53d	Tab settled
-pp.0dff9d88	 paid off 
-pp.689e3c4c	 tab: 
-pp.25abd2d3	, plus 
-pp.1751b719	₵ "for trusting me"
-pp.22f0562f	. Nothing is owed.
-pp.4a87d4ce	 settled the tab: 
-pp.3edf96b9	 paid off the 
-pp.a73556af	₵ tab
-pp.870e97fb	 and put 
-pp.a5873055	₵ on top: "For trusting me."
-pp.32a7a76c	: "Told you I was good for it."
-pp.82ed4bb9	Tab: part payment
-pp.112b2025	₵ toward 
-pp.e5162e27	 tab. Still owed: 
-pp.beac44cb	₵, due by day 
-pp.8b6a5cfb	 paid part of the tab.
-pp.e1e01dcd	 counted out 
-pp.4a62a1b9	₵ in small change: "It's all I've got this week. The rest soon, I swear." Still owed: 
-pp.2ae8443d	 shrugged when you brought up the tab: "What tab?" 
-pp.9b5ee101	Your trust in 
-pp.f7c8f1b8	{them} is gone, but the 
-pp.2547afaa	₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect.
-pp.b907d9d6	 can't pay the tab yet.
-pp.cebdf134	 couldn't pay the 
-pp.4e7451b8	₵: "Next week. Things are tight." That's the one extension; 
-pp.0e92e1a4	skip again and it's a debt {they're} dodging.
-pp.3893f82a	 never came back to settle 
-pp.7c3daa08	 tab. You won't extend 
-pp.a0dd8d96	 credit again, but the 
-pp.fb4d0a52	₵ is still owed: report {them} if {they} show{s} up, or have Wild collect.
-pp.6b94b7c7	's tab of 
-pp.21a2c162	₵ died with 
-pp.4a8fb4dd	Dodged a 
-pp.1015d718	₵ tab · Reportable
-pp.bcadbac1	Owes 
-pp.6633a847	Let's keep this short. I haven't forgotten.
-pp.e4caa967	I'm only here because nobody else has what I need.
-pp.55a13c0c	Don't smile at me. Just trade.
-pp.f82b9a62	I told myself I'd never come back here. Yet here we are.
-pp.0fcb56d8	Count everything twice. I will.
-pp.501b4468	You and I both know how the last time went.
-pp.2ace20aa	I'll take my business elsewhere the day there's an elsewhere.
-pp.116e9ccc	Funny how you need customers and I need supplies. Nothing more than that.
-pp.9c34621e	My friends asked why I'd come to you of all people. Good question.
-pp.467b7acf	Don't try anything clever with me again.
-pp.ac2c2dce	Still got the scar from your counter. Thought you'd like to know.
-pp.b65a78fd	Hands where I can see them this time, yeah?
-pp.8f003a28	Last time I was here, I left bleeding. Let's not repeat that.
-pp.5d11867e	The clinic patched me up. Cost me more than anything you sell.
-pp.011e6b8b	I flinch every time that door chimes now. Thanks for that.
-pp.3bc5f538	I keep coming back. Maybe I'm stupid. Maybe you're just the closest.
-pp.c1769f5b	You ever think about the people you shoot? I think about you.
-pp.8c78a372	Same prices as last time? Or are you feeling greedy again?
-pp.20e05264	I checked what you charged me last time. I know what that stuff's worth.
-pp.da78aa37	Let's keep it honest today. I still remember the last deal.
-pp.ca4862b8	You squeezed me last time. I'm only here because the next shop's worse.
-pp.000ed2f9	You gave me a good price last time. I haven't forgotten.
-pp.1c1b7e51	I told my people you were fair with me. Don't prove me wrong.
-pp.0133114d	Came back because you treated me right last time.
-pp.1eaa6161	Last time you went easy on me. Least I can do is buy here again.
-pp.76dea28b	Brought more than usual. You've never cheated me.
-pp.d18e36ee	Got paid this week. Thought I'd spend it somewhere I like.
-pp.136326b4	I skip the other counters now. Don't tell them.
-pp.60256940	Saved up for this visit. Show me the good stuff.
-pp.2c291d89	I always bring a bit extra when I'm coming here.
-pp.3b449350	There's my favourite shopkeeper.
-pp.58ef4752	Told three people about you this week. Don't make me a liar.
-pp.210a4d4a	You're the only honest counter on this deck. Don't let it go to your head.
-pp.317a045f	Saved you some gossip, if you want it later.
-pp.c3f26a9a	I don't even check your prices anymore. Probably a mistake.
-pp.16e2c282	My {rel} says hello, by the way. Wants to meet the famous shopkeeper.
-pp.1784aa2f	Usual business, usual faces. That's how I like it.
-pp.53c37860	If anyone gives you trouble, you tell me.
-pp.7397bde1	Feels good to walk in somewhere and not watch my back.
-pp.c131a916	Brought my good mood today. Don't ruin it.
-pp.6fb24f29	Back again. Don't get used to it.
-pp.f4224a04	Same counter, same face. You haven't moved an inch.
-pp.c6bb2b02	Thought I'd see what's new. Nothing ever is.
-pp.c1e35cd2	Remember me? No? Doesn't matter.
-pp.5ad46cc7	Business has been slow. Yours?
-pp.5bf1f4b3	You've rearranged the shelves. Or I'm going blind.
-pp.4a604722	This place still smells of solder and bad coffee.
-pp.bbc4e8cb	Last time went fine. Let's keep it that way.
-pp.51de23ef	You were the cheapest last time. Still?
-pp.10f0a767	Never been in here before. Someone said you're fair.
-pp.49a1b8f5	New place for me. Don't make me regret it.
-pp.9368675d	Found you by accident. Took the wrong corridor.
-pp.6d086afc	So this is the shop people keep mentioning.
-pp.731dc581	First time here. Is it always this quiet?
-pp.3215d73e	A friend pointed me your way. We'll see if they owe me a drink.
-pp.dcd722b6	Didn't know there was a shop down this corridor.
-pp.185c0eff	I'm told you don't ask too many questions.
-pp.beb9a89f	You killed {kin}. I came anyway. That should tell you how desperate things are.
-pp.df062ead	{kin} was my {rel}. I want you to remember that while you count my change.
-pp.0520cb6d	Every time I see this counter I see {kin} on the floor.
-pp.0389c1bd	I'm not here for {kin}. Not today. Today I just need supplies.
-pp.caea1dfc	They buried {kin} with nothing. You know that? Nothing.
-pp.db105465	Don't say you're sorry about {kin}. You don't get to say that.
-pp.f091f174	{kin} is still in a cell because of you. Just so we're clear.
-pp.a915eab4	I visit {kin} on Tuesdays. Through glass. You did that.
-pp.e89698f9	My {rel} says the holding cells are freezing. Thought you should know.
-pp.6ce354d9	{kin} gets out soon. I'd stay behind the counter if I were you.
-pp.669afac0	We lost {kin}. Still setting a plate for {them} out of habit.
-pp.04c53f7b	Haven't been sleeping since {kin} passed.
-pp.b4384d46	{kin} used to shop here, you know. Before.
-pp.8a405903	I'm carrying {kin}'s debts now on top of mine. Life down here.
-pp.5f5a6ab1	{kin} is in holding. I'm trying to put together enough for a lawyer.
-pp.a40fbfbe	Security picked up my {rel}, {kin}. Nobody will tell me what for.
-pp.3f0e8874	I'm saving every credit for {kin}'s release fee.
-pp.9a8ad717	My {rel}, {kin}... {they're} not right lately. Don't sleep. Don't eat. Just smile.
-pp.763d21fb	Something's wrong with {kin}. {They} look{s} at me like {they're} measuring me.
-pp.cc2d1cfd	{kin} came home with new eyes. Says {they're} the same. {They're} not the same.
-pp.7ae059cc	If {kin} comes in here, look closely. Please. Tell me I'm imagining it.
-pp.b8f9a91b	{kin} keeps saying I'd feel better if I let {them} 'help me'. I don't know what that means.
-pp.f5c3274e	{kin} and I are trying to save for a cabin with an actual door.
-pp.37f28033	Shopping for {kin} today. They have expensive taste for someone this broke.
-pp.98a1499d	If {kin} asks, I was never here and I didn't buy anything fun.
-pp.a67dc5a9	{kin} says I spend too much here. {kin} is right.
-pp.31904f73	Anniversary coming up. What do you get someone on this station?
-pp.88f02539	If {kin} comes in, I wasn't here.
-pp.743a0ebc	Ran into {kin} on the stairs. Still hurts.
-pp.6dae2b6b	{kin} kept the good blanket when we split. Petty, but I remember.
-pp.f0de5b67	Don't take {kin}'s side. Everyone takes {kin}'s side.
-pp.527eee7b	My {rel} {kin} keeps asking about you. Says you're alright.
-pp.076335e8	Buying for {kin} as well. Family, you know.
-pp.0cc9fa72	{kin} is sick again. Same cough as last winter.
-pp.35f1cffe	{kin} found work at the docks. First good news in months.
-pp.91e1491d	Got to get back before {kin} worries.
-pp.dcd98fad	{kin} told me to haggle harder. So. I'm haggling.
-pp.3248e431	{kin} said hi. Or something ruder that meant hi.
-pp.f4fb1b32	Me and {kin} are playing cards tonight. Need snacks to lose properly.
-pp.47610d3b	{kin} owes me a favour. I owe {kin} three.
-pp.aa5b3a79	Haven't seen {kin} in a while. If {they} come{s} in, tell {them} to call me.
-pp.cf677260	If you sell anything to {kin}, charge {them} double. For me.
-pp.d4587bd8	{kin} has been telling lies about me on the stairs again.
-pp.9a79635f	Heard {kin} shops here too. Your standards are slipping.
-pp.734b5904	{kin} and I don't share a corridor anymore. Better that way.
-pp.9ce4e041	I owe {kin} money. If {they} ask{s}, you haven't seen me spend any.
-pp.678ab34c	{kin} wants {their} credits back by Friday. Ha.
-pp.94acf34a	Every time I buy something I hear {kin} doing the maths.
-pp.fc7f8571	{kin} still hasn't paid me back. Story of my life.
-pp.a2fbd90c	If {kin} comes in flashing money, it's mine.
-pp.b7294af9	Lent {kin} a hundred. Saw {them} at the noodle bar the same night.
-pp.453ceeca	Since {kin} is gone, the corridor's quieter. Not saying thank you. Just saying.
-pp.f8dae5de	I heard what happened to {kin}. I won't pretend to be sad.
-pp.66ad6d6a	Life's easier without {kin} around. Funny how that works.
-pp.7b29daf2	Your name's not popular with {fac} right now. I came anyway. Quietly.
-pp.8a1ba04e	If anyone from {fac} asks, I was never here.
-pp.022da5d5	People are talking about you on my deck. Not nicely.
-pp.911c210e	I had to take the long way round so nobody saw me come in.
-pp.406493c9	Security's sniffing around this corridor a lot lately.
-pp.f25fa386	Saw an inspector two doors down. Hide anything you don't want found.
-pp.54eff57a	Every checkpoint's doubled. Someone's in trouble, and it's not me.
-pp.e887775d	They searched my bag twice on the way here.
-pp.a61edc0d	Heard you pulled the shotgun on someone over a tab. Half the corridor says good for you. The other half's counting what they owe.
-pp.f6b37a4e	People are saying you'll point a gun at a debtor now. I always pay, just so you know.
-pp.7b178343	Heard you handed a fugitive to Security right at this counter. Some call it civic duty. Some call it something else.
-pp.c6dd0656	My whole block's arguing about you turning that fugitive in. I'm staying out of it.
-pp.4e9355e2	That forger got picked up. Heard it was you who pressed charges. Good. Fakes make everyone look bad.
-pp.473d5adf	One less fake-seller on the deck, and I hear that's your doing.
-pp.2050ce98	Someone's been telling everyone a shopkeeper helped them out when they were broke. Sounded like you.
-pp.4605128a	Heard a story about a shop that gave somebody what they needed on credit, and they came back and paid. Doesn't happen much down here.
-pp.98818cab	They say an aug walked in here wearing someone's face, and you shot it. The family thanked you. Can you imagine being thanked for that?
-pp.19c03e5a	That aug you shot... the family says it hadn't been him for days. I keep looking at my neighbours now.
-pp.cc0280ba	People keep saying their relatives come home wrong. Smiling too much. I don't sleep well anymore.
-pp.bbdd2459	Everyone's got a cousin who's "not themselves" lately. It's not funny anymore.
-pp.ce42316e	An officer got shot at your counter, they say. Security's been in a mood ever since.
-pp.85ba53c8	Heard a Security officer took a bullet in here. Expect a lot more uniforms.
-pp.3f92ef09	An officer died at your counter. Somebody painted thanks on the wall on Deck 3. Security scrubbed it off twice.
-pp.20df2f2e	Security lost one of theirs in your shop. They're going to make the whole corridor pay for it.
-pp.c74126c0	The clinic made people sick. Bad supplies from some corridor shop, they're saying. Check your stock, will you?
-pp.5d9f3925	Heard patients got worse at the clinic, not better. Somebody sold them bad goods.
-pp.dfa95296	Someone on Deck 4 took too much of something. Bought it at a shop, they say. Heartbroken, poor thing.
-pp.85d399a4	There was a funeral on Deck 4. Pills from a corridor shop. Nobody's saying which.
+pp.3b5501a2	 was arrested at a Lower Levels shop after the shopkeeper reported months of "donations". Investigators say 
+pp.8020e7c7	 credits changed hands. The Board promised its next official would be "beyond reproach", and cheaper.
+pp.d13e7c88	 was arrested for extortion. Security paid you 100₵.
+pp.0bff21f7	 was taken in for extortion. Security paid you 100₵ and thinks better of you; your bribe debt is wiped. The Boards will send a replacement in about 10 days, and the permit will cost 25% less from now on.
+pp.8f9b4d6e	One-item buyer
+pp.20e5fdbc	One item only
+pp.8390060e	People
+pp.4c0fb3de	lent them money
+pp.f5b922df	owes them money
+pp.d18a160c	boss
+pp.4e5363ac	works for them
+pp.521d0429	family
+pp.63d10eb9	partner
+pp.4b1a7548	ex
+pp.cba09f8d	friend
+pp.93497378	crew
+pp.306b41cb	rival
+pp.8248749b	knows
+pp.eafe0e73	You haven't met anyone yet.
+pp.75afe364	All
+pp.d0f8541f	Tied
+pp.e86e2a8c	Regulars
+pp.eb929ba6	Grudges
+pp.6416a2d1	Owe you
+pp.f88ee545	Search by name or job...
+pp.1a331bc1	People you've met
+pp.e52f8e78	Heard of, never met (
+pp.15d7535a	 (dead)
+pp.c8b99d24	 (in holding)
+pp.907f5666	No known ties.
+pp.07c478cc	Click a face to follow their ties.
+pp.1794b256	 more (see right)
+pp.ee831725	 (today)
+pp.b1464d1a	 (yesterday)
+pp.01fc1a88	 days ago)
+pp.7bfb3ad2	\n\n<i>Click the name to open their page in People.</i>
+pp.89424bee	their people
+pp.18b286f1	<i>Heard of, never met.</i>
+pp.4940ad28	Last seen 
+pp.615e12f4	, first on day 
+pp.75a83082	gave them 
+pp.33e4de48	 good deal
+pp.ec49d6e1	 good deals
+pp.5179b6cb	squeezed them 
+pp.17ae1f8e	 time
+pp.441c5b47	 times
+pp.cef097f4	you 
+pp.8862f626	You shot them
+pp.5430c23c	Sold you 
+pp.36c8df8b	{0} fakes
+pp.9a1d1d18	Denied it to your face: reportable as fraud.
+pp.364a33d5	₵ for the fake
+pp.69b8b39d	, due day 
+pp.accdde5b	, paid short 
+pp.68388ce2	₵ on tab
+pp.f962781d	, came back without it 
+pp.0eed1486	you shot them
+pp.18a42d9e	you squeezed them on price
+pp.b9d3918a	Holds a grudge against you
+pp.e079d773	Blames you for 
+pp.7321e9f1	's death.
+pp.3b6000b1	Conned you with a hard-luck story on day 
+pp.4a8c5931	Glad 
+pp.eae76e04	 is gone.
+pp.61e8656a	Had been taken over by an aug (day 
+pp.f0903634	 on day 
+pp.b471bf55	In holding
+pp.9e7af375	 until day 
+pp.7ed32e15	Out of holding since day 
+pp.2c72af87	Day 
+pp.06af9fb7	\t(create failed: 
+pp.d138d26e	: heads 
+pp.b69c895e	, people 
+pp.0f6e6b62	 (alive 
+pp.e628dfb2	holds a grudge
+pp.eef2ef27	you shot them once
+pp.f078eddf	has heard good things about you
+pp.5007fda8	never met you
+pp.25711060	a regular who trusts you
+pp.a8650aa7	has dealt with you before
+pp.109f197e	 took a bullet in your store and lived. {They} will not forget it.
+pp.53147e7f	 dead. 
+pp.2152441a	 will want an answer for it.
+pp.ccd1bb97	Wanted fugitive shot dead
+pp.9c83e265	 was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. 
+pp.77192665	 has promised the shopkeeper will hear from them.
+pp.8c8f7b21	No further comment was given.
+pp.07ce43a3	 killed in shop
+pp.8198e650	 was shot dead at a shop counter on the Lower Levels. 
+pp.30b4416f	 is said to be keeping its people away from the shop, and few expect the matter to end there.
+pp.16354d4e	 knows it was you.
+pp.8c2054d7	 dead at your counter. 
+pp.6a6792bd	 know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.
+pp.862321ef	Shooting at corridor shop
+pp.26f38db8	 was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.
+pp.80ec486e	 dead. People noticed.
+pp.a6d41ef2	 will keep away from the shop for a few days.
+pp.eb131f02	Third body this week
+pp.7a364e09	Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.
+pp.c24522f2	 dead, and {they} knew people. 
+pp.fa63067e	 will answer it.
+pp.23f01a14	 dead at your counter. {They} will not be back.
+pp.ebc42aa6	Upper Levels resident killed below
+pp.7bdef78e	 came down from the Upper Levels and did not go back up. Security has sent word it is "taking an interest" in the shop.
+pp.59d6f02d	An Upper Levels death brings Security's attention: inspections will come sooner.
+pp.b7988173	The Revolution is calling 
+pp.029aea8e	 a martyr. Security, quietly, is not sorry.
+pp.7a473f64	Security doesn't mind one less Black Market runner. The Black Market minds.
+pp.6e1c9681	A dead visitor is bad for business on the whole station: inspectors will be by sooner.
+pp.02b22965	The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.
+pp.3a19dfc4	Revolution sympathizer detained
+pp.ff818669	 was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.
+pp.aac7cd2e	Security took the tip. The Revolution knows.
+pp.6bf7a15e	 was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.
+pp.a4d315fe	you reported them to Security
+pp.a49d40de	 was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.
+pp.a5092ecf	Arrest at corridor shop
+pp.7504a5da	 was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.
+pp.1ea7ef59	 is in holding for about 
+pp.7f666da2	 days.
+pp.ae9c30cd	 was arrested on your report and will be held for about 
+pp.f6b55b47	 arrested
+pp.a83fdde7	 was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold 
+pp.103e63a6	 days. 
+pp.a6d2d4fa	 has not taken it well.
+pp.bb8ddc81	 will keep their distance for a week.
+pp.4ac9fff8	 was arrested on your report. 
+pp.f39d737f	Expect {them} back in about 
+pp.7a010ae3	 days, and not friendly.
+pp.0b18ff5b	 is out of holding and back on the station. They remember who put them there.
+pp.70257590	 released
+pp.0f02f2f5	 walked out of Security holding this morning. 
+pp.971269c4	Asked about the shopkeeper who reported {them}, {they} declined to comment.
+pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.
+pp.c87517ea	Shop wrecked overnight
+pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
+pp.afcab926	 lost one of their own there.
+pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
+pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
+pp.7badb1f0	the Lower Levels
+pp.a2cfc3e7	the Upper Levels
+pp.66223479	the Mid Levels
+pp.ac653951	the Black Market
+pp.437c3d4f	the Revolution
+pp.eca0d273	the tourists
+pp.3af0e3ed	Lower Levels
+pp.bf279c8a	Upper Levels
+pp.5de682c4	Mid Levels
+pp.e200d6fc	Black Market
+pp.cbbca68e	Revolution
+pp.b840f25e	Tourists
+pp.9bd93595	Independent
+pp.069aacf2	Revolution sympathizer
+pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
+pp.eaa32551	) is too low for them to come when you call.
+pp.041dada0	Security ignores your calls (reputation too low)
+pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
+pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
+pp.70598946	Dispatch: "We know your shop. Two minutes."
+pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
+pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
+pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
+pp.95eb542c	Dispatch: "Copy. Unit on its way."
+pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
+pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
+pp.ea68c36b	 · Came for 
+pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
+pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
+pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
+pp.d6b71669	Tell me more.
+pp.3856333a	I'm sorry. I don't have anything for you.
+pp.cd3e6926	I'm sorry. I can't help you today.
+pp.423d1e79	I'll pay for her place in the clinic queue. (80₵)
+pp.5aad34da	I'll pay for a detox bed at the clinic. (60₵)
+pp.abc317f8	I'll see what I can do.
+pp.77eda088	Sit down. Talk to me first.
+pp.838dbdec	I'm calling Security.
+pp.d4ac26b8	Please. I don't know who else to ask.
+pp.ceec8f43	She's burning up. The clinic won't see her for weeks. Please.
+pp.efb2c021	I'll pay you back. I swear on her life. Just help me.
+pp.d2c73d2f	Everyone keeps telling me to wait. She can't wait.
+pp.98d017d7	I can't go to a clinic. They'll call it in. Will you help me or not?
+pp.6df51e05	Bleeding on your floor. Sorry. Can you help?
+pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
+pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
+pp.2a879b0e	So? Are you going to help me or not?
+pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
+pp.8bf878ce	Just give me what I asked for. Please.
+pp.a404b574	You don't understand. Nobody understands.
+pp.7c68ec17	Come on. Just this once. Please.
+pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
+pp.44f91173	My hands... look at my hands. Please.
+pp.b814335a	Just enough to get through tonight. That's all.
+pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
+pp.52e3f498	I'm not asking for charity. Just what a home needs.
+pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
+pp.dd3c15fe	Haven't eaten in two days. Anything?
+pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
+pp.55fe602c	Water. Please. The recyclers on my ship died.
+pp.c61141b9	My throat's sand. Anything to drink?
+pp.5e3fd286	Half my block is sick. We need supplies.
+pp.68fbb0dc	The cough's spreading. Can you spare anything?
+pp.78a7d9c2	Can you help me?
+pp.692bd23f	I'm in a bad way. Can you help?
+pp.d77be04f	I wouldn't ask if I had anyone else.
+pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
+pp.4fa60d01	I remember you. You made me a promise once. 
+pp.4a28b501	You told me you'd help, last time. I'm still waiting. 
+pp.c565209e	Don't tell me you'll see what you can do. Not again. 
+pp.5eb9ae34	Last time you promised and gave me scraps. 
+pp.c0648ecd	You said you'd help. What you gave didn't last a day. 
+pp.945f476e	I haven't forgotten how little your promise was worth. 
+pp.fab1fccb	Last time was barely anything. Still, here I am. 
+pp.59bde29b	You came through for me before. 
+pp.3d00ec82	You kept your word last time. I haven't forgotten. 
+pp.2c0f1d61	I told people you were good for it. 
+pp.cbc7cd66	Last time you said you'd help, and you did. 
+pp.d2f3eddb	I know what you said last time. I'm asking anyway. 
+pp.97649e12	Not your problem, you said. It still isn't, I suppose. 
+pp.e5b922fd	I swore I'd never ask you again. Yet here I am. 
+pp.0449d13e	You sent me off last time. 
+pp.26be859c	You were straight with me last time. 
+pp.a1d56180	Last time you said you had nothing. Got anything now? 
+pp.40c7b166	You didn't lie to me before. I appreciated that. 
+pp.d5936f9c	You told me the truth last time, so I'm back. 
+pp.bcf93b9b	You said that last time.
+pp.3e513370	Heard that before. From you.
+pp.8ca1a831	...Sure you will.
+pp.249f28c7	I'll believe it when I see it.
+pp.040418ef	Thank you. Really. I won't forget it.
+pp.621e2127	That's more than anyone else said today.
+pp.64620877	I'll hold you to that.
+pp.17b50ad3	You mean it? ...Okay. Okay.
+pp.a52f2261	Nothing? ...Alright. Thanks for not pretending.
+pp.b964b0a4	I can see the shelves. Fair enough.
+pp.ed0ceb86	Okay. At least you said it straight.
+pp.b5e79c11	Right. I'll try down the corridor.
+pp.2d9563e4	Not your fault. Nobody's got anything this week.
+pp.df9051c9	Can't, or won't? ...Never mind.
+pp.6acd54bf	Okay. I won't beg.
+pp.7f5d00b5	Alright. Maybe another day.
+pp.85451355	I heard you. I'll go.
+pp.be3836be	Fair. Straight answers are rare down here.
+pp.28001d54	Huh. At least you didn't waste my time.
+pp.2c639349	Right. Nobody's problem. That's how people die down here.
+pp.5e386472	No promises, no lies. My crew can live with that.
+pp.05414391	...Right. Of course it isn't.
+pp.3d7dedce	It never is, for people like you.
+pp.b58e3834	I'll remember that. So will everyone I know.
+pp.515e939e	Fine. Fine. I'll figure it out myself.
+pp.0ce6486e	You'd do that? For someone you don't know? I... thank you.
+pp.549f1f14	The queue fee? That's... that's tonight, then. Not three weeks.
+pp.ad049e41	I'll go straight there. Straight there.
+pp.e8f584a0	Nobody's ever paid for anything of ours. Thank you.
+pp.66f8373c	A bed. Yeah. Maybe. I'll... I'll think about it.
+pp.c2cb59fd	Detox. Right. Sure. ...Thanks, I guess.
+pp.6dfe9067	You're paying? For me? ...I'll try. I'll try.
+pp.f7a4a57e	That's not what I asked for. But okay.
+pp.3b11f6ac	At cost? ...Thank you. I mean it.
+pp.b968cc9b	You're not having me on? Thanks.
+pp.df170148	That's decent of you. Really.
+pp.d9ae4af5	At cost. Huh. I'll tell the others.
+pp.c9a74321	Sit down a minute. Tell me what actually happened.
+pp.8b5e9fcb	...Fine. One minute.
+pp.205f4885	Why do you even care?
+pp.021bfaa4	...Okay. Okay. From the start.
+pp.d6853768	I'm calling Security. They can take you to a clinic.
+pp.d25ab459	You what? No. No, no. Forget I was here.
+pp.4e9dc791	You'd hand me to them? Bleeding?
+pp.03d06006	Big mistake. My crew hears everything.
+pp.fe4d4b55	Cuffs and a clinic. Thanks for nothing.
+pp.522adcf6	Go on.
+pp.985d873d	Medicine
+pp.76d8137e	 at cost for you. (-
+pp.ef0332c1	Kind price (-
+pp.5ce940fc	She's my sister's girl. The clinic queue is three weeks long and she doesn't have three weeks.
+pp.a8808bc4	Her parents went up to the Upper Levels for work and never came back. It's just me now.
+pp.45e3db61	The water on our deck went bad. She drank it before anyone knew.
+pp.fab40201	Turf fight over a docking bay. My crew will pay you back, if I live to tell them who helped.
+pp.6db4cc02	Wrong place, wrong night. They thought I was someone else.
+pp.a84c0234	Owed the wrong people. They sent a reminder.
+pp.1c1061ec	Six years. Then one morning they're gone, moved in with someone from the upper decks.
