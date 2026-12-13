@@ -1,3 +1,31 @@
+pp.820e05a9	Rent is due in 
+pp.48c611a5	Extra customer faces
+pp.1ae2dfca	83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.
+pp.43d46654	Implant on taken faces
+pp.59fc761b	Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.
+pp.ed9a2441	Roof Tank
+pp.04490237	Booster Pump
+pp.1ba7efb5	Wider Main
+pp.d3638d76	\nThe line is dry while the treatment plant is down.
+pp.c2f50099	Low pressure today
+pp.9402ee72	Good pressure today
+pp.a57e2d74	Normal pressure today
+pp.6d72beae	 The rustwater line gives cleaner water and more of it.
+pp.b4b9d929	 would give more (Wild's network).
+pp.6305af61	Water rationing
+pp.8f7412e6	 of 
+pp.6b359d74	 L left.
+pp.a42ff342	 Your upgrades add 
+pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
+pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
+pp.c9054b2d	Daily water from the tap
+pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
+pp.2ebeb15d	More station events
+pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
+pp.1e916ba2	Station news and Security mood
+pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
+pp.5c98dbef	Food sellers when you run low
+pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
 pp.e05a77ca	Suppliers for your machines
 pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
 pp.aadb59ce	Counter grows when full
@@ -220,31 +248,3 @@ pp.f67c2193	Get out.
 pp.54e3074d	no client
 pp.c2fe21db	Security
 pp.10c6a3ff	Your weapon is noted. State the purpose of this interaction.
-pp.4c6dd3bb	Hostility detected. This body would prefer to remain intact.
-pp.3d9e0a89	Lower the weapon. This transaction was proceeding within acceptable parameters.
-pp.b89b6561	That is a Security-issue shotgun. Recalculating. What do you require?
-pp.1e77550d	Fear response... simulated. What do you want, shopkeeper?
-pp.dd19ee8b	You're pointing that at the wrong person.
-pp.f5ffef6b	Careful. That thing has a long memory, and so do I.
-pp.0186496c	Go on. Say what you want, shopkeeper.
-pp.0c161350	I've had worse pointed at me by better.
-pp.87ea2df7	Hm. So this is how you run a shop.
-pp.a5cd8d3a	Slowly. What is it you think you're doing?
-pp.af169ea7	Of course. A shopkeeper with Security's gun. What do you want?
-pp.4599e03c	You aim like a Security goon. Speak.
-pp.2a51ad58	Go on then, do their work for them.
-pp.ef84b1b9	We've stared down worse than you in the lower vents.
-pp.1b1dd1f5	Brave, with a shotgun. What do you want?
-pp.64b32f52	Do you have ANY idea who you're aiming at?
-pp.471bb500	This is outrageous. Put that down this instant.
-pp.9d1e64d9	I'll have your licence for this. What do you want?
-pp.2f138bdb	Is this how they do business down here? Unbelievable.
-pp.f5c8e8a6	My family will hear about this. Speak quickly.
-pp.d477ce18	Whoa, whoa! I'm not an Aug! Please!
-pp.0a0ce15a	Please, I don't want trouble. What do you want?
-pp.b7617afd	Don't shoot! I'll do whatever you say!
-pp.b82d8470	Okay, okay, hands where you can see them. What is it?
-pp.3ce553a6	I've got kids! Please! What do you want from me?
-pp.da97d5bf	I didn't do anything! Tell me what you want!
-pp.5398114e	Again?! That's it. I'm leaving.
-pp.057e8ad0	Not twice. I'm going, I'm going.

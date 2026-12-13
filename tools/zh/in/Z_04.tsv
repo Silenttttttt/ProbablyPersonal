@@ -1,3 +1,31 @@
+pp.19e1007a	Birth Control Pill
+pp.00aef8b0	Fanta Pill
+pp.8a26dfcd	Nomore Injector
+pp.b359d482	Lab-Grade 
+pp.b1036bcd	Street-Cut 
+pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
+pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
+pp.d049fadc	<color=#6ecf5f>Player:</color> 
+pp.c9e573f4	Hey, what the hell?! You just killed a real person!
+pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
+pp.017b9328	No implants. No nothing. This was a person, Shopkeeper!
+pp.2a82d43f	Scanner's clean. You just put down an innocent customer.
+pp.8169a62e	Oh, for... That's blood. Real blood. What have you done?
+pp.f23ff684	Not an Aug. Not even close. You just murdered someone in your own shop.
+pp.2e2f3a96	Stop. Put it down. That was a human being.
+pp.bfc27765	And this isn't the first body out of this shop, is it?
+pp.1397d168	Again. Your name is already on my screen for the last one.
+pp.6955c6ac	How many is that now? Don't answer.
+pp.84260073	We just finished the paperwork on your last 'mistake'.
+pp.b240ef2e	Twice in a few days. That's not an accident, that's a habit.
+pp.fe83561d	The morgue knows your address by now.
+pp.9e80afac	First the hold-ups, now this. We've heard about your counter.
+pp.1d6ce7fa	People say you've been waving that thing at customers for their wallets.
+pp.36007611	We had complaints about you and that shotgun. Now we have a corpse.
+pp.1e04c1a5	Robbing people wasn't enough, then?
+pp.f75f1933	I read the complaints about you this morning. I should have come sooner.
+pp.609a4ae1	Customers have been reporting you. Now I see why.
+pp.dd9f9e87	We will start a manslaughter investigation on you.
 pp.71562971	There'll be a manslaughter case. Don't leave the station.
 pp.477ae634	This goes on your file as manslaughter. Expect questions.
 pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
@@ -220,31 +248,3 @@ pp.39b8f4f5	The mortgage payment is due TODAY and you can't cover it yet. The lo
 pp.7f3969ab	The mortgage payment is due in 
 pp.828fc2c2	 and you can't cover it yet. Missing it risks losing the shop.
 pp.91b3be3a	Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop.
-pp.820e05a9	Rent is due in 
-pp.48c611a5	Extra customer faces
-pp.1ae2dfca	83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.
-pp.43d46654	Implant on taken faces
-pp.59fc761b	Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.
-pp.ed9a2441	Roof Tank
-pp.04490237	Booster Pump
-pp.1ba7efb5	Wider Main
-pp.d3638d76	\nThe line is dry while the treatment plant is down.
-pp.c2f50099	Low pressure today
-pp.9402ee72	Good pressure today
-pp.a57e2d74	Normal pressure today
-pp.6d72beae	 The rustwater line gives cleaner water and more of it.
-pp.b4b9d929	 would give more (Wild's network).
-pp.6305af61	Water rationing
-pp.8f7412e6	 of 
-pp.6b359d74	 L left.
-pp.a42ff342	 Your upgrades add 
-pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
-pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
-pp.c9054b2d	Daily water from the tap
-pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
-pp.2ebeb15d	More station events
-pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
-pp.1e916ba2	Station news and Security mood
-pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
-pp.5c98dbef	Food sellers when you run low
-pp.aed9c622	A food seller is sent when nobody has offered food for a few days.

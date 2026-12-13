@@ -1,3 +1,31 @@
+pp.d3bc4f42	You have a nice shop. It would be nicer with fewer... worries.
+pp.bea5413e	The light in here is very bright. I can see everything now.
+pp.2c1f5252	My name? It's on my card. Yes. That's my name.
+pp.06519444	I'm the same as before. Everybody keeps asking. I'm the same.
+pp.981d0fcf	We should talk more. All of us. Together.
+pp.050f0a6b	Food tastes of nothing now. It's very efficient.
+pp.8710ac2e	Your eyes are tired. I could fix that.
+pp.127007e5	I remember what I liked to buy. I'll buy it. That is what I'd do.
+pp.4d44964a	Residents report relatives "not themselves"
+pp.bb1f53fa	Several Lower Levels families have come to Security saying a husband, a sister, a friend is suddenly not the person they knew. Security says it has no comment on augmentation rumours.
+pp.dd6c0e93	 has been acting strange lately. People who know them say they are not the same.
+pp.9db46557	 have been acting strange lately. People who know them say they are not the same.
+pp.4332ad72	Someone swears 
+pp.bbffa83e	 has changed. Could be nothing.
+pp.133aa3ed	Whatever is taking people over is moving through families. Watch the relatives of anyone who turned.
+pp.bb21d85e	\n\nPrices while it lasts:\n
+pp.5fa7aba5	the hydroponic farm
+pp.449cdda8	the automatic butcher
+pp.796e45bb	the chem finisher
+pp.f118374c	the desequencer
+pp.d55a6e80	the furnace
+pp.b45a00ac	the blender
+pp.45d24fb8	the right production machine
+pp.60f54e1e	Now that you're running 
+pp.d74ab913	, a dedicated 
+pp.1dd0fb02	 supplier is willing to deal with you directly instead of leaving it to the usual reputation gamble.
+pp.bd7cbfe9	Food
+pp.474591f2	Word's gotten around that you're genuinely stocking household goods (
 pp.16f48c5a	+ on display) - a dedicated Household supplier now deals with you directly.
 pp.1b5a5521	You're moving enough luxury goods (
 pp.c012d888	+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one.
@@ -68,6 +96,10 @@ pp.8cb0e8fc	You shot
 pp.2ac93426	 dead at your counter. None of them will be back.
 pp.e3a8acd0	 knows who did it. Expect a visit.
 pp.f65b7c17	 know who did it. Expect visits.
+pp.52d39ddd	Twenty-two years in Security. Nine on nights. You stop missing daylight after the first year.
+pp.ecf98587	My boy, Leroy, wants the badge. Failed the entry twice. I won't write him a reference. Not for this job.
+pp.b9895616	They cut our pay again. The Upper Levels say Security is a cost. So the shift finds other income. You didn't hear that from me.
+pp.53935906	The Upper Levels pay us to keep you lot quiet. Nobody pays us to keep you safe. Funny, that.
 pp.92ebc9af	That old man they found in the Deck 4 vents. He came asking about the night shift once. No reference, so we turned him away.
 pp.7b75e30d	Night shift's short three men. They'll take anyone with a reference these days.
 pp.72b2e00d	Some old guy came asking about the night shift. No reference, so, no. Rules are rules.
@@ -80,13 +112,82 @@ pp.1f8f13e4	You gave them Billy's name. The night shift remembers who talks.
 pp.f483642b	Billy took the fall. Alone. Funny how that works. Heard he sold his uniform, too. Some kid's wearing it doing "inspections".
 pp.76d62b12	Billy took the fall. Alone. Funny how that works.
 pp.0b70a9d4	Billy says you're good people. Next round's on him.
+pp.e98ccae4	My boy's a cadet now. I wrote the reference myself in the end. First thing I ever wrote him.
+pp.2bc8ab34	My boy's a cadet now. A real uniform, and it fits. On your word, not mine.
+pp.7a0520c1	My boy's running with the Revolution now. Says they don't ask for references. I never wrote him one either.
+pp.9bdf8ce3	They brought my boy in. Impersonating an officer. In Billy's old uniform, of all the uniforms on this station.
+pp.da842a11	They brought my boy in. Impersonating an officer. In my spare uniform, out of my own locker.
+pp.7375779e	New cadet on my shift. Serpico. Writes everything down in a little notebook. Kid's going to get himself hurt.
+pp.b4553cd6	That cadet, Serpico? Came to me with a list of names. Mine was on it. Now his face is on the posters. Funny how that works.
+pp.d9a891ca	They found Serpico in the Dumping Ground. I signed the warrant that put him there. Just the beer, today.
+pp.8037a030	You turned in Serpico. The whole shift drank to you. Don't let it go to your head.
+pp.3a8d63f1	Somebody bought Serpico's notebook. Now a man in a nice coat collects from half the shift every month. Me included.
+pp.0a5e6482	a night-shift sergeant
+pp.d80d5610	Task force charges night-shift sergeant
+pp.f2a608bb	The new anti-corruption task force has charged {0} and stripped him of his rank, citing a cadet's notebook of "small liberties" going back nine years. He has been moved to dock patrol pending trial.
+pp.bd50e0cb	Serpico's evidence reached the top. The task force is going through every shift: for three weeks, inspections come sooner.
+pp.fd801673	Officers named in leaked file suspended
+pp.b2681d89	Low-ranking officers named in the leaked corruption file have been suspended, among them {0}. Command has answered with a sweep of the Lower Levels. No senior officer has been named.
+pp.c30daef5	The leaked file cost a few low-ranking officers their badges, Mercer among them. Security answered by sweeping the Lower Levels.
+pp.47143453	Inspections slow across the Lower Levels
+pp.2a6f0eae	Shopkeepers report fewer Security inspections this month. Security says it is "reviewing its priorities". Corridor talk says someone has a file on half the force.
+pp.b1ca959e	The Black Market holds Serpico's file over Security now. Officers named in it keep their heads down: inspections come later for a few weeks.
 pp.e58a1383	You told Security the sergeant on the night shift tells new guards everyone takes a little.
 pp.ff220aea	Night-shift sergeant demoted over Medbay theft
 pp.dea33df6	A Security sergeant has lost his stripes and been moved to dock patrol after an inquiry into thefts from the Upper Levels Medbay found he "encouraged a culture of small liberties" on his shift. The guard on duty keeps his post, on probation.
 pp.59499a1e	Sergeant Mercer was demoted and sent to dock patrol. Billy kept his job, on probation.
+pp.0dfc285c	Dock patrol
+pp.ae6a65d6	You took more than a little, Dale.
+pp.2e956d6c	...Yeah. I did.
+pp.1f47e649	Twenty-two years, and the first honest thing I say is in a corner shop.
+pp.799e398a	Dale Mercer came by from the docks and owned up to it.
+pp.2c246e7e	I'm sorry it landed on you.
+pp.01be638c	Don't be. Somebody had to say it.
+pp.297bdc0f	Funny. Now I'd write my boy that reference, and he doesn't need it.
+pp.2c4dc70b	Leroy's asking about the academy again. Maybe this time I'll write him that reference.
+pp.32085b8a	Dale Mercer came by from the docks. You told him you were sorry it landed on him.
+pp.3b40ea14	Get out of my shop.
+pp.a10e3cc4	Sure. Twenty-two years of friends in Security, shopkeeper. Some of them still have stripes.
+pp.d7699d47	you threw him out after he lost his stripes
+pp.3568c38e	You threw Dale Mercer out. His friends on the force noticed: inspections come sooner for ten days.
+pp.ff547afa	Dock patrol. The task force took my stripes.
+pp.e66351af	Serpico's notebook. My name, third from the top. You know where he took it. Everybody does.
+pp.cff032cd	Suspended. My name is on every wall in the Lower Levels.
+pp.9b36c543	My boy can't walk the corridor without somebody spitting. You picked who got that notebook. I know you did.
+pp.f9a566d5	Dock patrol. Twenty-two years, and I count crates now.
+pp.15085e95	Security asked who started the night shift taking. Somebody gave them my name. Billy kept his job. I lost my stripes.
+pp.f94cef15	So. Was it worth it?
 pp.acb3966f	Don't mind the fit. The uniform's... new issue. A bit roomy.
-pp.2a9f4aad	Some old guy named Billy sold it to me! Fifty credits and a hot meal, I swear!
+pp.dacad4a1	My dad used to be a sergeant! Dale Mercer! Ask anyone!
+pp.a6b0b8e4	My dad's a sergeant! Dale Mercer! Ask him!
+pp.ac2cd14b	And the uniform's not even stolen! Some old guy named Billy sold it to me! Fifty credits and a hot meal!
 pp.e7f1c067	Billy. Of course it was.
+pp.3684e547	Mercer's kid? Then I know exactly which locker this came out of.
+pp.4c6b6ce2	Hey. Leroy. The guy in the uniform.
+pp.c201ffc8	Two weeks in holding, and a fine I'll be paying off till I'm forty.
+pp.b20a5067	You called them on me. I'd have called them too. I was wearing a fake badge in your shop.
+pp.10ef300c	All I ever wanted was the real one. Failed the entry twice. No reference.
+pp.a55c559c	Dad wrote me one in the end. First thing he ever wrote me. I start at the academy next week.
+pp.4b3993a1	Just wanted you to hear it from me.
+pp.039cad4d	Leroy came by out of holding. His father wrote him a reference after all: he starts at the academy.
+pp.318bf364	After I tried to con you? ...I won't forget this.
+pp.6bcdb5cb	You vouched for Leroy with Security. The fake inspector is going to the academy, on your word.
+pp.9cf70ed1	Not after that stunt.
+pp.4f9a108a	Yeah. Figured.
+pp.2184e73a	The Revolution doesn't ask for references. Maybe they'll have me.
+pp.13afefa2	You turned Leroy down. He's gone to the Revolution, who don't ask for references.
+pp.7df87d2a	Dad's on the docks now. His name's worth less than mine.
+pp.578633c2	Dad's a sergeant, and he won't write me one. Says it'd look like covering for family.
+pp.57bda157	You've got a business license. Would you vouch for me?
+pp.ff10b9e5	Cadet Leroy, reporting. Real badge this time.
+pp.d4e9e566	And it fits. Can you believe it? It actually fits.
+pp.09b3b1ee	Dad came to the passing-out. Stood at the back in his dock jacket.
+pp.7d3ccc53	Dad pretends he isn't proud. He's bad at it.
+pp.3928ca0d	Listen. If your shop ever comes up on the inspection board, you'll hear it from me first.
+pp.0edff542	Cadet Leroy will tip you off before inspections for a month: they come later.
+pp.a254f0f5	My old sergeant, Mercer, was third on my list. He counts crates at the docks now.
+pp.9a26a6ca	Mercer, my old sergeant, got suspended. The captain who signed my warrant is still at his desk.
+pp.e1ee84f8	Mercer and the rest of my old shift pay the Black Market every month now. It isn't justice. But they're scared.
 pp.9d339ce0	The Trade Board has a new official on your corridor: 
 pp.44754403	. Same uniform, same desk, a new face behind it.
 pp.380b486e	Sits on both the Appraiser and Trade Boards
@@ -147,104 +248,3 @@ pp.ee831725	 (today)
 pp.b1464d1a	 (yesterday)
 pp.01fc1a88	 days ago)
 pp.7bfb3ad2	\n\n<i>Click the name to open their page in People.</i>
-pp.89424bee	their people
-pp.18b286f1	<i>Heard of, never met.</i>
-pp.4940ad28	Last seen 
-pp.615e12f4	, first on day 
-pp.75a83082	gave them 
-pp.33e4de48	 good deal
-pp.ec49d6e1	 good deals
-pp.5179b6cb	squeezed them 
-pp.17ae1f8e	 time
-pp.441c5b47	 times
-pp.cef097f4	you 
-pp.8862f626	You shot them
-pp.5430c23c	Sold you 
-pp.36c8df8b	{0} fakes
-pp.9a1d1d18	Denied it to your face: reportable as fraud.
-pp.364a33d5	₵ for the fake
-pp.69b8b39d	, due day 
-pp.accdde5b	, paid short 
-pp.68388ce2	₵ on tab
-pp.f962781d	, came back without it 
-pp.0eed1486	you shot them
-pp.18a42d9e	you squeezed them on price
-pp.b9d3918a	Holds a grudge against you
-pp.e079d773	Blames you for 
-pp.7321e9f1	's death.
-pp.3b6000b1	Conned you with a hard-luck story on day 
-pp.4a8c5931	Glad 
-pp.eae76e04	 is gone.
-pp.61e8656a	Had been taken over by an aug (day 
-pp.f0903634	 on day 
-pp.b471bf55	In holding
-pp.9e7af375	 until day 
-pp.7ed32e15	Out of holding since day 
-pp.2c72af87	Day 
-pp.06af9fb7	\t(create failed: 
-pp.d138d26e	: heads 
-pp.b69c895e	, people 
-pp.0f6e6b62	 (alive 
-pp.e628dfb2	holds a grudge
-pp.eef2ef27	you shot them once
-pp.f078eddf	has heard good things about you
-pp.5007fda8	never met you
-pp.25711060	a regular who trusts you
-pp.a8650aa7	has dealt with you before
-pp.109f197e	 took a bullet in your store and lived. {They} will not forget it.
-pp.53147e7f	 dead. 
-pp.2152441a	 will want an answer for it.
-pp.ccd1bb97	Wanted fugitive shot dead
-pp.9c83e265	 was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. 
-pp.77192665	 has promised the shopkeeper will hear from them.
-pp.8c8f7b21	No further comment was given.
-pp.07ce43a3	 killed in shop
-pp.8198e650	 was shot dead at a shop counter on the Lower Levels. 
-pp.30b4416f	 is said to be keeping its people away from the shop, and few expect the matter to end there.
-pp.16354d4e	 knows it was you.
-pp.8c2054d7	 dead at your counter. 
-pp.6a6792bd	 know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.
-pp.862321ef	Shooting at corridor shop
-pp.26f38db8	 was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.
-pp.80ec486e	 dead. People noticed.
-pp.a6d41ef2	 will keep away from the shop for a few days.
-pp.eb131f02	Third body this week
-pp.7a364e09	Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.
-pp.c24522f2	 dead, and {they} knew people. 
-pp.fa63067e	 will answer it.
-pp.23f01a14	 dead at your counter. {They} will not be back.
-pp.ebc42aa6	Upper Levels resident killed below
-pp.7bdef78e	 came down from the Upper Levels and did not go back up. Security has sent word it is "taking an interest" in the shop.
-pp.59d6f02d	An Upper Levels death brings Security's attention: inspections will come sooner.
-pp.b7988173	The Revolution is calling 
-pp.029aea8e	 a martyr. Security, quietly, is not sorry.
-pp.7a473f64	Security doesn't mind one less Black Market runner. The Black Market minds.
-pp.6e1c9681	A dead visitor is bad for business on the whole station: inspectors will be by sooner.
-pp.02b22965	The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.
-pp.3a19dfc4	Revolution sympathizer detained
-pp.ff818669	 was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.
-pp.aac7cd2e	Security took the tip. The Revolution knows.
-pp.6bf7a15e	 was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.
-pp.a4d315fe	you reported them to Security
-pp.a49d40de	 was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.
-pp.a5092ecf	Arrest at corridor shop
-pp.7504a5da	 was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.
-pp.1ea7ef59	 is in holding for about 
-pp.7f666da2	 days.
-pp.ae9c30cd	 was arrested on your report and will be held for about 
-pp.f6b55b47	 arrested
-pp.a83fdde7	 was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold 
-pp.103e63a6	 days. 
-pp.a6d2d4fa	 has not taken it well.
-pp.bb8ddc81	 will keep their distance for a week.
-pp.4ac9fff8	 was arrested on your report. 
-pp.f39d737f	Expect {them} back in about 
-pp.7a010ae3	 days, and not friendly.
-pp.0b18ff5b	 is out of holding and back on the station. They remember who put them there.
-pp.70257590	 released
-pp.0f02f2f5	 walked out of Security holding this morning. 
-pp.971269c4	Asked about the shopkeeper who reported {them}, {they} declined to comment.
-pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.
-pp.c87517ea	Shop wrecked overnight
-pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
-pp.afcab926	 lost one of their own there.

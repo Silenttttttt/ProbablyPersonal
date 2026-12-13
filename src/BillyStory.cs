@@ -51,6 +51,10 @@ public sealed class BillyState
     public bool HeardTakes;     // Billy told you "everyone on the night shift takes a little"
     public bool BlamedSarge;    // you pointed Security at the sergeant instead
     public bool UniformSold;    // fired, Billy sold his uniform to Leroy
+    // His daughter in the Upper Levels: she comes by once, to meet the
+    // shopkeeper he talks about, or to ask about the man found in the vents.
+    public int DaughterDay = -1;
+    public bool DaughterMet;
 }
 
 public static class BillyStory
@@ -92,13 +96,18 @@ public static class BillyStory
     public static void Alone()
     {
         Person me = Him();
-        if (!IsHim(me) || me.Links == null || me.Links.Count == 0)
+        if (!IsHim(me) || me.Links == null || me.Links.All(l => CastTies.IsBillyTie(l.To)))
         {
             return;
         }
 
         foreach (Link l in me.Links)
         {
+            if (CastTies.IsBillyTie(l.To))
+            {
+                continue;
+            }
+
             Person other;
             if (l.To != null && People.State.All.TryGetValue(l.To, out other) && other.Links != null)
             {
@@ -106,7 +115,7 @@ public static class BillyStory
             }
         }
 
-        me.Links.Clear();
+        me.Links.RemoveAll(l => !CastTies.IsBillyTie(l.To));
     }
 
     private static int Today { get { return People.Today(); } }
@@ -126,7 +135,7 @@ public static class BillyStory
     // off screen, then send Billy if his next visit is due.
     public static void OnGenerate(StoreClientManager manager)
     {
-        if (manager == null || S.Stage == StageDone)
+        if (manager == null || (S.Stage == StageDone && !DaughterDue))
         {
             return;
         }
@@ -146,8 +155,20 @@ public static class BillyStory
         }
     }
 
+    private static bool DaughterDue { get { return S.DaughterDay >= 0 && !S.DaughterMet && Today >= S.DaughterDay; } }
+
     private static StoreClient Due(int today)
     {
+        if (DaughterDue)
+        {
+            return Daughter();
+        }
+
+        if (S.Stage == StageDone)
+        {
+            return null;
+        }
+
         if (S.Stage == StageHungry && S.HungryVisits == 0)
         {
             return today >= FirstDay && Rng.Next(100) < 12 ? Make() : null;
@@ -295,8 +316,10 @@ public static class BillyStory
                 case 1:
                     return d.SetText(me, Tr.T("Cold week. The Upper Levels turned the heat down on Deck 4 again.")).NextDialogue()
                         .SetText(me, Tr.T("Thirty years I was the one they called to turn it back up.")).NextDialogue()
+                        .SetText(me, NellisLine()).NextDialogue()
                         .SetText(me, Tr.T("Anything to eat?"));
                 default:
+                    CastTies.Reveal("billy", CastTies.BillyDaughter);
                     return d.SetText(me, Tr.T("Still here. Mostly.")).NextDialogue()
                         .SetText(me, Tr.T("I have a daughter in the Upper Levels. Nine years. She doesn't know where I sleep.")).NextDialogue()
                         .SetText(me, Tr.T("Sorry. You didn't ask. Food?"));
@@ -328,6 +351,12 @@ public static class BillyStory
         return d.SetText(me, Tr.T("It's Billy again. I know you said you can't.")).NextDialogue()
             .SetText(me, Tr.T("I just haven't eaten since.")).NextDialogue()
             .SetText(me, Tr.T("Anything at all?"));
+    }
+
+    private static string NellisLine()
+    {
+        CastTies.Reveal("billy", "nellis");
+        return Tr.T("Nellis, the Chief Engineer, was my foreman back then. He fought the sale. Lost.");
     }
 
     public static bool InFall { get { return S.Stage == StageAfter && S.Caught; } }
@@ -509,6 +538,7 @@ public static class BillyStory
 
         News.Add(Tr.T("Man found dead in Deck 4 ventilation"), Tr.T("Maintenance crews found the body of an elderly man in a Deck 4 ventilation shaft during a routine heat-flow check. He had no ID. A former maintenance worker identified him as a pipe-fitter laid off years ago."), 4);
         Notice.Log(Tr.T("The man they found in the Deck 4 vents was Billy."), Notice.Bad);
+        S.DaughterDay = Today + 8 + Rng.Next(5);
         Person p = Him();
         if (p != null)
         {
@@ -848,10 +878,20 @@ public static class BillyStory
             new[] { Tr.T("Evening, shopkeeper."), Tr.T("Still standing by doors all night. Still better than the vents.") },
         };
         string[] lines = talk[S.FriendVisits % talk.Length];
+        if (S.FriendVisits % talk.Length == 1 || S.FriendVisits % talk.Length == 3)
+        {
+            CastTies.Reveal("billy", CastTies.BillyDaughter);
+        }
+
         c.mainDialogue.SetText(me, lines[0]).NextDialogue()
             .SetText(me, lines[1])
             .SetEndAction(() =>
             {
+                if (S.FriendVisits % talk.Length == 3 && S.DaughterDay < 0)
+                {
+                    S.DaughterDay = Today + 6 + Rng.Next(4);
+                }
+
                 S.FriendVisits++;
                 S.NextDay = Today + 10 + Rng.Next(7);
             });
@@ -860,6 +900,85 @@ public static class BillyStory
         c.allDoneDialogue = new Dialogue().SetText(me, Tr.T("See you around!")).SetEndAction(() => DialogUIManager.Instance.CurrentClientLeave());
         c.CompleteClientCreation();
         return c;
+    }
+
+    // ---------------------------------------------------------------- his daughter
+
+    public static StoreClient Daughter()
+    {
+        CastTies.Apply();
+        Person her;
+        People.State.All.TryGetValue(CastTies.BillyDaughter, out her);
+        StoreClient c = new StoreClient();
+        c.identifier = "md_billy_daughter";
+        c.displayName = Tr.T("Upper Levels Clerk");
+        c.spriteName = her != null && !string.IsNullOrEmpty(her.Sprite) ? her.Sprite : SpriteDict.GetRandomUpperFemaleSpriteName();
+        c.clientFaction = "FACTION_UPPER_LEVEL";
+        c.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+        c.dismissable = true;
+        if (her != null)
+        {
+            her.OffScreen = false;
+            People.Adopt(c, her.Id, her.Name, her.Trait);
+        }
+
+        string me = c.displayName;
+        Person dad = Him();
+        bool dead = dad != null && dad.Fate == People.Dead;
+        CastTies.Reveal("billy", CastTies.BillyDaughter);
+        if (dead)
+        {
+            Dialogue fed = new Dialogue();
+            fed.SetText("PLAYER", Tr.T("He came here for food. I gave him what I could.")).NextDialogue()
+                .SetText(me, Tr.T("...Thank you. At least somebody did."))
+                .SetEndAction(() => Met(Tr.T("Billy's daughter came by. You told her you fed him when you could."), Notice.Neutral));
+            Dialogue told = new Dialogue();
+            told.SetText("PLAYER", Tr.T("He talked about you. Every time.")).NextDialogue()
+                .SetText(me, Tr.T("He did?")).NextDialogue()
+                .SetText(me, Tr.T("I wrote to him last month. First time in nine years. The letter came back. No address."))
+                .SetEndAction(() => Met(Tr.T("Billy's daughter came by. You told her he talked about her."), Notice.Neutral));
+            Dialogue no = new Dialogue();
+            no.SetText("PLAYER", Tr.T("I didn't really know him.")).NextDialogue()
+                .SetText(me, Tr.T("No. Nobody did, it seems."))
+                .SetEndAction(() => Met(Tr.T("Billy's daughter came by, asking about him. You didn't have much to tell her."), Notice.Neutral));
+
+            Dialogue q = c.mainDialogue.SetText(me, Tr.T("Excuse me. I'm looking for anyone who knew a man named Billy.")).NextDialogue()
+                .SetText(me, Tr.T("Security says they found him in a vent on Deck 4. They say he was my father.")).NextDialogue()
+                .SetText(me, Tr.T("Someone on the corridor said he used to come to this shop.")).NextDialogue()
+                .SetText(me, Tr.T("Did you know him?"));
+            if (S.Fed > 0)
+            {
+                q.AddChoice(Pick, "", "", fed);
+            }
+
+            q.AddChoice(Pick, "", "", told).AddChoice(Pick, "", "", no);
+        }
+        else
+        {
+            string why = S.Reference == 1 ? Tr.T("He says you put your name on his application when nobody else would.")
+                : S.Fed > 0 ? Tr.T("He says you fed him when nobody else would.")
+                : Tr.T("He says this is the only shop on Deck 4 that ever let him through the door.");
+            c.mainDialogue.SetText(me, Tr.T("Hi. You must be the shopkeeper.")).NextDialogue()
+                .SetText(me, string.Format(Tr.T("I'm {0}. Billy's daughter."), her != null ? Names.First(her.Name) : "Ada")).NextDialogue()
+                .SetText(me, why).NextDialogue()
+                .SetText(me, Tr.T("Nine years I didn't know if he was alive. Now he walks me to the lift after his shift.")).NextDialogue()
+                .SetText(me, Tr.T("I didn't know what to bring. So: thank you."))
+                .SetEndAction(() =>
+                {
+                    Rep.Mod("FACTION_UPPER_LEVEL", 2);
+                    Met(Tr.T("Billy's daughter came down from the Upper Levels to thank you. Upper Levels reputation +2."), Notice.Good);
+                });
+        }
+
+        c.CompleteClientCreation();
+        return c;
+    }
+
+    private static void Met(string log, string hex)
+    {
+        S.DaughterMet = true;
+        Notice.Log(log, hex);
+        Leave();
     }
 
     public static bool IsBilly(StoreClient c)

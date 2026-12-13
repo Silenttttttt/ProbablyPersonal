@@ -368,6 +368,7 @@ public static class Aftermath
             shift -= 3;
         }
 
+        shift += NightShift.InspectionShift();
         return shift;
     }
 

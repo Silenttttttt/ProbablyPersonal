@@ -556,6 +556,31 @@ public static class Kin
         {
             Connect(p, figures[Rng.Next(figures.Count)], "follows");
         }
+
+        // Nobody is alone on the station: someone in their life, at least.
+        if (LinksOf(p).Count == 0)
+        {
+            MaybeMention(p, true);
+        }
+    }
+
+    // A tie the story writes (CastTies), not a random one.
+    public static string Tie(Person a, Person b, string kind, string role = null)
+    {
+        return a == null || b == null || a.Id == b.Id ? null : Connect(a, b, kind, role);
+    }
+
+    // Someone with no ties at all gets one person in their life (older saves,
+    // story figures). Returns false when the station is full of mentions.
+    public static bool EnsureSomeone(Person p)
+    {
+        if (p == null || LinksOf(p).Count > 0)
+        {
+            return true;
+        }
+
+        MaybeMention(p, true);
+        return LinksOf(p).Count > 0;
     }
 
     // ----- people you have not met yet -----------------------------------
@@ -565,9 +590,9 @@ public static class Kin
     // Most people arrive with someone in their life you have never seen: a
     // sister, an ex, a crewmate, someone they owe. Those people exist in the
     // registry off-screen and may walk in one day as themselves.
-    private static void MaybeMention(Person p)
+    private static void MaybeMention(Person p, bool always = false)
     {
-        if (Rng.Next(100) >= 50)
+        if (!always && Rng.Next(100) >= 50)
         {
             return;
         }
@@ -588,6 +613,12 @@ public static class Kin
 
         int roll = Rng.Next(100);
         string kind = roll < 30 ? "family" : roll < 45 ? "partner" : roll < 55 ? "ex" : roll < 70 ? "friend" : roll < 82 ? "crew" : roll < 92 ? "rival" : "owes";
+        // Story figures go by one name or a title ("The Butcher"): no made-up
+        // relatives sharing it, just someone they know.
+        if (p.Unique)
+        {
+            kind = roll < 45 ? "friend" : roll < 75 ? "crew" : "rival";
+        }
         string surname = kind == "family" ? LastName(p.Name) : null;
         Person m = new Person
         {
@@ -613,7 +644,9 @@ public static class Kin
         List<Person> pool = new List<Person>();
         foreach (Person q in People.State.All.Values)
         {
-            if (q.OffScreen && q.Fate == People.Alive && (q.Faction == null || q.Faction == p.Faction) && LinksOf(q).Count > 0)
+            // Written characters (Billy's daughter, Leroy) only walk in as themselves.
+            if (q.OffScreen && q.Fate == People.Alive && !q.Unique && (q.Id == null || !q.Id.StartsWith("o:cast:", StringComparison.Ordinal))
+                && (q.Faction == null || q.Faction == p.Faction) && LinksOf(q).Count > 0)
             {
                 pool.Add(q);
             }

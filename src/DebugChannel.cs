@@ -66,6 +66,14 @@ public static class DebugChannel
                 return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
             case "selftest":
                 return SelfTest.Run();
+            case "shift":
+            {
+                // shift: the night shift's state; night {json}: set it
+                if (rest.StartsWith("{")) { NightShift.St = Newtonsoft.Json.JsonConvert.DeserializeObject<NightShiftState>(rest); }
+                if (rest == "ties") { CastTies.Apply(); }
+                if (rest == "task" || rest == "leak" || rest == "file") { NightShift.Queue(rest); }
+                return NightShift.Debug();
+            }
             case "billy":
             {
                 // billy: story state; billy <stage>: jump to a stage (due today)
@@ -308,6 +316,12 @@ public static class DebugChannel
         { "billystory", BillyStory.Make },
         { "sarge", StoreClientListStory.CreateOffDutyOfficerBeer },
         { "leroy", StoreClientListWanted.CreateWanted9 },
+        { "docks", () => NightShift.Queue("docks") },
+        { "leroyreturn", () => NightShift.Queue("leroyreturn") },
+        { "leroycadet", () => NightShift.Queue("leroycadet") },
+        { "daughter", BillyStory.Daughter },
+        { "nellis", StoreClientUniqueList.Nellis2 },
+        { "serpicoend", () => SerpicoStoryline.DebugConclusion(3) },
         { "iceminer", StoreClientListEvent.CreateIceMiner },
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
         { "greytide", StoreClientListUnused.CreateTrailerGreytide }

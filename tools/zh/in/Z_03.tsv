@@ -78,6 +78,7 @@ pp.8ee54cb6	So... food?
 pp.31dccaae	It's Billy again. I know you said you can't.
 pp.6735df5c	I just haven't eaten since.
 pp.fae4bb3c	Anything at all?
+pp.c3ba1cb6	Nellis, the Chief Engineer, was my foreman back then. He fought the sale. Lost.
 pp.4b333ceb	Billy left without a word. Nobody on the corridor has seen him since.
 pp.a7ecb434	Security hiring in the Lower Levels
 pp.6d0d708d	Security is taking on night-shift guards from the Lower Levels. No experience needed. A bunk and two meals a day come with the badge.
@@ -184,6 +185,29 @@ pp.586eaea8	Still standing by doors all night. Still better than the vents.
 pp.cb222c8f	That's good.
 pp.2bb22313	Deal.
 pp.d63a73eb	See you around!
+pp.b7d07293	Upper Levels Clerk
+pp.9741527d	He came here for food. I gave him what I could.
+pp.bad3b4c3	...Thank you. At least somebody did.
+pp.87522cd3	Billy's daughter came by. You told her you fed him when you could.
+pp.e294a57d	He talked about you. Every time.
+pp.07074aa0	He did?
+pp.a5f2facb	I wrote to him last month. First time in nine years. The letter came back. No address.
+pp.d728de11	Billy's daughter came by. You told her he talked about her.
+pp.66874788	I didn't really know him.
+pp.f261822a	No. Nobody did, it seems.
+pp.70c88781	Billy's daughter came by, asking about him. You didn't have much to tell her.
+pp.dd991a96	Excuse me. I'm looking for anyone who knew a man named Billy.
+pp.1a976db5	Security says they found him in a vent on Deck 4. They say he was my father.
+pp.5004f73a	Someone on the corridor said he used to come to this shop.
+pp.fa4d1ebb	Did you know him?
+pp.1d0d4eac	He says you put your name on his application when nobody else would.
+pp.90ca25fd	He says you fed him when nobody else would.
+pp.df017a99	He says this is the only shop on Deck 4 that ever let him through the door.
+pp.757f7d7a	Hi. You must be the shopkeeper.
+pp.d977d2c8	I'm {0}. Billy's daughter.
+pp.a851d2b3	Nine years I didn't know if he was alive. Now he walks me to the lift after his shift.
+pp.b8b8fe9b	I didn't know what to bring. So: thank you.
+pp.13338f38	Billy's daughter came down from the Upper Levels to thank you. Upper Levels reputation +2.
 pp.0ddf33ed	Hungry, asking around for food
 pp.30fafdc5	Hungry. You fed him {0} time(s)
 pp.41d6c90a	Looking for work
@@ -216,35 +240,11 @@ pp.6615e31e	One item
 pp.243603fb	Winning lottery tickets
 pp.d1c22706	Would buy
 pp.57136a53	nothing you have right now
+pp.f460eb72	They found Billy in the Deck 4 vents. Best pipe-fitter I ever had. I couldn't keep him on.
+pp.05ecf539	Billy's running the vents with a scav crew, I hear. Tell him the Deck 4 valves still stick.
+pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he guards doors. Still, he's eating.
+pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
 pp.daa5d690	Dream Dust
 pp.d6db8d82	Nightmare Dust
 pp.6f6dea01	Caffeine Pill
 pp.0e819240	Zyanide Pill
-pp.19e1007a	Birth Control Pill
-pp.00aef8b0	Fanta Pill
-pp.8a26dfcd	Nomore Injector
-pp.b359d482	Lab-Grade 
-pp.b1036bcd	Street-Cut 
-pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
-pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
-pp.d049fadc	<color=#6ecf5f>Player:</color> 
-pp.c9e573f4	Hey, what the hell?! You just killed a real person!
-pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
-pp.017b9328	No implants. No nothing. This was a person, Shopkeeper!
-pp.2a82d43f	Scanner's clean. You just put down an innocent customer.
-pp.8169a62e	Oh, for... That's blood. Real blood. What have you done?
-pp.f23ff684	Not an Aug. Not even close. You just murdered someone in your own shop.
-pp.2e2f3a96	Stop. Put it down. That was a human being.
-pp.bfc27765	And this isn't the first body out of this shop, is it?
-pp.1397d168	Again. Your name is already on my screen for the last one.
-pp.6955c6ac	How many is that now? Don't answer.
-pp.84260073	We just finished the paperwork on your last 'mistake'.
-pp.b240ef2e	Twice in a few days. That's not an accident, that's a habit.
-pp.fe83561d	The morgue knows your address by now.
-pp.9e80afac	First the hold-ups, now this. We've heard about your counter.
-pp.1d6ce7fa	People say you've been waving that thing at customers for their wallets.
-pp.36007611	We had complaints about you and that shotgun. Now we have a corpse.
-pp.1e04c1a5	Robbing people wasn't enough, then?
-pp.f75f1933	I read the complaints about you this morning. I should have come sooner.
-pp.609a4ae1	Customers have been reporting you. Now I see why.
-pp.dd9f9e87	We will start a manslaughter investigation on you.

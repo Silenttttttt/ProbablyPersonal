@@ -142,6 +142,21 @@ public static class SelfTest
             if (bad.Count == 0) Pass("billy.story", "every stage of Billy's story builds a visit, and his face is loaded");
             else Fail("billy.story", string.Join(", ", bad.ToArray()));
         });
+        Check("people.ties", () =>
+        {
+            CastTies.Apply();
+            List<string> alone = new List<string>();
+            foreach (Person p in People.State.All.Values)
+            {
+                if (!p.OffScreen && p.Fate != People.Dead && (p.Visits > 0 || p.Unique) && (p.Links == null || p.Links.Count == 0))
+                {
+                    alone.Add(p.Name);
+                }
+            }
+
+            if (alone.Count == 0) Pass("people.ties", "everyone you have met has someone in their life");
+            else Fail("people.ties", alone.Count + " without a tie: " + string.Join(", ", alone.Take(6).ToArray()));
+        });
         Check("lines.dialogue", () =>
         {
             LocalizedLines d = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1");
