@@ -85,7 +85,7 @@ public static class Street
                 break;
         }
 
-        ModSafety.Try("Teach.street", () => FieldManualHelper.Teach("street", "The underworld is watching how you treat it."));
+        ModSafety.Try("Teach.street", () => FieldManualHelper.Teach("street", Tr.T("The underworld is watching how you treat it.")));
     }
 
     // ----- what changes it ------------------------------------------------

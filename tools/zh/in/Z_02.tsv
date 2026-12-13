@@ -1,3 +1,6 @@
+fieldmanual_street_body	Thieves, fences and the black market all talk to each other, and they keep score on you. Buy what they bring, take stolen goods off their hands, sell to their buyers, and they start calling you a fence: thieves give you a friend's price and their buyers bring more money. Call Security on people, hand a wanted man over alive, or shoot one of theirs, and you're a rat: they charge you more, bring less, and tell you what they think of you. Push it far enough and they stop coming at all, and some nights somebody leaves a message on your shutter. Leave it alone and it fades, slowly.
+fieldmanual_street_signature	-- the previous owner
+fieldmanual_trust_title	Mentor's Note: On Earning Trust
 fieldmanual_trust_body	One sale doesn't make a friend. People down here measure you by what you put in their hands: how much, and how good. Sell someone a single cheap tin and they forget your face by the next shift. Keep bringing them real goods, the good stuff, over several visits, and they start calling you by name, telling their family about you, and giving you better terms. Their people notice too. Trust climbs slowly and falls fast: one bad report or a shot fired undoes weeks of it.
 fieldmanual_trust_signature	-- the previous owner
 fieldmanual_takeover_title	Mentor's Note: On People Who Aren't Themselves
@@ -245,6 +248,3 @@ pp.f5bd816d	 knows exactly how much you overcharged {them}.
 pp.cc928bcd	 walked out over your price and is still angry about it.
 pp.8ae60e5e	Wants: 
 pp.69d15154	% off each, max 
-pp.acfb74e5	Got any 
-pp.721070a7	? Each one you sell me takes another 
-pp.574300b7	 off what I'm selling, up to 

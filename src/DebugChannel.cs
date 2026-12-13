@@ -223,6 +223,25 @@ public static class DebugChannel
             }
             case "rightclick":
                 return "right click would " + (GunpointNoBackOutPatch.CanBackOut() ? "lower the gun" : "be ignored");
+            case "brokennote":
+            {
+                GameItem n = DirectoryMaster.Item("tutorial_page", true);
+                IntelHelper.InitTutorialPage(n, "fieldmanual_street_title", "fieldmanual_street_body", "fieldmanual_street_signature");
+                n.name = "fieldmanual_street_title";
+                PlayerStore.Instance.AddDirectSellingItemToTable(n, true, false, false, 0);
+                return "planted a raw-key note";
+            }
+            case "repairnotes":
+            {
+                int n = FieldManualRepairPatch.Repair();
+                string titles = string.Join(" | ", EmporiumEntry.Instance.GetAllOwnedItems().Where(i => i.identifier == "tutorial_page").Select(i => i.GetTagReadonly("TUTORIAL_PAGE_TITLE").GetString()).ToArray());
+                return "repaired " + n + "; notes: " + titles;
+            }
+            case "loc":
+                return ModHelper.GetLocalized(ModId, rest);
+            case "teach":
+                FieldManualHelper.Teach(rest, "debug: " + rest);
+                return "taught " + rest;
             case "canshoot":
                 return "shotgun: " + (new Shotgun().CanPickup() ? "yes" : "no") + " (" + (PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint().identifier : "nobody") + ")";
             case "people":

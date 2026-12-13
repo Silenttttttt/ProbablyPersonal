@@ -23,7 +23,7 @@ public static class BuyListPatch
             string barter = Barter.Hint(storeClient);
             if (!string.IsNullOrEmpty(barter))
             {
-                ModSafety.Try("Teach.barter", () => FieldManualHelper.Teach("barter", "This seller wants something in return, and will cut the price for it."));
+                ModSafety.Try("Teach.barter", () => FieldManualHelper.Teach("barter", Tr.T("This seller wants something in return, and will cut the price for it.")));
                 // While the game's own Interests row is showing, it already
                 // names what they want: this row only adds the deal.
                 bool interestsShown = storeClient.IsClientBuying();

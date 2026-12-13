@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.51
+- **The note about the street was blank.** The pop-up "The underworld is watching how you treat it" added a note that only showed its raw text keys (fieldmanual_street_title...). The note now has its text in every language, and a note already in your save is fixed the next morning. The build now refuses to ship a note without its text.
+- **The pop-ups that come with the mentor's notes are translated** (street, trust, takeover, barter); they were English in every language.
+
 ## 1.0.50
 - **Faces survive going back to the main menu.** Loading a save after returning to the main menu lost the mod's extra customer faces, the implant on taken faces and Billy's portrait until the game was restarted. They're added back every time the game rebuilds its portraits.
 - **"[Pull the trigger]" is an action now,** in brackets like the game's own "[Refuse]", instead of a line your shopkeeper says out loud.

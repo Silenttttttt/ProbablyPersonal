@@ -2016,7 +2016,7 @@ public static class People
 
         if (before < 2 && p.GoodTrades >= 2)
         {
-            ModSafety.Try("Teach.trust", () => FieldManualHelper.Teach("trust", p.Name + " is starting to know you."));
+            ModSafety.Try("Teach.trust", () => FieldManualHelper.Teach("trust", p.Name + Tr.T(" is starting to know you.")));
         }
 
         if (before < 6 && p.GoodTrades >= 6)

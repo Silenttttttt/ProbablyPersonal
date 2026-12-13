@@ -145,7 +145,7 @@ using Newtonsoft.Json;
 // patches needs to touch).
 public static class FieldManualHelper
 {
-    private const string ModId = "local.silent.moreconsequences";
+    internal const string ModId = "local.silent.moreconsequences";
     private const string FieldManualSeenKey = "MoreConsequences.FieldManualSeen";
 
     // Persisted (see Part 3 above) - which note ids have already been handed
@@ -659,5 +659,57 @@ public static class FieldManualRegularsPatch
         {
             FieldManualHelper.NotifyRegularsFirstTime();
         }
+    }
+}
+
+// A note handed out before its text existed shows raw keys (fieldmanual_street_title
+// until 1.0.51). Each morning, any such note you still own gets its real text.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class FieldManualRepairPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("FieldManualRepairPatch.Postfix", () => Repair());
+    }
+
+    public static int Repair()
+    {
+        int fixedCount = 0;
+        {
+            EmporiumEntry e = EmporiumEntry.Instance;
+            if (e == null)
+            {
+                return 0;
+            }
+
+            foreach (GameItem item in e.GetAllOwnedItems())
+            {
+                if (item == null || item.identifier != "tutorial_page")
+                {
+                    continue;
+                }
+
+                string title = item.GetTagReadonly("TUTORIAL_PAGE_TITLE").GetString();
+                if (title == null || !title.StartsWith("fieldmanual_", System.StringComparison.Ordinal) || !title.EndsWith("_title", System.StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                string id = title.Substring(0, title.Length - "_title".Length);
+                string t = ModHelper.GetLocalized(FieldManualHelper.ModId, id + "_title");
+                if (string.IsNullOrEmpty(t) || t == title)
+                {
+                    continue;
+                }
+
+                IntelHelper.InitTutorialPage(item, t, ModHelper.GetLocalized(FieldManualHelper.ModId, id + "_body"), ModHelper.GetLocalized(FieldManualHelper.ModId, id + "_signature"));
+                item.name = t;
+                fixedCount++;
+            }
+        }
+
+        return fixedCount;
     }
 }

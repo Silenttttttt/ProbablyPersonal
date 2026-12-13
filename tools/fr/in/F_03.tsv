@@ -2,6 +2,9 @@ fieldmanual_regulars_signature	-- the previous owner
 fieldmanual_worldevents_title	Mentor's Note: On Watching the News
 fieldmanual_worldevents_body	The station has moods, same as people do. Martial law, a crackdown, a budget cut that sends half the patrols home, a checkpoint on every level - it's all real, and it all passes through here eventually, one at a time.\n\nHarsher news tightens how soon the next inspection shows up. Easier news loosens it right back up. None of it lasts forever - give it time and it moves on to the next thing, same as it always does. Worth paying attention to, not just living through.
 fieldmanual_worldevents_signature	-- the previous owner
+fieldmanual_street_title	Mentor's Note: On the Street
+fieldmanual_street_body	Thieves, fences and the black market all talk to each other, and they keep score on you. Buy what they bring, take stolen goods off their hands, sell to their buyers, and they start calling you a fence: thieves give you a friend's price and their buyers bring more money. Call Security on people, hand a wanted man over alive, or shoot one of theirs, and you're a rat: they charge you more, bring less, and tell you what they think of you. Push it far enough and they stop coming at all, and some nights somebody leaves a message on your shutter. Leave it alone and it fades, slowly.
+fieldmanual_street_signature	-- the previous owner
 fieldmanual_trust_title	Mentor's Note: On Earning Trust
 fieldmanual_trust_body	One sale doesn't make a friend. People down here measure you by what you put in their hands: how much, and how good. Sell someone a single cheap tin and they forget your face by the next shift. Keep bringing them real goods, the good stuff, over several visits, and they start calling you by name, telling their family about you, and giving you better terms. Their people notice too. Trust climbs slowly and falls fast: one bad report or a shot fired undoes weeks of it.
 fieldmanual_trust_signature	-- the previous owner
@@ -137,13 +140,3 @@ pp.8cb9ec33	The caretaker who came in for a sick child
 pp.31c47d0e	 left your store without the medicine. The child in {their} care died, and {they} {are} telling everyone you had it and would not sell: Lower Levels reputation down.
 pp.759fc2ea	 found the medicine somewhere else. {They} will remember you turned {them} away.
 pp.6d23b363	The wounded man you patched up
-pp.fc05f1f1	A man with a gunshot wound died in a Lower Levels corridor a few steps from a shop that would not serve him. Security is not looking for witnesses.
-pp.a1a805b6	The wounded man
-pp.4d4ba98e	 you turned away bled out outside. His people know which door he knocked on: black market reputation down.
-pp.26d06c08	 got help elsewhere. He told his people you shut the door on him.
-pp.08ca524a	The Desperate Addict
-pp.f4c910fe	 overdosed on what you sold, but a neighbour had one of the Naloxgone injectors you handed out. {They} lived. Lower Levels reputation up a little.
-pp.866ec4af	 overdosed on what you sold. Lower Levels reputation down.
-pp.6cc8ad68	 you turned away came back at night and forced the till: 
-pp.199dabd0	 credits gone.
-pp.04ca9fd4	it was empty, so they left with nothing.

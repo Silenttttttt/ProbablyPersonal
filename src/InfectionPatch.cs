@@ -138,7 +138,7 @@ public static class Infection
         c.displayName = p.Name;
         c.realName = p.Name;
         AddTell(c, p);
-        ModSafety.Try("Teach.takeover", () => FieldManualHelper.Teach("takeover", "Something about " + p.Name + " is off today."));
+        ModSafety.Try("Teach.takeover", () => FieldManualHelper.Teach("takeover", Tr.T("Something about ") + p.Name + Tr.T(" is off today.")));
     }
 
     // Killed in the store. Whether the people close to them blame you depends

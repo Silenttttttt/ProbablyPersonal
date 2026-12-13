@@ -1,3 +1,13 @@
+pp.fc05f1f1	A man with a gunshot wound died in a Lower Levels corridor a few steps from a shop that would not serve him. Security is not looking for witnesses.
+pp.a1a805b6	The wounded man
+pp.4d4ba98e	 you turned away bled out outside. His people know which door he knocked on: black market reputation down.
+pp.26d06c08	 got help elsewhere. He told his people you shut the door on him.
+pp.08ca524a	The Desperate Addict
+pp.f4c910fe	 overdosed on what you sold, but a neighbour had one of the Naloxgone injectors you handed out. {They} lived. Lower Levels reputation up a little.
+pp.866ec4af	 overdosed on what you sold. Lower Levels reputation down.
+pp.6cc8ad68	 you turned away came back at night and forced the till: 
+pp.199dabd0	 credits gone.
+pp.04ca9fd4	it was empty, so they left with nothing.
 pp.9ceebb40	A Lower Levels shopkeeper drove off two armed robbers with a weapon bought from a fellow trader the same week.
 pp.737d7bfd	The Panicked Shopkeeper
 pp.1923a12b	 used your weapon to stop a robbery. The corridor is grateful: reputation up.
@@ -205,10 +215,3 @@ pp.06c0a343	They want a reference. Somebody with a business license.
 pp.c3e3d35b	Nobody on the corridor has seen Billy for a while. The vent he slept by is empty.
 pp.5e248c10	Man found dead in Deck 4 ventilation
 pp.ac6f2537	Maintenance crews found the body of an elderly man in a Deck 4 ventilation shaft during a routine heat-flow check. He had no ID. A former maintenance worker identified him as a pipe-fitter laid off years ago.
-pp.3ad97bf8	The man they found in the Deck 4 vents was Billy.
-pp.0025a595	Look at me! Still ugly, but fed.
-pp.2346c447	A scav crew took me on. They needed someone who knows the vents, and nobody knows them like I do.
-pp.2f9d65ac	First wage I've had in two years. You kept me alive long enough to earn it.
-pp.268f156b	Here. From my first haul.
-pp.3869172c	Billy found work with a scav crew, running the vents he used to fix. He left {0}₵ on the counter from his first haul.
-pp.dcf7d5fe	Your name got me this. They said a shopkeeper's word still counts for something down here.
