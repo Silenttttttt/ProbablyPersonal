@@ -127,8 +127,23 @@ public static class PleaTalk
                 special = new Option { Icon = "question", Label = Tr.T("Sit down. Talk to me first."), Next = Reply(id, "talk", p), Act = () => TalkDown(id) };
                 break;
             case "woundedMan":
-                special = new Option { Icon = "cancel", Label = Tr.T("I'm calling Security."), Next = Reply(id, "sec", p), Act = () => CallSecurity(c, id) };
+            {
+                // The game's own Security button would call it a wrongful
+                // report (he's wanted for nothing) and fine you: both the
+                // button and this answer bring Security to take him in.
+                Func<bool> before = c.tryInterceptReport;
+                c.tryInterceptReport = () => before != null && before() || Arrest(c, id);
+                Dialogue sec = Reply(id, "sec", p);
+                Dialogue secEnd = sec;
+                while (secEnd.nextDialogue != null)
+                {
+                    secEnd = secEnd.nextDialogue;
+                }
+
+                secEnd.SetEndAction(() => ModSafety.Try("PleaTalk.CallSecurity", () => PlayerStore.Instance.OnCustomerReported()));
+                special = new Option { Icon = "cancel", Label = Tr.T("I'm calling Security."), Next = sec, Act = () => { } };
                 break;
+            }
             case "hungrySpacer":
             case "thirstySpacer":
             case "sickLowers":
@@ -467,6 +482,35 @@ public static class PleaTalk
         Set(id, Rng.Next(100) < 55 ? "calmed" : "riled");
     }
 
+    // Security comes for the wounded man (from the answer or the button):
+    // the game's arrest, without its wrongful-report fine.
+    private static bool Arrest(StoreClient c, string id)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        StoreUIManager ui = StoreUIManager.Instance;
+        if (store == null || ui == null || c == null)
+        {
+            return false;
+        }
+
+        string stance;
+        if (!Aftermath.State.Stance.TryGetValue(id, out stance) || stance != "sec")
+        {
+            CallSecurity(c, id);
+        }
+
+        c.reported = true;
+        ui.StoreGlass.ToggleShutterDoor();
+        store.onSecAlarmLeftAction = null;
+        c.customOnArrestDialogue = new Dialogue();
+        c.customOnArrestDialogue.SetText("SEC", Tr.T("Gunshot wound. You're coming with us."))
+            .NextDialogue().SetText("CLIENT", Tr.T("I need a doctor, not cuffs!"))
+            .NextDialogue().SetText("SEC", Tr.T("You'll get both."))
+            .SetEndAction(() => StoreUIManager.Instance.OnArrestDialoguePlayed());
+        ui.StartArrestSequence(2.5f);
+        return true;
+    }
+
     private static void CallSecurity(StoreClient c, string id)
     {
         Set(id, "sec");
@@ -478,7 +522,7 @@ public static class PleaTalk
             People.Hate(p, "you called Security on them");
         }
 
-        Notice.Post(Tr.T("You called Security on the wounded man."), Tr.T("Security picked him up outside and took him to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1."), Notice.Bad);
+        Notice.Post(Tr.T("You called Security on the wounded man."), Tr.T("Security took him from your counter to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1."), Notice.Bad);
     }
 
     // ----- next morning --------------------------------------------------

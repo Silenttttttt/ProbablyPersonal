@@ -236,8 +236,11 @@ pp.7e6704b7	, told me to try your shop.
 pp.96ae1d2e	You paid 
 pp.b0a6c88b	₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks.
 pp.55913f64	₵ for a clinic bed for the Desperate Addict. Whether they show up is up to them.
+pp.ac45c436	Gunshot wound. You're coming with us.
+pp.dc3f5911	I need a doctor, not cuffs!
+pp.af7c5566	You'll get both.
 pp.ce6b44eb	You called Security on the wounded man.
-pp.57e6374f	Security picked him up outside and took him to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1.
+pp.e7a6af57	Security took him from your counter to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1.
 pp.cbacf9bb	Someone
 pp.8dd27ea2	 Whatever you gave is gone.
 pp.70d5cee1	 At least {they} paid for it.
@@ -245,6 +248,3 @@ pp.6a456a69	 wasn't going hungry. By noon your food was on a stall two decks dow
 pp.ba14a0d7	 sold it to them.
 pp.44d52d56	The "starving" 
 pp.69b5e5c7	 ate well last night, at a noodle bar, on what your food fetched at resale.
-pp.fd643231	 has no kids at home. What you gave was on a market stall by the next morning.
-pp.f5146d54	The "family" 
-pp.c76e9fe0	 was asking for was a story. Your goods went to a reseller.
