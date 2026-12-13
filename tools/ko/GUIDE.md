@@ -69,6 +69,12 @@ Current Converter 전류 변환기 | Underground Exchange 지하 거래소 | Dr.
 "Not my problem" (shopkeeper quote) "내 알 바 아니에요" | "I'll see what I can do" "어떻게든 해 볼게요"
 Mod fragments starting with a space right after a name: " 씨는 / 씨가 / 씨에게"
 
+Purity: Lab Pure 연구소 순수 | Pharma Grade 제약 등급 | Near Pharma 준제약 등급 | Street Standard 길거리 표준 | Junk grade 쓰레기 등급
+Ghostwater 고스트워터 | High Quality Water 고품질 물 | Hypertech 하이퍼테크 | Republic 공화국 | Liquid Luck 리퀴드 럭
+Dumping Ground 쓰레기 매립지 | Nightly Service 야간 서비스 | Clientele Interface 고객층 인터페이스 | Negotiation Counter 흥정 카운터
+Crackdown 단속 | Dispatch (Security) 상황실 | Requisition Officer 징발 담당관 | Trade Board official 무역 위원회 공무원
+Mod: gave/sold inserted as adnominal 거저 준 / 판; aid fallback "They" = 그 (+ " 손님"); " days" = " 일"; " for " = " — "
+
 ## Work
 Translate chunk by chunk, writing each output file fully (you can write it in two or three appends for
 big chunks). After each chunk run `python3 check.py out/X_NN.tsv` from this folder and fix every problem

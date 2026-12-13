@@ -182,7 +182,7 @@ public static class RevivedCustomersHelper
     {
         StoreClientListUnused.CreateBilly1,
         StoreClientListUnused.CreateBilly2,
-        StoreClientListUnused.CreateBilly3,
+        // not CreateBilly3: he says he has things for sale and lays out nothing (the game never gave him stock)
         StoreClientListUnused.CreateBillySecOfficier,
         StoreClientListUnused.CreateRevManifesto,
         StoreClientListUnused.CreateAddictTrailer,
@@ -202,7 +202,6 @@ public static class RevivedCustomersHelper
     {
         false, // CreateBilly1
         false, // CreateBilly2
-        false, // CreateBilly3
         false, // CreateBillySecOfficier
         false, // CreateRevManifesto
         false, // CreateAddictTrailer
@@ -220,7 +219,6 @@ public static class RevivedCustomersHelper
     {
         false, // CreateBilly1
         true,  // CreateBilly2 (back to buy gear for a new security job)
-        false, // CreateBilly3
         true,  // CreateBillySecOfficier (Security Officer)
         false, // CreateRevManifesto
         false, // CreateAddictTrailer

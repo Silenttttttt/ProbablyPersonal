@@ -563,7 +563,9 @@ public static class Talk
             return;
         }
 
-        if (Rng.Next(100) >= 80)
+        // The lottery representative is at work, selling tickets: no family
+        // errands or small talk about shopping.
+        if (Rng.Next(100) >= 80 || c.identifier == "lotteryRep")
         {
             return;
         }

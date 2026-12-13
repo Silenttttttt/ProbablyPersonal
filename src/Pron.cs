@@ -45,6 +45,22 @@ public static class Pron
             }
         }
 
+        // Spanish lines carry no tokens; a bare token the code adds (a name's
+        // pronoun on its own) still needs a Spanish word.
+        if (lang != null && lang.StartsWith("es", StringComparison.Ordinal))
+        {
+            bool f = g > 0;
+            text = text
+                .Replace("{They're}", f ? "Ella está" : "Él está").Replace("{they're}", f ? "ella está" : "él está")
+                .Replace("{They}", f ? "Ella" : "Él").Replace("{they}", f ? "ella" : "él").Replace("{them}", f ? "ella" : "él")
+                .Replace("{theirs}", "suyo").Replace("{their}", "su")
+                .Replace("{are}", "").Replace("{were}", "").Replace("{is}", "").Replace("{s}", "");
+            if (text.IndexOf('{') < 0)
+            {
+                return text;
+            }
+        }
+
         // Chinese: he/she/they, and no verb agreement.
         if (lang != null && lang.StartsWith("zh", StringComparison.Ordinal))
         {

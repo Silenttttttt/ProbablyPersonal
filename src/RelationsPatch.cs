@@ -111,6 +111,13 @@ public static class Kin
     // "his friend", "their crewmate".
     public static string Relation(Person p, Link l, Person q)
     {
+        string what = RelWord(l, q);
+        return what == null ? null : string.Format(Tr.T("{0}'s {1}"), Names.First(p.Name), what);
+    }
+
+    // The bare word: "mother", "friend", "crewmate".
+    public static string RelWord(Link l, Person q)
+    {
         if (l == null || q == null)
         {
             return null;
@@ -121,17 +128,16 @@ public static class Kin
         {
             switch (l.Kind)
             {
-                case "friend": what = "friend"; break;
-                case "crew": what = "crewmate"; break;
-                case "follows": what = "boss"; break;
-                case "leads": what = "follower"; break;
-                case "rival": what = "rival"; break;
+                case "friend": what = Tr.T("friend"); break;
+                case "crew": what = Tr.T("crewmate"); break;
+                case "follows": what = Tr.T("boss"); break;
+                case "leads": what = Tr.T("follower"); break;
+                case "rival": what = Tr.T("rival"); break;
                 default: return null;
             }
         }
 
-        int g = People.GenderOf(p);
-        return (g > 0 ? "her " : g < 0 ? "his " : "their ") + what;
+        return what;
     }
 
     // "Gisela Moretti (Zofia's sister)": who they are to someone else, for the
@@ -151,24 +157,24 @@ public static class Kin
             role = l.Kind == "friend" ? Tr.T("friend") : l.Kind == "crew" ? Tr.T("crewmate") : l.Kind == "partner" ? Tr.T("partner") : l.Kind == "family" ? Tr.T("relative") : null;
         }
 
-        return role == null ? p.Name : p.Name + " (" + Names.First(otherName) + "'s " + role + ")";
+        return role == null ? p.Name : p.Name + " (" + string.Format(Tr.T("{0}'s {1}"), Names.First(otherName), role) + ")";
     }
 
     private static string Phrase(string kind)
     {
         switch (kind)
         {
-            case "family": return "family of";
-            case "partner": return "partner of";
-            case "friend": return "friend of";
-            case "crew": return "works with";
-            case "follows": return "follows";
-            case "leads": return "looks after";
-            case "rival": return "rival of";
-            case "owes": return "owes money to";
-            case "owed": return "is owed money by";
-            case "ex": return "ex-partner of";
-            default: return "knows";
+            case "family": return Tr.T("family of {0}");
+            case "partner": return Tr.T("partner of {0}");
+            case "friend": return Tr.T("friend of {0}");
+            case "crew": return Tr.T("works with {0}");
+            case "follows": return Tr.T("follows {0}");
+            case "leads": return Tr.T("looks after {0}");
+            case "rival": return Tr.T("rival of {0}");
+            case "owes": return Tr.T("owes money to {0}");
+            case "owed": return Tr.T("is owed money by {0}");
+            case "ex": return Tr.T("ex-partner of {0}");
+            default: return Tr.T("knows {0}");
         }
     }
 
@@ -201,10 +207,10 @@ public static class Kin
 
     // "sister of", "husband of"; the plain phrase for other ties. `who` is the
     // person being described, `kind` and `role` their tie as seen from them.
-    private static string RolePhrase(string kind, string role, Person who)
+    private static string RolePhrase(string kind, string role, Person who, string other)
     {
         string name = RoleName(new Link { Kind = kind, Role = role }, who);
-        return name != null ? name + " of" : Phrase(kind);
+        return string.Format(name != null ? Tr.T("{0} of {1}").Replace("{0}", name).Replace("{1}", "{0}") : Phrase(kind), other);
     }
 
     private static string Inverse(string kind)
@@ -793,7 +799,7 @@ public static class Kin
 
             // link.Kind reads "p <kind> q"; from q's side it is the inverse.
             string theirs = Inverse(link.Kind);
-            string tie = q.Name + " (" + RolePhrase(theirs, link.Role, q) + " " + p.Name + ")";
+            string tie = q.Name + " (" + RolePhrase(theirs, link.Role, q, p.Name) + ")";
             RevealLater(p, q);
 
             if (IsClose(link.Kind))
@@ -962,14 +968,13 @@ public static class Kin
     {
         Person dead = People.State.All.Values.FirstOrDefault(q => q.Name == p.BloodFor);
         Link link = dead == null ? null : LinksOf(p).FirstOrDefault(l => l.To == dead.Id);
-        string rel = link != null && dead != null ? Relation(p, link, dead) : null;
-        rel = rel != null ? rel.Substring(rel.IndexOf(' ') + 1) : null; // "her daughter" -> "daughter"
+        string rel = link != null && dead != null ? RelWord(link, dead) : null;
         string first = Names.First(p.BloodFor);
         string[][] sets =
         {
-            new[] { Tr.T("You killed my ") + (rel ?? "friend") + ", " + first + ".", Tr.T("I wanted to see the face of the one who did it."), Tr.T("I'm not here to buy and I'm not here to sell. Just so you remember me.") },
-            new[] { first + Tr.T(" was my ") + (rel ?? "friend") + ".", Tr.T("{They} came in here to trade and never came home."), Tr.T("I won't take a credit from you. Not ever.") },
-            new[] { Tr.T("Do you know who I am? ") + first + "'s " + (rel ?? "friend") + ".", Tr.T("You put {them} down at this counter."), Tr.T("Look at me. That's all I came for.") },
+            new[] { string.Format(Tr.T("You killed my {0}, {1}."), rel ?? Tr.T("friend"), first), Tr.T("I wanted to see the face of the one who did it."), Tr.T("I'm not here to buy and I'm not here to sell. Just so you remember me.") },
+            new[] { string.Format(Tr.T("{0} was my {1}."), first, rel ?? Tr.T("friend")), Tr.T("{They} came in here to trade and never came home."), Tr.T("I won't take a credit from you. Not ever.") },
+            new[] { string.Format(Tr.T("Do you know who I am? {0}'s {1}."), first, rel ?? Tr.T("friend")), Tr.T("You put {them} down at this counter."), Tr.T("Look at me. That's all I came for.") },
         };
         string[] lines = sets[Rng.Next(sets.Length)];
         Dialogue d = new Dialogue();
@@ -1250,7 +1255,7 @@ public static class Kin
             }
 
             string state = q.Fate == People.Dead ? Tr.T(" (dead)") : (q.Fate == People.Jailed ? Tr.T(" (in holding)") : "");
-            parts.Add(RolePhrase(link.Kind, InverseRole(link.Role), p) + " " + q.Name + state);
+            parts.Add(RolePhrase(link.Kind, InverseRole(link.Role), p, q.Name) + state);
             Reveal(p, q);
         }
 

@@ -519,7 +519,7 @@ public static class Aftermath
 
         Person p = People.Of(c);
         string who = p != null ? p.Name : c.displayName;
-        string what = (expired ? "expired " : "fake ") + item.GetDisplayName();
+        string what = string.Format(expired ? Tr.T("expired {0}") : Tr.T("fake {0}"), item.GetDisplayName());
         if (IsMedicalBuyer(c))
         {
             State.Queue.Add(new PendingOutcome { Day = People.Today() + 1 + Rng.Next(3), Kind = "badmed:" + who + "|" + what + "|" + (p != null ? p.Id : "") + "|" + (knew ? "knew" : ""), Amount = fake ? 2 : 1 });

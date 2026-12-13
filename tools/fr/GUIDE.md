@@ -57,6 +57,17 @@ Look up the rest yourself (Trade Board, Oxymore, Naloxgone, Mentor, Information 
 Negotiation, Perk, Expedition, shotgun, Landlord as a person...). If a term is not in the game, coin one
 and append it to the bottom of this glossary so the other translator uses it too.
 
+Coined/confirmed while translating F_01-F_12:
+Mentor's Note: X = Mot du mentor - X | the previous owner (signature) = l'ancien gérant | Deck 4 = pont 4
+Nightly Report = Bilan nocturne | Information Dealer (the dealer) = vendeur d'infos | Trade Board = comité de commerce
+Trade Board official = représentante du comité de commerce | Favor (Wild) = Faveur | Rustwater = eau-de-rouille
+tab (credit) = ardoise | fake / knock-off = contrefaçon / copie | rat (snitch) = balance | waste barrel = tonneau
+corridor shop = boutique du couloir | holding = détention | manslaughter = homicide involontaire | Dispatch = Central
+Friends' price = Prix d'ami | Risk premium = Prime de risque | at cost = à prix coûtant | Kind price = Prix solidaire
+"Not my problem" = « Pas mon problème » | Lab-Grade / Street-Cut (prefix) = Labo · / Rue · | wanted board = tableau des avis de recherche
+Desperate Lover = Amoureux paniqué | Desperate Addict = Addict désespéré | Panicked Shopkeeper = Commerçant angoissé (game's own)
+Reputation lines: "Lower Levels reputation up/down" = "Réputation des strates inférieures en hausse/en baisse"
+
 ## Work
 Translate chunk by chunk, writing each output file fully (you can write it in two or three appends for
 big chunks). After each chunk run `python3 check.py out/X_NN.tsv` from this folder and fix every problem

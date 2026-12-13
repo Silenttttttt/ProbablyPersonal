@@ -77,6 +77,7 @@ public static class SelfTest
             Header();
             Wild();
             Misc();
+            Lines();
             Pleas();
             SaveRoundTrip();
         }
@@ -92,6 +93,26 @@ public static class SelfTest
 
         Line("RESULT " + _pass + " passed, " + _fail + " failed");
         return _out.ToString();
+    }
+
+    // Lists read by position (water grades) must give the same line every
+    // time; only Dialogue pools skip a repeat.
+    private static void Lines()
+    {
+        Check("lines.water", () =>
+        {
+            LocalizedLines w = WaterFeatureHelper.WATER_DISPLAY_LOCALIZED;
+            string a = w[2], b = w[2];
+            if (a == b) Pass("lines.water", "Basewater twice in a row stays " + a);
+            else Fail("lines.water", "Basewater read twice gave " + a + " then " + b);
+        });
+        Check("lines.dialogue", () =>
+        {
+            LocalizedLines d = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1");
+            string a = d[0], b = d[0];
+            if (!Features.On("LineRepeatPatch") || a != b) Pass("lines.dialogue", "a Dialogue pool still skips a repeat");
+            else Fail("lines.dialogue", "a Dialogue pool repeated the same line");
+        });
     }
 
     private static void Pleas()

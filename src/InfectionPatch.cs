@@ -142,9 +142,7 @@ public static class Infection
 
             Rep.Mod(p.Faction ?? "FACTION_LOWER_LEVEL", 1, false);
             int gone = wasTaken ? Math.Max(1, today - p.AugDay) : 0;
-            int g = People.Gender(p.Sprite, p.Role);
-            string them = g > 0 ? "her" : (g < 0 ? "him" : "them");
-            News.Add(Tr.T("Aug put down at corridor shop"), Tr.T("A Lower Levels shopkeeper shot an aug wearing the face of ") + p.Name + Tr.T(". The family says the real ") + p.Name + Tr.T(" had been gone for ") + (gone == 0 ? Tr.T("a while") : gone == 1 ? Tr.T("a day") : gone + Tr.T(" days")) + Tr.T(". \"Whatever came home was not ") + them + ".\"", 3);
+            News.Add(Tr.T("Aug put down at corridor shop"), Tr.T("A Lower Levels shopkeeper shot an aug wearing the face of ") + p.Name + Tr.T(". The family says the real ") + p.Name + Tr.T(" had been gone for ") + (gone == 0 ? Tr.T("a while") : gone == 1 ? Tr.T("a day") : gone + Tr.T(" days")) + Pron.Fill(p, Tr.T(". \"Whatever came home was not {them}.\"")), 3);
             Notice.Log(p.Name + Pron.Fill(p, Tr.T(" was an aug, and the people who knew {them} ")) + (c.isAugScanned ? Tr.T("saw the scan.") : hidden ? Tr.T("had already noticed the change, and the implants confirmed it.") : Tr.T("could see what it was.")) + Tr.T(" They are grieving, not angry with you."), Notice.Good);
             return;
         }
@@ -153,7 +151,7 @@ public static class Infection
         // the body goes to the morgue, and the implants are found there.
         Kin.OnFate(p, "killed");
         p.AugTruthDay = today + 2 + Rng.Next(4);
-        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent, until the morgue finds the implants in a few days. If they come to you before that, you can tell them what it was. An Aug Scanner proves it on the spot."), Notice.Bad);
+        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent. If they come to you, you can tell them what it was. An Aug Scanner proves it on the spot."), Notice.Bad);
     }
 
     // The truth about a taken person you shot comes out: the people who

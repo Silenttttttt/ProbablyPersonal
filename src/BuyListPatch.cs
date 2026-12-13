@@ -92,6 +92,13 @@ public static class BuyListPatch
 
             string rowLabel = hasTypes ? "Also" : LocHelper.GetLocalizedUI("ui_nego_interests");
 
+            // The lottery representative only buys back winning tickets.
+            if (tags.Count == 0 && storeClient.clientBuyingTagList != null && storeClient.clientBuyingTagList.Contains("LOTTERY_IS_WINNING_TAG"))
+            {
+                tags.Add(new TabletUI.TagSpec(Tr.T("Winning lottery tickets"), TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                rowLabel = Tr.T("Would buy");
+            }
+
             // Customers who decide item by item (no list at all): ask that same
             // check about what you have in stock.
             if (tags.Count == 0 && !hasTypes)

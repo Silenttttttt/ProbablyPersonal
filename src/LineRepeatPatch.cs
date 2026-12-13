@@ -5,18 +5,22 @@ using System.Collections.Generic;
 // same thing ("One man's trash is another man's treasure, eh?" twice in a
 // row). Each pool now remembers the line it gave last, and the next pick from
 // it moves on to another one. Pools are told apart by their lines, since the
-// game keeps copies of the same pool in several places. (The game only ever
-// reads these pools with a random index, never by walking through them.)
+// game keeps copies of the same pool in several places.
+// Only the Dialogue pools: those are always read with a random index. The
+// Mechanic and UI ones are read by position (the water grades: Pure,
+// High-Quality, Basewater... asking for Basewater twice in a row returned
+// Ghostwater the second time, and water buyers refused good water).
 [HarmonyLib.HarmonyPatch(typeof(LocalizedLines), "get_Item")]
 public static class LineRepeatPatch
 {
     private static readonly Dictionary<string, int> Last = new Dictionary<string, int>();
+    private static readonly System.Reflection.FieldInfo TableField = HarmonyLib.AccessTools.Field(typeof(LocalizedLines), "table");
 
     public static bool Prepare() { return ModPatches.Open; }
 
     public static void Prefix(LocalizedLines __instance, ref int index)
     {
-        if (__instance == null || __instance.Count < 2 || index < 0 || index >= __instance.Count)
+        if (__instance == null || __instance.Count < 2 || index < 0 || index >= __instance.Count || TableField == null || (TableField.GetValue(__instance) as string) != "Dialogue")
         {
             return;
         }

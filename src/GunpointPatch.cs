@@ -696,8 +696,8 @@ public static class Gunpoint
         if (People.Stature(c, p) >= 1) rep -= 1;
         rep = Math.Max(-4, rep);
 
-        string what = outcome == "robbed" ? "robbed " + Pron.Fill(p, "{them}") + " of " + cash + "₵"
-            : outcome == "goods" ? "took " + Loot(goods, cash, Pron.Fill(p, Tr.T("{their} goods")))
+        string what = outcome == "robbed" ? string.Format(Pron.Fill(p, Tr.T("robbed {them} of {0}₵")), cash)
+            : outcome == "goods" ? Tr.T("took ") + Loot(goods, cash, Pron.Fill(p, Tr.T("{their} goods")))
             : outcome == "discount" ? Tr.T("forced a better price out of ") + Pron.Fill(p, "{them}")
             : outcome == "defied" ? Tr.T("tried to rob ") + Pron.Fill(p, "{them}") + Tr.T(" and got nothing")
             : Pron.Fill(p, Tr.T("ran {them} out of the shop"));

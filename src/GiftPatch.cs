@@ -93,7 +93,7 @@ public static class Gift
         int worth = item != null ? (int)item.GetNegociatedValue() : Math.Abs(paid);
         bool first = _given == 0;
         _given += Math.Max(worth, Math.Abs(paid));
-        string what = item != null ? item.GetDisplayName() : "it";
+        string what = item != null ? item.GetDisplayName() : Tr.T("it");
         Person p = People.Of(c);
         string who = p != null ? p.Name : c.displayName;
 

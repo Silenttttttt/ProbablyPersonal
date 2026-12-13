@@ -1,3 +1,9 @@
+pp.5fa64781	's fever was gone the moment {they} left your shop. Your medicine was resold within the hour.
+pp.e5bbb4ca	 never went near a detox bed. {They} traded what you gave for a fix.
+pp.08be4735	The clinic has never heard of 
+pp.c967e607	. What you gave went straight to {their} dealer.
+pp.d69386c8	There is no sick girl. 
+pp.7cd72b14	 runs the same story at every counter on the deck.
 pp.33671e79	The clinic has no child under 
 pp.ed07d47c	's name. The story was an act.
 pp.38708796	 It was a con: helping earned you nothing.
@@ -124,7 +130,21 @@ pp.ca6af265	 {They} remember you offered it at cost (half).
 pp.38807f58	the station
 pp.c7f588ed	You've docked at 
 pp.dca66558	. Explore the rooms - some are hostile.
+pp.b602e2e0	{0}'s {1}
 pp.e7eba64d	crewmate
+pp.47471ec7	follower
+pp.1f670c4c	family of {0}
+pp.bed9025c	partner of {0}
+pp.9d6ec6a0	friend of {0}
+pp.c74dddfd	works with {0}
+pp.c2838d77	follows {0}
+pp.883f811f	looks after {0}
+pp.ac3095f6	rival of {0}
+pp.0e220b92	owes money to {0}
+pp.1b05b103	is owed money by {0}
+pp.f53998ce	ex-partner of {0}
+pp.b689b005	knows {0}
+pp.3131ba31	{0} of {1}
 pp.fe691321	sister
 pp.35bc1205	brother
 pp.7acc5059	sibling
@@ -181,13 +201,13 @@ pp.53fd2c26	Scene at corridor shop
 pp.bb219ba7	A relative of 
 pp.8f752a10	, who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.
 pp.98845abf	 came to face you about 
-pp.6e1d4017	You killed my 
+pp.f84cd328	You killed my {0}, {1}.
 pp.c0eb2829	I wanted to see the face of the one who did it.
 pp.d8ea2daa	I'm not here to buy and I'm not here to sell. Just so you remember me.
-pp.a4272cb6	 was my 
+pp.ffa538fd	{0} was my {1}.
 pp.1556f20d	{They} came in here to trade and never came home.
 pp.bea7892a	I won't take a credit from you. Not ever.
-pp.d95f603a	Do you know who I am? 
+pp.8a46aaa5	Do you know who I am? {0}'s {1}.
 pp.8e89f0d2	You put {them} down at this counter.
 pp.cbc7066b	Look at me. That's all I came for.
 pp.824c13a9	 gave Security a statement about 
@@ -228,23 +248,3 @@ pp.e84ee199	 threw your money back
 pp.2e505b1d	{They} won't deal with you for a couple of weeks.
 pp.d229aebf	You didn't have the money.
 pp.00bf6354	 watched you count out less than you offered for 
-pp.0293418f	, and left.
-pp.67d8db9c	 took the money. -
-pp.ad574cc4	 took 
-pp.42109a20	 credits for 
-pp.5043591e	's burial. 
-pp.d3ffe8b4	{They} still won't forgive you, but {they}'ll trade again in a few days.
-pp.d93de795	That wasn't {them} any more. It was an aug wearing {their} face.
-pp.2e295da7	...The way {they} talked, at the end. The nights {they} didn't sleep. ...I think I knew.
-pp.2730eafa	Don't you dare. 
-pp.efae3cf8	{They} were tired, that's all.
-pp.cc7f2bbf	 won't hear it.
-pp.afe1ebda	 won't believe 
-pp.1a7dd299	 was an aug. Not yet.
-pp.ad78bfc3	...Maybe. I'll ask around. If you're lying, I'll know.
-pp.2767837c	Liar. Everyone on this deck is going to hear what you are.
-pp.4f9a3993	 half believes you, for now.
-pp.12141a85	 half believes 
-pp.1cdf8c6b	 drew on you. 
-pp.4298cc68	{They}'ll ask around.
-pp.eee680ba	 caught your lie. Lower Levels reputation -2.
