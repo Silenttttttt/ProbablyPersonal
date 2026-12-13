@@ -180,10 +180,7 @@ public static class RevivedCustomersHelper
 {
     private static readonly Func<StoreClient>[] Pool =
     {
-        StoreClientListUnused.CreateBilly1,
-        StoreClientListUnused.CreateBilly2,
-        // not CreateBilly3: he says he has things for sale and lays out nothing (the game never gave him stock)
-        StoreClientListUnused.CreateBillySecOfficier,
+        // Billy's four visits are one story now, sent in order by BillyStory.
         StoreClientListUnused.CreateRevManifesto,
         StoreClientListUnused.CreateAddictTrailer,
         // not CreateTrailerShadyBuyer: he buys organs, which the game hasn't released
@@ -200,9 +197,6 @@ public static class RevivedCustomersHelper
     // lenient event is active); false = unaffected by that category.
     private static readonly bool[] IsCriminalLeaning =
     {
-        false, // CreateBilly1
-        false, // CreateBilly2
-        false, // CreateBillySecOfficier
         false, // CreateRevManifesto
         false, // CreateAddictTrailer
         false, // CreateTrailerCodewordClient
@@ -217,9 +211,6 @@ public static class RevivedCustomersHelper
     // crackdown-flavored event is active).
     private static readonly bool[] IsSecurityLeaning =
     {
-        false, // CreateBilly1
-        true,  // CreateBilly2 (back to buy gear for a new security job)
-        true,  // CreateBillySecOfficier (Security Officer)
         false, // CreateRevManifesto
         false, // CreateAddictTrailer
         false, // CreateTrailerCodewordClient
@@ -419,6 +410,7 @@ public static class RevivedCustomersBootstrapPatch
 
         _subscribed = true;
         ModHook.OnGenerateCustomerLate += RevivedCustomersHelper.MaybeSpawn;
+        ModHook.OnGenerateCustomerLate += m => ModSafety.Try("BillyStory.OnGenerate", () => BillyStory.OnGenerate(m));
     }
 }
 

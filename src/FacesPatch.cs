@@ -221,6 +221,26 @@ public static class Faces
                 continue;
             }
 
+            // A story character the game names a portrait for but never drew
+            // (Billy): the face goes in under that exact key.
+            if (kind == "named")
+            {
+                Sprite like;
+                d.TryGetValue("maleLower12", out like);
+                if (!d.ContainsKey(pool) && (like == null || !Replaced(like)))
+                {
+                    Sprite named = Make(png, like, pool);
+                    if (named != null)
+                    {
+                        Ours.Add(named);
+                        d[pool] = named;
+                    }
+                }
+
+                lastFace = null;
+                continue;
+            }
+
             if (kind == "aug")
             {
                 AugPng[pool] = png;

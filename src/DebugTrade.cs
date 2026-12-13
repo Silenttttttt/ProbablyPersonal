@@ -21,6 +21,9 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "barter":
+                PlayerStore.Instance.AcceptBarter();
+                return "barter accepted";
             case "aid":
             {
                 StringBuilder sb = new StringBuilder();

@@ -82,24 +82,22 @@ public static class BillyPatch
         Dialogue give = new Dialogue();
         give.SetText("PLAYER", Tr.T("Let me see what I have.")).NextDialogue()
             .SetText(me, Tr.T("Anything helps. Really."))
-            .SetEndAction(() => c.barterOffer.InstanciateOffer());
+            .SetEndAction(() => { BillyStory.OnHungryAnswer(0); c.barterOffer.InstanciateOffer(); });
 
         Dialogue sorry = new Dialogue();
         sorry.SetText("PLAYER", Tr.T("Sorry, can't help.")).NextDialogue()
             .SetText(me, Tr.T("I guess the economy is tough on small business too.")).NextDialogue()
             .SetText(me, Tr.T("Thanks anyway."))
-            .SetEndAction(leave);
+            .SetEndAction(() => { BillyStory.OnHungryAnswer(1); leave(); });
 
         Dialogue job = new Dialogue();
         job.SetText("PLAYER", Tr.T("Go get a job.")).NextDialogue()
             .SetText("PLAYER", Tr.T("This is not a charity.")).NextDialogue()
             .SetText(me, Tr.T("Fine, I'll be back."))
-            .SetEndAction(leave);
+            .SetEndAction(() => { BillyStory.OnHungryAnswer(2); leave(); });
 
         c.mainDialogue = new Dialogue();
-        c.mainDialogue.SetText(me, Tr.T("Hello, I am Billy")).NextDialogue()
-            .SetText(me, Tr.T("Can you please spare some food?")).NextDialogue()
-            .SetText(me, Tr.T("I don't have any money."))
+        BillyStory.HungryIntro(c, c.mainDialogue)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", give)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", sorry)
             .AddChoice(DirectoryMaster.Item("$", true), "", "", job);
@@ -134,7 +132,13 @@ public static class BillyGivesOnlyFoodPatch
                 return true;
             }
 
-            PlayerStore.Instance.OnItemsSold(BillyPatch.EdibleOnCounter());
+            List<GameItem> food = BillyPatch.EdibleOnCounter();
+            PlayerStore.Instance.OnItemsSold(food);
+            if (food.Count > 0)
+            {
+                BillyStory.OnFed();
+            }
+
             return false;
         }, true);
     }

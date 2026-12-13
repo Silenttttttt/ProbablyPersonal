@@ -978,7 +978,20 @@ public static class People
             }
             else if (!string.IsNullOrEmpty(c.spriteName))
             {
-                GiveOwnFace(person, c.spriteName);
+                // Billy sleeps in the vents: a ragged Lower Levels face, never
+                // a uniform (older saves gave him a mercenary's).
+                string hint = c.spriteName;
+                if (hint == "billy")
+                {
+                    hint = "maleScav0";
+                    string had = string.IsNullOrEmpty(person.Sprite) ? "" : PoolOf(person.Sprite);
+                    if (had != "maleScav" && had != "maleLower")
+                    {
+                        person.Sprite = null;
+                    }
+                }
+
+                GiveOwnFace(person, hint);
                 if (!string.IsNullOrEmpty(person.Sprite))
                 {
                     c.spriteName = person.Sprite;
@@ -2485,6 +2498,11 @@ public static class People
         {
             parts.Add(Clerk.Status());
             return string.Join(" · ", parts.ToArray());
+        }
+
+        if (BillyStory.IsBilly(c))
+        {
+            parts.Add(BillyStory.Status());
         }
 
         if (!p.Unique)

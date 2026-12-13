@@ -462,6 +462,12 @@ public static class Kin
     // A new face arrives on the station already tied to people who are here.
     public static void OnCreated(Person p)
     {
+        // Billy has nobody: that's his story.
+        if (BillyStory.IsHim(p))
+        {
+            return;
+        }
+
         if (TryBecomeMentioned(p))
         {
             return;
@@ -474,7 +480,7 @@ public static class Kin
 
         foreach (Person q in People.State.All.Values)
         {
-            if (q.Id == p.Id || q.Fate == People.Dead || q.OffScreen || LinksOf(q).Count >= 4)
+            if (q.Id == p.Id || q.Fate == People.Dead || q.OffScreen || LinksOf(q).Count >= 4 || BillyStory.IsHim(q))
             {
                 continue;
             }

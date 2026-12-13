@@ -240,7 +240,7 @@ public static class NpcScheduleHelper
 
     static NpcScheduleHelper()
     {
-        RegisterCluster("CreateBilly1", clusterMin: 2, clusterMax: 3, dormantMin: 15, dormantMax: 25, startChancePercent: 6);
+        // Billy has his own story schedule (BillyStory).
 
         RegisterWeekly("CreateTrailerChemist", cycleLengthDays: 7, preferredOffset: 3, preferredMultiplier: 2.6, offDayMultiplier: 0.6);
         RegisterWeekly("CreateTrailerGreytide", cycleLengthDays: 7, preferredOffset: 0, preferredMultiplier: 2.2, offDayMultiplier: 0.7);

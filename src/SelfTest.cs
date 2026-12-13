@@ -117,6 +117,31 @@ public static class SelfTest
             if (added == 1) Pass("lines.nightlog", "the same report line twice is added once");
             else Fail("lines.nightlog", "added " + added + " times");
         });
+        Check("billy.story", () =>
+        {
+            BillyState keep = BillyStory.S;
+            List<string> bad = new List<string>();
+            try
+            {
+                foreach (int st in new[] { 0, 1, 2, 3, 5, 6 })
+                {
+                    BillyStory.S = new BillyState { Stage = st, HungryVisits = 1, Fed = 1 };
+                    StoreClient c = BillyStory.Make();
+                    if (c == null || c.mainDialogue == null || string.IsNullOrEmpty(c.mainDialogue.plainText))
+                    {
+                        bad.Add("stage " + st);
+                    }
+                }
+            }
+            finally
+            {
+                BillyStory.S = keep;
+            }
+
+            if (!global::Faces.Exists("billy")) bad.Add("no billy face");
+            if (bad.Count == 0) Pass("billy.story", "every stage of Billy's story builds a visit, and his face is loaded");
+            else Fail("billy.story", string.Join(", ", bad.ToArray()));
+        });
         Check("lines.dialogue", () =>
         {
             LocalizedLines d = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1");

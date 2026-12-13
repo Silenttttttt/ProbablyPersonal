@@ -339,7 +339,7 @@ public static class PeopleNetwork
     // portrait), read from the game's code, plus Eleanor (built elsewhere).
     private static readonly Dictionary<string, string> StoryFaces = new Dictionary<string, string>
     {
-        { "billy1", "billy" }, { "billy2", "billy" }, { "billy3", "billy" }, { "cultistTrailer", "cul1" },
+        { "billy1", "billy" }, { "billy2", "billy" }, { "billy3", "billy" }, { "billy4", "billy" }, { "billy5", "billy" }, { "cultistTrailer", "cul1" },
         { "eleanor5", "eleanor_scav" }, { "eleanor9", "eleanor_rev" }, { "eleanorThreat", "maleBM5" }, { "eleanorUncle", "maleBM5" },
         { "georgio1", "george" }, { "georgio1_1", "george" }, { "georgio2", "george" }, { "georgio3", "george" },
         { "georgio4", "george" }, { "georgioLoan", "george" }, { "georgioLoanPayback", "george" }, { "georgioSerpicoLetter", "george" },

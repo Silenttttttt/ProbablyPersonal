@@ -66,6 +66,13 @@ public static class DebugChannel
                 return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
             case "selftest":
                 return SelfTest.Run();
+            case "billy":
+            {
+                // billy: story state; billy <stage>: jump to a stage (due today)
+                int st;
+                if (rest.StartsWith("{")) { BillyStory.S = Newtonsoft.Json.JsonConvert.DeserializeObject<BillyState>(rest); return BillyStory.Debug(); }
+                return rest.StartsWith("tick") ? BillyStory.Tick(rest.Length > 5 ? rest.Substring(5) : "") : int.TryParse(rest, out st) ? BillyStory.SetStage(st) : BillyStory.Debug();
+            }
             case "speed":
             {
                 // speed <n>: run the game clock n times faster (animations,
@@ -298,6 +305,7 @@ public static class DebugChannel
         { "blackmarket", StoreClientList.CreateCriminalBuyerThief },
         { "inventor", StoreClientListTier.CreateLowerInventor },
         { "billy", StoreClientListUnused.CreateBilly1 },
+        { "billystory", BillyStory.Make },
         { "iceminer", StoreClientListEvent.CreateIceMiner },
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
         { "greytide", StoreClientListUnused.CreateTrailerGreytide }

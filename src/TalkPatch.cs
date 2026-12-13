@@ -565,7 +565,7 @@ public static class Talk
 
         // The lottery representative is at work, selling tickets: no family
         // errands or small talk about shopping.
-        if (Rng.Next(100) >= 80 || c.identifier == "lotteryRep")
+        if (Rng.Next(100) >= 80 || c.identifier == "lotteryRep" || (c.identifier != null && c.identifier.StartsWith("billy", StringComparison.Ordinal)))
         {
             return;
         }
