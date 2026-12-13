@@ -208,6 +208,8 @@ public static class DebugChannel
                 GraphUtils.CollectAllChildrenType(EmporiumEntry.Instance.backInvinvElement, all);
                 return "owned items " + owned.Count + ", owned scanners " + owned.Count(i => i.IsTag("AUG_SCANNER_TAG")) + ", scanners anywhere in inv/back " + all.Count(i => i.identifier == "aug_scanner") + " (tagged " + all.Count(i => i.IsTag("AUG_SCANNER_TAG")) + ")";
             }
+            case "rightclick":
+                return "right click would " + (GunpointNoBackOutPatch.CanBackOut() ? "lower the gun" : "be ignored");
             case "canshoot":
                 return "shotgun: " + (new Shotgun().CanPickup() ? "yes" : "no") + " (" + (PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint().identifier : "nobody") + ")";
             case "people":

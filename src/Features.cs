@@ -93,7 +93,7 @@ public static class Features
         // ---- Violence and Security ----
         S(Violence),
         F("holdups", () => Tr.T("Hold-ups at gunpoint"), () => Tr.T("Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot."),
-            "GunpointRaisePatch", "GunpointReactionPatch", "GunpointHolsterPatch", "GunpointChoiceClickPatch", "GunpointCrimeNamePatch", "RobbedAugBountyPatch", "RobbedAugCashPatch", "RobbedAugSlipPatch", "DebtThreatenPatch"),
+            "GunpointRaisePatch", "GunpointReactionPatch", "GunpointHolsterPatch", "GunpointOncePatchCanPickup", "GunpointNoBackOutPatch", "GunpointChoiceClickPatch", "GunpointCrimeNamePatch", "RobbedAugBountyPatch", "RobbedAugCashPatch", "RobbedAugSlipPatch", "DebtThreatenPatch"),
         F("shootings", () => Tr.T("Shooting someone has consequences"), () => Tr.T("Family, friends and factions react to a shooting at your counter, and survivors remember."),
             "ViolenceConsequencesShootPatch", "ViolenceConsequencesSurvivorPatch", "ViolenceHeatInspectionCadencePatch", "LotteryRepShootablePatch"),
         F("confiscation", () => Tr.T("Security takes your shotgun"), () => Tr.T("After a shooting, Security may confiscate the shotgun for a few days."),

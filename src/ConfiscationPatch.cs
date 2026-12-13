@@ -136,10 +136,10 @@ public static class Confiscation
         // NextDialogue() would reuse the game's lines: drop them first.
         pause.nextDialogue = null;
         Dialogue d;
-        if (Infection.GoesToMorgue(shot))
+        if (Infection.FieldScanUnsure(shot))
         {
-            // A hidden takeover: the field scan can't tell. Not a certainty,
-            // a ruling, and the morgue has the last word.
+            // The field scan can't tell a person from a hidden takeover: not
+            // a certainty, a ruling, and the morgue has the last word.
             d = pause.NextDialogue().SetText(sec, One(
                 Tr.T("Scanner reads nothing. No implants I can see."),
                 Tr.T("Field scan's clean. That doesn't mean much, but it's what I've got."),

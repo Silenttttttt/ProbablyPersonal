@@ -10,6 +10,6 @@ mcs -target:library -nostdlib -noconfig -nowarn:1685 -out:MoreConsequencesMod.dl
   -r:"$M/mscorlib.dll" -r:"$M/netstandard.dll" -r:"$M/System.dll" -r:"$M/System.Core.dll" \
   -r:"$M/Assembly-CSharp.dll" -r:"$M/0Harmony.dll" -r:"$M/UnityEngine.dll" -r:"$M/UnityEngine.CoreModule.dll" \
   -r:"$M/Newtonsoft.Json.dll" -r:"$M/Unity.TextMeshPro.dll" -r:"$M/UnityEngine.UI.dll" -r:"$M/UnityEngine.UIModule.dll" \
-  -r:"$M/UnityEngine.TextRenderingModule.dll" -r:"$M/UnityEngine.ImageConversionModule.dll" -r:"$M/UnityEngine.ScreenCaptureModule.dll" -r:"$M/Unity.Localization.dll" -r:"$M/Unity.ResourceManager.dll" \
+  -r:"$M/UnityEngine.TextRenderingModule.dll" -r:"$M/UnityEngine.ImageConversionModule.dll" -r:"$M/UnityEngine.ScreenCaptureModule.dll" -r:"$M/UnityEngine.InputLegacyModule.dll" -r:"$M/Unity.Localization.dll" -r:"$M/Unity.ResourceManager.dll" \
   $res src/*.cs
 echo "Built MoreConsequencesMod.dll. Copy it with manifest.xml, src/ and Localization/ into \"$G/Mods/MoreConsequences/\"."

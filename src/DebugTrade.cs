@@ -47,6 +47,12 @@ public static class DebugTrade
                         q.AugTruthDay = People.Today();
                         n++;
                     }
+
+                    if (q.MorgueDay >= 0)
+                    {
+                        q.MorgueDay = People.Today();
+                        n++;
+                    }
                 }
 
                 Infection.RevealDue();

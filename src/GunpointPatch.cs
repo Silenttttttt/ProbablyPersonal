@@ -1357,3 +1357,60 @@ public static class LotteryRepShootablePatch
         }
     }
 }
+
+// One hold-up per visit: once the gun has gone down on someone (they're
+// leaving, or finishing the trade at your price), it can't come back up at
+// them.
+[HarmonyLib.HarmonyPatch(typeof(Shotgun), "CanPickup")]
+public static class GunpointOncePatchCanPickup
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ref bool __result)
+    {
+        if (!__result)
+        {
+            return;
+        }
+
+        bool lowered = false;
+        ModSafety.Try("GunpointOncePatchCanPickup.Postfix", () =>
+        {
+            Gunpoint.Standoff s = Gunpoint.Of(Gunpoint.Current());
+            lowered = s != null && s.LeaveLinePlayed && !StoreUIManager.Instance.isShootingMode;
+        });
+        if (lowered)
+        {
+            __result = false;
+        }
+    }
+}
+
+// Once the gun is up, you answer with it: right click doesn't back out of
+// the hold-up while they wait for what you want. (If no talk is showing, it
+// still lowers, so the gun can never get stuck up.)
+[HarmonyLib.HarmonyPatch(typeof(Arm), "Update")]
+public static class GunpointNoBackOutPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix()
+    {
+        if (!UnityEngine.Input.GetMouseButtonDown(1))
+        {
+            return true;
+        }
+
+        return ModSafety.TryGet("GunpointNoBackOutPatch.Prefix", CanBackOut, true);
+    }
+
+    public static bool CanBackOut()
+    {
+        StoreUIManager store = StoreUIManager.Instance;
+        DialogUIManager ui = DialogUIManager.Instance;
+        Gunpoint.Standoff s = Gunpoint.Of(Gunpoint.Current());
+        bool waiting = s != null && s.Raised && s.Outcome == null && store != null && !store.isShot
+            && ui != null && ui.currentDialog != null;
+        return !waiting;
+    }
+}

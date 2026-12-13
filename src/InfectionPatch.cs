@@ -42,7 +42,22 @@ public static class Infection
     // scanned them, or an Aug Scanner in your shop backs your word.
     public static bool GoesToMorgue(StoreClient c)
     {
-        return IsOurs(c) && c != null && !c.isAugScanned && !OwnsScanner() && Features.On("MorgueVerdictPatch");
+        return IsOurs(c) && FieldScanUnsure(c);
+    }
+
+    // A clean field scan proves nothing while takeovers walk around: Security
+    // can't tell a person from a hidden aug at the counter, so it says so for
+    // everyone, and the morgue rules. Certain only with a real scan (yours
+    // before the shot, or your own scanner on the body), or for the game's
+    // visibly augmented augs.
+    public static bool FieldScanUnsure(StoreClient c)
+    {
+        return c != null && !c.isAugScanned && !(c.isAug && !IsOurs(c)) && Active() && !OwnsScanner() && Features.On("MorgueVerdictPatch");
+    }
+
+    public static int AutopsyDay()
+    {
+        return People.Today() + 2 + Rng.Next(4);
     }
 
     public static bool OwnsScanner()
@@ -387,6 +402,12 @@ public static class Infection
             if (p.AugTruthDay >= 0 && today >= p.AugTruthDay)
             {
                 RevealTruth(p, false);
+            }
+
+            if (p.MorgueDay >= 0 && today >= p.MorgueDay)
+            {
+                p.MorgueDay = -1;
+                Notice.Log(Tr.T("The morgue finished with ") + p.Name + Pron.Fill(p, Tr.T(": no implants. {They} {were} exactly who {they} said. The manslaughter charge stands.")), Notice.Bad);
             }
         }
     }
@@ -755,6 +776,11 @@ public static class MorgueChargePatch
             if (p != null && p.AugMorgue)
             {
                 p.AugSecCharge += Math.Max(0, Manslaughter() - __state);
+            }
+            else if (p != null && shot != null && Infection.FieldScanUnsure(shot.GetClientBlueprint()))
+            {
+                // A person: the autopsy only confirms it.
+                p.MorgueDay = Infection.AutopsyDay();
             }
         });
     }

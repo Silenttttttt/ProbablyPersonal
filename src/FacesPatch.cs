@@ -18,7 +18,11 @@ using UnityEngine;
 // portraits, so its art is never mixed with ours.
 public static class Faces
 {
-    private static bool _added;
+    // The dictionary the faces went into, and its size after: back at the
+    // main menu the game builds a new one (or refills it), and the faces must
+    // go in again. A plain "done" flag lost them on every reload.
+    private static Dictionary<string, Sprite> _addedTo;
+    private static int _addedCount;
     internal static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
     private static readonly HashSet<Sprite> Ours = new HashSet<Sprite>();
     private static ConfigEntry<bool> _extraSetting;
@@ -132,9 +136,23 @@ public static class Faces
 
     public static void AddTo(SpriteDict dict)
     {
-        if (_added || dict == null || dict.spriteDictionary == null || dict.spriteDictionary.Count == 0)
+        if (dict == null || dict.spriteDictionary == null || dict.spriteDictionary.Count == 0
+            || (ReferenceEquals(dict.spriteDictionary, _addedTo) && dict.spriteDictionary.Count == _addedCount))
         {
             return;
+        }
+
+        // Same dictionary, grown by the game: ours are still in it.
+        if (ReferenceEquals(dict.spriteDictionary, _addedTo) && Ours.Count > 0)
+        {
+            foreach (Sprite v in dict.spriteDictionary.Values)
+            {
+                if (Ours.Contains(v))
+                {
+                    _addedCount = dict.spriteDictionary.Count;
+                    return;
+                }
+            }
         }
 
         Assembly asm = typeof(Faces).Assembly;
@@ -153,7 +171,7 @@ public static class Faces
         }
 
         names.Sort(StringComparer.Ordinal);
-        _added = true;
+        Ours.Clear();
         bool extra = ExtraOn;
         if (!extra)
         {
@@ -307,6 +325,8 @@ public static class Faces
             pools.Clear();
         }
 
+        _addedTo = d;
+        _addedCount = d.Count;
         UnityEngine.Debug.Log("[MoreConsequences] added " + added + " extra customer faces");
     }
 }
