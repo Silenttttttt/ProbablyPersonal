@@ -115,6 +115,35 @@ public static class DebugChannel
             }
             case "queue":
                 return Queue(rest);
+            case "peek":
+            {
+                // peek <creator>: build that client off-screen and print its lines and answers.
+                Func<StoreClient> mk;
+                if (!Creators.TryGetValue(rest, out mk))
+                {
+                    return "unknown";
+                }
+
+                StoreClient c = mk();
+                StringBuilder sb = new StringBuilder();
+                int guard = 0;
+                for (Dialogue d = c.mainDialogue; d != null && guard++ < 30; d = d.nextDialogue)
+                {
+                    sb.AppendLine(d.title + ": " + d.plainText);
+                    if (d.choices != null && d.choices.Count > 0)
+                    {
+                        foreach (var ch in d.choices)
+                        {
+                            Dialogue a = ch.Item2;
+                            sb.AppendLine("  > " + (a != null ? a.plainText : "?") + " => " + (a != null && a.nextDialogue != null ? a.nextDialogue.plainText : ""));
+                        }
+
+                        break;
+                    }
+                }
+
+                return sb.ToString();
+            }
             case "people":
                 return PeopleDump(rest);
             case "night":

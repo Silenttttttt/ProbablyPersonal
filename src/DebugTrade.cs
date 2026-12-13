@@ -21,6 +21,8 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "overdose":
+                return Aftermath.DebugOverdose(string.IsNullOrEmpty(rest) ? 1 : int.Parse(rest));
             case "augtruth":
             {
                 // Bring forward every pending "it was an aug" reveal.
@@ -38,6 +40,13 @@ public static class DebugTrade
                 return "revealed " + n;
             }
             case "patience":
+                if (rest.StartsWith("set "))
+                {
+                    string[] n = rest.Substring(4).Split(' ');
+                    Clerk.State.Postponed = int.Parse(n[0]);
+                    Clerk.State.PromoPostponed = n.Length > 1 ? int.Parse(n[1]) : 0;
+                }
+
                 return "board postponed " + Clerk.State.Postponed + " promo " + Clerk.State.PromoPostponed + " | join fee " + PlayerStore.Instance.GetAppraisalJoinCost() + " introduced " + PlayerStore.Instance.isAppraisalIntroduced + " declined " + PlayerStore.Instance.appraisalPromotionDeclined + " | naloxgone out " + Naloxgone.Out() + " saved " + Naloxgone.State.Saved + " | queued " + string.Join(",", PlayerStore.Instance.futurStoreClientIdQueue.ToArray());
             case "event":
             {

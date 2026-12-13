@@ -1504,6 +1504,21 @@ public static class Aftermath
         Kin.OnFate(p, how);
     }
 
+    // Debug: an addict you sold a lot of narcotics to, resolved now.
+    public static string DebugOverdose(int times)
+    {
+        int saved = Naloxgone.State.Saved;
+        Naloxgone.State.GivenDays.Add(People.Today());
+        Naloxgone.State.GivenDays.Add(People.Today());
+        for (int i = 0; i < times; i++)
+        {
+            AidRecord aid = new AidRecord { Name = "Test Addict", Narcotic = 6, Items = 6, Paid = 100 };
+            ResolveHelp(PlayerStore.Instance, "desperateAddict", aid);
+        }
+
+        return "rescued " + (Naloxgone.State.Saved - saved) + ", out now " + Naloxgone.Out();
+    }
+
     private static void Resolve(PlayerStore store, PendingOutcome pending)
     {
         if (pending.Kind.StartsWith("badmed:"))

@@ -50,8 +50,9 @@ public static class TradeRowPatch
                 continue;
             }
 
+            // Free items (the clinic volunteer's) carry -999%: not a price change.
             int v = f.GetCurrentValueMod();
-            if (v == 0)
+            if (v == 0 || v <= -900)
             {
                 continue;
             }
