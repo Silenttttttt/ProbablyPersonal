@@ -46,6 +46,8 @@ public static class Clerk
 
     public static string Name { get { return Names[State.Generation % Names.Length] + (State.Generation >= Names.Length ? " II" : ""); } }
 
+    private static string PersonId { get { return "o:clerk:" + State.Generation; } }
+
     public static bool IsClerk(StoreClient c)
     {
         if (c == null || string.IsNullOrEmpty(c.identifier))
@@ -151,13 +153,34 @@ public static class Clerk
             }
         }
 
-        People.Adopt(c, "o:clerk:" + State.Generation, Name, "official");
+        People.Adopt(c, PersonId, Name, "official");
+        // The shotgun also refuses anyone who can't be dismissed (the permit
+        // visit) unless forced: clearing nonShootable alone was not enough.
         c.nonShootable = false;
+        c.forceShootable = true;
         if (Corrupt)
         {
             c.arrestable = true;
             c.nonDismissableArrestable = true;
         }
+    }
+
+    // Her record in People follows her: the clerk handles her own shooting
+    // and arrest, so the registry has to be told.
+    private static void MarkPerson(int fate, string how)
+    {
+        ModSafety.Try("Clerk.MarkPerson", () =>
+        {
+            Person p;
+            if (!People.State.All.TryGetValue(PersonId, out p) || p.Fate != People.Alive)
+            {
+                return;
+            }
+
+            p.Fate = fate;
+            p.FateDay = People.Today();
+            Kin.OnFate(p, how);
+        });
     }
 
     public static string Status()
@@ -244,6 +267,7 @@ public static class Clerk
 
         int today = People.Today();
         State.Fate = 1;
+        MarkPerson(People.Dead, "killed");
         State.ReturnDay = today + 14;
         State.PriceMode = 2;
         ResetBribeDebt();
@@ -275,6 +299,7 @@ public static class Clerk
         string name = Name;
         int total = State.BribeTotal;
         State.Fate = 2;
+        MarkPerson(People.Jailed, "arrested");
         State.ReturnDay = today + 10;
         State.PriceMode = 1;
         ResetBribeDebt();

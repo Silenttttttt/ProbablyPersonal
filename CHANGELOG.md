@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **The Trade Board official can be shot again.** On her permit visit the shotgun said "Cannot equip the shotgun right now": the game marks that visit as one you can't dismiss, and the shotgun refuses anyone like that. She can be shot as intended now, and killing or reporting her also updates her record under People (dead, or in holding).
+
 ## 1.0.49
 - **Billy has a story.** The game left four unfinished visits that read as one man's arc, and the mod used to send them as separate random customers in any order. Now they play out in order, and what you do carries forward:
   - **Who he is.** Billy is an old man who fixed the pipes on Deck 4 for thirty-one years, until the Upper Levels sold the maintenance contract and him with it. He sleeps in the vents he installed. He has a daughter in the Upper Levels he hasn't spoken to in nine years. You hear it from him a little at a time.

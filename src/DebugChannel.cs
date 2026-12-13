@@ -166,6 +166,22 @@ public static class DebugChannel
 
                 return sb.ToString();
             }
+            case "open":
+                StoreShutterButton.Instance.OnClick();
+                return "shutter clicked; " + PlayerStore.Instance.storeState;
+            case "aim":
+                new Shotgun().OnClick();
+                return "aiming: " + StoreUIManager.Instance.isShootingMode;
+            case "fire":
+                if (!StoreUIManager.Instance.CanShoot())
+                {
+                    return "can't shoot now";
+                }
+
+                StoreUIManager.Instance.Shoot();
+                return "fired";
+            case "canshoot":
+                return "shotgun: " + (new Shotgun().CanPickup() ? "yes" : "no") + " (" + (PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint().identifier : "nobody") + ")";
             case "people":
                 return PeopleDump(rest);
             case "night":
@@ -332,7 +348,8 @@ public static class DebugChannel
         { "serpicoend", () => SerpicoStoryline.DebugConclusion(3) },
         { "iceminer", StoreClientListEvent.CreateIceMiner },
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
-        { "greytide", StoreClientListUnused.CreateTrailerGreytide }
+        { "greytide", StoreClientListUnused.CreateTrailerGreytide },
+        { "permit", StoreClientList.CreateBusinessPermit }
     };
 
     private static string Queue(string what)
