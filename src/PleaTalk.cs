@@ -583,6 +583,14 @@ public static class PleaTalk
         switch (stance)
         {
             case "promise":
+                if (aided && aid.FullPrice())
+                {
+                    // "I'll see what I can do", then full price: they got what
+                    // they needed, but that isn't what you promised.
+                    Notice.Log(Pron.Fill(who, string.Format(Tr.T("{0} heard \"I'll see what I can do\" and then paid full price. {They} got what {they} needed, but nobody calls that keeping your word."), who)), Notice.Neutral);
+                    return false;
+                }
+
                 if (aided && tier >= 1)
                 {
                     // Kept: said in their outcome line (Aftermath._kept), not a line of its own.

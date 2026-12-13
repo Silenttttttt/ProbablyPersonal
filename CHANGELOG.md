@@ -3,7 +3,7 @@
 ## 1.0.47
 - **The Revolution recruiter gets a name and no longer promises a gift.** He is unfinished content from the game's files that the mod brings back: the game files him as wanted with no poster of his own, so the mod took him for a fugitive and kept "Revolutionary" as his name; now he is a person like any other recruiter. His last line was "Here, take this. Read it when you have a quiet moment." and he handed over nothing (the game never finished him); he now ends without promising anything.
 - **The customers the mod brings back from the game's files now speak your language.** Their lines were written in English straight into the game's code; they go through the mod's translations now (all five languages).
-- **A full-price sale to someone in need reads as a sale.** The report said "Lower Levels reputation up" and then "your reputation doesn't move", and the paper ran "Family back on its feet" about a shop that "sold them enough". Now it says they got what they needed at full price, a sale and not help, with no headline. Keeping a promise you made them still counts (+2).
+- **A full-price sale to someone in need reads as a sale.** The report said "Lower Levels reputation up" and then "your reputation doesn't move", and the paper ran "Family back on its feet" about a shop that "sold them enough". Now it says they got what they needed at full price, a sale and not help, with no headline. "I'll see what I can do" followed by full price no longer counts as keeping your word: no +2, and the report says so.
 - **No line twice in the night report.** "One of your contacts has informed you that an Aug has visited your store yesterday." came once per aug that left alive; a line already in the report is not added again.
 
 ## 1.0.46
