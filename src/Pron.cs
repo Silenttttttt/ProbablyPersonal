@@ -60,6 +60,41 @@ public static class Pron
             }
         }
 
+        // Korean: 그 / 그녀 (both end in a vowel, so the particle after the
+        // token is the same either way), no verb agreement.
+        if (lang != null && lang.StartsWith("ko", StringComparison.Ordinal))
+        {
+            string who = g > 0 ? "그녀" : "그";
+            text = text
+                .Replace("{They're}", who).Replace("{they're}", who)
+                .Replace("{They}", who).Replace("{they}", who).Replace("{them}", who)
+                .Replace("{theirs}", who + "의 것").Replace("{their}", who + "의")
+                .Replace("{are}", "").Replace("{were}", "").Replace("{is}", "").Replace("{s}", "");
+            if (text.IndexOf('{') < 0)
+            {
+                return text;
+            }
+        }
+
+        // French uses its own tokens (tools/fr/GUIDE.md): il/elle, lui/elle
+        // after a preposition, le/la, un/une and the feminine -e.
+        if (lang != null && lang.StartsWith("fr", StringComparison.Ordinal))
+        {
+            bool f = g > 0;
+            text = text
+                .Replace("{They}", f ? "Elle" : "Il")
+                .Replace("{they}", f ? "elle" : "il")
+                .Replace("{them}", f ? "elle" : "lui")
+                .Replace("{Le}", f ? "La" : "Le")
+                .Replace("{le}", f ? "la" : "le")
+                .Replace("{un}", f ? "une" : "un")
+                .Replace("{e}", f ? "e" : "");
+            if (text.IndexOf('{') < 0)
+            {
+                return text;
+            }
+        }
+
         bool one = g != 0;
         return text
             .Replace("{They're}", g > 0 ? "She's" : g < 0 ? "He's" : "They're")

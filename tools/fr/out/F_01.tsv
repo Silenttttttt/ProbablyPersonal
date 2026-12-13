@@ -1,0 +1,126 @@
+wantedDepth_name_revolution_contact	Contact de la Révolution
+wantedDepth_lafleur_arrest_client	Allez-y. Vous croyez qu'une cage va changer mes convictions ? Quelqu'un d'autre fait déjà mon travail à l'heure qu'il est.
+wantedDepth_lafleur_arrest_sec	Épargnez-nous le discours. Avancez.
+wantedDepth_lafleur_tipoff_1	Vous avez Arthur Lafleur sur votre tableau des avis de recherche. Le type de la Révolution. Un conseil : quoi que vous entendiez sur lui, gardez-le pour vous et continuez à vendre. Personne n'a besoin de savoir qui vous l'a dit.
+wantedDepth_lafleur_tipoff_2	Réfléchissez bien avant d'appeler la Sécurité, c'est tout. C'est tout ce que je venais vous dire.
+wantedDepth_lafleur_followup_1	Le compte est réglé. Les livraisons de Lafleur passent par quelqu'un d'autre maintenant. Sans rancune, c'était du business, comme toujours avec lui. Ne comptez pas sur une deuxième visite.
+wantedDepth_name_juan_hardened	Juan
+wantedDepth_juan_arrest_client	Encore ? Allez, j'ai même pas pris grand-chose cette fois. Vous savez comment c'est, ici en bas.
+wantedDepth_juan_arrest_sec	C'est lui. Même dossier que la dernière fois, et que la fois d'avant.
+wantedDepth_juan_hardened_1	Encore vous. Ouais, je sais, je sais, c'est reparti, hein ? Sauf que cette fois, je demande pas gentiment.
+wantedDepth_juan_hardened_2	Supplier n'a jamais rien changé pour moi ici en bas, alors j'ai arrêté. Prenez ce que vous avez à prendre.
+wantedDepth_name_real_security_officer	Agent de sécurité
+wantedDepth_leroy_tipoff_1	Petite info, puisque vous tenez boutique ici : aucune inspection VIP n'est prévue aujourd'hui. Aucune. Si quelqu'un vous montre un badge et vous dit le contraire, ce n'est pas un des nôtres.
+wantedDepth_leroy_tipoff_2	Je me suis dit que vous préféreriez l'apprendre d'un vrai agent plutôt qu'à vos dépens.
+wantedDepth_leroy_followup_1	L'imposteur qui vous a fait le coup de « l'inspection VIP de routine » ? Arrêté. C'était la troisième boutique où il tentait le coup ce mois-ci. Il y croyait à fond, je lui accorde ça.
+wantedDepth_name_lower_levels_neighbor	Voisin des strates inférieures
+wantedDepth_bailey_followup_1	C'est vous qui avez livré James Bailey ? Le type des avis de recherche. Son appartement est déjà vidé. Le propriétaire n'a pas perdu de temps.
+wantedDepth_bailey_followup_2	Rien de personnel. Je pensais juste que vous voudriez savoir que c'est fait.
+varDlg_merchant_normal_1	Un jour de plus, un registre de plus à équilibrer. Montrez-moi ce que vous avez, j'achète.
+varDlg_merchant_normal_2	Je ne pensais pas revenir si vite, mais me voilà. Les affaires sont les affaires.
+varDlg_merchant_normal_3	Vous remplissez les rayons, je fais circuler l'argent. Voyons ce que vous avez.
+varDlg_merchant_normal_4	Pas de bavardage aujourd'hui, j'ai encore trois arrêts avant la fin de mon service. Qu'est-ce que vous proposez ?
+varDlg_merchant_normal_5	Les prix ailleurs sont devenus une blague. Au moins, vous êtes réglo avec moi.
+varDlg_merchant_good_1	Encore vous, tant mieux. Franchement, je ne prends plus la peine d'aller dans les autres boutiques. C'est mon arrêt maintenant.
+varDlg_merchant_good_2	Je suis venu directement chez vous cette fois. Vous n'avez jamais essayé de me rouler, et c'est plus rare que ça ne devrait l'être.
+varDlg_merchant_good_3	Mon budget a grossi, et l'essentiel finit chez vous. Gardez-le en tête.
+varDlg_merchant_good_4	Je parle de votre boutique aux autres acheteurs de ma tournée. Que ça ne vous monte pas à la tête.
+varDlg_merchant_good_5	Même arrangement que d'habitude, non ? À ce stade, je fais plus confiance à vos chiffres qu'à ma propre calculatrice.
+varDlg_merchant_bad_1	Faisons ça vite et poliment. Je n'ai pas oublié ce qui s'est passé ici la dernière fois.
+varDlg_merchant_bad_2	Je ne reviens que parce que ma tournée ne me laisse pas le choix. Gardez vos mains là où je peux les voir.
+varDlg_merchant_bad_3	Pas de geste brusque, d'accord ? J'ai entendu des histoires sur cette boutique, et j'en ai vécu au moins une.
+varDlg_merchant_bad_4	Avant, j'entrais ici sans réfléchir. Ça a changé. Finissons-en.
+varDlg_merchant_bad_5	Ma supérieure m'a demandé pourquoi je sursaute chaque fois que je passe devant votre échoppe. Je n'ai pas su quoi lui répondre.
+varDlg_merchant_heat_1	Les nouvelles vont vite dans ces couloirs. Les gens sont nerveux ces temps-ci, et pas sans raison, on dirait.
+varDlg_merchant_heat_2	Il paraît qu'il y a eu des problèmes par ici récemment. Ça ne m'a pas empêché de venir, mais j'y pense.
+varDlg_merchant_heat_3	Tout le monde sur ma tournée parle de la dégradation de la situation. J'espère que ça ne va pas vous retomber dessus.
+varDlg_merchant_heat_4	J'avoue, j'ai repéré les sorties en entrant. On n'est jamais trop prudent, vu comment ça se passe.
+varDlg_merchant_heat_5	Les affaires continuent, je suppose, malgré tous les problèmes récents. N'en rajoutons pas.
+varDlg_merchant_eventharsh_1	La Sécurité grouille dans les couloirs ces temps-ci. Ma tournée a pris deux fois plus de temps aujourd'hui.
+varDlg_merchant_eventharsh_2	Vous avez remarqué les patrouilles en plus, vous aussi. Acheter et vendre devient une corvée.
+varDlg_merchant_eventharsh_3	Impossible d'aller où que ce soit sans se faire arrêter et contrôler. Au moins, chez vous, c'est rapide.
+varDlg_merchant_eventharsh_4	Tout le monde est à cran depuis que la Sécurité serre la vis. Ne nous faisons pas attendre.
+varDlg_merchant_eventharsh_5	J'ai failli ne pas arriver jusqu'ici, il y a des contrôles partout. Que le détour en vaille la peine.
+varDlg_merchant_eventlenient_1	J'ai à peine croisé une patrouille en venant. Ça change, et je ne m'en plains pas.
+varDlg_merchant_eventlenient_2	La Sécurité est débordée ces temps-ci, d'après ce qu'on dit. Bon pour les affaires, mauvais pour les autres, je suppose.
+varDlg_merchant_eventlenient_3	Moins de contrôles, ça veut dire que je peux enfin faire ma tournée à l'heure, pour une fois.
+varDlg_merchant_eventlenient_4	Ça s'est calmé par ici ces derniers temps. Ce genre d'affaire est beaucoup moins stressant.
+varDlg_merchant_eventlenient_5	Le calme ne me dérange pas, mais je me demande ce qui n'est plus surveillé.
+varDlg_junker_normal_1	J'ai un lot de ferraille qui ne vaut pas la peine d'être trimballé plus loin. Vous achetez ?
+varDlg_junker_normal_2	Me demandez pas d'où ça vient. Demandez ce que ça vaut.
+varDlg_junker_normal_3	Je fouille dans ce que tout le monde jette. Une partie vaut vraiment quelque chose, croyez-le ou non.
+varDlg_junker_normal_4	Un déchet reste un déchet jusqu'à ce que quelqu'un le paie. Voyons si c'est le jour.
+varDlg_junker_normal_5	J'ai rampé dans les tunnels du bas toute la semaine. J'ai la ferraille pour le prouver.
+varDlg_junker_good_1	Vous êtes l'un des seuls à pas me sous-payer par principe. Je m'en souviens.
+varDlg_junker_good_2	J'ai gardé les bonnes pièces exprès pour votre échoppe. Je me suis dit que vous paieriez un prix juste.
+varDlg_junker_good_3	Dans les tunnels, on dit que vous êtes réglo en affaires. Il était temps que quelqu'un vous le dise en face.
+varDlg_junker_good_4	Je confie pas mes trouvailles à beaucoup de boutiques. La vôtre l'a mérité, jusqu'ici.
+varDlg_junker_good_5	Me revoilà, comme toujours. Vous savez que je reviens seulement là où les affaires puent pas.
+varDlg_junker_bad_1	Je vais faire vite. La dernière fois que j'étais dans un endroit comme ici, quelqu'un a sorti un flingue. J'ai pas envie que ça recommence.
+varDlg_junker_bad_2	Pas d'entourloupe, d'accord ? J'ai vu ce qui peut arriver dans des boutiques comme celle-ci.
+varDlg_junker_bad_3	Gardez vos mains en vue et tout se passera bien pour nous deux.
+varDlg_junker_bad_4	Je suis revenu seulement parce que la ferraille vaut plus que mes nerfs en ce moment. Mettez pas ce calcul à l'épreuve.
+varDlg_junker_bad_5	J'ai entendu ce qui s'est passé ici. Je voulais voir par moi-même si c'était toujours vrai. On échange et je m'en vais.
+varDlg_junker_heat_1	Dans les tunnels, ça parle de grabuge là-haut. Ça rend un fureteur nerveux de porter quoi que ce soit de valeur.
+varDlg_junker_heat_2	On parle beaucoup de boutiques qui malmènent leurs clients ces temps-ci. J'espère que c'est exagéré.
+varDlg_junker_heat_3	Mauvaise semaine pour trimballer de la ferraille à découvert, d'après ce que j'entends.
+varDlg_junker_heat_4	Tout le monde en bas est à cran. On dirait que ça gagne aussi par ici.
+varDlg_junker_heat_5	J'échange vite et je retourne sous terre. Je préfère pas me faire coincer dehors avec toute cette tension.
+varDlg_junker_eventharsh_1	La Sécurité ratisse les strates inférieures ces temps-ci. J'ai dû faire un grand détour pour arriver ici.
+varDlg_junker_eventharsh_2	Impossible de déplacer un chariot de ferraille sans se faire arrêter deux fois. Ridicule.
+varDlg_junker_eventharsh_3	Il paraît qu'ils serrent la vis partout. Évidemment, pile quand j'ai un chargement complet.
+varDlg_junker_eventharsh_4	Les patrouilles sont partout en ce moment. Traînons pas.
+varDlg_junker_eventharsh_5	En bas, tout le monde fait profil bas avec toute cette sécurité en plus. Malin, sans doute.
+varDlg_junker_eventlenient_1	Les patrouilles se sont bien raréfiées ces temps-ci. J'avais pas eu une tournée aussi facile depuis des semaines.
+varDlg_junker_eventlenient_2	La Sécurité a de plus gros soucis qu'un ferrailleur en ce moment, faut croire. Ça me va.
+varDlg_junker_eventlenient_3	Plus personne contrôle les chariots comme avant. Ça tombe bien pour moi.
+varDlg_junker_eventlenient_4	C'est devenu calme là-haut. Ça facilite le transport, à défaut d'autre chose.
+varDlg_junker_eventlenient_5	Je me plains pas des patrouilles allégées, mais on se demande ce qu'ils surveillent plus.
+varDlg_charity_normal_1	Les prix ont encore grimpé. Je me suis dit qu'une boutique comme la vôtre aurait besoin d'un coup de main pour garnir ses rayons.
+varDlg_charity_normal_2	Je donne de mon temps là où on en a le plus besoin. Pour l'instant, on dirait que c'est ici.
+varDlg_charity_normal_3	Il faut bien que quelqu'un veille à ce que les rayons des strates inférieures ne restent pas vides. Autant que ce soit moi.
+varDlg_charity_normal_4	Ne faites pas attention à moi, je dépose ce que je peux et je repars.
+varDlg_charity_normal_5	Je sais que c'est un petit geste, à l'échelle des choses. Ça vaut quand même mieux que de ne rien faire.
+varDlg_charity_good_1	Je me sens toujours mieux en sachant que ce que j'apporte arrive vraiment aux gens, ici plus que nulle part ailleurs.
+varDlg_charity_good_2	Vous tenez une boutique honnête. Ça compte plus pour moi que vous ne l'imaginez sans doute.
+varDlg_charity_good_3	J'ai recommandé votre boutique à quelques personnes de mon entourage. Il fallait qu'elles sachent où l'on fait vraiment le bien.
+varDlg_charity_good_4	Chaque fois que je passe, je me rappelle pourquoi je choisis votre boutique plutôt que les autres.
+varDlg_charity_good_5	La confiance est rare de nos jours. Vous avez la mienne, pour ce que ça vaut.
+varDlg_charity_bad_1	J'ai appris ce qui s'est passé ici. J'avoue que j'ai failli ne pas venir. Mais les gens ont toujours besoin d'aide, quoi qu'il arrive.
+varDlg_charity_bad_2	Je ne vais pas prétendre être tout à fait à l'aise ici, vu ce que j'ai entendu. Mais les rayons ne se remplissent pas tout seuls.
+varDlg_charity_bad_3	Je veux croire que ce qui s'est passé était un cas isolé. Pour le bien de tous, je l'espère.
+varDlg_charity_bad_4	Un ami m'a mis en garde contre cet endroit. Je suis venu quand même. Disons que je serai bref.
+varDlg_charity_bad_5	Je vais être honnête, j'ai hésité devant la porte. Le besoin l'a emporté sur ma peur, de justesse.
+varDlg_charity_heat_1	Il y a une vraie tension dans l'air ces temps-ci, vous ne trouvez pas ? Raison de plus pour que les gens aient l'essentiel.
+varDlg_charity_heat_2	J'ai entendu des choses inquiétantes sur les troubles récents par ici. C'est en partie pour ça que je continue mes tournées.
+varDlg_charity_heat_3	Tout le monde semble à cran ces temps-ci. Le moins que je puisse faire, c'est veiller à ce que personne ne manque de rien en plus.
+varDlg_charity_heat_4	L'ambiance est plus tendue que d'habitude dans les strates inférieures. J'espère que ça ne gagne pas aussi par ici.
+varDlg_charity_heat_5	Avec tout ce qui se passe en ce moment, j'ai pensé qu'il était plus important que jamais de passer.
+varDlg_charity_eventharsh_1	La Sécurité serre la vis partout où je regarde ces temps-ci. Rien que venir ici a été toute une affaire.
+varDlg_charity_eventharsh_2	Avec tous ces contrôles, j'ai failli faire demi-tour. Mais les gens ont toujours besoin de ce que j'apporte.
+varDlg_charity_eventharsh_3	Drôle d'époque pour se promener avec des provisions, vu à quel point la sécurité s'est durcie.
+varDlg_charity_eventharsh_4	J'ai dû m'expliquer auprès de trois agents différents rien que pour arriver à ce niveau. Ça valait le coup, je crois.
+varDlg_charity_eventharsh_5	Tout le monde est un peu à cran avec toute cette présence de la Sécurité. J'espère qu'un rayon plein aide, même un peu.
+varDlg_charity_eventlenient_1	La Sécurité se fait remarquablement discrète ces temps-ci. Ça facilite bien mes tournées, au moins.
+varDlg_charity_eventlenient_2	Moins de patrouilles, ça veut dire que je peux enfin me concentrer sur l'acheminement des provisions, pour une fois.
+varDlg_charity_eventlenient_3	C'est plus calme dehors que ça ne l'a été depuis longtemps. Je profite du calme tant qu'il dure.
+varDlg_charity_eventlenient_4	Personne ne m'a arrêté une seule fois en venant. C'est toujours ça de pris.
+varDlg_charity_eventlenient_5	La situation s'est assez détendue pour que je fasse un arrêt de plus aujourd'hui. Bon timing, je dirais.
+varDlg_thief_normal_1	J'ai de la marchandise tombée d'un cargo, si vous voyez ce que je veux dire. Ça vous intéresse ?
+varDlg_thief_normal_2	Pas de questions sur la provenance, et je demande pas ce que vous en faites. Marché conclu ?
+varDlg_thief_normal_3	Je suis pressé aujourd'hui, on m'attend ailleurs. Combien vous m'en donnez ?
+varDlg_thief_normal_4	La moitié de la station achète à des gens comme moi, qu'elle l'admette ou non. Vous êtes pas différent.
+varDlg_thief_normal_5	Marchandise de qualité, papiers douteux. Vous connaissez la musique maintenant.
+varDlg_thief_good_1	Vous m'avez jamais posé les mauvaises questions. Rien que pour ça, je reviens.
+varDlg_thief_good_2	Je me suis dit que je vous apporterais le meilleur en premier cette fois. Vous l'avez bien mérité.
+varDlg_thief_good_3	Les autres receleurs me grattent chaque crédit. Pas vous. Je me souviens de qui me traite correctement.
+varDlg_thief_good_4	Me revoilà. À ce stade, vous êtes quasiment mon acheteur attitré, et je dis pas ça de beaucoup d'endroits.
+varDlg_thief_good_5	Je fais pas facilement confiance, mais à vous, je confie cette came. On fait vite, comme d'habitude.
+varDlg_thief_bad_1	On va pas refaire comme la dernière fois. Échange rapide, pas d'embrouille, et je disparais.
+varDlg_thief_bad_2	J'ai appris ce qui s'est passé ici. Je suis revenu seulement parce que vos prix restent meilleurs qu'ailleurs.
+varDlg_thief_bad_3	Ce flingue, je veux le voir rester bien sagement à sa place. On sait tous les deux pourquoi je dis ça.
+varDlg_thief_bad_4	J'ai pas peur facilement, mais cet endroit m'en donne des raisons. Finissons-en.
+varDlg_thief_bad_5	Mes contacts m'ont dit d'éviter cette échoppe. Je suis venu quand même, contre mon bon sens.
+varDlg_thief_heat_1	Paraît que toute la station est devenue nerveuse ces temps-ci. C'est le moment d'écouler la marchandise vite et en silence.
+varDlg_thief_heat_2	Paraît qu'il y a eu du grabuge par ici. Raison de plus pour faire vite.
+varDlg_thief_heat_3	Tout le monde est à cran en ce moment, et en général, ça veut dire de meilleurs prix pour les gens comme moi.

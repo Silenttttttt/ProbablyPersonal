@@ -1,0 +1,160 @@
+wantedDepth_name_revolution_contact	혁명군 연락책
+wantedDepth_lafleur_arrest_client	해 봐. 철창에 가둔다고 내 신념이 바뀔 것 같아? 지금쯤이면 벌써 다른 누군가가 내 일을 하고 있을 거다.
+wantedDepth_lafleur_arrest_sec	연설은 됐고. 움직여.
+wantedDepth_lafleur_tipoff_1	수배 게시판에 Arthur Lafleur가 붙어 있죠. 혁명군 사람이요. 충고 하나 하죠. 그 사람에 대해 뭘 듣든 혼자만 알고 장사나 계속하세요. 누구한테서 들었는지 아무도 알 필요 없으니까.
+wantedDepth_lafleur_tipoff_2	그냥... 보안국에 신고하기 전에 잘 생각해 보세요. 하려던 말은 그게 다예요.
+wantedDepth_lafleur_followup_1	계산은 끝났어요. Lafleur의 물건은 이제 다른 사람 손을 거쳐요. 악감정은 없어요. 그 사람한테도 늘 그랬듯이 이건 장사였으니까. 두 번 찾아올 일은 없을 거예요.
+wantedDepth_name_juan_hardened	Juan
+wantedDepth_juan_arrest_client	또요? 아, 이번엔 많이 가져가지도 않았다고요. 여기 사는 게 어떤지 알잖아요.
+wantedDepth_juan_arrest_sec	저놈이다. 지난번이랑 같은 기록이야. 그 전번에도.
+wantedDepth_juan_hardened_1	또 너냐. 그래, 알아, 안다고. 또 시작이지? 근데 이번엔 곱게 부탁 안 해.
+wantedDepth_juan_hardened_2	여기선 빌어 봤자 달라지는 게 없더라. 그래서 이젠 안 빌어. 가져갈 거면 가져가.
+wantedDepth_name_real_security_officer	보안 요원
+wantedDepth_leroy_tipoff_1	여기서 가게 하시니까 미리 알려 드리죠. 오늘 일정에 VIP 검문 같은 건 없습니다. 하나도요. 누가 배지를 들이밀면서 다르게 말하면, 그건 우리 쪽 사람이 아닙니다.
+wantedDepth_leroy_tipoff_2	험한 꼴 당하고 알게 되는 것보다 진짜 요원한테 듣는 게 낫겠다 싶어서요.
+wantedDepth_leroy_followup_1	'정기 VIP 검문' 수작 부리던 그 사칭범 말입니다. 잡았습니다. 이번 달에만 그 수법을 쓴 가게가 세 번째였어요. 연기 하나는 끝까지 진지하게 하더군요. 그건 인정합니다.
+wantedDepth_name_lower_levels_neighbor	하층 구역 이웃
+wantedDepth_bailey_followup_1	James Bailey를 넘긴 게 당신이죠? 수배 전단에 있던 그 남자요. 그 사람 집은 벌써 싹 비워졌어요. 집주인이 시간 낭비를 안 하더라고요.
+wantedDepth_bailey_followup_2	개인적인 감정은 없어요. 다 끝났다는 건 알고 싶을 것 같아서요.
+varDlg_merchant_normal_1	오늘도 장부 맞추는 날이네요. 뭐 있는지 보여 줘요. 사러 왔어요.
+varDlg_merchant_normal_2	이렇게 빨리 다시 올 줄은 몰랐는데, 결국 왔네요. 장사는 장사니까요.
+varDlg_merchant_normal_3	그쪽은 선반을 채우고, 난 돈을 돌리고. 뭐 있는지 봅시다.
+varDlg_merchant_normal_4	오늘은 잡담 없이 가죠. 근무 끝나기 전에 세 군데 더 들러야 해요. 뭐 있어요?
+varDlg_merchant_normal_5	요즘 다른 데 가격은 장난이에요. 그래도 여긴 정직하게 해 주니까요.
+varDlg_merchant_good_1	또 당신이네요. 잘됐다. 솔직히 다른 가게는 이제 안 가요. 이젠 여기가 내 단골이에요.
+varDlg_merchant_good_2	이번엔 곧장 여기로 왔어요. 한 번도 날 속이려 한 적이 없잖아요. 그런 데가 생각보다 드물어요.
+varDlg_merchant_good_3	예산이 예전보다 늘었는데, 대부분 여기로 들어오고 있어요. 그거 기억해 둬요.
+varDlg_merchant_good_4	내 경로에 있는 다른 바이어들한테 여기 얘기를 해요. 그렇다고 우쭐하진 말고요.
+varDlg_merchant_good_5	늘 하던 대로죠? 이젠 내 계산기보다 당신 숫자를 더 믿어요.
+varDlg_merchant_bad_1	빨리, 점잖게 끝내죠. 지난번 여기서 있었던 일 안 잊었어요.
+varDlg_merchant_bad_2	경로상 어쩔 수 없어서 온 거예요. 손은 내가 볼 수 있는 데 둬요.
+varDlg_merchant_bad_3	갑자기 움직이지 마요, 알았죠? 이 가게 얘기 많이 들었고, 그중 하나는 직접 겪었으니까.
+varDlg_merchant_bad_4	예전엔 아무 생각 없이 들어왔는데, 이젠 아니에요. 그냥 빨리 끝내죠.
+varDlg_merchant_bad_5	이 가게 앞을 지날 때마다 왜 움찔하냐고 상사가 묻더라고요. 할 말이 없었어요.
+varDlg_merchant_heat_1	이 복도에선 소문이 빨라요. 요즘 다들 예민한데, 들어 보니 그럴 만도 하네요.
+varDlg_merchant_heat_2	요즘 이 근처에서 사고가 있었다던데요. 그래도 왔지만, 신경은 쓰여요.
+varDlg_merchant_heat_3	내 경로에선 다들 요즘 얼마나 험해졌는지 얘기뿐이에요. 그게 당신한테까지 번지진 않았으면 좋겠네요.
+varDlg_merchant_heat_4	솔직히 들어오면서 출구부터 확인했어요. 요즘 돌아가는 꼴을 보면 조심해서 나쁠 게 없죠.
+varDlg_merchant_heat_5	요즘 사고가 많긴 해도 장사는 평소대로겠죠. 괜히 일 더 만들지 말자고요.
+varDlg_merchant_eventharsh_1	요즘 복도마다 보안국이 득실거려요. 오늘 경로가 두 배는 길어졌어요.
+varDlg_merchant_eventharsh_2	순찰 늘어난 거 당신도 봤죠? 사고파는 게 다 일이 돼 버렸어요.
+varDlg_merchant_eventharsh_3	요즘은 어딜 가든 멈춰 세우고 검사부터 해요. 그래도 여긴 금방 끝나서 다행이에요.
+varDlg_merchant_eventharsh_4	보안국이 이렇게 조여 대니 다들 날이 서 있어요. 서로 기다리게 하지 말죠.
+varDlg_merchant_eventharsh_5	검문소가 사방에 있어서 하마터면 못 올 뻔했어요. 온 보람은 있게 해 줘요.
+varDlg_merchant_eventlenient_1	오는 길에 순찰을 거의 못 봤어요. 기분 전환되네요. 불만은 아니고요.
+varDlg_merchant_eventlenient_2	듣자 하니 요즘 보안국 인력이 모자란대요. 장사엔 좋은데, 다른 사람들한텐 안 좋겠죠.
+varDlg_merchant_eventlenient_3	검문소가 줄어서 오랜만에 일정대로 돌 수 있겠어요.
+varDlg_merchant_eventlenient_4	요즘 이 근처가 좀 풀렸어요. 이런 거래도 훨씬 덜 피곤하고요.
+varDlg_merchant_eventlenient_5	조용한 게 싫진 않은데, 대체 뭘 안 지켜보고 있는 건지 궁금하긴 해요.
+varDlg_junker_normal_1	더 끌고 다니기엔 귀찮기만 한 고철이 한 짐 있어. 살 거야?
+varDlg_junker_normal_2	어디서 났는지는 묻지 마. 얼마짜린지나 물어.
+varDlg_junker_normal_3	난 남들이 버린 걸 뒤져. 믿기 힘들겠지만 그중엔 진짜 값나가는 것도 있다고.
+varDlg_junker_normal_4	고물은 누가 돈 내기 전까진 고물이지. 오늘이 그날인지 보자고.
+varDlg_junker_normal_5	일주일 내내 아래 터널을 기어 다녔어. 증거로 고철도 가져왔고.
+varDlg_junker_good_1	원칙이랍시고 값을 후려치지 않는 몇 안 되는 사람이야, 당신은. 그거 기억하고 있어.
+varDlg_junker_good_2	좋은 건 일부러 당신 가게 주려고 아껴 뒀어. 여긴 제값 쳐줄 것 같아서.
+varDlg_junker_good_3	터널에선 당신이 거래하기 괜찮은 사람이라고들 해. 이제 누가 대놓고 말해 줄 때도 됐지.
+varDlg_junker_good_4	내 수확물을 맡길 만한 가게는 많지 않아. 여긴 그 자격을 얻었지, 아직까지는.
+varDlg_junker_good_5	또 왔어, 늘 그렇듯. 알잖아, 난 거래에서 구린내 안 나는 데만 다시 와.
+varDlg_junker_bad_1	빨리 끝낼게. 지난번 이런 데 왔을 때 누가 총을 꺼내더라고. 또 겪고 싶진 않아.
+varDlg_junker_bad_2	허튼짓 하지 마, 알았지? 이런 가게에서 무슨 일이 벌어지는지 봤으니까.
+varDlg_junker_bad_3	손 보이는 데 두면 우리 둘 다 별일 없이 끝날 거야.
+varDlg_junker_bad_4	지금은 고철값이 내 간보다 더 나가서 다시 온 거야. 그 계산 시험하지 마.
+varDlg_junker_bad_5	여기서 있었던 일 들었어. 아직도 그런지 직접 보러 왔지. 거래만 하고 갈게.
+varDlg_junker_heat_1	터널마다 위쪽 사고 얘기로 시끌벅적해. 값나가는 걸 들고 다니는 고물꾼은 불안할 수밖에.
+varDlg_junker_heat_2	요즘 가게들이 손님한테 험하게 군다는 얘기가 많아. 부풀려진 얘기였으면 좋겠네.
+varDlg_junker_heat_3	듣자 하니 고철 들고 대놓고 돌아다니기엔 최악의 주를 골랐더라고.
+varDlg_junker_heat_4	아래쪽은 다들 신경이 곤두서 있어. 여기 위까지 번진 모양이네.
+varDlg_junker_heat_5	빨리 거래하고 지하로 돌아갈래. 이렇게 살벌할 때 밖에서 걸리긴 싫거든.
+varDlg_junker_eventharsh_1	요즘 보안국이 하층 구역을 이 잡듯 뒤져. 여기 오려고 멀리 돌아왔어.
+varDlg_junker_eventharsh_2	요즘은 고철 수레 하나 끌어도 두 번은 붙잡혀. 어이가 없다니까.
+varDlg_junker_eventharsh_3	사방에서 단속한다더라. 하필 짐을 꽉 채웠을 때 말이야.
+varDlg_junker_eventharsh_4	지금 순찰이 쫙 깔렸어. 오래 있진 말자.
+varDlg_junker_eventharsh_5	보안국이 잔뜩 깔려서 아래쪽은 다들 몸을 사리고 있어. 그게 현명하겠지.
+varDlg_junker_eventlenient_1	요즘 순찰이 확 줄었어. 몇 주 만에 이렇게 편하게 왔네.
+varDlg_junker_eventlenient_2	보안국은 지금 고물장수 하나보다 더 큰 문제가 있나 봐. 나야 좋지.
+varDlg_junker_eventlenient_3	예전처럼 수레를 뒤지는 놈이 없어. 나한텐 딱 좋은 때지.
+varDlg_junker_eventlenient_4	위쪽이 조용해졌어. 덕분에 짐 나르긴 편하네.
+varDlg_junker_eventlenient_5	순찰 줄어든 게 불만은 아닌데, 대체 뭘 안 보고 있는 건지 궁금하긴 해.
+varDlg_charity_normal_1	물가가 또 오르고 있어요. 이런 가게는 선반 채우는 데 도움이 필요할 것 같아서요.
+varDlg_charity_normal_2	요즘은 가장 필요한 곳에 시간을 내서 봉사하고 있어요. 지금은 여기인 것 같네요.
+varDlg_charity_normal_3	하층 구역 선반이 텅 비지 않게 누군가는 챙겨야죠. 그게 나여도 괜찮고요.
+varDlg_charity_normal_4	신경 쓰지 마세요. 가져온 것만 내려놓고 갈게요.
+varDlg_charity_normal_5	큰 그림에서 보면 작은 일이란 거 알아요. 그래도 아무것도 안 하는 것보단 낫잖아요.
+varDlg_charity_good_1	내가 가져온 게 정말 사람들한테 닿는다는 걸 알면 마음이 놓여요. 하필 여기서요.
+varDlg_charity_good_2	정직하게 가게를 하시잖아요. 그게 나한텐 생각보다 훨씬 중요해요.
+varDlg_charity_good_3	주변 사람 몇에게 여길 추천했어요. 진짜 좋은 일이 어디서 일어나는지 알아야 하니까요.
+varDlg_charity_good_4	올 때마다 왜 다른 가게 말고 여길 계속 고르는지 다시 깨닫게 돼요.
+varDlg_charity_good_5	요즘 믿음은 귀하죠. 내 믿음은 얻으셨어요. 그게 무슨 의미가 있든 간에요.
+varDlg_charity_bad_1	여기서 있었던 일 들었어요. 솔직히 안 올 뻔했어요. 그래도 사람들은 여전히 도움이 필요하니까요.
+varDlg_charity_bad_2	들은 얘기가 있어서 여기가 마냥 편하다곤 못 하겠어요. 그래도 선반이 저절로 채워지진 않죠.
+varDlg_charity_bad_3	전에 있었던 일은 한 번뿐이었다고 믿을게요. 모두를 위해서 그랬으면 좋겠어요.
+varDlg_charity_bad_4	친구가 여기 조심하라고 했어요. 그래도 왔죠. 짧게 끝내겠다는 말만 할게요.
+varDlg_charity_bad_5	솔직히 들어오기 전에 밖에서 망설였어요. 겁보다 필요가 아슬아슬하게 이겼네요.
+varDlg_charity_heat_1	요즘 공기가 꽤 팽팽하지 않아요? 그럴수록 사람들한텐 기본적인 게 채워져야 해요.
+varDlg_charity_heat_2	요즘 이 근처가 소란스럽다는 안 좋은 얘길 들었어요. 내가 계속 이렇게 도는 이유 중 하나예요.
+varDlg_charity_heat_3	요즘 다들 날이 서 있어요. 적어도 굶는 사람까진 없게 하는 게 내가 할 수 있는 최소한이죠.
+varDlg_charity_heat_4	하층 구역 분위기가 평소보다 험악해요. 여기 위까지 번지지 않았으면 좋겠네요.
+varDlg_charity_heat_5	요즘 일어나는 일들을 보니, 어느 때보다 들르는 게 중요하다 싶었어요.
+varDlg_charity_eventharsh_1	요즘 어딜 봐도 보안국 단속이 심해요. 여기 오는 것도 쉽지 않았어요.
+varDlg_charity_eventharsh_2	검문소가 하도 많아서 돌아갈 뻔했어요. 그래도 사람들은 내가 가져오는 게 필요하니까요.
+varDlg_charity_eventharsh_3	보안이 이렇게 빡빡한데 물자를 들고 돌아다니자니 기분이 묘하네요.
+varDlg_charity_eventharsh_4	이 층까지 오면서 요원 셋한테 따로따로 해명해야 했어요. 그래도 그럴 가치는 있다고 봐요.
+varDlg_charity_eventharsh_5	보안국이 이렇게 깔려 있으니 다들 조금씩 불안해해요. 꽉 찬 선반이 조금이라도 도움이 되길 바라요.
+varDlg_charity_eventlenient_1	요즘 보안국이 놀랄 만큼 손을 놓고 있어요. 덕분에 돌기가 훨씬 편해요.
+varDlg_charity_eventlenient_2	순찰이 줄어서 이번만큼은 필요한 곳에 물자 전하는 데만 집중할 수 있어요.
+varDlg_charity_eventlenient_3	바깥이 한동안 없던 만큼 조용해요. 이 평온이 갈 때까지 누려야죠.
+varDlg_charity_eventlenient_4	오는 길에 한 번도 안 붙잡혔어요. 작은 복이죠, 뭐.
+varDlg_charity_eventlenient_5	좀 풀려서 오늘은 한 곳 더 들를 수 있었어요. 때를 잘 맞췄네요.
+varDlg_thief_normal_1	화물선 뒤에서 '떨어진' 물건이 좀 있는데, 무슨 말인지 알지? 관심 있어?
+varDlg_thief_normal_2	어디서 났는지 묻지 마. 나도 당신이 그걸로 뭘 하는지 안 물을게. 됐지?
+varDlg_thief_normal_3	오늘은 바빠, 갈 데가 있거든. 이거 얼마 쳐줄래?
+varDlg_thief_normal_4	인정하든 말든 정거장 절반이 나 같은 놈들한테 사. 당신도 다를 거 없고.
+varDlg_thief_normal_5	물건은 좋고, 서류는 수상하고. 이제 어떻게 돌아가는지 알잖아.
+varDlg_thief_good_1	당신은 한 번도 엉뚱한 걸 물은 적이 없어. 그거 때문에라도 다시 올 만하지.
+varDlg_thief_good_2	이번엔 좋은 물건부터 당신한테 가져왔어. 그 정도 대접은 받을 만하잖아.
+varDlg_thief_good_3	다른 장물아비들은 푼돈까지 깎아. 당신은 안 그러지. 누가 공정한지 난 기억해.
+varDlg_thief_good_4	또 왔어. 이쯤 되면 거의 내 단골 매입처야. 그런 말 아무 데나 안 해.
+varDlg_thief_good_5	난 쉽게 안 믿는데, 이 물건만큼은 당신한테 맡겨. 늘 그렇듯 빨리 하자.
+varDlg_thief_bad_1	지난번 같은 일은 없게 하자. 빨리 거래하고, 문제없이, 난 사라질게.
+varDlg_thief_bad_2	여기서 있었던 일 들었어. 그래도 값은 아직 여기가 제일 나아서 다시 온 거야.
+varDlg_thief_bad_3	그 총, 내 눈에 보이는 데 얌전히 놔둬. 내가 왜 이런 말 하는지 서로 알잖아.
+varDlg_thief_bad_4	나 쉽게 겁먹는 놈 아닌데, 여긴 겁먹을 이유가 있어. 그냥 끝내자.
+varDlg_thief_bad_5	내 연줄들이 이 가게는 피하라더라. 그래도 왔어, 내 판단을 거스르고.
+varDlg_thief_heat_1	요즘 정거장 전체가 예민해졌다는 소문이야. 물건을 빠르고 조용히 넘기기 딱 좋은 때지.
+varDlg_thief_heat_2	이 근처에 사고가 있었다며. 그러니까 더 빨리 끝내자고.
+varDlg_thief_heat_3	지금 다들 날이 서 있지. 보통 그럼 나 같은 놈한텐 값이 더 잘 나와.
+varDlg_thief_heat_4	어디서 팔지만 알면 시끄러운 시절이 장사엔 좋아. 그게 여기라고 봤지.
+varDlg_thief_heat_5	요즘 공기가 영 불안해. 더 보탤 거 없이 거래만 하고 빠질게.
+varDlg_thief_eventharsh_1	요즘 보안국이 사방에 깔렸어. 깔끔하게 오려고 길을 세 번이나 바꿨다고.
+varDlg_thief_eventharsh_2	순찰이 이 모양인데 이런 물건 들고 다니긴 힘든 때야. 빨리 하자.
+varDlg_thief_eventharsh_3	보안국이 이렇게 세게 조이니 다들 숨죽이고 있어. 솔직히 현명하지.
+varDlg_thief_eventharsh_4	지금 검문소가 사방에 있어. 여기 서 있는 것만으로도 큰 모험이야.
+varDlg_thief_eventharsh_5	요즘 바짝 조인다더라. 하필 내가 짐을 꽉 채웠을 때.
+varDlg_thief_eventlenient_1	요즘 보안국이 아예 눈감아 주는 수준이야. 내 일 하기 딱 좋은 때지.
+varDlg_thief_eventlenient_2	순찰이 확 줄었어. 이렇게 편하게 온 게 얼마 만인지.
+varDlg_thief_eventlenient_3	요즘은 아무도 뭘 제대로 안 뒤져. 우리 둘 다한테 잘된 일이지.
+varDlg_thief_eventlenient_4	위쪽이 조용해졌어. 그 말은 여기 아래 장사가 살아난다는 거지.
+varDlg_thief_eventlenient_5	보안 느슨한 게 불만은 아닌데, 뭐가 빠져나가고 있는지 궁금하긴 해.
+varDlg_supplier_normal_1	하층 구역 노선에서 바로 가져온 새 물자예요. 오늘 사실래요?
+varDlg_supplier_normal_2	반나절 내내 이 짐을 끌고 왔어요. 온 보람 있게 해 주면 둘 다 기분 좋게 끝나죠.
+varDlg_supplier_normal_3	늘 그렇듯 믿을 만한 배달이에요. 뭘 채워 드릴까요?
+varDlg_supplier_normal_4	늘 도는 코스예요. 선반 좀 채워야 할 것 같아서요.
+varDlg_supplier_normal_5	정직한 물건, 정직한 가격. 뭐가 필요한지 봅시다.
+varDlg_supplier_good_1	내 경로에서 제일 편한 곳 중 하나예요. 땅바닥까지 깎아 대지 않는 상점 주인은 고맙죠.
+varDlg_supplier_good_2	이번엔 좋은 물량에서 먼저 고르시라고 남겨 뒀어요. 이젠 그럴 자격 있잖아요.
+varDlg_supplier_good_3	다른 배달꾼들한테 여기 믿을 만하다고 해요. 나 거짓말쟁이 만들지 마요.
+varDlg_supplier_good_4	또 왔어요, 늘 같은 시간에. 이젠 이 배달로 시계를 맞춰도 될걸요.
+varDlg_supplier_good_5	내 경로에선 신뢰가 쌍방이에요. 당신은 그 이상을 얻었고요.
+varDlg_supplier_bad_1	오늘 배달은 짧게 할게요. 여기 얘길 충분히 들어서 빨리 끝내고 싶어요.
+varDlg_supplier_bad_2	들은 얘기 때문에 여길 빼고 돌아갈 뻔했어요. 물건만 옮기죠.
+varDlg_supplier_bad_3	오늘은 문제 일으키지 마요, 알았죠? 돌아야 할 경로가 한참 남았어요.
+varDlg_supplier_bad_4	여기서 그 일이 있은 뒤로 상사가 이 가게를 요주의로 찍었어요. 그래도 오긴 하지만 조심하고 있어요.
+varDlg_supplier_bad_5	내 경로에선 소문이 생각보다 빨리 돌아요. 배달만 처리하죠.
+varDlg_supplier_heat_1	요즘 이 근처에서 큰 사고가 있었다던데요. 배달 일정은 그대로지만 신경은 쓰여요.
+varDlg_supplier_heat_2	내 경로에선 다들 얼마나 험해졌는지 얘기뿐이에요. 몸조심해요.
+varDlg_supplier_heat_3	들어 보니 이번 주는 어딜 가나 살벌하네요. 배달이나 끝내죠.
+varDlg_supplier_heat_4	요즘 도는 얘기 때문에 여기 오기 전에 화물 목록을 두 번 확인했어요.
+varDlg_supplier_heat_5	요즘 분위기가 평소보다 좀 무겁네요. 이 가게까지 번지진 않았으면 좋겠어요.
+varDlg_supplier_eventharsh_1	요즘 보안국이 내 경로의 수레를 전부 세워요. 이번 배달은 두 배나 걸렸어요.
+varDlg_supplier_eventharsh_2	여기 오려고 검문소 세 군데서 화물 목록을 보여 줘야 했어요. 솔직히 어이없어요.

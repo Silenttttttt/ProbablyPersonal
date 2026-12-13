@@ -6,3 +6,6 @@ decomp/
 # The game's own English text (dumped from its bundles): local only, never published.
 tools/ptbr/game_en.json
 tools/ptbr/in/
+tools/ko/in/
+tools/ko/game_ko.json
+tools/fr/game_fr.json

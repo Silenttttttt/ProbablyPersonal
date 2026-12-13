@@ -1018,6 +1018,78 @@ public static class Kin
         Gunpoint.SentenceWarning();
     }
 
+    // The shotgun came up while they faced you about a death.
+    // Percent chance they stand there and dare you: the angrier, the likelier.
+    public static int DareOdds(Person p)
+    {
+        int fury = p.Fury > 0 ? p.Fury : 2;
+        int n = 10 + 18 * fury;
+        if (p.Trait == "loyal") n += 10;
+        if (p.Trait == "trusting" || p.Trait == "gullible") n -= 10;
+        return Math.Max(5, Math.Min(90, n));
+    }
+
+    public static string DeadFirst(Person p)
+    {
+        return Names.First(p.BloodFor ?? "");
+    }
+
+    private static void GunTold(Person p, string first)
+    {
+        foreach (Person q in Close(p))
+        {
+            if (q.Name != p.BloodFor)
+            {
+                People.Hate(q, "you pulled a gun on " + p.Name + " when " + Pron.Fill(p, "{they}") + " came about " + first);
+                RevealLater(p, q);
+            }
+        }
+
+        News.Add(Tr.T("Shopkeeper pulls gun on mourner"), Tr.T("A Lower Levels shopkeeper held a shotgun on the relative of a customer who died at the same counter."), 2);
+    }
+
+    // They backed down: they won't come about it again, but the deck hears.
+    public static void Cowed(Person p)
+    {
+        string first = DeadFirst(p);
+        p.ReckonStance = "cowed";
+        p.Settled = true;
+        p.MournUntil = People.Today() + 21;
+        bool talks = Rng.Next(100) < Severity.Against(30);
+        Rep.Mod(StoreClient.FACTION_LOWER, -2, false);
+        GunTold(p, first);
+        if (talks)
+        {
+            Testify(p, first);
+        }
+
+        Notice.Post(p.Name + Tr.T(" backed down. Lower Levels reputation -2."), Tagged(p, p.BloodFor) + Tr.T(" backed down from the shotgun and won't come about ") + first + Tr.T(" again. ") + (talks ? Pron.Fill(p, Tr.T("{They} went to Security anyway, the moment {they} were out the door.")) : Pron.Fill(p, Tr.T("{They} kept away from Security, out of fear."))) + Tr.T(" The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2."), Notice.Bad);
+    }
+
+    // They dared you, or ran: straight to Security, and they're back.
+    public static void Defied(Person p, bool ran)
+    {
+        string first = DeadFirst(p);
+        p.ReckonStance = "gun";
+        Rep.Mod(StoreClient.FACTION_LOWER, -3, false);
+        GunTold(p, first);
+        Testify(p, first);
+        if (ran)
+        {
+            p.Settled = true;
+            p.MournUntil = People.Today() + 21;
+        }
+        else
+        {
+            p.Settled = false;
+            p.BloodDay = People.Today() + 2 + Rng.Next(4);
+        }
+
+        Notice.Post(p.Name + (ran ? Tr.T(" ran to Security. Lower Levels reputation -3.") : Tr.T(" called your bluff. Lower Levels reputation -3.")),
+            Tagged(p, p.BloodFor) + (ran ? Tr.T(" ran from the shotgun straight to Security, and told everyone on the way how you answer for ") + first + Tr.T(" (Lower Levels reputation -3).")
+                : Tr.T(" stared down the shotgun over ") + first + Pron.Fill(p, Tr.T(", went to Security, and {they}'ll be back. Lower Levels reputation -3."))), Notice.Bad);
+    }
+
     private static void AddReckoningChoices(Person p, Person dead, Dialogue ask)
     {
         string first = Names.First(p.BloodFor);

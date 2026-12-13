@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.45
+- **Korean (한국어), for the whole game.** The game ships an empty Korean slot and its Korean fonts but leaves it out of the language menu; the mod adds it to the menu and fills in every line of the game and of the mod.
+- **French (Français)** for all of the mod's text, with the game's own French terms (strates inférieures, Sécurité, Fureteur...).
+- **Raising the shotgun on someone who came about a death** is its own standoff now, not the hold-up menu (there was "Better prices" for a grieving relative). Tell them to let it go: the angrier they are, the likelier they dare you to shoot; if they back down they never come about it again, but the corridor hears (Lower Levels reputation -2) and they may still go to Security. Tell them to get out, or have them call your bluff: they go straight to Security (reputation -3). Their family and friends turn on you either way. Or pull the trigger, and the dead have relatives too. Next time they come in to trade, they bring it up.
+
 ## 1.0.44
 - **Simplified Chinese (简体中文)** for all of the mod's text: dialogue, notices, the night report, newspaper headlines, the People tab and the settings. The game itself already ships Chinese; terms follow its own translation (下层区, 治安部, 改造体, 信用点...).
 - **A death hits the people around it differently.** Family and partners come to face you, soon. A friend may come, or just stay away from your shop for a week or two. Someone who only worked with them often keeps out of it, or deals with you coldly. Robbing the dead first makes everyone angrier, loyal people take it harder and trusting ones a little easier; and when they do come, family is harder to talk round or pay off than a co-worker.

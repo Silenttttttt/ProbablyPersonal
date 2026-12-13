@@ -69,7 +69,7 @@ public sealed class Person
     public int AugTruthDay = -1; // a taken person you shot whom nobody saw as an aug: day it comes out
     public int AugCharged;       // manslaughter statements given against you over them (withdrawn when it comes out)
     public int MournUntil = -1; // after facing you about it, they don't come in to trade until this day
-    public string ReckonStance; // what you said when they faced you: sorry, paid, refused, believed, caught, out
+    public string ReckonStance; // what you said when they faced you: sorry, paid, refused, believed, caught, out, cowed, gun
     public bool ArmedGun;
     public int LastDay = -1;    // day they last walked in
     public string PleaWord;     // what they remember of your answer to a plea (PleaTalk.Recall)

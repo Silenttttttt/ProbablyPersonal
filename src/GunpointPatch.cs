@@ -248,6 +248,11 @@ public static class Gunpoint
             Standoffs.Add(c, s);
         }
 
+        if (Kin.Reckoning(c))
+        {
+            return ReckonStandoff(c, p, s, vanilla);
+        }
+
         // Second time the gun comes up: no more talking.
         if (s.Raised)
         {
@@ -308,6 +313,50 @@ public static class Gunpoint
             AddTrigger(ask, c);
         }
 
+        return head;
+    }
+
+    // Someone who came about a death you caused, and you raise the shotgun:
+    // there is nothing to rob or haggle over. Tell them to drop it, tell them
+    // to get out, or fire. Their anger decides whether they back down.
+    private static Dialogue ReckonStandoff(StoreClient c, Person p, Standoff s, Dialogue vanilla)
+    {
+        string first = Kin.DeadFirst(p);
+        if (s.Raised)
+        {
+            if (s.Outcome == null)
+            {
+                s.Outcome = "fled";
+                Kin.Defied(p, true);
+            }
+
+            s.LeaveLinePlayed = false;
+            return new Dialogue().SetText("CLIENT", One(Tr.T("Again. That's who you are."), Tr.T("I'm going. Everyone will know."), Tr.T("Enough.")));
+        }
+
+        if (MaxChoices() < 2)
+        {
+            return vanilla;
+        }
+
+        s.Raised = true;
+        Ensure();
+        HintBar(false);
+        int fury = p.Fury > 0 ? p.Fury : 2;
+        Dialogue head = new Dialogue();
+        Dialogue ask = head.SetText("CLIENT", fury >= 3
+            ? One(Tr.T("Go on. You already did it to ") + first + ".", Tr.T("So this is what ") + first + Tr.T(" saw last."), Tr.T("Finish it, then. Finish the family."))
+            : One(Tr.T("A gun? Over ") + first + "?", Tr.T("Of course. That's your answer to everything."), Tr.T("You'd shoot me too? For asking why?")));
+
+        bool dares = Rng.Next(100) < Kin.DareOdds(p);
+        string threat = Tr.T("Let it go. Or you join ") + first + ".";
+        AddOption(ask, "question", new Branch(Line(threat, dares
+            ? One(Tr.T("Then do it. Like you did ") + first + ".", Tr.T("You don't scare me. You took that from me too."), Tr.T("I'm not letting it go. Shoot or don't."))
+            : One(Tr.T("...Alright. Alright. I'm done. I won't come back."), Tr.T("I'll... let it go. Just let me walk out."), Tr.T("Okay. You win. I never came here."))),
+            () => { s.Outcome = dares ? "defied" : "cowed"; if (dares) Kin.Defied(p, false); else Kin.Cowed(p); }));
+        AddOption(ask, "cancel", new Branch(Line(OutLabel, One(Tr.T("I'm going. Straight to Security."), Tr.T("Running, see? And telling everyone why."), Tr.T("You'll answer for ") + first + Tr.T(". And for this."))),
+            () => { s.Outcome = "fled"; Kin.Defied(p, true); }));
+        AddTrigger(ask, c);
         return head;
     }
 

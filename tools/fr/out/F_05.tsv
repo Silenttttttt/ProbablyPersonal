@@ -1,0 +1,274 @@
+pp.c3705abb	La Sécurité vous a rendu votre fusil à pompe.
+pp.e1bdebbf	Commerçant. J'ai quelque chose à vous.
+pp.0393e1f8	Bonjour. Votre dossier s'est calmé, alors ceci vous revient.
+pp.1abe8413	L'enquête s'est tassée. Voici votre fusil à pompe.
+pp.628c344d	Le sergent a signé. Un fusil à pompe, rendu à son propriétaire.
+pp.73a44360	Vous vous êtes tenu à carreau. Il faut le reconnaître. Tenez.
+pp.c39bdafc	Il fallait de la place dans la salle des scellés. Prenez-le.
+pp.bbbb096b	Pointez-le sur les Augs. Seulement sur les Augs.
+pp.ab22f245	D'abord le scan. Ensuite le tir. Compris ?
+pp.7d9a733e	Au prochain cadavre qui n'est pas un Aug, vous ne le reverrez plus.
+pp.8455cb97	On va surveiller ce que vous en faites.
+pp.4df91f0a	Ne m'obligez pas à rédiger ce rapport deux fois.
+pp.70ca2b5e	Essayez de mettre les cadavres dans la bonne colonne, cette fois.
+pp.1ba07b5d	non détenu
+pp.ffc63bf8	, confisqué 
+pp.89f70077	 depuis le jour 
+pp.18b337b8	, agent de restitution prévu au jour 
+pp.13acf134	; enquête 
+pp.a7dc1c46	%; casier 
+pp.16efdac5	 (palier averti 
+pp.f2d41a20	); sévérité x
+pp.863b5b21	; réputation Sécurité 
+pp.2db9ec80	 (ignore les appels)
+pp.0771984c	; morts récentes 
+pp.6a0a3364	, braquages 
+pp.ffd1037a	, signalements 
+pp.a353bffe	, confiscations 
+pp.64a5838c	; prochain meurtre hors Aug : 
+pp.3fea9852	% de risque de confiscation
+pp.3faf97d6	Une copie. Évidemment. Alors je paie un prix de copie.
+pp.08af981d	Un faux ? Je m'en fiche. Personne à qui je vends ne vérifiera.
+pp.fd6ab286	C'est une copie. Une bonne copie, cela dit. Fixez le prix en conséquence.
+pp.3c184e83	Je sais ce que c'est. C'est pour ça que je suis là.
+pp.cee77329	Celui-là est une copie, au fait. Je l'ai tarifé en conséquence.
+pp.431a3637	Je ne vais pas vous mentir : celui-là est une copie.
+pp.c5a340a4	Attention, celui-là n'est pas authentique. Vous avez été réglo avec moi.
+pp.dfc322de	Pas besoin de le regarder de trop près. Il est bien.
+pp.1a30b1f4	Je l'ai eu d'un ami. Tout ce qu'il y a de plus légal.
+pp.38dd760f	Vous achetez ou vous inspectez ? J'ai pas toute la journée.
+pp.51a839f4	 vous a vendu une contrefaçon et vous doit 
+pp.79bf386e	 vous a vendu 
+pp.6bc125fe	 pour 
+pp.f4b0bb9b	₵. Ça en vaut 
+pp.cf0d6b46	La confiance envers {them} baisse, et {they} vous doit 
+pp.fb859750	₵. {They} pourrait venir payer, nier, ou simplement ne plus se montrer. En cas de déni ou d'absence, vous pouvez {le} signaler pour fraude.
+pp.dc021407	Je vous ai jamais rien vendu.
+pp.c5b056b8	Un faux ? Pas de chez moi. Vérifiez votre propre stock.
+pp.6bb25802	Vous pouvez pas prouver que ça venait de moi.
+pp.1f979bb8	 nie vous avoir vendu une contrefaçon.
+pp.c15ff35c	 nie toute fraude concernant : 
+pp.14e897ad	la contrefaçon
+pp.3efa916e	Signalez-{le} et la Sécurité considère ça comme une fraude : {they} est placé{e} en détention et vous récupérez vos 
+pp.0c129d60	₵. Ou braquez le fusil à pompe sur {them} et voyez si ça {le} fait payer.
+pp.18ef59d6	C'est tout ce que j'ai. 
+pp.ae3bc3ff	₵ maintenant, les 
+pp.f4d7268f	₵ restants dans deux jours. Je le jure.
+pp.57ffd001	 a payé la moitié de la somme dont 
+pp.d1c35037	{they} est redevable
+pp.5570f184	 n'a pu payer que 
+pp.abeae192	₵ sur les 
+pp.110d2a6d	₵ pour 
+pp.c5b6d810	. Les 
+pp.e9c35c9f	₵ restants sont dus d'ici le jour 
+pp.9e55d3eb	Contrefaçon : moitié payée
+pp.e957259f	 n'a pu payer que la moitié : 
+pp.94daf924	Tenez. Et rendez-moi ce truc. On est quittes.
+pp.6702df16	Je savais pas que c'était de la camelote. On est quittes.
+pp.96e5ed2a	{They} a repris 
+pp.88484fa9	 et a payé en plus sa valeur, soit 
+pp.c428425a	₵ : vous avez donc récupéré tout ce que vous aviez payé.
+pp.be3d48f6	 vous rembourse 
+pp.fb6d3c5b	 a payé 
+pp.d63bb7a5	Contrefaçon remboursée
+pp.0efcad4e	 vous a payé 
+pp.e364e0cc	 évite votre boutique depuis que vous avez découvert la contrefaçon. À sa prochaine visite, vous pourrez {le} signaler pour fraude et récupérer vos 
+pp.330dbdff	₵.
+pp.3b32394b	Dette récupérée par la Sécurité : 
+pp.2215829b	 vous devait cette somme.
+pp.c99075f1	Dette récupérée
+pp.0f9659aa	La Sécurité a récupéré 
+pp.36d37980	₵ auprès de 
+pp.7bdd8a22	 pour l'ardoise dont 
+pp.e0ca9d98	 a refusé de s'acquitter
+pp.c90d019d	une contrefaçon
+pp.61fd1af6	. Ajouté à votre compte.
+pp.0194d4a0	Arrestation pour fraude dans les strates inférieures
+pp.565a7110	 s'est fait arrêter pour vente de marchandises contrefaites après qu'un commerçant a porté plainte.
+pp.12a576e0	 vous devait cette somme pour 
+pp.4c436bf6	 ardoise
+pp.092d2428	Fraude : argent récupéré
+pp.1d308a1e	₵) et 
+pp.20ab66f9	 ardoise impayée (
+pp.7fd88c10	Vous doit 
+pp.e80021f5	₵ pour une contrefaçon
+pp.cf3ce56e	 · Signalable
+pp.11ec51a7	Vous a déjà vendu une contrefaçon
+pp.37ddb277	Demande de contrefaçons dans la rue
+pp.5f812b17	La rue vous considère comme un receleur.
+pp.68fcc8a0	Les voleurs et le marché noir vous font confiance : prix d'ami chez les voleurs, poches mieux garnies chez les acheteurs criminels.
+pp.e9597071	Les voleurs commencent à vous faire confiance.
+pp.b1a0bc17	Vous achetez ce qu'ils apportent et vous n'appelez pas la Sécurité. Les voleurs vous font un prix d'ami ; les acheteurs criminels apportent plus d'argent.
+pp.35c49b27	Les voleurs ne vous comptent plus parmi leurs amis.
+pp.f3e7979b	La rue a cessé de vous traiter de balance. En gros.
+pp.a6e8834f	Dans la rue, on dit que vous êtes une balance.
+pp.43bb0e58	Vous avez appelé la Sécurité sur des gens. Les voleurs vous facturent une prime de risque, les acheteurs criminels apportent moins, et certains vous le disent en face.
+pp.32c31987	Tout le couloir sait que vous parlez à la Sécurité.
+pp.ce7c2bdc	Beaucoup de voleurs et d'acheteurs criminels vous évitent, et certaines nuits, quelqu'un laisse un message sur votre rideau.
+pp.1e6179bc	Un fugitif livré au comptoir d'une boutique
+pp.febae81b	 s'est fait arrêter hier au comptoir d'une boutique des strates inférieures, sur dénonciation du commerçant. 
+pp.ef182ebc	Ce n'est pas la première fois que cette boutique aide la Sécurité, dit-on.
+pp.804d6d59	Les voleurs du couloir chercheraient à savoir qui a renseigné le commerçant.
+pp.9e27d62a	Prix d'ami
+pp.51649127	Prime de risque
+pp.b578afc5	On dit que vous posez pas de questions. J'aime ça.
+pp.4b58cf5c	Un ami m'a dit que vous êtes réglo avec les gens comme nous.
+pp.356077bc	C'est vous qui appelez pas la Sécurité. Bien. Prix d'ami, alors.
+pp.f1407ea9	Les nouvelles circulent. Ici en bas, on dit du bien de vous.
+pp.f9a31985	Je suis venu ici en premier. Tout le monde dit que vous êtes sûr.
+pp.a9df946d	Il paraît que vous parlez à la Sécurité. Alors ça va vous coûter plus cher.
+pp.2ff1e498	Me regardez pas comme ça. Tout le monde sait ce que vous avez fait.
+pp.087e6a09	Je serais pas là si j'avais un autre endroit où vendre.
+pp.2de95d85	Gardez vos mains là où je peux les voir, et votre bouche fermée.
+pp.eb790176	Drôle comme les gens finissent en cellule après avoir fait leurs courses ici.
+pp.ad83691d	Quelqu'un a bouché la serrure de votre rideau avec de la colle pendant la nuit. Le serrurier a coûté 
+pp.86fd06e3	 crédits. Personne n'a rien vu.
+pp.e18e8d2c	Quelqu'un a peint BALANCE en travers de votre rideau pendant la nuit. Personne n'a rien vu.
+pp.f235557c	 Reste dû : 
+pp.c707c4ab	 Plus rien n'est dû.
+pp.f2575c54	 n'a pas cru à votre bluff au sujet de la dette.
+pp.2d4b56ae	 a regardé le canon en face et n'a pas payé. Reste dû : 
+pp.947be144	Allez-y, alors. Vous le ferez pas. Pas pour 
+pp.1a7b4a14	Un commerçant sort le fusil à pompe pour une dette
+pp.0476bdec	 affirme qu'un commerçant des strates inférieures a braqué un fusil à pompe sur 
+pp.7aa3ef7e	 pour une dette. Les voisins sont partagés : certains disent qu'une dette est une dette.
+pp.109d9357	Dette encaissée
+pp.7e66b697	₵ sous la menace d'une arme.
+pp.f5617004	 C'était tout, 
+pp.8fe82014	{they} n'avait rien d'autre.
+pp.8bacbf63	₵ encaissés
+pp.3060dc98	₵, le reste toujours dû
+pp.a3adb98c	{They} ne l'oubliera pas, et le couloir l'apprendra.
+pp.9fe95991	 Réputation des strates inférieures -2.
+pp.d1256169	D'accord ! D'accord ! Prenez, c'est tout ce que j'ai !
+pp.76e467b3	D'accord ! D'accord ! Tenez, 
+pp.d4e93d79	₵. Prenez !
+pp.9babf604	personne ne vous doit d'argent en retard. Wild vous rembourserait.
+pp.cac8f890	 personne doit
+pp.d88bbeed	 personnes doivent
+pp.0d6fad8d	₵ en retard : 
+pp.199dc3ac	. Vous toucheriez environ 
+pp.2ec29ce0	Les gens de Wild ont rendu visite à 
+pp.f2cc0935	 au sujet des 
+pp.a8b6f685	qu'{they} vous devait. {They} a payé.
+pp.229a874c	Wild : dettes recouvrées
+pp.728ec898	Recouvré : 
+pp.f887c102	 personne
+pp.480baa14	 personnes
+pp.1318b3bb	. Part de Wild : 
+pp.7f16c31c	₵. Pour vous : 
+pp.a69335d6	\n\nLa nouvelle circule : réputation des strates inférieures -
+pp.602af5ee	Wild a recouvré 
+pp.b122f933	₵ qu'on vous devait.
+pp.d8b3790f	Les gens de Wild ont recouvré 
+pp.0c97ae32	 qui vous devaient de l'argent, et en ont gardé 
+pp.e1532799	₵. Tous vous en veulent maintenant.
+pp.0be96895	 Réputation des strates inférieures -
+pp.20b1deeb	Pas mon problème.
+pp.01c22500	Transaction enregistrée. Présentez des articles supplémentaires... pardon. Vous avez autre chose ?
+pp.8a1f1b5a	Acquisition réussie. Poursuivez. ...Je veux dire, super. Autre chose ?
+pp.3d920768	Bien reçu. Des articles supplémentaires sont-ils... euh. Vous en avez d'autres ?
+pp.37b4559a	Réserves de crédits épuisées. ...Je n'ai plus d'argent, je veux dire.
+pp.d6ad9066	Fonds épuisés. Désolé. C'est tout ce que j'ai.
+pp.e1bc7fa4	Échange terminé. Requérez-vous... Vous voulez autre chose ?
+pp.4cabf3df	Crédits reçus. ...Merci. Autre chose ?
+pp.33c18fef	Objectif atteint. Enfin, c'est tout ce qu'il me faut.
+pp.97e5ad14	Besoins satisfaits. Pardon. Je n'ai besoin de rien d'autre.
+pp.2f781f60	Cette unité va maintenant partir. Je veux dire : au revoir.
+pp.63c3d8df	Désengagement. ...Au revoir. Prenez soin de vous.
+pp.61c44d16	Votre coopération est notée. Ha. Au revoir.
+pp.db83588e	1 jour
+pp.39b8f4f5	La mensualité est due AUJOURD'HUI et vous n'avez pas encore de quoi payer. L'usurier n'apprécie pas les retards.
+pp.7f3969ab	La mensualité est due dans 
+pp.828fc2c2	 et vous n'avez pas encore de quoi payer. Un défaut de paiement risque de vous coûter la boutique.
+pp.91b3be3a	Le loyer est dû AUJOURD'HUI et vous n'avez pas encore de quoi payer. Un défaut de paiement risque de vous coûter la boutique.
+pp.820e05a9	Le loyer est dû dans 
+pp.48c611a5	Visages de clients supplémentaires
+pp.1ae2dfca	83 visages en plus pour les clients aléatoires, créés à partir des portraits du jeu. Désactivez-le si vous utilisez un mod de portraits. Prend effet après un redémarrage.
+pp.43d46654	Implant sur les visages pris
+pp.59fc761b	Une personne prise par un Aug affiche l'implant vert du jeu près de l'oreille, sur son propre visage. Désactivé : elle garde son visage habituel et seuls les autres indices la trahissent.
+pp.ed9a2441	Réservoir de toit
+pp.04490237	Pompe de surpression
+pp.1ba7efb5	Conduite élargie
+pp.d3638d76	\nLa conduite est à sec tant que la station d'épuration est en panne.
+pp.c2f50099	Faible pression aujourd'hui
+pp.9402ee72	Bonne pression aujourd'hui
+pp.a57e2d74	Pression normale aujourd'hui
+pp.6d72beae	 La conduite d'eau-de-rouille donne une eau plus propre et en plus grande quantité.
+pp.b4b9d929	 donnerait davantage (réseau de Wild).
+pp.6305af61	Rationnement de l'eau
+pp.8f7412e6	 sur 
+pp.6b359d74	 L restants.
+pp.a42ff342	 Vos améliorations ajoutent 
+pp.277c6210	Rien ne sort. La station d'épuration est en panne, et votre conduite aussi.
+pp.52b374ba	Le robinet crachote puis s'arrête. Vous avez utilisé l'eau du jour ; la conduite revient demain.
+pp.c9054b2d	Eau du robinet quotidienne
+pp.c2aba586	Le robinet donne quelques litres par jour selon la pression de la conduite, au lieu d'une eau illimitée.
+pp.2ebeb15d	Plus d'événements sur la station
+pp.da4e054b	Quatre événements de plus dans le journal et le calendrier : ratissage de la Sécurité, rationnement de l'eau, jour de paie aux docks et grève dans le couloir, chacun avec son propre effet.
+pp.1e916ba2	Infos de la station et humeur de la Sécurité
+pp.8f6bc7c6	Des infos de factions (loi martiale, coupes budgétaires, patrouilles) qui changent la surveillance des boutiques par la Sécurité.
+pp.5c98dbef	Vendeurs de nourriture quand vous en manquez
+pp.aed9c622	Un vendeur de nourriture est envoyé quand personne n'en a proposé depuis quelques jours.
+pp.e05a77ca	Fournisseurs pour vos machines
+pp.36ab8aa4	Posséder une machine attire le marchand qui vend ce dont elle a besoin.
+pp.aadb59ce	Le comptoir s'agrandit quand il est plein
+pp.309f720f	Quand les marchandises d'un vendeur ne tiennent pas sur le comptoir, il gagne de la place au lieu de perdre l'offre.
+pp.aeebb218	Le propriétaire passe en dernier
+pp.232f92a9	Le propriétaire qui réclame le loyer est toujours le dernier client de la journée.
+pp.513294f1	Les mauvais lots de chimie vous retombent dessus
+pp.6ec8d329	Un lot risqué ou impur que vous avez vendu peut entraîner des plaintes et attirer l'attention de la Sécurité.
+pp.2e7a64a7	Acheteurs d'un seul article
+pp.7efcffaf	Certains acheteurs ne veulent qu'une chose et repartent dès qu'ils l'ont.
+pp.9fb42210	Crédit pour les habitués
+pp.f57f8d71	Les habitués qui vous font confiance peuvent acheter à crédit sur une ardoise et la rembourser plus tard. Ou pas.
+pp.8a6fa262	Contrefaçons et dettes de contrefaçon
+pp.8808c422	Les vendeurs qui vous ont vendu des contrefaçons vous doivent la différence et peuvent revenir payer, refuser, ou ne plus se montrer.
+pp.8ad8a20f	Marchandages mémorisés
+pp.6e750a41	Essorer les clients sur les prix, le chantage et les menaces changent leur regard sur vous.
+pp.34ffa634	Cadeaux
+pp.1ab9b9e5	Donnez quelque chose gratuitement à un client : il s'en souviendra.
+pp.b1de1f16	Le Naloxgone distribué sauve des vies
+pp.787e358c	Le Naloxgone que vous distribuez via la bénévole de la clinique peut sauver quelqu'un qui fait une overdose avec ce que vous avez vendu, et la personne sauvée se souvient de vous.
+pp.1d71a1d4	Souhaits de troc
+pp.061b7fa3	Certains clients préfèrent échanger des marchandises plutôt que payer, et prévoient le budget pour.
+pp.6386ced3	Querelles entre clients
+pp.e609bfd2	Servir un camp dans une querelle ne passe pas inaperçu auprès de l'autre.
+pp.f3faf3cf	Les Augs prennent possession des gens
+pp.287e2804	Pendant la phase des Augs, des gens que vous connaissez peuvent être pris ; le visage est le leur, la voix non.
+pp.031af829	Avis de recherche approfondis
+pp.a26204d2	Les personnes recherchées ont des contacts, des indics et leur propre façon de se faire prendre.
+pp.b444e31c	Vos actes dans le journal
+pp.85ea787c	Ce que vous faites au comptoir fait la une, et le couloir le lit.
+pp.a60430b0	Braquages sous la menace d'une arme
+pp.57bbf0fb	Lever le fusil à pompe ouvre un menu : dépouiller la personne, lui faire payer ce qu'elle doit ou la laisser partir, avec des conséquences. Désactivé : rangement et tir d'origine du jeu.
+pp.e6a510da	Tirer sur quelqu'un a des conséquences
+pp.ab55b199	Famille, amis et factions réagissent à une fusillade à votre comptoir, et les survivants s'en souviennent.
+pp.224360b0	La Sécurité confisque votre fusil à pompe
+pp.78c86ead	Après une fusillade, la Sécurité peut confisquer le fusil à pompe pendant quelques jours.
+pp.4b444e86	La peur éloigne les clients
+pp.736a2168	Les fusillades et les braquages à votre comptoir font fuir les clients pendant un moment.
+pp.72e7d03e	La contrebande n'est consignée que si elle est signalée
+pp.bfa22175	La Sécurité n'enregistre une vente de contrebande que si l'acheteur vous signale. Désactivé : chaque vente est enregistrée, comme dans le jeu.
+pp.ec1e2095	Les inspections arrivent plus tôt après des incidents
+pp.31efad93	Fusillades, signalements et mauvais lots avancent la prochaine inspection de la Sécurité.
+pp.434fbcfc	Le préposé aux licences se laisse soudoyer
+pp.e7f7bf71	Le préposé aux licences a un prix, et une mémoire.
+pp.7e134587	Le comité d'estimation cesse d'attendre
+pp.d9b0e65f	Chaque fois que vous demandez au comité de revenir plus tard, les frais augmentent de 25 %. La troisième fois, il cesse de demander. Désactivé : il revient chaque semaine, comme dans le jeu.
+pp.f844dc91	Variations de prix sur chaque ligne d'échange
+pp.c147857e	Chaque article de la liste d'échange indique ce qui modifie son prix, pas seulement celui que vous ouvrez.
+pp.09f993f2	Pas de répliques répétées à la suite
+pp.50a8b5cf	Deux visiteurs d'affilée n'ouvrent jamais avec la même réplique des listes du jeu.
+pp.b39fe995	Rapport du matin lisible
+pp.7e7d2e71	Les lignes du rapport du matin sont coupées à une taille lisible, et les lignes répétées sont regroupées.
+pp.1e81e434	Avertissement avant la faillite
+pp.23bc51ea	Le rapport du matin vous prévient quelques jours avant que le loyer ou les dettes ne mettent fin à la partie.
+pp.d27d781c	Prend effet après un redémarrage.
+pp.adcbd1bc	Tous les changements de station et d'économie
+pp.5ec401a8	Désactivé : le mod ne change que les clients et les gens avec qui vous traitez. Le robinet, le comptoir, les fournisseurs, les événements et les prix fonctionnent comme dans le jeu. Prend effet après un redémarrage.
+pp.2cdae5e4	Eau du robinet par jour
+pp.ea116a39	Part de la ration quotidienne du robinet que vous recevez : 100 correspond aux 2 à 7 litres du mod (6 à 11 avec l'eau-de-rouille), 200 la double.
+pp.5f9e320a	Fréquence des acheteurs d'un seul article
+pp.e5dd5201	Fréquence à laquelle un acheteur ne veut qu'une chose : 100 correspond aux 15 % du mod (30 % pour les clients fauchés), 0 jamais.
+pp.05508fa3	Fréquence des signalements de contrebande

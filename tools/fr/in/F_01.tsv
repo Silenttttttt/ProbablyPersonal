@@ -1,0 +1,126 @@
+wantedDepth_name_revolution_contact	Revolution Contact
+wantedDepth_lafleur_arrest_client	Go ahead. You think a cage changes what I believe? Somebody else is already doing my job by now.
+wantedDepth_lafleur_arrest_sec	Spare us the speech. Move.
+wantedDepth_lafleur_tipoff_1	You've got Arthur Lafleur on your wanted board. The Revolution man. Word of advice: whatever you hear about him, keep it to yourself and keep selling. Nobody needs to know you heard it from anyone.
+wantedDepth_lafleur_tipoff_2	Just... think hard before you call Security on him. That's all I came to say.
+wantedDepth_lafleur_followup_1	The account's settled. Lafleur's shipments go through someone else now. No hard feelings, this was business as much as it ever was for him. Don't expect a second visit.
+wantedDepth_name_juan_hardened	Juan
+wantedDepth_juan_arrest_client	Again? Come on, I didn't even take much this time. You know how it is down here.
+wantedDepth_juan_arrest_sec	That's the one. Same file as last time - and the time before that.
+wantedDepth_juan_hardened_1	You again. Yeah, I know, I know - here we go again, right? Except this time I'm not asking nice.
+wantedDepth_juan_hardened_2	Pleading never changed anything for me down here, so I stopped bothering. Take what you're going to take.
+wantedDepth_name_real_security_officer	Security Officer
+wantedDepth_leroy_tipoff_1	Quick heads-up since you run a storefront here: there's no VIP inspection on today's schedule. None. If somebody flashes a badge and says otherwise, that's not one of ours.
+wantedDepth_leroy_tipoff_2	Just figured you'd rather hear it from an actual officer than find out the hard way.
+wantedDepth_leroy_followup_1	That impostor who tried the 'routine VIP inspection' act on you? Caught. Third storefront he tried that line on this month. Guy really committed to the bit, I'll give him that.
+wantedDepth_name_lower_levels_neighbor	Lower Levels Neighbor
+wantedDepth_bailey_followup_1	You're the one who turned in James Bailey? The man from the wanted posters. His flat's already cleared out. The landlord didn't waste any time.
+wantedDepth_bailey_followup_2	Nothing personal. Just thought you'd want to know it's done.
+varDlg_merchant_normal_1	Another day, another ledger to balance. Show me what you've got, I'm buying.
+varDlg_merchant_normal_2	Didn't expect to be back here so soon, but here I am. Business is business.
+varDlg_merchant_normal_3	You keep the shelves stocked, I'll keep the cash moving. Let's see what you've got.
+varDlg_merchant_normal_4	No small talk today, I've got three more stops before my shift's done. What's on offer?
+varDlg_merchant_normal_5	Prices everywhere else are a joke lately. At least you're straight with me.
+varDlg_merchant_good_1	You again - good. I've stopped bothering with the other storefronts, honestly. This is my stop now.
+varDlg_merchant_good_2	Figured I'd come straight to you this time. You've never once tried to shortchange me, and that's rarer than it should be.
+varDlg_merchant_good_3	My budget's bigger than it used to be, and most of it's ending up with you. Keep that in mind.
+varDlg_merchant_good_4	I tell the other buyers on my route about this place. Don't let it go to your head.
+varDlg_merchant_good_5	Same deal as always, right? I trust your numbers more than my own calculator at this point.
+varDlg_merchant_bad_1	Let's keep this quick and civil. I haven't forgotten what happened here last time.
+varDlg_merchant_bad_2	I'm only back because my route doesn't give me a choice. Keep your hands where I can see them.
+varDlg_merchant_bad_3	No sudden moves, alright? I've heard stories about this storefront, and I've lived at least one of them.
+varDlg_merchant_bad_4	I used to not think twice walking in here. That's changed. Let's just get this over with.
+varDlg_merchant_bad_5	My supervisor asked why I flinch every time I pass this stall. I didn't have a good answer for her.
+varDlg_merchant_heat_1	Word travels fast down these corridors. People are jumpy lately, and for good reason it sounds like.
+varDlg_merchant_heat_2	I heard there's been trouble around here recently. Didn't stop me coming, but it's on my mind.
+varDlg_merchant_heat_3	Everyone on my route's been talking about how rough things have gotten lately. Hope that's not catching up to you.
+varDlg_merchant_heat_4	I'll admit I checked the exits on my way in. Can't be too careful with how things have been.
+varDlg_merchant_heat_5	Business as usual, I guess, even with all the recent trouble. Let's not add to it.
+varDlg_merchant_eventharsh_1	Security's been crawling all over the corridors lately. Made my whole route twice as long today.
+varDlg_merchant_eventharsh_2	Guess you've noticed the extra patrols too. Makes buying and selling feel like a chore.
+varDlg_merchant_eventharsh_3	Hard to get anywhere these days without getting stopped and checked. At least you're a quick visit.
+varDlg_merchant_eventharsh_4	Everyone's on edge with security cracking down the way they have. Let's not keep each other waiting.
+varDlg_merchant_eventharsh_5	I almost didn't make it here - checkpoints everywhere. Let's make this worth the trip.
+varDlg_merchant_eventlenient_1	Barely saw a single patrol on the way over. Nice change of pace, not that I'm complaining.
+varDlg_merchant_eventlenient_2	Security's stretched thin lately, from what I hear. Good for business, bad for everyone else I guess.
+varDlg_merchant_eventlenient_3	Fewer checkpoints means I can actually make my rounds on schedule for once.
+varDlg_merchant_eventlenient_4	Things have eased up around here lately. Makes deals like this a lot less stressful.
+varDlg_merchant_eventlenient_5	Not that I mind the quiet, but it does make me wonder what's not getting watched.
+varDlg_junker_normal_1	Got a haul of scrap that's more trouble than it's worth to haul any further. You buying?
+varDlg_junker_normal_2	Don't ask where it came from. Ask what it's worth.
+varDlg_junker_normal_3	I dig through what everyone else throws away. Some of it's actually worth something, believe it or not.
+varDlg_junker_normal_4	Junk's junk until somebody pays for it. Let's see if today's that day.
+varDlg_junker_normal_5	Been crawling through the lower tunnels all week. Got the scrap to prove it.
+varDlg_junker_good_1	You're one of the only ones who doesn't lowball me on principle. I remember that.
+varDlg_junker_good_2	Been saving the good stuff for your stall specifically. Figured you'd actually pay fair.
+varDlg_junker_good_3	Word in the tunnels is you're decent to deal with. About time somebody said it out loud to your face.
+varDlg_junker_good_4	I don't trust many storefronts with my hauls. Yours has earned it, so far.
+varDlg_junker_good_5	Back again, same as always. You know I only come back where the deals don't stink.
+varDlg_junker_bad_1	I'll make this fast. Last time I was in a place like this, somebody pulled a gun. Not keen on repeats.
+varDlg_junker_bad_2	No funny business, alright? I've seen what can happen in storefronts like this one.
+varDlg_junker_bad_3	Keep your hands visible and we'll both get through this fine.
+varDlg_junker_bad_4	I only came back because the scrap's worth more than my nerves right now. Don't test that math.
+varDlg_junker_bad_5	Heard what happened here. Figured I'd see for myself if it was still true. Let's just trade and I'll go.
+varDlg_junker_heat_1	Tunnels are buzzing about trouble up top. Makes a scav nervous carrying anything valuable.
+varDlg_junker_heat_2	Lot of talk lately about shops getting rough with customers. Hope that's exaggerated.
+varDlg_junker_heat_3	Picked a bad week to be hauling scrap through the open, from what I'm hearing.
+varDlg_junker_heat_4	Everybody down below's on edge. Guess it's spreading up here too.
+varDlg_junker_heat_5	I'll trade quick and get back underground. Rather not be caught out with all this tension around.
+varDlg_junker_eventharsh_1	Security's been sweeping the lower levels hard lately. Had to take the long way just to get here.
+varDlg_junker_eventharsh_2	Can't move a cart of scrap without getting stopped twice these days. Ridiculous.
+varDlg_junker_eventharsh_3	Heard they're cracking down everywhere. Figures - right when I've got a full haul.
+varDlg_junker_eventharsh_4	Patrols are thick on the ground right now. Let's not linger.
+varDlg_junker_eventharsh_5	Everyone down below's keeping their heads down with all the extra security around. Smart, probably.
+varDlg_junker_eventlenient_1	Patrols have thinned right out lately. Haven't had this easy a run in weeks.
+varDlg_junker_eventlenient_2	Guess security's got bigger problems than one junk dealer right now. Fine by me.
+varDlg_junker_eventlenient_3	Nobody's checking carts like they used to. Good timing on my end.
+varDlg_junker_eventlenient_4	Things have gone quiet up top. Makes hauling easier, if nothing else.
+varDlg_junker_eventlenient_5	Not complaining about the lighter patrols, but it does make you wonder what they're not watching.
+varDlg_charity_normal_1	Prices have been climbing again. Figured a storefront like this could use a hand keeping shelves stocked.
+varDlg_charity_normal_2	I volunteer my time where it's needed most these days. Seems that's here, for now.
+varDlg_charity_normal_3	Somebody has to make sure the lower levels aren't left with nothing on the shelves. Might as well be me.
+varDlg_charity_normal_4	Don't mind me - just dropping off what I can and I'll be on my way.
+varDlg_charity_normal_5	I know it's a small gesture in the grand scheme of things. Still feels better than doing nothing.
+varDlg_charity_good_1	I always feel better knowing what I bring by actually reaches people, here of all places.
+varDlg_charity_good_2	You run an honest shop. That matters more to me than you probably realize.
+varDlg_charity_good_3	I've recommended this place to a few people in my circle. Figured they should know where the good is actually done.
+varDlg_charity_good_4	Every time I come by, I'm reminded why I keep choosing this storefront over the others.
+varDlg_charity_good_5	Trust is rare these days. You've earned mine, for whatever that's worth.
+varDlg_charity_bad_1	I heard what happened here. I'll admit, I almost didn't come. But people still need help, regardless.
+varDlg_charity_bad_2	I won't pretend I'm entirely comfortable here, given what I've heard. Still, the shelves don't fill themselves.
+varDlg_charity_bad_3	I'm trusting that whatever happened before was an isolated thing. For everyone's sake, I hope so.
+varDlg_charity_bad_4	A friend warned me about this place. I came anyway. Let's just say I'm keeping this brief.
+varDlg_charity_bad_5	I'll be honest, I hesitated outside before walking in. The need outweighed my nerves, barely.
+varDlg_charity_heat_1	There's a real tension in the air lately, don't you think? All the more reason people need the basics covered.
+varDlg_charity_heat_2	I've heard troubling things about recent unrest around here. It's part of why I keep making these rounds.
+varDlg_charity_heat_3	Everyone seems on edge lately. I figure the least I can do is make sure nobody's also going without.
+varDlg_charity_heat_4	Things feel tenser than usual on the lower levels. I hope that's not spreading up here too.
+varDlg_charity_heat_5	With everything going on recently, I thought it was more important than ever to stop by.
+varDlg_charity_eventharsh_1	Security's cracking down hard everywhere I look lately. Even getting here took some doing.
+varDlg_charity_eventharsh_2	With all these checkpoints, I almost turned back. But people still need what I'm bringing.
+varDlg_charity_eventharsh_3	It's a strange time to be walking around with supplies, given how tight security's gotten.
+varDlg_charity_eventharsh_4	I had to explain myself to three separate officers just getting to this level. Worth it, I think.
+varDlg_charity_eventharsh_5	Everyone's a little on edge with all this security presence. I hope a full shelf helps, even a little.
+varDlg_charity_eventlenient_1	Security's been remarkably hands-off lately. Makes these rounds a lot easier, at least.
+varDlg_charity_eventlenient_2	Fewer patrols means I can actually focus on getting supplies where they're needed, for once.
+varDlg_charity_eventlenient_3	It's quieter out there than it's been in a while. I'll take the calm while it lasts.
+varDlg_charity_eventlenient_4	Nobody's stopped me once on the way here. Small mercies, I suppose.
+varDlg_charity_eventlenient_5	Things have eased up enough that I could make an extra stop today. Lucky timing, I'd say.
+varDlg_thief_normal_1	Got some merchandise that fell off the back of a cargo hauler, if you catch my meaning. You interested?
+varDlg_thief_normal_2	No questions about where it came from, and I won't ask what you do with it. Deal?
+varDlg_thief_normal_3	Moving fast today, got somewhere to be. What'll you give me for this?
+varDlg_thief_normal_4	Half the station's buying from people like me whether they admit it or not. You're no different.
+varDlg_thief_normal_5	Quality stuff, questionable paperwork. You know how this goes by now.
+varDlg_thief_good_1	You've never once asked me the wrong questions. That's worth coming back for.
+varDlg_thief_good_2	Figured I'd bring you the good stuff first this time. You've earned that much.
+varDlg_thief_good_3	Other fences nickel-and-dime me. You don't. I remember who treats me fair.
+varDlg_thief_good_4	Back again. At this point you're basically my regular buyer, and I don't say that about many places.
+varDlg_thief_good_5	I don't trust easy, but I trust you with this stuff. Make it quick, same as always.
+varDlg_thief_bad_1	Let's not repeat last time. Fast trade, no trouble, and I'm gone.
+varDlg_thief_bad_2	I heard what happened here. Only came back because the price is still better than anywhere else.
+varDlg_thief_bad_3	Keep that gun where I can see it staying put. We both know why I'm saying that.
+varDlg_thief_bad_4	I don't scare easy, but this place gives me a reason to. Let's just get this done.
+varDlg_thief_bad_5	My contacts told me to steer clear of this stall. I came anyway, against my better judgment.
+varDlg_thief_heat_1	Word on the street is this whole station's gotten jumpy lately. Good time to move merchandise fast and quiet.
+varDlg_thief_heat_2	Heard there's been trouble around here. All the more reason to make this quick.
+varDlg_thief_heat_3	Everybody's on edge right now, which usually means better prices for people like me.

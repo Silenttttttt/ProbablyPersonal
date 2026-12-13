@@ -1,0 +1,148 @@
+fieldmanual_regulars_signature	-- l'ancien gérant
+fieldmanual_worldevents_title	Mot du mentor - Suivre les infos
+fieldmanual_worldevents_body	La station a ses humeurs, comme les gens. Loi martiale, répression, coupe budgétaire qui renvoie la moitié des patrouilles chez elles, un point de contrôle à chaque niveau : tout ça est réel, et tout finit par passer par ici, une chose après l'autre.\n\nLes mauvaises nouvelles rapprochent la prochaine inspection. Les nouvelles plus calmes l'éloignent à nouveau. Rien ne dure éternellement : laissez faire le temps et on passe à autre chose, comme toujours. Ça vaut la peine d'y prêter attention, pas seulement de le subir.
+fieldmanual_worldevents_signature	-- l'ancien gérant
+fieldmanual_trust_title	Mot du mentor - Gagner la confiance
+fieldmanual_trust_body	Une vente ne fait pas un ami. Ici en bas, les gens vous jugent sur ce que vous leur mettez entre les mains : combien, et de quelle qualité. Vendez à quelqu'un une seule conserve bon marché et il aura oublié votre visage au prochain service. Apportez-lui de la vraie marchandise, de la bonne, sur plusieurs visites, et il commencera à vous appeler par votre nom, à parler de vous à sa famille et à vous accorder de meilleures conditions. Ses proches le remarquent aussi. La confiance monte lentement et chute vite : un mauvais rapport ou un coup de feu efface des semaines d'efforts.
+fieldmanual_trust_signature	-- l'ancien gérant
+fieldmanual_takeover_title	Mot du mentor - Ceux qui ne sont plus eux-mêmes
+fieldmanual_takeover_body	Les Augs ne débarquent pas de nulle part. Ils prennent quelqu'un, puis ils le portent : le visage, le nom, la démarche. Ça se propage entre les gens qui se connaissent, la famille d'abord, puis les amis et les équipes, et de temps en temps, ça saute là où ça ne devrait pas. Guettez le détail qui cloche : quelqu'un qui ne dort plus, qui parle de sa sœur comme d'une inconnue. Tuez-en un qui cloche depuis un moment, et son entourage l'avait déjà remarqué : on le pleurera sans vous en vouloir. Tuez-en un le jour même où il a basculé, avant que quiconque s'en aperçoive, et pour eux, vous avez abattu un innocent. Si vous mettez la main sur un détecteur d'Augs, servez-vous-en. Livrez-en un et il reste en cellule. Laissez-en filer un et ça se propage plus vite. Vous ne pouvez pas l'arrêter. Vous pouvez l'élaguer.
+fieldmanual_takeover_signature	-- l'ancien gérant
+fieldmanual_barter_title	Mot du mentor - Les vendeurs qui veulent quelque chose
+fieldmanual_barter_body	Certains de ceux qui vous vendent manquent eux-mêmes de quelque chose. Ils vous diront quoi, et ce que ça vaut pour eux : chaque unité que vous leur cédez fait baisser le prix de ce qu'ils vendent, jusqu'à un certain point. Les conditions sont les leurs, pas les miennes. Un fureteur fauché pliera davantage qu'un marchand avisé, et quelqu'un qui vous fait confiance donnera plus que quelqu'un qui vous en veut.
+fieldmanual_barter_signature	-- l'ancien gérant
+fieldmanual_favors_title	Mot du mentor - Les faveurs de Wild
+fieldmanual_favors_body	Wild arrange ce que l'argent ne peut pas arranger, si vous avez une faveur en réserve. Il peut faire disparaître une vendetta, égarer quelques papiers à la Sécurité, faire sortir quelqu'un de détention, ou simplement vous dire qui vous en veut. Mais il n'aime pas les balances. Livrez ses gens à la Sécurité et vos faveurs auprès de lui fondent vite.
+fieldmanual_favors_signature	-- l'ancien gérant
+pp.31e9ae78	 et 
+pp.007cf71b	Sans électricité, la devanture est restée plongée dans le noir. Des clients des strates moyennes et supérieures et des touristes sont passés devant aujourd'hui.
+pp.af3d3ba8	Agent blessé par balle en service
+pp.0bc5e79e	 a reçu une balle dans une boutique des strates inférieures et est en convalescence. La Sécurité a placé la boutique sous surveillance.
+pp.146ecb00	 a reçu une balle. La Sécurité vous surveille.
+pp.392cd186	 a pris une balle dans votre boutique. La Sécurité vous inspectera plus souvent pendant une semaine. La Révolution approuve.
+pp.c728da2f	Agent tué dans une boutique
+pp.0a9010ad	 a perdu la vie sous les balles dans une boutique des strates inférieures. La Sécurité promet des inspections « jusqu'à ce que le couloir se rappelle qui fait régner l'ordre ici ». Des graffitis à la gloire du tireur sont déjà apparus sur le pont 3.
+pp.7e5beb52	 n'est plus. La Sécurité ne lâchera pas l'affaire.
+pp.14256e65	 a perdu la vie dans votre boutique. Attendez-vous à des inspections bien plus fréquentes pendant deux semaines. La Révolution et le marché noir vous en estiment davantage.
+pp.697a28af	 a remarqué votre générosité.
+pp.87d0b63e	 a remarqué que vous 
+pp.ecee9178	l'avez cédé bien en dessous de sa valeur
+pp.801c6212	avez payé bien plus que le prix courant
+pp.59a78559	 — réputation +
+pp.1ab8fbf2	, et {they} s'en souviendra.
+pp.2607a6ae	 a découvert que l'article « 
+pp.c9f239bc	» que vous lui avez vendu était mauvais. {They} ne vous fera plus jamais confiance.
+pp.0ee2dd27	L'agent Lun vous en doit une.
+pp.0635a903	Vous avez vendu à l'agent Lun ce qu'il cherchait, en toute discrétion. Pendant les 10 prochains jours, les inspections arrivent plus tard que d'habitude. Il ne vous dira pas merci.
+pp.c1ca4b97	 Au moins, vous avez essayé, comme promis (+
+pp.c88520f3	 Vous avez pourtant fait payer le prix fort : personne n'appelle ça de l'aide, et votre réputation ne bouge pas.
+pp.584f211f	Cette personne
+pp.26e73538	 vous a remercié pour ce petit geste. Ça n'a pas changé grand-chose pour {them}.
+pp.4d3a8e16	Vous avez tenu parole envers 
+pp.e422e7e3	cette personne
+pp.8c99317d	, et ce que vous avez donné (
+pp.ee08af74	Ce que vous avez donné à 
+pp.0a6f293e	₵ de valeur, gratuitement) s'est su : 
+pp.90c1fc21	, et ses proches en ont entendu parler.
+pp.21295017	L'Amoureux paniqué
+pp.ba7d443e	 a acheté l'arme, mais vos paroles ont fait leur chemin. L'arme a été revendue dans le couloir deux jours plus tard, et son acheteur a déménagé sur un autre pont.
+pp.22657b24	donné
+pp.e0633d1f	vendu
+pp.fe116eb4	 Vous avez aussi tenu parole (+
+pp.beeac299	 Vous aviez dit que vous verriez ce que vous pouviez faire, et vous l'avez fait (+
+pp.df83e2c1	 Votre promesse a tenu (+
+pp.db4c7a99	 Les gens ont remarqué que vous avez tenu parole (+
+pp.b661a95d	 avait besoin de médicaments pour l'enfant. Ce que vous avez 
+pp.00e040d8	 ne l'a pas aidée. L'enfant est toujours malade.
+pp.925acf2c	Une enfant meurt en attendant des médicaments
+pp.4347b44b	Une enfant des strates inférieures est morte dans la nuit. Son parent affirme qu'une boutique du couloir a aidé, mais trop peu, trop tard.
+pp.00963f37	L'enfant malade est morte. Ce que vous avez 
+pp.4a555195	 n'a pas suffi. 
+pp.f709acc1	 ne vous en veut pas, mais le couloir l'a vu.
+pp.fac326ba	L'enfant malade tient bon, mais ne va pas mieux. 
+pp.ef7fe845	 a fait durer ce que vous avez 
+pp.057ea2aa	 aussi longtemps que possible. Une nouvelle visite est probable.
+pp.030b48d0	L'enfant malade s'en sort
+pp.8b6b3cf6	Une enfant des strates inférieures, abandonnée par la file d'attente de la clinique, est de nouveau sur pied. Son parent remercie une boutique du couloir qui a 
+pp.58f90c38	 ce que la clinique n'a pas pu fournir.
+pp.f947e3a7	L'enfant malade se rétablit. Les strates inférieures l'ont appris : réputation en hausse.
+pp.5f35d540	Les médicaments d'une boutique du couloir sauvent trois enfants
+pp.e8788d97	Un parent des strates inférieures a partagé les médicaments en trop d'une boutique du couloir avec deux autres enfants malades du même pont. Tous trois se rétablissent.
+pp.35d02f14	Vous avez 
+pp.91d8c6ba	 plus qu'il n'en fallait pour un seul enfant. 
+pp.23f74c1a	 a partagé le reste avec deux autres enfants malades du pont. Tous trois se rétablissent : réputation des strates inférieures en forte hausse.
+pp.d2828c63	Un homme se vide de son sang dans un couloir
+pp.e0b2cda6	Un homme blessé par balle est mort dans un couloir des strates inférieures. Il avait été rafistolé dans une boutique du couloir, et mal.
+pp.49f20bdf	 est mort malgré tout. Ce que vous avez 
+pp.26436abe	 n'a pas suffi à arrêter l'hémorragie. Ses proches savent que vous avez essayé.
+pp.7172c5d8	 a regagné les siens, de justesse. Il boitera toute sa vie. Le marché noir a remarqué votre aide.
+pp.65dd914e	 a regagné les siens. Le marché noir vous doit une faveur ; la Sécurité cherche qui l'a soigné.
+pp.0b70d6fc	La Sécurité a suivi la traînée de sang du blessé jusqu'à votre porte : inspections plus tôt pendant 3 jours.
+pp.9e037f6c	Blessure de gang soignée en douce
+pp.7d966709	Un passeur du marché noir, blessé par balle lors d'une querelle de territoire, est de nouveau sur pied. Son équipe affirme qu'une boutique du couloir l'a soigné sans rien demander.
+pp.f154bbf5	 est complètement remis sur pied, et son équipe a remarqué tout ce que vous avez fait. Réputation auprès du marché noir en forte hausse, et toute rancune envers vous est oubliée. La Sécurité pose des questions.
+pp.2888220a	Overdose enrayée dans un couloir
+pp.22185dd0	Un addict effondré dans les strates inférieures a été ranimé par un voisin muni d'un injecteur de Naloxgone. L'injecteur venait d'une boutique du couloir qui les distribuait gratuitement.
+pp.427a76aa	 a fait une overdose avec ce que vous avez 
+pp.7549da49	, mais un voisin avait l'un des injecteurs de Naloxgone que vous avez distribués. {They} a survécu. Réputation des strates inférieures en légère hausse.
+pp.5e385be0	Overdose dans les strates inférieures
+pp.6b5835ac	Un addict a été retrouvé mort, une dose fraîchement achetée dans une boutique du couloir encore en poche.
+pp.ae137008	. Une telle quantité d'un coup ne pouvait que mal finir
+pp.6bce3820	. Réputation des strates inférieures en baisse.
+pp.5edc33e3	 n'a pas tout consommé : {they} revend ce que vous avez 
+pp.92d0a8e7	 dans le couloir. Le marché noir apprécie ; la Sécurité et les voisins, non.
+pp.7d87473b	 voulait une dose mais a reçu un repas de votre part. {They} consomme toujours, mais {they} est passé{e} vous remercier.
+pp.07a8022f	Un addict se fait admettre en clinique
+pp.0cac698a	Un addict des strates inférieures s'est présenté dans une clinique cette semaine. Il dit qu'un commerçant du couloir l'a traité comme un être humain.
+pp.2b61ebee	 s'est fait admettre en clinique. {They} a raconté au personnel que vous l'aviez traité{e} avec humanité : réputation des strates inférieures en hausse.
+pp.8e106f95	 raconte aux autres consommateurs que vous vendez sans poser de questions.
+pp.2e7aa88b	Les commerçants du couloir s'arment
+pp.a8f22081	Les commerçants d'un couloir des strates inférieures ont formé une milice après que l'un d'eux a distribué du matériel acheté dans une boutique voisine. Les braquages diminuent ; la Sécurité est mécontente.
+pp.542b0e6c	Ce que vous avez 
+pp.b262ca61	 a armé plus d'une boutique. Le couloir a formé une milice : réputation des strates inférieures en hausse, mais la Sécurité n'aime pas les commerçants armés.
+pp.a89664be	Un commerçant repousse des braqueurs
+pp.633f7226	Un commerçant des strates inférieures a repoussé deux braqueurs armés grâce à du matériel acheté chez un confrère la même semaine.
+pp.0e006be9	 a utilisé ce que vous avez 
+pp.5259c899	 pour empêcher un braquage. Le couloir est reconnaissant : réputation en hausse.
+pp.95b83f24	Les braqueurs ne sont jamais revenus à l'échoppe du Commerçant angoissé. On s'y sent plus en sécurité, et on le dit.
+pp.808206d1	 a emporté ce que vous avez 
+pp.54809a55	 et a tenu toute la semaine. {They} semble plus calme.
+pp.0b3f5faa	 a reçu un peu de votre part. Ça a duré un jour. {They} est reconnaissant{e}, mais rien n'a changé.
+pp.78f3692a	 a fait durer ce que vous avez 
+pp.aa49de8f	 aussi longtemps que possible. Deux jours, peut-être. {They} vous salue toujours d'un signe de tête dans l'escalier.
+pp.2099d595	 l'a aidé{e} le temps d'une soirée. Le lendemain matin, {they} était revenu{e} au point de départ.
+pp.98efc870	Le bruit a couru que vous aviez aidé 
+pp.c1887413	 alors qu'{they} était vraiment dans le besoin. Réputation des strates inférieures en hausse.
+pp.019cec88	 a raconté à tout l'escalier ce que vous avez fait. Des gens qui ne s'étaient jamais arrêtés à votre comptoir y regardent à deux fois. Réputation des strates inférieures en hausse.
+pp.91604844	Le couloir a appris que vous n'aviez pas renvoyé 
+pp.077aa259	 sans rien. Ici en bas, ça compte. Réputation des strates inférieures en hausse.
+pp.1a2cc519	 est de nouveau sur pied pour l'instant et parle de votre boutique à qui veut l'entendre. Réputation des strates inférieures en hausse.
+pp.81bbc439	Une famille se relève
+pp.1baeaae1	Une famille des strates inférieures à court de tout affirme qu'une boutique du couloir lui a 
+pp.7afb5ac6	 de quoi tenir jusqu'à la fin du mois.
+pp.0924732a	 de quoi vraiment s'en sortir, et {they} le raconte à tout le monde. Réputation des strates inférieures en hausse.
+pp.1c5e30a3	 a tenu tout le mois grâce à ce que vous avez 
+pp.3bc0d95e	. {They} dit que le couloir vous doit une faveur, et le couloir semble d'accord. Réputation des strates inférieures en hausse.
+pp.217b649b	Grâce à vous, 
+pp.c4d0f2e6	 n'a pas eu à choisir entre le loyer et la nourriture ce mois-ci. Ce genre de nouvelle circule. Réputation des strates inférieures en hausse.
+pp.2650665f	Un habitant retrouvé mort sur le pont 4
+pp.f745a774	Un habitant des strates inférieures a été retrouvé mort dans sa cabine après une rupture. Un voisin affirme qu'il était allé chercher de l'aide dans une boutique du couloir et qu'on l'avait renvoyé.
+pp.4b5338be	 que vous aviez renvoyé{e} a été retrouvé{e} mort{e}. Les strates inférieures savent qu'{they} était venu{e} vous voir en premier : réputation en baisse.
+pp.d593d07f	Une enfant des strates inférieures, abandonnée par la file d'attente de la clinique, est de nouveau sur pied. Son parent remercie une boutique du couloir qui a vendu ce que la clinique n'a pas pu fournir.
+pp.1d9e08a5	L'enfant malade pour qui vous avez vendu des médicaments se rétablit. Les strates inférieures l'ont appris : réputation en hausse.
+pp.24cc6de5	Une enfant des strates inférieures est morte dans la nuit. Son parent affirme que la boutique du couloir avait ce qu'il lui fallait et a refusé de le vendre.
+pp.8cb9ec33	Le parent venu pour une enfant malade
+pp.31c47d0e	 est reparti{e} de votre boutique sans le médicament. L'enfant dont {they} s'occupait est morte, et {they} raconte à tout le monde que vous l'aviez et avez refusé de le vendre : réputation des strates inférieures en baisse.
+pp.759fc2ea	 a trouvé le médicament ailleurs. {They} n'oubliera pas que vous l'avez renvoyé{e}.
+pp.6d23b363	L'homme blessé que vous avez soigné
+pp.fc05f1f1	Un homme blessé par balle est mort dans un couloir des strates inférieures, à quelques pas d'une boutique qui avait refusé de le servir. La Sécurité ne cherche pas de témoins.
+pp.a1a805b6	L'homme blessé
+pp.4d4ba98e	 que vous avez renvoyé s'est vidé de son sang dehors. Ses proches savent à quelle porte il a frappé : réputation auprès du marché noir en baisse.
+pp.26d06c08	 a trouvé de l'aide ailleurs. Il a dit aux siens que vous lui aviez fermé la porte au nez.
+pp.08ca524a	L'Addict désespéré
+pp.f4c910fe	 a fait une overdose avec ce que vous avez vendu, mais un voisin avait l'un des injecteurs de Naloxgone que vous avez distribués. {They} a survécu. Réputation des strates inférieures en légère hausse.
+pp.866ec4af	 a fait une overdose avec ce que vous avez vendu. Réputation des strates inférieures en baisse.
+pp.6cc8ad68	 n'a pas digéré votre refus et a forcé la caisse pendant la nuit : 
+pp.199dabd0	 crédits envolés.
+pp.04ca9fd4	elle était vide, donc rien n'a été pris.
+pp.9ceebb40	Un commerçant des strates inférieures a repoussé deux braqueurs armés avec une arme achetée chez un confrère la même semaine.

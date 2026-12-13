@@ -5,20 +5,28 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 
-// Brazilian Portuguese for the game itself, not just the mod.
+// Brazilian Portuguese and Korean for the game itself, not just the mod.
 //
-// The game ships a Portuguese (Brazil) locale ("ptBR") with empty string
-// tables and leaves it out of the language menu. The mod holds a
-// translation of the game's own tables ("Table:entryId<TAB>text"); whenever
-// a ptBR table is loaded it gets those entries, and any entry nobody
-// translated gets the English one, so nothing ever shows a missing-text key.
-// The language menu gets "Português (Brasil)".
+// The game ships Portuguese (Brazil) ("ptBR") and Korean ("ko") locales with
+// empty string tables and leaves them out of the language menu (it already
+// has the fonts for both). The mod holds a translation of the game's own
+// tables ("Table:entryId<TAB>text"); whenever such a table is loaded it gets
+// those entries, and any entry nobody translated gets the English one, so
+// nothing ever shows a missing-text key. The language menu gets both.
 public static class GameText
 {
-    public const string Code = "ptBR";
-    public const string Label = "Português (Brasil)";
+    private static readonly ValueTuple<string, string>[] Langs =
+    {
+        new ValueTuple<string, string>("ptBR", "Português (Brasil)"),
+        new ValueTuple<string, string>("ko", "Korean"),
+    };
 
-    private static Dictionary<string, Dictionary<long, string>> _text;
+    public static bool Ours(string code)
+    {
+        return code != null && Array.Exists(Langs, x => x.Item1 == code);
+    }
+
+    private static readonly Dictionary<string, Dictionary<string, Dictionary<long, string>>> _texts = new Dictionary<string, Dictionary<string, Dictionary<long, string>>>();
     private static readonly ConditionalWeakTable<StringTable, object> Done = new ConditionalWeakTable<StringTable, object>();
     private static bool _hooked;
 
@@ -27,7 +35,7 @@ public static class GameText
         try
         {
             Locale l = LocalizationSettings.InitializationOperation.IsDone ? LocalizationSettings.SelectedLocale : null;
-            return l != null && l.Identifier.Code == Code;
+            return l != null && Ours(l.Identifier.Code);
         }
         catch (Exception)
         {
@@ -35,19 +43,20 @@ public static class GameText
         }
     }
 
-    // The game's lines live in Localization/ptBR.csv next to the mod's own,
+    // The game's lines live in Localization/<code>.csv next to the mod's own,
     // keyed "game:<Table>:<entry id>" (the game reads that file for us).
-    private static Dictionary<string, Dictionary<long, string>> Text()
+    private static Dictionary<string, Dictionary<long, string>> Text(string code)
     {
-        if (_text != null)
+        Dictionary<string, Dictionary<long, string>> _text;
+        if (_texts.TryGetValue(code, out _text))
         {
             return _text;
         }
 
-        _text = new Dictionary<string, Dictionary<long, string>>();
+        _texts[code] = _text = new Dictionary<string, Dictionary<long, string>>();
         LoadedMod mod = ModLoader.Mods.Find(m => m.Manifest.ID == Wild.ModId);
         Dictionary<string, string> all;
-        if (mod == null || mod.Localization == null || !mod.Localization.TryGetValue(Code, out all))
+        if (mod == null || mod.Localization == null || !mod.Localization.TryGetValue(code, out all))
         {
             return _text;
         }
@@ -79,7 +88,7 @@ public static class GameText
         return _text;
     }
 
-    // Fills one loaded ptBR table (once per table object: Unity drops and
+    // Fills one loaded table of ours (once per table object: Unity drops and
     // reloads tables whenever the language changes).
     public static void Fill(string tableName)
     {
@@ -91,7 +100,7 @@ public static class GameText
         LocalizedStringDatabase db = LocalizationSettings.StringDatabase;
         Locale pt = LocalizationSettings.SelectedLocale;
         Locale en = LocalizationSettings.AvailableLocales.GetLocale("en");
-        if (db == null || pt == null || en == null || pt.Identifier.Code != Code)
+        if (db == null || pt == null || en == null || !Ours(pt.Identifier.Code))
         {
             return;
         }
@@ -111,7 +120,7 @@ public static class GameText
         }
 
         Dictionary<long, string> ours;
-        Text().TryGetValue(tableName, out ours);
+        Text(pt.Identifier.Code).TryGetValue(tableName, out ours);
         int translated = 0;
         foreach (StringTableEntry e in english.Values)
         {
@@ -130,7 +139,7 @@ public static class GameText
             mine.IsSmart = e.IsSmart;
         }
 
-        UnityEngine.Debug.Log("[MoreConsequences] pt-BR: " + tableName + " " + translated + "/" + english.Count + " translated");
+        UnityEngine.Debug.Log("[MoreConsequences] " + pt.Identifier.Code + ": " + tableName + " " + translated + "/" + english.Count + " translated");
     }
 
     private static readonly string[] Tables = { "NetworkUpgrade", "Dialogue", "PhoneDialogue", "Hint", "Mechanic", "MainMenu", "UI", "Tutorial", "RepPerkTable", "NewGame", "Interactable", "ClientName", "PerkTable", "Item" };
@@ -140,7 +149,7 @@ public static class GameText
         // The game has set its language: asking for it is safe from now on
         // (the mod's own text on the main menu, like its settings, follows it).
         Tr.Ready = true;
-        if (l == null || l.Identifier.Code != Code)
+        if (l == null || !Ours(l.Identifier.Code))
         {
             return;
         }
@@ -202,22 +211,30 @@ public static class GameText
         if (menu != null)
         {
             var list = new List<ValueTuple<string, string>>((ValueTuple<string, string>[])menu.GetValue(null));
-            if (!list.Exists(x => x.Item1 == Code))
+            foreach (ValueTuple<string, string> lang in Langs)
             {
-                list.Add(new ValueTuple<string, string>(Code, Label));
-                menu.SetValue(null, list.ToArray());
+                if (!list.Exists(x => x.Item1 == lang.Item1))
+                {
+                    list.Add(lang);
+                }
             }
+
+            menu.SetValue(null, list.ToArray());
         }
 
         System.Reflection.FieldInfo auto = HarmonyLib.AccessTools.Field(typeof(LocHelper), "AUTO_DETECT_LOCALES");
         if (auto != null)
         {
             var codes = new List<string>((string[])auto.GetValue(null));
-            if (!codes.Contains(Code))
+            foreach (ValueTuple<string, string> lang in Langs)
             {
-                codes.Add(Code);
-                auto.SetValue(null, codes.ToArray());
+                if (!codes.Contains(lang.Item1))
+                {
+                    codes.Add(lang.Item1);
+                }
             }
+
+            auto.SetValue(null, codes.ToArray());
         }
     }
 }
@@ -268,7 +285,7 @@ public static class ItemText
                 return;
             }
 
-            if (code == GameText.Code)
+            if (GameText.Ours(code))
             {
                 GameText.Fill("Item");
             }

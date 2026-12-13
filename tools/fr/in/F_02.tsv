@@ -1,0 +1,119 @@
+varDlg_thief_heat_4	Tense times are good for business, if you know where to sell. Figured that's here.
+varDlg_thief_heat_5	Lot of nervous energy in the air lately. Let's not add to it - just the trade, then I'm out.
+varDlg_thief_eventharsh_1	Security's been crawling everywhere lately. Had to take three different routes just to get here clean.
+varDlg_thief_eventharsh_2	Rough time to be carrying merchandise like this, with patrols the way they are. Let's be quick.
+varDlg_thief_eventharsh_3	Everyone's laying low with security cracking down this hard. Smart move, honestly.
+varDlg_thief_eventharsh_4	Checkpoints everywhere right now. I'm taking a real risk just standing here.
+varDlg_thief_eventharsh_5	Heard they're really tightening the screws lately. Figures I'd have a full load right now.
+varDlg_thief_eventlenient_1	Security's practically looking the other way lately. Good time to be in my line of work.
+varDlg_thief_eventlenient_2	Patrols have thinned right out. Haven't had this easy a run in a while.
+varDlg_thief_eventlenient_3	Nobody's checking much of anything these days. Works out well for both of us.
+varDlg_thief_eventlenient_4	Things have gone quiet up top, which means business picks up down here.
+varDlg_thief_eventlenient_5	Not complaining about the lighter security, but it makes you wonder what's slipping through.
+varDlg_supplier_normal_1	Got a fresh run of supplies, straight off the lower-level routes. You buying today?
+varDlg_supplier_normal_2	Been hauling this load half the day. Make it worth the trip and we'll both walk away happy.
+varDlg_supplier_normal_3	Same reliable delivery as always. What do you need restocked?
+varDlg_supplier_normal_4	Running my usual circuit. Figured your shelves could use a top-up.
+varDlg_supplier_normal_5	Honest supply, honest prices. Let's see what you need.
+varDlg_supplier_good_1	You're one of the easiest stops on my whole route. Appreciate a shopkeeper who doesn't haggle me into the ground.
+varDlg_supplier_good_2	Saved you first pick of the good batch this time. You've earned that much by now.
+varDlg_supplier_good_3	I tell the other runners this is a reliable stop. Don't make a liar out of me.
+varDlg_supplier_good_4	Back again, same time as usual. You can set a clock by this delivery by now.
+varDlg_supplier_good_5	Trust goes both ways on my route, and you've more than earned yours.
+varDlg_supplier_bad_1	Keeping this delivery short today. Heard enough about this place to want to be quick about it.
+varDlg_supplier_bad_2	I almost rerouted around this stop after what I heard. Let's just get the supplies moved.
+varDlg_supplier_bad_3	No trouble today, alright? I've got a whole route left to run.
+varDlg_supplier_bad_4	My supervisor flagged this storefront after what happened here. I'm still coming, but I'm watching myself.
+varDlg_supplier_bad_5	Word travels on my route faster than you'd think. Let's just handle the delivery.
+varDlg_supplier_heat_1	Heard there's been real trouble around here lately. Doesn't change the delivery schedule, but it's on my mind.
+varDlg_supplier_heat_2	Everyone on my route's been talking about how rough things have gotten. Stay safe out there.
+varDlg_supplier_heat_3	Tense week all around, from what I'm hearing. Let's just get this delivery done.
+varDlg_supplier_heat_4	I'll admit I double-checked the manifest before coming here, given the recent talk.
+varDlg_supplier_heat_5	Things feel a little heavier than usual lately. Hope that's not catching up to your storefront.
+varDlg_supplier_eventharsh_1	Security's been stopping every cart on my route lately. Made this delivery twice as long.
+varDlg_supplier_eventharsh_2	Had to show my manifest to three separate checkpoints just to get here. Ridiculous, honestly.
+varDlg_supplier_eventharsh_3	Everyone's route is getting squeezed with security cracking down like this. Let's not linger.
+varDlg_supplier_eventharsh_4	Patrols are thick on the ground right now. At least you're a quick, easy stop.
+varDlg_supplier_eventharsh_5	Supply runs are a nightmare with all these checkpoints lately. Let's make this one count.
+varDlg_supplier_eventlenient_1	Barely got stopped once on the whole route today. Nice change of pace.
+varDlg_supplier_eventlenient_2	Security's eased off lately, from what I've seen. Good for my delivery times, at least.
+varDlg_supplier_eventlenient_3	Fewer checkpoints means I can actually run my full route on schedule for once.
+varDlg_supplier_eventlenient_4	Things have gone quiet lately. Makes deliveries like this a lot less stressful.
+varDlg_supplier_eventlenient_5	Can't remember the last time my route was this easy. I'll take it while it lasts.
+varDlg_foodthief_normal_1	Got food that fell off someone else's shipment manifest. Nobody's going to miss it. Buying?
+varDlg_foodthief_normal_2	Rations don't ask where they came from, and neither should you. Good price, no questions.
+varDlg_foodthief_normal_3	Lifted this off a supply run that won't be reporting it missing. Interested?
+varDlg_foodthief_normal_4	Plenty of mouths to feed down here, and plenty of supply trucks that don't lock their cargo right.
+varDlg_foodthief_normal_5	Fresh enough, and cheaper than it should be. You know why.
+varDlg_foodthief_good_1	You never ask the questions that'd make this awkward. I appreciate that more than you'd think.
+varDlg_foodthief_good_2	Brought you the better haul this time. You've never shorted me, so I'm not shorting you.
+varDlg_foodthief_good_3	Most storefronts pretend they don't know where this comes from. You just buy it. Respect.
+varDlg_foodthief_good_4	Back again - figured this was the easiest stop on my whole route by now.
+varDlg_foodthief_good_5	I don't trust many people with this line of work. You've made the short list.
+varDlg_foodthief_bad_1	Quick trade, no trouble. I remember what happened here, even if you'd rather I didn't.
+varDlg_foodthief_bad_2	Only came back because the price difference is worth the risk. Barely.
+varDlg_foodthief_bad_3	Keep this fast. I've heard enough about this storefront to want to be gone already.
+varDlg_foodthief_bad_4	I don't usually get nervous moving food, but this place is the exception.
+varDlg_foodthief_bad_5	My contacts warned me off this stop. Here I am anyway, against better judgment.
+varDlg_foodthief_heat_1	Whole station's jumpy lately, from what I hear. Good cover for moving stuff like this, honestly.
+varDlg_foodthief_heat_2	Heard there's been trouble around here recently. Let's just make this quick.
+varDlg_foodthief_heat_3	Everyone's on edge, which means fewer questions asked. Silver lining, I guess.
+varDlg_foodthief_heat_4	Tense week all around. Even easier to move supplies nobody's tracking closely right now.
+varDlg_foodthief_heat_5	Lot of nervous energy lately. Let's trade and I'll be on my way.
+varDlg_foodthief_eventharsh_1	Security's checking every cart on the lower levels lately. Had to reroute twice just to get here.
+varDlg_foodthief_eventharsh_2	Rough time to be hauling unmarked supplies, with security cracking down like this.
+varDlg_foodthief_eventharsh_3	Everyone's laying low with all these checkpoints. Smart, honestly, given what I'm carrying.
+varDlg_foodthief_eventharsh_4	Patrols are thick right now. Let's not linger longer than we have to.
+varDlg_foodthief_eventharsh_5	Figures I'd have a full haul right when they decided to tighten everything up.
+varDlg_foodthief_eventlenient_1	Security's barely looking twice at supply carts lately. Good timing for this kind of trade.
+varDlg_foodthief_eventlenient_2	Patrols have thinned out. Easiest run I've had in weeks.
+varDlg_foodthief_eventlenient_3	Nobody's checking manifests like they used to. Works out well for me.
+varDlg_foodthief_eventlenient_4	Things have gone quiet up top, which makes moving supplies a lot less stressful.
+varDlg_foodthief_eventlenient_5	Can't complain about the lighter security, even if it makes you wonder what's slipping through.
+varDlg_criminalthief_normal_1	I've got a list, and not a lot of time. What've you got that I actually need?
+varDlg_criminalthief_normal_2	Don't worry about what it's for. Just show me what's on the shelf.
+varDlg_criminalthief_normal_3	In and out, same as always. What's worth my money here today?
+varDlg_criminalthief_normal_4	Picking up supplies for a job. The less you know, the better for both of us.
+varDlg_criminalthief_normal_5	Cash in hand, questions left at the door. Show me what you've got.
+varDlg_criminalthief_good_1	You've never once asked what I need this stuff for. That's exactly why I keep coming back.
+varDlg_criminalthief_good_2	This is still the easiest stop on my list. No hassle, no questions, every time.
+varDlg_criminalthief_good_3	Figured I'd come straight here first. You've never once let me down.
+varDlg_criminalthief_good_4	Same arrangement as always, right? You know I only deal where it's worth my while.
+varDlg_criminalthief_good_5	I don't trust many storefronts with what I buy. This one's earned it.
+varDlg_criminalthief_bad_1	Let's keep this fast and quiet. I remember what happened here, even if you'd rather I didn't.
+varDlg_criminalthief_bad_2	No sudden moves. I've heard the stories about this place, and I believe them now.
+varDlg_criminalthief_bad_3	Only here because my list says so. Let's not make this complicated.
+varDlg_criminalthief_bad_4	I used to not think twice walking in here. That's changed. Let's just finish this.
+varDlg_criminalthief_bad_5	Heard what happened here. Figured I'd see for myself. Make this quick.
+varDlg_criminalthief_heat_1	Whole station's on edge lately, from what I hear. Works in my favor - nobody's watching close.
+varDlg_criminalthief_heat_2	Heard there's been real trouble around here. Didn't stop me coming, but it's noted.
+varDlg_criminalthief_heat_3	Everyone's jumpy right now. Good. Means fewer people paying attention to what I'm buying.
+varDlg_criminalthief_heat_4	Tense week all around. Let's just get this transaction over with.
+varDlg_criminalthief_heat_5	Lot of nervous energy in the air. Doesn't change my list, just my pace.
+varDlg_criminalthief_eventharsh_1	Security's been stopping everyone on sight lately. Had to plan a longer route just to get here.
+varDlg_criminalthief_eventharsh_2	Rough time to be buying what I'm buying, with security cracking down like this.
+varDlg_criminalthief_eventharsh_3	Checkpoints everywhere right now. Let's make this fast before I'm noticed.
+varDlg_criminalthief_eventharsh_4	Patrols are thick on the ground. I'd rather not be seen loitering here.
+varDlg_criminalthief_eventharsh_5	Figures they'd tighten everything up right when I actually need supplies.
+varDlg_criminalthief_eventlenient_1	Security's barely paying attention lately. Good timing for my kind of shopping list.
+varDlg_criminalthief_eventlenient_2	Patrols have thinned right out. Easiest I've had it in weeks.
+varDlg_criminalthief_eventlenient_3	Nobody's checking much of anything these days. Works out well for me.
+varDlg_criminalthief_eventlenient_4	Things have gone quiet lately. Makes a list like mine a lot easier to fill.
+varDlg_criminalthief_eventlenient_5	Can't complain about the lighter security, though it makes you wonder what else is getting through.
+fieldmanual_rent_title	Mentor's Note: Rent and the Vultures
+fieldmanual_rent_body	Whatever you're paying - rent to a landlord, or the weekly bite from a mortgage - it's the same clock. One number counts down every single day, no matter which of the two you're on.\n\nMiss it once while you can't cover it and you'll hear about it from whoever comes to collect. Miss it when you genuinely can't pay, and that's how a run actually ends - not a bullet, a missed payment. Keep an eye on what's due before it's due, not after.
+fieldmanual_rent_signature	-- the previous owner
+fieldmanual_violence_title	Mentor's Note: On Violence
+fieldmanual_violence_body	Shooting a customer - dead or just winged - was never going to be free. Their people hear about it, and your standing with them drops the moment it happens.\n\nOnce, in isolation, it stings and that's the end of it. Make a habit of it in the same stretch of time, though, and each one after the first lands harder than the last - the street doesn't forgive a pattern the way it forgives a single bad night. Wanted names with a poster on them are a different book entirely, kept by different people - this is about everyone else who walks in off the floor.
+fieldmanual_violence_signature	-- the previous owner
+fieldmanual_heat_title	Mentor's Note: On the Streets Getting Hot
+fieldmanual_heat_body	Here's the part most people never connect: a recent run of trouble in the shop doesn't just cost you standing - it shortens how long you've actually got before the next inspection walks in. The more of it, recently, the sooner they show.\n\nIt stacks with whatever the news is already saying about security too (see the other note on that) - a shooting during an actual crackdown is worse than either one alone. Keep your hands off the trigger for a stretch and it does fade - this isn't a debt you carry forever, just one you're paying right now.
+fieldmanual_heat_signature	-- the previous owner
+fieldmanual_informant_title	Mentor's Note: On the Informant Racket
+fieldmanual_informant_body	Paying into that 'informant' contact used to mean inspections stopped existing as far as you were concerned - no warning needed because there was nothing left to warn you about, as far as you knew.\n\nThat's not how it works anymore. You'll still get the early heads-up pulled out from under you - the days-ahead warning that used to give you time to prepare is gone. But the last one, the one that says it's actually happening, still gets through. Real reduced risk. Not the same as none.
+fieldmanual_informant_signature	-- the previous owner
+fieldmanual_suppliers_title	Mentor's Note: On Suppliers
+fieldmanual_suppliers_body	For food, medicine, and raw materials, the supplier you get each day used to be a coin flip, weighted by how the gangs feel about you - sometimes the honest one, sometimes the one who'll rob you blind on price.\n\nGet the right piece of equipment actually running in the back, and that gamble stops - you start getting the better source, reliably, no more flip. Household goods and luxury goods don't work that way - there's no machine to buy for either. You earn those by actually running real stock of that kind out on the shelves, not by purchasing your way in.
+fieldmanual_suppliers_signature	-- the previous owner
+fieldmanual_regulars_title	Mentor's Note: On Regulars and Grudges
+fieldmanual_regulars_body	People remember, in their own blunt way. Shoot the type of person who walks through that door, and the next one of their kind who shows up trades with you like they already know - worse prices, less trust, every time, until it's practically not worth dealing with them at all.\n\nTreat the same kind of customer fair, trade after trade, and the opposite happens, slowly - a little warmer each visit. It never runs away from you in either direction, but it's real, and it's remembered.
