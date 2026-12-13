@@ -345,16 +345,16 @@ public static class Gunpoint
         int fury = p.Fury > 0 ? p.Fury : 2;
         Dialogue head = new Dialogue();
         Dialogue ask = head.SetText("CLIENT", fury >= 3
-            ? One(Tr.T("Go on. You already did it to ") + first + ".", Tr.T("So this is what ") + first + Tr.T(" saw last."), Tr.T("Finish it, then. Finish the family."))
-            : One(Tr.T("A gun? Over ") + first + "?", Tr.T("Of course. That's your answer to everything."), Tr.T("You'd shoot me too? For asking why?")));
+            ? One(string.Format(Tr.T("Go on. You already did it to {0}."), first), string.Format(Tr.T("So this is what {0} saw last."), first), Tr.T("Finish it, then. Finish the family."))
+            : One(string.Format(Tr.T("A gun? Over {0}?"), first), Tr.T("Of course. That's your answer to everything."), Tr.T("You'd shoot me too? For asking why?")));
 
         bool dares = Rng.Next(100) < Kin.DareOdds(p);
-        string threat = Tr.T("Let it go. Or you join ") + first + ".";
+        string threat = string.Format(Tr.T("Let it go. Or you join {0}."), first);
         AddOption(ask, "question", new Branch(Line(threat, dares
-            ? One(Tr.T("Then do it. Like you did ") + first + ".", Tr.T("You don't scare me. You took that from me too."), Tr.T("I'm not letting it go. Shoot or don't."))
+            ? One(string.Format(Tr.T("Then do it. Like you did {0}."), first), Tr.T("You don't scare me. You took that from me too."), Tr.T("I'm not letting it go. Shoot or don't."))
             : One(Tr.T("...Alright. Alright. I'm done. I won't come back."), Tr.T("I'll... let it go. Just let me walk out."), Tr.T("Okay. You win. I never came here."))),
             () => { s.Outcome = dares ? "defied" : "cowed"; if (dares) Kin.Defied(p, false); else Kin.Cowed(p); }));
-        AddOption(ask, "cancel", new Branch(Line(OutLabel, One(Tr.T("I'm going. Straight to Security."), Tr.T("Running, see? And telling everyone why."), Tr.T("You'll answer for ") + first + Tr.T(". And for this."))),
+        AddOption(ask, "cancel", new Branch(Line(OutLabel, One(Tr.T("I'm going. Straight to Security."), Tr.T("Running, see? And telling everyone why."), string.Format(Tr.T("You'll answer for {0}. And for this."), first))),
             () => { s.Outcome = "fled"; Kin.Defied(p, true); }));
         AddTrigger(ask, c);
         return head;

@@ -540,8 +540,8 @@ public static class Talk
             case "refused": return One(Tr.T("I threw your money back once. Don't offer it again."), Tr.T("I'm only here because nobody else has what I need. ") + k + Tr.T(" would hate this."));
             case "believed": return One(Tr.T("I asked around about ") + k + Tr.T(". Nobody's told me you lied. Yet."), Tr.T("If ") + k + Tr.T(" really drew first... I don't know. Just sell me what I need."));
             case "caught": return One(Tr.T("You lied to my face about ") + k + Tr.T(". Let's keep this short."), Tr.T("Liar. Ring it up and I'll go."));
-            case "cowed": return One(Tr.T("Last time you pointed a shotgun at me over ") + k + Tr.T(". Just sell me what I need."), Tr.T("I said I'd let it go. I lied to you, the way you lie to everyone."));
-            case "gun": return One(Tr.T("You pulled a gun on me over ") + k + Tr.T(". I'm still standing."), Tr.T("Shotgun's under the counter, I know. Ring it up."));
+            case "cowed": return One(string.Format(Tr.T("Last time you pointed a shotgun at me over {0}. Just sell me what I need."), k), Tr.T("I said I'd let it go. I lied to you, the way you lie to everyone."));
+            case "gun": return One(string.Format(Tr.T("You pulled a gun on me over {0}. I'm still standing."), k), Tr.T("Shotgun's under the counter, I know. Ring it up."));
             case "out": return One(Tr.T("You threw me out over ") + k + Tr.T(". I came back. Think about that."), Tr.T("Last time you told me to get out. I'm still here."));
             default: return null;
         }

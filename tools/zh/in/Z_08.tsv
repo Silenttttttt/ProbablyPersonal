@@ -1,3 +1,22 @@
+pp.33671e79	The clinic has no child under 
+pp.ed07d47c	's name. The story was an act.
+pp.38708796	 It was a con: helping earned you nothing.
+pp.85f38ec1	: you promised to see what you could do, and what you handed over was barely a gesture. Lower Levels reputation -1.
+pp.fb8427d6	 expected more after "I'll see what I can do". What you gave won't last {them} the day. Lower Levels reputation -1.
+pp.85737478	"I'll see what I can do" turned out to mean almost nothing for 
+pp.ba38d5aa	. {They} noticed. Lower Levels reputation -1.
+pp.bc6fc404	 is telling people your promises come cheap: what you gave was a fraction of what {they} needed. Lower Levels reputation -1.
+pp.bf3dd5af	 heard about it too.
+pp.dd4f0af8	: you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no.
+pp.18c14f21	You promised 
+pp.0ba1da6d	 you'd see what you could do. You did nothing, and {they} waited for it.
+pp.461bf62e	 told the stairwell you promised help and never delivered. {They} won't ask twice.
+pp.17600b10	"I'll see what I can do", you told 
+pp.8c30101a	. Nothing came of it, and the corridor knows.
+pp.c9e5e61a	 Lower Levels reputation 
+pp.64dd33c4	 knows you had nothing {they} needed. You said so, and nobody holds it against you.
+pp.4329e27f	You told 
+pp.47f6bf68	 straight you had nothing for {them}. {They} went elsewhere without a grudge.
 pp.5745f3d3	 left with nothing, but not with a grudge: your shelves really were bare of what {they} needed.
 pp.4c89fa4f	Nobody blames a shop for empty shelves. 
 pp.85c4d1ec	 says you were honest with {them}.
@@ -173,6 +192,17 @@ pp.8e89f0d2	You put {them} down at this counter.
 pp.cbc7066b	Look at me. That's all I came for.
 pp.824c13a9	 gave Security a statement about 
 pp.bb1065ae	's death. Your manslaughter record grows, and inspections come sooner.
+pp.9a6c8e9e	Shopkeeper pulls gun on mourner
+pp.95bc9c9c	A Lower Levels shopkeeper held a shotgun on the relative of a customer who died at the same counter.
+pp.046169ef	 backed down. Lower Levels reputation -2.
+pp.fc721a62	{0} backed down from the shotgun and won't come about {1} again.
+pp.0876a2b8	{They} went to Security anyway, the moment {they} were out the door.
+pp.3d9ed8d2	{They} kept away from Security, out of fear.
+pp.64c502d7	 The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2.
+pp.7a4f9134	 ran to Security. Lower Levels reputation -3.
+pp.ff936607	 called your bluff. Lower Levels reputation -3.
+pp.0ce827fe	 ran from the shotgun straight to Security, and told everyone on the way how you answer for {0} (Lower Levels reputation -3).
+pp.61a3bbcf	 stared down the shotgun over {0}, went to Security, and {they}'ll be back. Lower Levels reputation -3.
 pp.c51ad21f	Take this, for 
 pp.3c2a49aa	{They} drew on me first.
 pp.b3d2e4fd	I'm sorry.
@@ -218,33 +248,3 @@ pp.12141a85	 half believes
 pp.1cdf8c6b	 drew on you. 
 pp.4298cc68	{They}'ll ask around.
 pp.eee680ba	 caught your lie. Lower Levels reputation -2.
-pp.101a93e7	 didn't believe 
-pp.313c413d	 drew on you
-pp.e35ce717	: everyone heard you'd held 
-pp.f8d99ae4	 at gunpoint first
-pp.5f1d4491	Now the whole corridor hears it from {them}: Lower Levels reputation -2.
-pp.3b40ea14	Get out of my shop.
-pp.3d553d2b	I'm going. You'll see me again.
-pp.2511cf97	 will be back. Lower Levels reputation -2.
-pp.aa95dd66	You threw 
-pp.1ba066d7	 out. 
-pp.2497abe4	{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.
-pp.70b1f15d	 has
-pp.a411f581	 have
-pp.eda1af0f	 turned on you too.
-pp.24d01e11	glad 
-pp.91c8ac42	 is gone
-pp.b322f36e	 has not come to see you yet about 
-pp.d3837e59	{They} will.
-pp.6197ab88	Touch 
-pp.60712eb0	 and you answer to 
-pp.7bb53370	 told Security what you sold {them}. It's on your file now.
-pp.7758c804	 told Security what you sold them. It's on your file now.
-pp.8137ba5d	' (group weight 
-pp.08f7afaa	no roll seen yet
-pp.5ff0cf00	nobody at the counter
-pp.a4c2a14f	, tier 
-pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
-pp.a95fc9dd	no budget warning yet
-pp.974c9d78	no person record
-pp.135fbb8f	, grudge 

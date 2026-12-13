@@ -1063,7 +1063,7 @@ public static class Kin
             Testify(p, first);
         }
 
-        Notice.Post(p.Name + Tr.T(" backed down. Lower Levels reputation -2."), Tagged(p, p.BloodFor) + Tr.T(" backed down from the shotgun and won't come about ") + first + Tr.T(" again. ") + (talks ? Pron.Fill(p, Tr.T("{They} went to Security anyway, the moment {they} were out the door.")) : Pron.Fill(p, Tr.T("{They} kept away from Security, out of fear."))) + Tr.T(" The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2."), Notice.Bad);
+        Notice.Post(p.Name + Tr.T(" backed down. Lower Levels reputation -2."), string.Format(Tr.T("{0} backed down from the shotgun and won't come about {1} again."), Tagged(p, p.BloodFor), first) + " " + (talks ? Pron.Fill(p, Tr.T("{They} went to Security anyway, the moment {they} were out the door.")) : Pron.Fill(p, Tr.T("{They} kept away from Security, out of fear."))) + Tr.T(" The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2."), Notice.Bad);
     }
 
     // They dared you, or ran: straight to Security, and they're back.
@@ -1086,8 +1086,8 @@ public static class Kin
         }
 
         Notice.Post(p.Name + (ran ? Tr.T(" ran to Security. Lower Levels reputation -3.") : Tr.T(" called your bluff. Lower Levels reputation -3.")),
-            Tagged(p, p.BloodFor) + (ran ? Tr.T(" ran from the shotgun straight to Security, and told everyone on the way how you answer for ") + first + Tr.T(" (Lower Levels reputation -3).")
-                : Tr.T(" stared down the shotgun over ") + first + Pron.Fill(p, Tr.T(", went to Security, and {they}'ll be back. Lower Levels reputation -3."))), Notice.Bad);
+            Tagged(p, p.BloodFor) + (ran ? string.Format(Tr.T(" ran from the shotgun straight to Security, and told everyone on the way how you answer for {0} (Lower Levels reputation -3)."), first)
+                : string.Format(Pron.Fill(p, Tr.T(" stared down the shotgun over {0}, went to Security, and {they}'ll be back. Lower Levels reputation -3.")), first)), Notice.Bad);
     }
 
     private static void AddReckoningChoices(Person p, Person dead, Dialogue ask)
