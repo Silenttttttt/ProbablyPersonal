@@ -126,6 +126,7 @@ public static class ModDataPersistence
         Naloxgone.Reset();
         BillyStory.Reset();
         NightShift.Reset();
+        ChengStory.Reset();
         Confiscation.Reset();
     }
 
@@ -151,6 +152,7 @@ public static class ModDataPersistence
         Naloxgone.Save(modData);
         BillyStory.Save(modData);
         NightShift.Save(modData);
+        ChengStory.Save(modData);
         Confiscation.Save(modData);
     }
 
@@ -173,6 +175,7 @@ public static class ModDataPersistence
         Clerk.Load(modData);
         Naloxgone.Load(modData);
         BillyStory.Load(modData);
+        ChengStory.Load(modData);
         NightShift.Load(modData);
         Confiscation.Load(modData);
 

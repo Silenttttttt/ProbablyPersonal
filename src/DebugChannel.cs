@@ -66,6 +66,13 @@ public static class DebugChannel
                 return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
             case "selftest":
                 return SelfTest.Run();
+            case "cheng":
+            {
+                // cheng: Grandpa Cheng's story; cheng <stage>: jump to it (due today)
+                int cs;
+                if (rest.StartsWith("{")) { ChengStory.S = Newtonsoft.Json.JsonConvert.DeserializeObject<ChengState>(rest); }
+                return int.TryParse(rest, out cs) ? ChengStory.SetStage(cs) : ChengStory.Debug();
+            }
             case "shift":
             {
                 // shift: the night shift's state; night {json}: set it
@@ -312,7 +319,7 @@ public static class DebugChannel
         { "foodbank", StoreClientList.CreateFoodBankBuyer },
         { "blackmarket", StoreClientList.CreateCriminalBuyerThief },
         { "inventor", StoreClientListTier.CreateLowerInventor },
-        { "billy", StoreClientListUnused.CreateBilly1 },
+        { "billy", () => BillyStory.Own(StoreClientListUnused.CreateBilly1) },
         { "billystory", BillyStory.Make },
         { "sarge", StoreClientListStory.CreateOffDutyOfficerBeer },
         { "leroy", StoreClientListWanted.CreateWanted9 },
@@ -320,6 +327,7 @@ public static class DebugChannel
         { "leroyreturn", () => NightShift.Queue("leroyreturn") },
         { "leroycadet", () => NightShift.Queue("leroycadet") },
         { "daughter", BillyStory.Daughter },
+        { "chengstory", ChengStory.Make },
         { "nellis", StoreClientUniqueList.Nellis2 },
         { "serpicoend", () => SerpicoStoryline.DebugConclusion(3) },
         { "iceminer", StoreClientListEvent.CreateIceMiner },

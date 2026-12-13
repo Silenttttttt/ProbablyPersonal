@@ -1,3 +1,6 @@
+pp.d6db8d82	Nightmare Dust
+pp.6f6dea01	Caffeine Pill
+pp.0e819240	Zyanide Pill
 pp.19e1007a	Birth Control Pill
 pp.00aef8b0	Fanta Pill
 pp.8a26dfcd	Nomore Injector
@@ -5,6 +8,39 @@ pp.b359d482	Lab-Grade
 pp.b1036bcd	Street-Cut 
 pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
 pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
+pp.139c0975	Grandpa Cheng left you his last food, to give to the food bank. A food bank buyer will come by in a few days.
+pp.106351d3	He told me his last food reached the food bank. Through you. That pleased him more than you'd think.
+pp.e522704d	His last food was meant for the food bank. I hear some of it ended up on your shelves instead.
+pp.2e88d08a	Sector shopkeeper dies
+pp.83b8bb04	"Grandpa" Cheng, who kept a small grocery in The Sector for forty years and sold below cost to anyone who couldn't pay, died in his sleep. His savings went to Lower Levels charities. His shutter stays down.
+pp.8ce46745	Hey, it's Sawyer.
+pp.0cf3ee2f	He told me about you. The shop that sold him food at a fair price when his supplier let him down.
+pp.1d8e00ea	The food bank lady told me. Parcels "from Grandpa Cheng, by way of the corner shop".
+pp.715fdc59	He asked you one thing, and you did it.
+pp.a295369f	My crew walks past your shop every night now. Anyone who tries anything answers to us.
+pp.58ae2de6	Sawyer's crew is watching your shop for Grandpa Cheng's sake: no food thieves for three weeks. Lower Levels reputation +3.
+pp.3346621c	I'll give the food bank what I made. {0}₵.
+pp.9a064ad2	...Alright. That's what he'd have wanted.
+pp.30a60794	You gave the food bank the {0}₵ you made on Grandpa Cheng's last food. Sawyer let it go.
+pp.07a2157e	It was free food. This is a shop.
+pp.f02ce71f	Then this is a warning, shopkeeper.
+pp.707efc58	you sold Grandpa Cheng's last food
+pp.87ccf426	Sawyer told the corridor you sold Grandpa Cheng's last food. Lower Levels reputation -4, and Sawyer holds it against you.
+pp.0f02bc2e	You know what the food bank got from his last pantry? {0} things. You sold {1} of them, for {2} credits.
+pp.d59dc4d1	He fed me when I was a kid. He gave you his last.
+pp.581c5e26	Did any of the old man's food make it to the food bank? ...Doesn't matter now.
+pp.dc121e50	If his regulars come by, go easy on them. They've got nowhere else.
+pp.bf48af5f	Sawyer came by about Grandpa Cheng. His regulars have nowhere else to go now.
+pp.b4b85f58	One of Cheng's regulars
+pp.5c3b9b72	Grandpa Cheng's shutter is down for good.
+pp.4af394b5	Forty years I bought my rice there. He let me pay at the end of the month.
+pp.966b8e55	I don't have much. What can I get for it?
+pp.7f46e61b	A kid from The Sector
+pp.545ed689	Cheng's closed. He gave us the bruised fruit for free, me and my brother.
+pp.11a9a99a	Somebody said yours is the shop he talked about.
+pp.36c387b4	I've got a few credits. Is that enough for anything?
+pp.5a098b0d	Grandpa Cheng's regulars tell the corridor your shop kept his prices. Lower Levels reputation +2.
+pp.c7ee6ccc	Grandpa Cheng's regulars have found somewhere else to go, or nowhere.
 pp.d049fadc	<color=#6ecf5f>Player:</color> 
 pp.c9e573f4	Hey, what the hell?! You just killed a real person!
 pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
@@ -212,39 +248,3 @@ pp.d4e93d79	₵. Take it!
 pp.9babf604	nobody owes you money that's overdue. Wild would refund you.
 pp.cac8f890	 person owes
 pp.d88bbeed	 people owe
-pp.0d6fad8d	₵ that's overdue: 
-pp.199dc3ac	. You'd get about 
-pp.2ec29ce0	Wild's people visited 
-pp.f2cc0935	 about the 
-pp.a8b6f685	{they} owed you. {They} paid.
-pp.229a874c	Wild: debts collected
-pp.728ec898	Collected 
-pp.f887c102	 person
-pp.480baa14	 people
-pp.1318b3bb	. Wild's cut: 
-pp.7f16c31c	₵. Paid to you: 
-pp.a69335d6	\n\nWord travels: Lower Levels reputation -
-pp.602af5ee	Wild collected 
-pp.b122f933	₵ you were owed.
-pp.d8b3790f	Wild's people collected 
-pp.0c97ae32	 who owed you and kept 
-pp.e1532799	₵. They all hold it against you now.
-pp.0be96895	 Lower Levels reputation -
-pp.20b1deeb	Not my problem.
-pp.01c22500	Transaction logged. Present additional... sorry. Got anything else?
-pp.8a1f1b5a	Acquisition successful. Continue. ...I mean, great. Anything else?
-pp.3d920768	Acknowledged. Are further items... uh. Got more?
-pp.37b4559a	Credit reserves depleted. ...I'm out of money, I mean.
-pp.d6ad9066	Funds exhausted. Sorry. That's all I've got.
-pp.e1bc7fa4	Exchange complete. Do you require... Want anything else?
-pp.4cabf3df	Credits received. ...Thanks. Anything else?
-pp.33c18fef	Objective complete. I mean, that's everything.
-pp.97e5ad14	Requirements satisfied. Sorry. I'm all set.
-pp.2f781f60	This unit will now depart. I mean: goodbye.
-pp.63c3d8df	Disengaging. ...Bye. Take care.
-pp.61c44d16	Your cooperation is noted. Ha. Bye.
-pp.db83588e	1 day
-pp.39b8f4f5	The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well.
-pp.7f3969ab	The mortgage payment is due in 
-pp.828fc2c2	 and you can't cover it yet. Missing it risks losing the shop.
-pp.91b3be3a	Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop.

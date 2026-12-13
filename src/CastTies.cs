@@ -116,6 +116,8 @@ public static class CastTies
         Offscreen("billy", BillyDaughter, "Ada Lorne", true, "FACTION_UPPER_LEVEL", "child");
         Offscreen("eleanor", EleanorMother, "Vera Hale", true, "FACTION_UPPER_LEVEL", "parent");
         Offscreen("serpico", SerpicoSister, "Lena Serpico", true, "FACTION_LOWER_LEVEL", "sibling");
+        ModSafety.Try("CastTies.Eleanor", SyncEleanorMother);
+        ModSafety.Try("CastTies.Comrades", Comrades);
 
         // Everyone else: at least one person in their life.
         foreach (Person p in People.State.All.Values.ToList())
@@ -130,6 +132,89 @@ public static class CastTies
                 break;
             }
         }
+    }
+
+    // Whoever the story drove to the Revolution (Leroy turned down, Serpico's
+    // leak, Eleanor after her mother) ends up in the same cell: comrades, and
+    // Odin's people.
+    private static void Comrades()
+    {
+        List<Person> rev = new List<Person>();
+        if (NightShift.St.LeroyStage == 3)
+        {
+            Add(rev, Find("leroy"));
+        }
+
+        if (NightShift.SerpicoState() == 5)
+        {
+            Add(rev, Find("serpico"));
+        }
+
+        int choice, day;
+        EleanorChoice(out choice, out day);
+        if (choice == 2)
+        {
+            Add(rev, Find("eleanor"));
+        }
+
+        Person odin = Find("odin");
+        for (int i = 0; i < rev.Count; i++)
+        {
+            for (int j = i + 1; j < rev.Count; j++)
+            {
+                Kin.Tie(rev[i], rev[j], "crew");
+            }
+
+            if (odin != null && odin.Fate != People.Dead)
+            {
+                Kin.Tie(rev[i], odin, "follows");
+            }
+        }
+    }
+
+    private static void Add(List<Person> list, Person p)
+    {
+        if (p != null && p.Fate != People.Dead)
+        {
+            list.Add(p);
+        }
+    }
+
+    // Eleanor's mother follows Eleanor's story: in prison, freed into exile
+    // when the drive goes back, dead the morning the leak is printed.
+    private static void SyncEleanorMother()
+    {
+        Person m;
+        if (!People.State.All.TryGetValue(EleanorMother, out m) || m.Fate == People.Dead)
+        {
+            return;
+        }
+
+        int choice, day;
+        EleanorChoice(out choice, out day);
+        if (choice == 2 && People.Today() >= day + 1)
+        {
+            m.Fate = People.Dead;
+            m.FateDay = day + 1;
+            m.Role = Tr.T("Died in her cell");
+        }
+        else if (choice == 1)
+        {
+            m.Role = Tr.T("Exiled to the Lower Levels");
+            m.Faction = "FACTION_LOWER_LEVEL";
+        }
+        else if (string.IsNullOrEmpty(m.Role))
+        {
+            m.Role = Tr.T("In prison in the Upper Levels");
+        }
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static void EleanorChoice(out int choice, out int day)
+    {
+        StoreClientData d = PlayerStore.GetStoreClientData();
+        choice = d != null ? d.eleanorDriveChoice : 0;
+        day = d != null ? d.eleanorChoiceDay : 0;
     }
 
     // Someone the story names who has not walked in (yet).

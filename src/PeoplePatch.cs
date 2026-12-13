@@ -716,18 +716,31 @@ public static class People
         }
 
         string id = identifier.ToLowerInvariant();
+        // Joe Wild's visits about someone else (wild_grandpa_cheng) are his:
+        // he goes by his name, not theirs.
+        if (id.StartsWith("wild_", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        // A visit's id names whose visit it is first (sawyer_grandpa_cheng,
+        // sawyerButcherOffer are Sawyer's), so the earliest token wins.
+        string best = null;
+        int at = int.MaxValue;
         foreach (string token in KeyTokens)
         {
             // The Inventor's storyline ids all start with "inventor"; the
             // ordinary "Lower Level Inventor" walk-in (lowerInventor) is
             // somebody else and gets a name of their own.
-            if (token == "inventor" ? id.StartsWith(token, StringComparison.Ordinal) : id.Contains(token))
+            int i = token == "inventor" ? (id.StartsWith(token, StringComparison.Ordinal) ? 0 : -1) : id.IndexOf(token, StringComparison.Ordinal);
+            if (i >= 0 && i < at)
             {
-                return token;
+                best = token;
+                at = i;
             }
         }
 
-        return null;
+        return best;
     }
 
     // 2 = key character or wanted figure, 1 = one-of-a-kind visitor, 0 = one of many.

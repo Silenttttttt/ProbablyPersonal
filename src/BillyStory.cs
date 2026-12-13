@@ -55,6 +55,9 @@ public sealed class BillyState
     // shopkeeper he talks about, or to ask about the man found in the vents.
     public int DaughterDay = -1;
     public bool DaughterMet;
+    // Another mod sends Billy's cut visits itself: leave him to it, so he
+    // doesn't turn up twice with two different stories.
+    public bool Native;
 }
 
 public static class BillyStory
@@ -135,7 +138,7 @@ public static class BillyStory
     // off screen, then send Billy if his next visit is due.
     public static void OnGenerate(StoreClientManager manager)
     {
-        if (manager == null || (S.Stage == StageDone && !DaughterDue))
+        if (manager == null || S.Native || (S.Stage == StageDone && !DaughterDue))
         {
             return;
         }
@@ -184,6 +187,37 @@ public static class BillyStory
 
     // The visit for where the story is now (also used by the debug queue).
     public static StoreClient Make()
+    {
+        return Own(MakeVisit);
+    }
+
+    // Set while the mod itself builds one of his visits.
+    public static bool Making;
+
+    public static StoreClient Own(Func<StoreClient> make)
+    {
+        bool was = Making;
+        Making = true;
+        try
+        {
+            return make();
+        }
+        finally
+        {
+            Making = was;
+        }
+    }
+
+    // One of the game's Billy visits made by someone else.
+    public static void Seen()
+    {
+        if (!Making)
+        {
+            S.Native = true;
+        }
+    }
+
+    private static StoreClient MakeVisit()
     {
         StoreClient c;
         switch (S.Stage)
@@ -1011,7 +1045,7 @@ public static class BillyStory
 
     public static string Debug()
     {
-        return "billy stage " + S.Stage + " next " + S.NextDay + " fed " + S.Fed + "/" + S.Refused + "/" + S.Insulted + " visits " + S.HungryVisits + "/" + S.HungryTarget + " armed " + S.Armed + " lit " + S.Lit + " meds " + S.MedsBought + (S.MedsRefused ? " refused" : "") + " named " + S.Named + " caught " + S.Caught + " namedYou " + S.NamedYou + " resolve " + S.ResolveDay + " friend " + S.FriendVisits + " ref " + S.Reference + " hired " + S.Hired + " drifter " + S.DrifterVisits + "/" + S.DrifterFed + " face " + Face;
+        return "billy stage " + S.Stage + " next " + S.NextDay + " fed " + S.Fed + "/" + S.Refused + "/" + S.Insulted + " visits " + S.HungryVisits + "/" + S.HungryTarget + " armed " + S.Armed + " lit " + S.Lit + " meds " + S.MedsBought + (S.MedsRefused ? " refused" : "") + " named " + S.Named + " caught " + S.Caught + " namedYou " + S.NamedYou + " resolve " + S.ResolveDay + " friend " + S.FriendVisits + " ref " + S.Reference + " hired " + S.Hired + " drifter " + S.DrifterVisits + "/" + S.DrifterFed + " face " + Face + (S.Native ? " NATIVE" : "");
     }
 
     public static int Force = -1;
@@ -1101,5 +1135,28 @@ public static class BillyTradePatch
                 BillyStory.OnBoughtFromBilly(gameItem);
             }
         });
+    }
+}
+
+[HarmonyLib.HarmonyPatch]
+public static class BillyNativePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods()
+    {
+        foreach (string m in new[] { "CreateBilly1", "CreateBilly2", "CreateBilly3", "CreateBillySecOfficier" })
+        {
+            System.Reflection.MethodBase mb = HarmonyLib.AccessTools.Method(typeof(StoreClientListUnused), m);
+            if (mb != null)
+            {
+                yield return mb;
+            }
+        }
+    }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("BillyNativePatch", BillyStory.Seen);
     }
 }

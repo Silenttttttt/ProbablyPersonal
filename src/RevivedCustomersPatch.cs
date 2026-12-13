@@ -412,6 +412,7 @@ public static class RevivedCustomersBootstrapPatch
         ModHook.OnGenerateCustomerLate += RevivedCustomersHelper.MaybeSpawn;
         ModHook.OnGenerateCustomerLate += m => ModSafety.Try("BillyStory.OnGenerate", () => BillyStory.OnGenerate(m));
         ModHook.OnGenerateCustomerLate += m => ModSafety.Try("NightShift.OnGenerate", () => NightShift.OnGenerate(m));
+        ModHook.OnGenerateCustomerLate += m => ModSafety.Try("ChengStory.OnGenerate", () => ChengStory.OnGenerate(m));
     }
 }
 
