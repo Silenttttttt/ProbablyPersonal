@@ -64,6 +64,15 @@ pp.0bd7ecfd	offered (limit
 pp.5b116993	 could owe you the 
 pp.884639da	₵ instead
 pp.4328195a	 (credit up to 
+pp.322e1323	On their tab
+pp.f732370c	No tab: {0} already owes you {1}₵.
+pp.7d385d53	No tab: {0} didn't pay you last time.
+pp.187cbaf0	No tab: {0} holds a grudge against you.
+pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
+pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
+pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
+pp.4972c5fa	A debt to you? No. Take something off the counter instead.
+pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
 pp.ee07655e	 owes you 
 pp.dd05a524	₵ on tab.
 pp.2ce0c5e3	 took the goods and owes you 
@@ -239,12 +248,3 @@ pp.cc0280ba	People keep saying their relatives come home wrong. Smiling too much
 pp.bbdd2459	Everyone's got a cousin who's "not themselves" lately. It's not funny anymore.
 pp.ce42316e	An officer got shot at your counter, they say. Security's been in a mood ever since.
 pp.85ba53c8	Heard a Security officer took a bullet in here. Expect a lot more uniforms.
-pp.3f92ef09	An officer died at your counter. Somebody painted thanks on the wall on Deck 3. Security scrubbed it off twice.
-pp.20df2f2e	Security lost one of theirs in your shop. They're going to make the whole corridor pay for it.
-pp.c74126c0	The clinic made people sick. Bad supplies from some corridor shop, they're saying. Check your stock, will you?
-pp.5d9f3925	Heard patients got worse at the clinic, not better. Somebody sold them bad goods.
-pp.dfa95296	Someone on Deck 4 took too much of something. Bought it at a shop, they say. Heartbroken, poor thing.
-pp.85d399a4	There was a funeral on Deck 4. Pills from a corridor shop. Nobody's saying which.
-pp.3f79ce1f	Deck 4 looked after one of their own this week. A shop sent supplies, I heard. Nice to hear something good.
-pp.2c199a9c	Somebody was in a bad way and the whole block nursed them through it. That's the corridor at its best.
-pp.0bfe05c6	Someone broke down a door on Deck 4 to get at an ex. Tools came from a shop the day before, they say.

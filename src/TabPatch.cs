@@ -68,6 +68,12 @@ public static class Tab
         if (c == null || frame == null || !Eligible(c, out p))
         {
             LastWhy = Tr.T("not offered: ") + LastWhy;
+            string why = NoTabReason(c);
+            if (frame != null && why != null)
+            {
+                frame.confirmText.text += "\n<size=85%>" + why + "</size>";
+            }
+
             return;
         }
 
@@ -99,8 +105,59 @@ public static class Tab
         TabletUI.ClearChildren(frame.confirmButtonHost);
         const float W = 160f;
         TabletUI.BigButton(frame, frame.confirmButtonHost, 14f, 0f, LocHelper.GetLocalizedMainMenu("yes"), ui.OnConfirmPanelYes, W);
-        TabletUI.BigButton(frame, frame.confirmButtonHost, 14f + W + 10f, 0f, "On their tab", () => ModSafety.Try("Tab.Sell", () => Sell(ui, c, p, owed)), W);
+        TabletUI.BigButton(frame, frame.confirmButtonHost, 14f + W + 10f, 0f, Tr.T("On their tab"), () => ModSafety.Try("Tab.Sell", () => Ask(ui, c, p, owed)), W);
         TabletUI.BigButton(frame, frame.confirmButtonHost, 14f + 2f * (W + 10f), 0f, LocHelper.GetLocalizedMainMenu("no"), ui.OnConfirmPanelNo, W);
+    }
+
+    // A tracked customer who can't run a tab here: say why, in one line.
+    private static string NoTabReason(StoreClient c)
+    {
+        Person p = People.Of(c);
+        if (p == null || p.Unique || p.Fate != People.Alive || c.isAug || p.AugDay >= 0)
+        {
+            return null;
+        }
+
+        if (p.TabDebt > 0) return string.Format(Tr.T("No tab: {0} already owes you {1}₵."), p.Name, p.TabDebt);
+        if (p.FakeDebt > 0 || p.TabMisses >= 2) return string.Format(Tr.T("No tab: {0} didn't pay you last time."), p.Name);
+        if (p.Grudge) return string.Format(Tr.T("No tab: {0} holds a grudge against you."), p.Name);
+        if (p.GoodTrades < 1) return string.Format(Tr.T("No tab: you don't know {0} well enough yet. One good trade first."), p.Name);
+        return null;
+    }
+
+    // Percent chance they agree to owe you: not everyone wants a debt.
+    public static int AgreeChance(Person p)
+    {
+        switch (p.Trait)
+        {
+            case "broke": return 95;
+            case "loyal": return 90;
+            case "gullible": return 90;
+            case "sharp": return 60;
+            case "connected": return 65;
+            case "flush": return 50;
+            default: return 80;
+        }
+    }
+
+    private static readonly string[] Refusals =
+    Tr.L(new[] {
+        "No tabs. I don't owe anyone, and I'm not starting with you.",
+        "I'd rather go without than owe a shopkeeper.",
+        "A debt to you? No. Take something off the counter instead.",
+        "I pay what I have. That's how I keep out of trouble.",
+    });
+
+    private static void Ask(NegociationUIManager ui, StoreClient c, Person p, int owed)
+    {
+        if (Rng.Next(100) >= AgreeChance(p))
+        {
+            ui.OnConfirmPanelNo();
+            Notice.Say(p.Name, Refusals[Rng.Next(Refusals.Length)]);
+            return;
+        }
+
+        Sell(ui, c, p, owed);
     }
 
     private static void Sell(NegociationUIManager ui, StoreClient c, Person p, int owed)

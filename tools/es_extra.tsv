@@ -527,3 +527,12 @@ knows {0}	conoce a {0}
 You killed my {0}, {1}.	Mataste a mi {0}, {1}.
 {0} was my {1}.	{0} era mi {1}.
 Do you know who I am? {0}'s {1}.	¿Sabes quién soy? {1} de {0}.
+On their tab	A su cuenta
+No tab: {0} already owes you {1}₵.	Sin cuenta: {0} ya te debe {1}₵.
+No tab: {0} didn't pay you last time.	Sin cuenta: {0} no te pagó la última vez.
+No tab: {0} holds a grudge against you.	Sin cuenta: {0} te guarda rencor.
+No tab: you don't know {0} well enough yet. One good trade first.	Sin cuenta: aún no conoces lo bastante a {0}. Primero, un buen trato.
+No tabs. I don't owe anyone, and I'm not starting with you.	Nada de cuentas. No le debo nada a nadie y no voy a empezar contigo.
+I'd rather go without than owe a shopkeeper.	Prefiero quedarme sin nada que deberle a un tendero.
+A debt to you? No. Take something off the counter instead.	¿Deberte a ti? No. Quita algo del mostrador.
+I pay what I have. That's how I keep out of trouble.	Pago con lo que tengo. Así me libro de problemas.
