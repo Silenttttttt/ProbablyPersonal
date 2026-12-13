@@ -106,6 +106,17 @@ public static class SelfTest
             if (a == b) Pass("lines.water", "Basewater twice in a row stays " + a);
             else Fail("lines.water", "Basewater read twice gave " + a + " then " + b);
         });
+        Check("lines.nightlog", () =>
+        {
+            PlayerStore store = PlayerStore.Instance;
+            int before = store.nightLogs.Count;
+            store.AddNightLog("pp self-test line", "cc7755");
+            store.AddNightLog("pp self-test line", "cc7755");
+            int added = store.nightLogs.Count - before;
+            store.nightLogs.RemoveAll(l => l.Contains("pp self-test line"));
+            if (added == 1) Pass("lines.nightlog", "the same report line twice is added once");
+            else Fail("lines.nightlog", "added " + added + " times");
+        });
         Check("lines.dialogue", () =>
         {
             LocalizedLines d = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1");

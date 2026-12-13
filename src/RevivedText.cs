@@ -131,3 +131,27 @@ public static class RevivedText
         }
     }
 }
+
+// Every way these customers are made (the mod's spawn, a debug queue).
+[HarmonyLib.HarmonyPatch]
+public static class RevivedTextPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods()
+    {
+        foreach (string m in new[] { "CreateBilly2", "CreateBillySecOfficier", "CreateRevManifesto", "CreateAddictTrailer", "CreateTrailerCodewordClient", "CreateTrailerGunBuyer", "CreateTrailerChemist", "CreateTrailerCultist", "CreateTrailerGreytide" })
+        {
+            System.Reflection.MethodBase mb = HarmonyLib.AccessTools.Method(typeof(StoreClientListUnused), m);
+            if (mb != null)
+            {
+                yield return mb;
+            }
+        }
+    }
+
+    public static void Postfix(StoreClient __result)
+    {
+        ModSafety.Try("RevivedText.Localize", () => RevivedText.Localize(__result));
+    }
+}
