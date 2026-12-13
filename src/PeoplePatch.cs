@@ -927,6 +927,13 @@ public static class People
             // A wanted character can walk in disguised ("Lower Level
             // Citizen"): the game keeps who they really are in realName.
             string shown = c.isWanted && IsCharacterName(c.realName) ? c.realName : c.displayName;
+            // Everyone at the counter has a name now; a wanted man gives his
+            // own (the face on the poster gives him away just the same).
+            if (c.isWanted && IsCharacterName(c.realName) && c.displayName != c.realName)
+            {
+                c.displayName = c.realName;
+            }
+
             Person tokenRecord;
             bool isThem = token != null && (IsCharacterName(shown)
                 || (State.All.TryGetValue("u:" + token, out tokenRecord) && tokenRecord.Name == shown));

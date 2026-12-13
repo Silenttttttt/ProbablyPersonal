@@ -5,6 +5,7 @@
 - **One switch for everything that isn't about customers:** "All station and economy changes" off keeps the people side of the mod and leaves the tap, the counter, suppliers, events and prices as in the game.
 - **Strength settings** that apply at once, each shown as a percentage: tap water per day (25-400%), how often buyers want one item, how often buyers report contraband, and fear.
 - **Wanted fugitives never report you to Security** (Odin turned you in for what you sold him), and Revolution, Black Market and Cartel buyers almost never do, grudge or not.
+- **Wanted fugitives give their own name** at the counter instead of "Lower Level Citizen", like everyone else. The face on the poster gives them away either way.
 - **Four new station events**, rolled with the game's own and shown in the newspaper and calendar: Security sweep (buyers report contraband more; drugs dearer, weapons cheaper), Water rationing (the tap gives half; water dearer), Payday at the docks (customers bring 30% more money) and a Corridor strike (Security looks away; materials and food dearer).
 
 ## 1.0.40

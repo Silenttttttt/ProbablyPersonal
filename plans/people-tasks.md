@@ -104,3 +104,4 @@
 | P100 | Release 1.0.40 (pt-BR, trade rows, Pen compat) | High | P93,P94,P98 | uploaded 12-12 7:36pm, in Steam moderation | 12-12 | |
 | P101 | Settings v2 (Muni + AlexisBlade): 4 sections, 28 switches, station master switch, % dropdowns (slider showed no value); release 1.0.41 | High | P99 | packaged; waiting for Muni upload; then reply AlexisBlade | 12-12 | |
 | P102 | Chat (Workshop): Odin (wanted, Revolution) reported a contraband sale. Wanted never report, outlaws capped 5 | High | - | done 1.0.41, tested (wanted3 0%) | 12-12 | reply to Chat after upload |
+| P103 | Muni: wanted fugitives showed as 'Lower Level Citizen'; show real name (displayName = realName on admit) | Med | - | done 1.0.41, tested (Arthur Lafleur) | 12-12 | |
