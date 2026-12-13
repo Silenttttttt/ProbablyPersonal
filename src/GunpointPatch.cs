@@ -401,7 +401,8 @@ public static class Gunpoint
         }
     }
 
-    public static string TriggerLabel { get { return Tr.T("Pull the trigger."); } }
+    // An action, not a line: bracketed like the game's own "[Refuse]".
+    public static string TriggerLabel { get { return "[" + Tr.T("Pull the trigger.").TrimEnd('.', '。', '!') + "]"; } }
     public const string GoLabel = "Go.";
 
     // After you've robbed them or told them to get out, the gun is still on
@@ -452,9 +453,11 @@ public static class Gunpoint
             return;
         }
 
-        // Fired once the choice has closed, so the talk doesn't carry on after it.
+        // The game draws the button from the chosen line's text, and shows
+        // that line: it is the bracketed action. The shot rides on the next
+        // line (running it in the choice action itself breaks the game's
+        // choice handling), and drops the conversation before it is shown.
         Dialogue fire = new Dialogue();
-        // The chosen line itself is shown, not started: the shot rides on the next one.
         fire.SetText("PLAYER", TriggerLabel).NextDialogue().SetText("PLAYER", "...").SetStartAction(() => ModSafety.Try("Gunpoint.Trigger", () =>
         {
             StoreUIManager ui = StoreUIManager.Instance;

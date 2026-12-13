@@ -148,10 +148,10 @@ public static class Infection
         }
 
         // Nobody could tell: to them, you shot their family. Not for good:
-        // the body goes to the morgue, and the implants are found there.
+        // in time they see the scan and the implants for themselves.
         Kin.OnFate(p, "killed");
         p.AugTruthDay = today + 2 + Rng.Next(4);
-        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent. If they come to you, you can tell them what it was. An Aug Scanner proves it on the spot."), Notice.Bad);
+        Notice.Log(Tr.T("Security's scan says aug, but nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", Security is covering for a shopkeeper who shot an innocent. If they come to you, you can tell them what it was. Your own Aug Scanner, used before the shot, would have settled it."), Notice.Bad);
     }
 
     // The truth about a taken person you shot comes out: the people who
@@ -215,16 +215,16 @@ public static class Infection
 
         if (!toldByYou)
         {
-            News.Add(Tr.T("Corridor shooting victim was an aug"), Tr.T("The morgue found aug implants in ") + dead.Name + Tr.T(", shot at a Lower Levels shop last week. The family says ") + Pron.Fill(dead, Tr.T("{they} had not been right for a while.")), 3);
+            News.Add(Tr.T("Corridor shooting victim was an aug"), Tr.T("The family of ") + dead.Name + Tr.T(", shot at a Lower Levels shop last week, has seen Security's scan and the implants. They say ") + Pron.Fill(dead, Tr.T("{they} had not been right for a while.")), 3);
         }
 
-        Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The morgue found the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
+        Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The family has seen the scan and the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
             + (eased.Count > 0 ? " " + string.Join(", ", eased.ToArray()) + Tr.T(" no longer blame you.") : "")
             + (withdrawn ? Tr.T(" Security dropped the manslaughter statements.") : ""), Notice.Good);
     }
 
     // Saves from before 1.0.42: a taken person shot unseen stayed an
-    // innocent for good. Anyone still blamed for one gets the morgue too.
+    // innocent for good. Anyone still blamed for one gets the truth too.
     public static void OnLoaded()
     {
         int today = People.Today();

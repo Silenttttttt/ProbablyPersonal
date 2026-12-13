@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **"[Pull the trigger]" is an action now,** in brackets like the game's own "[Refuse]", instead of a line your shopkeeper says out loud.
+- **Security doesn't contradict its own scan.** When you shoot an aug, the officer scans the body at your counter and pays the bounty on the spot (that's the base game). A family who didn't see the takeover could still give Security a manslaughter statement about it, which Security accepted. Now they're turned away: "their officer scanned the body at your counter, and it was an aug". The family can still blame you until they see the scan for themselves; the news and notices no longer say the truth only came out at the morgue.
 - **The Trade Board official can be shot again.** On her permit visit the shotgun said "Cannot equip the shotgun right now": the game marks that visit as one you can't dismiss, and the shotgun refuses anyone like that. She can be shot as intended now, and killing or reporting her also updates her record under People (dead, or in holding).
 
 ## 1.0.49
