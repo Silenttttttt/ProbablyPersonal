@@ -217,7 +217,7 @@ public static class Infection
             {
                 line = q.Fate == People.Dead
                     ? Tr.T("Have you seen ") + first + Tr.T("? No. That's right. ") + first + Tr.T(" is gone. I forget these things now.")
-                    : "My " + (link.Kind == "partner" ? "partner" : "family") + ", " + first + "... asks why I don't sleep anymore. I don't need to.";
+                    : (link.Kind == "partner" ? Tr.T("My partner, ") : Tr.T("My family, ")) + first + Tr.T("... asks why I don't sleep anymore. I don't need to.");
                 break;
             }
         }

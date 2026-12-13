@@ -463,8 +463,13 @@ public static class DialogueVariationPatch
 
     private static readonly System.Random Rng = ModRandom.New();
 
-    // An aug at the counter doesn't say "Was there anything else?": the
-    // game's after-sale and goodbye lines in their own stiff voice.
+    // A disguised aug talks like the person it is wearing (the game's own
+    // tells are how it stands and looks, not what it says). Once in a visit
+    // at most, and not every visit, the machine slips into one of its
+    // after-sale or goodbye lines and catches itself.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> Slipped =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
+
     private static string AugUtil(string key)
     {
         if (key == null || !key.StartsWith("dialog_util_", StringComparison.Ordinal))
@@ -474,7 +479,8 @@ public static class DialogueVariationPatch
 
         PlayerStore store = PlayerStore.Instance;
         StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
-        if (c == null || !c.isAug)
+        object seen;
+        if (c == null || !c.isAug || Slipped.TryGetValue(c, out seen))
         {
             return null;
         }
@@ -482,14 +488,21 @@ public static class DialogueVariationPatch
         string[] pool;
         switch (key)
         {
-            case "dialog_util_after_sell": pool = new[] { "Transaction logged. Present additional inventory.", "Acknowledged. Are further items available?", "Acquisition successful. Continue." }; break;
-            case "dialog_util_after_sell_done": pool = new[] { "Credit reserves depleted. Transaction concluded.", "Funds exhausted. This exchange is complete." }; break;
-            case "dialog_util_after_buy": pool = new[] { "Exchange complete. Do you require further items?", "Credits received. Continue the transaction." }; break;
-            case "dialog_util_all_done_1": pool = new[] { "Objective complete.", "Requirements satisfied.", "Transaction concluded." }; break;
-            case "dialog_util_all_done_2": pool = new[] { "This unit will now depart. I mean: goodbye.", "Disengaging. Have a pleasant cycle.", "Departing. Your cooperation is noted." }; break;
+            case "dialog_util_after_sell": pool = new[] { Tr.T("Transaction logged. Present additional... sorry. Got anything else?"), Tr.T("Acquisition successful. Continue. ...I mean, great. Anything else?"), Tr.T("Acknowledged. Are further items... uh. Got more?") }; break;
+            case "dialog_util_after_sell_done": pool = new[] { Tr.T("Credit reserves depleted. ...I'm out of money, I mean."), Tr.T("Funds exhausted. Sorry. That's all I've got.") }; break;
+            case "dialog_util_after_buy": pool = new[] { Tr.T("Exchange complete. Do you require... Want anything else?"), Tr.T("Credits received. ...Thanks. Anything else?") }; break;
+            case "dialog_util_all_done_1": pool = new[] { Tr.T("Objective complete. I mean, that's everything."), Tr.T("Requirements satisfied. Sorry. I'm all set.") }; break;
+            case "dialog_util_all_done_2": pool = new[] { Tr.T("This unit will now depart. I mean: goodbye."), Tr.T("Disengaging. ...Bye. Take care."), Tr.T("Your cooperation is noted. Ha. Bye.") }; break;
             default: return null;
         }
 
+        // Any of these lines may be the slip; after one, it is careful.
+        if (Rng.Next(100) >= 25)
+        {
+            return null;
+        }
+
+        Slipped.Add(c, new object());
         return pool[Rng.Next(pool.Length)];
     }
 
