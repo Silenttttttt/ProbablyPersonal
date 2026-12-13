@@ -92,23 +92,28 @@ public static class NightShift
 
         int today = Today;
         ModSafety.Try("CastTies.Apply", CastTies.Apply);
-        ModSafety.Try("NightShift.Serpico", () => ApplySerpico(today));
+        if (Features.Enabled("story_serpico"))
+        {
+            ModSafety.Try("NightShift.Serpico", () => ApplySerpico(today));
+        }
+
         if (St.LastQueued == today)
         {
             return;
         }
 
         StoreClient c = null;
-        if (St.DockDay >= 0 && St.DockDone == 0 && today >= St.DockDay && S.SargeMet)
+        bool leroy = Features.Enabled("story_leroy");
+        if (St.DockDay >= 0 && St.DockDone == 0 && today >= St.DockDay && S.SargeMet && Features.Enabled("story_mercer"))
         {
             c = Docks();
         }
-        else if (LeroyDue(today))
+        else if (leroy && LeroyDue(today))
         {
             St.LeroyStage = 1;
             c = LeroyReturn();
         }
-        else if (St.LeroyStage == 2 && !St.LeroyCadetSeen && St.LeroyNext >= 0 && today >= St.LeroyNext)
+        else if (leroy && St.LeroyStage == 2 && !St.LeroyCadetSeen && St.LeroyNext >= 0 && today >= St.LeroyNext)
         {
             c = LeroyCadet();
         }

@@ -23,6 +23,7 @@ public static class Features
     private const string Customers = "Customers";
     private const string Violence = "Violence and Security";
     private const string Screen = "Interface";
+    private const string Stories = "Character stories";
 
     private static string _section = Station;
 
@@ -71,6 +72,23 @@ public static class Features
             "LafleurArrestDialoguePatch", "JuanArrestDialoguePatch", "WantedDepthCapturePatch", "WantedDepthSchedulePatch"),
         F("newspaper", () => Tr.T("Your deeds in the newspaper"), () => Tr.T("What you do at the counter makes the news, and the corridor reads it."),
             "NewsPaperHeadlinesPatch", "NewsPaperOverflowPatch", "NewsPaperOverflowListPatch"),
+
+        // ---- Character stories: the ones the mod rewrites or extends ----
+        S(Stories),
+        F("story_billy", () => Tr.T("Billy's story"), () => Tr.T("Billy, the old pipe-fitter the game left unfinished, with his whole story: hungry, the reference, a Security job or the vents, the Medbay meds, his daughter. Off: he never comes, as in the game."),
+            "BillyPatch", "BillyGivesOnlyFoodPatch", "BillyJobPatch", "BillyBonusPatch", "BillyOfficerPatch", "BillyTradePatch", "BillyNativePatch"),
+        F("story_cheng", () => Tr.T("Grandpa Cheng's story"), () => Tr.T("Grandpa Cheng's story, which the game has written but never sends: his last food for the food bank, Sawyer's verdict, his regulars. Off: he never comes, as in the game."),
+            "ChengIntroPatch", "ChengIllPatch", "ChengWildPatch", "ChengTradePatch"),
+        F("story_mercer", () => Tr.T("Sergeant Mercer (the off-duty officer)"), () => Tr.T("The off-duty officer who buys snacks and beer is one man, Sgt. Dale Mercer, with his own lines, his fall and his visit from the docks. Off: an unnamed officer, as in the game."),
+            "NightShiftSargePatch"),
+        F("story_leroy", () => Tr.T("Leroy, the fake inspector"), () => Tr.T("Leroy is Mercer's son: lines at his arrest, and his return from holding to ask you for a reference. Off: the game's one-time impostor."),
+            "NightShiftLeroyPatch"),
+        F("story_serpico", () => Tr.T("Serpico's evidence changes the station"), () => Tr.T("Where Serpico's evidence goes has lasting effects: a task force, a Lower Levels sweep, or the Black Market holding Security's leash. Off: his ending is as in the game."),
+            "NightShiftSerpicoEndPatch"),
+        F("story_nellis", () => Tr.T("Nellis remembers Billy"), () => Tr.T("Chief Engineer Nellis adds a line about Billy, his old pipe-fitter, to his visits."),
+            "NellisBillyPatch"),
+        F("story_ties", () => Tr.T("Story characters know each other"), () => Tr.T("Story characters are tied the way the game's lines say (Cheng and Sawyer, Wild and Caulson...), plus the mod's own (Mercer and Leroy, Billy's daughter, Eleanor's mother, Revolution comrades). Off: only the random ties everyone gets."),
+            "CastTiesMarker"),
 
         // ---- Violence and Security ----
         S(Violence),

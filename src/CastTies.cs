@@ -86,6 +86,12 @@ public static class CastTies
             return;
         }
 
+        if (!Features.Enabled("story_ties"))
+        {
+            EveryoneHasSomeone();
+            return;
+        }
+
         // Mercer talks about his boy: Leroy exists once Mercer does.
         if (Find("sarge") != null)
         {
@@ -119,7 +125,12 @@ public static class CastTies
         ModSafety.Try("CastTies.Eleanor", SyncEleanorMother);
         ModSafety.Try("CastTies.Comrades", Comrades);
 
-        // Everyone else: at least one person in their life.
+        EveryoneHasSomeone();
+    }
+
+    // Everyone: at least one person in their life.
+    private static void EveryoneHasSomeone()
+    {
         foreach (Person p in People.State.All.Values.ToList())
         {
             if (p.OffScreen || p.Fate == People.Dead || BillyStory.IsHim(p) || (p.Visits <= 0 && !p.Unique))
