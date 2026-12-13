@@ -28,6 +28,19 @@ public static class DebugChannel
             return;
         }
 
+        // Players never have debug.on: no host, nothing polled.
+        try
+        {
+            if (!ModHelper.ModDataFileExists(ModId, "debug.on"))
+            {
+                return;
+            }
+        }
+        catch
+        {
+            return;
+        }
+
         _host = new GameObject("MoreConsequencesDebug");
         UnityEngine.Object.DontDestroyOnLoad(_host);
         _host.AddComponent<DebugChannelPump>();
