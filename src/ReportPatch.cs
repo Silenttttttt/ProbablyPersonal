@@ -28,7 +28,14 @@ public static class Report
             return 100;
         }
 
+        // A wanted fugitive doesn't walk into Security to report anyone.
+        if (c.isWanted)
+        {
+            return 0;
+        }
+
         Person p = People.Of(c);
+        bool outlaw = c.clientFaction == "FACTION_BLACK_MARKET" || c.clientFaction == "FACTION_REVOLUTION" || c.clientFaction == "FACTION_CARTEL";
         int n;
         switch (c.clientFaction)
         {
@@ -66,6 +73,12 @@ public static class Report
         // Security sweep / corridor strike (MoreEvents).
         n += MoreEvents.ReportShift();
         n = n * Features.ReportPercent / 100;
+
+        // Outlaws settle things their own way, grudge or not.
+        if (outlaw)
+        {
+            n = Math.Min(n, 5);
+        }
 
         return Severity.Against(Math.Max(0, Math.Min(100, n)));
     }
