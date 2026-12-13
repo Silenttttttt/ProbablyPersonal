@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.41
+- **Settings, reorganized and extended** (Mods → the gear next to Probably Personal). Four sections: Station and economy, Customers, Violence and Security, Interface, 28 switches in all, each with a one-line explanation.
+- **One switch for everything that isn't about customers:** "All station and economy changes" off keeps the people side of the mod and leaves the tap, the counter, suppliers, events and prices as in the game.
+- **Strength settings** that apply at once, each shown as a percentage: tap water per day (25-400%), how often buyers want one item, how often buyers report contraband, and fear.
+- **Four new station events**, rolled with the game's own and shown in the newspaper and calendar: Security sweep (buyers report contraband more; drugs dearer, weapons cheaper), Water rationing (the tap gives half; water dearer), Payday at the docks (customers bring 30% more money) and a Corridor strike (Security looks away; materials and food dearer).
+
 ## 1.0.40
 - **Switch features on or off** in Mods → Probably Personal → settings (the gear): daily tap water, hold-ups, shotgun confiscation, fakes and fake debts, credit for regulars, contraband reports, one-item buyers, bargaining memory, gifts, fear, food sellers, the growing counter, rent collector last, price changes on trade rows and the morning report layout. Each has a one-line explanation; all are on by default, and a change takes effect after a restart.
 - **Brazilian Portuguese, the whole game.** The game ships an empty Portuguese (Brazil) slot and leaves it out of the language menu. The mod adds "Português (Brasil)" to the menu (top right of the main menu) and fills it: the game's own text (dialogue, items, menus, perks, 7,373 lines) and all of the mod's text. Night-report lines already written in another language stay as they were.

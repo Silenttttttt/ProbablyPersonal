@@ -12,53 +12,133 @@ public static class Features
     private sealed class Feature
     {
         public string Key;
+        public string Section;
         public Func<string> Label;
         public Func<string> Tip;
         public string[] Classes;
         public ConfigEntry<bool> Entry;
     }
 
+    private const string Station = "Station and economy";
+    private const string Customers = "Customers";
+    private const string Violence = "Violence and Security";
+    private const string Screen = "Interface";
+
+    private static string _section = Station;
+
     private static readonly List<Feature> All = new List<Feature>
     {
+        // ---- Station and economy: the parts not about customers ----
+        S(Station),
         F("tap_limit", () => Tr.T("Daily water from the tap"), () => Tr.T("The tap gives a few liters a day depending on the line's pressure, instead of unlimited water."),
             "FaucetLimitPatch", "FaucetTooltipPatch", "FaucetDayPatch", "FaucetTextPatch"),
-        F("holdups", () => Tr.T("Hold-ups at gunpoint"), () => Tr.T("Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot."),
-            "GunpointRaisePatch", "GunpointReactionPatch", "GunpointHolsterPatch", "GunpointChoiceClickPatch", "GunpointCrimeNamePatch", "RobbedAugBountyPatch", "RobbedAugCashPatch", "RobbedAugSlipPatch", "DebtThreatenPatch"),
-        F("confiscation", () => Tr.T("Security takes your shotgun"), () => Tr.T("After a shooting, Security may confiscate the shotgun for a few days."),
-            "ConfiscationShootoutPatch", "ConfiscationHoldPatch", "ConfiscationDayPatch"),
-        F("counterfeits", () => Tr.T("Fake goods and fake debts"), () => Tr.T("Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away."),
-            "FakesNoticePatch", "FakesShrugPatch", "FakeOfferedPatch", "FakeBoughtPatch", "FakeReturnGeneratePatch", "FakeReturnDayPatch", "FakeExposedPatch", "FakeStreetPricePatch"),
-        F("tabs", () => Tr.T("Credit for regulars"), () => Tr.T("Regulars who trust you can buy on a tab and pay it back later, or not."),
-            "TabConfirmPatch", "TabDayPatch"),
-        F("contraband_reports", () => Tr.T("Contraband goes on file only if reported"), () => Tr.T("Selling contraband is booked by Security only when the buyer reports you. Off: every sale is booked, as in the game."),
-            "ReportSalePatch"),
-        F("one_item", () => Tr.T("One-item buyers"), () => Tr.T("Some buyers only want one thing and leave once they have it."),
-            "OneItemSellablePatch", "OneItemRefusalPatch", "OneItemBuyingPatch", "OneItemTradePatch", "OneItemDonePatch"),
-        F("bargains", () => Tr.T("Bargaining remembered"), () => Tr.T("Squeezing customers on price, blackmail and threats change how they see you."),
-            "BargainDiscountPatch", "BargainMarkupPatch", "BargainBuyingMarkupPatch", "BargainBuyingDiscountPatch", "BargainBlackmailPatch", "BargainThreatenPatch"),
-        F("gifts", () => Tr.T("Gifts"), () => Tr.T("Give a customer something for free; they remember it."),
-            "GiftButtonPatch", "GiftTradePatch", "GiftDayPatch"),
-        F("fear", () => Tr.T("Fear keeps customers away"), () => Tr.T("Shootings and robberies at your counter scare customers off for a while."),
-            "FearAttractivenessPatch", "FearMeterPatch"),
+        F("more_events", () => Tr.T("More station events"), () => Tr.T("Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect."),
+            "MoreEventsPaydayPatch"),
+        F("station_news", () => Tr.T("Station news and Security mood"), () => Tr.T("Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops."),
+            "WorldEventsDayTickPatch", "WorldEventsInspectionCadencePatch"),
         F("food_supply", () => Tr.T("Food sellers when you run low"), () => Tr.T("A food seller is sent when nobody has offered food for a few days."),
             "FoodSupplyTradePatch", "FoodSupplyDayPatch", "FoodSupplyGeneratePatch", "FoodSupplyBarterPatch"),
+        F("suppliers", () => Tr.T("Suppliers for your machines"), () => Tr.T("Owning a machine brings the trader who sells what it needs."),
+            "FoodTraderUnlockPatch", "MedTraderUnlockPatch", "MaterialTraderUnlockPatch", "HouseholdTraderUnlockPatch", "LuxuryTraderUnlockPatch"),
         F("counter_room", () => Tr.T("Counter grows when full"), () => Tr.T("When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer."),
             "CounterRoomIdPatch", "CounterRoomRescuePatch", "CounterRoomPageTurnPatch", "CounterRoomPagePurchasePatch", "CounterRoomShrinkPatch", "CounterRoomDayPatch"),
         F("rent_last", () => Tr.T("Rent collector comes last"), () => Tr.T("The landlord asking for rent is always the last customer of the day."),
             "RentLastPatch"),
+        F("chem_batches", () => Tr.T("Bad chemistry batches come back to you"), () => Tr.T("A risky or impure batch you sold can bring complaints and a closer look from Security."),
+            "ChemBatchConsequenceTradePatch", "ChemBatchRiskInspectionCadencePatch"),
+
+        // ---- Customers ----
+        S(Customers),
+        F("one_item", () => Tr.T("One-item buyers"), () => Tr.T("Some buyers only want one thing and leave once they have it."),
+            "OneItemSellablePatch", "OneItemRefusalPatch", "OneItemBuyingPatch", "OneItemTradePatch", "OneItemDonePatch"),
+        F("tabs", () => Tr.T("Credit for regulars"), () => Tr.T("Regulars who trust you can buy on a tab and pay it back later, or not."),
+            "TabConfirmPatch", "TabDayPatch"),
+        F("counterfeits", () => Tr.T("Fake goods and fake debts"), () => Tr.T("Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away."),
+            "FakesNoticePatch", "FakesShrugPatch", "FakeOfferedPatch", "FakeBoughtPatch", "FakeReturnGeneratePatch", "FakeReturnDayPatch", "FakeExposedPatch", "FakeStreetPricePatch"),
+        F("bargains", () => Tr.T("Bargaining remembered"), () => Tr.T("Squeezing customers on price, blackmail and threats change how they see you."),
+            "BargainDiscountPatch", "BargainMarkupPatch", "BargainBuyingMarkupPatch", "BargainBuyingDiscountPatch", "BargainBlackmailPatch", "BargainThreatenPatch"),
+        F("gifts", () => Tr.T("Gifts"), () => Tr.T("Give a customer something for free; they remember it."),
+            "GiftButtonPatch", "GiftTradePatch", "GiftDayPatch"),
+        F("barter", () => Tr.T("Barter wishes"), () => Tr.T("Some customers would rather trade goods than pay, and bring the budget for it."),
+            "BarterTradePatch", "BarterWishBudgetPatch"),
+        F("feuds", () => Tr.T("Feuds between customers"), () => Tr.T("Serving one side of a feud is noticed by the other."),
+            "FeudsTradePatch"),
+        F("augs", () => Tr.T("Augs take people over"), () => Tr.T("During the aug phase, people you know can be taken over; the face is theirs, the voice isn't."),
+            "InfectionLeftAlivePatch", "AugShakePatch"),
+        F("wanted", () => Tr.T("Deeper wanted posters"), () => Tr.T("Wanted people have contacts, tip-offs and their own way of being caught."),
+            "LafleurArrestDialoguePatch", "JuanArrestDialoguePatch", "WantedDepthCapturePatch", "WantedDepthSchedulePatch"),
+        F("newspaper", () => Tr.T("Your deeds in the newspaper"), () => Tr.T("What you do at the counter makes the news, and the corridor reads it."),
+            "NewsPaperHeadlinesPatch", "NewsPaperOverflowPatch", "NewsPaperOverflowListPatch"),
+
+        // ---- Violence and Security ----
+        S(Violence),
+        F("holdups", () => Tr.T("Hold-ups at gunpoint"), () => Tr.T("Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot."),
+            "GunpointRaisePatch", "GunpointReactionPatch", "GunpointHolsterPatch", "GunpointChoiceClickPatch", "GunpointCrimeNamePatch", "RobbedAugBountyPatch", "RobbedAugCashPatch", "RobbedAugSlipPatch", "DebtThreatenPatch"),
+        F("shootings", () => Tr.T("Shooting someone has consequences"), () => Tr.T("Family, friends and factions react to a shooting at your counter, and survivors remember."),
+            "ViolenceConsequencesShootPatch", "ViolenceConsequencesSurvivorPatch", "ViolenceHeatInspectionCadencePatch"),
+        F("confiscation", () => Tr.T("Security takes your shotgun"), () => Tr.T("After a shooting, Security may confiscate the shotgun for a few days."),
+            "ConfiscationShootoutPatch", "ConfiscationHoldPatch", "ConfiscationDayPatch"),
+        F("fear", () => Tr.T("Fear keeps customers away"), () => Tr.T("Shootings and robberies at your counter scare customers off for a while."),
+            "FearAttractivenessPatch", "FearMeterPatch"),
+        F("contraband_reports", () => Tr.T("Contraband goes on file only if reported"), () => Tr.T("Selling contraband is booked by Security only when the buyer reports you. Off: every sale is booked, as in the game."),
+            "ReportSalePatch"),
+        F("inspections", () => Tr.T("Inspections come sooner after trouble"), () => Tr.T("Shootings, reports and bad batches bring the next Security inspection forward."),
+            "AftermathInspectionCadencePatch"),
+        F("clerk", () => Tr.T("Permit clerk can be bribed"), () => Tr.T("The permit clerk has a price, and a memory."),
+            "ClerkPermitDressPatch", "ClerkBoardDressPatch", "ClerkBribePatch", "ClerkGreedPatch", "ClerkPermitPricePatch"),
+
+        // ---- Interface ----
+        S(Screen),
         F("trade_rows", () => Tr.T("Price changes on every trade row"), () => Tr.T("Each item in the trade list shows what changes its price, not only the one you open."),
             "TradeRowPatch"),
         F("night_report", () => Tr.T("Readable morning report"), () => Tr.T("Morning report lines wrap at a readable size, and repeated lines are merged."),
             "NightReportPatch"),
+        F("early_warning", () => Tr.T("Warning before you go broke"), () => Tr.T("The morning report warns a few days before rent or debts would end the run."),
+            "EarlyGameOverWarningPatch"),
     };
+
+    private static Feature S(string section)
+    {
+        _section = section;
+        return null;
+    }
 
     private static Feature F(string key, Func<string> label, Func<string> tip, params string[] classes)
     {
-        return new Feature { Key = key, Label = label, Tip = tip, Classes = classes };
+        return new Feature { Key = key, Section = _section, Label = label, Tip = tip, Classes = classes };
     }
 
     private static readonly Dictionary<string, Feature> ByClass = new Dictionary<string, Feature>();
     private static bool _defined;
+
+    static Features()
+    {
+        All.RemoveAll(f => f == null);
+    }
+
+    // One switch for everything that isn't about customers (Workshop request:
+    // "the people, without the water limits and the rest").
+    private static ConfigEntry<bool> _station;
+
+    // Strength sliders (live, no restart): percent of the mod's own value.
+    private static ConfigEntry<string> _tapPct, _reportPct, _fearPct, _oneItemPct;
+
+    public static int TapPercent { get { return Pct(_tapPct); } }
+    public static int ReportPercent { get { return Pct(_reportPct); } }
+    public static int FearPercent { get { return Pct(_fearPct); } }
+    public static int OneItemPercent { get { return Pct(_oneItemPct); } }
+
+    // Dropdowns of percentages: the game's slider doesn't show its value.
+    private static int Pct(ConfigEntry<string> e)
+    {
+        int v;
+        return e != null && e.Value != null && int.TryParse(e.Value.TrimEnd('%'), out v) ? Math.Max(0, v) : 100;
+    }
+
+    private static string[] Steps(params int[] pcts)
+    {
+        return Array.ConvertAll(pcts, x => x + "%");
+    }
 
     public static void Define()
     {
@@ -69,14 +149,23 @@ public static class Features
 
         _defined = true;
         ModConfig cfg = ModConfig.For(Wild.ModId);
+        string restart = " ";
+        string section = null;
         foreach (Feature f in All)
         {
             Feature feature = f;
+            if (feature.Section != section)
+            {
+                section = feature.Section;
+                Master(cfg, section);
+            }
+
             ModSafety.Try("Features.Define " + f.Key, () =>
             {
-                feature.Entry = cfg.Define("feature_" + feature.Key, true, "Features", feature.Label, () => feature.Tip() + " " + Tr.T("Takes effect after a restart."), true);
+                feature.Entry = cfg.Define("feature_" + feature.Key, true, feature.Section, feature.Label, () => feature.Tip() + restart + Tr.T("Takes effect after a restart."), true);
             });
 
+            Slider(cfg, feature);
             foreach (string c in f.Classes)
             {
                 ByClass[c] = f;
@@ -84,11 +173,68 @@ public static class Features
         }
     }
 
+    // The station section starts with one switch for all of it.
+    private static void Master(ModConfig cfg, string section)
+    {
+        if (section != Station)
+        {
+            return;
+        }
+
+        ModSafety.Try("Features.Master", () =>
+        {
+            _station = cfg.Define("group_station", true, section, () => Tr.T("All station and economy changes"),
+                () => Tr.T("Off: the mod only changes customers and the people you deal with. The tap, the counter, suppliers, events and prices play as in the game. Takes effect after a restart."), true);
+        });
+    }
+
+    // A strength setting right under the feature it tunes.
+    private static void Slider(ModConfig cfg, Feature f)
+    {
+        ModSafety.Try("Features.Slider " + f.Key, () =>
+        {
+            switch (f.Key)
+            {
+                case "tap_limit":
+                    _tapPct = cfg.Define("tap_pct", "100%", f.Section, () => Tr.T("Tap water per day"), Steps(25, 50, 75, 100, 150, 200, 300, 400),
+                        () => Tr.T("How much of the daily tap allowance you get: 100 is the mod's 2-7 liters (6-11 on rustwater), 200 doubles it."));
+                    break;
+                case "one_item":
+                    _oneItemPct = cfg.Define("one_item_pct", "100%", f.Section, () => Tr.T("How often buyers want one item"), Steps(0, 25, 50, 75, 100, 150, 200, 300),
+                        () => Tr.T("How often a buyer only wants one thing: 100 is the mod's 15% (30% for broke customers), 0 never."));
+                    break;
+                case "contraband_reports":
+                    _reportPct = cfg.Define("report_pct", "100%", f.Section, () => Tr.T("How often buyers report contraband"), Steps(0, 25, 50, 75, 100, 150, 200),
+                        () => Tr.T("How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely."));
+                    break;
+                case "fear":
+                    _fearPct = cfg.Define("fear_pct", "100%", f.Section, () => Tr.T("Fear strength"), Steps(0, 25, 50, 75, 100, 150, 200),
+                        () => Tr.T("How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none."));
+                    break;
+            }
+        });
+    }
+
+    private static bool StationOn
+    {
+        get { return _station == null || _station.Value; }
+    }
+
+    private static bool IsOn(Feature f)
+    {
+        return f == null || ((f.Entry == null || f.Entry.Value) && (f.Section != Station || StationOn));
+    }
+
+    public static bool Enabled(string key)
+    {
+        return IsOn(All.Find(x => x.Key == key));
+    }
+
     // False when the class belongs to a feature switched off.
     public static bool On(string patchClass)
     {
         Feature f;
-        return !ByClass.TryGetValue(patchClass, out f) || f.Entry == null || f.Entry.Value;
+        return !ByClass.TryGetValue(patchClass, out f) || IsOn(f);
     }
 
     public static string Off()
@@ -96,7 +242,7 @@ public static class Features
         var off = new List<string>();
         foreach (Feature f in All)
         {
-            if (f.Entry != null && !f.Entry.Value)
+            if (!IsOn(f))
             {
                 off.Add(f.Key);
             }

@@ -21,6 +21,19 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "event":
+            {
+                // Start one of the mod's events now (MoreEvents ids, or the short names).
+                string id = rest.StartsWith("pp_") ? rest : "pp_" + rest;
+                StoreEventBlueprint b = StoreEventManager.normalEventBlueprints.Find(x => x.identifier == id);
+                if (b == null)
+                {
+                    return "no event " + id;
+                }
+
+                StoreStation.Instance.storeEventManager.ActivateEvent(b.storeEventFunc());
+                return "started " + id + ": active=" + MoreEvents.Active(id);
+            }
             case "back":
                 // Drag the seller's goods to the back counter without buying.
                 foreach (GameItem it in EmporiumEntry.Instance.GetAllNonOwnedItem())

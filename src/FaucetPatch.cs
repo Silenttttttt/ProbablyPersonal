@@ -140,7 +140,7 @@ public static class Faucet
 
     public static int TodayLiters()
     {
-        return Roll() + Extra();
+        return MoreEvents.TapLiters(Math.Max(1, (int)Math.Round((Roll() + Extra()) * Features.TapPercent / 100.0)));
     }
 
     public static int Allowance()
@@ -196,6 +196,11 @@ public static class Faucet
         string pressure = roll <= r[0] + (r[1] - r[0]) / 3 ? Tr.T("Low pressure today") : roll >= r[1] - (r[1] - r[0]) / 3 ? Tr.T("Good pressure today") : Tr.T("Normal pressure today");
         string next = NextAmount();
         string hint = (!Rust() ? Tr.T(" The rustwater line gives cleaner water and more of it.") : "") + (next != null ? " A " + next.ToLowerInvariant() + Tr.T(" would give more (Wild's network).") : "");
+        if (MoreEvents.Active(MoreEvents.Rationing))
+        {
+            pressure = Tr.T("Water rationing");
+        }
+
         return "\n" + pressure + ": " + Liters(Left()) + Tr.T(" of ") + TodayLiters() + Tr.T(" L left.") + (Extra() > 0 ? Tr.T(" Your upgrades add ") + Extra() + " L." : "") + hint;
     }
 }

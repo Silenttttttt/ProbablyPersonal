@@ -147,7 +147,7 @@ public static class OneItem
     private static int Chance(StoreClient c)
     {
         Person p = People.Of(c);
-        return p != null && p.Trait == "broke" ? 30 : 15;
+        return (p != null && p.Trait == "broke" ? 30 : 15) * Features.OneItemPercent / 100;
     }
 
     public static bool Is(StoreClient c)

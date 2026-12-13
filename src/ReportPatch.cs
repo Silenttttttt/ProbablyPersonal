@@ -63,6 +63,10 @@ public static class Report
             }
         }
 
+        // Security sweep / corridor strike (MoreEvents).
+        n += MoreEvents.ReportShift();
+        n = n * Features.ReportPercent / 100;
+
         return Severity.Against(Math.Max(0, Math.Min(100, n)));
     }
 

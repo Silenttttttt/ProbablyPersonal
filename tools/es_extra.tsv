@@ -265,3 +265,56 @@ Each item in the trade list shows what changes its price, not only the one you o
 Readable morning report	Informe matutino legible
 Morning report lines wrap at a readable size, and repeated lines are merged.	Las líneas del informe matutino se ajustan a un tamaño legible y las repetidas se juntan.
 Takes effect after a restart.	Se aplica tras reiniciar.
+Water rationing	Racionamiento de agua
+More station events	Más eventos en la estación
+Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.	Cuatro eventos más en el periódico y el calendario: redada de Seguridad, racionamiento de agua, día de pago en los muelles y una huelga en el pasillo, cada uno con su efecto.
+Station news and Security mood	Noticias de la estación y humor de Seguridad
+Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.	Noticias de facciones (ley marcial, recortes, patrullas) que cambian cuánto vigila Seguridad las tiendas.
+Suppliers for your machines	Proveedores para tus máquinas
+Owning a machine brings the trader who sells what it needs.	Tener una máquina trae al comerciante que vende lo que necesita.
+Bad chemistry batches come back to you	Los lotes químicos malos vuelven a ti
+A risky or impure batch you sold can bring complaints and a closer look from Security.	Un lote arriesgado o impuro que vendiste puede traer quejas y más atención de Seguridad.
+Barter wishes	Deseos de trueque
+Some customers would rather trade goods than pay, and bring the budget for it.	Algunos clientes prefieren intercambiar mercancía a pagar, y traen presupuesto para ello.
+Feuds between customers	Rencillas entre clientes
+Serving one side of a feud is noticed by the other.	Atender a un bando de una rencilla lo nota el otro.
+Augs take people over	Los augs se apoderan de la gente
+During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.	En la fase de los augs, gente que conoces puede ser tomada; la cara es suya, la voz no.
+Deeper wanted posters	Carteles de búsqueda más profundos
+Wanted people have contacts, tip-offs and their own way of being caught.	Los buscados tienen contactos, soplos y su propia forma de ser atrapados.
+Your deeds in the newspaper	Tus actos en el periódico
+What you do at the counter makes the news, and the corridor reads it.	Lo que haces en el mostrador sale en las noticias, y el pasillo lo lee.
+Shooting someone has consequences	Disparar a alguien tiene consecuencias
+Family, friends and factions react to a shooting at your counter, and survivors remember.	Familia, amigos y facciones reaccionan a un tiroteo en tu mostrador, y los supervivientes recuerdan.
+Inspections come sooner after trouble	Las inspecciones llegan antes tras un problema
+Shootings, reports and bad batches bring the next Security inspection forward.	Tiroteos, denuncias y lotes malos adelantan la próxima inspección de Seguridad.
+Permit clerk can be bribed	El empleado de permisos acepta sobornos
+The permit clerk has a price, and a memory.	El empleado de permisos tiene un precio, y memoria.
+Warning before you go broke	Aviso antes de quebrar
+The morning report warns a few days before rent or debts would end the run.	El informe matutino avisa unos días antes de que el alquiler o las deudas acaben la partida.
+All station and economy changes	Todos los cambios de estación y economía
+Off: the mod only changes customers and the people you deal with. The tap, the counter, suppliers, events and prices play as in the game. Takes effect after a restart.	Apagado: el mod solo cambia a los clientes y la gente con la que tratas. Grifo, mostrador, proveedores, eventos y precios quedan como en el juego. Se aplica tras reiniciar.
+Tap water per day (%)	Agua del grifo por día (%)
+How much of the daily tap allowance you get: 100 is the mod's 2-7 liters (6-11 on rustwater), 200 doubles it.	Cuánto de la cuota diaria del grifo recibes: 100 es lo del mod, 2-7 litros (6-11 en rustwater); 200 lo duplica.
+One-item buyers (%)	Compradores de un solo artículo (%)
+How often a buyer only wants one thing: 100 is the mod's 15% (30% for broke customers), 0 never.	Con qué frecuencia un comprador solo quiere una cosa: 100 es lo del mod, 15% (30% para clientes sin dinero); 0 nunca.
+Contraband reports (%)	Denuncias de contrabando (%)
+How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.	La probabilidad de que los compradores denuncien el contrabando que les vendiste: 100 es lo del mod, 0 nadie habla, 200 el doble.
+Fear strength (%)	Fuerza del miedo (%)
+How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.	Cuánto espantan a los clientes los tiroteos y robos: 100 es lo del mod, 0 nada.
+Security sweeps the Lower Levels	Seguridad hace una redada en los Niveles Inferiores
+Security Sweep	Redada de Seguridad
+Patrols are stopping people in every corridor. Buyers are jumpy and more likely to report what they're sold; drugs are scarce, and people are dumping weapons before they get searched.	Las patrullas paran a la gente en cada pasillo. Los compradores están nerviosos y más dispuestos a denunciar lo que compran; escasean las drogas y la gente se deshace de armas antes de que la registren.
+Water rationed on the lower decks	Agua racionada en las cubiertas inferiores
+Water Rationing	Racionamiento de Agua
+The water authority has cut pressure to the lower decks. Shop taps give half their usual water, and everyone wants to buy some.	La autoridad del agua cortó la presión en las cubiertas inferiores. Los grifos de las tiendas dan la mitad del agua de siempre, y todos quieren comprar.
+Payday at the docks	Día de pago en los muelles
+Dock Payday	Pago en los Muelles
+The dock crews have been paid. Customers come in with more money than usual, and spend it on food and things for home.	Las cuadrillas de los muelles cobraron. Los clientes llegan con más dinero de lo normal y lo gastan en comida y cosas para casa.
+Workers strike on the Lower Levels	Huelga de trabajadores en los Niveles Inferiores
+Corridor Strike	Huelga en el Pasillo
+The Revolution has called a strike. Security is busy at the picket lines and barely looks at the shops; materials and food are short.	La Revolución convocó una huelga. Seguridad está ocupada en los piquetes y apenas mira las tiendas; faltan materiales y comida.
+Tap water per day	Agua del grifo por día
+How often buyers want one item	Frecuencia de compradores de un solo artículo
+How often buyers report contraband	Frecuencia de denuncias de contrabando
+Fear strength	Fuerza del miedo

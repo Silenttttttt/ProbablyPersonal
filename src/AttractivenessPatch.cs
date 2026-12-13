@@ -41,7 +41,7 @@ public static class Fear
             fear += Wrecked;
         }
 
-        return Math.Min(Max, (int)Math.Round(fear * Severity.Factor));
+        return Math.Min(Max, (int)Math.Round(fear * Severity.Factor * Features.FearPercent / 100.0));
     }
 
     // Shootings and robberies still scaring people off (Wild can calm them).
