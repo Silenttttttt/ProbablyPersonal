@@ -522,7 +522,7 @@ public static class PleaTalk
             People.Hate(p, "you called Security on them");
         }
 
-        Notice.Post(Tr.T("You called Security on the wounded man."), Tr.T("Security took him from your counter to a clinic, in cuffs. His crew knows who called: black market reputation -3, Security +1."), Notice.Bad);
+        Notice.Log(Tr.T("His crew knows you called Security on him: black market reputation -3, Security +1."), Notice.Bad);
     }
 
     // ----- next morning --------------------------------------------------
