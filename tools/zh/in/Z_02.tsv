@@ -188,6 +188,7 @@ pp.e4e96963	Shopkeeper attacks customer by mistake
 pp.f44bf640	Shopkeeper shoots customer by mistake
 pp.170b83eb	A jumpy Lower Levels shopkeeper 
 pp.3499e705	lashed out at
+pp.ac47e6f5	shot
 pp.0b7a6c18	 a customer reaching for a wallet. Security traced the weapon to another shop on the corridor.
 pp.00c73ee6	 hurt
 pp.e0eefe3f	 shot
@@ -208,6 +209,7 @@ pp.d1919458	Lover's quarrel ends in gunfire
 pp.9dbb05cb	A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier.
 pp.3093513a	A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier.
 pp.a251c12d	 you sold. Two people are dead, and Security traced 
+pp.f9c7041e	the blade
 pp.16fe798e	the gun
 pp.ed03fd23	 to you: Security and Lower Levels reputation down, inspections sooner for 5 days.
 pp.84288d5e	Overdose reversed on Deck 4
@@ -246,5 +248,3 @@ pp.69d15154	% off each, max
 pp.acfb74e5	Got any 
 pp.721070a7	? Each one you sell me takes another 
 pp.574300b7	 off what I'm selling, up to 
-pp.77a16bdb	Tell you what: sell me some 
-pp.22b0d64d	 and I'll take 

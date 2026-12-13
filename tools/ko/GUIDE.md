@@ -68,12 +68,19 @@ Favor (Wild's currency) 호의 | Favors (tab) 부탁 | Junker 폐품업자 | Rui
 Current Converter 전류 변환기 | Underground Exchange 지하 거래소 | Dr. Jackson Jackson 박사 | Insurance 보험
 "Not my problem" (shopkeeper quote) "내 알 바 아니에요" | "I'll see what I can do" "어떻게든 해 볼게요"
 Mod fragments starting with a space right after a name: " 씨는 / 씨가 / 씨에게"
+Heat (stolen) 위험도 | Hemingway Cigarettes 헤밍웨이 담배 | Ribwich 립위치 | Pure Water 순수한 물
+Wild's Fixers Wild의 해결사들 | Hypertech 하이퍼테크 | Immunivax 이뮤니백스 | Sentinel Collapse 센티널 붕괴 | Inspection 단속
 
 Purity: Lab Pure 연구소 순수 | Pharma Grade 제약 등급 | Near Pharma 준제약 등급 | Street Standard 길거리 표준 | Junk grade 쓰레기 등급
 Ghostwater 고스트워터 | High Quality Water 고품질 물 | Hypertech 하이퍼테크 | Republic 공화국 | Liquid Luck 리퀴드 럭
 Dumping Ground 쓰레기 매립지 | Nightly Service 야간 서비스 | Clientele Interface 고객층 인터페이스 | Negotiation Counter 흥정 카운터
 Crackdown 단속 | Dispatch (Security) 상황실 | Requisition Officer 징발 담당관 | Trade Board official 무역 위원회 공무원
 Mod: gave/sold inserted as adnominal 거저 준 / 판; aid fallback "They" = 그 (+ " 손님"); " days" = " 일"; " for " = " — "
+
+Items: Meal/Dream/Nightmare Cap 밀캡/드림캡/나이트메어캡 | Kotton 코튼 | Hydroreed 하이드로리드 | Fillerweed 필러위드 | BloomBerry 블룸베리
+Chem Finisher 화학 마감기 | Evaporator 증발기 | (Cryptographic) Desequencer (암호) 디시퀀서 | Hydroponic System 수경 시스템 | Storage Bay 보관함
+AP 철갑 | Non-Lethal 비살상 | Projectiles 탄두 | Casings/Hulls 탄피 | Ammo Reloading Press 탄약 재장전 프레스 | "3D Printer Chip (x{0} X)" -> "3D 프린터 칩 (X x{0})"
+Gun brands stay Latin + Korean type: Peacemaker 중기관단총, Lancewell 리볼버 | Module Impact 모듈 효과 (효율/성능/품질)
 
 ## Work
 Translate chunk by chunk, writing each output file fully (you can write it in two or three appends for

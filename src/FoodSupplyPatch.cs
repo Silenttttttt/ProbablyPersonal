@@ -210,7 +210,7 @@ public static class FoodSupply
 
             SetPromised(due, today);
             SetSeen(due, today);
-            string bag = Tr.T("a bag of ") + (due.Type == "FOOD" ? "it" : "them");
+            string bag = (due.Type == "FOOD" ? Tr.T("a bag of it") : Tr.T("a bag of them"));
             Notice.Log(rep >= 30
                 ? Tr.T("Word got round you're short of ") + due.Words + Tr.T(". A scavenger who likes your shop is bringing ") + bag + Tr.T(" today.")
                 : rep < 0

@@ -841,7 +841,7 @@ public static class PeopleNetwork
 
         if (p.FakeCount > 0)
         {
-            you.Add(Red(Tr.T("Sold you ") + (p.FakeCount == 1 ? Tr.T("a fake") : p.FakeCount + " fakes") + (string.IsNullOrEmpty(p.FakeWhat) ? "" : " (" + p.FakeWhat + ")") + "."));
+            you.Add(Red(Tr.T("Sold you ") + (p.FakeCount == 1 ? Tr.T("a fake") : string.Format(Tr.T("{0} fakes"), p.FakeCount)) + (string.IsNullOrEmpty(p.FakeWhat) ? "" : " (" + p.FakeWhat + ")") + "."));
         }
 
         if (p.FakeDenied)

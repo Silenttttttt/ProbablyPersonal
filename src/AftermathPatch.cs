@@ -1466,7 +1466,7 @@ public static class Aftermath
     {
         bool melee = Melee(aid);
         Outcome(false, melee ? Tr.T("Shopkeeper attacks customer by mistake") : Tr.T("Shopkeeper shoots customer by mistake"),
-            Tr.T("A jumpy Lower Levels shopkeeper ") + (melee ? Tr.T("lashed out at") : "shot") + Tr.T(" a customer reaching for a wallet. Security traced the weapon to another shop on the corridor."), 3,
+            Tr.T("A jumpy Lower Levels shopkeeper ") + (melee ? Tr.T("lashed out at") : Tr.T("shot")) + Tr.T(" a customer reaching for a wallet. Security traced the weapon to another shop on the corridor."), 3,
             who + (melee ? Tr.T(" hurt") : Tr.T(" shot")) + Tr.T(" an innocent customer with the ") + WeaponOf(aid) + Tr.T(" you sold. Security traced it: reputation down."), sec, -3, lower, -2);
     }
 
@@ -1611,7 +1611,7 @@ public static class Aftermath
                 News.Add(melee ? Tr.T("Lover's quarrel ends in bloodshed") : Tr.T("Lover's quarrel ends in gunfire"),
                     melee ? Tr.T("A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier.")
                           : Tr.T("A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier."), 4);
-                Notice.Log(lover + Tr.T(" used the ") + WeaponOf(pending.Aid) + Tr.T(" you sold. Two people are dead, and Security traced ") + (melee ? "it" : Tr.T("the gun")) + Tr.T(" to you: Security and Lower Levels reputation down, inspections sooner for 5 days."), Notice.Bad);
+                Notice.Log(lover + Tr.T(" used the ") + WeaponOf(pending.Aid) + Tr.T(" you sold. Two people are dead, and Security traced ") + (melee ? Tr.T("the blade") : Tr.T("the gun")) + Tr.T(" to you: Security and Lower Levels reputation down, inspections sooner for 5 days."), Notice.Bad);
                 LoverDied(pending.Aid);
                 break;
 
