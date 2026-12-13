@@ -284,14 +284,14 @@ public static class PleaTalk
     {
         switch (id)
         {
-            case "sickChildCaretaker": return One("Please. I don't know who else to ask.", "She's burning up. The clinic won't see her for weeks. Please.", "I'll pay you back. I swear on her life. Just help me.", "Everyone keeps telling me to wait. She can't wait.");
-            case "woundedMan": return One("I can't go to a clinic. They'll call it in. Will you help me or not?", "Bleeding on your floor. Sorry. Can you help?", "Don't look at the blood. Look at me. Can you help?", "Five minutes and I'm gone. Just give me something to stop this.");
-            case "lover": return One("So? Are you going to help me or not?", "Everyone tells me to move on. I don't want to move on. Help me.", "Just give me what I asked for. Please.", "You don't understand. Nobody understands.");
-            case "desperateAddict": return One("Come on. Just this once. Please.", "I'm good for it. I'm always good for it. Mostly.", "My hands... look at my hands. Please.", "Just enough to get through tonight. That's all.");
-            case "familyMother": return One("The kids haven't eaten since yesterday.", "I'm not asking for charity. Just... something.", "Three mouths, one ration card. You do the maths.");
-            case "hungrySpacer": return One("Haven't eaten in two days. Anything?", "Ship docked late, galley's closed. Help a spacer out?");
-            case "thirstySpacer": return One("Water. Please. The recyclers on my ship died.", "My throat's sand. Anything to drink?");
-            case "sickLowers": return One("Half my block is sick. We need supplies.", "The cough's spreading. Can you spare anything?");
+            case "sickChildCaretaker": return One(Tr.T("Please. I don't know who else to ask."), Tr.T("She's burning up. The clinic won't see her for weeks. Please."), Tr.T("I'll pay you back. I swear on her life. Just help me."), Tr.T("Everyone keeps telling me to wait. She can't wait."));
+            case "woundedMan": return One(Tr.T("I can't go to a clinic. They'll call it in. Will you help me or not?"), Tr.T("Bleeding on your floor. Sorry. Can you help?"), Tr.T("Don't look at the blood. Look at me. Can you help?"), Tr.T("Five minutes and I'm gone. Just give me something to stop this."));
+            case "lover": return One(Tr.T("So? Are you going to help me or not?"), Tr.T("Everyone tells me to move on. I don't want to move on. Help me."), Tr.T("Just give me what I asked for. Please."), Tr.T("You don't understand. Nobody understands."));
+            case "desperateAddict": return One(Tr.T("Come on. Just this once. Please."), Tr.T("I'm good for it. I'm always good for it. Mostly."), Tr.T("My hands... look at my hands. Please."), Tr.T("Just enough to get through tonight. That's all."));
+            case "familyMother": return One(Tr.T("Our cabin's falling apart and the kids keep getting sick. I need the basics."), Tr.T("I'm not asking for charity. Just what a home needs."), Tr.T("Three kids, one ration card, and nothing left to clean with. You do the maths."));
+            case "hungrySpacer": return One(Tr.T("Haven't eaten in two days. Anything?"), Tr.T("Ship docked late, galley's closed. Help a spacer out?"));
+            case "thirstySpacer": return One(Tr.T("Water. Please. The recyclers on my ship died."), Tr.T("My throat's sand. Anything to drink?"));
+            case "sickLowers": return One(Tr.T("Half my block is sick. We need supplies."), Tr.T("The cough's spreading. Can you spare anything?"));
             default: return One(Tr.T("Can you help me?"), Tr.T("I'm in a bad way. Can you help?"), Tr.T("I wouldn't ask if I had anyone else."));
         }
     }
@@ -307,11 +307,11 @@ public static class PleaTalk
         string from = p.PleaWordFrom ?? "someone";
         switch (p.PleaWord)
         {
-            case "broke": return One("Last time you said you'd see what you could do. Then nothing. ", "I remember you. You made me a promise once. ", "You told me you'd help, last time. I'm still waiting. ", "Don't tell me you'll see what you can do. Not again. ");
-            case "short": return One("Last time you promised and gave me scraps. ", "You said you'd help. What you gave didn't last a day. ", "I haven't forgotten how little your promise was worth. ", "Last time was barely anything. Still, here I am. ");
-            case "kept": return One("You came through for me before. ", "You kept your word last time. I haven't forgotten. ", "I told people you were good for it. ", "Last time you said you'd help, and you did. ");
-            case "cold": return One("I know what you said last time. I'm asking anyway. ", "Not your problem, you said. It still isn't, I suppose. ", "I swore I'd never ask you again. Yet here I am. ", "You sent me off last time. ");
-            case "honest": return One("You were straight with me last time. ", "Last time you said you had nothing. Got anything now? ", "You didn't lie to me before. I appreciated that. ", "You told me the truth last time, so I'm back. ");
+            case "broke": return One(Tr.T("Last time you said you'd see what you could do. Then nothing. "), Tr.T("I remember you. You made me a promise once. "), Tr.T("You told me you'd help, last time. I'm still waiting. "), Tr.T("Don't tell me you'll see what you can do. Not again. "));
+            case "short": return One(Tr.T("Last time you promised and gave me scraps. "), Tr.T("You said you'd help. What you gave didn't last a day. "), Tr.T("I haven't forgotten how little your promise was worth. "), Tr.T("Last time was barely anything. Still, here I am. "));
+            case "kept": return One(Tr.T("You came through for me before. "), Tr.T("You kept your word last time. I haven't forgotten. "), Tr.T("I told people you were good for it. "), Tr.T("Last time you said you'd help, and you did. "));
+            case "cold": return One(Tr.T("I know what you said last time. I'm asking anyway. "), Tr.T("Not your problem, you said. It still isn't, I suppose. "), Tr.T("I swore I'd never ask you again. Yet here I am. "), Tr.T("You sent me off last time. "));
+            case "honest": return One(Tr.T("You were straight with me last time. "), Tr.T("Last time you said you had nothing. Got anything now? "), Tr.T("You didn't lie to me before. I appreciated that. "), Tr.T("You told me the truth last time, so I'm back. "));
             case "heard_broke": return One(from + " says you promise and don't deliver. ", "I heard what you promised " + from + ". ", from + " told me not to bother with your promises. ", "Word is you strung " + from + " along. ");
             case "heard_cold": return One(from + " told me what you said to them. ", "I know how you treated " + from + ". ", from + " says you don't help people like us. ", "After what you said to " + from + ", I almost didn't come. ");
             case "heard_kept": return One(from + " says you keep your word. ", "You helped " + from + ". That's why I'm here. ", from + " sent me. Said you'd come through. ", "I heard you came through for " + from + ". ");
@@ -393,11 +393,11 @@ public static class PleaTalk
         string story;
         switch (c.identifier)
         {
-            case "sickChildCaretaker": story = One("She's my sister's girl. The clinic queue is three weeks long and she doesn't have three weeks.", "Her parents went up to the Upper Levels for work and never came back. It's just me now.", "The water on our deck went bad. She drank it before anyone knew."); break;
-            case "woundedMan": story = One("Turf fight over a docking bay. My crew will pay you back, if I live to tell them who helped.", "Wrong place, wrong night. They thought I was someone else.", "Owed the wrong people. They sent a reminder."); break;
-            case "lover": story = One("Six years. Then one morning they're gone, moved in with someone from the upper decks.", "They said they needed space. On this station. Space.", "I found the messages. Months of them."); break;
-            case "desperateAddict": story = One("I worked the refinery until my hands shook too much. Then the shaking was all I had.", "Started with painkillers after the accident. Then the pain was the drugs.", "Lost my kid's custody last month. Made it worse. Made everything worse."); break;
-            case "familyMother": story = One("Their father works the ice haulers. Six months gone, and the money stopped coming.", "My ration card got flagged. Clerical error, they said. Three weeks to fix."); break;
+            case "sickChildCaretaker": story = One(Tr.T("She's my sister's girl. The clinic queue is three weeks long and she doesn't have three weeks."), Tr.T("Her parents went up to the Upper Levels for work and never came back. It's just me now."), Tr.T("The water on our deck went bad. She drank it before anyone knew.")); break;
+            case "woundedMan": story = One(Tr.T("Turf fight over a docking bay. My crew will pay you back, if I live to tell them who helped."), Tr.T("Wrong place, wrong night. They thought I was someone else."), Tr.T("Owed the wrong people. They sent a reminder.")); break;
+            case "lover": story = One(Tr.T("Six years. Then one morning they're gone, moved in with someone from the upper decks."), Tr.T("They said they needed space. On this station. Space."), Tr.T("I found the messages. Months of them.")); break;
+            case "desperateAddict": story = One(Tr.T("I worked the refinery until my hands shook too much. Then the shaking was all I had."), Tr.T("Started with painkillers after the accident. Then the pain was the drugs."), Tr.T("Lost my kid's custody last month. Made it worse. Made everything worse.")); break;
+            case "familyMother": story = One(Tr.T("Their father works the ice haulers. Six months gone, and the money stopped coming."), Tr.T("My ration card got flagged. Clerical error, they said. Three weeks to fix.")); break;
             default: story = One(Tr.T("Lost my work last month. Since then it's one thing after another."), Tr.T("Got robbed on the stairs. Everything. Even my shoes."), Tr.T("My contract ended and nobody's hiring my kind.")); break;
         }
 
@@ -500,7 +500,8 @@ public static class PleaTalk
         string kind;
         switch (id)
         {
-            case "hungrySpacer": case "familyMother": kind = "food"; break;
+            case "hungrySpacer": kind = "food"; break;
+            case "familyMother": kind = "household"; break;
             case "thirstySpacer": case "scavWaterMinor": kind = "water"; break;
             case "sickLowers": case "spacerMedical": kind = "medicine"; break;
             case "desperateAddict": kind = "addict"; break;
@@ -543,6 +544,9 @@ public static class PleaTalk
             case "food":
                 line = One(who + Tr.T(" wasn't going hungry. By noon your food was on a stall two decks down: ") + who + Tr.T(" sold it to them."),
                     Tr.T("The \"starving\" ") + who + Tr.T(" ate well last night, at a noodle bar, on what your food fetched at resale."));
+                break;
+            case "household":
+                line = One(who + Tr.T(" has no kids at home. What you gave was on a market stall by the next morning."), Tr.T("The \"family\" ") + who + Tr.T(" was asking for was a story. Your goods went to a reseller."));
                 break;
             case "water":
                 line = One(who + Tr.T(" sold your water on the next deck at twice the price."), Tr.T("Turns out ") + who + Tr.T(" has a tap at home. Your water went to a reseller."));

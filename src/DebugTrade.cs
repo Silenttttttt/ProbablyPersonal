@@ -21,6 +21,16 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "aid":
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (var kv in Aftermath.State.Aid)
+                {
+                    sb.AppendLine(kv.Key + ": paid " + kv.Value.Paid + " fair " + kv.Value.Fair + " given " + kv.Value.Given + " items " + kv.Value.Items + " fullPrice " + kv.Value.FullPrice());
+                }
+
+                return sb.Length == 0 ? "no aid" : sb.ToString();
+            }
             case "overdose":
                 return Aftermath.DebugOverdose(string.IsNullOrEmpty(rest) ? 1 : int.Parse(rest));
             case "augtruth":

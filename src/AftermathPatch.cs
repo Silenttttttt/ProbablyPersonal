@@ -63,6 +63,13 @@ public sealed class AidRecord
 
     // 0 token, 1 partial, 2 covered, 3 generous.
     public int Extra;       // help that counts for more than its price (the clinic queue fee)
+    public int Fair;        // what the paid-for items were worth to them, before any discount
+
+    // Sold at their full worth: the need is met, but it was a sale, not help.
+    public bool FullPrice()
+    {
+        return Given == 0 && Extra == 0 && Paid > 0 && Paid * 10 >= Fair * 9;
+    }
 
     public int Tier(int need)
     {
@@ -664,6 +671,12 @@ public static class Aftermath
     private static void SetTone(AidRecord aid, bool helped)
     {
         PleaTalk.Tone(aid, helped, out _gainPct, out _lossPct, out _tail);
+        if (helped && aid != null && aid.FullPrice())
+        {
+            // Full price is a sale: they got what they needed, nobody calls it help.
+            _gainPct = 0;
+            _tail = (_tail ?? "") + Tr.T(" You charged full price, though: nobody calls that help, and your reputation doesn't move.");
+        }
     }
 
     private static void ClearTone()
@@ -730,6 +743,9 @@ public static class Aftermath
         else
         {
             aid.Paid += value;
+            long worth = 0;
+            ModSafety.Try("Aftermath.Fair", () => worth = item.GetCurrentValue());
+            aid.Fair += (int)Math.Max(value, worth);
         }
 
         aid.Items++;

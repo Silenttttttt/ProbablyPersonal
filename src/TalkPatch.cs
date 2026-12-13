@@ -535,12 +535,12 @@ public static class Talk
         string k = First(p.BloodFor);
         switch (p.ReckonStance)
         {
-            case "sorry": return One("You said you were sorry about " + k + ". I'm still deciding if I believe it.", "I remember you said sorry. I remember " + k + " more.");
-            case "paid": return One("You paid for " + k + "'s burial. I still see " + k + " when I look at you.", "Your money bought " + k + " a stone. It didn't buy you anything.");
-            case "refused": return One("I threw your money back once. Don't offer it again.", "I'm only here because nobody else has what I need. " + k + " would hate this.");
-            case "believed": return One("I asked around about " + k + ". Nobody's told me you lied. Yet.", "If " + k + " really drew first... I don't know. Just sell me what I need.");
-            case "caught": return One("You lied to my face about " + k + ". Let's keep this short.", "Liar. Ring it up and I'll go.");
-            case "out": return One("You threw me out over " + k + ". I came back. Think about that.", "Last time you told me to get out. I'm still here.");
+            case "sorry": return One(Tr.T("You said you were sorry about ") + k + Tr.T(". I'm still deciding if I believe it."), Tr.T("I remember you said sorry. I remember ") + k + Tr.T(" more."));
+            case "paid": return One(Tr.T("You paid for ") + k + Tr.T("'s burial. I still see ") + k + Tr.T(" when I look at you."), Tr.T("Your money bought ") + k + Tr.T(" a stone. It didn't buy you anything."));
+            case "refused": return One(Tr.T("I threw your money back once. Don't offer it again."), Tr.T("I'm only here because nobody else has what I need. ") + k + Tr.T(" would hate this."));
+            case "believed": return One(Tr.T("I asked around about ") + k + Tr.T(". Nobody's told me you lied. Yet."), Tr.T("If ") + k + Tr.T(" really drew first... I don't know. Just sell me what I need."));
+            case "caught": return One(Tr.T("You lied to my face about ") + k + Tr.T(". Let's keep this short."), Tr.T("Liar. Ring it up and I'll go."));
+            case "out": return One(Tr.T("You threw me out over ") + k + Tr.T(". I came back. Think about that."), Tr.T("Last time you told me to get out. I'm still here."));
             default: return null;
         }
     }

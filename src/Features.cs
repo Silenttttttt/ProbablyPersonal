@@ -95,6 +95,8 @@ public static class Features
         S(Screen),
         F("trade_rows", () => Tr.T("Price changes on every trade row"), () => Tr.T("Each item in the trade list shows what changes its price, not only the one you open."),
             "TradeRowPatch"),
+        F("line_repeats", () => Tr.T("No repeated lines back to back"), () => Tr.T("Two visitors in a row never open with the same line from the game's pools."),
+            "LineRepeatPatch"),
         F("night_report", () => Tr.T("Readable morning report"), () => Tr.T("Morning report lines wrap at a readable size, and repeated lines are merged."),
             "NightReportPatch"),
         F("early_warning", () => Tr.T("Warning before you go broke"), () => Tr.T("The morning report warns a few days before rent or debts would end the run."),

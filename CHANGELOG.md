@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.43
+- **Selling to someone in need at full price is a sale, not help.** Their need is met (no "turned away" penalty), but the goodwill and reputation only come when you give a real discount (10% or more) or give it for free.
+- **The Lower Level parent asks for what she actually buys:** household goods for a cabin falling apart, not food. Her con story and thank-you match.
+- **No line twice in a row:** two visitors back to back no longer open with the same line from the game's pools ("One man's trash is another man's treasure, eh?"). Its own switch in the settings.
+- **Plea lines and grudge-holders' remarks are now translated** (Portuguese and Spanish); they were English in every language.
+
 ## 1.0.42
 - **The Appraiser Board stops waiting.** "Ask them to come back later" used to send the board member away for a week as often as you liked. Now each time raises the entry fee (or the promotion fee) by 25%; on her third visit she says it is the last time, and if you put her off again the Board stops asking. Its own switch in the settings.
 - **The clinic volunteer's Naloxgone matters.** Whoever you hand one to remembers it. For two weeks, each handed-out injector may be there when someone overdoses on what you sold: they live instead of dying, and the corridor knows whose injector it was. While the Oxymore wave is on, addicts you sell to overdose more often. Its own switch in the settings.

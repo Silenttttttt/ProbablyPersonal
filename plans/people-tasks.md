@@ -111,3 +111,7 @@
 | P107 | Muni: "Sick Child Caretaker left your store..." used job title as name; use real name, clearer child line | Med | - | coded 1.0.42 (People.NameOrNull) | 12-12 | |
 | P108 | Muni: taken aug (Keziah) mixed human and robot lines. Util lines now a rare, self-corrected slip (25%/line, max 1 per visit); partner/family line translated | Med | - | coded 1.0.42 (DialogueVariationPatch AugUtil) | 12-12 | |
 | P109 | Muni: shooting an unseen taken aug = permanent family penalty. Morgue reveal in 2-5 days clears grudges/blood/manslaughter; "it was an aug" choice at the reckoning | High | - | done 1.0.42, tested on Muni save (Keziah reveal cleared Ada+Dmitri) | 12-12 | |
+
+| P110 | Muni: same scav greeting twice in a row. LineRepeatPatch on LocalizedLines.get_Item (pool keyed by first key) | Low | - | done 1.0.43 | 12-12 | |
+| P111 | Muni: Lower Level Parent says food but buys household; full-price plea sales gave goodwill free. Household lines + con; FullPrice() zeroes gains | Med | - | done 1.0.43, tested (paid 10 fair 10 -> full price) | 12-12 | |
+| P112 | Plea Question/Recalled/story lines and TalkPatch reckon lines were untranslated (no Tr.T); wrapped, pt+es | Med | - | done 1.0.43 | 12-12 | |

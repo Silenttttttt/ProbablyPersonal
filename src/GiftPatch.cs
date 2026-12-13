@@ -211,7 +211,7 @@ public static class Gift
             case "familyMother":
                 sets = new[]
                 {
-                    new[] { Tr.T("The kids have been fed every day since."), Tr.T("My neighbours keep asking where I got help. I tell them."), Tr.T("Please, take this. Don't argue.") },
+                    new[] { Tr.T("The kids haven't been sick since. The cabin finally feels like a home."), Tr.T("My neighbours keep asking where I got help. I tell them."), Tr.T("Please, take this. Don't argue.") },
                     new[] { Tr.T("Their father's money finally came through."), Tr.T("I told the kids about the shopkeeper who helped. They want to meet you."), Tr.T("First thing I did was come here. Take it.") }
                 };
                 break;
