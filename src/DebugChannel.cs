@@ -233,6 +233,10 @@ public static class DebugChannel
     private static readonly Dictionary<string, Func<StoreClient>> Creators = new Dictionary<string, Func<StoreClient>>
     {
         { "officer", StoreClientListSecurity.CreateSecurityOfficer },
+        { "board", StoreClientListStory.CreateStoryAppraisalBoard },
+        { "board2", StoreClientListStory.CreateStoryAppraisalBoard2 },
+        { "promo", StoreClientListAppraisal.CreatePromotionOffer },
+        { "volunteer", StoreClientListEvent.CreateClinicVolunteerClient },
         { "foodseller", StoreClientListSupplier.CreateScavFoodSeller },
         { "wanted3", StoreClientListWanted.CreateWanted3 },
         { "medseller", StoreClientListSupplier.CreateScavMedSeller },

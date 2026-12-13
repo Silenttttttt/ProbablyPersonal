@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.42
+- **The Appraiser Board stops waiting.** "Ask them to come back later" used to send the board member away for a week as often as you liked. Now each time raises the entry fee (or the promotion fee) by 25%; on her third visit she says it is the last time, and if you put her off again the Board stops asking. Its own switch in the settings.
+- **The clinic volunteer's Naloxgone matters.** Whoever you hand one to remembers it. For two weeks, each handed-out injector may be there when someone overdoses on what you sold: they live instead of dying, and the corridor knows whose injector it was. While the Oxymore wave is on, addicts you sell to overdose more often. Its own switch in the settings.
+- **Plea outcomes name the person**, not their job: "Sick Child Caretaker left your store with nothing" now uses their name when they have one, and says it was the child in their care who died.
+
 ## 1.0.41
 - **Settings, reorganized and extended** (Mods → the gear next to Probably Personal). Four sections: Station and economy, Customers, Violence and Security, Interface, 28 switches in all, each with a one-line explanation.
 - **One switch for everything that isn't about customers:** "All station and economy changes" off keeps the people side of the mod and leaves the tap, the counter, suppliers, events and prices as in the game.

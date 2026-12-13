@@ -33,6 +33,8 @@ public sealed class ClerkState
     public int Visits;
     public string Face;       // the current clerk's face (replacements only)
     public int FaceGen = -1;  // which clerk that face belongs to
+    public int Postponed;     // times you asked the Appraiser Board to come back later (joining)
+    public int PromoPostponed; // same, for the current promotion
 }
 
 public static class Clerk

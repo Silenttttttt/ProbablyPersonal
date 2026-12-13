@@ -123,6 +123,7 @@ public static class ModDataPersistence
         People.Reset();
         Aftermath.Reset();
         Clerk.Reset();
+        Naloxgone.Reset();
         Confiscation.Reset();
     }
 
@@ -145,6 +146,7 @@ public static class ModDataPersistence
         People.Save(modData);
         Aftermath.Save(modData);
         Clerk.Save(modData);
+        Naloxgone.Save(modData);
         Confiscation.Save(modData);
     }
 
@@ -164,6 +166,7 @@ public static class ModDataPersistence
         People.Load(modData);
         Aftermath.Load(modData);
         Clerk.Load(modData);
+        Naloxgone.Load(modData);
         Confiscation.Load(modData);
 
         ClientMemoryStore.Memory.Clear();

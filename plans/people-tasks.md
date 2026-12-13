@@ -105,3 +105,7 @@
 | P101 | Settings v2 (Muni + AlexisBlade): 4 sections, 28 switches, station master switch, % dropdowns (slider showed no value); release 1.0.41 | High | P99 | packaged; waiting for Muni upload; then reply AlexisBlade | 12-12 | |
 | P102 | Chat (Workshop): Odin (wanted, Revolution) reported a contraband sale. Wanted never report, outlaws capped 5 | High | - | done 1.0.41, tested (wanted3 0%) | 12-12 | reply to Chat after upload |
 | P103 | Muni: wanted fugitives showed as 'Lower Level Citizen'; show real name (displayName = realName on admit) | Med | - | done 1.0.41, tested (Arthur Lafleur) | 12-12 | |
+| P104 | Workshop replies after 1.0.41 (Chat/Odin, AlexisBlade master switch) | Med | P101 | done, posted 12-12 | 12-12 | |
+| P105 | Muni: Appraiser Board "come back later" repeats forever with no cost. +25% fee per postponement, last-visit warning, 3rd = Board stops (join and promotion) | Med | - | coded 1.0.42 (BoardPatiencePatch.cs), needs in-game test | 12-12 | Muni playing, can't restart |
+| P106 | Muni: make the mod interact with the clinic volunteer's free Naloxgone: trust for recipients, handed-out injectors rescue overdoses for 14 days, wave raises addict OD | Med | - | coded 1.0.42 (NaloxgonePatch.cs + Aftermath), needs in-game test | 12-12 | |
+| P107 | Muni: "Sick Child Caretaker left your store..." used job title as name; use real name, clearer child line | Med | - | coded 1.0.42 (People.NameOrNull) | 12-12 | |

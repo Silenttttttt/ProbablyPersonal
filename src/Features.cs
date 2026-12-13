@@ -59,6 +59,8 @@ public static class Features
             "BargainDiscountPatch", "BargainMarkupPatch", "BargainBuyingMarkupPatch", "BargainBuyingDiscountPatch", "BargainBlackmailPatch", "BargainThreatenPatch"),
         F("gifts", () => Tr.T("Gifts"), () => Tr.T("Give a customer something for free; they remember it."),
             "GiftButtonPatch", "GiftTradePatch", "GiftDayPatch"),
+        F("naloxgone", () => Tr.T("Handed-out Naloxgone saves lives"), () => Tr.T("Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you."),
+            "NaloxgoneSoldPatch"),
         F("barter", () => Tr.T("Barter wishes"), () => Tr.T("Some customers would rather trade goods than pay, and bring the budget for it."),
             "BarterTradePatch", "BarterWishBudgetPatch"),
         F("feuds", () => Tr.T("Feuds between customers"), () => Tr.T("Serving one side of a feud is noticed by the other."),
@@ -86,6 +88,8 @@ public static class Features
             "AftermathInspectionCadencePatch"),
         F("clerk", () => Tr.T("Permit clerk can be bribed"), () => Tr.T("The permit clerk has a price, and a memory."),
             "ClerkPermitDressPatch", "ClerkBoardDressPatch", "ClerkBribePatch", "ClerkGreedPatch", "ClerkPermitPricePatch"),
+        F("board_patience", () => Tr.T("The Appraiser Board stops waiting"), () => Tr.T("Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game."),
+            "BoardPatienceDialoguePatch", "BoardPatienceQueuePatch", "BoardPatiencePromoLaterPatch", "BoardPatiencePromotedPatch", "BoardPatienceJoinFeePatch", "BoardPatiencePromoFeePatch"),
 
         // ---- Interface ----
         S(Screen),

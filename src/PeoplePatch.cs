@@ -2568,6 +2568,24 @@ public static class People
         }
     }
 
+    // A person's name for a story line: their record's, or the client's own
+    // name when it is one; never a job title like "Sick Child Caretaker".
+    public static string NameOrNull(StoreClient c, Person p)
+    {
+        if (p != null && !string.IsNullOrEmpty(p.Name))
+        {
+            return p.Name;
+        }
+
+        string n = c != null ? c.displayName : null;
+        return IsRealName(n) ? n : null;
+    }
+
+    public static bool IsRealName(string n)
+    {
+        return IsGeneratedName(n) || IsCharacterName(n);
+    }
+
     public static bool IsGeneratedName(string s)
     {
         if (string.IsNullOrEmpty(s))

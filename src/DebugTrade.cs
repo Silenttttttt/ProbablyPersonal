@@ -21,6 +21,8 @@ public static class DebugTrade
                 return Put(rest);
             case "sell":
                 return Press("OnSellAllClick");
+            case "patience":
+                return "board postponed " + Clerk.State.Postponed + " promo " + Clerk.State.PromoPostponed + " | join fee " + PlayerStore.Instance.GetAppraisalJoinCost() + " introduced " + PlayerStore.Instance.isAppraisalIntroduced + " declined " + PlayerStore.Instance.appraisalPromotionDeclined + " | naloxgone out " + Naloxgone.Out() + " saved " + Naloxgone.State.Saved + " | queued " + string.Join(",", PlayerStore.Instance.futurStoreClientIdQueue.ToArray());
             case "event":
             {
                 // Start one of the mod's events now (MoreEvents ids, or the short names).

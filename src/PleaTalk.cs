@@ -96,7 +96,7 @@ public static class PleaTalk
         {
             Day = People.Today(),
             PersonId = p != null ? p.Id : null,
-            Name = p != null ? p.Name : c.displayName,
+            Name = People.NameOrNull(c, p),
             Sprite = p != null && !string.IsNullOrEmpty(p.Sprite) ? p.Sprite : c.spriteName,
             Faction = c.clientFaction,
             Matching = matching
@@ -437,7 +437,7 @@ public static class PleaTalk
         if (!Aftermath.State.Aid.TryGetValue(id, out aid))
         {
             Person p = People.Of(c);
-            aid = new AidRecord { Day = People.Today(), PersonId = p != null ? p.Id : null, Name = p != null ? p.Name : c.displayName, Sprite = c.spriteName, Faction = c.clientFaction };
+            aid = new AidRecord { Day = People.Today(), PersonId = p != null ? p.Id : null, Name = People.NameOrNull(c, p), Sprite = c.spriteName, Faction = c.clientFaction };
             Aftermath.State.Aid[id] = aid;
         }
 

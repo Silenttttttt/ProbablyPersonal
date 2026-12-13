@@ -715,7 +715,7 @@ public static class Aftermath
             {
                 Day = People.Today(),
                 PersonId = p != null ? p.Id : null,
-                Name = p != null ? p.Name : c.displayName,
+                Name = People.NameOrNull(c, p),
                 Sprite = p != null && !string.IsNullOrEmpty(p.Sprite) ? p.Sprite : c.spriteName,
                 Faction = c.clientFaction
             };
@@ -777,7 +777,7 @@ public static class Aftermath
         double share = (double)aid.Given / need;
         if (share < 0.25)
         {
-            Notice.Log(aid.Name + Pron.Fill(aid.Name, Tr.T(" thanked you for the small kindness. It did not change much for {them}.")), Notice.Neutral);
+            Notice.Log((aid.Name ?? Tr.T("They")) + Pron.Fill(aid.Name, Tr.T(" thanked you for the small kindness. It did not change much for {them}.")), Notice.Neutral);
             return;
         }
 
@@ -812,7 +812,7 @@ public static class Aftermath
             });
         }
 
-        string kept = aid.KeptWord ? Tr.T("You kept your word to ") + aid.Name + Tr.T(", and word of what you gave (") : Tr.T("Word of what you gave ") + aid.Name + " (";
+        string kept = aid.KeptWord ? Tr.T("You kept your word to ") + (aid.Name ?? Tr.T("them")) + Tr.T(", and word of what you gave (") : Tr.T("Word of what you gave ") + (aid.Name ?? Tr.T("them")) + " (";
         int shown = aid.KeptWord ? rep + PleaTalk.KeptRep : rep;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
         Notice.Log(kept + aid.Given + Tr.T("₵ worth, free) got around: ") + People.RepName(aid.Faction) + Tr.T(" reputation +") + shown + (share >= 0.75 ? Tr.T(", and the people close to them heard about it.") : "."), Notice.Good);
@@ -950,8 +950,14 @@ public static class Aftermath
             case "desperateAddict":
                 {
                     int dose = aid.Narcotic + aid.Medical;
-                    int od = dose == 0 ? 0 : Math.Min(85, 10 + 15 * dose);
-                    if (Roll(od))
+                    int od = dose == 0 ? 0 : Math.Min(85, 10 + 15 * dose + Naloxgone.WaveRisk());
+                    bool odNow = Roll(od);
+                    if (odNow && Naloxgone.TryRescue())
+                    {
+                        Outcome(true, Tr.T("Overdose reversed in a corridor"), Tr.T("An addict who collapsed on the Lower Levels was brought back by a neighbour with a Naloxgone injector. The injector came from a corridor shop that handed them out for free."), 2,
+                            who + Tr.T(" overdosed on what you ") + how + Tr.T(", but a neighbour had one of the Naloxgone injectors you handed out. {They} lived. Lower Levels reputation up a little."), Lower, 1);
+                    }
+                    else if (odNow)
                     {
                         Outcome(false, Tr.T("Overdose on the Lower Levels"), Tr.T("An addict was found dead with a fresh supply from a corridor shop still in their pocket."), 3,
                             who + Tr.T(" overdosed on what you ") + how + "" + (dose > 2 ? Tr.T(". That much at once was never going to end well") : "") + Tr.T(". Lower Levels reputation down."), Lower, dose > 2 ? -4 : -2);
@@ -1048,9 +1054,10 @@ public static class Aftermath
             State.Aid.TryGetValue(id, out rec);
         }
 
-        string who = rec != null && !string.IsNullOrEmpty(rec.Name) ? rec.Name : null;
         string pid = rec != null ? rec.PersonId : null;
         _pron = PersonFor(rec);
+        // Older records kept the job title ("Sick Child Caretaker") as the name.
+        string who = rec != null && People.IsRealName(rec.Name) ? rec.Name : (_pron != null && People.IsRealName(_pron.Name) ? _pron.Name : null);
         switch (id)
         {
             case "lover":
@@ -1072,11 +1079,11 @@ public static class Aftermath
                 else if (Roll(60))
                 {
                     Outcome(false, Tr.T("Child dies waiting for medicine"), Tr.T("A Lower Levels child died overnight. Her caretaker says the corridor shop had what she needed and would not sell."), 4,
-                        (who ?? Tr.T("The sick child's caretaker")) + Tr.T(" left your store with nothing. The child died, and the caretaker is telling everyone: Lower Levels reputation down."), Lower, -6);
+                        (who ?? Tr.T("The caretaker who came in for a sick child")) + Tr.T(" left your store without the medicine. The child in {their} care died, and {they} {are} telling everyone you had it and would not sell: Lower Levels reputation down."), Lower, -6);
                 }
                 else
                 {
-                    Outcome(false, null, null, 0, (who ?? Tr.T("The sick child's caretaker")) + Tr.T(" found the medicine somewhere else. {They} will remember you turned {them} away."), Lower, -1);
+                    Outcome(false, null, null, 0, (who ?? Tr.T("The caretaker who came in for a sick child")) + Tr.T(" found the medicine somewhere else. {They} will remember you turned {them} away."), Lower, -1);
                 }
 
                 break;
@@ -1107,7 +1114,13 @@ public static class Aftermath
             case "desperateAddict":
                 if (helped)
                 {
-                    if (Roll(40))
+                    bool od2 = Roll(40 + Naloxgone.WaveRisk());
+                    if (od2 && Naloxgone.TryRescue())
+                    {
+                        Outcome(true, Tr.T("Overdose reversed in a corridor"), Tr.T("An addict who collapsed on the Lower Levels was brought back by a neighbour with a Naloxgone injector. The injector came from a corridor shop that handed them out for free."), 2,
+                            (who ?? Tr.T("The Desperate Addict")) + Tr.T(" overdosed on what you sold, but a neighbour had one of the Naloxgone injectors you handed out. {They} lived. Lower Levels reputation up a little."), Lower, 1);
+                    }
+                    else if (od2)
                     {
                         Outcome(false, Tr.T("Overdose on the Lower Levels"), Tr.T("An addict was found dead with a fresh supply from a corridor shop still in their pocket."), 3,
                             (who ?? Tr.T("The Desperate Addict")) + Tr.T(" overdosed on what you sold. Lower Levels reputation down."), Lower, -3);
@@ -1572,7 +1585,14 @@ public static class Aftermath
 
             case "lover_medical":
                 // One pill steadies a night; a bag of them is a way out.
-                if (Rng.Next(100) < Math.Min(80, 15 + 20 * Math.Max(1, pending.Amount)))
+                bool odLover = Rng.Next(100) < Math.Min(80, 15 + 20 * Math.Max(1, pending.Amount));
+                if (odLover && Naloxgone.TryRescue())
+                {
+                    ModRep("FACTION_LOWER_LEVEL", 1);
+                    News.Add(Tr.T("Overdose reversed on Deck 4"), Tr.T("A heartbroken Lower Levels resident who took too many pills was brought back by a neighbour with a Naloxgone injector from a corridor shop."), 2);
+                    Notice.Log(lover + Tr.T(" took everything you sold them at once, but a neighbour had one of the Naloxgone injectors you handed out. They lived. Lower Levels reputation up a little."), Notice.Good);
+                }
+                else if (odLover)
                 {
                     ModRep("FACTION_LOWER_LEVEL", -4);
                     News.Add(Tr.T("Overdose on Deck 4"), Tr.T("A heartbroken Lower Levels resident was found dead of an overdose. The medication came from a corridor shop."), 3);
