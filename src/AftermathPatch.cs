@@ -629,6 +629,13 @@ public static class Aftermath
 
     private static void Outcome(bool good, string title, string body, int days, string log, params object[] reps)
     {
+        if (good && _fullPrice != null)
+        {
+            title = null;
+            log = string.Format(Tr.T("{0} got what they needed from you, at full price. That's a sale, not help: the corridor gives you nothing for it."), _fullPrice);
+            _fullPrice = null;
+        }
+
         log = Pron.Fill(_pron, log);
         for (int i = 0; i + 1 < reps.Length; i += 2)
         {
@@ -667,6 +674,9 @@ public static class Aftermath
     private static int _gainPct = 100;
     private static int _lossPct = 100;
     private static string _tail;
+    // Set when they paid full price: a good outcome is told as a sale (no
+    // "reputation up", no kindness headline), not as help.
+    private static string _fullPrice;
 
     private static void SetTone(AidRecord aid, bool helped)
     {
@@ -675,7 +685,8 @@ public static class Aftermath
         {
             // Full price is a sale: they got what they needed, nobody calls it help.
             _gainPct = 0;
-            _tail = (_tail ?? "") + Tr.T(" You charged full price, though: nobody calls that help, and your reputation doesn't move.");
+            _tail = null;
+            _fullPrice = string.IsNullOrEmpty(aid.Name) ? Tr.T("They") : aid.Name;
         }
     }
 
@@ -685,6 +696,7 @@ public static class Aftermath
         _lossPct = 100;
         _tail = null;
         _kept = null;
+        _fullPrice = null;
     }
 
     private static bool Roll(int percent)
