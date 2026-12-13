@@ -157,37 +157,6 @@ public static class SelfTest
             if (alone.Count == 0) Pass("people.ties", "everyone you have met has someone in their life");
             else Fail("people.ties", alone.Count + " without a tie: " + string.Join(", ", alone.Take(6).ToArray()));
         });
-        Check("aug.statement", () =>
-        {
-            // Security scanned the body and paid the bounty: a family's
-            // statement about that death adds no manslaughter.
-            PlayerStore store = PlayerStore.Instance;
-            if (store == null || store.secData == null)
-            {
-                Pass("aug.statement", "no store loaded");
-                return;
-            }
-
-            string deadId = "o:selftest:aug", kinId = "o:selftest:kin";
-            People.State.All[deadId] = new Person { Id = deadId, Name = "Selftest Aug", Fate = People.Dead, AugDay = 0, AugTruthDay = People.Today() + 3, OffScreen = true };
-            People.State.All[kinId] = new Person { Id = kinId, Name = "Selftest Kin", BloodFor = "Selftest Aug", OffScreen = true };
-            int i = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
-            int before = i >= 0 ? store.secData.crimeAmount[i] : 0;
-            try
-            {
-                typeof(Kin).GetMethod("Testify", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)
-                    .Invoke(null, new object[] { People.State.All[kinId], "Selftest Aug" });
-                int j = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
-                int after = j >= 0 ? store.secData.crimeAmount[j] : 0;
-                if (after == before) Pass("aug.statement", "Security turned away a statement about a scanned aug");
-                else Fail("aug.statement", "manslaughter went from " + before + " to " + after);
-            }
-            finally
-            {
-                People.State.All.Remove(deadId);
-                People.State.All.Remove(kinId);
-            }
-        });
         Check("lines.dialogue", () =>
         {
             LocalizedLines d = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1");

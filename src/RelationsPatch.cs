@@ -1049,17 +1049,13 @@ public static class Kin
             return;
         }
 
-        // Security's own officer scanned the body at your counter and paid
-        // the aug bounty: they don't take a manslaughter statement over it.
+        int charge = Severity.Scale(150);
+        store.secData.CommitCrime("MANSLAUGHTER", charge);
         Person dead = People.State.All.Values.FirstOrDefault(q => q.Name == p.BloodFor);
         if (dead != null && dead.AugTruthDay >= 0)
         {
-            Notice.Log(Tagged(p, p.BloodFor) + Tr.T(" went to Security about ") + first + Tr.T("'s death. They showed ") + Pron.Fill(p, Tr.T("{them} the door: their officer scanned the body at your counter, and it was an aug.")), Notice.Neutral);
-            return;
+            dead.AugCharged += charge;
         }
-
-        int charge = Severity.Scale(150);
-        store.secData.CommitCrime("MANSLAUGHTER", charge);
 
         Aftermath.AddInspectionPressure(Severity.Scale(5));
         Notice.Log(Tagged(p, p.BloodFor) + Tr.T(" gave Security a statement about ") + first + Tr.T("'s death. Your manslaughter record grows, and inspections come sooner."), Notice.Bad);

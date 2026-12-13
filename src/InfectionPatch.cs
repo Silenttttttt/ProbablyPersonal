@@ -36,6 +36,28 @@ public static class Infection
         return c != null && MadeByUs.TryGetValue(c, out mark);
     }
 
+    // A hidden takeover looks human to Security's field check: their verdict
+    // at the counter is manslaughter, and the morgue autopsy finds the
+    // implants days later. Unless you can prove it then and there: you
+    // scanned them, or an Aug Scanner in your shop backs your word.
+    public static bool GoesToMorgue(StoreClient c)
+    {
+        return IsOurs(c) && c != null && !c.isAugScanned && !OwnsScanner() && Features.On("MorgueVerdictPatch");
+    }
+
+    public static bool OwnsScanner()
+    {
+        bool owns = false;
+        ModSafety.Try("Infection.OwnsScanner", () => owns = ScannerCount() > 0);
+        return owns;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static int ScannerCount()
+    {
+        return EmporiumEntry.Instance != null ? EmporiumEntry.Instance.GetAllOwnedItemsByTag("AUG_SCANNER_TAG").Count : 0;
+    }
+
     // Augs only exist once the game has introduced them and handed you the
     // shotgun, and stop when Security declares the all-clear. A shotgun Security
     // is holding for now still counts: the augs don't leave because it's gone.
@@ -127,7 +149,36 @@ public static class Infection
         // 90%). The game's Aug Scanner, if you have one, settles it outright.
         int days = wasTaken ? Math.Max(0, today - p.AugDay) : 0;
         bool hidden = IsOurs(c);
+        bool morgue = GoesToMorgue(c);
         bool exposed = c.isAugScanned || !hidden || Rng.Next(100) < Math.Min(90, 50 + 8 * days);
+        if (morgue)
+        {
+            // Security ruled it manslaughter; the autopsy settles it.
+            p.AugMorgue = true;
+            p.AugTruthDay = today + 2 + Rng.Next(4);
+            if (exposed)
+            {
+                // The people who knew them saw the change: they don't blame
+                // you, but nothing is proven yet.
+                foreach (Link link in p.Links ?? new List<Link>())
+                {
+                    Person q;
+                    if (People.State.All.TryGetValue(link.To, out q) && q.Fate == People.Alive && (link.Kind == "family" || link.Kind == "partner" || link.Kind == "friend"))
+                    {
+                        q.GoodTrades += 1;
+                    }
+                }
+
+                Notice.Log(Tr.T("The people who knew ") + p.Name + Pron.Fill(p, Tr.T(" aren't angry with you. They say {they} hadn't been right for a while.")), Notice.Neutral);
+            }
+            else
+            {
+                Kin.OnFate(p, "killed");
+            }
+
+            return;
+        }
+
         if (exposed)
         {
             // The family learns the truth: grief, not a grudge.
@@ -148,10 +199,10 @@ public static class Infection
         }
 
         // Nobody could tell: to them, you shot their family. Not for good:
-        // in time they see the scan and the implants for themselves.
+        // the body goes to the morgue, and the implants are found there.
         Kin.OnFate(p, "killed");
         p.AugTruthDay = today + 2 + Rng.Next(4);
-        Notice.Log(Tr.T("Security's scan says aug, but nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", Security is covering for a shopkeeper who shot an innocent. If they come to you, you can tell them what it was. Your own Aug Scanner, used before the shot, would have settled it."), Notice.Bad);
+        Notice.Log(Tr.T("Nobody outside your store saw what ") + p.Name + Tr.T(" had become. To the people who knew ") + Pron.Fill(p, "{them}") + Tr.T(", you shot an innocent. If they come to you, you can tell them what it was. An Aug Scanner proves it on the spot."), Notice.Bad);
     }
 
     // The truth about a taken person you shot comes out: the people who
@@ -163,7 +214,14 @@ public static class Infection
             return;
         }
 
-        dead.AugTruthDay = -1;
+        // A family that believes you doesn't clear you with Security: the
+        // autopsy date stands until the morgue reports.
+        bool autopsy = !toldByYou && dead.AugMorgue;
+        if (!(toldByYou && dead.AugMorgue))
+        {
+            dead.AugTruthDay = -1;
+        }
+
         string killed = "you killed " + dead.Name;
         List<string> eased = new List<string>();
         foreach (Person q in People.State.All.Values)
@@ -213,18 +271,93 @@ public static class Infection
             dead.AugCharged = 0;
         }
 
-        if (!toldByYou)
+        string cleared = "";
+        if (autopsy)
         {
-            News.Add(Tr.T("Corridor shooting victim was an aug"), Tr.T("The family of ") + dead.Name + Tr.T(", shot at a Lower Levels shop last week, has seen Security's scan and the implants. They say ") + Pron.Fill(dead, Tr.T("{they} had not been right for a while.")), 3);
+            dead.AugMorgue = false;
+            cleared = ClearedByAutopsy(dead);
         }
 
-        Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The family has seen the scan and the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
+        if (!toldByYou)
+        {
+            News.Add(Tr.T("Corridor shooting victim was an aug"), Tr.T("The morgue found aug implants in ") + dead.Name + Tr.T(", shot at a Lower Levels shop last week. The family says ") + Pron.Fill(dead, Tr.T("{they} had not been right for a while.")), 3);
+        }
+
+        Notice.Log((toldByYou ? Tr.T("They believed you: ") : Tr.T("The morgue found the implants: ")) + dead.Name + Pron.Fill(dead, Tr.T(" was an aug when you shot {them}."))
             + (eased.Count > 0 ? " " + string.Join(", ", eased.ToArray()) + Tr.T(" no longer blame you.") : "")
-            + (withdrawn ? Tr.T(" Security dropped the manslaughter statements.") : ""), Notice.Good);
+            + (withdrawn ? Tr.T(" Security dropped the manslaughter statements.") : "") + cleared, Notice.Good);
+    }
+
+    // The autopsy clears you with Security: the manslaughter charge goes,
+    // the standing the killing cost you comes back, the aug bounty is paid,
+    // and a confiscated shotgun is returned. Returns the notice's tail.
+    private static string ClearedByAutopsy(Person dead)
+    {
+        string tail = "";
+        ModSafety.Try("Infection.ClearedByAutopsy", () =>
+        {
+            PlayerStore store = PlayerStore.Instance;
+            if (store == null)
+            {
+                return;
+            }
+
+            if (dead.AugSecCharge > 0 && store.secData != null)
+            {
+                int i = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
+                if (i >= 0)
+                {
+                    store.secData.crimeAmount[i] = Math.Max(0, store.secData.crimeAmount[i] - dead.AugSecCharge);
+                }
+            }
+
+            dead.AugSecCharge = 0;
+            int bounty = Bounty();
+            store.ModCash(bounty);
+            UndoKillStanding();
+            store.augPresence = Math.Max(0, store.augPresence - Difficulty.Rules.augKillPresenceDrop);
+            tail = Tr.T(" Security dropped the manslaughter charge and paid the aug bounty: +") + bounty + "₵.";
+            if (Confiscation.State.Confiscated)
+            {
+                Confiscation.GiveBack(Tr.T("The autopsy cleared you, and an officer brought the shotgun back."));
+            }
+        });
+        return tail;
+    }
+
+    // The game's own aug bounty (AugHelper.OnGoodKill), without the slip.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static int Bounty()
+    {
+        int days = StoreStation.Instance.dayCounter - PlayerStore.GetAugIntroducedDay();
+        int amount = Math.Max(100, Math.Min(250, 100 + days));
+        amount = StartingPerkContent.HandleReportRewardConvict(amount);
+        amount = StartingPerkContent.HandleReportRewardModelCitizen(amount);
+        if (StartingPerk.IsAugMenace())
+        {
+            amount = (int)Math.Round(amount * 1.25);
+        }
+
+        RunStats.OnAugShot();
+        return amount;
+    }
+
+    // What the game's manslaughter verdict took (AugHelper.CleanupKill), given back.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static void UndoKillStanding()
+    {
+        StoreReputation.ModRevReputation(10);
+        StoreReputation.ModBMReputation(10);
+        // A Lower Levels gain also pays Wild favor in the game; the verdict's
+        // loss took none, so giving it back must not either.
+        int favor = PlayerStore.Instance.wildFavor;
+        StoreReputation.ModLLReputation(15);
+        PlayerStore.Instance.wildFavor = favor;
+        StoreReputation.ModSecReputation(15);
     }
 
     // Saves from before 1.0.42: a taken person shot unseen stayed an
-    // innocent for good. Anyone still blamed for one gets the truth too.
+    // innocent for good. Anyone still blamed for one gets the morgue too.
     public static void OnLoaded()
     {
         int today = People.Today();
@@ -560,6 +693,68 @@ public static class AugShakePatch
             if (___idleAnimator != null && ___idleAnimator.axis == UnityEngine.Vector3.right && ___idleAnimator.amplitude > 0.02f && ___idleAnimator.amplitude < 0.05f)
             {
                 ___idleAnimator.amplitude = 0.014f;
+            }
+        });
+    }
+}
+
+// Security's verdict at the counter: a hidden takeover passes their field
+// check as human (manslaughter), unless you scanned it or own a scanner.
+[HarmonyLib.HarmonyPatch(typeof(AugHelper), "GetShootResult")]
+public static class MorgueVerdictPatch
+{
+    public static bool Prepare()
+    {
+        return ModPatches.Open && HarmonyLib.AccessTools.Method(typeof(AugHelper), "GetShootResult") != null;
+    }
+
+    public static void Postfix(ref int __result)
+    {
+        int result = __result;
+        ModSafety.Try("MorgueVerdictPatch.Postfix", () =>
+        {
+            StoreClientInstance shot = AugHelper.GetShotClient();
+            if (result == 0 && shot != null && Infection.GoesToMorgue(shot.GetClientBlueprint()))
+            {
+                result = 1;
+            }
+        });
+        __result = result;
+    }
+}
+
+// The manslaughter Security books for that verdict, so the autopsy can drop it.
+[HarmonyLib.HarmonyPatch(typeof(AugHelper), "CleanupKill")]
+public static class MorgueChargePatch
+{
+    public static bool Prepare()
+    {
+        return ModPatches.Open && HarmonyLib.AccessTools.Method(typeof(AugHelper), "CleanupKill") != null;
+    }
+
+    private static int Manslaughter()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        int i = store != null && store.secData != null ? store.secData.crimeTypes.IndexOf("MANSLAUGHTER") : -1;
+        return i >= 0 ? store.secData.crimeAmount[i] : 0;
+    }
+
+    public static void Prefix(out int __state)
+    {
+        int before = 0;
+        ModSafety.Try("MorgueChargePatch.Prefix", () => before = Manslaughter());
+        __state = before;
+    }
+
+    public static void Postfix(int __state)
+    {
+        ModSafety.Try("MorgueChargePatch.Postfix", () =>
+        {
+            StoreClientInstance shot = AugHelper.GetShotClient();
+            Person p = shot != null ? People.Of(shot.GetClientBlueprint()) : null;
+            if (p != null && p.AugMorgue)
+            {
+                p.AugSecCharge += Math.Max(0, Manslaughter() - __state);
             }
         });
     }

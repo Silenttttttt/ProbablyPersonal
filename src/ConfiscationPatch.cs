@@ -135,7 +135,24 @@ public static class Confiscation
 
         // NextDialogue() would reuse the game's lines: drop them first.
         pause.nextDialogue = null;
-        Dialogue d = pause.NextDialogue().SetText(sec, One(
+        Dialogue d;
+        if (Infection.GoesToMorgue(shot))
+        {
+            // A hidden takeover: the field scan can't tell. Not a certainty,
+            // a ruling, and the morgue has the last word.
+            d = pause.NextDialogue().SetText(sec, One(
+                Tr.T("Scanner reads nothing. No implants I can see."),
+                Tr.T("Field scan's clean. That doesn't mean much, but it's what I've got."),
+                Tr.T("Nothing on the scanner. Looks like a person to me."),
+                Tr.T("I can't find a thing on this scan. No implants, no aug.")))
+                .NextDialogue().SetText(sec, One(
+                Tr.T("If it was an aug, the morgue will find it. Until then, it's a dead citizen on your floor."),
+                Tr.T("The body goes to the morgue. They'll open it up. Until they say otherwise, this is a killing."),
+                Tr.T("Autopsy will settle it. Today, as far as I'm concerned, you shot a person.")));
+        }
+        else
+        {
+            d = pause.NextDialogue().SetText(sec, One(
             Tr.T("Hey, what the hell?! You just killed a real person!"),
             Tr.T("That's... that's not an Aug. That's a citizen. You shot a citizen!"),
             Tr.T("No implants. No nothing. This was a person, Shopkeeper!"),
@@ -143,6 +160,7 @@ public static class Confiscation
             Tr.T("Oh, for... That's blood. Real blood. What have you done?"),
             Tr.T("Not an Aug. Not even close. You just murdered someone in your own shop."),
             Tr.T("Stop. Put it down. That was a human being.")));
+        }
 
         if (priorKills > 0)
         {

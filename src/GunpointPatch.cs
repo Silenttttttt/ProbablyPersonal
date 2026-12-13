@@ -1340,3 +1340,20 @@ public static class RobbedAugSlipPatch
         }
     }
 }
+
+// The lottery rep is an ordinary vendor: the game protected him from the
+// shotgun like a story character. Story characters stay protected.
+[HarmonyLib.HarmonyPatch(typeof(StoreClientList), "CreateLotteryRep")]
+public static class LotteryRepShootablePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient __result)
+    {
+        if (__result != null)
+        {
+            __result.nonShootable = false;
+            __result.forceShootable = true;
+        }
+    }
+}

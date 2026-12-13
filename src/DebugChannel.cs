@@ -180,6 +180,34 @@ public static class DebugChannel
 
                 StoreUIManager.Instance.Shoot();
                 return "fired";
+            case "take":
+            {
+                // take <name>: that person was taken over three days ago and comes in next.
+                bool scanned = rest.EndsWith(" scanned");
+                string who = scanned ? rest.Substring(0, rest.Length - 8) : rest;
+                Person p = People.State.All.Values.FirstOrDefault(q => q.Name != null && q.Name.StartsWith(who, StringComparison.OrdinalIgnoreCase) && q.Fate == People.Alive && !q.Unique);
+                if (p == null)
+                {
+                    return "nobody alive named " + rest;
+                }
+
+                p.AugDay = People.Today() - 3;
+                StoreClient b = FakeTrade.Bring(p, true);
+                if (b != null && scanned)
+                {
+                    b.isAugScanned = true;
+                }
+
+                return p.Name + " is taken" + (b != null ? ", coming in next (aug " + b.isAug + ", ours " + Infection.IsOurs(b) + ")" : ", could not bring them") + "; active " + Infection.Active() + ", scanner " + Infection.OwnsScanner();
+            }
+            case "scanners":
+            {
+                List<GameItem> owned = EmporiumEntry.Instance.GetAllOwnedItems();
+                List<GameItem> all = new List<GameItem>();
+                GraphUtils.CollectAllChildrenType(EmporiumEntry.Instance.invElement, all);
+                GraphUtils.CollectAllChildrenType(EmporiumEntry.Instance.backInvinvElement, all);
+                return "owned items " + owned.Count + ", owned scanners " + owned.Count(i => i.IsTag("AUG_SCANNER_TAG")) + ", scanners anywhere in inv/back " + all.Count(i => i.identifier == "aug_scanner") + " (tagged " + all.Count(i => i.IsTag("AUG_SCANNER_TAG")) + ")";
+            }
             case "canshoot":
                 return "shotgun: " + (new Shotgun().CanPickup() ? "yes" : "no") + " (" + (PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint().identifier : "nobody") + ")";
             case "people":
@@ -349,7 +377,8 @@ public static class DebugChannel
         { "iceminer", StoreClientListEvent.CreateIceMiner },
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
         { "greytide", StoreClientListUnused.CreateTrailerGreytide },
-        { "permit", StoreClientList.CreateBusinessPermit }
+        { "permit", StoreClientList.CreateBusinessPermit },
+        { "lottery", StoreClientList.CreateLotteryRep }
     };
 
     private static string Queue(string what)

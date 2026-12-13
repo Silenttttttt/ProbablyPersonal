@@ -18,7 +18,15 @@ public static class DebugItems
         }
 
         GeneralHelper.SetItemOwned(item, true);
-        ModHelper.MoveItemToInventory(item);
+        // A full inventory refuses it silently: the back storage, then.
+        if (GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, item) <= 0)
+        {
+            if (GraphUtils.TryAcceptAll(EmporiumEntry.Instance.backInvinvElement, item) <= 0)
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(item, isOwend: true);
+            }
+        }
+
         return item;
     }
 
