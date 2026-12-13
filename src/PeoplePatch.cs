@@ -38,6 +38,7 @@ public sealed class Person
     public int ReleaseDay;
     public List<Link> Links = new List<Link>();
     public string BloodFor;
+    public int Fury;          // how hard they took the death behind BloodFor: 1 work tie, 2 friend, 3 family; more if you robbed them first
     public bool Settled;
     public string FavorFor;
     public bool OffScreen;  // mentioned by someone, never walked in (yet)

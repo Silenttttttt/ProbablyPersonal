@@ -750,6 +750,30 @@ public static class Kin
         Notice.Log(Tr.T("Corridor talk: ") + line, Notice.Neutral);
     }
 
+    // How hard a death hits someone tied to the dead: family and partners
+    // most, friends less, people they only worked with least. Robbing the
+    // dead first makes it worse; a loyal sort takes it harder, a trusting
+    // one a little easier.
+    public static int Fury(string kind, Person q, Person dead)
+    {
+        int f = kind == "family" || kind == "partner" ? 3 : kind == "friend" ? 2 : 1;
+        if (dead != null && dead.GrudgeWhy != null && dead.GrudgeWhy.Contains("gunpoint"))
+        {
+            f++;
+        }
+
+        if (q.Trait == "loyal")
+        {
+            f++;
+        }
+        else if (q.Trait == "trusting")
+        {
+            f--;
+        }
+
+        return Math.Max(1, Math.Min(4, f));
+    }
+
     // What happened to p reaches everyone tied to them.
     public static void OnFate(Person p, string what)
     {
@@ -780,12 +804,31 @@ public static class Kin
                     continue;
                 }
 
+                int fury = killed ? Fury(link.Kind, q, p) : 0;
+                if (killed && fury <= 1 && Rng.Next(100) < 40)
+                {
+                    // A work tie, not robbed: shaken, but it isn't theirs to answer.
+                    Notice.Log(tie + Pron.Fill(p, Tr.T(" heard what happened to {them}, and keeps out of it.")), Notice.Neutral);
+                    continue;
+                }
+
                 People.Hate(q, killed ? "you killed " + p.Name : what == "arrested" ? "you had " + p.Name + " arrested" : "they blame you for what happened to " + p.Name);
-                if (killed)
+                if (killed && fury == 2 && Rng.Next(100) >= 55 + (q.Trait == "loyal" ? 20 : 0) - (q.Trait == "trusting" ? 20 : 0))
+                {
+                    // Angry enough to keep away, not to come and face you.
+                    q.MournUntil = Math.Max(q.MournUntil, People.Today() + 8 + Rng.Next(7));
+                    Notice.Log(tie + Pron.Fill(p, Tr.T(" blames you for {their} death and is keeping away from your shop.")), Notice.Bad);
+                }
+                else if (killed && fury <= 1)
+                {
+                    Notice.Log(tie + Pron.Fill(p, Tr.T(" heard it was you who killed {them},")) + Tr.T(" and will deal with you coldly from now on."), Notice.Bad);
+                }
+                else if (killed)
                 {
                     q.BloodFor = p.Name;
+                    q.Fury = fury;
                     q.Settled = false;
-                    q.BloodDay = People.Today() + 1 + Rng.Next(4);
+                    q.BloodDay = People.Today() + (fury >= 3 ? 1 + Rng.Next(3) : 2 + Rng.Next(4));
                     Notice.Log(tie + Pron.Fill(p, Tr.T(" knows who killed {them}. Expect a visit.")), Notice.Bad);
 
                     // A crime figure answers for their own people with more
@@ -893,7 +936,8 @@ public static class Kin
         p.Settled = true;
         p.MournUntil = today + 14;
         PlayerStore store = PlayerStore.Instance;
-        if (store != null && (returning || Rng.Next(100) < Severity.Against(35)))
+        int fury = p.Fury > 0 ? p.Fury : 2;
+        if (store != null && (returning || Rng.Next(100) < Severity.Against(10 + 10 * fury)))
         {
             int cost = Aftermath.TakeCash(60 + Rng.Next(100));
             Notice.Post(p.Name + Tr.T(" came for ") + p.BloodFor + Tr.T(" and wrecked the counter."),
@@ -996,6 +1040,9 @@ public static class Kin
         }
 
         int lieOdds = robbedFirst ? 0 : p.Trait == "sharp" ? 15 : 35; // the corridor heard about the hold-up
+        // Family takes it hardest; someone they only worked with, easiest.
+        int fury = p.Fury > 0 ? p.Fury : 2;
+        moneyOdds = Math.Max(0, Math.Min(95, moneyOdds + (2 - fury) * 12));
         bool takesMoney = Rng.Next(100) < moneyOdds;
         bool believes = Rng.Next(100) < lieOdds;
         string money = Tr.T("Take this, for ") + first + ". (" + bloodMoney + "₵)";
@@ -1003,7 +1050,7 @@ public static class Kin
         // An apology lands only if it can be believed: not from someone who
         // robbed them first, harder with each other body at this counter.
         int otherKills = Confiscation.State != null ? Math.Max(0, Confiscation.State.Kills.Count(day => People.Today() - day <= 14) - 1) : 0;
-        int sorryOdds = robbedFirst ? 0 : Severity.For(Math.Max(0, (p.Trait == "trusting" ? 60 : p.Trait == "sharp" ? 20 : 40) - 15 * otherKills));
+        int sorryOdds = robbedFirst ? 0 : Severity.For(Math.Max(0, (p.Trait == "trusting" ? 60 : p.Trait == "sharp" ? 20 : 40) - 15 * otherKills + (2 - fury) * 15));
         bool acceptsSorry = Rng.Next(100) < sorryOdds;
         PleaTalk.AddOption(ask, "ok", Tr.T("I'm sorry."),
             reply(Tr.T("I'm sorry."), acceptsSorry ? Tr.T("Sorry. You say it like it weighs something. ...I won't come back for more.") : Tr.T("Sorry? ") + (robbedFirst ? Tr.T("You robbed ") + they("{them}") + Tr.T(" first. ") : "") + Tr.T("Keep it. I'm going to Security.")),

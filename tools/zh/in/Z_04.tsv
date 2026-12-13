@@ -1,0 +1,250 @@
+pp.f235557c	 Still owed: 
+pp.c707c4ab	 Nothing is owed.
+pp.f2575c54	 called your bluff over the debt.
+pp.2d4b56ae	 looked down the barrel and didn't pay. Still owed: 
+pp.947be144	Go on, then. You won't. Not over 
+pp.1a7b4a14	Shopkeeper pulls a shotgun over a debt
+pp.0476bdec	 says a Lower Levels shopkeeper aimed a shotgun at 
+pp.7aa3ef7e	 over money owed. Neighbours are divided: some say debts are debts.
+pp.109d9357	Debt collected
+pp.7e66b697	₵ at gunpoint.
+pp.f5617004	 It was all 
+pp.8fe82014	{they} had.
+pp.8bacbf63	₵ collected
+pp.3060dc98	₵, the rest still owed
+pp.a3adb98c	{They} won't forget it, and the corridor will hear.
+pp.9fe95991	 Lower Levels reputation -2.
+pp.d1256169	Okay! Okay! Take it, it's all I have!
+pp.76e467b3	Okay! Okay! Here, 
+pp.d4e93d79	₵. Take it!
+pp.9babf604	nobody owes you money that's overdue. Wild would refund you.
+pp.cac8f890	 person owes
+pp.d88bbeed	 people owe
+pp.0d6fad8d	₵ that's overdue: 
+pp.199dc3ac	. You'd get about 
+pp.2ec29ce0	Wild's people visited 
+pp.f2cc0935	 about the 
+pp.a8b6f685	{they} owed you. {They} paid.
+pp.229a874c	Wild: debts collected
+pp.728ec898	Collected 
+pp.f887c102	 person
+pp.480baa14	 people
+pp.1318b3bb	. Wild's cut: 
+pp.7f16c31c	₵. Paid to you: 
+pp.a69335d6	\n\nWord travels: Lower Levels reputation -
+pp.602af5ee	Wild collected 
+pp.b122f933	₵ you were owed.
+pp.d8b3790f	Wild's people collected 
+pp.0c97ae32	 who owed you and kept 
+pp.e1532799	₵. They all hold it against you now.
+pp.0be96895	 Lower Levels reputation -
+pp.20b1deeb	Not my problem.
+pp.01c22500	Transaction logged. Present additional... sorry. Got anything else?
+pp.8a1f1b5a	Acquisition successful. Continue. ...I mean, great. Anything else?
+pp.3d920768	Acknowledged. Are further items... uh. Got more?
+pp.37b4559a	Credit reserves depleted. ...I'm out of money, I mean.
+pp.d6ad9066	Funds exhausted. Sorry. That's all I've got.
+pp.e1bc7fa4	Exchange complete. Do you require... Want anything else?
+pp.4cabf3df	Credits received. ...Thanks. Anything else?
+pp.33c18fef	Objective complete. I mean, that's everything.
+pp.97e5ad14	Requirements satisfied. Sorry. I'm all set.
+pp.2f781f60	This unit will now depart. I mean: goodbye.
+pp.63c3d8df	Disengaging. ...Bye. Take care.
+pp.61c44d16	Your cooperation is noted. Ha. Bye.
+pp.db83588e	1 day
+pp.39b8f4f5	The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well.
+pp.7f3969ab	The mortgage payment is due in 
+pp.828fc2c2	 and you can't cover it yet. Missing it risks losing the shop.
+pp.91b3be3a	Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop.
+pp.820e05a9	Rent is due in 
+pp.48c611a5	Extra customer faces
+pp.1ae2dfca	83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.
+pp.43d46654	Implant on taken faces
+pp.59fc761b	Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.
+pp.ed9a2441	Roof Tank
+pp.04490237	Booster Pump
+pp.1ba7efb5	Wider Main
+pp.d3638d76	\nThe line is dry while the treatment plant is down.
+pp.c2f50099	Low pressure today
+pp.9402ee72	Good pressure today
+pp.a57e2d74	Normal pressure today
+pp.6d72beae	 The rustwater line gives cleaner water and more of it.
+pp.b4b9d929	 would give more (Wild's network).
+pp.6305af61	Water rationing
+pp.8f7412e6	 of 
+pp.6b359d74	 L left.
+pp.a42ff342	 Your upgrades add 
+pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
+pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
+pp.c9054b2d	Daily water from the tap
+pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
+pp.2ebeb15d	More station events
+pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
+pp.1e916ba2	Station news and Security mood
+pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
+pp.5c98dbef	Food sellers when you run low
+pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
+pp.e05a77ca	Suppliers for your machines
+pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
+pp.aadb59ce	Counter grows when full
+pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
+pp.aeebb218	Rent collector comes last
+pp.232f92a9	The landlord asking for rent is always the last customer of the day.
+pp.513294f1	Bad chemistry batches come back to you
+pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
+pp.2e7a64a7	One-item buyers
+pp.7efcffaf	Some buyers only want one thing and leave once they have it.
+pp.9fb42210	Credit for regulars
+pp.f57f8d71	Regulars who trust you can buy on a tab and pay it back later, or not.
+pp.8a6fa262	Fake goods and fake debts
+pp.8808c422	Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.
+pp.8ad8a20f	Bargaining remembered
+pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
+pp.34ffa634	Gifts
+pp.1ab9b9e5	Give a customer something for free; they remember it.
+pp.b1de1f16	Handed-out Naloxgone saves lives
+pp.787e358c	Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you.
+pp.1d71a1d4	Barter wishes
+pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
+pp.6386ced3	Feuds between customers
+pp.e609bfd2	Serving one side of a feud is noticed by the other.
+pp.f3faf3cf	Augs take people over
+pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
+pp.031af829	Deeper wanted posters
+pp.a26204d2	Wanted people have contacts, tip-offs and their own way of being caught.
+pp.b444e31c	Your deeds in the newspaper
+pp.85ea787c	What you do at the counter makes the news, and the corridor reads it.
+pp.a60430b0	Hold-ups at gunpoint
+pp.57bbf0fb	Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot.
+pp.e6a510da	Shooting someone has consequences
+pp.ab55b199	Family, friends and factions react to a shooting at your counter, and survivors remember.
+pp.224360b0	Security takes your shotgun
+pp.78c86ead	After a shooting, Security may confiscate the shotgun for a few days.
+pp.4b444e86	Fear keeps customers away
+pp.736a2168	Shootings and robberies at your counter scare customers off for a while.
+pp.72e7d03e	Contraband goes on file only if reported
+pp.bfa22175	Selling contraband is booked by Security only when the buyer reports you. Off: every sale is booked, as in the game.
+pp.ec1e2095	Inspections come sooner after trouble
+pp.31efad93	Shootings, reports and bad batches bring the next Security inspection forward.
+pp.434fbcfc	Permit clerk can be bribed
+pp.e7f7bf71	The permit clerk has a price, and a memory.
+pp.7e134587	The Appraiser Board stops waiting
+pp.d9b0e65f	Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game.
+pp.f844dc91	Price changes on every trade row
+pp.c147857e	Each item in the trade list shows what changes its price, not only the one you open.
+pp.09f993f2	No repeated lines back to back
+pp.50a8b5cf	Two visitors in a row never open with the same line from the game's pools.
+pp.b39fe995	Readable morning report
+pp.7e7d2e71	Morning report lines wrap at a readable size, and repeated lines are merged.
+pp.1e81e434	Warning before you go broke
+pp.23bc51ea	The morning report warns a few days before rent or debts would end the run.
+pp.d27d781c	Takes effect after a restart.
+pp.adcbd1bc	All station and economy changes
+pp.5ec401a8	Off: the mod only changes customers and the people you deal with. The tap, the counter, suppliers, events and prices play as in the game. Takes effect after a restart.
+pp.2cdae5e4	Tap water per day
+pp.ea116a39	How much of the daily tap allowance you get: 100 is the mod's 2-7 liters (6-11 on rustwater), 200 doubles it.
+pp.5f9e320a	How often buyers want one item
+pp.e5dd5201	How often a buyer only wants one thing: 100 is the mod's 15% (30% for broke customers), 0 never.
+pp.05508fa3	How often buyers report contraband
+pp.31674b8d	How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.
+pp.9f5bbcf0	Fear strength
+pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.
+pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
+pp.96db570f	I lent 
+pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
+pp.d8695246	 won't pay. Maybe 
+pp.8eadc727	'll pay attention to the right tool. You sell those?
+pp.f497236b	If you had a blade, or something louder, I'd take it. 
+pp.62ecc7ab	 and I need to talk about what 
+pp.748cf325	 me.
+pp.28bd1edd	 has been making my life hell. If you've got something that'd make 
+pp.fe863352	 think twice, I'm buying.
+pp.0faaf9fd	You know 
+pp.c87084a5	? Then you know why I need a weapon.
+pp.88a20dfe	I want something that ends arguments. Mine is with 
+pp.2af86434	Don't ask what it's for. ...Fine. It's for 
+pp.b8883ea8	. Got anything?
+pp.77050bb7	Every time I walk past 
+pp.648c61f0	{they} start{s}
+pp.26045da8	 something. Not anymore. What have you got that cuts or shoots?
+pp.13be0ffe	a gun
+pp.caf1592e	a blade
+pp.b48e6c87	bare hands
+pp.f4238d6a	 finally went at each other. 
+pp.7a972229	 is at the clinic.
+pp.f4af2738	 caught up with 
+pp.addb43fc	 in a stairwell. 
+pp.45ff8fb7	 will live, but won't forget it.
+pp.86143c44	A fight on the corridor: 
+pp.196615cc	 put 
+pp.38d81d99	 in the clinic.
+pp.60fc484d	 got the worst of it when 
+pp.d189e026	 came looking. Nobody called Security.
+pp.cb131d4d	Corridor talk: 
+pp.3b357578	 had 
+pp.96d67cb8	 from your shop.
+pp.0852fc03	Killed over a feud
+pp.4ed1659f	 was found dead on the Lower Levels. Neighbours say 
+pp.18b1ef28	 had been after 
+pp.cfa05683	 for weeks
+pp.1f9b2610	, and came with 
+pp.bc9a5490	 bought at a corridor shop
+pp.54622d27	 is in Security holding.
+pp.1597cc2b	Security has not made an arrest.
+pp.606bd942	 was killed by 
+pp.96bb0b7f	, with 
+pp.651e6346	 from your shop
+pp.03c7a505	 is in holding.
+pp.53b941df	 is still out there.
+pp.e9018cf5	 knows
+pp.1bad6c24	 know
+pp.05e41cf3	 where the weapon that killed 
+pp.a9484d7b	 came from.
+pp.35d7ed57	 A note about this was added to your notes.
+pp.c0b3f4f8	Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes.
+pp.8bbe34dc	Second shooting in a few days: Security inspections will come sooner until things cool down.
+pp.6d855c88	Your Security informant warned you late: with this mod the informant gives less notice than in the base game.
+pp.06654f3c	You own production equipment now, so a supplier for that kind of goods will start visiting.
+pp.77a6b702	Customers remember you. Trade fairly with the same person and they give you better terms each visit; shoot or report them and they turn cold.
+pp.ece1230b	A station-wide event has started. Events change customers and how often Security inspects: check the newspaper.
+pp.0430782f	medical supplies
+pp.aad1af3c	household goods
+pp.c2fe2d8f	The food bank handed out the food you sold them (about 
+pp.40049bbc	₵ worth). Nobody on your corridor needs to steal food from you until day 
+pp.6f0e55ed	a bag of 
+pp.1e51df51	Word got round you're short of 
+pp.4611b871	. A scavenger who likes your shop is bringing 
+pp.361b9f12	 today.
+pp.6b86a214	Nobody has brought you 
+pp.a91496e7	 in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with 
+pp.8215e987	Word got round that nobody has brought you 
+pp.967fd1e0	 in days. A scavenger with 
+pp.87413c97	 is coming today.
+pp.e8c56f55	Given to 
+pp.16f5b1f2	 so far: 
+pp.f94863f2	 credits' worth.
+pp.26bdbde7	You gave 
+pp.bfa2efae	 the 
+pp.c8154ed6	 for free.
+pp.2d069f86	She's walking again. Eating, even.
+pp.485c376d	The clinic said she wouldn't make the week. You didn't even charge me.
+pp.0d9b5c02	It isn't much. It's everything I saved since. Take it.
+pp.6f71e99b	She drew you a picture. I told her not to, it's embarrassing. Here it is anyway.
+pp.c7695469	The fever broke the night after. I sat up watching her breathe.
+pp.ddd3e904	And this. Don't argue with me.
+pp.70f0eed2	Do you remember me? The girl with the fever?
+pp.747458f7	She's back at school. Complaining about it, which means she's well.
+pp.b548d4da	I promised I'd come back. Here.
+pp.27a97ce9	Remember me? You patched me up and asked for nothing.
+pp.bb23516c	My people asked who helped me. I told them.
+pp.1e539d43	This is from them. And if anyone gives you trouble down here, say my name.
+pp.993b96fd	Stitches came out yesterday. Ugly scar. I like it.
+pp.64ed69f0	The ones who shot me had a bad week after. Not your concern.
+pp.70a9ffb1	This is your share. We pay our debts.
+pp.7b6e497b	You probably thought I died in some vent.
+pp.5a121a04	Nearly did. Then I remembered I owed a shopkeeper.
+pp.b29f6048	Take it. And keep your back door locked on Fridays. Trust me.
+pp.794868aa	I'm doing better. I don't know what I was thinking that night.
+pp.94ddf9aa	You treated me like a person when I wasn't acting like one.
+pp.6014dfc2	I found work. Here, for what you gave me.
+pp.7aa33b92	I'm seeing someone new. Slowly. Carefully.

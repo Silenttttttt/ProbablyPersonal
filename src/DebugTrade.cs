@@ -516,6 +516,9 @@ public static class DebugTrade
                 AugHelper.MakeDisguisedAug(c, tier);
                 return c.displayName + " is now an aug (tier " + tier + ")";
             }
+            case "gamelang":
+                UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale = UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.GetLocale(rest.Trim());
+                return "game language set to " + rest.Trim();
             case "lang":
                 // lang <code>|off: show the mod's text in that language (the game's setting is untouched).
                 Tr.Override = rest.Trim() == "off" || rest.Trim() == "" ? null : rest.Trim();

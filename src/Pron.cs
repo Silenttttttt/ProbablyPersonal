@@ -45,6 +45,21 @@ public static class Pron
             }
         }
 
+        // Chinese: he/she/they, and no verb agreement.
+        if (lang != null && lang.StartsWith("zh", StringComparison.Ordinal))
+        {
+            string who = g > 0 ? "她" : g < 0 ? "他" : "他们";
+            text = text
+                .Replace("{They're}", who).Replace("{they're}", who)
+                .Replace("{They}", who).Replace("{they}", who).Replace("{them}", who)
+                .Replace("{theirs}", who + "的").Replace("{their}", who + "的")
+                .Replace("{are}", "").Replace("{were}", "").Replace("{is}", "").Replace("{s}", "");
+            if (text.IndexOf('{') < 0)
+            {
+                return text;
+            }
+        }
+
         bool one = g != 0;
         return text
             .Replace("{They're}", g > 0 ? "She's" : g < 0 ? "He's" : "They're")

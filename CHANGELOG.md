@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.44
+- **Simplified Chinese (简体中文)** for all of the mod's text: dialogue, notices, the night report, newspaper headlines, the People tab and the settings. The game itself already ships Chinese; terms follow its own translation (下层区, 治安部, 改造体, 信用点...).
+- **A death hits the people around it differently.** Family and partners come to face you, soon. A friend may come, or just stay away from your shop for a week or two. Someone who only worked with them often keeps out of it, or deals with you coldly. Robbing the dead first makes everyone angrier, loyal people take it harder and trusting ones a little easier; and when they do come, family is harder to talk round or pay off than a co-worker.
+- **Portrait repaints actually show now.** The neck fixes from 1.0.36 and 1.0.38 (lab coats and scrubs whose head sat in the collar) only reached the game's own portraits; the made-up faces they were for kept the old art. All twelve now apply.
+- Lists of names in the night report join with the right word in every language (they always said "and").
+
 ## 1.0.43
 - **Selling to someone in need at full price is a sale, not help.** Their need is met (no "turned away" penalty), but the goodwill and reputation only come when you give a real discount (10% or more) or give it for free.
 - **The Lower Level parent asks for what she actually buys:** household goods for a cabin falling apart, not food. Her con story and thank-you match.

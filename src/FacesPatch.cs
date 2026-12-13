@@ -199,13 +199,15 @@ public static class Faces
                 }
             }
 
-            // A repaint of one of the game's own portraits (femaleEng8's hair
-            // stopped in a flat cut above the shoulders). Applied even with the
-            // extra faces off, but never over a portrait mod's version.
+            // A repaint of a portrait (femaleEng8's hair stopped in a flat cut
+            // above the shoulders; made-up faces whose head sat in the collar).
+            // Never over a portrait mod's version.
             if (kind == "fix")
             {
                 Sprite orig;
-                if (d.TryGetValue(pool, out orig) && orig != null && !Ours.Contains(orig) && !Replaced(orig))
+                // Our own made-up faces are repainted the same way: they take
+                // the number after the game's last, so the fix sorts after them.
+                if (d.TryGetValue(pool, out orig) && orig != null && !Replaced(orig))
                 {
                     Sprite fixedFace = Make(png, orig, orig.name);
                     if (fixedFace != null)

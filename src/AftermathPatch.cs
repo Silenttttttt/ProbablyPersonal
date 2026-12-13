@@ -181,7 +181,7 @@ public static class News
             return "";
         }
 
-        return names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+        return names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1).ToArray()) + Tr.T(" and ") + names[names.Count - 1];
     }
 
     // Newest first, still running. The newspaper (paper = true) prints each
