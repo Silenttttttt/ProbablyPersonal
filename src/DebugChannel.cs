@@ -195,6 +195,18 @@ public static class DebugChannel
                 string[] lines = PlayerStore.Instance.dialogHistory.ToArray();
                 return string.Join("\n", lines.Skip(Math.Max(0, lines.Length - n)).ToArray());
             }
+            case "mainmenu":
+            {
+                // mainmenu: leave to the main menu the way the escape menu does.
+                EscapeUIManager esc = UnityEngine.Object.FindObjectOfType<EscapeUIManager>(true);
+                if (esc == null)
+                {
+                    return "no escape menu";
+                }
+
+                esc.OnMainMenu();
+                return "leaving to the main menu";
+            }
             case "screenshot":
                 pump.PendingShot = string.IsNullOrEmpty(rest) ? "now" : rest;
                 return "capturing shot_" + (string.IsNullOrEmpty(rest) ? "now" : rest) + ".png at the end of this frame";

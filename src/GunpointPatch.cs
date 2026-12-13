@@ -177,6 +177,16 @@ public static class Gunpoint
         if (trait == "flush") amt = amt * 160 / 100;
         if (trait == "broke") amt = amt * 35 / 100;
         if (People.FactionOf(c) == StoreClient.FACTION_UPPER) amt = amt * 150 / 100;
+        if (c.isAug)
+        {
+            // An aug's wallet is a prop: robbing one before shooting it
+            // never pays more than Security's bounty for it would have
+            // (100 to 250, rising with the days since augs appeared), so
+            // rob-then-shoot is no better than a clean kill.
+            int bounty = Mathf.Clamp(100 + StoreStation.Instance.dayCounter - PlayerStore.GetAugIntroducedDay(), 100, 250);
+            amt = Math.Min(amt, bounty * (60 + Rng.Next(41)) / 100);
+        }
+
         return Mathf.Clamp(amt, 3, 600);
     }
 

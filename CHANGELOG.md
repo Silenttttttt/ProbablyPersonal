@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.48
+- **Robbing an aug before shooting it no longer pays.** An aug could hand over most of a full wallet (300-400₵ on day 4) and then be shot, against a 100-250₵ bounty for a clean kill. Now an aug never gives up more than 60-100% of what Security would pay for it (and, as before, no bounty after a robbery), so robbing first is a little worse than just shooting.
+- **Wholesale barter wants something of value.** A seller who knocks a few percent off their wholesale price for each wanted item now only counts pieces worth 20₵ or more: a glass shiv no longer buys a bigger discount on a whole order.
+- **"With the power service off the shop front is dark" no longer shows with Power Hijack.** The mod now asks the game whether the shop has power (power service, Power Hijack or the Makeshift Reactor) instead of checking them itself.
+
 ## 1.0.47
 - **The Revolution recruiter gets a name and no longer promises a gift.** He is unfinished content from the game's files that the mod brings back: the game files him as wanted with no poster of his own, so the mod took him for a fugitive and kept "Revolutionary" as his name; now he is a person like any other recruiter. His last line was "Here, take this. Read it when you have a quiet moment." and he handed over nothing (the game never finished him); he now ends without promising anything.
 - **The customers the mod brings back from the game's files now speak your language.** Their lines were written in English straight into the game's code; they go through the mod's translations now (all five languages).

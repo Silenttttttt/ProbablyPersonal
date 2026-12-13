@@ -270,6 +270,8 @@ public static class Barter
     // one or two). Past the deal's cap, the budget is the budget again.
     private static readonly System.Reflection.FieldInfo Budget = HarmonyLib.AccessTools.Field(typeof(StoreClient), "clientBudget");
 
+    public const int MinWorth = 20;
+
     public static bool CoverWish(StoreClient c, GameItem item)
     {
         Terms t;
@@ -298,6 +300,15 @@ public static class Barter
         int floor = t.Start - t.Cap;
         if (c.wholesaleDiscount <= floor)
         {
+            return;
+        }
+
+        // A glass shiv is a weapon, but nobody knocks a few percent off a
+        // whole wholesale order for one: only pieces worth something count.
+        if (item.GetNegociatedValue() < MinWorth)
+        {
+            Person cheap = People.Of(c);
+            Notice.Toast((cheap != null ? cheap.Name : c.displayName) + Tr.T(" shrugs: that one's not worth a better price."));
             return;
         }
 
