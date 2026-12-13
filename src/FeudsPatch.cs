@@ -35,12 +35,20 @@ public static class Feuds
 
     // ----- at the counter -------------------------------------------------
 
+    // Someone here for work (the lottery representative selling tickets, Billy
+    // on his story visits) doesn't shop for a weapon to settle a grudge.
+    private static bool OnTheJob(StoreClient c)
+    {
+        return c.identifier == "lotteryRep" || BillyStory.IsBilly(c);
+    }
+
     public static void OnAdmitted(StoreClient c)
     {
         Person p = People.Of(c);
         if (c == null || p == null || c.isAug || p.Unique || p.Fate != People.Alive || c.mainDialogue == null
             || (c.clientIntent != StoreClient.ClientIntent.BUY && c.clientIntent != StoreClient.ClientIntent.SELLNBUY)
-            || p.FeudAskDay == People.Today() || p.ArmedDay >= 0 && People.Today() - p.ArmedDay < 7)
+            || p.FeudAskDay == People.Today() || p.ArmedDay >= 0 && People.Today() - p.ArmedDay < 7
+            || OnTheJob(c) || (c.useClientBudget && c.GetBudget() <= 0))
         {
             return;
         }

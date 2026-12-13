@@ -306,6 +306,8 @@ public static class DebugChannel
         { "inventor", StoreClientListTier.CreateLowerInventor },
         { "billy", StoreClientListUnused.CreateBilly1 },
         { "billystory", BillyStory.Make },
+        { "sarge", StoreClientListStory.CreateOffDutyOfficerBeer },
+        { "leroy", StoreClientListWanted.CreateWanted9 },
         { "iceminer", StoreClientListEvent.CreateIceMiner },
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
         { "greytide", StoreClientListUnused.CreateTrailerGreytide }

@@ -1,3 +1,55 @@
+pp.16f48c5a	+ on display) - a dedicated Household supplier now deals with you directly.
+pp.1b5a5521	You're moving enough luxury goods (
+pp.c012d888	+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one.
+pp.e49edfe5	Security sweeps the Lower Levels
+pp.eff80b0f	Security Sweep
+pp.5384bb0f	Patrols are stopping people in every corridor. Buyers are jumpy and more likely to report what they're sold; drugs are scarce, and people are dumping weapons before they get searched.
+pp.f9ef8463	Water rationed on the lower decks
+pp.d62902c1	Water Rationing
+pp.84024cf3	The water authority has cut pressure to the lower decks. Shop taps give half their usual water, and everyone wants to buy some.
+pp.5c976cb5	Payday at the docks
+pp.21c32572	Dock Payday
+pp.b6fbbdd4	The dock crews have been paid. Customers come in with more money than usual, and spend it on food and things for home.
+pp.1534074c	Workers strike on the Lower Levels
+pp.df577d7f	Corridor Strike
+pp.552fe0f8	The Revolution has called a strike. Security is busy at the picket lines and barely looks at the shops; materials and food are short.
+pp.be3b2d78	 took the Naloxgone. If someone near them overdoses in the next two weeks, it may be there in time.
+pp.8e0ac4e1	Requisition Officer
+pp.48c59bc2	Revolution Contact
+pp.139c3391	Lower Levels Neighbor
+pp.bb37df72	That's 
+pp.dae0dd35	 bodies near this counter in two weeks. People upstairs are starting to say your shop's name.
+pp.ff5cb271	 dead in two weeks, shopkeeper. I don't care if every one of them had it coming. It's paperwork, and it's noticed.
+pp.1aa2be47	Do you know what they call this corridor at the precinct now? I'll give you a hint. It isn't your shop's name.
+pp.06d33bb4	. Your counter, your gun. I'm still writing that one up.
+pp.066c9203	I knew 
+pp.33968a5c	. Not well. Well enough to want to know what happened here.
+pp.6b6085ff	We bagged 
+pp.b82f2a0a	 out of your doorway. Whatever the reason, I hope it was a good one.
+pp.618fd6ca	Someone's going to come asking about 
+pp.9ac30718	 one day. It won't be me. Be ready for it.
+pp.f866a2cd	Your call on 
+pp.0eff3fbd	 came across my desk. Clean collar. Noted.
+pp.e97ef507	 is still in holding, cursing your name. I'd keep the shutter down early for a while.
+pp.f7bcd65e	Good tip on 
+pp.f34d803f	. Don't let it go to your head. Half the corridor saw us take 
+pp.42bbcd8e	 out of here.
+pp.2f4ee094	The 
+pp.c862d7f6	 you turned in? Sang like a bird. You did us a favour.
+pp.e464b000	You called us on 
+pp.3dddb15f	{They} {were} clean. Don't make that a habit.
+pp.70331674	We let 
+pp.cd2f0fa3	 go. 
+pp.22a61557	Nothing on {them}.
+pp.65af9411	 You wasted a squad's afternoon, shopkeeper.
+pp.78feaa34	Next time you hit that button, be sure. 
+pp.e84fcea1	 wasn't worth the trip.
+pp.2d2d3692	Shopkeeper. We keep running into each other.
+pp.58ce5c65	Back on this corridor again. Lucky me.
+pp.638cb5f5	You again. Or me again, I suppose. Business good?
+pp.f4fe9cdd	Same counter, same face. Try not to make me write anything today.
+pp.315a8186	We've got to stop meeting like this. Literally. It's my route.
+pp.6b7a258c	. I've got this corridor for a while. Get used to my face.
 pp.fa79c0c1	New on this route. 
 pp.5b62246b	. I hear your shop is... interesting.
 pp.11cb02e0	Name's 
@@ -16,6 +68,25 @@ pp.8cb0e8fc	You shot
 pp.2ac93426	 dead at your counter. None of them will be back.
 pp.e3a8acd0	 knows who did it. Expect a visit.
 pp.f65b7c17	 know who did it. Expect visits.
+pp.92ebc9af	That old man they found in the Deck 4 vents. He came asking about the night shift once. No reference, so we turned him away.
+pp.7b75e30d	Night shift's short three men. They'll take anyone with a reference these days.
+pp.72b2e00d	Some old guy came asking about the night shift. No reference, so, no. Rules are rules.
+pp.ee14288c	That old guy we turned down? Running the vents with a scav crew now. Probably pays better than we do.
+pp.4a8237c5	Got a new old guy on my shift. Billy. Says you vouched for him. Brave of you.
+pp.b0b5b178	Got a new old guy on my shift. Billy. Stands by the Medbay doors like they're his.
+pp.0f757b23	If anyone asks, I never told the new guy "everyone on the night shift takes a little". Deal? And somebody's been in the locker room. A uniform's gone missing.
+pp.bda7dcb6	They're asking questions about the Medbay. Whole shift is sweating.
+pp.1f8f13e4	You gave them Billy's name. The night shift remembers who talks.
+pp.f483642b	Billy took the fall. Alone. Funny how that works. Heard he sold his uniform, too. Some kid's wearing it doing "inspections".
+pp.76d62b12	Billy took the fall. Alone. Funny how that works.
+pp.0b70a9d4	Billy says you're good people. Next round's on him.
+pp.e58a1383	You told Security the sergeant on the night shift tells new guards everyone takes a little.
+pp.ff220aea	Night-shift sergeant demoted over Medbay theft
+pp.dea33df6	A Security sergeant has lost his stripes and been moved to dock patrol after an inquiry into thefts from the Upper Levels Medbay found he "encouraged a culture of small liberties" on his shift. The guard on duty keeps his post, on probation.
+pp.59499a1e	Sergeant Mercer was demoted and sent to dock patrol. Billy kept his job, on probation.
+pp.acb3966f	Don't mind the fit. The uniform's... new issue. A bit roomy.
+pp.2a9f4aad	Some old guy named Billy sold it to me! Fifty credits and a hot meal, I swear!
+pp.e7f1c067	Billy. Of course it was.
 pp.9d339ce0	The Trade Board has a new official on your corridor: 
 pp.44754403	. Same uniform, same desk, a new face behind it.
 pp.380b486e	Sits on both the Appraiser and Trade Boards
@@ -177,74 +248,3 @@ pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the d
 pp.c87517ea	Shop wrecked overnight
 pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
 pp.afcab926	 lost one of their own there.
-pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
-pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
-pp.7badb1f0	the Lower Levels
-pp.a2cfc3e7	the Upper Levels
-pp.66223479	the Mid Levels
-pp.ac653951	the Black Market
-pp.437c3d4f	the Revolution
-pp.eca0d273	the tourists
-pp.3af0e3ed	Lower Levels
-pp.bf279c8a	Upper Levels
-pp.5de682c4	Mid Levels
-pp.e200d6fc	Black Market
-pp.cbbca68e	Revolution
-pp.b840f25e	Tourists
-pp.9bd93595	Independent
-pp.069aacf2	Revolution sympathizer
-pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
-pp.eaa32551	) is too low for them to come when you call.
-pp.041dada0	Security ignores your calls (reputation too low)
-pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
-pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
-pp.70598946	Dispatch: "We know your shop. Two minutes."
-pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
-pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
-pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
-pp.95eb542c	Dispatch: "Copy. Unit on its way."
-pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
-pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
-pp.ea68c36b	 · Came for 
-pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
-pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
-pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
-pp.d6b71669	Tell me more.
-pp.3856333a	I'm sorry. I don't have anything for you.
-pp.cd3e6926	I'm sorry. I can't help you today.
-pp.423d1e79	I'll pay for her place in the clinic queue. (80₵)
-pp.5aad34da	I'll pay for a detox bed at the clinic. (60₵)
-pp.abc317f8	I'll see what I can do.
-pp.77eda088	Sit down. Talk to me first.
-pp.838dbdec	I'm calling Security.
-pp.d4ac26b8	Please. I don't know who else to ask.
-pp.ceec8f43	She's burning up. The clinic won't see her for weeks. Please.
-pp.efb2c021	I'll pay you back. I swear on her life. Just help me.
-pp.d2c73d2f	Everyone keeps telling me to wait. She can't wait.
-pp.98d017d7	I can't go to a clinic. They'll call it in. Will you help me or not?
-pp.6df51e05	Bleeding on your floor. Sorry. Can you help?
-pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
-pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
-pp.2a879b0e	So? Are you going to help me or not?
-pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
-pp.8bf878ce	Just give me what I asked for. Please.
-pp.a404b574	You don't understand. Nobody understands.
-pp.7c68ec17	Come on. Just this once. Please.
-pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
-pp.44f91173	My hands... look at my hands. Please.
-pp.b814335a	Just enough to get through tonight. That's all.
-pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
-pp.52e3f498	I'm not asking for charity. Just what a home needs.
-pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
-pp.dd3c15fe	Haven't eaten in two days. Anything?
-pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
-pp.55fe602c	Water. Please. The recyclers on my ship died.
-pp.c61141b9	My throat's sand. Anything to drink?
-pp.5e3fd286	Half my block is sick. We need supplies.
-pp.68fbb0dc	The cough's spreading. Can you spare anything?
-pp.78a7d9c2	Can you help me?
-pp.692bd23f	I'm in a bad way. Can you help?
-pp.d77be04f	I wouldn't ask if I had anyone else.
-pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
-pp.4fa60d01	I remember you. You made me a promise once. 
-pp.4a28b501	You told me you'd help, last time. I'm still waiting. 

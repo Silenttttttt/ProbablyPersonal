@@ -123,7 +123,7 @@ public static class SelfTest
             List<string> bad = new List<string>();
             try
             {
-                foreach (int st in new[] { 0, 1, 2, 3, 5, 6 })
+                foreach (int st in new[] { 0, 1, 2, 3, 5, 6, 8, 9, 11 })
                 {
                     BillyStory.S = new BillyState { Stage = st, HungryVisits = 1, Fed = 1 };
                     StoreClient c = BillyStory.Make();

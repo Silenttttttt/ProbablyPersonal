@@ -1,3 +1,55 @@
+pp.e05a77ca	Suppliers for your machines
+pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
+pp.aadb59ce	Counter grows when full
+pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
+pp.aeebb218	Rent collector comes last
+pp.232f92a9	The landlord asking for rent is always the last customer of the day.
+pp.513294f1	Bad chemistry batches come back to you
+pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
+pp.2e7a64a7	One-item buyers
+pp.7efcffaf	Some buyers only want one thing and leave once they have it.
+pp.9fb42210	Credit for regulars
+pp.f57f8d71	Regulars who trust you can buy on a tab and pay it back later, or not.
+pp.8a6fa262	Fake goods and fake debts
+pp.8808c422	Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.
+pp.8ad8a20f	Bargaining remembered
+pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
+pp.34ffa634	Gifts
+pp.1ab9b9e5	Give a customer something for free; they remember it.
+pp.b1de1f16	Handed-out Naloxgone saves lives
+pp.787e358c	Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you.
+pp.1d71a1d4	Barter wishes
+pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
+pp.6386ced3	Feuds between customers
+pp.e609bfd2	Serving one side of a feud is noticed by the other.
+pp.f3faf3cf	Augs take people over
+pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
+pp.031af829	Deeper wanted posters
+pp.a26204d2	Wanted people have contacts, tip-offs and their own way of being caught.
+pp.b444e31c	Your deeds in the newspaper
+pp.85ea787c	What you do at the counter makes the news, and the corridor reads it.
+pp.a60430b0	Hold-ups at gunpoint
+pp.57bbf0fb	Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot.
+pp.e6a510da	Shooting someone has consequences
+pp.ab55b199	Family, friends and factions react to a shooting at your counter, and survivors remember.
+pp.224360b0	Security takes your shotgun
+pp.78c86ead	After a shooting, Security may confiscate the shotgun for a few days.
+pp.4b444e86	Fear keeps customers away
+pp.736a2168	Shootings and robberies at your counter scare customers off for a while.
+pp.72e7d03e	Contraband goes on file only if reported
+pp.bfa22175	Selling contraband is booked by Security only when the buyer reports you. Off: every sale is booked, as in the game.
+pp.ec1e2095	Inspections come sooner after trouble
+pp.31efad93	Shootings, reports and bad batches bring the next Security inspection forward.
+pp.434fbcfc	Permit clerk can be bribed
+pp.e7f7bf71	The permit clerk has a price, and a memory.
+pp.7e134587	The Appraiser Board stops waiting
+pp.d9b0e65f	Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game.
+pp.f844dc91	Price changes on every trade row
+pp.c147857e	Each item in the trade list shows what changes its price, not only the one you open.
+pp.09f993f2	No repeated lines back to back
+pp.50a8b5cf	Two visitors in a row never open with the same line from the game's pools.
+pp.b39fe995	Readable morning report
+pp.7e7d2e71	Morning report lines wrap at a readable size, and repeated lines are merged.
 pp.1e81e434	Warning before you go broke
 pp.23bc51ea	The morning report warns a few days before rent or debts would end the run.
 pp.d27d781c	Takes effect after a restart.
@@ -196,55 +248,3 @@ pp.3ce553a6	I've got kids! Please! What do you want from me?
 pp.da97d5bf	I didn't do anything! Tell me what you want!
 pp.5398114e	Again?! That's it. I'm leaving.
 pp.057e8ad0	Not twice. I'm going, I'm going.
-pp.b54e6d8f	You're out of your mind. I'm done here.
-pp.02e1665f	Enough! Keep your shop!
-pp.ef148362	Fine. You win. I'm gone.
-pp.b1f6e350	What do you want?
-pp.71d3ba4e	...What do you want from me?
-pp.c1843e54	Say it, then.
-pp.2f9c7852	Well? What is it?
-pp.174fa8f3	Name it.
-pp.da4c10e7	Pay what you owe. (
-pp.5ac4c89f	Again. That's who you are.
-pp.61bf9824	I'm going. Everyone will know.
-pp.df975f85	Enough.
-pp.71a9db02	Go on. You already did it to {0}.
-pp.97757ece	So this is what {0} saw last.
-pp.374c4a74	Finish it, then. Finish the family.
-pp.7aeac54e	A gun? Over {0}?
-pp.5911a309	Of course. That's your answer to everything.
-pp.6316bba4	You'd shoot me too? For asking why?
-pp.5338b1cf	Let it go. Or you join {0}.
-pp.73dab70d	Then do it. Like you did {0}.
-pp.ae289c95	You don't scare me. You took that from me too.
-pp.19f115d5	I'm not letting it go. Shoot or don't.
-pp.fb3e2897	...Alright. Alright. I'm done. I won't come back.
-pp.29c9a2f7	I'll... let it go. Just let me walk out.
-pp.90f48b73	Okay. You win. I never came here.
-pp.d8bc448f	I'm going. Straight to Security.
-pp.1563176f	Running, see? And telling everyone why.
-pp.8bfea68e	You'll answer for {0}. And for this.
-pp.9a35be31	Pull the trigger.
-pp.69d1139f	Well? Use it or put it away.
-pp.d0788b23	Go on, then. Or are we done?
-pp.d0490442	I'm still standing here.
-pp.b4ba4d20	I'm going. ...I'm going, right?
-pp.6a455e6e	Don't shoot. I'm walking out.
-pp.525fb6e8	Just let me get to the door.
-pp.bb8c1d85	...Can I go now?
-pp.8aa66d32	Are we done?
-pp.59253407	So? Do I walk out of here?
-pp.3bbe6c9c	Well? Can I go?
-pp.0d73b512	That's it, right? I can go?
-pp.b1aea7ba	Happy now? I hope it chokes you.
-pp.929bf908	Everyone's going to hear about this.
-pp.09bca7c7	I'll be back. Not alone.
-pp.965ae2fc	Thief. Thief with a shop.
-pp.cdb38932	You'll pay for that. One way or another.
-pp.e8743ee2	Keep it. Keep looking over your shoulder too.
-pp.8f507918	That's what I thought.
-pp.49731013	Next time, pull the trigger or don't pick it up.
-pp.6a161116	I'll be seeing you.
-pp.e5fc36fd	Remember this when your shop's quiet.
-pp.7ab9be73	Nice talk. We'll finish it somewhere else.
-pp.bd6a7bcf	I'm going. Don't... don't follow me.
