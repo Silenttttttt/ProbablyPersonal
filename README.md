@@ -31,7 +31,7 @@ This is the complete list. Every system, every new character and every kind of n
   - **Trusting:** can't read purity and accepts hazardous-water labels.
   - **Well-off:** carries about 40% more money.
   - **Broke:** carries about 40% less money.
-  - **Well-connected:** reputation effects are doubled, and their people retaliate if something happens to them.
+  - **Well-connected:** reputation from trading with them counts double, and their people retaliate if something happens to them. Story characters and wanted people are well-connected, except the Blackmailer (sharp-eyed).
   - **Loyal:** trust grows faster.
 - **The trade tablet shows who you're dealing with.** Under the name you see:
   - their job and faction, and their trait
@@ -66,9 +66,7 @@ This is the complete list. Every system, every new character and every kind of n
   - A Lower Levels neighbour who comes by after James Bailey is caught.
   - A hardened Juan after repeated captures.
 - **Tourists from off-station.** Mostly Upper-style travellers and some backpackers in scav gear. They have names, the tourist faction, small talk and memory. They never wear the face of someone who lives here.
-- **11 cut characters brought back as rare visitors:**
-  - Billy, over three visits: trading for food, buying, then selling.
-  - The Security officer who comes asking about Billy.
+- **Cut characters brought back as rare visitors:**
   - A Revolutionary handing out a manifesto.
   - An addict.
   - A stranger who only speaks in a codeword ("???").
@@ -76,6 +74,25 @@ This is the complete list. Every system, every new character and every kind of n
   - A Lower Levels chemist.
   - A cultist.
   - A Greytide citizen.
+
+### Character stories
+Story characters the game left unfinished, or never connected, play out in order, and what you do carries forward. Each one has its own switch in Settings (Character stories), so it can be turned off if another mod tells that story its own way; if another mod already sends Billy's or Grandpa Cheng's visits, the mod's version stands down by itself.
+- **Billy.** An old pipe-fitter the Upper Levels sold with the maintenance contract, sleeping in the Deck 4 vents. He has his own portrait (ragged, then cleaned up in a Security vest). His story:
+  - **Hungry:** 2–3 days running he asks for food, and remembers whether you fed him, said sorry or told him to get a job.
+  - **The reference:** Security's night shift wants a reference from a licence holder. Vouch for him (he gets the job, your name is on him), pay 20₵ for a clean shirt (a coin flip), or refuse.
+  - **No job:** fed often enough, a scav crew takes him on and he brings you a share of his first haul; if nobody feeds him, he is found dead in a vent shaft.
+  - **The job:** he spends his first paycheck with you, then comes back selling stolen Medbay supplies as "a bonus from work".
+  - **The officer:** Security asks who's been selling meds. Name him, cover for him, or point them at his sergeant. Each answer has its own ending, and his daughter in the Upper Levels comes down to meet you, or to ask whether anyone knew him.
+- **The night shift.** Sergeant Dale Mercer is the off-duty officer who drops by for snacks and beer: twenty-two years in Security, his pay cut, the "other income" the shift finds. Leroy, the fake inspector, is his son, who stole the spare uniform from his locker; out of holding he asks you for the reference his father wouldn't write (vouch and he returns as a cadet who tips you off before inspections for a month, refuse and he joins the Revolution). Where you send Serpico's notebook changes the station: a task force (inspections sooner for three weeks), the Revolution (officers suspended, a sweep of the Lower Levels) or the Black Market (inspections ease off). However Mercer loses his stripes, he comes by once from the docks.
+- **Grandpa Cheng.** An old shopkeeper in The Sector who sells below cost so orphans can eat, from about day 8: his water purifier, Sawyer asking you to look out for him, his illness, and his last food, left to you for the food bank. Each item is tracked (donated, sold or left on the shelf), Sawyer comes back about it (his crew guards your shop, or he wants to know why you sold it) and Cheng's regulars come to your counter once his shutter is down.
+- **The Blackmailer** (the Questionable Past start). In the game you pay her every seventh day or refuse and lose 30 standing with five factions; she can't be shot.
+  - **Pay**, or **ask for two days** (she comes back for 25% more). After 10 payments she leaves the station.
+  - **Buy your file** after 3 payments: five weeks' worth, and she leaves.
+  - **An informant** comes by after your second payment. 80₵: her name, Ilse Vantorre, a records clerk who walked out of Precinct 6 with its case files; saying it to her face halves the price. 140₵: also that her dead man's switch is a bluff (her brother has no copies; the only chip is in her coat). Call her bluff and she leaves for good.
+  - **Shoot her:** she is wanted, so Security logs a capture and pays the bounty. Not knowing about the chip, it stays in her coat, Security bags it and your file leaks from the evidence room: 15 with each faction instead of 30. Knowing, you take it first and nothing leaks.
+  - **Report her:** as in the game, unless you know her name (half of it sticks) or the chip (nothing does, and Security +5).
+  - **Her brother Tomas** comes by a week after she's dead or jailed: say sorry, give 50₵ for the funeral or her lawyer, or tell him she had it coming.
+- **Everyone has someone.** Every person you meet has at least one tie, and the story characters know each other as the game's lines say: Cheng fed Sawyer as a boy, Joe Wild sent Caulson your way, Georgio carried Serpico's letter, Odin and Lafleur are comrades, Eleanor's mother is the jailed hydroponics magnate, Chief Engineer Nellis was Billy's foreman. Those the story drives to the Revolution (Leroy, Serpico, Eleanor) end up in Odin's cell.
 
 ### Relationships and kin
 - **People know each other.** New people often arrive already tied to someone on the station: family, a partner, an ex, a friend, crew, a rival, someone they owe money to, or someone who owes them. Family and partners have a real relation (sister, father, son, cousin, wife, boyfriend, ex-husband…), married couples often share a surname, and new people who aren't related get a surname of their own.
@@ -107,7 +124,7 @@ This is the complete list. Every system, every new character and every kind of n
   - Black Market: Security doesn't mind (+1).
   - A tourist: the Upper Levels don't like it (−2), and inspections come sooner.
   - Lower Levels: the corridor is scared of your counter (−1).
-- **Holding a customer at gunpoint.** Raise the shotgun at an ordinary customer and they react in character (scared, proud, defiant), then you choose: **"Hand it over."** takes their cash if they came to buy or talk, their goods if they came to sell, and both if they do both (hard cases refuse and threaten back); **"Better prices. Now."** (only when they're trading) makes them trade at a threatened discount; **"Get out."** sends them running; **"Pay what you owe."** comes first for anyone who owes you (a tab or a fake): most pay, broke ones pay what they have, hard cases call your bluff; **"Pull the trigger."** shoots. Obvious augs get the same menu in their own stiff voice. While they talk, a click moves the conversation on instead of firing. One-of-a-kind characters (the Landlord, Odin, Eleanor...) keep the game's own reaction. Every choice leaves a grudge (at most −4 with their faction), their people hear, and the morning report puts it all in one line: what you took and who heard.
+- **Holding a customer at gunpoint.** Raise the shotgun at an ordinary customer and they react in character (scared, proud, defiant), then you choose: **"Hand it over."** takes their cash if they came to buy or talk, their goods if they came to sell, and both if they do both (hard cases refuse and threaten back); **"Better prices. Now."** (only when they're trading) makes them trade at a threatened discount; **"Get out."** sends them running; **"Pay what you owe."** comes first for anyone who owes you (a tab or a fake): most pay, broke ones pay what they have, hard cases call your bluff; **[Pull the trigger]** shoots. Obvious augs get the same menu in their own stiff voice. While they talk, a click moves the conversation on instead of firing. Once the gun is up there's no backing out with a right click: you pick an answer, and after "Better prices" the gun can't come back up at that person. One-of-a-kind characters (the Landlord, Odin, Eleanor...) keep the game's own reaction. The lottery representative is an ordinary vendor and can be shot. Every choice leaves a grudge (at most −4 with their faction), their people hear, and the morning report puts it all in one line: what you took and who heard.
 - **What they do about it, once they've left:** Lower Levels and tourists may report you (Armed robbery goes on your Security file); Security always does, and it counts double; the Upper Levels report it and send a lawyer (inspections sooner); the Black Market and wanted criminals never go to Security, they send friends to wreck your storefront or spread the word; Revolution sympathizers tell their cell, which may keep its people away from your counter.
 - **Difficulty scales the consequences:** Cozy ×0.6, Normal ×1, Hard ×1.25, Challenge ×1.5 (Custom follows its reputation-loss setting) on crime filed, how long Security keeps the shotgun, grudge prices, Fear, blood money and the odds of reports, wrecks, revenge and forgiveness. Reputation already scales through the game.
 - **Your Security record warns you.** The game sentences you by your record when Security arrests you: a fine, prison, or execution past 1500. The morning report now says when your record reaches prison or execution territory, and calling Security when they ignore you (reputation −40 or worse) says so.
@@ -125,6 +142,7 @@ This is the complete list. Every system, every new character and every kind of n
 ### The Trade Board clerk
 - **Her bribes grow.** She comes weekly for the business permit or a "donation". Each bribe you pay raises next week's ask by 20%, up to double.
 - **You can report her for extortion.** Once she has taken 2 or more bribes, reporting her pays 100₵ and +6 Security and wipes your bribe debt. Her replacement charges 25% less.
+- **She can be shot on any visit,** including the permit visit, and her People record follows what happened to her.
 - **Shooting her is costly.** It costs 15 Security and 10 Upper Levels reputation and brings two weeks of extra inspections, and her replacement charges 50% more. Neither board sends anyone while she's dead or jailed.
 
 ### Pleas, gifts and aftermath
@@ -197,6 +215,8 @@ This is the complete list. Every system, every new character and every kind of n
   - **Hidden takeovers** look like the person and only give themselves away through their tells. The longer someone has been taken, the more the people around them noticed too: 50% on the first day, +8% a day, up to 90%. Otherwise, to them you shot an innocent, and they blame you.
   - If you ever get the game's Aug Scanner, a scan proves it outright.
   - A reported aug is held for 21 days.
+- **A field scan proves nothing on its own.** While takeovers walk the station, Security's scan at the counter can't tell a person from a hidden aug, so after any shooting the officer says so and rules it manslaughter for now (they may take the shotgun). Two to five days later the morgue reports: implants, and the charge is dropped, the standing you lost comes back, the aug bounty is paid and the shotgun returned; none, and the charge stands. If you scanned them first, or own an Aug Scanner, Security is certain on the spot. The game's visibly augmented augs are recognised at once, as before.
+- **Robbing an aug first doesn't pay.** An aug at gunpoint never gives up more than 60–100% of what its bounty would be, and there's no bounty after a robbery.
 - **Smaller penalty for the mod's augs.** Letting one of them walk out raises aug presence by half the usual amount.
 
 ### News and gossip
@@ -281,6 +301,11 @@ This is the complete list. Every system, every new character and every kind of n
 - **The intel slip lists what the event does.** An informant's slip used to say only "Water Supply Crisis in 3 days, lasts for 3 days". It now also lists the price changes while it lasts (e.g. +50% Water, +40% Water Purification Supply), or what the event is when it doesn't change prices.
 - **The tap isn't a free water mine.** The faucet gives a daily allowance in liters that changes with the line's pressure: 2-7 L on the gutterflow line, 6-11 L on the cleaner rustwater line, more with the water upgrades in Wild's network. Its tooltip shows today's pressure and what's left (once a water line is connected), and the game's tap descriptions no longer say "unlimited". Nothing comes out while the treatment plant is broken down or under maintenance.
 
+### Bottle Printer
+- **Printed bottles are ordinary bottles.** The game marked every printed bottle Shabby (−75%), which also cut the price of the water inside. Bottles you already own lose the label when the shutter opens.
+- **Filament makes printing cheaper.** In the game a print draws 4, 5 or 9 kJ (a Current Converter turns that into 6, 8 or 14₵), more than buying the bottle. Drop 3D Printing Filament (48 units) or a Filament Spool on the printer to load it, up to 2400 units: while it has enough, a small, standard or large bottle draws 1, 1 or 2 kJ and uses 3, 6 or 13 units, about 70% of the bottle's price. Without filament it prints as in the game. The tooltip shows what's loaded and what each print draws.
+- **No free printing at night.** A Current Converter doesn't charge at night, so the printer printed for nothing. Power it drew that nobody paid for goes on a tab, billed the next morning.
+
 ### Chemistry
 - **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
 - **Batch quality matters when you sell.** A batch under 45% purity brings inspections up to 2 days sooner for about 6 days. A batch of 90% purity or more sold to a returning customer type counts as an extra good trade.
@@ -306,7 +331,7 @@ This is the complete list. Every system, every new character and every kind of n
 - **"Previous owner" notes** appear in your inventory the first time you run into each system. They cover rent, violence, heat, the informant, suppliers, regulars, world events, trust, takeovers, barter and favors.
 
 ### Dialogue and writing
-The mod adds roughly **910 new lines across about 150 situations**. Names, amounts and pronouns are filled in as each line appears. Here is all of it.
+The mod adds about **2,700 pieces of new text** (dialogue, notices, reports, headlines and settings). Names, amounts and pronouns are filled in as each line appears. Here is all of it.
 
 **Small talk when customers walk in.** About 80% of visits get 1–2 lines after the greeting, picked from what's true for that person:
 - **Their history with you:**
@@ -407,6 +432,8 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 - A real officer's warning about fake inspector Leroy, and a follow-up: *"Guy really committed to the bit, I'll give him that."*
 - A neighbour's follow-up after Bailey
 
+**Character stories.** Billy, Sergeant Mercer and Leroy, Serpico's notebook, Grandpa Cheng and Sawyer, the Blackmailer, her informant and her brother: each visit has its own lines that change with what you did before, plus night-report notices and headlines for every ending.
+
 **Notes from the previous owner.** 10 field-manual notes, each with a title, one or two paragraphs and the signature "-- the previous owner". Topics: rent, violence, heat, the informant, suppliers, regulars, world events, trust, people who aren't themselves, barter and Wild's favors. Plus 10 toasts that hand them out.
 
 **Everything else:**
@@ -419,6 +446,9 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 - 2 new chem descriptions and 7 new item names
 
 The 10 revived intel reports use the game's own unused text, restored as written. The game's cut mentor notes and to-do list are left out: they are notes to you from your mentor, not something you'd find in a dump.
+
+### Settings
+Mods → the gear next to Probably Personal. Five sections (Station and economy, Customers, Violence and Security, Character stories, Interface), each switch with a one-line explanation, and one switch for everything that isn't about customers. Strength settings, shown as percentages, apply at once: tap water per day (25–400%), how often buyers want one item, how often buyers report contraband, and Fear. Off by default: **Buyers first in the line** (the game builds each morning's line in a fixed order and never sorts it; this puts ordinary buyers ahead of sellers, while story visits, Security, the landlord and scheduled visits keep their place).
 
 ### Safety and compatibility
 - **The game keeps running if the mod fails.** Every patch is wrapped, so an error only switches off that one feature.

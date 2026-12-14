@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.55
+- **The Blackmailer is sharp-eyed, not well-connected.** Every wanted person was made well-connected, which doubles the reputation from trading with them; she reads people instead. Saves where she already has a record are corrected on her next visit.
+- **README and Workshop description brought up to date** with the character stories (Billy, the night shift, Grandpa Cheng, the Blackmailer), the morgue's verdict on shootings, hold-ups, the Bottle Printer and the settings.
+
 ## 1.0.54
 - **The Blackmailer has a story** (the Questionable Past start). In the game you could only pay her every seventh day forever or refuse and lose 30 standing with five factions, and the shotgun wouldn't come up at her. Now:
   - **Short this week?** Ask for two days. She comes back for 25% more.

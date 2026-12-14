@@ -154,6 +154,9 @@ public static class BlackmailStory
         Person p = People.Adopt(c, HerId, Shown, "sharp");
         p.Unique = true;
         p.Faction = "FACTION_LOWER_LEVEL";
+        // She reads people; older saves made her well-connected like every
+        // wanted person, which doubled what trading with her did.
+        p.Trait = "sharp";
         if (S.Know >= 1)
         {
             p.Role = Tr.T("Blackmailer, once a Security records clerk");
