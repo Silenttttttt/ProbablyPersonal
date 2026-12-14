@@ -237,6 +237,20 @@ public static class DebugChannel
                 string titles = string.Join(" | ", EmporiumEntry.Instance.GetAllOwnedItems().Where(i => i.identifier == "tutorial_page").Select(i => i.GetTagReadonly("TUTORIAL_PAGE_TITLE").GetString()).ToArray());
                 return "repaired " + n + "; notes: " + titles;
             }
+            case "line":
+            case "sortline":
+            {
+                StoreClientManager mgr = PlayerStore.Instance.storeClientManager;
+                Func<string> show = () => string.Join(" | ", mgr.clientStack.Select(c => c.identifier + ":" + c.clientIntent + (QueueOrder.Movable(c) ? "" : "*")).ToArray());
+                string before = show();
+                if (verb == "line")
+                {
+                    return before + "   (* = keeps its place)";
+                }
+
+                QueueOrder.Sort(mgr);
+                return "before: " + before + "\nafter:  " + show();
+            }
             case "loc":
                 return ModHelper.GetLocalized(ModId, rest);
             case "teach":

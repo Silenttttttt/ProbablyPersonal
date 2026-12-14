@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.51
+- **New option, off by default: Buyers first in the line.** The game builds each morning's line in a fixed order and never sorts it, so event sellers and scheduled visits often open the day. Turn this on (Customers section) and the ordinary customers who come to buy go ahead of the ones who come to sell; story visits, Security, the landlord and anyone the game schedules keep their place.
 - **The note about the street was blank.** The pop-up "The underworld is watching how you treat it" added a note that only showed its raw text keys (fieldmanual_street_title...). The note now has its text in every language, and a note already in your save is fixed the next morning. The build now refuses to ship a note without its text.
 - **The pop-ups that come with the mentor's notes are translated** (street, trust, takeover, barter); they were English in every language.
 

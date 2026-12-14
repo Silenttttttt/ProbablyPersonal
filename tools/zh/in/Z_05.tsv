@@ -134,6 +134,8 @@ pp.434fbcfc	Permit clerk can be bribed
 pp.e7f7bf71	The permit clerk has a price, and a memory.
 pp.7e134587	The Appraiser Board stops waiting
 pp.d9b0e65f	Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game.
+pp.57d13ab1	Buyers first in the line
+pp.a1afc726	Each morning, customers who come to buy go ahead of the ones who come to sell, as you might expect. Story visits, Security, the landlord and anyone the game schedules keep their place. Off (the default): the game's own order, where event sellers and scheduled visits often come first.
 pp.f844dc91	Price changes on every trade row
 pp.c147857e	Each item in the trade list shows what changes its price, not only the one you open.
 pp.09f993f2	No repeated lines back to back
@@ -246,5 +248,3 @@ pp.bb23516c	My people asked who helped me. I told them.
 pp.1e539d43	This is from them. And if anyone gives you trouble down here, say my name.
 pp.993b96fd	Stitches came out yesterday. Ugly scar. I like it.
 pp.64ed69f0	The ones who shot me had a bad week after. Not your concern.
-pp.70a9ffb1	This is your share. We pay our debts.
-pp.7b6e497b	You probably thought I died in some vent.

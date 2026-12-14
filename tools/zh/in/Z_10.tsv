@@ -1,3 +1,5 @@
+pp.0e220b92	owes money to {0}
+pp.1b05b103	is owed money by {0}
 pp.f53998ce	ex-partner of {0}
 pp.b689b005	knows {0}
 pp.3131ba31	{0} of {1}
@@ -246,5 +248,3 @@ pp.82ed4bb9	Tab: part payment
 pp.112b2025	₵ toward 
 pp.e5162e27	 tab. Still owed: 
 pp.beac44cb	₵, due by day 
-pp.8b6a5cfb	 paid part of the tab.
-pp.e1e01dcd	 counted out 

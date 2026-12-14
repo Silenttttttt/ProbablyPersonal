@@ -17,6 +17,7 @@ public static class Features
         public Func<string> Tip;
         public string[] Classes;
         public ConfigEntry<bool> Entry;
+        public bool Off;          // a switch that starts turned off
     }
 
     private const string Station = "Station and economy";
@@ -111,6 +112,8 @@ public static class Features
 
         // ---- Interface ----
         S(Screen),
+        Off(F("buyers_first", () => Tr.T("Buyers first in the line"), () => Tr.T("Each morning, customers who come to buy go ahead of the ones who come to sell, as you might expect. Story visits, Security, the landlord and anyone the game schedules keep their place. Off (the default): the game's own order, where event sellers and scheduled visits often come first."),
+            "BuyersFirstMarker")),
         F("trade_rows", () => Tr.T("Price changes on every trade row"), () => Tr.T("Each item in the trade list shows what changes its price, not only the one you open."),
             "TradeRowPatch"),
         F("line_repeats", () => Tr.T("No repeated lines back to back"), () => Tr.T("Two visitors in a row never open with the same line from the game's pools."),
@@ -125,6 +128,12 @@ public static class Features
     {
         _section = section;
         return null;
+    }
+
+    private static Feature Off(Feature f)
+    {
+        f.Off = true;
+        return f;
     }
 
     private static Feature F(string key, Func<string> label, Func<string> tip, params string[] classes)
@@ -186,7 +195,7 @@ public static class Features
 
             ModSafety.Try("Features.Define " + f.Key, () =>
             {
-                feature.Entry = cfg.Define("feature_" + feature.Key, true, feature.Section, feature.Label, () => feature.Tip() + restart + Tr.T("Takes effect after a restart."), true);
+                feature.Entry = cfg.Define("feature_" + feature.Key, !feature.Off, feature.Section, feature.Label, () => feature.Tip() + restart + Tr.T("Takes effect after a restart."), true);
             });
 
             Slider(cfg, feature);
@@ -246,7 +255,7 @@ public static class Features
 
     private static bool IsOn(Feature f)
     {
-        return f == null || ((f.Entry == null || f.Entry.Value) && (f.Section != Station || StationOn));
+        return f == null || ((f.Entry == null ? !f.Off : f.Entry.Value) && (f.Section != Station || StationOn));
     }
 
     public static bool Enabled(string key)
