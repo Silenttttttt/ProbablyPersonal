@@ -961,3 +961,73 @@ The Bottle Printer prints from filament you load into it (drop 3D Printing Filam
 Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.	Filamento: {0}/{1}. Cargada, cada impresión toma 1, 1 o 2 kJ y usa 3, 6 o 13 unidades en vez de 4, 5 o 9 kJ. Suelta filamento de impresión 3D o una bobina de filamento encima para cargarla.
 Filament makes the Bottle Printer cheaper	El filamento abarata la impresora de botellas
 Load the Bottle Printer with filament (drop 3D Printing Filament or a Filament Spool on it) and each print draws 1, 1 or 2 kJ and uses a little filament instead of the game's 4, 5 or 9 kJ: about 70% of what buying the bottle costs. Without filament it prints as in the game. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: no filament, and no overnight bill.	Carga la impresora de botellas con filamento (suelta filamento de impresión 3D o una bobina de filamento encima) y cada impresión toma 1, 1 o 2 kJ y usa un poco de filamento en vez de los 4, 5 o 9 kJ del juego: cerca del 70% de lo que cuesta comprar la botella. Sin filamento imprime como en el juego. La energía tomada de un convertidor de corriente que nadie pagó se cobra por la noche. Desactivado: sin filamento y sin cobro nocturno.
+Ilse Vantorre's brother	Hermano de Ilse Vantorre
+Blackmailer, once a Security records clerk	Chantajista, antes archivista de Seguridad
+Careful. You don't know what happens to those files if I don't walk out of here.	Cuidado. No sabes qué pasa con esos archivos si no salgo de aquí.
+Go on. The second my heart stops, my brother sends everything I have on you.	Adelante. En cuanto se me pare el corazón, mi hermano manda todo lo que tengo sobre ti.
+Two days, as agreed. With my fee for waiting: {0}₵.	Dos días, como acordamos. Con mi tarifa por esperar: {0}₵.
+Half, as we agreed. {0}₵.	La mitad, como acordamos. {0}₵.
+Here. {0}₵.	Toma. {0}₵.
+That's ten. I'm leaving the station, and I'm taking your file with me. We're done.	Con esta van diez. Me voy de la estación y me llevo tu expediente. Hemos terminado.
+You paid the Blackmailer {0} times, {1}₵ in all. She has left the station. It's over.	Pagaste a la chantajista {0} veces, {1}₵ en total. Se ha ido de la estación. Se acabó.
+Left the station	Se fue de la estación
+I don't have it this week. Give me two days.	Esta semana no lo tengo. Dame dos días.
+Two days. It'll be {0}₵ then, for my trouble. Don't make me come back a third time.	Dos días. Entonces serán {0}₵, por las molestias. No me hagas volver una tercera vez.
+Name a price for the files. All of them. ({0}₵)	Ponle precio a los archivos. A todos. ({0}₵)
+Five weeks' worth, and I never see this shop again.	Lo de cinco semanas, y no vuelvo a ver esta tienda.
+One chip. That's all there ever was. Pleasure doing business.	Un chip. Nunca hubo más que eso. Un placer hacer negocios.
+You bought your file from the Blackmailer for {0}₵: one data chip, now in your pocket. She has left the station.	Le compraste tu expediente a la chantajista por {0}₵: un chip de datos, ahora en tu bolsillo. Se ha ido de la estación.
+Sold you your file and left the station	Te vendió tu expediente y se fue de la estación
+Records clerk, Precinct 6. Ilse Vantorre. And Tomas has nothing: there's one chip, in your coat.	Archivista, Comisaría 6. Ilse Vantorre. Y Tomas no tiene nada: hay un solo chip, en tu abrigo.
+...Who sold me out?	...¿Quién me ha vendido?
+Fine. You're not worth the risk. You won't see me again.	Está bien. No vales el riesgo. No me volverás a ver.
+You called the Blackmailer's bluff. Ilse Vantorre has left the station, and your past with her.	Descubriste el farol de la chantajista. Ilse Vantorre se ha ido de la estación, y tu pasado con ella.
+Left the station after you called her bluff	Se fue de la estación cuando descubriste su farol
+I know who you are, Ilse Vantorre. Precinct 6 would love to know where its files went.	Sé quién eres, Ilse Vantorre. A la Comisaría 6 le encantaría saber adónde fueron sus archivos.
+...So you've been asking around.	...Así que has estado preguntando por ahí.
+Tomas keeps copies. You can't touch me. But I'm a reasonable woman: half, from now on.	Tomas guarda copias. No puedes tocarme. Pero soy una mujer razonable: la mitad, de ahora en adelante.
+You named the Blackmailer to her face. She cut her price in half: {0}₵ a week from now on.	Le dijiste a la chantajista su nombre a la cara. Bajó su precio a la mitad: {0}₵ por semana a partir de ahora.
+You refused the Blackmailer. She sold what she had on you before the shutter came down.	Te negaste a pagar a la chantajista. Vendió lo que tenía sobre ti antes de que bajara la persiana.
+Sold your past	Vendió tu pasado
+You shot the Blackmailer. You knew where to look: the only chip was in her coat, and it's in your pocket now. Nothing got out.	Le disparaste a la chantajista. Sabías dónde mirar: el único chip estaba en su abrigo, y ahora está en tu bolsillo. No salió nada.
+Old Security files surface	Salen a la luz viejos archivos de Seguridad
+A bundle of Precinct 6 case files, missing since the unit was purged, reached the corridor boards overnight. One of them is about a shopkeeper on our deck.	Un paquete de expedientes de la Comisaría 6, desaparecidos desde la purga de la unidad, llegó anoche a los tablones del pasillo. Uno trata sobre un tendero de nuestra cubierta.
+You shot the Blackmailer. Security bagged her coat, chip and all, and your file went around the precinct before the week was out.	Le disparaste a la chantajista. Seguridad se llevó su abrigo, chip incluido, y tu expediente circuló por la comisaría antes de que acabara la semana.
+Security took Ilse Vantorre, and the chip in her coat, which you told them about. Precinct 6 gets its files back; nothing about you got out.	Seguridad se llevó a Ilse Vantorre, y el chip de su abrigo, del que les hablaste. La Comisaría 6 recupera sus archivos; no salió nada sobre ti.
+Security took Ilse Vantorre. She talked in the cell, but they know who she is and what she stole, so only half of it stuck.	Seguridad se llevó a Ilse Vantorre. Habló en la celda, pero saben quién es y qué robó, así que solo cuajó la mitad.
+Security took the Blackmailer, and she told them everything she had on you.	Seguridad se llevó a la chantajista, y ella les contó todo lo que tenía sobre ti.
+A shopkeeper's past	El pasado de un tendero
+An old record about the owner of a Lower Levels shop is going around the corridor. Security says it is "looking into it".	Un viejo expediente sobre el dueño de una tienda de los Niveles Inferiores circula por el pasillo. Seguridad dice que lo «está investigando».
+Informant	Informante
+Who is she? ({0}₵)	¿Quién es? ({0}₵)
+Ilse Vantorre. Records clerk at Precinct 6 until they purged the unit. She walked out with the case files.	Ilse Vantorre. Archivista de la Comisaría 6 hasta que purgaron la unidad. Se largó con los expedientes.
+She's wanted for it, quietly. She has a brother, Tomas, on Deck 9. She says he holds the copies.	La buscan por eso, en silencio. Tiene un hermano, Tomas, en la Cubierta 9. Dice que él guarda las copias.
+Who is she, and are the copies real? ({0}₵)	¿Quién es, y las copias son reales? ({0}₵)
+The brother, Tomas, is a dock hand who can't work a terminal. There are no copies.	El hermano, Tomas, es un estibador que no sabe usar una terminal. No hay copias.
+One chip. She keeps it in her coat, every visit. Do what you like with that.	Un chip. Lo lleva en el abrigo, en cada visita. Haz lo que quieras con eso.
+Not interested.	No me interesa.
+Suit yourself. Enjoy paying her.	Como quieras. Disfruta pagándole.
+You're paying the woman in the grey coat. Every seventh day, like clockwork.	Le pagas a la mujer del abrigo gris. Cada siete días, como un reloj.
+So are four other shops on this deck. Some of them would like her gone.	Igual que otras cuatro tiendas de esta cubierta. A algunas les gustaría verla desaparecer.
+I know who she is. Information costs.	Sé quién es. La información cuesta.
+The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. Her brother has no copies: there is one chip, and she carries it.	La chantajista es Ilse Vantorre, una archivista que robó los expedientes de la Comisaría 6. Su hermano no tiene copias: hay un solo chip, y lo lleva ella.
+The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. She says her brother Tomas holds copies.	La chantajista es Ilse Vantorre, una archivista que robó los expedientes de la Comisaría 6. Dice que su hermano Tomas guarda copias.
+She was bleeding me dry. She knew what she was doing.	Me estaba desangrando. Sabía lo que hacía.
+So did you. The whole corridor will know what you are.	Y tú también. Todo el pasillo sabrá lo que eres.
+Maybe. She's still my sister.	Puede ser. Sigue siendo mi hermana.
+You killed his sister	Mataste a su hermana
+You put his sister in a cell	Metiste a su hermana en una celda
+Tomas Vantorre is telling the corridor how his sister died at your counter.	Tomas Vantorre le cuenta a todo el pasillo cómo murió su hermana en tu mostrador.
+I'm sorry it came to this.	Siento que haya acabado así.
+For the funeral. (50₵)	Para el funeral. (50₵)
+For her lawyer. (50₵)	Para su abogado. (50₵)
+...I didn't expect that. Thank you.	...No me lo esperaba. Gracias.
+You gave Tomas Vantorre 50₵ for his sister. Word gets around the corridor.	Le diste a Tomas Vantorre 50₵ por su hermana. Se corre la voz por el pasillo.
+I'm Tomas. Ilse's brother.	Soy Tomas. El hermano de Ilse.
+They gave me her coat. Nothing in the pockets.	Me dieron su abrigo. Nada en los bolsillos.
+Security kept what was in her pockets. People say your name was on it.	Seguridad se quedó con lo que llevaba en los bolsillos. Dicen que tu nombre estaba ahí.
+She always said she had something on you. Guess it's gone now, like her.	Siempre decía que tenía algo contra ti. Supongo que ya no está, como ella.
+Six years, they gave her. For files nobody else wanted.	Seis años le dieron. Por unos archivos que nadie más quería.
+I wanted to see who you were.	Quería ver quién eras.
+The Blackmailer's story	La historia de la chantajista
+The Blackmailer from the Questionable Past start is a person: you can ask for two more days, buy your file, learn who she is from an informant and use it, or shoot her (her dead man's switch may be real). Her brother comes by after. Off: pay or refuse, as in the game.	La chantajista del inicio Pasado dudoso es una persona: puedes pedirle dos días más, comprarle tu expediente, saber quién es por un informante y usarlo, o dispararle (su interruptor de hombre muerto puede ser real). Su hermano pasa después. Desactivado: pagar o negarse, como en el juego.

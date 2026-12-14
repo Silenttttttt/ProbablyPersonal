@@ -1,3 +1,69 @@
+pp.0a5e6482	a night-shift sergeant
+pp.d80d5610	Task force charges night-shift sergeant
+pp.f2a608bb	The new anti-corruption task force has charged {0} and stripped him of his rank, citing a cadet's notebook of "small liberties" going back nine years. He has been moved to dock patrol pending trial.
+pp.bd50e0cb	Serpico's evidence reached the top. The task force is going through every shift: for three weeks, inspections come sooner.
+pp.fd801673	Officers named in leaked file suspended
+pp.b2681d89	Low-ranking officers named in the leaked corruption file have been suspended, among them {0}. Command has answered with a sweep of the Lower Levels. No senior officer has been named.
+pp.c30daef5	The leaked file cost a few low-ranking officers their badges, Mercer among them. Security answered by sweeping the Lower Levels.
+pp.47143453	Inspections slow across the Lower Levels
+pp.2a6f0eae	Shopkeepers report fewer Security inspections this month. Security says it is "reviewing its priorities". Corridor talk says someone has a file on half the force.
+pp.b1ca959e	The Black Market holds Serpico's file over Security now. Officers named in it keep their heads down: inspections come later for a few weeks.
+pp.e58a1383	You told Security the sergeant on the night shift tells new guards everyone takes a little.
+pp.ff220aea	Night-shift sergeant demoted over Medbay theft
+pp.dea33df6	A Security sergeant has lost his stripes and been moved to dock patrol after an inquiry into thefts from the Upper Levels Medbay found he "encouraged a culture of small liberties" on his shift. The guard on duty keeps his post, on probation.
+pp.59499a1e	Sergeant Mercer was demoted and sent to dock patrol. Billy kept his job, on probation.
+pp.0dfc285c	Dock patrol
+pp.ae6a65d6	You took more than a little, Dale.
+pp.2e956d6c	...Yeah. I did.
+pp.1f47e649	Twenty-two years, and the first honest thing I say is in a corner shop.
+pp.799e398a	Dale Mercer came by from the docks and owned up to it.
+pp.2c246e7e	I'm sorry it landed on you.
+pp.01be638c	Don't be. Somebody had to say it.
+pp.297bdc0f	Funny. Now I'd write my boy that reference, and he doesn't need it.
+pp.2c4dc70b	Leroy's asking about the academy again. Maybe this time I'll write him that reference.
+pp.32085b8a	Dale Mercer came by from the docks. You told him you were sorry it landed on him.
+pp.3b40ea14	Get out of my shop.
+pp.a10e3cc4	Sure. Twenty-two years of friends in Security, shopkeeper. Some of them still have stripes.
+pp.d7699d47	you threw him out after he lost his stripes
+pp.3568c38e	You threw Dale Mercer out. His friends on the force noticed: inspections come sooner for ten days.
+pp.ff547afa	Dock patrol. The task force took my stripes.
+pp.e66351af	Serpico's notebook. My name, third from the top. You know where he took it. Everybody does.
+pp.cff032cd	Suspended. My name is on every wall in the Lower Levels.
+pp.9b36c543	My boy can't walk the corridor without somebody spitting. You picked who got that notebook. I know you did.
+pp.f9a566d5	Dock patrol. Twenty-two years, and I count crates now.
+pp.15085e95	Security asked who started the night shift taking. Somebody gave them my name. Billy kept his job. I lost my stripes.
+pp.f94cef15	So. Was it worth it?
+pp.acb3966f	Don't mind the fit. The uniform's... new issue. A bit roomy.
+pp.dacad4a1	My dad used to be a sergeant! Dale Mercer! Ask anyone!
+pp.a6b0b8e4	My dad's a sergeant! Dale Mercer! Ask him!
+pp.ac2cd14b	And the uniform's not even stolen! Some old guy named Billy sold it to me! Fifty credits and a hot meal!
+pp.e7f1c067	Billy. Of course it was.
+pp.3684e547	Mercer's kid? Then I know exactly which locker this came out of.
+pp.4c6b6ce2	Hey. Leroy. The guy in the uniform.
+pp.c201ffc8	Two weeks in holding, and a fine I'll be paying off till I'm forty.
+pp.b20a5067	You called them on me. I'd have called them too. I was wearing a fake badge in your shop.
+pp.10ef300c	All I ever wanted was the real one. Failed the entry twice. No reference.
+pp.a55c559c	Dad wrote me one in the end. First thing he ever wrote me. I start at the academy next week.
+pp.4b3993a1	Just wanted you to hear it from me.
+pp.039cad4d	Leroy came by out of holding. His father wrote him a reference after all: he starts at the academy.
+pp.318bf364	After I tried to con you? ...I won't forget this.
+pp.6bcdb5cb	You vouched for Leroy with Security. The fake inspector is going to the academy, on your word.
+pp.9cf70ed1	Not after that stunt.
+pp.4f9a108a	Yeah. Figured.
+pp.2184e73a	The Revolution doesn't ask for references. Maybe they'll have me.
+pp.13afefa2	You turned Leroy down. He's gone to the Revolution, who don't ask for references.
+pp.7df87d2a	Dad's on the docks now. His name's worth less than mine.
+pp.578633c2	Dad's a sergeant, and he won't write me one. Says it'd look like covering for family.
+pp.57bda157	You've got a business license. Would you vouch for me?
+pp.ff10b9e5	Cadet Leroy, reporting. Real badge this time.
+pp.d4e9e566	And it fits. Can you believe it? It actually fits.
+pp.09b3b1ee	Dad came to the passing-out. Stood at the back in his dock jacket.
+pp.7d3ccc53	Dad pretends he isn't proud. He's bad at it.
+pp.3928ca0d	Listen. If your shop ever comes up on the inspection board, you'll hear it from me first.
+pp.0edff542	Cadet Leroy will tip you off before inspections for a month: they come later.
+pp.a254f0f5	My old sergeant, Mercer, was third on my list. He counts crates at the docks now.
+pp.9a26a6ca	Mercer, my old sergeant, got suspended. The captain who signed my warrant is still at his desk.
+pp.e1ee84f8	Mercer and the rest of my old shift pay the Black Market every month now. It isn't justice. But they're scared.
 pp.9d339ce0	The Trade Board has a new official on your corridor: 
 pp.44754403	. Same uniform, same desk, a new face behind it.
 pp.380b486e	Sits on both the Appraiser and Trade Boards
@@ -157,112 +223,3 @@ pp.70257590	 released
 pp.0f02f2f5	 walked out of Security holding this morning. 
 pp.971269c4	Asked about the shopkeeper who reported {them}, {they} declined to comment.
 pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.
-pp.c87517ea	Shop wrecked overnight
-pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
-pp.afcab926	 lost one of their own there.
-pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
-pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
-pp.7badb1f0	the Lower Levels
-pp.a2cfc3e7	the Upper Levels
-pp.66223479	the Mid Levels
-pp.ac653951	the Black Market
-pp.437c3d4f	the Revolution
-pp.eca0d273	the tourists
-pp.3af0e3ed	Lower Levels
-pp.bf279c8a	Upper Levels
-pp.5de682c4	Mid Levels
-pp.e200d6fc	Black Market
-pp.cbbca68e	Revolution
-pp.b840f25e	Tourists
-pp.9bd93595	Independent
-pp.069aacf2	Revolution sympathizer
-pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
-pp.eaa32551	) is too low for them to come when you call.
-pp.041dada0	Security ignores your calls (reputation too low)
-pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
-pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
-pp.70598946	Dispatch: "We know your shop. Two minutes."
-pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
-pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
-pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
-pp.95eb542c	Dispatch: "Copy. Unit on its way."
-pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
-pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
-pp.ea68c36b	 · Came for 
-pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
-pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
-pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
-pp.d6b71669	Tell me more.
-pp.3856333a	I'm sorry. I don't have anything for you.
-pp.cd3e6926	I'm sorry. I can't help you today.
-pp.423d1e79	I'll pay for her place in the clinic queue. (80₵)
-pp.5aad34da	I'll pay for a detox bed at the clinic. (60₵)
-pp.abc317f8	I'll see what I can do.
-pp.77eda088	Sit down. Talk to me first.
-pp.838dbdec	I'm calling Security.
-pp.d4ac26b8	Please. I don't know who else to ask.
-pp.ceec8f43	She's burning up. The clinic won't see her for weeks. Please.
-pp.efb2c021	I'll pay you back. I swear on her life. Just help me.
-pp.d2c73d2f	Everyone keeps telling me to wait. She can't wait.
-pp.98d017d7	I can't go to a clinic. They'll call it in. Will you help me or not?
-pp.6df51e05	Bleeding on your floor. Sorry. Can you help?
-pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
-pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
-pp.2a879b0e	So? Are you going to help me or not?
-pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
-pp.8bf878ce	Just give me what I asked for. Please.
-pp.a404b574	You don't understand. Nobody understands.
-pp.7c68ec17	Come on. Just this once. Please.
-pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
-pp.44f91173	My hands... look at my hands. Please.
-pp.b814335a	Just enough to get through tonight. That's all.
-pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
-pp.52e3f498	I'm not asking for charity. Just what a home needs.
-pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
-pp.dd3c15fe	Haven't eaten in two days. Anything?
-pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
-pp.55fe602c	Water. Please. The recyclers on my ship died.
-pp.c61141b9	My throat's sand. Anything to drink?
-pp.5e3fd286	Half my block is sick. We need supplies.
-pp.68fbb0dc	The cough's spreading. Can you spare anything?
-pp.78a7d9c2	Can you help me?
-pp.692bd23f	I'm in a bad way. Can you help?
-pp.d77be04f	I wouldn't ask if I had anyone else.
-pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
-pp.4fa60d01	I remember you. You made me a promise once. 
-pp.4a28b501	You told me you'd help, last time. I'm still waiting. 
-pp.c565209e	Don't tell me you'll see what you can do. Not again. 
-pp.5eb9ae34	Last time you promised and gave me scraps. 
-pp.c0648ecd	You said you'd help. What you gave didn't last a day. 
-pp.945f476e	I haven't forgotten how little your promise was worth. 
-pp.fab1fccb	Last time was barely anything. Still, here I am. 
-pp.59bde29b	You came through for me before. 
-pp.3d00ec82	You kept your word last time. I haven't forgotten. 
-pp.2c0f1d61	I told people you were good for it. 
-pp.cbc7cd66	Last time you said you'd help, and you did. 
-pp.d2f3eddb	I know what you said last time. I'm asking anyway. 
-pp.97649e12	Not your problem, you said. It still isn't, I suppose. 
-pp.e5b922fd	I swore I'd never ask you again. Yet here I am. 
-pp.0449d13e	You sent me off last time. 
-pp.26be859c	You were straight with me last time. 
-pp.a1d56180	Last time you said you had nothing. Got anything now? 
-pp.40c7b166	You didn't lie to me before. I appreciated that. 
-pp.d5936f9c	You told me the truth last time, so I'm back. 
-pp.bcf93b9b	You said that last time.
-pp.3e513370	Heard that before. From you.
-pp.8ca1a831	...Sure you will.
-pp.249f28c7	I'll believe it when I see it.
-pp.040418ef	Thank you. Really. I won't forget it.
-pp.621e2127	That's more than anyone else said today.
-pp.64620877	I'll hold you to that.
-pp.17b50ad3	You mean it? ...Okay. Okay.
-pp.a52f2261	Nothing? ...Alright. Thanks for not pretending.
-pp.b964b0a4	I can see the shelves. Fair enough.
-pp.ed0ceb86	Okay. At least you said it straight.
-pp.b5e79c11	Right. I'll try down the corridor.
-pp.2d9563e4	Not your fault. Nobody's got anything this week.
-pp.df9051c9	Can't, or won't? ...Never mind.
-pp.6acd54bf	Okay. I won't beg.
-pp.7f5d00b5	Alright. Maybe another day.
-pp.85451355	I heard you. I'll go.
-pp.be3836be	Fair. Straight answers are rare down here.

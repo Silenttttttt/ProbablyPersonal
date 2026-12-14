@@ -1,3 +1,73 @@
+pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
+pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
+pp.7badb1f0	the Lower Levels
+pp.a2cfc3e7	the Upper Levels
+pp.66223479	the Mid Levels
+pp.ac653951	the Black Market
+pp.437c3d4f	the Revolution
+pp.eca0d273	the tourists
+pp.3af0e3ed	Lower Levels
+pp.bf279c8a	Upper Levels
+pp.5de682c4	Mid Levels
+pp.e200d6fc	Black Market
+pp.cbbca68e	Revolution
+pp.b840f25e	Tourists
+pp.9bd93595	Independent
+pp.069aacf2	Revolution sympathizer
+pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
+pp.eaa32551	) is too low for them to come when you call.
+pp.041dada0	Security ignores your calls (reputation too low)
+pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
+pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
+pp.70598946	Dispatch: "We know your shop. Two minutes."
+pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
+pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
+pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
+pp.95eb542c	Dispatch: "Copy. Unit on its way."
+pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
+pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
+pp.ea68c36b	 · Came for 
+pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
+pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
+pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
+pp.d6b71669	Tell me more.
+pp.3856333a	I'm sorry. I don't have anything for you.
+pp.cd3e6926	I'm sorry. I can't help you today.
+pp.423d1e79	I'll pay for her place in the clinic queue. (80₵)
+pp.5aad34da	I'll pay for a detox bed at the clinic. (60₵)
+pp.abc317f8	I'll see what I can do.
+pp.77eda088	Sit down. Talk to me first.
+pp.838dbdec	I'm calling Security.
+pp.d4ac26b8	Please. I don't know who else to ask.
+pp.ceec8f43	She's burning up. The clinic won't see her for weeks. Please.
+pp.efb2c021	I'll pay you back. I swear on her life. Just help me.
+pp.d2c73d2f	Everyone keeps telling me to wait. She can't wait.
+pp.98d017d7	I can't go to a clinic. They'll call it in. Will you help me or not?
+pp.6df51e05	Bleeding on your floor. Sorry. Can you help?
+pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
+pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
+pp.2a879b0e	So? Are you going to help me or not?
+pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
+pp.8bf878ce	Just give me what I asked for. Please.
+pp.a404b574	You don't understand. Nobody understands.
+pp.7c68ec17	Come on. Just this once. Please.
+pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
+pp.44f91173	My hands... look at my hands. Please.
+pp.b814335a	Just enough to get through tonight. That's all.
+pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
+pp.52e3f498	I'm not asking for charity. Just what a home needs.
+pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
+pp.dd3c15fe	Haven't eaten in two days. Anything?
+pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
+pp.55fe602c	Water. Please. The recyclers on my ship died.
+pp.c61141b9	My throat's sand. Anything to drink?
+pp.5e3fd286	Half my block is sick. We need supplies.
+pp.68fbb0dc	The cough's spreading. Can you spare anything?
+pp.78a7d9c2	Can you help me?
+pp.692bd23f	I'm in a bad way. Can you help?
+pp.d77be04f	I wouldn't ask if I had anyone else.
+pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
+pp.4fa60d01	I remember you. You made me a promise once. 
 pp.4a28b501	You told me you'd help, last time. I'm still waiting. 
 pp.c565209e	Don't tell me you'll see what you can do. Not again. 
 pp.5eb9ae34	Last time you promised and gave me scraps. 
@@ -178,73 +248,3 @@ pp.6d92d2a0	 stuck. {They} went home and slept for the first time in days. Lower
 pp.16b0d283	 says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2.
 pp.7e2380bd	Sitting 
 pp.4626669f	 down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2.
-pp.e9ad4872	Talking to 
-pp.1ca8cc74	 only wound {them} up. {They} left angrier than {they} came in.
-pp.ea31c3be	 went badly: every question made it worse.
-pp.4a88c61a	 didn't want to talk. {They} stormed out mid-sentence.
-pp.3c6dde87	You tried to talk 
-pp.fa88a42e	 down. {They} heard a lecture instead.
-pp.407bc9e1	Shouting match turns into brawl on Deck 4
-pp.153f15de	Security broke up a fight between a Lower Levels resident and their former partner's new companion. Both were taken to the clinic.
-pp.95580cfc	A Lower Levels addict walked into a clinic this week with a bed already paid for. Staff say a corridor shopkeeper covered it.
-pp.7ad70cba	 actually used the clinic bed you paid for. Lower Levels reputation +3.
-pp.1c23770b	The clinic bed you paid for wasn't wasted: 
-pp.7db4e1ac	 checked in. Lower Levels reputation +3.
-pp.db950130	 is three days into detox in the bed you paid for. Lower Levels reputation +3.
-pp.85e0276f	Against the odds, 
-pp.846a6621	 showed up at the clinic. {They} told the staff who paid. Lower Levels reputation +3.
-pp.d589c893	 never showed up at the clinic. Your money paid for an empty bed.
-pp.02728548	The clinic bed you paid for stayed empty. 
-pp.1e388fef	 went the other way.
-pp.ea38a1be	 skipped the detox bed. {They} {were} seen on the corridor that night, using.
-pp.018a672c	No sign of 
-pp.8586a7ff	 at the clinic.
-pp.f4968d8b	 The clinic refunded 
-pp.6b7573a0	 spent the night in a Security clinic ward, cuffed to the bed.
-pp.74895435	 lived. Security has him, and his crew has your name.
-pp.c0d13124	Security patched 
-pp.c71c5ee7	 up and booked him. He'll be out before long.
-pp.0e44ac76	 is alive, in holding, and telling everyone who called it in.
-pp.e86520c4	 After "not my problem", the credit was halved.
-pp.29e2b067	 People still remember you said it wasn't your problem (half credit).
-pp.313b309a	 Kind help, cold words: half the goodwill.
-pp.13fe4adf	 "Not my problem" took the shine off it (half credit).
-pp.990de474	 You'd told {them} it was not your problem, and that got around too.
-pp.5b3bde60	 Telling {them} "not my problem" made it worse.
-pp.c9b89ce3	 What you said to {them}, "not my problem", is being repeated.
-pp.2dda0e06	 "Not my problem," you told {them}. People heard.
-pp.3c0f71ce	 And you had promised to see what you could do.
-pp.ded8107f	 Your promise made it worse.
-pp.a3d91960	 {They} had counted on your word.
-pp.9bc33066	 {They} waited on your promise instead of looking elsewhere.
-pp.8c0e4724	 You'd said you couldn't help, then did anyway (+1).
-pp.914cf87c	 Nobody expected it after your no, which made it count (+1).
-pp.c8e4357f	 A no that turned into help: people noticed (+1).
-pp.169ff7a2	 You under-promised and delivered (+1).
-pp.c1907789	 You had nothing {they} needed, and said so: nobody blames you.
-pp.994f309d	 Your shelves were bare and you said it straight: no blame.
-pp.ea041896	 Everyone knows you had nothing to give: it isn't held against you.
-pp.fd74c4df	 You were honest about having nothing: your name stays out of it.
-pp.c54a6ec5	 You said no plainly, so it stings less (half).
-pp.2c8fe67b	 An honest no softened it (half).
-pp.8def3408	 At least you didn't string {them} along (half).
-pp.10881c96	 Your plain "I can't help" took some of the edge off (half).
-pp.2cf3c417	 Paying the clinic queue kept it above board: Security +1.
-pp.8a774018	 The clinic has your name on the receipt: Security +1.
-pp.6246bc6a	 Through the clinic, on the record: Security +1.
-pp.ad04d8ac	 The queue fee went through proper channels: Security +1.
-pp.837b3fee	 Selling at cost got noticed (+1).
-pp.105c9c9c	 Your at-cost price is being talked about (+1).
-pp.a796ac14	 "At cost", {they} keep saying (+1).
-pp.10c72ad6	 People heard you sold at cost (+1).
-pp.e9440b0d	 You had offered it at cost (half).
-pp.e8cb23e6	 Your at-cost offer softened it (half).
-pp.b78b98c9	 At least you offered a fair price (half).
-pp.ca6af265	 {They} remember you offered it at cost (half).
-pp.38807f58	the station
-pp.c7f588ed	You've docked at 
-pp.dca66558	. Explore the rooms - some are hostile.
-pp.b602e2e0	{0}'s {1}
-pp.e7eba64d	crewmate
-pp.47471ec7	follower
-pp.1f670c4c	family of {0}

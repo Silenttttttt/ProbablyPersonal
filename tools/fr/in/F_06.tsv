@@ -1,3 +1,73 @@
+pp.e22f9213	 will not come back about the Appraiser Board. You kept her waiting too long.
+pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for a higher fee.
+pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
+pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
+pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
+pp.c0f6bce0	Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.
+pp.bc213247	This seller wants something in return, and will cut the price for it.
+pp.cf080bc4	One item (bought)
+pp.6615e31e	One item
+pp.243603fb	Winning lottery tickets
+pp.d1c22706	Would buy
+pp.57136a53	nothing you have right now
+pp.b21a9da7	Died in her cell
+pp.22edd236	Exiled to the Lower Levels
+pp.13ef3122	In prison in the Upper Levels
+pp.f460eb72	They found Billy in the Deck 4 vents. Best pipe-fitter I ever had. I couldn't keep him on.
+pp.05ecf539	Billy's running the vents with a scav crew, I hear. Tell him the Deck 4 valves still stick.
+pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he guards doors. Still, he's eating.
+pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
+pp.daa5d690	Dream Dust
+pp.d6db8d82	Nightmare Dust
+pp.6f6dea01	Caffeine Pill
+pp.0e819240	Zyanide Pill
+pp.19e1007a	Birth Control Pill
+pp.00aef8b0	Fanta Pill
+pp.8a26dfcd	Nomore Injector
+pp.b359d482	Lab-Grade 
+pp.b1036bcd	Street-Cut 
+pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
+pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
+pp.139c0975	Grandpa Cheng left you his last food, to give to the food bank. A food bank buyer will come by in a few days.
+pp.106351d3	He told me his last food reached the food bank. Through you. That pleased him more than you'd think.
+pp.e522704d	His last food was meant for the food bank. I hear some of it ended up on your shelves instead.
+pp.2e88d08a	Sector shopkeeper dies
+pp.83b8bb04	"Grandpa" Cheng, who kept a small grocery in The Sector for forty years and sold below cost to anyone who couldn't pay, died in his sleep. His savings went to Lower Levels charities. His shutter stays down.
+pp.8ce46745	Hey, it's Sawyer.
+pp.0cf3ee2f	He told me about you. The shop that sold him food at a fair price when his supplier let him down.
+pp.1d8e00ea	The food bank lady told me. Parcels "from Grandpa Cheng, by way of the corner shop".
+pp.715fdc59	He asked you one thing, and you did it.
+pp.a295369f	My crew walks past your shop every night now. Anyone who tries anything answers to us.
+pp.58ae2de6	Sawyer's crew is watching your shop for Grandpa Cheng's sake: no food thieves for three weeks. Lower Levels reputation +3.
+pp.3346621c	I'll give the food bank what I made. {0}₵.
+pp.9a064ad2	...Alright. That's what he'd have wanted.
+pp.30a60794	You gave the food bank the {0}₵ you made on Grandpa Cheng's last food. Sawyer let it go.
+pp.07a2157e	It was free food. This is a shop.
+pp.f02ce71f	Then this is a warning, shopkeeper.
+pp.707efc58	you sold Grandpa Cheng's last food
+pp.87ccf426	Sawyer told the corridor you sold Grandpa Cheng's last food. Lower Levels reputation -4, and Sawyer holds it against you.
+pp.0f02bc2e	You know what the food bank got from his last pantry? {0} things. You sold {1} of them, for {2} credits.
+pp.d59dc4d1	He fed me when I was a kid. He gave you his last.
+pp.581c5e26	Did any of the old man's food make it to the food bank? ...Doesn't matter now.
+pp.dc121e50	If his regulars come by, go easy on them. They've got nowhere else.
+pp.bf48af5f	Sawyer came by about Grandpa Cheng. His regulars have nowhere else to go now.
+pp.b4b85f58	One of Cheng's regulars
+pp.5c3b9b72	Grandpa Cheng's shutter is down for good.
+pp.4af394b5	Forty years I bought my rice there. He let me pay at the end of the month.
+pp.966b8e55	I don't have much. What can I get for it?
+pp.7f46e61b	A kid from The Sector
+pp.545ed689	Cheng's closed. He gave us the bruised fruit for free, me and my brother.
+pp.11a9a99a	Somebody said yours is the shop he talked about.
+pp.36c387b4	I've got a few credits. Is that enough for anything?
+pp.5a098b0d	Grandpa Cheng's regulars tell the corridor your shop kept his prices. Lower Levels reputation +2.
+pp.c7ee6ccc	Grandpa Cheng's regulars have found somewhere else to go, or nowhere.
+pp.d049fadc	<color=#6ecf5f>Player:</color> 
+pp.476e16d4	Scanner reads nothing. No implants I can see.
+pp.ccdbba8f	Field scan's clean. That doesn't mean much, but it's what I've got.
+pp.0292f542	Nothing on the scanner. Looks like a person to me.
+pp.3551fcc6	I can't find a thing on this scan. No implants, no aug.
+pp.e5c144a9	If it was an aug, the morgue will find it. Until then, it's a dead citizen on your floor.
+pp.1352b38e	The body goes to the morgue. They'll open it up. Until they say otherwise, this is a killing.
 pp.493dde51	Autopsy will settle it. Today, as far as I'm concerned, you shot a person.
 pp.c9e573f4	Hey, what the hell?! You just killed a real person!
 pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
@@ -162,109 +232,3 @@ pp.35c49b27	Thieves don't count you as a friend any more.
 pp.f3e7979b	The street has stopped calling you a rat. Mostly.
 pp.a6e8834f	Word on the street: you're a rat.
 pp.43bb0e58	You've been calling Security on people. Thieves charge you a risk premium, criminal buyers bring less, and some of them say so to your face.
-pp.32c31987	The whole corridor knows you talk to Security.
-pp.ce7c2bdc	Many thieves and criminal buyers stay away, and some nights someone makes a point at your shutter.
-pp.2fbb20f7	The underworld is watching how you treat it.
-pp.1e6179bc	Fugitive turned in at shop counter
-pp.febae81b	 was handed to Security at a Lower Levels shop yesterday. 
-pp.ef182ebc	It is not the first time that shop has helped Security, people say.
-pp.804d6d59	Thieves in the corridor are said to be asking who tipped the shopkeeper off.
-pp.9e27d62a	Friends' price
-pp.51649127	Risk premium
-pp.b578afc5	People say you don't ask questions. I like that.
-pp.4b58cf5c	A friend of mine said you're straight with people like us.
-pp.356077bc	You're the one who doesn't call Security. Good. Friends' price, then.
-pp.f1407ea9	Word gets around. Yours is a good word, down here.
-pp.f9a31985	I came here first. Everyone says you're safe.
-pp.a9df946d	I hear you talk to Security. So this costs you extra.
-pp.2ff1e498	Don't look at me like that. Everyone knows what you did.
-pp.087e6a09	I wouldn't be here if I had anywhere else to sell.
-pp.2de95d85	Keep your hands where I can see them, and your mouth shut.
-pp.eb790176	Funny how people end up in cells after shopping here.
-pp.ad83691d	Someone jammed your shutter lock with glue overnight. The locksmith cost 
-pp.86fd06e3	 credits. Nobody saw anything.
-pp.e18e8d2c	Someone painted RAT across your shutter overnight. Nobody saw anything.
-pp.f235557c	 Still owed: 
-pp.c707c4ab	 Nothing is owed.
-pp.f2575c54	 called your bluff over the debt.
-pp.2d4b56ae	 looked down the barrel and didn't pay. Still owed: 
-pp.947be144	Go on, then. You won't. Not over 
-pp.1a7b4a14	Shopkeeper pulls a shotgun over a debt
-pp.0476bdec	 says a Lower Levels shopkeeper aimed a shotgun at 
-pp.7aa3ef7e	 over money owed. Neighbours are divided: some say debts are debts.
-pp.109d9357	Debt collected
-pp.7e66b697	₵ at gunpoint.
-pp.f5617004	 It was all 
-pp.8fe82014	{they} had.
-pp.8bacbf63	₵ collected
-pp.3060dc98	₵, the rest still owed
-pp.a3adb98c	{They} won't forget it, and the corridor will hear.
-pp.9fe95991	 Lower Levels reputation -2.
-pp.d1256169	Okay! Okay! Take it, it's all I have!
-pp.76e467b3	Okay! Okay! Here, 
-pp.d4e93d79	₵. Take it!
-pp.9babf604	nobody owes you money that's overdue. Wild would refund you.
-pp.cac8f890	 person owes
-pp.d88bbeed	 people owe
-pp.0d6fad8d	₵ that's overdue: 
-pp.199dc3ac	. You'd get about 
-pp.2ec29ce0	Wild's people visited 
-pp.f2cc0935	 about the 
-pp.a8b6f685	{they} owed you. {They} paid.
-pp.229a874c	Wild: debts collected
-pp.728ec898	Collected 
-pp.f887c102	 person
-pp.480baa14	 people
-pp.1318b3bb	. Wild's cut: 
-pp.7f16c31c	₵. Paid to you: 
-pp.a69335d6	\n\nWord travels: Lower Levels reputation -
-pp.602af5ee	Wild collected 
-pp.b122f933	₵ you were owed.
-pp.d8b3790f	Wild's people collected 
-pp.0c97ae32	 who owed you and kept 
-pp.e1532799	₵. They all hold it against you now.
-pp.0be96895	 Lower Levels reputation -
-pp.20b1deeb	Not my problem.
-pp.01c22500	Transaction logged. Present additional... sorry. Got anything else?
-pp.8a1f1b5a	Acquisition successful. Continue. ...I mean, great. Anything else?
-pp.3d920768	Acknowledged. Are further items... uh. Got more?
-pp.37b4559a	Credit reserves depleted. ...I'm out of money, I mean.
-pp.d6ad9066	Funds exhausted. Sorry. That's all I've got.
-pp.e1bc7fa4	Exchange complete. Do you require... Want anything else?
-pp.4cabf3df	Credits received. ...Thanks. Anything else?
-pp.33c18fef	Objective complete. I mean, that's everything.
-pp.97e5ad14	Requirements satisfied. Sorry. I'm all set.
-pp.2f781f60	This unit will now depart. I mean: goodbye.
-pp.63c3d8df	Disengaging. ...Bye. Take care.
-pp.61c44d16	Your cooperation is noted. Ha. Bye.
-pp.db83588e	1 day
-pp.39b8f4f5	The mortgage payment is due TODAY and you can't cover it yet. The loan shark doesn't take missed payments well.
-pp.7f3969ab	The mortgage payment is due in 
-pp.828fc2c2	 and you can't cover it yet. Missing it risks losing the shop.
-pp.91b3be3a	Rent is due TODAY and you can't cover it yet. Missing it risks losing the shop.
-pp.820e05a9	Rent is due in 
-pp.48c611a5	Extra customer faces
-pp.1ae2dfca	83 more faces for random customers, made from the game's own portraits. Turn off if you use a portrait mod. Takes effect after a restart.
-pp.43d46654	Implant on taken faces
-pp.59fc761b	Someone taken over by an aug shows the game's green implant near the ear on their own face. Off: they keep their usual face and only the other tells give them away.
-pp.ed9a2441	Roof Tank
-pp.04490237	Booster Pump
-pp.1ba7efb5	Wider Main
-pp.d3638d76	\nThe line is dry while the treatment plant is down.
-pp.c2f50099	Low pressure today
-pp.9402ee72	Good pressure today
-pp.a57e2d74	Normal pressure today
-pp.6d72beae	 The rustwater line gives cleaner water and more of it.
-pp.b4b9d929	 would give more (Wild's network).
-pp.6305af61	Water rationing
-pp.8f7412e6	 of 
-pp.6b359d74	 L left.
-pp.a42ff342	 Your upgrades add 
-pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
-pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
-pp.c9054b2d	Daily water from the tap
-pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
-pp.0c3717f8	Printed bottles aren't shabby
-pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
-pp.0d922269	Filament makes the Bottle Printer cheaper
-pp.902388ef	Load the Bottle Printer with filament (drop 3D Printing Filament or a Filament Spool on it) and each print draws 1, 1 or 2 kJ and uses a little filament instead of the game's 4, 5 or 9 kJ: about 70% of what buying the bottle costs. Without filament it prints as in the game. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: no filament, and no overnight bill.

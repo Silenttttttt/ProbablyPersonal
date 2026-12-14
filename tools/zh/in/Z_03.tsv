@@ -226,25 +226,25 @@ pp.1b1fcd74	Security guard, and a friend
 pp.509d81d2	Found dead in the Deck 4 vents
 pp.7124053f	Gone. Holds it against you
 pp.9f8ef6ce	Gone
-pp.9bb15ed3	The fee has gone up since last time. The Board does not like being kept waiting.
-pp.506771f5	The fee has gone up since last time. Seats on the Board do not get cheaper while you think.
-pp.72f4dd81	The fee went up again. And this is the last time I bring it up.
-pp.6f2f68db	The fee went up again. And this is the last time I come down here about it.
-pp.da0ca6cd	Then you will stay where you are. The Board will not ask again.
-pp.78dd2dbe	Then don't expect me back. The Board has other shops to choose from.
-pp.59174b36	 will come back about the Appraiser Board one last time, and the entry fee has gone up again.
-pp.57247bdb	 will come back about the Appraiser Board in a week. Every time you put her off, the entry fee goes up.
-pp.e22f9213	 will not come back about the Appraiser Board. You kept her waiting too long.
-pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for a higher fee.
-pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
-pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
-pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
-pp.c0f6bce0	Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.
-pp.bc213247	This seller wants something in return, and will cut the price for it.
-pp.cf080bc4	One item (bought)
-pp.6615e31e	One item
-pp.243603fb	Winning lottery tickets
-pp.d1c22706	Would buy
-pp.57136a53	nothing you have right now
-pp.b21a9da7	Died in her cell
-pp.22edd236	Exiled to the Lower Levels
+pp.d657f02b	Ilse Vantorre's brother
+pp.7fcacd53	Blackmailer, once a Security records clerk
+pp.28d47519	Careful. You don't know what happens to those files if I don't walk out of here.
+pp.b6d043a1	Go on. The second my heart stops, my brother sends everything I have on you.
+pp.b5a73fbf	Two days, as agreed. With my fee for waiting: {0}₵.
+pp.f6c714a3	Half, as we agreed. {0}₵.
+pp.1a877086	Here. {0}₵.
+pp.f72f61f6	That's ten. I'm leaving the station, and I'm taking your file with me. We're done.
+pp.4903be6f	You paid the Blackmailer {0} times, {1}₵ in all. She has left the station. It's over.
+pp.59ad5c07	Left the station
+pp.8425c5ed	I don't have it this week. Give me two days.
+pp.63645427	Two days. It'll be {0}₵ then, for my trouble. Don't make me come back a third time.
+pp.4c5f8797	Name a price for the files. All of them. ({0}₵)
+pp.7f75faaa	Five weeks' worth, and I never see this shop again.
+pp.190d57be	One chip. That's all there ever was. Pleasure doing business.
+pp.5e65d210	You bought your file from the Blackmailer for {0}₵: one data chip, now in your pocket. She has left the station.
+pp.0ee7fe64	Sold you your file and left the station
+pp.78157291	Records clerk, Precinct 6. Ilse Vantorre. And Tomas has nothing: there's one chip, in your coat.
+pp.3a18281c	...Who sold me out?
+pp.bf269010	Fine. You're not worth the risk. You won't see me again.
+pp.1d1156cd	You called the Blackmailer's bluff. Ilse Vantorre has left the station, and your past with her.
+pp.26a1eb99	Left the station after you called her bluff

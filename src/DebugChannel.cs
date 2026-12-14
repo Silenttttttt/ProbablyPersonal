@@ -261,6 +261,10 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "rep":
+                return string.Join(", ", PlayerStore.Instance.storeReputations.Select(r => r.factionId.Replace("FACTION_", "") + " " + r.GetReputationExact().ToString("0.#")).ToArray());
+            case "bm":
+                return BlackmailStory.DebugCmd(rest);
             case "bottletest":
                 return BottleFilamentDebug.Run();
             case "loc":
@@ -438,7 +442,11 @@ public static class DebugChannel
         { "pharmacourier", StoreClientListSupplier.CreateCourrierPharmaFree },
         { "greytide", StoreClientListUnused.CreateTrailerGreytide },
         { "permit", StoreClientList.CreateBusinessPermit },
-        { "lottery", StoreClientList.CreateLotteryRep }
+        { "lottery", StoreClientList.CreateLotteryRep },
+        { "blackmailer", StoreClientListSpec.CreateBlackmailer },
+        { "blackmailintro", StoreClientListSpec.CreateBlackmailerIntro },
+        { "bminformant", BlackmailStory.Informant },
+        { "bmbrother", BlackmailStory.BrotherVisit }
     };
 
     private static string Queue(string what)

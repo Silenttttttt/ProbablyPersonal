@@ -84,6 +84,8 @@ public static class Features
             "BillyPatch", "BillyGivesOnlyFoodPatch", "BillyJobPatch", "BillyBonusPatch", "BillyOfficerPatch", "BillyTradePatch", "BillyNativePatch"),
         F("story_cheng", () => Tr.T("Grandpa Cheng's story"), () => Tr.T("Grandpa Cheng's story, which the game has written but never sends: his last food for the food bank, Sawyer's verdict, his regulars. Off: he never comes, as in the game."),
             "ChengIntroPatch", "ChengIllPatch", "ChengWildPatch", "ChengTradePatch"),
+        F("story_blackmailer", () => Tr.T("The Blackmailer's story"), () => Tr.T("The Blackmailer from the Questionable Past start is a person: you can ask for two more days, buy your file, learn who she is from an informant and use it, or shoot her (her dead man's switch may be real). Her brother comes by after. Off: pay or refuse, as in the game."),
+            "BlackmailerVisitPatch", "BlackmailerIntroPatch", "BlackmailerShotPatch", "BlackmailerCapturePatch"),
         F("story_mercer", () => Tr.T("Sergeant Mercer (the off-duty officer)"), () => Tr.T("The off-duty officer who buys snacks and beer is one man, Sgt. Dale Mercer, with his own lines, his fall and his visit from the docks. Off: an unnamed officer, as in the game."),
             "NightShiftSargePatch"),
         F("story_leroy", () => Tr.T("Leroy, the fake inspector"), () => Tr.T("Leroy is Mercer's son: lines at his arrest, and his return from holding to ask you for a reference. Off: the game's one-time impostor."),

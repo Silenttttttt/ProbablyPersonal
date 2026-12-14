@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.54
+- **The Blackmailer has a story** (the Questionable Past start). In the game you could only pay her every seventh day forever or refuse and lose 30 standing with five factions, and the shotgun wouldn't come up at her. Now:
+  - **Short this week?** Ask for two days. She comes back for 25% more.
+  - **Buy your file.** After three payments you can buy the data chip outright for five weeks' worth, and she leaves the station.
+  - **Find out who she is.** After your second payment a Black Market informant comes by. For 80₵ he tells you her name, Ilse Vantorre, a records clerk who walked out of Precinct 6 with its case files. Her name to her face halves the price. For 140₵ he also tells you her dead man's switch is a bluff: her brother has no copies, the only chip is in her coat. Call her bluff and she leaves the station for good.
+  - **Shoot her.** She is wanted, so Security logs it as a capture and pays the bounty. If you didn't know where the chip was, Security bags her coat with it and your file leaks from the evidence room (15 with each faction instead of 30). If you knew, you take the chip first and nothing gets out.
+  - **Report her.** As in the game, unless you know who she is: then only half of what she says sticks, and with the chip nothing gets out at all.
+  - **Ten payments** and she's done with you: she leaves the station.
+  - **Her brother Tomas** comes to the counter a week after she's dead or in a cell. What you say to him (sorry, money for the funeral or her lawyer, or that she had it coming) stays with him and the corridor.
+  - Everything is in her record under People. Switch: The Blackmailer's story (Stories).
+
 ## 1.0.53
 - **Filament makes the Bottle Printer cheaper.** Printing a bottle cost more than buying one (4, 5 or 9 kJ, which a Current Converter turns into 6, 8 or 14 credits). Drop 3D Printing Filament or a Filament Spool on the printer to load it (48 units per filament, up to 2400): while it has enough, a small, standard or large bottle draws 1, 1 or 2 kJ and uses 3, 6 or 13 units, about 70% of what buying the bottle costs. Filament is never required: without it the printer works as in the game. The tooltip shows what is loaded and what each print draws.
 - **Printing through a Current Converter at night isn't free any more.** The converter only charges during the day, so a printer fed by one printed for nothing at night. Whatever it draws that nobody paid for goes on a tab, billed the next morning.

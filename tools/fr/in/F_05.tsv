@@ -122,6 +122,74 @@ pp.1b1fcd74	Security guard, and a friend
 pp.509d81d2	Found dead in the Deck 4 vents
 pp.7124053f	Gone. Holds it against you
 pp.9f8ef6ce	Gone
+pp.d657f02b	Ilse Vantorre's brother
+pp.7fcacd53	Blackmailer, once a Security records clerk
+pp.28d47519	Careful. You don't know what happens to those files if I don't walk out of here.
+pp.b6d043a1	Go on. The second my heart stops, my brother sends everything I have on you.
+pp.b5a73fbf	Two days, as agreed. With my fee for waiting: {0}₵.
+pp.f6c714a3	Half, as we agreed. {0}₵.
+pp.1a877086	Here. {0}₵.
+pp.f72f61f6	That's ten. I'm leaving the station, and I'm taking your file with me. We're done.
+pp.4903be6f	You paid the Blackmailer {0} times, {1}₵ in all. She has left the station. It's over.
+pp.59ad5c07	Left the station
+pp.8425c5ed	I don't have it this week. Give me two days.
+pp.63645427	Two days. It'll be {0}₵ then, for my trouble. Don't make me come back a third time.
+pp.4c5f8797	Name a price for the files. All of them. ({0}₵)
+pp.7f75faaa	Five weeks' worth, and I never see this shop again.
+pp.190d57be	One chip. That's all there ever was. Pleasure doing business.
+pp.5e65d210	You bought your file from the Blackmailer for {0}₵: one data chip, now in your pocket. She has left the station.
+pp.0ee7fe64	Sold you your file and left the station
+pp.78157291	Records clerk, Precinct 6. Ilse Vantorre. And Tomas has nothing: there's one chip, in your coat.
+pp.3a18281c	...Who sold me out?
+pp.bf269010	Fine. You're not worth the risk. You won't see me again.
+pp.1d1156cd	You called the Blackmailer's bluff. Ilse Vantorre has left the station, and your past with her.
+pp.26a1eb99	Left the station after you called her bluff
+pp.f2912ea5	I know who you are, Ilse Vantorre. Precinct 6 would love to know where its files went.
+pp.7cc1afec	...So you've been asking around.
+pp.1c611dd6	Tomas keeps copies. You can't touch me. But I'm a reasonable woman: half, from now on.
+pp.5de0a131	You named the Blackmailer to her face. She cut her price in half: {0}₵ a week from now on.
+pp.72499e30	You refused the Blackmailer. She sold what she had on you before the shutter came down.
+pp.2362688e	Sold your past
+pp.e2c02cb1	You shot the Blackmailer. You knew where to look: the only chip was in her coat, and it's in your pocket now. Nothing got out.
+pp.572786b0	Old Security files surface
+pp.e9c5588c	A bundle of Precinct 6 case files, missing since the unit was purged, reached the corridor boards overnight. One of them is about a shopkeeper on our deck.
+pp.546c7d45	You shot the Blackmailer. Security bagged her coat, chip and all, and your file went around the precinct before the week was out.
+pp.41e37656	Security took Ilse Vantorre, and the chip in her coat, which you told them about. Precinct 6 gets its files back; nothing about you got out.
+pp.d2ddf0ee	Security took Ilse Vantorre. She talked in the cell, but they know who she is and what she stole, so only half of it stuck.
+pp.5db2ae7e	Security took the Blackmailer, and she told them everything she had on you.
+pp.3d4bc230	A shopkeeper's past
+pp.1cabcc8c	An old record about the owner of a Lower Levels shop is going around the corridor. Security says it is "looking into it".
+pp.77914851	Informant
+pp.4c014404	Who is she? ({0}₵)
+pp.e8348411	Ilse Vantorre. Records clerk at Precinct 6 until they purged the unit. She walked out with the case files.
+pp.04b077ba	She's wanted for it, quietly. She has a brother, Tomas, on Deck 9. She says he holds the copies.
+pp.ed2c2781	Who is she, and are the copies real? ({0}₵)
+pp.8d4b019a	The brother, Tomas, is a dock hand who can't work a terminal. There are no copies.
+pp.01a45903	One chip. She keeps it in her coat, every visit. Do what you like with that.
+pp.c14f8379	Not interested.
+pp.575d2afb	Suit yourself. Enjoy paying her.
+pp.ff47937f	You're paying the woman in the grey coat. Every seventh day, like clockwork.
+pp.e10b2869	So are four other shops on this deck. Some of them would like her gone.
+pp.a22271c7	I know who she is. Information costs.
+pp.00bc6577	The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. Her brother has no copies: there is one chip, and she carries it.
+pp.db261cef	The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. She says her brother Tomas holds copies.
+pp.21f7fc6a	She was bleeding me dry. She knew what she was doing.
+pp.950ae395	So did you. The whole corridor will know what you are.
+pp.f81262e3	Maybe. She's still my sister.
+pp.5f571a4f	You killed his sister
+pp.0a5ab95f	You put his sister in a cell
+pp.fdbd8c94	Tomas Vantorre is telling the corridor how his sister died at your counter.
+pp.e59b4523	I'm sorry it came to this.
+pp.a52bc0bd	For the funeral. (50₵)
+pp.963694a6	For her lawyer. (50₵)
+pp.80112041	...I didn't expect that. Thank you.
+pp.8bca62d6	You gave Tomas Vantorre 50₵ for his sister. Word gets around the corridor.
+pp.3bf7bf1b	I'm Tomas. Ilse's brother.
+pp.3104ab84	They gave me her coat. Nothing in the pockets.
+pp.d25a3bee	Security kept what was in her pockets. People say your name was on it.
+pp.efe0691b	She always said she had something on you. Guess it's gone now, like her.
+pp.f31be678	Six years, they gave her. For files nobody else wanted.
+pp.a2f16775	I wanted to see who you were.
 pp.9bb15ed3	The fee has gone up since last time. The Board does not like being kept waiting.
 pp.506771f5	The fee has gone up since last time. Seats on the Board do not get cheaper while you think.
 pp.72f4dd81	The fee went up again. And this is the last time I bring it up.
@@ -130,73 +198,3 @@ pp.da0ca6cd	Then you will stay where you are. The Board will not ask again.
 pp.78dd2dbe	Then don't expect me back. The Board has other shops to choose from.
 pp.59174b36	 will come back about the Appraiser Board one last time, and the entry fee has gone up again.
 pp.57247bdb	 will come back about the Appraiser Board in a week. Every time you put her off, the entry fee goes up.
-pp.e22f9213	 will not come back about the Appraiser Board. You kept her waiting too long.
-pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for a higher fee.
-pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
-pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
-pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
-pp.c0f6bce0	Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.
-pp.bc213247	This seller wants something in return, and will cut the price for it.
-pp.cf080bc4	One item (bought)
-pp.6615e31e	One item
-pp.243603fb	Winning lottery tickets
-pp.d1c22706	Would buy
-pp.57136a53	nothing you have right now
-pp.b21a9da7	Died in her cell
-pp.22edd236	Exiled to the Lower Levels
-pp.13ef3122	In prison in the Upper Levels
-pp.f460eb72	They found Billy in the Deck 4 vents. Best pipe-fitter I ever had. I couldn't keep him on.
-pp.05ecf539	Billy's running the vents with a scav crew, I hear. Tell him the Deck 4 valves still stick.
-pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he guards doors. Still, he's eating.
-pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
-pp.daa5d690	Dream Dust
-pp.d6db8d82	Nightmare Dust
-pp.6f6dea01	Caffeine Pill
-pp.0e819240	Zyanide Pill
-pp.19e1007a	Birth Control Pill
-pp.00aef8b0	Fanta Pill
-pp.8a26dfcd	Nomore Injector
-pp.b359d482	Lab-Grade 
-pp.b1036bcd	Street-Cut 
-pp.e45032aa	A painstakingly refined batch - pharmaceutical-grade purity, slow and expensive to produce.
-pp.3a26c415	A hastily cut batch - thin, cheap and unreliable.
-pp.139c0975	Grandpa Cheng left you his last food, to give to the food bank. A food bank buyer will come by in a few days.
-pp.106351d3	He told me his last food reached the food bank. Through you. That pleased him more than you'd think.
-pp.e522704d	His last food was meant for the food bank. I hear some of it ended up on your shelves instead.
-pp.2e88d08a	Sector shopkeeper dies
-pp.83b8bb04	"Grandpa" Cheng, who kept a small grocery in The Sector for forty years and sold below cost to anyone who couldn't pay, died in his sleep. His savings went to Lower Levels charities. His shutter stays down.
-pp.8ce46745	Hey, it's Sawyer.
-pp.0cf3ee2f	He told me about you. The shop that sold him food at a fair price when his supplier let him down.
-pp.1d8e00ea	The food bank lady told me. Parcels "from Grandpa Cheng, by way of the corner shop".
-pp.715fdc59	He asked you one thing, and you did it.
-pp.a295369f	My crew walks past your shop every night now. Anyone who tries anything answers to us.
-pp.58ae2de6	Sawyer's crew is watching your shop for Grandpa Cheng's sake: no food thieves for three weeks. Lower Levels reputation +3.
-pp.3346621c	I'll give the food bank what I made. {0}₵.
-pp.9a064ad2	...Alright. That's what he'd have wanted.
-pp.30a60794	You gave the food bank the {0}₵ you made on Grandpa Cheng's last food. Sawyer let it go.
-pp.07a2157e	It was free food. This is a shop.
-pp.f02ce71f	Then this is a warning, shopkeeper.
-pp.707efc58	you sold Grandpa Cheng's last food
-pp.87ccf426	Sawyer told the corridor you sold Grandpa Cheng's last food. Lower Levels reputation -4, and Sawyer holds it against you.
-pp.0f02bc2e	You know what the food bank got from his last pantry? {0} things. You sold {1} of them, for {2} credits.
-pp.d59dc4d1	He fed me when I was a kid. He gave you his last.
-pp.581c5e26	Did any of the old man's food make it to the food bank? ...Doesn't matter now.
-pp.dc121e50	If his regulars come by, go easy on them. They've got nowhere else.
-pp.bf48af5f	Sawyer came by about Grandpa Cheng. His regulars have nowhere else to go now.
-pp.b4b85f58	One of Cheng's regulars
-pp.5c3b9b72	Grandpa Cheng's shutter is down for good.
-pp.4af394b5	Forty years I bought my rice there. He let me pay at the end of the month.
-pp.966b8e55	I don't have much. What can I get for it?
-pp.7f46e61b	A kid from The Sector
-pp.545ed689	Cheng's closed. He gave us the bruised fruit for free, me and my brother.
-pp.11a9a99a	Somebody said yours is the shop he talked about.
-pp.36c387b4	I've got a few credits. Is that enough for anything?
-pp.5a098b0d	Grandpa Cheng's regulars tell the corridor your shop kept his prices. Lower Levels reputation +2.
-pp.c7ee6ccc	Grandpa Cheng's regulars have found somewhere else to go, or nowhere.
-pp.d049fadc	<color=#6ecf5f>Player:</color> 
-pp.476e16d4	Scanner reads nothing. No implants I can see.
-pp.ccdbba8f	Field scan's clean. That doesn't mean much, but it's what I've got.
-pp.0292f542	Nothing on the scanner. Looks like a person to me.
-pp.3551fcc6	I can't find a thing on this scan. No implants, no aug.
-pp.e5c144a9	If it was an aug, the morgue will find it. Until then, it's a dead citizen on your floor.
-pp.1352b38e	The body goes to the morgue. They'll open it up. Until they say otherwise, this is a killing.

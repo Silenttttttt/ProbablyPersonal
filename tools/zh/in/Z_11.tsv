@@ -1,3 +1,73 @@
+pp.7efdd499	Hey man, do you have anything to take the edge off?
+pp.b8bd60a0	<i>*SPASM*</i>
+pp.c9d3558b	Oxymore, Dream dust, anything.
+pp.267c70fc	I said I want to barter these for drugs
+pp.2530d77b	Do you have some or not?!
+pp.0c2c29f6	That's the stuff!
+pp.747fe288	Addict
+pp.7f2bef3b	The true flower has bloom in the edge of the night.
+pp.7bcac794	???
+pp.3d3dc21e	You got guns?
+pp.28ce8004	I need them without serial numbers
+pp.839654c5	Sorry, Can't help you.
+pp.158c24ba	Militiaman
+pp.88099c89	I just cooked up a new batch.
+pp.e520881b	You want some?
+pp.0c3358b6	Lower Levels Chemist
+pp.34b694bd	<i>Greeting shopkeeper.</i>
+pp.d6c6cd74	<i>We require more blood.</i>
+pp.2a559d5b	Cultist
+pp.9f29fac4	How much I can get for these?
+pp.37dc99b5	Lower Levels Citizen
+pp.aff7d850	That's all I came to say. Think about it.
+pp.08f7afaa	no roll seen yet
+pp.5ff0cf00	nobody at the counter
+pp.a4c2a14f	, tier 
+pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
+pp.a95fc9dd	no budget warning yet
+pp.974c9d78	no person record
+pp.135fbb8f	, grudge 
+pp.3d3cba87	, fake debt 
+pp.b6f86758	, tab 
+pp.0ce0ce53	, misses 
+pp.4d49fbe8	, archetype 
+pp.7b3ca354	 (known 
+pp.98a6857f	no frame
+pp.5a826e3b	not offered: 
+pp.7f08c611	no shortfall (
+pp.b19133d5	too small for a tab (
+pp.cf29a33f	over the limit (
+pp.21b7b530	's credit with you only goes to 
+pp.85afe3c4	₵. Too much for a tab.
+pp.0bd7ecfd	offered (limit 
+pp.5b116993	 could owe you the 
+pp.884639da	₵ instead
+pp.4328195a	 (credit up to 
+pp.322e1323	On their tab
+pp.f732370c	No tab: {0} already owes you {1}₵.
+pp.7d385d53	No tab: {0} didn't pay you last time.
+pp.187cbaf0	No tab: {0} holds a grudge against you.
+pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
+pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
+pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
+pp.4972c5fa	A debt to you? No. Take something off the counter instead.
+pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
+pp.ee07655e	 owes you 
+pp.dd05a524	₵ on tab.
+pp.2ce0c5e3	 took the goods and owes you 
+pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
+pp.5f6d026c	 still owes you 
+pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
+pp.c18ce53d	Tab settled
+pp.0dff9d88	 paid off 
+pp.689e3c4c	 tab: 
+pp.25abd2d3	, plus 
+pp.1751b719	₵ "for trusting me"
+pp.22f0562f	. Nothing is owed.
+pp.4a87d4ce	 settled the tab: 
+pp.3edf96b9	 paid off the 
+pp.a73556af	₵ tab
+pp.870e97fb	 and put 
 pp.a5873055	₵ on top: "For trusting me."
 pp.32a7a76c	: "Told you I was good for it."
 pp.82ed4bb9	Tab: part payment
@@ -178,73 +248,3 @@ pp.b13d6901	Heard you reported the Board official for all those "donations". Abo
 pp.b3df94e1	There was a fight on Deck 4. Someone's ex, someone's new partner. Both in the clinic now.
 pp.db8cdfb9	Deck 4 had a brawl over a breakup. Everyone was watching. Nobody stepped in.
 pp.9e9fbaf7	Someone paid for an addict's clinic bed. A shopkeeper, they say. Was that you?
-pp.3544f068	Heard an addict from around here is clean and in the clinic. Somebody paid the fee for them.
-pp.abff6a46	A wanted face got shot dead at your counter. Bounty paid. Their friends weren't happy.
-pp.9a71f149	They say a fugitive died in here. Security's pleased. Their crew isn't.
-pp.f5411cb1	Somebody got shot in your shop. Neighbours say you fired first. I'm just telling you what they say.
-pp.a2c3a3ee	Heard about the shooting in here? People are nervous to walk up to your counter.
-pp.6a907d83	Three bodies in your shop in a week, people are saying. My mother told me not to come here.
-pp.b16f14d8	They're counting the dead in here. I came anyway. Don't make me regret it.
-pp.25d95c8f	Security took a Revolution kid from your counter. The Revolution's calling you a collaborator.
-pp.b3c72e29	Heard you called Security on a Revolution sympathizer. That kind of thing gets remembered.
-pp.08d76efa	Somebody got led out of your shop in cuffs. You raised the alarm, they say.
-pp.01a7c583	Saw Security marching someone out of here. People are watching what they say at your counter now.
-pp.acae76d9	Your shop got smashed up overnight. Everyone knows why. Nobody's saying.
-pp.2ab5b132	Heard your front got wrecked last night. Somebody's crew settling a score.
-pp.f3008743	Someone tore your counter apart over a dead relative. Nobody called Security. Says a lot.
-pp.073ba948	Heard about the scene in here? Grief does that to people.
-pp.5e279dad	That feud with the crews just stopped. No shots, nothing. Somebody paid somebody.
-pp.5bd138e9	The crews have gone quiet about you. Wild's work, I'd bet.
-pp.a3b47492	The Board woman's out. Witnesses changed their minds. Funny how that happens.
-pp.c0d333c1	They let the Trade Board official go. Procedural matter, Security says. Sure.
-pp.cb8720b4	Martial law. I got stopped three times on the way here.
-pp.d965f09c	Soldiers on every deck. Keep your head down and your receipts handy.
-pp.1c6b7019	Security's cracking down. They took my neighbour's whole stash and half his furniture.
-pp.b9d3c669	With this crackdown, I wouldn't keep anything interesting on the shelves.
-pp.03f364ed	There's a new checkpoint on the lift. They went through my whole bag.
-pp.4ecfe6f4	Took me twice as long to get here. Checkpoints everywhere.
-pp.0af1fadf	Security's broke, I hear. Fewer patrols. Thieves are celebrating.
-pp.4d971c15	With the budget cut there's barely a uniform on the deck. Lock your door at night.
-pp.47815f10	Security got more money. New uniforms, new guns, same attitude.
-pp.b90e4f92	Bigger Security budget. That means more patrols, and more questions.
-pp.de1999be	Patrols are thin this week. Good for some business, bad for others.
-pp.4335f646	Hardly saw a patrol on the way. People are getting bold.
-pp.b83f9df9	Patrols everywhere. You can't sneeze without an officer asking what you ate.
-pp.4dace953	Extra patrols this week. Careful what you sell.
-pp.80acdd3e	New cameras on every corner. Smile.
-pp.3f8fcdb2	They put cameras in the lift. Watch what you say, the walls have eyes now.
-pp.c65abf4b	The lockdown nearly kept me home. Half the decks are sealed.
-pp.b646654c	Lockdown. I had to talk my way past two doors to get here.
-pp.e022602c	Armored teams on the lower decks. Someone's in serious trouble.
-pp.e9fa125b	Did you see the tactical teams? Rifles and everything. Nobody's saying what for.
-pp.71744d25	People keep saying their neighbours aren't themselves anymore. You hear that too?
-pp.36e1bb44	My block put a lock on the stairwell. Nobody says why. Everybody knows why.
-pp.3cbc3ae3	I check people's eyes for aug tells now. Did you check mine?
-pp.2c9d1639	They say the augs spread through families. I stopped visiting mine.
-pp.14a8f29a	A neighbour's cousin got taken over by an aug last week. Still smiles at everyone like nothing happened.
-pp.849b038e	Before you start: I know what everything here is worth.
-pp.f28a4fe3	I've been reading the market reports. Don't bother bluffing.
-pp.f2a3a6bb	Your scales are off by a hair. Just so you know I noticed.
-pp.7f0bf4dd	I compare prices across six shops. You're number four.
-pp.c18c860b	A man on the stairs sold me a lucky charm. Works great so far!
-pp.20eefd42	I trust you. You've got an honest face. I think.
-pp.9d743c26	Is it true the Upper Levels have real sunlight? Someone told me.
-pp.1f812cf1	My friend says everything here is a bargain. Is that right?
-pp.55942a39	Had a good week. Don't let me spend it all at once.
-pp.9517c9cc	Money's not a problem today. Taste might be.
-pp.0b949e1c	Got paid. Feeling generous. Briefly.
-pp.94744df8	I'll be honest, I'm counting every credit today.
-pp.df027564	Rent took almost everything. Show me cheap.
-pp.f3127232	Do you take promises? No? Worth asking.
-pp.06ae1c4a	I've been eating nutrifruit three meals a day. Don't judge.
-pp.7316ec71	I know people. Treat me well, and so will they.
-pp.c9415e7a	Somebody up the chain owes me. Might be useful to you someday.
-pp.c30c4479	I hear things before the papers print them.
-pp.fe96c060	I don't shop around. Once I like a place, that's it.
-pp.20e9e5e8	Been coming to this corridor for years. Not changing now.
-pp.4b164dff	You treat me right, I keep coming. Simple.
-pp.6b3c7a27	Water pressure's down again on my deck.
-pp.95992c38	Third power cut this week. We're used to it.
-pp.1065bfe9	My neighbour grows mushrooms in his shower. Better than the market sells.
-pp.3844028b	Kids are playing in the vents again. Someone's going to get stuck.
-pp.574f6622	Ration lines were round the block this morning.

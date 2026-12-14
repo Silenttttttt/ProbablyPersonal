@@ -1,3 +1,73 @@
+pp.e9ad4872	Talking to 
+pp.1ca8cc74	 only wound {them} up. {They} left angrier than {they} came in.
+pp.ea31c3be	 went badly: every question made it worse.
+pp.4a88c61a	 didn't want to talk. {They} stormed out mid-sentence.
+pp.3c6dde87	You tried to talk 
+pp.fa88a42e	 down. {They} heard a lecture instead.
+pp.407bc9e1	Shouting match turns into brawl on Deck 4
+pp.153f15de	Security broke up a fight between a Lower Levels resident and their former partner's new companion. Both were taken to the clinic.
+pp.95580cfc	A Lower Levels addict walked into a clinic this week with a bed already paid for. Staff say a corridor shopkeeper covered it.
+pp.7ad70cba	 actually used the clinic bed you paid for. Lower Levels reputation +3.
+pp.1c23770b	The clinic bed you paid for wasn't wasted: 
+pp.7db4e1ac	 checked in. Lower Levels reputation +3.
+pp.db950130	 is three days into detox in the bed you paid for. Lower Levels reputation +3.
+pp.85e0276f	Against the odds, 
+pp.846a6621	 showed up at the clinic. {They} told the staff who paid. Lower Levels reputation +3.
+pp.d589c893	 never showed up at the clinic. Your money paid for an empty bed.
+pp.02728548	The clinic bed you paid for stayed empty. 
+pp.1e388fef	 went the other way.
+pp.ea38a1be	 skipped the detox bed. {They} {were} seen on the corridor that night, using.
+pp.018a672c	No sign of 
+pp.8586a7ff	 at the clinic.
+pp.f4968d8b	 The clinic refunded 
+pp.6b7573a0	 spent the night in a Security clinic ward, cuffed to the bed.
+pp.74895435	 lived. Security has him, and his crew has your name.
+pp.c0d13124	Security patched 
+pp.c71c5ee7	 up and booked him. He'll be out before long.
+pp.0e44ac76	 is alive, in holding, and telling everyone who called it in.
+pp.e86520c4	 After "not my problem", the credit was halved.
+pp.29e2b067	 People still remember you said it wasn't your problem (half credit).
+pp.313b309a	 Kind help, cold words: half the goodwill.
+pp.13fe4adf	 "Not my problem" took the shine off it (half credit).
+pp.990de474	 You'd told {them} it was not your problem, and that got around too.
+pp.5b3bde60	 Telling {them} "not my problem" made it worse.
+pp.c9b89ce3	 What you said to {them}, "not my problem", is being repeated.
+pp.2dda0e06	 "Not my problem," you told {them}. People heard.
+pp.3c0f71ce	 And you had promised to see what you could do.
+pp.ded8107f	 Your promise made it worse.
+pp.a3d91960	 {They} had counted on your word.
+pp.9bc33066	 {They} waited on your promise instead of looking elsewhere.
+pp.8c0e4724	 You'd said you couldn't help, then did anyway (+1).
+pp.914cf87c	 Nobody expected it after your no, which made it count (+1).
+pp.c8e4357f	 A no that turned into help: people noticed (+1).
+pp.169ff7a2	 You under-promised and delivered (+1).
+pp.c1907789	 You had nothing {they} needed, and said so: nobody blames you.
+pp.994f309d	 Your shelves were bare and you said it straight: no blame.
+pp.ea041896	 Everyone knows you had nothing to give: it isn't held against you.
+pp.fd74c4df	 You were honest about having nothing: your name stays out of it.
+pp.c54a6ec5	 You said no plainly, so it stings less (half).
+pp.2c8fe67b	 An honest no softened it (half).
+pp.8def3408	 At least you didn't string {them} along (half).
+pp.10881c96	 Your plain "I can't help" took some of the edge off (half).
+pp.2cf3c417	 Paying the clinic queue kept it above board: Security +1.
+pp.8a774018	 The clinic has your name on the receipt: Security +1.
+pp.6246bc6a	 Through the clinic, on the record: Security +1.
+pp.ad04d8ac	 The queue fee went through proper channels: Security +1.
+pp.837b3fee	 Selling at cost got noticed (+1).
+pp.105c9c9c	 Your at-cost price is being talked about (+1).
+pp.a796ac14	 "At cost", {they} keep saying (+1).
+pp.10c72ad6	 People heard you sold at cost (+1).
+pp.e9440b0d	 You had offered it at cost (half).
+pp.e8cb23e6	 Your at-cost offer softened it (half).
+pp.b78b98c9	 At least you offered a fair price (half).
+pp.ca6af265	 {They} remember you offered it at cost (half).
+pp.38807f58	the station
+pp.c7f588ed	You've docked at 
+pp.dca66558	. Explore the rooms - some are hostile.
+pp.b602e2e0	{0}'s {1}
+pp.e7eba64d	crewmate
+pp.47471ec7	follower
+pp.1f670c4c	family of {0}
 pp.bed9025c	partner of {0}
 pp.9d6ec6a0	friend of {0}
 pp.c74dddfd	works with {0}
@@ -178,73 +248,3 @@ pp.724c2068	You can't arrest me! I didn't do anything illegal!
 pp.94ca64f3	How about inciting a riot?
 pp.f8b4d520	You are coming with us!
 pp.e8e446ac	Revolutionary
-pp.7efdd499	Hey man, do you have anything to take the edge off?
-pp.b8bd60a0	<i>*SPASM*</i>
-pp.c9d3558b	Oxymore, Dream dust, anything.
-pp.267c70fc	I said I want to barter these for drugs
-pp.2530d77b	Do you have some or not?!
-pp.0c2c29f6	That's the stuff!
-pp.747fe288	Addict
-pp.7f2bef3b	The true flower has bloom in the edge of the night.
-pp.7bcac794	???
-pp.3d3dc21e	You got guns?
-pp.28ce8004	I need them without serial numbers
-pp.839654c5	Sorry, Can't help you.
-pp.158c24ba	Militiaman
-pp.88099c89	I just cooked up a new batch.
-pp.e520881b	You want some?
-pp.0c3358b6	Lower Levels Chemist
-pp.34b694bd	<i>Greeting shopkeeper.</i>
-pp.d6c6cd74	<i>We require more blood.</i>
-pp.2a559d5b	Cultist
-pp.9f29fac4	How much I can get for these?
-pp.37dc99b5	Lower Levels Citizen
-pp.aff7d850	That's all I came to say. Think about it.
-pp.08f7afaa	no roll seen yet
-pp.5ff0cf00	nobody at the counter
-pp.a4c2a14f	, tier 
-pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
-pp.a95fc9dd	no budget warning yet
-pp.974c9d78	no person record
-pp.135fbb8f	, grudge 
-pp.3d3cba87	, fake debt 
-pp.b6f86758	, tab 
-pp.0ce0ce53	, misses 
-pp.4d49fbe8	, archetype 
-pp.7b3ca354	 (known 
-pp.98a6857f	no frame
-pp.5a826e3b	not offered: 
-pp.7f08c611	no shortfall (
-pp.b19133d5	too small for a tab (
-pp.cf29a33f	over the limit (
-pp.21b7b530	's credit with you only goes to 
-pp.85afe3c4	₵. Too much for a tab.
-pp.0bd7ecfd	offered (limit 
-pp.5b116993	 could owe you the 
-pp.884639da	₵ instead
-pp.4328195a	 (credit up to 
-pp.322e1323	On their tab
-pp.f732370c	No tab: {0} already owes you {1}₵.
-pp.7d385d53	No tab: {0} didn't pay you last time.
-pp.187cbaf0	No tab: {0} holds a grudge against you.
-pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
-pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
-pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
-pp.4972c5fa	A debt to you? No. Take something off the counter instead.
-pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
-pp.ee07655e	 owes you 
-pp.dd05a524	₵ on tab.
-pp.2ce0c5e3	 took the goods and owes you 
-pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
-pp.5f6d026c	 still owes you 
-pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
-pp.c18ce53d	Tab settled
-pp.0dff9d88	 paid off 
-pp.689e3c4c	 tab: 
-pp.25abd2d3	, plus 
-pp.1751b719	₵ "for trusting me"
-pp.22f0562f	. Nothing is owed.
-pp.4a87d4ce	 settled the tab: 
-pp.3edf96b9	 paid off the 
-pp.a73556af	₵ tab
-pp.870e97fb	 and put 
