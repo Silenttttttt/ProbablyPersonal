@@ -251,6 +251,16 @@ public static class DebugChannel
                 QueueOrder.Sort(mgr);
                 return "before: " + before + "\nafter:  " + show();
             }
+            case "printtest":
+            {
+                GameItem printed = ItemFeatureHelper.SetShabby(DirectoryMaster.Item("small_bottled_water", false));
+                GameItem old = DirectoryMaster.Item("small_bottled_water", true);
+                old.AddItemFeature(ItemFeatureList.ShabbyFeature());
+                PlayerStore.Instance.AddDirectSellingItemToTable(old, true, false, false, 0);
+                bool before = ItemFeatureHelper.IsShabby(old);
+                int fixedN = PrintedBottleRepairPatch.Repair();
+                return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
+            }
             case "loc":
                 return ModHelper.GetLocalized(ModId, rest);
             case "teach":

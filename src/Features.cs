@@ -34,6 +34,8 @@ public static class Features
         S(Station),
         F("tap_limit", () => Tr.T("Daily water from the tap"), () => Tr.T("The tap gives a few liters a day depending on the line's pressure, instead of unlimited water."),
             "FaucetLimitPatch", "FaucetTooltipPatch", "FaucetDayPatch", "FaucetTextPatch"),
+        F("printed_bottles", () => Tr.T("Printed bottles aren't shabby"), () => Tr.T("Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too."),
+            "PrintedBottleShabbyPatch", "PrintedBottleRepairPatch"),
         F("more_events", () => Tr.T("More station events"), () => Tr.T("Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect."),
             "MoreEventsPaydayPatch"),
         F("station_news", () => Tr.T("Station news and Security mood"), () => Tr.T("Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops."),

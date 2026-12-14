@@ -1069,6 +1069,8 @@ pp.277c6210,"Não sai nada. A estação de tratamento parou, e a sua linha d'ág
 pp.52b374ba,"A torneira engasga e para. Você já usou a água de hoje; a linha volta amanhã."
 pp.c9054b2d,"Água diária da torneira"
 pp.c2aba586,"A torneira dá alguns litros por dia conforme a pressão da linha, em vez de água ilimitada."
+pp.0c3717f8,"Garrafas impressas não saem surradas"
+pp.a127c02e,"As garrafas da Impressora de Garrafas são garrafas comuns. Desligado: o jogo marca toda garrafa impressa como Surrado (-75%), o que também derruba o preço da água dentro dela."
 pp.2ebeb15d,"Mais eventos na estação"
 pp.da4e054b,"Mais quatro eventos no jornal e no calendário: varredura da Segurança, racionamento de água, dia de pagamento nas docas e uma greve no corredor, cada um com seu efeito."
 pp.1e916ba2,"Notícias da estação e humor da Segurança"

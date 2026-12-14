@@ -1,3 +1,7 @@
+pp.aeebb218	Rent collector comes last
+pp.232f92a9	The landlord asking for rent is always the last customer of the day.
+pp.513294f1	Bad chemistry batches come back to you
+pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
 pp.2e7a64a7	One-item buyers
 pp.7efcffaf	Some buyers only want one thing and leave once they have it.
 pp.9fb42210	Credit for regulars
@@ -231,8 +235,3 @@ pp.10c6a3ff	Your weapon is noted. State the purpose of this interaction.
 pp.4c6dd3bb	Hostility detected. This body would prefer to remain intact.
 pp.3d9e0a89	Lower the weapon. This transaction was proceeding within acceptable parameters.
 pp.b89b6561	That is a Security-issue shotgun. Recalculating. What do you require?
-pp.1e77550d	Fear response... simulated. What do you want, shopkeeper?
-pp.dd19ee8b	You're pointing that at the wrong person.
-pp.f5ffef6b	Careful. That thing has a long memory, and so do I.
-pp.0186496c	Go on. Say what you want, shopkeeper.
-pp.0c161350	I've had worse pointed at me by better.

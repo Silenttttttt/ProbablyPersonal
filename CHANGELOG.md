@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.52
+- **Printed bottles aren't shabby.** The Bottle Printer marked every bottle Shabby (-75%), and that cut the price of the water inside too: a small bottle of High-Quality Water sold for 7 credits. Printed bottles are ordinary bottles now, and shabby water bottles you already own lose the label the next morning. A switch in the station and economy settings brings the game's behaviour back.
+
 ## 1.0.51
 - **New option, off by default: Buyers first in the line.** The game builds each morning's line in a fixed order and never sorts it, so event sellers and scheduled visits often open the day. Turn this on (Customers section) and the ordinary customers who come to buy go ahead of the ones who come to sell; story visits, Security, the landlord and anyone the game schedules keep their place.
 - **The note about the street was blank.** The pop-up "The underworld is watching how you treat it" added a note that only showed its raw text keys (fieldmanual_street_title...). The note now has its text in every language, and a note already in your save is fixed the next morning. The build now refuses to ship a note without its text.

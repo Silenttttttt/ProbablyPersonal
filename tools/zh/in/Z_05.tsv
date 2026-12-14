@@ -68,6 +68,8 @@ pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water
 pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
 pp.c9054b2d	Daily water from the tap
 pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
+pp.0c3717f8	Printed bottles aren't shabby
+pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
 pp.2ebeb15d	More station events
 pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
 pp.1e916ba2	Station news and Security mood
@@ -246,5 +248,3 @@ pp.b548d4da	I promised I'd come back. Here.
 pp.27a97ce9	Remember me? You patched me up and asked for nothing.
 pp.bb23516c	My people asked who helped me. I told them.
 pp.1e539d43	This is from them. And if anyone gives you trouble down here, say my name.
-pp.993b96fd	Stitches came out yesterday. Ugly scar. I like it.
-pp.64ed69f0	The ones who shot me had a bad week after. Not your concern.

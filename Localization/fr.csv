@@ -1069,6 +1069,8 @@ pp.277c6210,"Rien ne sort. La station d'épuration est en panne, et votre condui
 pp.52b374ba,"Le robinet crachote puis s'arrête. Vous avez utilisé l'eau du jour ; la conduite revient demain."
 pp.c9054b2d,"Eau du robinet quotidienne"
 pp.c2aba586,"Le robinet donne quelques litres par jour selon la pression de la conduite, au lieu d'une eau illimitée."
+pp.0c3717f8,"Bouteilles imprimées en bon état"
+pp.a127c02e,"Les bouteilles de l'imprimante à bouteilles sont des bouteilles ordinaires. Désactivé : le jeu marque chaque bouteille imprimée « De bric et de broc » (-75 %), ce qui fait aussi baisser le prix de l'eau qu'elle contient."
 pp.2ebeb15d,"Plus d'événements sur la station"
 pp.da4e054b,"Quatre événements de plus dans le journal et le calendrier : ratissage de la Sécurité, rationnement de l'eau, jour de paie aux docks et grève dans le couloir, chacun avec son propre effet."
 pp.1e916ba2,"Infos de la station et humeur de la Sécurité"
