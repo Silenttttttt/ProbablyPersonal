@@ -70,3 +70,29 @@ public static class PrintedBottleRepairPatch
         return n;
     }
 }
+
+// SetShabby is small enough for Mono to inline into the printer's code, which
+// would skip the patch above: the label is also refused where every feature
+// is added.
+[HarmonyLib.HarmonyPatch(typeof(GameItem), "AddItemFeature")]
+public static class PrintedBottleFeaturePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(GameItem __instance, ItemFeature itemFeature)
+    {
+        return itemFeature == null || itemFeature.category != "CATEGORY_SHABBY" || !PrintedBottles.IsBottle(__instance);
+    }
+}
+
+// A save loaded mid-day: its shabby bottles are fixed when the shop opens.
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "OnShutterOpened")]
+public static class PrintedBottleShutterPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("PrintedBottleShutterPatch.Postfix", () => PrintedBottleRepairPatch.Repair());
+    }
+}

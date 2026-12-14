@@ -261,6 +261,8 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "bottletest":
+                return BottleFilamentDebug.Run();
             case "loc":
                 return ModHelper.GetLocalized(ModId, rest);
             case "teach":

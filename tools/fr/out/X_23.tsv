@@ -1,0 +1,3 @@
+pp.c0f6bce0	Filament : {0}/{1}. Une fois chargée, chaque impression tire 1, 1 ou 2 kJ et use 3, 6 ou 13 unités au lieu de 4, 5 ou 9 kJ. Déposez du filament d'impression 3D ou une bobine de filament dessus pour la charger.
+pp.0d922269	Le filament rend l'imprimante à bouteilles moins chère
+pp.902388ef	Chargez l'imprimante à bouteilles en filament (déposez du filament d'impression 3D ou une bobine de filament dessus) : chaque impression tire 1, 1 ou 2 kJ et use un peu de filament au lieu des 4, 5 ou 9 kJ du jeu, soit environ 70 % du prix d'une bouteille achetée. Sans filament, elle imprime comme dans le jeu. L'énergie tirée d'un transformateur de courant que personne n'a payée est facturée pendant la nuit. Désactivé : pas de filament, pas de facture de nuit.

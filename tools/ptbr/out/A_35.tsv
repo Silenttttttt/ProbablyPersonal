@@ -1,0 +1,3 @@
+pp.c0f6bce0	Filamento: {0}/{1}. Carregada, cada impressão puxa 1, 1 ou 2 kJ e usa 3, 6 ou 13 unidades em vez de 4, 5 ou 9 kJ. Solte Filamento para Impressão 3D ou um Carretel de Filamento nela para carregar.
+pp.0d922269	Filamento deixa a Impressora de Garrafas mais barata
+pp.902388ef	Carregue a Impressora de Garrafas com filamento (solte Filamento para Impressão 3D ou um Carretel de Filamento nela) e cada impressão puxa 1, 1 ou 2 kJ e usa um pouco de filamento em vez dos 4, 5 ou 9 kJ do jogo: cerca de 70% do preço de comprar a garrafa. Sem filamento, imprime como no jogo. A energia puxada de um Conversor de Corrente que ninguém pagou é cobrada durante a noite. Desligado: sem filamento e sem cobrança noturna.

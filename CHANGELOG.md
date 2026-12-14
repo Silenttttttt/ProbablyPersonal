@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.53
+- **Filament makes the Bottle Printer cheaper.** Printing a bottle cost more than buying one (4, 5 or 9 kJ, which a Current Converter turns into 6, 8 or 14 credits). Drop 3D Printing Filament or a Filament Spool on the printer to load it (48 units per filament, up to 2400): while it has enough, a small, standard or large bottle draws 1, 1 or 2 kJ and uses 3, 6 or 13 units, about 70% of what buying the bottle costs. Filament is never required: without it the printer works as in the game. The tooltip shows what is loaded and what each print draws.
+- **Printing through a Current Converter at night isn't free any more.** The converter only charges during the day, so a printer fed by one printed for nothing at night. Whatever it draws that nobody paid for goes on a tab, billed the next morning.
+- **Printed bottles stay ordinary bottles** even when the game marks them Shabby by another route, and a shabby bottle is fixed as soon as the shutter opens, not only the next morning.
+- Filament and the night bill share one switch in the station settings (Filament makes the Bottle Printer cheaper).
+
 ## 1.0.52
 - **Printed bottles aren't shabby.** The Bottle Printer marked every bottle Shabby (-75%), and that cut the price of the water inside too: a small bottle of High-Quality Water sold for 7 credits. Printed bottles are ordinary bottles now, and shabby water bottles you already own lose the label the next morning. A switch in the station and economy settings brings the game's behaviour back.
 

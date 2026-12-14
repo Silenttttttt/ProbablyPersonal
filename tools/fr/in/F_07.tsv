@@ -1,3 +1,13 @@
+pp.2ebeb15d	More station events
+pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
+pp.1e916ba2	Station news and Security mood
+pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
+pp.5c98dbef	Food sellers when you run low
+pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
+pp.e05a77ca	Suppliers for your machines
+pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
+pp.aadb59ce	Counter grows when full
+pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
 pp.aeebb218	Rent collector comes last
 pp.232f92a9	The landlord asking for rent is always the last customer of the day.
 pp.513294f1	Bad chemistry batches come back to you
@@ -215,23 +225,3 @@ pp.86396f4a	 Black market reputation +4.
 pp.752b2f4f	 Their neighbours are talking about it: Lower Levels reputation +4.
 pp.4f47b068	 {They} also called in a favour with Security: any extra inspection pressure on you is gone.
 pp.851f13e8	Corridor shop's quiet kindness
-pp.5c6a1dfa	 says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt.
-pp.d1217bd6	 came back and paid you 
-pp.096bb75b	 credits.
-pp.8dcc4cc1	 came back to repay your gift: 
-pp.a335c806	Gift repaid
-pp.aac58bf7	 paid you back 
-pp.0e62ae07	₵ for what you gave 
-pp.ea448949	 when 
-pp.735e3085	{they} could not pay.
-pp.de897825	Sell
-pp.6e24ba52	Holds a grudge
-pp.bf58dd79	Hand it over.
-pp.b25a548b	Better prices. Now.
-pp.f67c2193	Get out.
-pp.54e3074d	no client
-pp.c2fe21db	Security
-pp.10c6a3ff	Your weapon is noted. State the purpose of this interaction.
-pp.4c6dd3bb	Hostility detected. This body would prefer to remain intact.
-pp.3d9e0a89	Lower the weapon. This transaction was proceeding within acceptable parameters.
-pp.b89b6561	That is a Security-issue shotgun. Recalculating. What do you require?

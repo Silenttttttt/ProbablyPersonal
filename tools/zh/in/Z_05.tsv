@@ -1,3 +1,5 @@
+pp.109d9357	Debt collected
+pp.7e66b697	₵ at gunpoint.
 pp.f5617004	 It was all 
 pp.8fe82014	{they} had.
 pp.8bacbf63	₵ collected
@@ -70,6 +72,8 @@ pp.c9054b2d	Daily water from the tap
 pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
 pp.0c3717f8	Printed bottles aren't shabby
 pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
+pp.0d922269	Filament makes the Bottle Printer cheaper
+pp.902388ef	Load the Bottle Printer with filament (drop 3D Printing Filament or a Filament Spool on it) and each print draws 1, 1 or 2 kJ and uses a little filament instead of the game's 4, 5 or 9 kJ: about 70% of what buying the bottle costs. Without filament it prints as in the game. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: no filament, and no overnight bill.
 pp.2ebeb15d	More station events
 pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
 pp.1e916ba2	Station news and Security mood
@@ -244,7 +248,3 @@ pp.c7695469	The fever broke the night after. I sat up watching her breathe.
 pp.ddd3e904	And this. Don't argue with me.
 pp.70f0eed2	Do you remember me? The girl with the fever?
 pp.747458f7	She's back at school. Complaining about it, which means she's well.
-pp.b548d4da	I promised I'd come back. Here.
-pp.27a97ce9	Remember me? You patched me up and asked for nothing.
-pp.bb23516c	My people asked who helped me. I told them.
-pp.1e539d43	This is from them. And if anyone gives you trouble down here, say my name.
