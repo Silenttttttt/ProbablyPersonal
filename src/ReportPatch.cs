@@ -34,6 +34,13 @@ public static class Report
             return 0;
         }
 
+        // Your suppliers (the chem courier and the rest) are in the same
+        // trade: they don't report the shop they deal with.
+        if (c.identifier != null && c.identifier.StartsWith("courrier", StringComparison.Ordinal))
+        {
+            return 0;
+        }
+
         Person p = People.Of(c);
         bool outlaw = c.clientFaction == "FACTION_BLACK_MARKET" || c.clientFaction == "FACTION_REVOLUTION" || c.clientFaction == "FACTION_CARTEL";
         int n;
@@ -74,9 +81,15 @@ public static class Report
         n += MoreEvents.ReportShift();
         n = n * Features.ReportPercent / 100;
 
-        // Outlaws settle things their own way, grudge or not.
+        // Outlaws settle things their own way, grudge or not, and never
+        // report the goods they came to buy (that's their own business).
         if (outlaw)
         {
+            if (item != null && c.IsClientBuyingThisItem(item))
+            {
+                return 0;
+            }
+
             n = Math.Min(n, 5);
         }
 

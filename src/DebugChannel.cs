@@ -263,6 +263,22 @@ public static class DebugChannel
             }
             case "rep":
                 return string.Join(", ", PlayerStore.Instance.storeReputations.Select(r => r.factionId.Replace("FACTION_", "") + " " + r.GetReputationExact().ToString("0.#")).ToArray());
+            case "srctag":
+            {
+                StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                if (cur == null) return "nobody at the counter";
+                string keep = cur.sourceModId;
+                cur.sourceModId = rest == "other" ? "someone.else" : "local.silent.moreconsequences";
+                ModSourceHelper.RecordClientSource(cur);
+                cur.sourceModId = keep;
+                return "recorded for " + cur.sourceModId + "; check recorder";
+            }
+            case "reportchance":
+            {
+                StoreClient courier = StoreClientListSupplier.CreateCourrierChem();
+                GameItem chem = DirectoryMaster.Item(string.IsNullOrEmpty(rest) ? "chem_precursor" : rest, true);
+                return "courier " + courier.identifier + " (" + courier.clientFaction + ") chance " + Report.Chance(courier, chem) + "; item " + (chem != null ? chem.identifier : "null");
+            }
             case "bm":
                 return BlackmailStory.DebugCmd(rest);
             case "bottletest":

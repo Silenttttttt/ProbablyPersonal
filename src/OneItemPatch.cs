@@ -129,6 +129,13 @@ public static class OneItem
 
     private static bool Eligible(StoreClient c)
     {
+        // Buyers for an institution (the food bank, Security requisitions)
+        // fill an order, not a wish.
+        if (Institutional(c.identifier))
+        {
+            return false;
+        }
+
         if (c.clientIntent != StoreClient.ClientIntent.BUY || c.isRequireVariety || Clearance(c) || c.isSecurity || c == Gift.GiftTo || Aftermath.IsPlea(c.identifier))
         {
             return false;
@@ -142,6 +149,11 @@ public static class OneItem
 
         Person p = People.Of(c);
         return p != null && !p.Unique;
+    }
+
+    private static bool Institutional(string id)
+    {
+        return id == "foodBankBuyer" || id == "secRequisitionOfficer" || id == "secSurplusMerchant" || id == "officerLunSurplus" || id == "upperLevelCharity" || id == "clinicVolunteer";
     }
 
     private static int Chance(StoreClient c)

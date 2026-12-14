@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.56
+- **Your suppliers don't report you.** Ashish, the chem courier, could tell Security about the chemicals you sold him (a small chance, raised by challenge difficulty). Suppliers never report the shop they deal with now, and Black Market, Revolution and Cartel buyers never report what they came to buy.
+- **No "From: Probably Personal" in the dialogue log.** The game labels every customer a mod sends, and the mod's visitors are the station's own people (many are the game's own characters, like Grandpa Cheng and the food bank buyer). The label is gone for them; customers other mods add keep theirs. A switch in Interface brings it back.
+- **The food bank buyer fills an order, not a wish:** buyers for an institution (the food bank, Security requisitions, charities) are never one-item buyers.
+
 ## 1.0.55
 - **The Blackmailer is sharp-eyed, not well-connected.** Every wanted person was made well-connected, which doubles the reputation from trading with them; she reads people instead. Saves where she already has a record are corrected on her next visit.
 - **README and Workshop description brought up to date** with the character stories (Billy, the night shift, Grandpa Cheng, the Blackmailer), the morgue's verdict on shootings, hold-ups, the Bottle Printer and the settings.

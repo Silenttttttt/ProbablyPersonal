@@ -212,6 +212,8 @@ pp.7e134587	The Appraiser Board stops waiting
 pp.d9b0e65f	Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game.
 pp.57d13ab1	Buyers first in the line
 pp.a1afc726	Each morning, customers who come to buy go ahead of the ones who come to sell, as you might expect. Story visits, Security, the landlord and anyone the game schedules keep their place. Off (the default): the game's own order, where event sellers and scheduled visits often come first.
+pp.77808d4f	No "From: Probably Personal" in the dialogue log
+pp.f1360bc6	The people the mod sends are the station's own, so the dialogue log doesn't label them. Customers other mods add keep their label. Off: the game's label, if its own option is on.
 pp.f844dc91	Price changes on every trade row
 pp.c147857e	Each item in the trade list shows what changes its price, not only the one you open.
 pp.09f993f2	No repeated lines back to back
@@ -246,5 +248,3 @@ pp.c87084a5	? Then you know why I need a weapon.
 pp.88a20dfe	I want something that ends arguments. Mine is with 
 pp.2af86434	Don't ask what it's for. ...Fine. It's for 
 pp.b8883ea8	. Got anything?
-pp.77050bb7	Every time I walk past 
-pp.648c61f0	{they} start{s}

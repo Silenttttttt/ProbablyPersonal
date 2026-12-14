@@ -120,6 +120,8 @@ public static class Features
         S(Screen),
         Off(F("buyers_first", () => Tr.T("Buyers first in the line"), () => Tr.T("Each morning, customers who come to buy go ahead of the ones who come to sell, as you might expect. Story visits, Security, the landlord and anyone the game schedules keep their place. Off (the default): the game's own order, where event sellers and scheduled visits often come first."),
             "BuyersFirstMarker")),
+        F("hide_mod_tag", () => Tr.T("No \"From: Probably Personal\" in the dialogue log"), () => Tr.T("The people the mod sends are the station's own, so the dialogue log doesn't label them. Customers other mods add keep their label. Off: the game's label, if its own option is on."),
+            "ModSourceTagPatch"),
         F("trade_rows", () => Tr.T("Price changes on every trade row"), () => Tr.T("Each item in the trade list shows what changes its price, not only the one you open."),
             "TradeRowPatch"),
         F("line_repeats", () => Tr.T("No repeated lines back to back"), () => Tr.T("Two visitors in a row never open with the same line from the game's pools."),
