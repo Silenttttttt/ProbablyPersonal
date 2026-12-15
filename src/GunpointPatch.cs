@@ -236,6 +236,10 @@ public static class Gunpoint
     // Replace the game's aug-check reaction with a real standoff.
     public static Dialogue OnReaction(Dialogue vanilla)
     {
+        // The answers that were on screen before the gun came up go now, not
+        // when the new talk replaces them.
+        ModSafety.Try("Gunpoint.HideOld", () => { if (DialogUIManager.Instance != null) DialogUIManager.Instance.HideChoiceBubble(); });
+
         if (DebtCollect.PendingLine != null)
         {
             string said = DebtCollect.PendingLine;
@@ -245,6 +249,18 @@ public static class Gunpoint
 
         StoreClient c = Current();
         Person p = People.Of(c);
+        if (Clerk.IsClerk(c) && p != null && p.Fate == People.Alive && MaxChoices() >= 2)
+        {
+            Standoff cs = Of(c);
+            if (cs == null)
+            {
+                cs = new Standoff { Who = p };
+                Standoffs.Add(c, cs);
+            }
+
+            return ClerkStandoff(c, p, cs);
+        }
+
         if (!Eligible(c, p))
         {
             UnityEngine.Debug.Log("[MoreConsequences] hold-up menu skipped for " + (c != null ? c.identifier + " / " + c.displayName + " (" + c.clientIntent + ")" : "nobody") + ": " + WhyNot(c, p));
@@ -368,6 +384,81 @@ public static class Gunpoint
             () => { s.Outcome = "fled"; Kin.Defied(p, true); }));
         AddTrigger(ask, c);
         return head;
+    }
+
+    // The Trade Board official: nothing to rob, nothing to haggle. What you
+    // can do with a gun on her is make the money she's owed go away, or make
+    // her go away. Once she's out she reports the threat (an official, so
+    // Security and the Upper Levels both hear it), unless she has taken two
+    // or more bribes from you: she can't report anything without that coming
+    // out too.
+    private static Action _clerkAfter;
+
+    private static Dialogue ClerkStandoff(StoreClient c, Person p, Standoff s)
+    {
+        if (s.Raised)
+        {
+            s.LeaveLinePlayed = false;
+            return new Dialogue().SetText("CLIENT", One(Tr.T("Again? I'm leaving. This is going in my report."), Tr.T("Enough. I'm walking out of here.")));
+        }
+
+        s.Raised = true;
+        Ensure();
+        HintBar(false);
+        bool quiet = Clerk.Corrupt;
+        Dialogue head = new Dialogue();
+        Dialogue ask = head.SetText("CLIENT", One(Tr.T("You're pointing that at a Trade Board official. Think very carefully."), Tr.T("...This is a mistake. Whatever you want, it's a mistake."), Tr.T("Put that down. People know where I am today.")));
+        ask = ask.NextDialogue().SetText("CLIENT", One(Tr.T("Say it, then."), Tr.T("What do you want?")));
+
+        int owed = PlayerStore.Instance != null && PlayerStore.Instance.storeClientData != null ? PlayerStore.Instance.storeClientData.businessPermitBribeAmount : 0;
+        if (Clerk.IsPermitVisit(c) && owed > 0)
+        {
+            AddOption(ask, "coin", new Branch(Line(string.Format(Tr.T("Wipe what I owe. Now. ({0}₵)"), owed), quiet
+                ? Tr.T("...Fine. It's wiped. And we never speak of this, or of the money you've already given me.")
+                : Tr.T("...Fine. It's wiped. You'll regret this.")),
+                () =>
+                {
+                    s.Outcome = "cowed";
+                    PlayerStore.Instance.storeClientData.businessPermitBribeAmount = 0;
+                    c.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+                    _clerkAfter = () => ClerkReport(p, quiet, Tr.T("made {them} wipe your bribe debt at gunpoint"));
+                }));
+        }
+
+        AddOption(ask, "cancel", new Branch(Line(Tr.T("Get out. You never came here."), quiet
+            ? Tr.T("I never came here. And you never paid me. Remember that.")
+            : Tr.T("I'm going. Straight to my office, then to Security.")),
+            () =>
+            {
+                s.Outcome = "fled";
+                c.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+                _clerkAfter = () =>
+                {
+                    if (Clerk.IsPermitVisit(c))
+                    {
+                        // The permit is still unpaid, as if you'd refused it.
+                        PlayerStore.Instance.secData.CommitCrime("OPERATING_WITHOUT_LICENSE", RNG.ModuloWithCount(StoreStation.Instance.dayCounter, 7).Item1 * 20 + 50);
+                    }
+
+                    ClerkReport(p, quiet, Tr.T("threw {them} out at gunpoint"));
+                };
+            }));
+        AddTrigger(ask, c);
+        return head;
+    }
+
+    private static void ClerkReport(Person p, bool quiet, string what)
+    {
+        what = Pron.Fill(p, what);
+        if (quiet)
+        {
+            Notice.Log(Pron.Fill(p, string.Format(Tr.T("{0} won't report that you {1}: {they} took too many of your bribes to go near Security."), Clerk.Name, what)), Notice.Neutral);
+            return;
+        }
+
+        Rep.Mod("FACTION_UPPER_LEVEL", -4, true);
+        Rep.Mod(StoreClient.FACTION_SECURITY, -3, true);
+        Report(string.Format(Tr.T("{0} reported that you {1}. Threatening a station official goes on your file."), Clerk.Name, what), false, Severity.Scale(300), 6);
     }
 
     // One answer: the player's line, the customer's reply, and what it does.
@@ -883,6 +974,13 @@ public static class Gunpoint
     // They're gone: now they decide what to do about it.
     public static void Settle()
     {
+        Action after = _clerkAfter;
+        _clerkAfter = null;
+        if (after != null && Clerk.State.Fate == 0)
+        {
+            ModSafety.Try("Gunpoint.ClerkAfter", after);
+        }
+
         List<Aftershock> due = new List<Aftershock>(Pending);
         Pending.Clear();
         foreach (Aftershock a in due)

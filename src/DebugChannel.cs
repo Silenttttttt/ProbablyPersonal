@@ -325,6 +325,9 @@ public static class DebugChannel
                 GameGridInventory bx = FilamentBox.Box(pr);
                 return "spool units " + BottleFilament.UnitsIn(sp) + ", fits box " + (bx != null && GraphUtils.CanAccept(bx, sp));
             }
+            case "bribe":
+                if (!string.IsNullOrEmpty(rest)) PlayerStore.Instance.storeClientData.businessPermitBribeAmount = int.Parse(rest);
+                return "bribe owed " + PlayerStore.Instance.storeClientData.businessPermitBribeAmount + ", state " + PlayerStore.Instance.storeClientData.businessPermitOfficialState + ", clerk bribes " + Clerk.State.Bribes + ", crime " + PlayerStore.Instance.secData.crimeAmount.Sum();
             case "bottletest2":
                 return BottleFilamentDebug.Run2();
             case "bottletest":

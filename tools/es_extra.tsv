@@ -1042,3 +1042,18 @@ Filament: {0}/{1}	Filamento: {0}/{1}
 Filament	Filamento
 Bottle Printer runs on filament	La impresora de botellas usa filamento
 The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.	La impresora de botellas necesita filamento: pon filamento de impresión 3D (48 unidades) o una bobina de filamento en su caja de filamento. Cada impresión usa 3, 6 o 13 unidades y solo toma 1, 1 o 2 kJ, así que una botella impresa cuesta cerca del 70% de comprarla. La energía tomada de un convertidor de corriente que nadie pagó se cobra por la noche. Desactivado: imprime solo con energía, como en el juego.
+Again? I'm leaving. This is going in my report.	¿Otra vez? Me voy. Esto va en mi informe.
+Enough. I'm walking out of here.	Basta. Me largo de aquí.
+You're pointing that at a Trade Board official. Think very carefully.	Estás apuntando a una funcionaria de la Junta de Comercio. Piénsalo muy bien.
+...This is a mistake. Whatever you want, it's a mistake.	...Esto es un error. Quieras lo que quieras, es un error.
+Put that down. People know where I am today.	Baja eso. Hay gente que sabe dónde estoy hoy.
+Wipe what I owe. Now. ({0}₵)	Borra lo que te debo. Ya. ({0}₵)
+...Fine. It's wiped. And we never speak of this, or of the money you've already given me.	...Bien. Está borrado. Y nunca hablamos de esto, ni del dinero que ya me diste.
+...Fine. It's wiped. You'll regret this.	...Bien. Está borrado. Te arrepentirás.
+made {them} wipe your bribe debt at gunpoint	obligaste a {them} a borrar tu deuda de sobornos a punta de pistola
+Get out. You never came here.	Fuera. Nunca viniste aquí.
+I never came here. And you never paid me. Remember that.	Nunca vine aquí. Y tú nunca me pagaste. Recuérdalo.
+I'm going. Straight to my office, then to Security.	Me voy. Directa a mi oficina, y luego a Seguridad.
+threw {them} out at gunpoint	echaste a {them} a punta de pistola
+{0} won't report that you {1}: {they} took too many of your bribes to go near Security.	{0} no denunciará que {1}: {they} aceptó demasiados de tus sobornos como para acercarse a Seguridad.
+{0} reported that you {1}. Threatening a station official goes on your file.	{0} denunció que {1}. Amenazar a un funcionario de la estación va a tu expediente.

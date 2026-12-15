@@ -143,6 +143,7 @@ Story characters the game left unfinished, or never connected, play out in order
 - **Her bribes grow.** She comes weekly for the business permit or a "donation". Each bribe you pay raises next week's ask by 20%, up to double.
 - **You can report her for extortion.** Once she has taken 2 or more bribes, reporting her pays 100₵ and +6 Security and wipes your bribe debt. Her replacement charges 25% less.
 - **She can be shot on any visit,** including the permit visit, and her People record follows what happened to her.
+- **Or just threatened.** With the shotgun up she has her own answers: on the permit visit, **"Wipe what I owe. Now."** clears the bribe she's owed, and **"Get out. You never came here."** sends her away with the permit still unpaid (as if you'd refused it). Once she's walked out she reports the threat (on your file, Upper Levels −4, Security −3), unless she has taken two or more of your bribes: then she can't go near Security without that coming out, and stays quiet.
 - **Shooting her is costly.** It costs 15 Security and 10 Upper Levels reputation and brings two weeks of extra inspections, and her replacement charges 50% more. Neither board sends anyone while she's dead or jailed.
 
 ### Pleas, gifts and aftermath

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.60
+- **Threaten the Trade Board official instead of shooting her.** Raising the shotgun at her showed the shopkeeper hold-up menu ("Hand it over", "Better prices"), which made no sense for an official. She has her own answers now: on the permit visit, "Wipe what I owe. Now." clears the bribe she's owed, and "Get out. You never came here." sends her away with the permit unpaid, as if you'd refused it. Once she's out she reports the threat (on your file, Upper Levels and Security think less of you), unless she has taken two or more of your bribes: then reporting you would expose her, and she stays quiet. "[Pull the trigger]" is still there.
+- **The old answers no longer linger when you raise the gun.** The choices that were on screen before (like "[Refuse]") went away only once the new talk replaced them.
+- **A lab-coat portrait's neck is fixed** (Kofi and others with that face): an orange band under the chin and bits of another portrait's collar beside the hair.
+
 ## 1.0.59
 - **The Bottle Printer runs on filament, and it shows.** Filament used to be optional and loaded by dropping it on the printer, which nobody could see. Now the printer's window has a **Filament** box, like the feed dispenser's container: put 3D Printing Filament (48 units) or a Filament Spool in it and the count shows under the box. Filament is required: without enough, nothing prints and the printer tells you how much it has. With it, a print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Filament stays in the box, and can be taken back out, until a print needs it. Filament already loaded in a save is kept.
 
