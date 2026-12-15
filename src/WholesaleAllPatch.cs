@@ -12,17 +12,31 @@ using System;
 public static class WholesaleAllPatch
 {
     private static bool _busy;
+    private static bool _heldBack;
 
     public static bool Prepare() { return ModPatches.Open; }
 
-    public static void Postfix(NegociationUIManager __instance)
+    // The outer press: from here until the last page is bought, the game's
+    // "Anything else you want to buy?" after each page is held back. It used
+    // to play after the first page and drown out the goodbye the last page
+    // starts, so the seller stayed at an empty counter.
+    public static void Prefix(out bool __state)
     {
-        if (_busy || __instance == null)
+        __state = !_busy;
+        if (__state)
+        {
+            _busy = true;
+            _heldBack = false;
+        }
+    }
+
+    public static void Postfix(NegociationUIManager __instance, bool __state)
+    {
+        if (!__state)
         {
             return;
         }
 
-        _busy = true;
         try
         {
             ModSafety.Try("WholesaleAllPatch.Postfix", () =>
@@ -42,6 +56,41 @@ public static class WholesaleAllPatch
         {
             _busy = false;
         }
+
+        // Stopped with goods still on their side (you ran out of cash): the
+        // one line the game would have said.
+        ModSafety.Try("WholesaleAllPatch.After", () =>
+        {
+            if (!_heldBack || PlayerStore.Instance.currentClientInstance == null)
+            {
+                return;
+            }
+
+            _heldBack = false;
+            StoreClient c = PlayerStore.Instance.currentClientInstance.GetClientBlueprint();
+            if (c != null && StoreClientInstance.IsCurrentClientStillHaveThingToSell())
+            {
+                c.OnDealAccepted();
+            }
+        });
+    }
+
+    // Called by OnWholesaleClick after a page when more is held back.
+    public static bool HoldBack(StoreClient c, Dialogue hostLine)
+    {
+        if (!_busy || hostLine != null || c == null)
+        {
+            return true;
+        }
+
+        _heldBack = true;
+        Action cb = c.onDealAccepted;
+        if (cb != null)
+        {
+            ModSafety.Try("WholesaleAllPatch.Callback", cb);
+        }
+
+        return false;
     }
 
     // Another page held back, still on wholesale terms, and you can pay it.
@@ -90,5 +139,16 @@ public static class WholesaleAllPatch
     private static bool HasHeld(StoreClient c)
     {
         return StockPageHelper.HasHeldStock(c);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreClient), "OnDealAccepted")]
+public static class WholesaleAllQuietPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(StoreClient __instance, Dialogue hostLine)
+    {
+        return ModSafety.TryGet("WholesaleAllQuietPatch.Prefix", () => WholesaleAllPatch.HoldBack(__instance, hostLine), true);
     }
 }

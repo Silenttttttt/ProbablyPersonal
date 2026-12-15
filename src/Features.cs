@@ -47,7 +47,7 @@ public static class Features
         F("suppliers", () => Tr.T("Suppliers for your machines"), () => Tr.T("Owning a machine brings the trader who sells what it needs."),
             "FoodTraderUnlockPatch", "MedTraderUnlockPatch", "MaterialTraderUnlockPatch", "HouseholdTraderUnlockPatch", "LuxuryTraderUnlockPatch"),
         F("wholesale_all", () => Tr.T("Wholesale buys everything"), () => Tr.T("When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game."),
-            "WholesaleAllPatch"),
+            "WholesaleAllPatch", "WholesaleAllQuietPatch"),
         F("counter_room", () => Tr.T("Counter grows when full"), () => Tr.T("When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer."),
             "CounterRoomIdPatch", "CounterRoomRescuePatch", "CounterRoomPageTurnPatch", "CounterRoomPagePurchasePatch", "CounterRoomShrinkPatch", "CounterRoomDayPatch"),
         F("rent_last", () => Tr.T("Rent collector comes last"), () => Tr.T("The landlord asking for rent is always the last customer of the day."),

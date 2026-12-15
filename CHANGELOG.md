@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.70
+- **A seller you bought out with one wholesale press leaves.** With goods on several stock pages, the game said “Anything else you want to buy?” after the first page, and that line drowned out the goodbye after the last one, so Juan (and any big seller) stood at an empty counter. The in-between lines are held back; if you run out of cash before the last page, they ask once, as the game does.
+
 ## 1.0.69
 - **Necks on all six extra female engineer faces match their skin.** They all kept the overalls body's own dark neck shading; on lighter faces (the gas-mask one, and the one fixed in 1.0.68) it looked like a hole. Each neck is now shaded from that face's own skin.
 
