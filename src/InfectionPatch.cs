@@ -317,6 +317,8 @@ public static class Infection
                 return;
             }
 
+            // The witness's statement goes with the charge.
+            Witnesses.CloseKill(dead.AugSecCharge);
             if (dead.AugSecCharge > 0 && store.secData != null)
             {
                 int i = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
@@ -331,10 +333,11 @@ public static class Infection
             store.ModCash(bounty);
             UndoKillStanding();
             store.augPresence = Math.Max(0, store.augPresence - Difficulty.Rules.augKillPresenceDrop);
-            tail = Tr.T(" Security dropped the manslaughter charge and paid the aug bounty: +") + bounty + "₵.";
+            tail = Tr.T(" Security dropped the manslaughter charge and paid the aug bounty: +") + bounty + "₵."
+                + (Confiscation.State.Confiscated ? Tr.T(" An officer is bringing your shotgun back.") : "");
             if (Confiscation.State.Confiscated)
             {
-                Confiscation.GiveBack(Tr.T("The autopsy cleared you, and an officer brought the shotgun back."));
+                Confiscation.ClearedByAutopsy();
             }
         });
         return tail;

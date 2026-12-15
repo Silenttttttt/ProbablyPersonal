@@ -415,7 +415,9 @@ public static class RevivedCustomersBootstrapPatch
         ModHook.OnGenerateCustomerLate += m => ModSafety.Try("NightShift.OnGenerate", () => NightShift.OnGenerate(m));
         ModHook.OnGenerateCustomerLate += m => ModSafety.Try("ChengStory.OnGenerate", () => { if (Features.Enabled("story_cheng")) ChengStory.OnGenerate(m); });
         ModHook.OnGenerateCustomerLate += m => ModSafety.Try("BlackmailStory.OnGenerate", () => { if (BlackmailStory.On) BlackmailStory.OnGenerate(m); });
+        ModHook.OnGenerateCustomerLate += m => ModSafety.Try("BreakIn.OnGenerate", () => BreakIn.OnGenerate(m));
         ModHook.OnShutterClosedEarly += () => ModSafety.Try("Report.Settle", () => Report.Settle(true));
+        ModHook.OnShutterClosedEarly += () => ModSafety.Try("ExchangeWarning", ExchangeWarning.OnShutterClosed);
     }
 }
 

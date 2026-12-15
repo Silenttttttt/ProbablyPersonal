@@ -214,6 +214,7 @@ public static class Report
             foreach (KeyValuePair<string, int> cr in w.Crimes)
             {
                 sec.CommitCrime(cr.Key, cr.Value);
+                Witnesses.Add(p, cr.Key, cr.Value);
             }
 
             string who = p != null ? p.Name : w.Client.displayName;

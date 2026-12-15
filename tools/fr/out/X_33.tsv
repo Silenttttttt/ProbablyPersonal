@@ -1,0 +1,11 @@
+pp.51e9c8e7	La compagnie d'électricité a facturé {0}₵ pour le courant que votre Convertisseur de courant a tiré à crédit.
+pp.08600ffe	 Votre convertisseur est rebranché.
+pp.8e126fe4	La compagnie d'électricité a facturé {0}₵ pour le courant que votre Convertisseur de courant a tiré à crédit. Vous avez payé {1}₵ ; il reste {2}₵ dû, et votre convertisseur est coupé jusqu'à une nuit où la facture est réglée.
+pp.8b069801	La compagnie d'électricité a coupé votre Convertisseur de courant : {0}₵ impayés. La facture repasse cette nuit.
+pp.0383ee11	Pas assez d'argent : {0}₵ de courant passent sur votre facture d'électricité ({1}₵ dus), payée cette nuit.
+pp.e2475de1	Courant du Convertisseur à crédit
+pp.b4e64376	À court d'argent, le Convertisseur de courant fonctionne quand même : ce qu'il tire passe sur la facture d'électricité, payée pendant la nuit. Une facture impayée reste due et le convertisseur est coupé jusqu'à une nuit où elle est réglée. Désactivé : pas d'argent, pas de courant, comme dans le jeu.
+pp.3619a1d6	Georgio aide un ami
+pp.c5474c6f	Quand Georgio apporte la lettre de Serpico et qu'il vous fait confiance (un habitué qui vous fait confiance), vous pouvez lui demander de nourrir Serpico en ami au lieu de payer ou de demander une faveur aux Niveaux inférieurs. Cela lui coûte un peu de sa confiance.
+pp.fadc32bb	[Demander à Georgio en ami]
+pp.4312a543	Pour vous ? Georgio ne prend pas l'argent des amis. La caisse est pour Georgio.

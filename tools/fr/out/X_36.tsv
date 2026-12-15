@@ -1,0 +1,45 @@
+pp.a233f69f	Arrangeur du couloir
+pp.0b08965c	Trouve qui. ({0}₵)
+pp.261bbf84	J'ai demandé. Personne n'a rien vu, ou personne ne parle. Garde ton argent.
+pp.ec824901	L'arrangeur dit que {0} a vu quelqu'un devant votre rideau la nuit où votre {1} a disparu. Quand {0} passera, vous pourrez demander.
+pp.f04ee994	Une minute... {0}. Habite deux couloirs plus bas, a vu quelqu'un devant ton rideau cette nuit-là.
+pp.b0cdb912	Je préviens que tu veux causer. S'il parle ou pas, c'est ton affaire.
+pp.cf87c653	Ça n'en vaut pas la peine.
+pp.eaf28259	Tant pis pour toi. Littéralement.
+pp.3ee045cd	Il paraît qu'on a forcé ton rideau et qu'on est reparti avec ton {0}.
+pp.83cc5b88	Ici, il y a toujours quelqu'un qui a vu quelque chose. Pour le bon prix, je trouve qui.
+pp.795c6132	L'arrangeur a dit que tu voulais me parler. Pour ton rideau, c'est ça ?
+pp.b450d31b	quelqu'un
+pp.5fe13994	C'était qui ?
+pp.c02295b1	Pour toi ? C'était {0}. Même pas pris la peine de se cacher.
+pp.c3325016	Après la façon dont tu m'as traité ? Débrouille-toi.
+pp.5bab0ae0	Je ne risque pas ma peau gratuitement.
+pp.30ba683d	Tiens. Maintenant, parle. ({0}₵)
+pp.6eca9c4d	{0}. Sorti avec ça sous une bâche, comme si personne n'allait remarquer.
+pp.d956c7c3	[Braquer le fusil] Le nom. Maintenant.
+pp.661107ca	D'accord ! D'accord. {0}. C'était {0}. Baisse ça.
+pp.c598ba89	vous l'avez braqué au fusil pour un nom
+pp.fdcef095	Laisse tomber.
+pp.42e8b461	Comme tu veux.
+pp.f79c4353	{0} a désigné {1} comme celui qui a pris votre {2}. Quand {1} passera, vous pourrez régler ça.
+pp.fe8ae2e9	Quoi ? Tu me regardes comme si je te devais quelque chose.
+pp.dc8c0b62	Tu as pris mon {0}. Je le veux.
+pp.23b178e9	...D'accord. Quelqu'un t'a parlé, hein. Prends-le. On est quittes.
+pp.329de685	J'ai jamais touché à ton bric-à-brac. Prouve-le.
+pp.9c0c007e	Rends-le ou j'appelle la Sécurité.
+pp.7bbbe47b	D'accord, d'accord ! Pas la Sécurité. Tiens, prends-le.
+pp.a6398e90	Appelle-les. Ta parole contre la mienne.
+pp.c195531e	[Appuyer sur l'alarme]
+pp.fbbb49ba	[Braquer le fusil] Donne-le.
+pp.b6aa5ee4	Doucement ! Doucement... tiens. Prends-le. T'es cinglé, tu sais ça ?
+pp.1f3383a9	vous avez repris vos biens volés sous la menace du fusil
+pp.7cbaaa04	Dehors. On n'en a pas fini.
+pp.6f3e6c73	Si tu veux.
+pp.376562f1	Vous avez récupéré votre {0} auprès de {1}.
+pp.14b80055	{1} avait déjà vendu votre {0} et vous a payé {2}₵ pour ça.
+pp.ed06eaf5	Un cambrioleur arrêté dans une boutique du couloir
+pp.b544b414	 a été arrêté dans une boutique des Niveaux inférieurs pour un cambriolage, désigné par un témoin.
+pp.12a9b81d	 a été arrêté pour le cambriolage.
+pp.def2afde	La Sécurité a embarqué {0} sur la parole du témoin et a récupéré {1}₵ pour votre {2}. {0} sera détenu environ {3} jours.
+pp.f05dc54a	Trouver qui est entré par effraction
+pp.ee07ceac	Le matin après un cambriolage, un arrangeur du couloir propose de trouver un témoin pour 50 crédits. Interrogez le témoin, payez-le ou braquez-le au fusil pour un nom ; puis, quand le voleur passe, demandez vos affaires, menacez d'appeler la Sécurité, reprenez-les au fusil ou laissez tomber.

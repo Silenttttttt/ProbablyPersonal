@@ -829,6 +829,11 @@ public static class Gunpoint
             }
         }
 
+        if (p != null)
+        {
+            p.HeldUp++;
+        }
+
         Pending.Add(new Aftershock
         {
             PersonId = p != null ? p.Id : null,

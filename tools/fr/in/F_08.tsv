@@ -1,3 +1,65 @@
+pp.498b6171	Leroy, the fake inspector
+pp.f1d4009a	Leroy is Mercer's son: lines at his arrest, and his return from holding to ask you for a reference. Off: the game's one-time impostor.
+pp.942d9419	Serpico's evidence changes the station
+pp.74d28309	Where Serpico's evidence goes has lasting effects: a task force, a Lower Levels sweep, or the Black Market holding Security's leash. Off: his ending is as in the game.
+pp.e2475de1	Current Converter power on credit
+pp.b4e64376	Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.
+pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
+pp.a7200a42	Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer no longer wipes your whole file: each night it leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat. Crimes nobody witnessed only lose a little. Off: the game's fixer.
+pp.f05dc54a	Find out who broke in
+pp.ee07ceac	The morning after a burglary, a corridor fixer offers to find a witness for 50 credits. Ask the witness, pay them or put the shotgun on them for a name; then, when the thief comes in, ask for your things back, threaten Security, take it at gunpoint or let it go.
+pp.7bd3a92c	People you broke the law with can give you up
+pp.e91b110d	Sell someone contraband, buy contraband or stolen goods from them, or hold them at gunpoint, and if they end up in Security holding they're questioned. A grudge or no reason to protect you and they'll likely give your name; a regular who trusts you rarely does, a loyal one almost never. What they tell goes on your Security file.
+pp.3619a1d6	Georgio helps a friend
+pp.c5474c6f	When Georgio brings Serpico's letter and he trusts you (a regular who trusts you), you can ask him to feed Serpico as a friend instead of paying or calling in a Lower Levels favour. It costs some of his trust.
+pp.06b041cc	Nellis remembers Billy
+pp.e6ed1935	Chief Engineer Nellis adds a line about Billy, his old pipe-fitter, to his visits.
+pp.b32d1820	Story characters know each other
+pp.cfc28e55	Story characters are tied the way the game's lines say (Cheng and Sawyer, Wild and Caulson...), plus the mod's own (Mercer and Leroy, Billy's daughter, Eleanor's mother, Revolution comrades). Off: only the random ties everyone gets.
+pp.a60430b0	Hold-ups at gunpoint
+pp.57bbf0fb	Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot.
+pp.e6a510da	Shooting someone has consequences
+pp.ab55b199	Family, friends and factions react to a shooting at your counter, and survivors remember.
+pp.224360b0	Security takes your shotgun
+pp.78c86ead	After a shooting, Security may confiscate the shotgun for a few days.
+pp.4b444e86	Fear keeps customers away
+pp.736a2168	Shootings and robberies at your counter scare customers off for a while.
+pp.72e7d03e	Contraband goes on file only if reported
+pp.2319e825	Selling contraband is booked by Security only when the buyer reports you, once they've walked out alive. Augs never report. Off: every sale is booked on the spot, as in the game.
+pp.ec1e2095	Inspections come sooner after trouble
+pp.31efad93	Shootings, reports and bad batches bring the next Security inspection forward.
+pp.434fbcfc	Permit clerk can be bribed
+pp.e7f7bf71	The permit clerk has a price, and a memory.
+pp.7e134587	The Appraiser Board stops waiting
+pp.d9b0e65f	Each time you ask the Board to come back later, the fee goes up 25%. The third time, they stop asking. Off: they come back every week, as in the game.
+pp.57d13ab1	Buyers first in the line
+pp.a1afc726	Each morning, customers who come to buy go ahead of the ones who come to sell, as you might expect. Story visits, Security, the landlord and anyone the game schedules keep their place. Off (the default): the game's own order, where event sellers and scheduled visits often come first.
+pp.77808d4f	No "From: Probably Personal" in the dialogue log
+pp.f1360bc6	The people the mod sends are the station's own, so the dialogue log doesn't label them. Customers other mods add keep their label. Off: the game's label, if its own option is on.
+pp.2fa7961f	Warn when the Underground Exchange won't trade
+pp.c12f8f26	While the Black Market distrusts you (standing below -40) the exchange ignores your trash and the janitor throws it out. You're told when the shutter closes, while there's still time to take it back, and in the morning report.
+pp.f844dc91	Price changes on every trade row
+pp.c147857e	Each item in the trade list shows what changes its price, not only the one you open.
+pp.09f993f2	No repeated lines back to back
+pp.50a8b5cf	Two visitors in a row never open with the same line from the game's pools.
+pp.b39fe995	Readable morning report
+pp.7e7d2e71	Morning report lines wrap at a readable size, and repeated lines are merged.
+pp.1e81e434	Warning before you go broke
+pp.23bc51ea	The morning report warns a few days before rent or debts would end the run.
+pp.d27d781c	Takes effect after a restart.
+pp.adcbd1bc	All station and economy changes
+pp.5ec401a8	Off: the mod only changes customers and the people you deal with. The tap, the counter, suppliers, events and prices play as in the game. Takes effect after a restart.
+pp.2cdae5e4	Tap water per day
+pp.ea116a39	How much of the daily tap allowance you get: 100 is the mod's 2-7 liters (6-11 on rustwater), 200 doubles it.
+pp.5f9e320a	How often buyers want one item
+pp.e5dd5201	How often a buyer only wants one thing: 100 is the mod's 15% (30% for broke customers), 0 never.
+pp.05508fa3	How often buyers report contraband
+pp.31674b8d	How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.
+pp.9f5bbcf0	Fear strength
+pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.
+pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
+pp.96db570f	I lent 
+pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
 pp.d8695246	 won't pay. Maybe 
 pp.8eadc727	'll pay attention to the right tool. You sell those?
 pp.f497236b	If you had a blade, or something louder, I'd take it. 
@@ -67,6 +129,8 @@ pp.a91496e7	 in days, and the Lower Levels aren't fond of you. One scavenger wil
 pp.8215e987	Word got round that nobody has brought you 
 pp.967fd1e0	 in days. A scavenger with 
 pp.87413c97	 is coming today.
+pp.fadc32bb	[Ask Georgio as a friend]
+pp.4312a543	For you? Georgio does not take money from friends. The crate is on Georgio.
 pp.47388410	it
 pp.e8c56f55	Given to 
 pp.16f5b1f2	 so far: 
@@ -139,159 +203,3 @@ pp.5c6a1dfa	 says a Lower Levels shopkeeper gave {them} what {they} needed when 
 pp.d1217bd6	 came back and paid you 
 pp.096bb75b	 credits.
 pp.8dcc4cc1	 came back to repay your gift: 
-pp.a335c806	Gift repaid
-pp.aac58bf7	 paid you back 
-pp.0e62ae07	₵ for what you gave 
-pp.ea448949	 when 
-pp.735e3085	{they} could not pay.
-pp.de897825	Sell
-pp.6e24ba52	Holds a grudge
-pp.bf58dd79	Hand it over.
-pp.b25a548b	Better prices. Now.
-pp.f67c2193	Get out.
-pp.54e3074d	no client
-pp.c2fe21db	Security
-pp.10c6a3ff	Your weapon is noted. State the purpose of this interaction.
-pp.4c6dd3bb	Hostility detected. This body would prefer to remain intact.
-pp.3d9e0a89	Lower the weapon. This transaction was proceeding within acceptable parameters.
-pp.b89b6561	That is a Security-issue shotgun. Recalculating. What do you require?
-pp.1e77550d	Fear response... simulated. What do you want, shopkeeper?
-pp.dd19ee8b	You're pointing that at the wrong person.
-pp.f5ffef6b	Careful. That thing has a long memory, and so do I.
-pp.0186496c	Go on. Say what you want, shopkeeper.
-pp.0c161350	I've had worse pointed at me by better.
-pp.87ea2df7	Hm. So this is how you run a shop.
-pp.a5cd8d3a	Slowly. What is it you think you're doing?
-pp.af169ea7	Of course. A shopkeeper with Security's gun. What do you want?
-pp.4599e03c	You aim like a Security goon. Speak.
-pp.2a51ad58	Go on then, do their work for them.
-pp.ef84b1b9	We've stared down worse than you in the lower vents.
-pp.1b1dd1f5	Brave, with a shotgun. What do you want?
-pp.64b32f52	Do you have ANY idea who you're aiming at?
-pp.471bb500	This is outrageous. Put that down this instant.
-pp.9d1e64d9	I'll have your licence for this. What do you want?
-pp.2f138bdb	Is this how they do business down here? Unbelievable.
-pp.f5c8e8a6	My family will hear about this. Speak quickly.
-pp.d477ce18	Whoa, whoa! I'm not an Aug! Please!
-pp.0a0ce15a	Please, I don't want trouble. What do you want?
-pp.b7617afd	Don't shoot! I'll do whatever you say!
-pp.b82d8470	Okay, okay, hands where you can see them. What is it?
-pp.3ce553a6	I've got kids! Please! What do you want from me?
-pp.da97d5bf	I didn't do anything! Tell me what you want!
-pp.5398114e	Again?! That's it. I'm leaving.
-pp.057e8ad0	Not twice. I'm going, I'm going.
-pp.b54e6d8f	You're out of your mind. I'm done here.
-pp.02e1665f	Enough! Keep your shop!
-pp.ef148362	Fine. You win. I'm gone.
-pp.b1f6e350	What do you want?
-pp.71d3ba4e	...What do you want from me?
-pp.c1843e54	Say it, then.
-pp.2f9c7852	Well? What is it?
-pp.174fa8f3	Name it.
-pp.da4c10e7	Pay what you owe. (
-pp.5ac4c89f	Again. That's who you are.
-pp.61bf9824	I'm going. Everyone will know.
-pp.df975f85	Enough.
-pp.71a9db02	Go on. You already did it to {0}.
-pp.97757ece	So this is what {0} saw last.
-pp.374c4a74	Finish it, then. Finish the family.
-pp.7aeac54e	A gun? Over {0}?
-pp.5911a309	Of course. That's your answer to everything.
-pp.6316bba4	You'd shoot me too? For asking why?
-pp.5338b1cf	Let it go. Or you join {0}.
-pp.73dab70d	Then do it. Like you did {0}.
-pp.ae289c95	You don't scare me. You took that from me too.
-pp.19f115d5	I'm not letting it go. Shoot or don't.
-pp.fb3e2897	...Alright. Alright. I'm done. I won't come back.
-pp.29c9a2f7	I'll... let it go. Just let me walk out.
-pp.90f48b73	Okay. You win. I never came here.
-pp.d8bc448f	I'm going. Straight to Security.
-pp.1563176f	Running, see? And telling everyone why.
-pp.8bfea68e	You'll answer for {0}. And for this.
-pp.779b2fee	Again? I'm leaving. This is going in my report.
-pp.29662fb6	Enough. I'm walking out of here.
-pp.1664f87b	You're pointing that at a Trade Board official. Think very carefully.
-pp.80f5196b	...This is a mistake. Whatever you want, it's a mistake.
-pp.596e6f68	Put that down. People know where I am today.
-pp.338f9a0a	Wipe what I owe. Now. ({0}₵)
-pp.d95d9a44	...Fine. It's wiped. And we never speak of this, or of the money you've already given me.
-pp.c72f5a1e	...Fine. It's wiped. You'll regret this.
-pp.8d5ce960	made {them} wipe your bribe debt at gunpoint
-pp.5c511f20	Get out. You never came here.
-pp.fd65c9c8	I never came here. And you never paid me. Remember that.
-pp.1c2dac6b	I'm going. Straight to my office, then to Security.
-pp.9614d45e	threw {them} out at gunpoint
-pp.298ae735	{0} won't report that you {1}: {they} took too many of your bribes to go near Security.
-pp.03a72f46	{0} reported that you {1}. Threatening a station official goes on your file.
-pp.9a35be31	Pull the trigger.
-pp.69d1139f	Well? Use it or put it away.
-pp.d0788b23	Go on, then. Or are we done?
-pp.d0490442	I'm still standing here.
-pp.b4ba4d20	I'm going. ...I'm going, right?
-pp.6a455e6e	Don't shoot. I'm walking out.
-pp.525fb6e8	Just let me get to the door.
-pp.bb8c1d85	...Can I go now?
-pp.8aa66d32	Are we done?
-pp.59253407	So? Do I walk out of here?
-pp.3bbe6c9c	Well? Can I go?
-pp.0d73b512	That's it, right? I can go?
-pp.b1aea7ba	Happy now? I hope it chokes you.
-pp.929bf908	Everyone's going to hear about this.
-pp.09bca7c7	I'll be back. Not alone.
-pp.965ae2fc	Thief. Thief with a shop.
-pp.cdb38932	You'll pay for that. One way or another.
-pp.e8743ee2	Keep it. Keep looking over your shoulder too.
-pp.8f507918	That's what I thought.
-pp.49731013	Next time, pull the trigger or don't pick it up.
-pp.6a161116	I'll be seeing you.
-pp.e5fc36fd	Remember this when your shop's quiet.
-pp.7ab9be73	Nice talk. We'll finish it somewhere else.
-pp.bd6a7bcf	I'm going. Don't... don't follow me.
-pp.f89a7df9	Never again. Never coming back here.
-pp.e3b6432e	You're insane, you know that?
-pp.2e913048	I'm leaving. Just let me leave.
-pp.d8145ca9	My hands are still shaking. Thanks for that.
-pp.5f1a752c	All of it. The goods and 
-pp.2dd6ebd9	₵. Just point that somewhere else.
-pp.adb98289	Here! The lot, and 
-pp.3efa8780	₵. That's everything.
-pp.3345b6a3	Take the goods. Take the 
-pp.dbfff605	₵. Happy?
-pp.552c9adf	Fine. Everything on the counter and 
-pp.6c2d7aa9	₵. I'll remember your face.
-pp.825e36fc	Take it. Take all of it. Just... point that somewhere else.
-pp.bc957189	Fine! It's yours. It was never worth dying for.
-pp.8d71b620	Here. Here! The whole lot. Happy?
-pp.dc0465ed	You're robbing me in your own shop. Unbelievable. Take it.
-pp.7f9837c5	Okay. It's on the counter. It's yours. I'm not moving.
-pp.3f53d02d	Take the goods. I'll remember the face behind the gun.
-pp.67d5d205	This is all I have. 
-pp.fce7054a	₵. That's rent. Please.
-pp.50f9439b	₵. That's it. I swear, that's it.
-pp.665c4652	You're robbing ME? Here. 
-pp.d2bca739	₵. Feel big?
-pp.256d9759	Take it. 
-pp.747498af	₵. I'll go hungry, you happy?
-pp.c1c8d62d	That's everything. 
-pp.70ca136d	₵ and a bus token.
-pp.b66b0486	Okay! Okay. 
-pp.dde94ba4	₵. Take it.
-pp.5fc9fe2d	Here. 
-pp.5396f507	₵. Don't shoot.
-pp.f82d8525	₵. That's what I've got on me. Please.
-pp.97b779bb	Fine. 
-pp.ede5c3c9	₵. You'll regret this.
-pp.caad2e6b	₵. Just take it and put that down.
-pp.4a02682b	There. 
-pp.76bb7ecc	₵. Is that what a life costs in here?
-pp.9c085270	% your way. Just put it down.
-pp.0b033e5c	Okay, okay, better prices. You win.
-pp.24d20e67	...Fine. Let's call it a discount.
-pp.11346009	You'll get your price. Lower the gun.
-pp.43e0bbc6	Alright! Alright. Whatever you say. Business as usual, yes?
-pp.b4b9703d	A gun to haggle with. Fine. 
-pp.01c5a7c4	Gladly. You'll see me again, though.
-pp.f3c5f247	I'm going. Remember this moment.
-pp.4faed908	Walk out with my back to you? Fine. Don't miss.
-pp.2846fc3c	Easy. I'm leaving. Next time I won't be alone.
-pp.2ff381b5	Sure. Enjoy that shotgun while you have it.

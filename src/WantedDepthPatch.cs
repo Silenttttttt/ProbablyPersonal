@@ -134,6 +134,40 @@ public static class WantedDepthHelper
         return store.wantedStatus.TryGetValue(posterId, out status) && status != 0;
     }
 
+    // A messenger who only came to say something now hears an answer, then
+    // leaves: (icon, what you say, what they say, faction, standing change).
+    private static void Answers(StoreClient c, params object[][] replies)
+    {
+        Dialogue last = c.mainDialogue;
+        int guard = 0;
+        while (last.nextDialogue != null && guard++ < 20)
+        {
+            last = last.nextDialogue;
+        }
+
+        string me = c.displayName;
+        foreach (object[] r in replies)
+        {
+            string faction = (string)r[3];
+            int rep = (int)r[4];
+            Dialogue said = new Dialogue();
+            said.SetText("PLAYER", (string)r[1]).NextDialogue().SetText(me, (string)r[2])
+                .SetEndAction(() => ModSafety.Try("WantedDepth.Answer", () =>
+                {
+                    Rep.Mod(faction, rep, rep != 0);
+                    DialogUIManager.Instance.CurrentClientLeave();
+                }));
+            PleaTalk.AddOption(last, (string)r[0], (string)r[1], said, () => { });
+        }
+
+        c.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+    }
+
+    private static object[] A(string icon, string you, string them, string faction, int rep)
+    {
+        return new object[] { icon, you, them, faction, rep };
+    }
+
     // --- Arthur Lafleur (wanted3) ---
 
     public static StoreClient CreateLafleurTipOff()
@@ -149,6 +183,9 @@ public static class WantedDepthHelper
             .SetText(client.displayName, L("wantedDepth_lafleur_tipoff_1"))
             .NextDialogue()
             .SetText(client.displayName, L("wantedDepth_lafleur_tipoff_2"));
+        Answers(client,
+            A("ok", Tr.T("I keep my nose out of politics."), Tr.T("Smart. Keep it that way."), "FACTION_REVOLUTION", 1),
+            A("cancel", Tr.T("I don't take orders from the Revolution."), Tr.T("Nobody's giving orders. Yet. Remember I asked nicely."), "FACTION_REVOLUTION", -1));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         return client;
@@ -164,6 +201,9 @@ public static class WantedDepthHelper
         client.dismissable = true;
         client.arrestable = true; // a Revolution go-between can be turned in like any sympathizer, or held at gunpoint
         client.mainDialogue.SetText(client.displayName, L("wantedDepth_lafleur_followup_1"));
+        Answers(client,
+            A("ok", Tr.T("Understood."), Tr.T("Good. Then we never spoke."), "FACTION_REVOLUTION", 0),
+            A("cancel", Tr.T("Get out of my shop."), Tr.T("Gladly."), "FACTION_REVOLUTION", -1));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         return client;
@@ -210,6 +250,9 @@ public static class WantedDepthHelper
             .SetText(client.displayName, L("wantedDepth_leroy_tipoff_1"))
             .NextDialogue()
             .SetText(client.displayName, L("wantedDepth_leroy_tipoff_2"));
+        Answers(client,
+            A("ok", Tr.T("Thanks for the warning."), Tr.T("That's the job. Stay sharp."), StoreClient.FACTION_SECURITY, 1),
+            A("question", Tr.T("And how do I know you're the real one?"), Tr.T("Fair question. Check the badge number with the precinct. I'll wait... or I won't. Busy day."), StoreClient.FACTION_SECURITY, 0));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         return client;
@@ -224,6 +267,9 @@ public static class WantedDepthHelper
         client.clientFaction = "FACTION_SECURITY";
         client.dismissable = true;
         client.mainDialogue.SetText(client.displayName, L("wantedDepth_leroy_followup_1"));
+        Answers(client,
+            A("ok", Tr.T("Good. Glad he's off the street."), Tr.T("So are we. Have a quiet day."), StoreClient.FACTION_SECURITY, 1),
+            A("question", Tr.T("What happens to him now?"), Tr.T("Fraud, impersonating an officer. He'll have a long time to practise his lines."), StoreClient.FACTION_SECURITY, 0));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         return client;
@@ -243,6 +289,10 @@ public static class WantedDepthHelper
             .SetText(client.displayName, L("wantedDepth_bailey_followup_1"))
             .NextDialogue()
             .SetText(client.displayName, L("wantedDepth_bailey_followup_2"));
+        Answers(client,
+            A("ok", Tr.T("He was wanted. I did what anyone would."), Tr.T("Maybe. Not everyone down here would've."), "FACTION_LOWER_LEVEL", -1),
+            A("question", Tr.T("I didn't want it to end like that."), Tr.T("...Yeah. Nobody ever does. I'll tell the others you said so."), "FACTION_LOWER_LEVEL", 1),
+            A("cancel", Tr.T("Is there a reason you're telling me this?"), Tr.T("Just thought you should know. People talk."), "FACTION_LOWER_LEVEL", 0));
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         return client;

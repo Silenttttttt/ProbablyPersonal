@@ -76,6 +76,10 @@ public sealed class Person
     public bool ArmedGun;
     public int LastDay = -1;    // day they last walked in
     public string PleaWord;     // what they remember of your answer to a plea (PleaTalk.Recall)
+    public int DealtContra;     // credits of contraband you sold them (SellOut)
+    public int BoughtHot;       // credits of contraband or stolen goods you bought from them
+    public int HeldUp;          // times you held them at gunpoint
+    public int QuestionedDay = -1; // the arrest (FateDay) Security already questioned them over
     public string PleaWordFrom; // whose plea it was, when they only heard about it
     public bool PleaWordTold;   // already brought it up at the counter
 }
@@ -1974,6 +1978,7 @@ public static class People
         }
 
         AddTrust(p, xp);
+        ModSafety.Try("SellOut.OnTrade", () => SellOut.OnTrade(p, playerSold, item, value));
     }
 
     // Trust from business (or a bargain): at most 2 points gained a day;

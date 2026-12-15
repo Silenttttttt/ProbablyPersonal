@@ -23,6 +23,8 @@ public sealed class GunpointState
     public bool Confiscated;
     public int ConfiscatedDay = -1;
     public int ReturnQueuedDay = -1;
+    public bool Cleared;                           // the autopsy cleared you: an officer brings it, no waiting (1.0.61)
+    public int ReturnTries;                        // mornings an officer was sent and never reached the counter
     public int TimesTaken;
     public int HoldDays = 3;
     public string LastVictim;                      // the latest person you held up (people talk about it)
@@ -136,7 +138,8 @@ public static class Confiscation
         // NextDialogue() would reuse the game's lines: drop them first.
         pause.nextDialogue = null;
         Dialogue d;
-        if (Infection.FieldScanUnsure(shot))
+        bool morgue = Infection.FieldScanUnsure(shot);
+        if (morgue)
         {
             // The field scan can't tell a person from a hidden takeover: not
             // a certainty, a ruling, and the morgue has the last word.
@@ -223,11 +226,11 @@ public static class Confiscation
         d.SetEndAction(() =>
         {
             AugHelper.CleanupKill();
-            ModSafety.Try("Confiscation.AfterKill", () => AfterKill(take, killed));
+            ModSafety.Try("Confiscation.AfterKill", () => AfterKill(take, killed, morgue));
         });
     }
 
-    private static void AfterKill(bool take, string killed)
+    private static void AfterKill(bool take, string killed, bool morgue)
     {
         int today = People.Today();
         State.Kills.Add(today);
@@ -238,11 +241,11 @@ public static class Confiscation
         }
         if (take)
         {
-            Confiscate();
+            Confiscate(morgue);
         }
     }
 
-    public static void Confiscate()
+    public static void Confiscate(bool morgue = false)
     {
         PlayerStore store = PlayerStore.Instance;
         if (store == null || !store.isShootingUnlocked)
@@ -261,7 +264,8 @@ public static class Confiscation
         Notice.Post(Tr.T("Security took your shotgun."),
             Tr.T("Security confiscated your shotgun pending the investigation. ") + (Investigation() < ReturnBelow
                 ? Tr.T("They'll bring it back in ") + State.HoldDays + Tr.T(" days if the investigation on you stays under ") + ReturnBelow + Tr.T("% (now ") + Investigation() + "%)."
-                : Tr.T("It comes back once the investigation on you is under ") + ReturnBelow + Tr.T("% (now ") + Investigation() + Tr.T("%), and not before ") + State.HoldDays + Tr.T(" days have passed.")),
+                : Tr.T("It comes back once the investigation on you is under ") + ReturnBelow + Tr.T("% (now ") + Investigation() + Tr.T("%), and not before ") + State.HoldDays + Tr.T(" days have passed."))
+            + (morgue ? Tr.T(" If the autopsy finds implants, it comes back right away, and the manslaughter charge comes off the investigation.") : ""),
             Notice.Bad);
         News.Add(Tr.T("Shopkeeper disarmed after shooting"), Tr.T("Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way."), 3);
     }
@@ -289,30 +293,67 @@ public static class Confiscation
         }
 
         int today = People.Today();
-        if (today - State.ConfiscatedDay < Math.Max(MinHoldDays, State.HoldDays) || Investigation() >= ReturnBelow)
+        if (!State.Cleared && (today - State.ConfiscatedDay < Math.Max(MinHoldDays, State.HoldDays) || Investigation() >= ReturnBelow))
         {
             return;
         }
 
         if (State.ReturnQueuedDay >= 0 && State.ReturnQueuedDay < today)
         {
-            // The officer never made it to the counter: it was left at the shutter.
-            GiveBack(Tr.T("An officer left your shotgun at the shutter overnight with a note: \"Investigation cooled off. Behave.\""));
-            return;
+            // The officer never made it to the counter (closed early, a busy
+            // day): another one comes. After a few tries it's left at the shutter.
+            State.ReturnTries++;
+            if (State.ReturnTries >= 3)
+            {
+                GiveBack(Tr.T("An officer left your shotgun at the shutter overnight with a note: \"Investigation cooled off. Behave.\""));
+                return;
+            }
+
+            State.ReturnQueuedDay = -1;
         }
 
-        if (State.ReturnQueuedDay < 0 && store.storeClientManager != null)
+        if (State.ReturnQueuedDay < 0)
         {
-            store.storeClientManager.AddNextClient(ReturnOfficer());
-            State.ReturnQueuedDay = today;
-            Notice.Log(Tr.T("Security's investigation on you is down to ") + Investigation() + Tr.T("%. An officer is bringing your shotgun back today."), Notice.Good);
+            SendOfficer(false);
         }
     }
 
-    public static void GiveBack(string why, string title = null)
+    // An officer joins the front of today's line with the shotgun.
+    public static bool SendOfficer(bool now)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.storeClientManager == null)
+        {
+            return false;
+        }
+
+        store.storeClientManager.AddNextClient(ReturnOfficer());
+        State.ReturnQueuedDay = People.Today();
+        if (!State.Cleared && !now)
+        {
+            Notice.Log(Tr.T("Security's investigation on you is down to ") + Investigation() + Tr.T("%. An officer is bringing your shotgun back today."), Notice.Good);
+        }
+
+        return true;
+    }
+
+    // The autopsy cleared you: an officer brings it back, today or first thing tomorrow.
+    public static void ClearedByAutopsy()
+    {
+        State.Cleared = true;
+        State.ReturnTries = 0;
+        if (State.ReturnQueuedDay < 0)
+        {
+            SendOfficer(true);
+        }
+    }
+
+    public static void GiveBack(string why, string title = null, bool quiet = false)
     {
         State.Confiscated = false;
         State.ReturnQueuedDay = -1;
+        State.Cleared = false;
+        State.ReturnTries = 0;
         _returning = true;
         try
         {
@@ -321,6 +362,12 @@ public static class Confiscation
         finally
         {
             _returning = false;
+        }
+
+        if (quiet)
+        {
+            Notice.Log(why, Notice.Good);
+            return;
         }
 
         Notice.Post(title ?? Tr.T("Security returned your shotgun."), why, Notice.Good);
@@ -343,6 +390,28 @@ public static class Confiscation
             dismissable = false,
             clientIntent = StoreClient.ClientIntent.DIALOGUE
         };
+        bool cleared = State.Cleared;
+        Dialogue first = cleared
+            ? c.mainDialogue.SetText("CLIENT", One(
+                Tr.T("Morgue report came in. Your customer was an Aug after all."),
+                Tr.T("The autopsy found the implants. You shot an Aug, not a citizen."),
+                Tr.T("Shopkeeper. The morgue cleared you. This is yours.")))
+            : c.mainDialogue;
+        if (cleared)
+        {
+            first.NextDialogue().SetText("CLIENT", One(
+                Tr.T("Manslaughter's off your file. Here's your shotgun."),
+                Tr.T("Case closed. The shotgun goes back to you."),
+                Tr.T("No hard feelings. We had to be sure.")))
+                .SetEndAction(() =>
+                {
+                    ModSafety.Try("Confiscation.OfficerReturn", () => GiveBack(Tr.T("An officer brought your shotgun back: the autopsy cleared you."), null, true));
+                    DialogUIManager.Instance.CurrentClientLeave();
+                });
+            c.CompleteSecClient();
+            return c;
+        }
+
         c.mainDialogue.SetText("CLIENT", One(
             Tr.T("Shopkeeper. I've got something of yours."),
             Tr.T("Morning. Your file's gone quiet, so this goes back to you."),
@@ -359,7 +428,7 @@ public static class Confiscation
             Tr.T("Try to keep the bodies in the right column this time.")))
             .SetEndAction(() =>
             {
-                ModSafety.Try("Confiscation.OfficerReturn", () => GiveBack("An officer returned your shotgun: Security's investigation on you is under " + ReturnBelow + "%."));
+                ModSafety.Try("Confiscation.OfficerReturn", () => GiveBack(Tr.T("An officer brought your shotgun back: Security's investigation on you is under ") + ReturnBelow + "%.", null, true));
                 DialogUIManager.Instance.CurrentClientLeave();
             });
         c.CompleteSecClient();
@@ -439,5 +508,6 @@ public static class ConfiscationDayPatch
     public static void Postfix()
     {
         ModSafety.Try("ConfiscationDayPatch.Postfix", Confiscation.OnDayStart);
+        ModSafety.Try("SellOut.OnDayStart", SellOut.OnDayStart);
     }
 }

@@ -276,6 +276,18 @@ public static class DebugChannel
                 PlayerStore.Instance.secData.CheckSoldContraband(it, cur);
                 return "sold contraband to " + cur.displayName + " (aug " + cur.isAug + "): crime " + before + " -> " + PlayerStore.Instance.secData.crimeAmount.Sum() + ", waiting " + Report.WaitingCount();
             }
+            case "witnesses":
+                return Witnesses.Debug();
+            case "fixer":
+            {
+                int before = PlayerStore.Instance.secData.GetTotalCrimeValue();
+                PlayerStore.Instance.secData.OnFixerUsed();
+                return "record " + before + " -> " + PlayerStore.Instance.secData.GetTotalCrimeValue() + "; " + Witnesses.Debug();
+            }
+            case "breakin":
+                return BreakIn.Debug(rest);
+            case "sellout":
+                return SellOut.Debug(rest);
             case "barterval":
             {
                 StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
@@ -323,11 +335,24 @@ public static class DebugChannel
                 GameItem pr = DirectoryMaster.Item("bottle_printer", true);
                 GameItem sp = MaterialCompactorHelper.CreateCompactedFull("filament_spool");
                 GameGridInventory bx = FilamentBox.Box(pr);
-                return "spool units " + BottleFilament.UnitsIn(sp) + ", fits box " + (bx != null && GraphUtils.CanAccept(bx, sp));
+                bool before = bx != null && GraphUtils.CanAccept(bx, sp);
+                GeneralHelper.SetItemOwned(sp, true);
+                GameItem pl = DirectoryMaster.Item("printer_plastic", true);
+                return "spool units " + BottleFilament.UnitsIn(sp) + ", shape " + sp.shape.width + "x" + sp.shape.height + ", fits box unowned " + before + ", owned " + (bx != null && GraphUtils.CanAccept(bx, sp))
+                    + "; plastic shape " + pl.shape.width + "x" + pl.shape.height + ", fits " + (bx != null && GraphUtils.CanAccept(bx, pl));
             }
             case "bribe":
                 if (!string.IsNullOrEmpty(rest)) PlayerStore.Instance.storeClientData.businessPermitBribeAmount = int.Parse(rest);
                 return "bribe owed " + PlayerStore.Instance.storeClientData.businessPermitBribeAmount + ", state " + PlayerStore.Instance.storeClientData.businessPermitOfficialState + ", clerk bribes " + Clerk.State.Bribes + ", crime " + PlayerStore.Instance.secData.crimeAmount.Sum();
+            case "exchangetest":
+            {
+                for (int i = 0; i < 3; i++) { try { GraphUtils.TryAcceptAll(EmporiumEntry.Instance.trashcanInvElement, DirectoryMaster.Item("water_filter", true)); } catch (Exception) { } }
+                bool before = PlayerStore.Instance.exchangeManager.isExchangeUnlocked;
+                if (rest == "unlock") PlayerStore.Instance.exchangeManager.isExchangeUnlocked = true;
+                string r = "unlocked " + before + "->" + PlayerStore.Instance.exchangeManager.isExchangeUnlocked + ", distrusted " + StoreReputation.IsPerkUnlocked("BM_DISTRUSTED") + ", blocked " + ExchangeWarning.Blocked() + ", trash items " + EmporiumEntry.Instance.trashcanInvElement.childItems.Count + ", would trade " + ExchangeWarning.TrashHasTrade();
+                ExchangeWarning.OnShutterClosed();
+                return r;
+            }
             case "bottletest2":
                 return BottleFilamentDebug.Run2();
             case "bottletest":
@@ -511,7 +536,11 @@ public static class DebugChannel
         { "blackmailer", StoreClientListSpec.CreateBlackmailer },
         { "blackmailintro", StoreClientListSpec.CreateBlackmailerIntro },
         { "bminformant", BlackmailStory.Informant },
-        { "bmbrother", BlackmailStory.BrotherVisit }
+        { "bmbrother", BlackmailStory.BrotherVisit },
+        { "georgioletter", () => { foreach (Person g in People.State.All.Values) { if (g.Name != null && g.Name.StartsWith("Georgio")) g.GoodTrades = 8; } return SerpicoStoryline.DebugGeorgioLetter(); } },
+        { "baileyfollowup", WantedDepthHelper.CreateBaileyFollowUp },
+        { "juan", StoreClientListWanted.CreateWanted7 },
+        { "gunofficer", Confiscation.ReturnOfficer }
     };
 
     private static string Queue(string what)

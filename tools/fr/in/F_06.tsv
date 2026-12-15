@@ -4,11 +4,62 @@ pp.e22f9213	 will not come back about the Appraiser Board. You kept her waiting 
 pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for a higher fee.
 pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
 pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
-pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
+pp.51e9c8e7	The power company billed {0}₵ for power your Current Converter drew on credit.
+pp.08600ffe	 Your converter is back on.
+pp.8e126fe4	The power company billed {0}₵ for power your Current Converter drew on credit. You paid {1}₵; {2}₵ is still owed, and your converter is cut off until a night when it's paid.
 pp.80498d17	Not enough filament ({0} of {1} units). Put 3D Printing Filament or a Filament Spool in the printer's Filament box.
 pp.ad92f2c7	Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament.
 pp.65926205	Filament: {0}/{1}
+pp.80565819	Unlocked by upgrading the printer: drop 3 Common Electronics on it.
+pp.4ed15dc7	Unlocked by upgrading the printer: drop 9 Common Electronics on it (3 for the Bottle, 6 more for this).
 pp.d5fa1293	Filament
+pp.8b069801	The power company cut off your Current Converter: {0}₵ unpaid. It's billed again tonight.
+pp.0383ee11	Not enough cash: {0}₵ of power goes on your power bill ({1}₵ owed), paid tonight.
+pp.a233f69f	Corridor fixer
+pp.0b08965c	Find out. ({0}₵)
+pp.261bbf84	I asked. Nobody saw a thing, or nobody's saying. Keep your money.
+pp.ec824901	The fixer says {0} saw someone at your shutter the night your {1} went. When {0} comes in, you can ask.
+pp.f04ee994	Give me a minute... {0}. Lives two corridors down, saw someone at your shutter that night.
+pp.b0cdb912	I'll tell them you want a word. Whether they talk is your business.
+pp.cf87c653	Not worth it.
+pp.eaf28259	Your loss. Literally.
+pp.3ee045cd	Heard someone cracked your shutter and walked off with your {0}.
+pp.83cc5b88	Somebody always sees something down here. For the right money, I find out who.
+pp.795c6132	The fixer said you wanted a word. About your shutter, right?
+pp.b450d31b	someone
+pp.5fe13994	Who was it?
+pp.c02295b1	For you? It was {0}. Didn't even try to hide it.
+pp.c3325016	After how you've treated me? Figure it out yourself.
+pp.5bab0ae0	I don't stick my neck out for free.
+pp.30ba683d	Here. Now talk. ({0}₵)
+pp.6eca9c4d	{0}. Carried it out under a tarp like nobody'd notice.
+pp.d956c7c3	[Point the shotgun] Name. Now.
+pp.661107ca	Okay! Okay. {0}. It was {0}. Put that down.
+pp.c598ba89	you pulled a shotgun on them for a name
+pp.fdcef095	Forget it.
+pp.42e8b461	Suit yourself.
+pp.f79c4353	{0} named {1} as the one who took your {2}. When {1} comes in, you can have it out.
+pp.fe8ae2e9	What? You're looking at me like I owe you something.
+pp.dc8c0b62	You took my {0}. I want it back.
+pp.23b178e9	...Fine. Someone told you, huh. Take it. We're square.
+pp.329de685	Never touched your junk. Prove it.
+pp.9c0c007e	Give it back or I call Security.
+pp.7bbbe47b	Alright, alright! No Security. Here, take it.
+pp.a6398e90	Call them. Your word against mine.
+pp.c195531e	[Press the alarm]
+pp.98fddb2d	Security. You, with us. The shopkeeper has a witness.
+pp.fbbb49ba	[Point the shotgun] Hand it over.
+pp.b6aa5ee4	Easy! Easy... here. Take it. You're crazy, you know that?
+pp.1f3383a9	you took your stolen goods back at gunpoint
+pp.7cbaaa04	Get out. We're not done.
+pp.6f3e6c73	Whatever.
+pp.376562f1	You got your {0} back from {1}.
+pp.14b80055	{1} had already sold your {0} and paid you {2}₵ for it.
+pp.a4d315fe	you reported them to Security
+pp.ed06eaf5	Burglar caught at corridor shop
+pp.b544b414	 was arrested at a Lower Levels shop over a break-in, named by a witness.
+pp.12a9b81d	 was arrested for the break-in.
+pp.def2afde	Security took {0} in on the witness's word and recovered {1}₵ for your {2}. {0} will be held for about {3} days.
 pp.bc213247	This seller wants something in return, and will cut the price for it.
 pp.cf080bc4	One item (bought)
 pp.6615e31e	One item
@@ -126,6 +177,7 @@ pp.a075fb20	% (now
 pp.c418711c	It comes back once the investigation on you is under 
 pp.3d89ab4c	%), and not before 
 pp.a4c520bc	 days have passed.
+pp.ea79a77d	 If the autopsy finds implants, it comes back right away, and the manslaughter charge comes off the investigation.
 pp.1a6a89c5	Shopkeeper disarmed after shooting
 pp.e0195e14	Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.
 pp.26e63776	The Aug emergency is over. Security is keeping your shotgun for good.
@@ -133,102 +185,12 @@ pp.9b38ceea	An officer left your shotgun at the shutter overnight with a note: "
 pp.c7f9b424	Security's investigation on you is down to 
 pp.939d25a0	%. An officer is bringing your shotgun back today.
 pp.c3705abb	Security returned your shotgun.
+pp.7160fb56	Morgue report came in. Your customer was an Aug after all.
+pp.5808e21f	The autopsy found the implants. You shot an Aug, not a citizen.
+pp.319a5ad6	Shopkeeper. The morgue cleared you. This is yours.
+pp.da227157	Manslaughter's off your file. Here's your shotgun.
+pp.b4f21f57	Case closed. The shotgun goes back to you.
+pp.81915464	No hard feelings. We had to be sure.
+pp.68de3502	An officer brought your shotgun back: the autopsy cleared you.
 pp.e1bdebbf	Shopkeeper. I've got something of yours.
 pp.0393e1f8	Morning. Your file's gone quiet, so this goes back to you.
-pp.1abe8413	Investigation's cooled off. Here's your shotgun.
-pp.628c344d	The sergeant signed off on it. One shotgun, returned to owner.
-pp.73a44360	You've kept your head down. Credit where it's due. Here.
-pp.c39bdafc	Evidence locker needed the space. Take it.
-pp.bbbb096b	Point it at Augs. Only Augs.
-pp.ab22f245	Scan first. Shoot second. Got it?
-pp.7d9a733e	Next body that isn't an Aug, you won't see it again.
-pp.8455cb97	We'll be watching what you do with it.
-pp.4df91f0a	Don't make me write this report twice.
-pp.70ca2b5e	Try to keep the bodies in the right column this time.
-pp.1ba07b5d	not held
-pp.ffc63bf8	, confiscated 
-pp.89f70077	 since day 
-pp.18b337b8	, return officer queued day 
-pp.13acf134	; investigation 
-pp.a7dc1c46	%; record 
-pp.16efdac5	 (warned band 
-pp.f2d41a20	); severity x
-pp.863b5b21	; Security rep 
-pp.2db9ec80	 (ignores calls)
-pp.0771984c	; recent kills 
-pp.6a0a3364	, robberies 
-pp.ffd1037a	, reported 
-pp.a353bffe	, times taken 
-pp.64a5838c	; next non-aug kill: 
-pp.3fea9852	% chance they take it
-pp.3faf97d6	Knock-off. Course it is. I'll pay knock-off prices, then.
-pp.08af981d	Fake? Don't care. Nobody I sell to will check.
-pp.fd6ab286	It's a copy. Good copy, though. Price it like one.
-pp.3c184e83	I know what this is. That's why I'm here.
-pp.cee77329	That one's a knock-off, by the way. Priced it like one.
-pp.431a3637	Won't lie to you: that one's a copy.
-pp.c5a340a4	Heads up, that one isn't real. You've been straight with me.
-pp.dfc322de	No need to look at it too close. It's good.
-pp.1a30b1f4	Got it off a friend. Totally legit.
-pp.38dd760f	You buying or inspecting? I haven't got all day.
-pp.51a839f4	 sold you a fake and owes you 
-pp.79bf386e	 sold you 
-pp.6bc125fe	 for 
-pp.f4b0bb9b	₵. It's worth 
-pp.cf0d6b46	Trust in {them} drops, and {they} owe{s} you 
-pp.fb859750	₵. {They} might come in to pay it or deny it, or just keep away. If {they} deny{s} it or keep{s} away, you can report {them} for fraud.
-pp.dc021407	Never sold you nothing.
-pp.c5b056b8	A fake? Not from me. Check your own stock.
-pp.6bb25802	You can't prove that was mine.
-pp.1f979bb8	 denies selling you a fake.
-pp.c15ff35c	 won't admit to 
-pp.14e897ad	the fake
-pp.3efa916e	Report {them} and Security counts it as fraud: {they} get{s} held and you get your 
-pp.0c129d60	₵ back. Or pull the shotgun on {them} and see if {they} pay{s} up.
-pp.18ef59d6	It's all I've got. 
-pp.ae3bc3ff	₵ now, the other 
-pp.f4d7268f	₵ in a couple of days. I swear.
-pp.57ffd001	 paid half of what 
-pp.d1c35037	{they} owe{s}
-pp.5570f184	 could only pay 
-pp.abeae192	₵ of the 
-pp.110d2a6d	₵ for 
-pp.c5b6d810	. The other 
-pp.e9c35c9f	₵ is due by day 
-pp.9e55d3eb	Fake: half paid
-pp.e957259f	 could only pay half: 
-pp.94daf924	Here. And give me that thing back. We're square.
-pp.6702df16	Didn't know it was bad. We're square.
-pp.96e5ed2a	{They} took 
-pp.88484fa9	 back and paid its 
-pp.c428425a	₵ on top, so you got back everything you paid.
-pp.be3d48f6	 pays you back 
-pp.fb6d3c5b	 paid 
-pp.d63bb7a5	Fake paid back
-pp.0efcad4e	 paid you 
-pp.e364e0cc	 has been avoiding your shop since you found the fake. If {they} show{s} up again, you can report {them} for fraud and get your 
-pp.330dbdff	₵ back.
-pp.3b32394b	Security recovered the 
-pp.2215829b	 owed you.
-pp.c99075f1	Debt recovered
-pp.0f9659aa	Security recovered 
-pp.36d37980	₵ from 
-pp.7bdd8a22	 for the tab 
-pp.e0ca9d98	 refused to pay
-pp.c90d019d	a fake
-pp.61fd1af6	. Added to your account.
-pp.0194d4a0	Fraud arrest on the Lower Levels
-pp.565a7110	 was detained for selling forged goods after a shopkeeper pressed charges.
-pp.12a576e0	 owed you for 
-pp.4c436bf6	 tab
-pp.092d2428	Fraud: money recovered
-pp.1d308a1e	₵) and 
-pp.20ab66f9	 unpaid tab (
-pp.7fd88c10	Owes you 
-pp.e80021f5	₵ for a fake
-pp.cf3ce56e	 · Reportable
-pp.11ec51a7	Sold you a fake before
-pp.37ddb277	Street demand for knock-offs
-pp.5f812b17	The street calls you a fence.
-pp.68fcc8a0	Thieves and the black market trust you now: friends' prices from thieves, deeper pockets from criminal buyers.
-pp.e9597071	Thieves are starting to trust you.

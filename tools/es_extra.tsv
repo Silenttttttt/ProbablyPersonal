@@ -1057,3 +1057,123 @@ I'm going. Straight to my office, then to Security.	Me voy. Directa a mi oficina
 threw {them} out at gunpoint	echaste a {them} a punta de pistola
 {0} won't report that you {1}: {they} took too many of your bribes to go near Security.	{0} no denunciará que {1}: {they} aceptó demasiados de tus sobornos como para acercarse a Seguridad.
 {0} reported that you {1}. Threatening a station official goes on your file.	{0} denunció que {1}. Amenazar a un funcionario de la estación va a tu expediente.
+The Underground Exchange won't trade with you while the Black Market distrusts you (standing below -40). What's in the trash goes out with the janitor tonight.	El Intercambio Clandestino no comercia contigo mientras el Mercado Negro desconfíe de ti (reputación por debajo de -40). Lo que haya en la basura se lo lleva el conserje esta noche.
+The Underground Exchange left your trade in the trash: the Black Market distrusts you (standing below -40). The janitor took it out with the rest.	El Intercambio Clandestino dejó tu intercambio en la basura: el Mercado Negro desconfía de ti (reputación por debajo de -40). El conserje se lo llevó con lo demás.
+Warn when the Underground Exchange won't trade	Avisar cuando el Intercambio Clandestino no comercie
+While the Black Market distrusts you (standing below -40) the exchange ignores your trash and the janitor throws it out. You're told when the shutter closes, while there's still time to take it back, and in the morning report.	Mientras el Mercado Negro desconfíe de ti (reputación por debajo de -40), el intercambio ignora tu basura y el conserje la tira. Se te avisa al bajar la persiana, cuando aún puedes sacarlo, y en el informe de la mañana.
+ If the autopsy finds implants, it comes back right away, and the manslaughter charge comes off the investigation.	 Si la autopsia encuentra implantes, te la devuelven de inmediato, y el cargo de homicidio sale de la investigación.
+Unlocked by upgrading the printer: drop 3 Common Electronics on it.	Se desbloquea mejorando la impresora: suelta 3 Electrónica Común sobre ella.
+Unlocked by upgrading the printer: drop 9 Common Electronics on it (3 for the Bottle, 6 more for this).	Se desbloquea mejorando la impresora: suelta 9 Electrónica Común sobre ella (3 para la Botella, 6 más para esta).
+The power company billed {0}₵ for power your Current Converter drew on credit.	La compañía eléctrica cobró {0}₵ por la energía que tu Convertidor de Corriente usó a crédito.
+ Your converter is back on.	 Tu convertidor vuelve a funcionar.
+The power company billed {0}₵ for power your Current Converter drew on credit. You paid {1}₵; {2}₵ is still owed, and your converter is cut off until a night when it's paid.	La compañía eléctrica cobró {0}₵ por la energía que tu Convertidor de Corriente usó a crédito. Pagaste {1}₵; aún debes {2}₵, y tu convertidor queda cortado hasta una noche en que se pague.
+The power company cut off your Current Converter: {0}₵ unpaid. It's billed again tonight.	La compañía eléctrica cortó tu Convertidor de Corriente: {0}₵ sin pagar. Se cobra de nuevo esta noche.
+Not enough cash: {0}₵ of power goes on your power bill ({1}₵ owed), paid tonight.	No tienes suficiente dinero: {0}₵ de energía van a tu factura de luz ({1}₵ adeudados), que se paga esta noche.
+Current Converter power on credit	Energía del Convertidor de Corriente a crédito
+Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.	Sin dinero, el Convertidor de Corriente sigue funcionando: lo que consume va a la factura de luz, que se paga por la noche. Una factura que no puedes pagar sigue pendiente y el convertidor queda cortado hasta una noche en que se pague. Desactivado: sin dinero no hay energía, como en el juego.
+Georgio helps a friend	Georgio ayuda a un amigo
+When Georgio brings Serpico's letter and he trusts you (a regular who trusts you), you can ask him to feed Serpico as a friend instead of paying or calling in a Lower Levels favour. It costs some of his trust.	Cuando Georgio trae la carta de Serpico y confía en ti (un habitual que confía en ti), puedes pedirle que alimente a Serpico como amigo en vez de pagar o pedir un favor a los Niveles Inferiores. Le cuesta algo de su confianza.
+[Ask Georgio as a friend]	[Pedírselo a Georgio como amigo]
+For you? Georgio does not take money from friends. The crate is on Georgio.	¿Para ti? Georgio no acepta dinero de los amigos. La caja corre por cuenta de Georgio.
+Wholesale buys everything	El precio al por mayor lo compra todo
+When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game.	Cuando un vendedor trae más de lo que cabe en el mostrador, una sola pulsación del botón de mayoreo lo compra todo, siempre que puedas pagarlo. Lo que no quepa en tu lado ni en tu inventario se queda en el suyo, ya tuyo. Desactivado: un mostrador por pulsación, como en el juego.
+People you broke the law with can give you up	Tus cómplices pueden delatarte
+Sell someone contraband, buy contraband or stolen goods from them, or hold them at gunpoint, and if they end up in Security holding they're questioned. A grudge or no reason to protect you and they'll likely give your name; a regular who trusts you rarely does, a loyal one almost never. What they tell goes on your Security file.	Véndele contrabando a alguien, cómprale contrabando o mercancía robada, o apúntale con la escopeta, y si acaba detenido por Seguridad lo interrogan. Con rencor o sin motivo para protegerte, probablemente dé tu nombre; un habitual que confía en ti rara vez lo hace, uno leal casi nunca. Lo que cuente va a tu expediente en Seguridad.
+ was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.	 fue interrogado en el calabozo de Seguridad sobre con quién trata, y no dio tu nombre.
+you sold {them} contraband	le vendiste contrabando
+you bought hot goods from {them}	le compraste mercancía robada
+you held {them} at gunpoint	le apuntaste con la escopeta
+you held {them} at gunpoint more than once	le apuntaste con la escopeta más de una vez
+ gave Security your name.	 le dio tu nombre a Seguridad.
+ was questioned in Security holding and told them 	 fue interrogado en el calabozo de Seguridad y contó que 
+. It's on your file now, and inspections come sooner.	. Ya está en tu expediente, y las inspecciones llegan antes.
+Corridor fixer	Apañador del pasillo
+Find out. ({0}₵)	Averígualo. ({0}₵)
+I asked. Nobody saw a thing, or nobody's saying. Keep your money.	Pregunté. Nadie vio nada, o nadie habla. Guárdate el dinero.
+The fixer says {0} saw someone at your shutter the night your {1} went. When {0} comes in, you can ask.	El apañador dice que {0} vio a alguien en tu persiana la noche que desapareció tu {1}. Cuando {0} venga, puedes preguntarle.
+Give me a minute... {0}. Lives two corridors down, saw someone at your shutter that night.	Dame un minuto... {0}. Vive dos pasillos más abajo, vio a alguien en tu persiana esa noche.
+I'll tell them you want a word. Whether they talk is your business.	Le diré que quieres hablar. Si habla o no, es cosa tuya.
+Not worth it.	No vale la pena.
+Your loss. Literally.	Tú pierdes. Literalmente.
+Heard someone cracked your shutter and walked off with your {0}.	Me dijeron que forzaron tu persiana y se llevaron tu {0}.
+Somebody always sees something down here. For the right money, I find out who.	Aquí abajo siempre alguien ve algo. Por el precio justo, averiguo quién.
+The fixer said you wanted a word. About your shutter, right?	El apañador dijo que querías hablar conmigo. Por tu persiana, ¿no?
+someone	alguien
+Who was it?	¿Quién fue?
+For you? It was {0}. Didn't even try to hide it.	¿Por ti? Fue {0}. Ni intentó esconderlo.
+After how you've treated me? Figure it out yourself.	¿Después de cómo me trataste? Averígualo tú.
+I don't stick my neck out for free.	No me juego el cuello gratis.
+Here. Now talk. ({0}₵)	Toma. Ahora habla. ({0}₵)
+{0}. Carried it out under a tarp like nobody'd notice.	{0}. Lo sacó bajo una lona como si nadie fuera a darse cuenta.
+[Point the shotgun] Name. Now.	[Apuntar con la escopeta] El nombre. Ya.
+Okay! Okay. {0}. It was {0}. Put that down.	¡Vale! Vale. {0}. Fue {0}. Baja eso.
+you pulled a shotgun on them for a name	le apuntaste con una escopeta por un nombre
+Forget it.	Olvídalo.
+Suit yourself.	Como quieras.
+{0} named {1} as the one who took your {2}. When {1} comes in, you can have it out.	{0} señaló a {1} como quien se llevó tu {2}. Cuando {1} venga, podéis arreglarlo.
+What? You're looking at me like I owe you something.	¿Qué? Me miras como si te debiera algo.
+You took my {0}. I want it back.	Te llevaste mi {0}. Lo quiero de vuelta.
+...Fine. Someone told you, huh. Take it. We're square.	...Vale. Alguien te lo contó, ¿eh? Tómalo. Estamos en paz.
+Never touched your junk. Prove it.	Nunca toqué tus trastos. Demuéstralo.
+Give it back or I call Security.	Devuélvelo o llamo a Seguridad.
+Alright, alright! No Security. Here, take it.	¡Vale, vale! Seguridad no. Toma, llévatelo.
+Call them. Your word against mine.	Llámalos. Tu palabra contra la mía.
+[Press the alarm]	[Pulsar la alarma]
+[Point the shotgun] Hand it over.	[Apuntar con la escopeta] Dámelo.
+Easy! Easy... here. Take it. You're crazy, you know that?	¡Tranquilo! Tranquilo... toma. Llévatelo. Estás loco, ¿lo sabías?
+you took your stolen goods back at gunpoint	recuperaste lo robado a punta de escopeta
+Get out. We're not done.	Fuera. Esto no ha terminado.
+Whatever.	Lo que sea.
+You got your {0} back from {1}.	Recuperaste tu {0} de {1}.
+{1} had already sold your {0} and paid you {2}₵ for it.	{1} ya había vendido tu {0} y te pagó {2}₵ por él.
+Burglar caught at corridor shop	Detienen a un ladrón en una tienda del pasillo
+ was arrested at a Lower Levels shop over a break-in, named by a witness.	 fue detenido en una tienda de los Niveles Inferiores por un robo, señalado por un testigo.
+ was arrested for the break-in.	 fue detenido por el robo.
+Security took {0} in on the witness's word and recovered {1}₵ for your {2}. {0} will be held for about {3} days.	Seguridad detuvo a {0} por la palabra del testigo y recuperó {1}₵ por tu {2}. {0} estará detenido unos {3} días.
+Find out who broke in	Averiguar quién entró a robar
+The morning after a burglary, a corridor fixer offers to find a witness for 50 credits. Ask the witness, pay them or put the shotgun on them for a name; then, when the thief comes in, ask for your things back, threaten Security, take it at gunpoint or let it go.	La mañana después de un robo, un apañador del pasillo se ofrece a encontrar un testigo por 50 créditos. Pregúntale al testigo, págale o apúntale con la escopeta para sacarle un nombre; luego, cuando venga el ladrón, pide tus cosas, amenaza con Seguridad, recupéralas a punta de escopeta o déjalo estar.
+Morgue report came in. Your customer was an Aug after all.	Llegó el informe de la morgue. Tu cliente sí era un Aug.
+The autopsy found the implants. You shot an Aug, not a citizen.	La autopsia encontró los implantes. Disparaste a un Aug, no a un ciudadano.
+Shopkeeper. The morgue cleared you. This is yours.	Tendero. La morgue te ha exculpado. Esto es tuyo.
+Manslaughter's off your file. Here's your shotgun.	El homicidio sale de tu expediente. Aquí tienes tu escopeta.
+Case closed. The shotgun goes back to you.	Caso cerrado. La escopeta vuelve contigo.
+No hard feelings. We had to be sure.	Sin rencores. Teníamos que estar seguros.
+An officer brought your shotgun back: the autopsy cleared you.	Un agente te devolvió la escopeta: la autopsia te exculpó.
+An officer brought your shotgun back: Security's investigation on you is under 	Un agente te devolvió la escopeta: la investigación de Seguridad sobre ti está por debajo del 
+ An officer is bringing your shotgun back.	 Un agente te trae la escopeta de vuelta.
+I'll see what I can do. (-	Veré qué puedo hacer. (-
+Your word (-	Tu palabra (-
+Water	Agua
+I keep my nose out of politics.	Yo no me meto en política.
+Smart. Keep it that way.	Listo. Sigue así.
+I don't take orders from the Revolution.	No acepto órdenes de la Revolución.
+Nobody's giving orders. Yet. Remember I asked nicely.	Nadie está dando órdenes. Todavía. Recuerda que lo pedí por las buenas.
+Understood.	Entendido.
+Good. Then we never spoke.	Bien. Entonces nunca hablamos.
+Gladly.	Con gusto.
+Thanks for the warning.	Gracias por el aviso.
+That's the job. Stay sharp.	Es el trabajo. Mantente alerta.
+And how do I know you're the real one?	¿Y cómo sé que tú eres el de verdad?
+Fair question. Check the badge number with the precinct. I'll wait... or I won't. Busy day.	Buena pregunta. Comprueba el número de placa con la comisaría. Espero... o no. Día ocupado.
+Good. Glad he's off the street.	Bien. Me alegra que ya no esté en la calle.
+So are we. Have a quiet day.	A nosotros también. Que tengas un día tranquilo.
+What happens to him now?	¿Y qué le pasa ahora?
+Fraud, impersonating an officer. He'll have a long time to practise his lines.	Fraude, suplantar a un agente. Tendrá mucho tiempo para ensayar sus frases.
+He was wanted. I did what anyone would.	Era un buscado. Hice lo que cualquiera haría.
+Maybe. Not everyone down here would've.	Quizá. No todos aquí abajo lo habrían hecho.
+I didn't want it to end like that.	No quería que terminara así.
+...Yeah. Nobody ever does. I'll tell the others you said so.	...Ya. Nadie quiere nunca. Les diré a los demás que lo dijiste.
+Is there a reason you're telling me this?	¿Hay alguna razón para que me cuentes esto?
+Just thought you should know. People talk.	Solo pensé que deberías saberlo. La gente habla.
+Crimes have witnesses; Wild's fixer works on them	Los crímenes tienen testigos; el apañador de Wild va a por ellos
+Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer no longer wipes your whole file: each night it leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat. Crimes nobody witnessed only lose a little. Off: the game's fixer.	Dispara a alguien en el mostrador y el siguiente cliente ve el cuerpo; quien denuncia tu contrabando también es testigo. El apañador de Wild ya no borra todo tu expediente: cada noche presiona a un testigo por nivel, que puede retirar su declaración (la mayor parte de ese delito desaparece) o negarse y denunciar la amenaza. Los delitos sin testigos solo bajan un poco. Desactivado: el apañador del juego.
+ walked in right after the shooting and saw the body. {They}'ll be Security's witness.	 entró justo después del disparo y vio el cuerpo. Será el testigo de Seguridad.
+Wild's people leaned on them for you	la gente de Wild lo presionó por ti
+Wild's people paid {0} a visit. {0} withdrew the statement about the {1}.	La gente de Wild le hizo una visita a {0}. {0} retiró su declaración sobre {1}.
+Wild's people tried to scare them off	la gente de Wild intentó asustarlo
+Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now.	La gente de Wild presionó a {0}, que no se asustó y le contó a Seguridad que lo amenazaron. La intimidación de testigos ya está en tu expediente.
+killing	la muerte
+contraband	el contrabando
+stolen goods	la mercancía robada
+crime	el delito
+Security. You, with us. The shopkeeper has a witness.	Seguridad. Tú, con nosotros. El tendero tiene un testigo.

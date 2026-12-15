@@ -1,3 +1,83 @@
+pp.046169ef	 backed down. Lower Levels reputation -2.
+pp.fc721a62	{0} backed down from the shotgun and won't come about {1} again.
+pp.0876a2b8	{They} went to Security anyway, the moment {they} were out the door.
+pp.3d9ed8d2	{They} kept away from Security, out of fear.
+pp.64c502d7	 The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2.
+pp.7a4f9134	 ran to Security. Lower Levels reputation -3.
+pp.ff936607	 called your bluff. Lower Levels reputation -3.
+pp.0ce827fe	 ran from the shotgun straight to Security, and told everyone on the way how you answer for {0} (Lower Levels reputation -3).
+pp.61a3bbcf	 stared down the shotgun over {0}, went to Security, and {they}'ll be back. Lower Levels reputation -3.
+pp.c51ad21f	Take this, for 
+pp.3c2a49aa	{They} drew on me first.
+pp.b3d2e4fd	I'm sorry.
+pp.3374c3c3	Sorry. You say it like it weighs something. ...I won't come back for more.
+pp.b9c34afd	Sorry? 
+pp.bb2c16b2	You robbed 
+pp.fdd93b9d	 first. 
+pp.6a5ffad5	Keep it. I'm going to Security.
+pp.722ce1df	 won't come back for more.
+pp.8bf8fca9	 you were sorry about 
+pp.ef93a1ab	. It mended nothing, but 
+pp.0ef342be	{they} won't come back for more. {They} won't forgive you either.
+pp.f160aa20	 didn't believe you.
+pp.e70cf071	 didn't believe you were sorry about 
+pp.12d7f4b7	: you'd robbed 
+pp.c6bd80eb	 before you shot 
+pp.5a53317a	{They} went to Security, and {they}'ll be back.
+pp.7881520b	...For the burial. Not for you.
+pp.6b44a027	Keep your money. I didn't come to sell 
+pp.65ffd91d	 to you.
+pp.6b2d5315	 threw your money back.
+pp.e84ee199	 threw your money back
+pp.2e505b1d	{They} won't deal with you for a couple of weeks.
+pp.d229aebf	You didn't have the money.
+pp.00bf6354	 watched you count out less than you offered for 
+pp.0293418f	, and left.
+pp.67d8db9c	 took the money. -
+pp.ad574cc4	 took 
+pp.42109a20	 credits for 
+pp.5043591e	's burial. 
+pp.d3ffe8b4	{They} still won't forgive you, but {they}'ll trade again in a few days.
+pp.d93de795	That wasn't {them} any more. It was an aug wearing {their} face.
+pp.2e295da7	...The way {they} talked, at the end. The nights {they} didn't sleep. ...I think I knew.
+pp.2730eafa	Don't you dare. 
+pp.efae3cf8	{They} were tired, that's all.
+pp.cc7f2bbf	 won't hear it.
+pp.afe1ebda	 won't believe 
+pp.1a7dd299	 was an aug. Not yet.
+pp.ad78bfc3	...Maybe. I'll ask around. If you're lying, I'll know.
+pp.2767837c	Liar. Everyone on this deck is going to hear what you are.
+pp.4f9a3993	 half believes you, for now.
+pp.12141a85	 half believes 
+pp.1cdf8c6b	 drew on you. 
+pp.4298cc68	{They}'ll ask around.
+pp.eee680ba	 caught your lie. Lower Levels reputation -2.
+pp.101a93e7	 didn't believe 
+pp.313c413d	 drew on you
+pp.e35ce717	: everyone heard you'd held 
+pp.f8d99ae4	 at gunpoint first
+pp.5f1d4491	Now the whole corridor hears it from {them}: Lower Levels reputation -2.
+pp.3d553d2b	I'm going. You'll see me again.
+pp.2511cf97	 will be back. Lower Levels reputation -2.
+pp.aa95dd66	You threw 
+pp.1ba066d7	 out. 
+pp.2497abe4	{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.
+pp.70b1f15d	 has
+pp.a411f581	 have
+pp.eda1af0f	 turned on you too.
+pp.24d01e11	glad 
+pp.91c8ac42	 is gone
+pp.b322f36e	 has not come to see you yet about 
+pp.d3837e59	{They} will.
+pp.6197ab88	Touch 
+pp.60712eb0	 and you answer to 
+pp.7bb53370	 told Security what you sold {them}. It's on your file now.
+pp.7758c804	 told Security what you sold them. It's on your file now.
+pp.8137ba5d	' (group weight 
+pp.73dc04ba	I am here to buy some equipments.
+pp.584937df	it's for my new job!
+pp.e9bab7e9	It's in security.
+pp.efa9ea4f	If you don't have any,
 pp.d0d27e5f	I'll find it somewhere else.
 pp.fd5b211f	Wish me luck for my first day!
 pp.cf49bc0d	Security Officer
@@ -40,6 +120,14 @@ pp.2a559d5b	Cultist
 pp.9f29fac4	How much I can get for these?
 pp.37dc99b5	Lower Levels Citizen
 pp.aff7d850	That's all I came to say. Think about it.
+pp.f34cb416	 was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.
+pp.d0f9d992	you sold {them} contraband
+pp.07af0a14	you bought hot goods from {them}
+pp.da17972c	you held {them} at gunpoint
+pp.45958b69	you held {them} at gunpoint more than once
+pp.f4a264b0	 gave Security your name.
+pp.f7a8a2df	 was questioned in Security holding and told them 
+pp.37588bea	. It's on your file now, and inspections come sooner.
 pp.08f7afaa	no roll seen yet
 pp.5ff0cf00	nobody at the counter
 pp.a4c2a14f	, tier 
@@ -160,91 +248,3 @@ pp.f4224a04	Same counter, same face. You haven't moved an inch.
 pp.c6bb2b02	Thought I'd see what's new. Nothing ever is.
 pp.c1e35cd2	Remember me? No? Doesn't matter.
 pp.5ad46cc7	Business has been slow. Yours?
-pp.5bf1f4b3	You've rearranged the shelves. Or I'm going blind.
-pp.4a604722	This place still smells of solder and bad coffee.
-pp.bbc4e8cb	Last time went fine. Let's keep it that way.
-pp.51de23ef	You were the cheapest last time. Still?
-pp.10f0a767	Never been in here before. Someone said you're fair.
-pp.49a1b8f5	New place for me. Don't make me regret it.
-pp.9368675d	Found you by accident. Took the wrong corridor.
-pp.6d086afc	So this is the shop people keep mentioning.
-pp.731dc581	First time here. Is it always this quiet?
-pp.3215d73e	A friend pointed me your way. We'll see if they owe me a drink.
-pp.dcd722b6	Didn't know there was a shop down this corridor.
-pp.185c0eff	I'm told you don't ask too many questions.
-pp.beb9a89f	You killed {kin}. I came anyway. That should tell you how desperate things are.
-pp.df062ead	{kin} was my {rel}. I want you to remember that while you count my change.
-pp.0520cb6d	Every time I see this counter I see {kin} on the floor.
-pp.0389c1bd	I'm not here for {kin}. Not today. Today I just need supplies.
-pp.caea1dfc	They buried {kin} with nothing. You know that? Nothing.
-pp.db105465	Don't say you're sorry about {kin}. You don't get to say that.
-pp.f091f174	{kin} is still in a cell because of you. Just so we're clear.
-pp.a915eab4	I visit {kin} on Tuesdays. Through glass. You did that.
-pp.e89698f9	My {rel} says the holding cells are freezing. Thought you should know.
-pp.6ce354d9	{kin} gets out soon. I'd stay behind the counter if I were you.
-pp.669afac0	We lost {kin}. Still setting a plate for {them} out of habit.
-pp.04c53f7b	Haven't been sleeping since {kin} passed.
-pp.b4384d46	{kin} used to shop here, you know. Before.
-pp.8a405903	I'm carrying {kin}'s debts now on top of mine. Life down here.
-pp.5f5a6ab1	{kin} is in holding. I'm trying to put together enough for a lawyer.
-pp.a40fbfbe	Security picked up my {rel}, {kin}. Nobody will tell me what for.
-pp.3f0e8874	I'm saving every credit for {kin}'s release fee.
-pp.9a8ad717	My {rel}, {kin}... {they're} not right lately. Don't sleep. Don't eat. Just smile.
-pp.763d21fb	Something's wrong with {kin}. {They} look{s} at me like {they're} measuring me.
-pp.cc2d1cfd	{kin} came home with new eyes. Says {they're} the same. {They're} not the same.
-pp.7ae059cc	If {kin} comes in here, look closely. Please. Tell me I'm imagining it.
-pp.b8f9a91b	{kin} keeps saying I'd feel better if I let {them} 'help me'. I don't know what that means.
-pp.f5c3274e	{kin} and I are trying to save for a cabin with an actual door.
-pp.37f28033	Shopping for {kin} today. They have expensive taste for someone this broke.
-pp.98a1499d	If {kin} asks, I was never here and I didn't buy anything fun.
-pp.a67dc5a9	{kin} says I spend too much here. {kin} is right.
-pp.31904f73	Anniversary coming up. What do you get someone on this station?
-pp.88f02539	If {kin} comes in, I wasn't here.
-pp.743a0ebc	Ran into {kin} on the stairs. Still hurts.
-pp.6dae2b6b	{kin} kept the good blanket when we split. Petty, but I remember.
-pp.f0de5b67	Don't take {kin}'s side. Everyone takes {kin}'s side.
-pp.527eee7b	My {rel} {kin} keeps asking about you. Says you're alright.
-pp.076335e8	Buying for {kin} as well. Family, you know.
-pp.0cc9fa72	{kin} is sick again. Same cough as last winter.
-pp.35f1cffe	{kin} found work at the docks. First good news in months.
-pp.91e1491d	Got to get back before {kin} worries.
-pp.dcd98fad	{kin} told me to haggle harder. So. I'm haggling.
-pp.3248e431	{kin} said hi. Or something ruder that meant hi.
-pp.f4fb1b32	Me and {kin} are playing cards tonight. Need snacks to lose properly.
-pp.47610d3b	{kin} owes me a favour. I owe {kin} three.
-pp.aa5b3a79	Haven't seen {kin} in a while. If {they} come{s} in, tell {them} to call me.
-pp.cf677260	If you sell anything to {kin}, charge {them} double. For me.
-pp.d4587bd8	{kin} has been telling lies about me on the stairs again.
-pp.9a79635f	Heard {kin} shops here too. Your standards are slipping.
-pp.734b5904	{kin} and I don't share a corridor anymore. Better that way.
-pp.9ce4e041	I owe {kin} money. If {they} ask{s}, you haven't seen me spend any.
-pp.678ab34c	{kin} wants {their} credits back by Friday. Ha.
-pp.94acf34a	Every time I buy something I hear {kin} doing the maths.
-pp.fc7f8571	{kin} still hasn't paid me back. Story of my life.
-pp.a2fbd90c	If {kin} comes in flashing money, it's mine.
-pp.b7294af9	Lent {kin} a hundred. Saw {them} at the noodle bar the same night.
-pp.453ceeca	Since {kin} is gone, the corridor's quieter. Not saying thank you. Just saying.
-pp.f8dae5de	I heard what happened to {kin}. I won't pretend to be sad.
-pp.66ad6d6a	Life's easier without {kin} around. Funny how that works.
-pp.7b29daf2	Your name's not popular with {fac} right now. I came anyway. Quietly.
-pp.8a1ba04e	If anyone from {fac} asks, I was never here.
-pp.022da5d5	People are talking about you on my deck. Not nicely.
-pp.911c210e	I had to take the long way round so nobody saw me come in.
-pp.406493c9	Security's sniffing around this corridor a lot lately.
-pp.f25fa386	Saw an inspector two doors down. Hide anything you don't want found.
-pp.54eff57a	Every checkpoint's doubled. Someone's in trouble, and it's not me.
-pp.e887775d	They searched my bag twice on the way here.
-pp.a61edc0d	Heard you pulled the shotgun on someone over a tab. Half the corridor says good for you. The other half's counting what they owe.
-pp.f6b37a4e	People are saying you'll point a gun at a debtor now. I always pay, just so you know.
-pp.7b178343	Heard you handed a fugitive to Security right at this counter. Some call it civic duty. Some call it something else.
-pp.c6dd0656	My whole block's arguing about you turning that fugitive in. I'm staying out of it.
-pp.4e9355e2	That forger got picked up. Heard it was you who pressed charges. Good. Fakes make everyone look bad.
-pp.473d5adf	One less fake-seller on the deck, and I hear that's your doing.
-pp.2050ce98	Someone's been telling everyone a shopkeeper helped them out when they were broke. Sounded like you.
-pp.4605128a	Heard a story about a shop that gave somebody what they needed on credit, and they came back and paid. Doesn't happen much down here.
-pp.98818cab	They say an aug walked in here wearing someone's face, and you shot it. The family thanked you. Can you imagine being thanked for that?
-pp.19c03e5a	That aug you shot... the family says it hadn't been him for days. I keep looking at my neighbours now.
-pp.cc0280ba	People keep saying their relatives come home wrong. Smiling too much. I don't sleep well anymore.
-pp.bbdd2459	Everyone's got a cousin who's "not themselves" lately. It's not funny anymore.
-pp.ce42316e	An officer got shot at your counter, they say. Security's been in a mood ever since.
-pp.85ba53c8	Heard a Security officer took a bullet in here. Expect a lot more uniforms.

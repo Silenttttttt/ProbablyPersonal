@@ -7,16 +7,20 @@ using System.Runtime.CompilerServices;
 // At the end of their opening lines the player picks an answer (the game's own
 // choice cards, as the Blackmailer uses). Each answer has its own outcome:
 //
-//   "I'll see what I can do."   a promise. Keep it (at least a third of what
-//                               they need) and it pays more than plain help;
-//                               a token or nothing is worse than a refusal,
-//                               and they and their people remember.
+//   "I'll see what I can do. (-20%)"  a promise: what they need is 20% off
+//                               this visit. Keep it (sell or give at least a
+//                               third of what they need) and it pays more than
+//                               plain help; nothing is worse than a refusal,
+//                               and they and their people remember. Only when
+//                               there's no real offer below (at cost, the
+//                               clinic, a bed, talking them down).
 //   "I'm sorry. I don't have anything for you." / "I'm sorry. I can't help you today."
-//                               an honest no. Costs nothing when you truly
-//                               had nothing they need, little when you did.
-//   "Not my problem."           cold. Their faction and people hear it, and
-//                               help given afterwards earns half. The black
-//                               market respects a straight no.
+//                               an honest no: they leave. Costs nothing when
+//                               you truly had nothing they need, little when
+//                               you did.
+//   "Not my problem."           cold: they leave. Their faction and people
+//                               hear it. The black market respects a straight
+//                               no.
 //   "Tell me more."             who they are and who they are tied to.
 //   plus one answer per plea where it makes sense: pay the clinic queue for
 //   the sick child, talk the lover down, pay a clinic bed for the addict, ask
@@ -110,7 +114,13 @@ public static class PleaTalk
         // matters more than the promise when bubbles are short.
         bool empty = matching == 0;
         List<Option> opts = new List<Option>();
-        opts.Add(new Option { Icon = "ok", Label = Tr.T("I'll see what I can do."), Next = Reply(id, "promise", p), Act = () => Set(id, "promise"), Keep = empty ? 50 : 90 });
+        // The promise is a real offer: what they came for is cheaper for this
+        // visit (PromisePercent off). With nothing to sell them it stays a
+        // plain promise.
+        string promise = empty ? Tr.T("I'll see what I can do.") : Tr.T("I'll see what I can do. (-") + PromisePercent + "%)";
+        Dialogue promiseNext = Reply(id, "promise", p);
+        promiseNext.SetText("PLAYER", promise);
+        Option vow = new Option { Icon = "ok", Label = promise, Next = promiseNext, Act = () => { Set(id, "promise"); if (!empty) Discount(c, PromisePercent, "mc_promise_price", Tr.T("Your word (-") + PromisePercent + "%)"); }, Keep = empty ? 50 : 90 };
         Option more = new Option { Icon = "question", Label = MoreLabel, Next = MoreAbout(c), Act = () => Set(id, "asked"), Keep = 10 };
         opts.Add(more);
 
@@ -155,21 +165,24 @@ public static class PleaTalk
                 break;
         }
 
+        // A real offer (at cost, the clinic, a bed, talking them down)
+        // replaces the vague promise.
         if (special != null)
         {
             special.Keep = special.Enabled == null || special.Enabled() ? 70 : 30;
             opts.Add(special);
         }
+        else
+        {
+            opts.Insert(0, vow);
+        }
 
         // The honest no always fits: without it "Not my problem." was the
         // only way to say no. The vague promise gives way to real offers.
-        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Reply(id, empty ? "nothing" : "cant", p), Act = () => Set(id, "honest"), Keep = 95 });
-        if (special != null)
-        {
-            opts[0].Keep = Math.Min(opts[0].Keep, 60);
-        }
+        // A no sends them on their way: they go and try elsewhere.
+        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Goes(Reply(id, empty ? "nothing" : "cant", p)), Act = () => Set(id, "honest"), Keep = 95 });
         // Always kept: the trade lock looks for it.
-        opts.Add(new Option { Icon = "cancel", Label = ColdLabel, Next = Reply(id, "cold", p), Act = () => Set(id, "cold"), Keep = 100 });
+        opts.Add(new Option { Icon = "cancel", Label = ColdLabel, Next = Goes(Reply(id, "cold", p)), Act = () => Set(id, "cold"), Keep = 100 });
 
         // The dialogue box has a fixed number of choice bubbles; one choice
         // too many throws inside the game. Drop the least needed first
@@ -272,6 +285,19 @@ public static class PleaTalk
         ask.AddChoice(card, label, "", next, () => ModSafety.Try("PleaTalk.Choice", act), enabled);
     }
 
+    // After their last line they leave.
+    private static Dialogue Goes(Dialogue d)
+    {
+        Dialogue end = d;
+        while (end.nextDialogue != null)
+        {
+            end = end.nextDialogue;
+        }
+
+        end.SetEndAction(() => ModSafety.Try("PleaTalk.Goes", () => DialogUIManager.Instance.CurrentClientLeave()));
+        return d;
+    }
+
     private static Dialogue Line(string player, string client)
     {
         Dialogue d = new Dialogue();
@@ -370,27 +396,35 @@ public static class PleaTalk
 
     private static string KindLabel(string id)
     {
-        return (id == "sickLowers" ? Tr.T("Medicine") : id == "thirstySpacer" ? "Water" : Tr.T("Food")) + Tr.T(" at cost for you. (-") + KindPercent + "%)";
+        return (id == "sickLowers" ? Tr.T("Medicine") : id == "thirstySpacer" ? Tr.T("Water") : Tr.T("Food")) + Tr.T(" at cost for you. (-") + KindPercent + "%)";
     }
+
+    public const int PromisePercent = 20;
 
     // What they came for is 40% off for this visit: the game's own price
     // modifier, put on each of your items they'd buy.
+
     private static void KindPrice(StoreClient c, string id)
     {
         Set(id, "kind");
-        // Whatever they'd buy (the game's own check), so it matches their needs exactly.
+        Discount(c, KindPercent, "mc_kind_price", Tr.T("Kind price (-") + KindPercent + "%)");
+    }
+
+    // Whatever they'd buy (the game's own check), so it matches their needs exactly.
+    private static void Discount(StoreClient c, int percent, string feature, string label)
+    {
         Action<GameItem> mark = item =>
         {
-            if (item != null && GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID("mc_kind_price") == null && c.IsClientBuyingThisItem(item))
+            if (item != null && GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID(feature) == null && c.IsClientBuyingThisItem(item))
             {
                 ItemFeature f = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
-                f.identifier = "mc_kind_price";
-                f.category = "mc_kind_price";
+                f.identifier = feature;
+                f.category = feature;
                 f.valueStage = ItemFeature.ValueStage.Final;
-                f.SetPublicDisplay(Tr.T("Kind price (-") + KindPercent + "%)");
-                f.SetActualDisplay(Tr.T("Kind price (-") + KindPercent + "%)");
+                f.SetPublicDisplay(label);
+                f.SetActualDisplay(label);
                 f.isFeatureMatch = true;
-                f.SetPreExposedValueMod(-KindPercent);
+                f.SetPreExposedValueMod(-percent);
                 item.AddItemFeature(f);
             }
         };

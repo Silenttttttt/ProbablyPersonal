@@ -3,22 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
-// Filament makes the Bottle Printer cheaper. Without it the printer works as
-// in the game (4, 5 and 9 kJ a bottle, more than buying the bottle costs).
+// The Bottle Printer runs on filament (the game's own cost was 4, 5 and 9 kJ a
+// bottle, more than buying the bottle costs).
 // Drop 3D Printing Filament (48 units) or a Filament Spool (48 per filament
 // wound on it) on the printer to load it: while it has enough, a print draws
 // 1, 1 or 2 kJ and uses 3, 6 or 13 units (0.25 credits each), so a printed
 // bottle costs about 70% of buying one through a Current Converter. Filament
-// is scarce, so it is never required.
+// is required: without enough, nothing prints.
 //
 // Power: a Current Converter pays for the print with your cash (or your
-// reactor's stored charge). Whatever a print drew through a converter that
-// nobody paid for goes on a tab, billed when the night passes.
+// reactor's stored charge). Short on cash, it goes on the power bill
+// (PowerBillPatch), paid when the night passes.
 public static class BottleFilament
 {
     public const string Tag = "PP_BOTTLE_FILAMENT_INT";
     public const int PerPlastic = 48;   // 0.25 credits a unit
-    public const int Capacity = 2400;   // 50 filament
+    public const int Capacity = 96;     // the reel: two filaments (the box holds one more item)
 
     public static bool On { get { return Features.Enabled("bottle_filament"); } }
 
@@ -51,7 +51,10 @@ public static class BottleFilament
 
     public static void Set(GameItem printer, int units)
     {
-        printer.ModifyTag(Tag, s => s.Enable().SetInt(Math.Max(0, Math.Min(Capacity, units))), false);
+        // Older versions let the reel hold up to 2400: a reel already past
+        // the cap keeps what it has and just isn't topped up.
+        int cap = Math.Max(Capacity, Units(printer));
+        printer.ModifyTag(Tag, s => s.Enable().SetInt(Math.Max(0, Math.Min(cap, units))), false);
     }
 
     public static int CostOf(string bottleId)
@@ -123,30 +126,52 @@ public static class BottleFilament
         material.onThisTargetItemFunc = (Action<GameItem, GameItem>)Delegate.Combine(material.onThisTargetItemFunc, new Action<GameItem, GameItem>(Load));
     }
 
-    // ---- the power tab ----
-    public static int Tab;   // credits owed for unpaid converter draw, billed overnight
+    // ---- the power bill ----
+    // Power a Current Converter supplies while you're short on cash goes on
+    // the bill (PowerBillPatch); it's paid when the night passes. Whatever
+    // can't be paid stays on it, and the power company cuts the converter
+    // off until a night when it's paid in full.
+    public static int Tab;      // credits owed
+    public static bool CutOff;  // a night's bill went unpaid
 
-    public static void Save(Dictionary<string, string> d) { d["MoreConsequences.BottleTab"] = Tab.ToString(); }
+    public static void Save(Dictionary<string, string> d)
+    {
+        d["MoreConsequences.BottleTab"] = Tab.ToString();
+        d["MoreConsequences.PowerCutOff"] = CutOff ? "1" : "0";
+    }
 
     public static void Load(Dictionary<string, string> d)
     {
         string v;
         Tab = d != null && d.TryGetValue("MoreConsequences.BottleTab", out v) && int.TryParse(v, out Tab) ? Tab : 0;
+        CutOff = d != null && d.TryGetValue("MoreConsequences.PowerCutOff", out v) && v == "1" && Tab > 0;
     }
 
-    public static void Reset() { Tab = 0; }
+    public static void Reset() { Tab = 0; CutOff = false; }
 
     public static void BillNight()
     {
         if (Tab <= 0)
         {
+            CutOff = false;
             return;
         }
 
         int bill = Tab;
-        Tab = 0;
-        Aftermath.TakeCash(bill);
-        Notice.Log(string.Format(Tr.T("The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter."), bill), Notice.Neutral);
+        int took = Aftermath.TakeCash(bill);
+        Tab = bill - took;
+        if (Tab <= 0)
+        {
+            Tab = 0;
+            bool was = CutOff;
+            CutOff = false;
+            Notice.Log(string.Format(Tr.T("The power company billed {0}₵ for power your Current Converter drew on credit."), bill)
+                + (was ? Tr.T(" Your converter is back on.") : ""), Notice.Neutral);
+            return;
+        }
+
+        CutOff = true;
+        Notice.Log(string.Format(Tr.T("The power company billed {0}₵ for power your Current Converter drew on credit. You paid {1}₵; {2}₵ is still owed, and your converter is cut off until a night when it's paid."), bill, took, Tab), Notice.Bad);
     }
 }
 
@@ -297,27 +322,12 @@ public static class BottleFilamentPrintPatch
             if (__state.Filament)
             {
                 int need = BottleFilament.CostOf(__state.Bottle);
-                if (BottleFilament.Units(__state.Printer) < need)
-                {
-                    FilamentBox.WindAll(__state.Printer);
-                }
+                FilamentBox.Wind(__state.Printer, need);
 
                 BottleFilament.Set(__state.Printer, BottleFilament.Units(__state.Printer) - need);
                 FilamentBox.Refresh(__state.Printer);
             }
 
-            if (CurrentConverterHelper.IsCurrentConverter(gameItem))
-            {
-                float rate = CurrentConverterHelper.GetRate(gameItem);
-                int due = CurrentConverterHelper.ToCredits(amount, rate);
-                long paid = Math.Max(0, __state.Cash - PlayerStore.Instance.playerCash);
-                int fromReactor = Math.Max(0, __state.Reactor - ReactorHelper.GetStoreEnergy());
-                int unpaid = due - (int)paid - CurrentConverterHelper.ToCredits(fromReactor, rate);
-                if (unpaid > 0)
-                {
-                    BottleFilament.Tab += unpaid;
-                }
-            }
         });
     }
 }
@@ -385,7 +395,7 @@ public static class BottleFilamentTooltipPatch
                 builder.AddLine(LocHelper.GetLocalizedMechanic("mech_bottle_printer_tooltip_upgrade", up - 3, 6), true, RenderHandler.ColorPalette.LightOrange);
             }
 
-            builder.AddLine(string.Format(Tr.T("Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament."), BottleFilament.Total(item), BottleFilament.Capacity), true, RenderHandler.ColorPalette.LightOrange);
+            builder.AddLine(string.Format(Tr.T("Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament."), BottleFilament.Units(item), BottleFilament.Capacity), true, RenderHandler.ColorPalette.LightOrange);
             return false;
         }, true);
     }
@@ -520,9 +530,9 @@ public static class FilamentBox
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameGridInventory, MachineryText> Labels =
         new System.Runtime.CompilerServices.ConditionalWeakTable<GameGridInventory, MachineryText>();
 
-    public static string Label(int units)
+    public static string Label(int reel)
     {
-        return string.Format(Tr.T("Filament: {0}/{1}"), units, BottleFilament.Capacity);
+        return string.Format(Tr.T("Filament: {0}/{1}"), reel, BottleFilament.Capacity);
     }
 
     // The game's window plus a Filament panel (its storage comes after the
@@ -534,7 +544,11 @@ public static class FilamentBox
         MachineryButton small = new MachineryButton(LocHelper.GetLocalizedMechanicOrDefault("mech_bottle_printer_btn_print_small", "Print Small Bottle"));
         MachineryButton normal = new MachineryButton(LocHelper.GetLocalizedMechanic("mech_bottle_printer_btn_print_normal"));
         MachineryButton large = new MachineryButton(LocHelper.GetLocalizedMechanic("mech_bottle_printer_btn_print_large"));
-        GameGridInventory box = new GameGridInventory(3, 3);
+        // The game greys these out until the printer is upgraded and never
+        // says why on the button itself.
+        normal.SetDescription(Tr.T("Unlocked by upgrading the printer: drop 3 Common Electronics on it."));
+        large.SetDescription(Tr.T("Unlocked by upgrading the printer: drop 9 Common Electronics on it (3 for the Bottle, 6 more for this)."));
+        GameGridInventory box = new GameGridInventory(3, 3); // a Filament Spool is 3x3 (3D Printing Filament 2x2)
         MachineryText label = new MachineryText(Label(0), 6, TMPro.HorizontalAlignmentOptions.Center, false);
         Labels.Add(box, label);
         PixelWindow w = MachineHelper.CreateMachineryWindow(isDraggable,
@@ -556,7 +570,7 @@ public static class FilamentBox
         MachineryText label;
         if (box != null && Labels.TryGetValue(box, out label))
         {
-            label.SetText(Label(BottleFilament.Total(printer)));
+            label.SetText(Label(BottleFilament.Units(printer)));
         }
     }
 
@@ -568,8 +582,10 @@ public static class FilamentBox
             return;
         }
 
+        // One item at a time (3D Printing Filament or a Filament Spool of any
+        // size): a print unwinds it onto the reel a filament at a time.
         box.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(item) && BottleFilament.UnitsIn(item) > 0
-            && BottleFilament.Total(printer) + BottleFilament.UnitsIn(item) <= BottleFilament.Capacity;
+            && (box.childItems.Count == 0 || box.childItems.Contains(item));
         box.onSlotAddItemEndFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(box.onSlotAddItemEndFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem added, GameInventory _, SlotMarker __) =>
         {
             // It stays in the box (you can take it back out) until a print
@@ -582,24 +598,65 @@ public static class FilamentBox
         Refresh(printer);
     }
 
-    // A print needs more than the reel holds: wind the box onto it.
-    public static void WindAll(GameItem printer)
+    // A print needs more than the reel holds: unwind the box onto it, one
+    // filament (48 units) at a time.
+    public static void Wind(GameItem printer, int need)
     {
         GameGridInventory box = Box(printer);
-        if (box == null)
+        int guard = 0;
+        while (box != null && BottleFilament.Units(printer) < need && guard++ < 30)
         {
-            return;
-        }
-
-        foreach (GameItem it in box.childItems.ToList())
-        {
-            int add = BottleFilament.UnitsIn(it);
-            if (add > 0)
+            GameItem it = box.childItems.FirstOrDefault(x => BottleFilament.UnitsIn(x) > 0);
+            if (it == null || !TakeOne(it))
             {
-                BottleFilament.Set(printer, BottleFilament.Units(printer) + add);
+                return;
+            }
+
+            BottleFilament.Set(printer, BottleFilament.Units(printer) + BottleFilament.PerPlastic);
+        }
+    }
+
+    // Everything in the box onto the reel (debug only).
+    public static void WindAll(GameItem printer)
+    {
+        Wind(printer, int.MaxValue / 2);
+    }
+
+    // One filament off a stack of 3D Printing Filament or a spool.
+    private static bool TakeOne(GameItem it)
+    {
+        if (it.identifier == "printer_plastic")
+        {
+            if (it.unitCount > 1)
+            {
+                it.unitCount--;
+                it.Validate();
+            }
+            else
+            {
                 it.Destroy();
             }
+
+            return true;
         }
+
+        if (it.identifier == "filament_spool")
+        {
+            int n = MaterialCompactorHelper.GetCount(it);
+            if (n > 1)
+            {
+                it.ModifyTag("COMPACTED_MATERIAL_COUNT_INT", st => st.Enable().SetInt(n - 1), false);
+                it.Validate();
+            }
+            else
+            {
+                it.Destroy();
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }
 
@@ -635,5 +692,95 @@ public static class FilamentBoxWirePatch
     public static void Postfix(GameItem __result)
     {
         ModSafety.Try("FilamentBoxWirePatch.Postfix", () => { if (BottleFilament.On) FilamentBox.Wire(__result); });
+    }
+}
+
+
+// The Current Converter on credit. The game makes you pay each draw in cash
+// during the day and refuses when you can't. Now a draw you can't pay goes on
+// the power bill, paid overnight (BottleFilament.BillNight); an unpaid bill
+// cuts the converter off until it's paid.
+[HarmonyLib.HarmonyPatch(typeof(CurrentConverterHelper), "CanSupply")]
+public static class PowerBillCanPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem converter, int amount, ref bool __result)
+    {
+        if (!Features.Enabled("power_bill"))
+        {
+            return;
+        }
+
+        if (BottleFilament.CutOff)
+        {
+            __result = false;
+            return;
+        }
+
+        if (!__result && converter != null && CurrentConverterHelper.IsOn(converter) && !CurrentConverterHelper.IsBlackedOut() && !CurrentConverterHelper.isNightCycle)
+        {
+            __result = true;
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(CurrentConverterHelper), "Supply")]
+public static class PowerBillSupplyPatch
+{
+    private static float _toldAt = -100f;
+
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(GameItem converter, int amount, ref bool __result)
+    {
+        bool skip = false;
+        bool ok = false;
+        ModSafety.Try("PowerBillSupplyPatch.Prefix", () =>
+        {
+            if (!Features.Enabled("power_bill") || converter == null || CurrentConverterHelper.isNightCycle)
+            {
+                return;
+            }
+
+            if (BottleFilament.CutOff)
+            {
+                skip = true;
+                Tell(string.Format(Tr.T("The power company cut off your Current Converter: {0}₵ unpaid. It's billed again tonight."), BottleFilament.Tab));
+                return;
+            }
+
+            int due = CurrentConverterHelper.ToCredits(amount, CurrentConverterHelper.GetRate(converter));
+            if (PlayerStore.Instance == null || PlayerStore.Instance.CanPay(due) || !CurrentConverterHelper.IsOn(converter) || CurrentConverterHelper.IsBlackedOut())
+            {
+                return;
+            }
+
+            skip = true;
+            ok = true;
+            BottleFilament.Tab += due;
+            Tell(string.Format(Tr.T("Not enough cash: {0}₵ of power goes on your power bill ({1}₵ owed), paid tonight."), due, BottleFilament.Tab));
+        });
+
+        if (skip)
+        {
+            __result = ok;
+            return false;
+        }
+
+        return true;
+    }
+
+    // Once every few seconds: machines draw often.
+    private static void Tell(string text)
+    {
+        float now = UnityEngine.Time.realtimeSinceStartup;
+        if (now - _toldAt < 5f)
+        {
+            return;
+        }
+
+        _toldAt = now;
+        Notice.Toast(text);
     }
 }

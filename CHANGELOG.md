@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.61
+- **Wild's fixer works on witnesses, not your whole file.** The game's fixer took 15–25% plus a flat amount off every crime each night, so a manslaughter charge was gone in days. Now crimes have witnesses: shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Each night the fixer leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat (witness intimidation goes on your file). Crimes nobody witnessed lose only a little a night.
+- **People you broke the law with can give you up.** Sell someone contraband, buy hot goods from them or hold them at gunpoint, and if they end up in Security holding they are questioned: a grudge or no reason to protect you and they'll likely name you; a regular who trusts you rarely does, a loyal one almost never.
+- **Who broke in?** After a burglary a corridor fixer finds you a witness for 50₵. Ask, pay or threaten the witness for a name, then have it out with the thief: ask, threaten Security (and press the alarm), take it back at gunpoint, or let it go.
+- **Georgio helps a friend.** With Serpico's letter, a Georgio who trusts you feeds Serpico on the house, for some of his trust.
+- **Wholesale buys everything.** One press buys every stock page a big seller brought (Juan's food took several presses). What finds no room stays on their side, already yours.
+- **Power on credit.** Short on cash, a Current Converter still runs; what it draws goes on the power bill, paid overnight. An unpaid bill stays owed and cuts the converter off until it's paid.
+- **Filament box:** one item at a time, and the reel holds two filaments (96 units, was 2400). A print unwinds the box a filament at a time. A reel already past 96 keeps what it has.
+- **The printer's locked buttons say why** (Common Electronics upgrades).
+- **Plea answers mean something.** "I'll see what I can do" is now a real 20% off what they need, and gives way to a concrete offer (at cost, the clinic, a bed). "I can't help you today" and "Not my problem" send them away.
+- **Messengers can be answered.** The neighbour about James Bailey, the Revolution contact about Lafleur and the officer about the fake inspector get a few answers, then leave.
+- **An officer brings the shotgun back** every time Security returns it, including when the autopsy clears you; the confiscation notice says the autopsy can bring it back.
+- **Sellers ask once.** A seller whose line already asks for what they want (alcohol or cigarettes) no longer asks again.
+- **The Underground Exchange warns you** when the Black Market distrusts you: your trash won't be traded and the janitor will take it.
+
 ## 1.0.60
 - **Threaten the Trade Board official instead of shooting her.** Raising the shotgun at her showed the shopkeeper hold-up menu ("Hand it over", "Better prices"), which made no sense for an official. She has her own answers now: on the permit visit, "Wipe what I owe. Now." clears the bribe she's owed, and "Get out. You never came here." sends her away with the permit unpaid, as if you'd refused it. Once she's out she reports the threat (on your file, Upper Levels and Security think less of you), unless she has taken two or more of your bribes: then reporting you would expose her, and she stays quiet. "[Pull the trigger]" is still there.
 - **The old answers no longer linger when you raise the gun.** The choices that were on screen before (like "[Refuse]") went away only once the new talk replaced them.

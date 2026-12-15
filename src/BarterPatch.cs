@@ -262,7 +262,13 @@ public static class Barter
 
         Dialogue line = new Dialogue();
         line.SetText(c.displayName, offers[Rng.Next(offers.Length)]);
-        line.nextDialogue = at.nextDialogue;
+        // Some sellers already ask for it in their own words on the next line
+        // (Gus: "And do you have alcohol or cigarettes?"). Ours says the same
+        // and more, so it takes that line's place instead of asking twice.
+        Dialogue next = at.nextDialogue;
+        bool asks = next != null && (next.choices == null || next.choices.Count == 0) && next.startAction == null && next.endAction == null
+            && next.title == at.title && !string.IsNullOrEmpty(next.plainText) && next.plainText.Trim().EndsWith("?");
+        line.nextDialogue = asks ? next.nextDialogue : next;
         at.nextDialogue = line;
     }
 

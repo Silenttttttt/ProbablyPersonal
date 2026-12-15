@@ -1,0 +1,11 @@
+pp.fa3c45e5	Les crimes ont des témoins ; l'arrangeur de Wild s'en occupe
+pp.a7200a42	Abattez quelqu'un au comptoir et le client suivant voit le corps ; un acheteur qui signale votre contrebande est aussi témoin. L'arrangeur de Wild n'efface plus tout votre dossier : chaque nuit, il fait pression sur un témoin par niveau, qui peut retirer sa déposition (l'essentiel de ce crime disparaît) ou refuser et signaler la menace. Les crimes sans témoin ne baissent qu'un peu. Désactivé : l'arrangeur du jeu.
+pp.a0a8edea	 est entré juste après le coup de feu et a vu le corps. Ce sera le témoin de la Sécurité.
+pp.96a2b636	les gens de Wild ont fait pression sur lui pour vous
+pp.92c68ed3	Les gens de Wild ont rendu visite à {0}. {0} a retiré sa déposition sur {1}.
+pp.be4946a6	les gens de Wild ont tenté de l'intimider
+pp.0b9e168c	Les gens de Wild ont fait pression sur {0}, qui ne s'est pas laissé intimider et a dit à la Sécurité avoir été menacé{e}. L'intimidation de témoin est dans votre dossier.
+pp.15d44dc7	le meurtre
+pp.304b0f53	la contrebande
+pp.1da0e538	les marchandises volées
+pp.a20702f5	le crime

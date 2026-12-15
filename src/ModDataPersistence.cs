@@ -128,6 +128,8 @@ public static class ModDataPersistence
         NightShift.Reset();
         ChengStory.Reset();
         BlackmailStory.Reset();
+        BreakIn.Reset();
+        Witnesses.Reset();
         Report.Reset();
         BottleFilament.Reset();
         Confiscation.Reset();
@@ -157,6 +159,8 @@ public static class ModDataPersistence
         NightShift.Save(modData);
         ChengStory.Save(modData);
         BlackmailStory.Save(modData);
+        BreakIn.Save(modData);
+        Witnesses.Save(modData);
         BottleFilament.Save(modData);
         Confiscation.Save(modData);
     }
@@ -182,6 +186,8 @@ public static class ModDataPersistence
         BillyStory.Load(modData);
         ChengStory.Load(modData);
         BlackmailStory.Load(modData);
+        BreakIn.Load(modData);
+        Witnesses.Load(modData);
         BottleFilament.Load(modData);
         NightShift.Load(modData);
         Confiscation.Load(modData);
