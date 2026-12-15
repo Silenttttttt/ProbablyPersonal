@@ -186,7 +186,9 @@ public static class PleaTalk
         // The honest no always fits: without it "Not my problem." was the
         // only way to say no. The vague promise gives way to real offers.
         // A no sends them on their way: they go and try elsewhere.
-        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Goes(Reply(id, empty ? "nothing" : "cant", p)), Act = () => Set(id, "honest"), Keep = 95 });
+        // With few bubbles (the public game has fewer than the beta), a way
+        // to help outranks the polite no: "Not my problem." is always there.
+        opts.Add(new Option { Icon = "cancel", Label = empty ? NothingLabel : CantLabel, Next = Goes(Reply(id, empty ? "nothing" : "cant", p)), Act = () => Set(id, "honest"), Keep = usable ? 60 : 95 });
         // Always kept: the trade lock looks for it.
         opts.Add(new Option { Icon = "cancel", Label = ColdLabel, Next = Goes(Reply(id, "cold", p)), Act = () => Set(id, "cold"), Keep = 100 });
 
@@ -218,11 +220,15 @@ public static class PleaTalk
         }
     }
 
+    // Debug: pretend the dialogue box has only this many choice bubbles (0 = real count).
+    public static int ForceMax;
+
     public static int MaxChoices()
     {
         DialogUIManager ui = DialogUIManager.Instance;
         int n = ui != null && ui.dialogChoiceBubbles != null ? ui.dialogChoiceBubbles.Count : 0;
-        return n > 0 ? n : 3;
+        n = n > 0 ? n : 3;
+        return ForceMax > 0 ? Math.Min(n, ForceMax) : n;
     }
 
     // For the self-test: the answers a plea from this client would offer.

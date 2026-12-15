@@ -343,6 +343,10 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "bubbles":
+                // bubbles <n>: act as if the dialogue box had only n choice bubbles (0 = real).
+                int.TryParse(rest, out PleaTalk.ForceMax);
+                return "choice bubbles: " + PleaTalk.MaxChoices() + " (forced " + PleaTalk.ForceMax + ")";
             case "cash":
             {
                 // cash <n>: set the till to n credits.

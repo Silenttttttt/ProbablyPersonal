@@ -292,6 +292,15 @@ public static class Gunpoint
             return new Dialogue().SetText("CLIENT", One(Tr.T("Again?! That's it. I'm leaving."), Tr.T("Not twice. I'm going, I'm going."), Tr.T("You're out of your mind. I'm done here."), Tr.T("Enough! Keep your shop!"), Tr.T("Fine. You win. I'm gone.")));
         }
 
+        // Without room for "Get out" and the trigger, keep the game's own
+        // reaction: the gun stays up and a click fires (1.0.76: it used to
+        // roll an answer for you and lower the gun, so you couldn't shoot).
+        int max = MaxChoices();
+        if (max < 2)
+        {
+            return vanilla;
+        }
+
         s.Raised = true;
         Ensure();
         // During the talk a click moves it on, not the trigger: the
@@ -305,40 +314,37 @@ public static class Gunpoint
         Dialogue head = new Dialogue();
         Dialogue ask = head.SetText("CLIENT", Reaction(c, p));
 
-        int max = MaxChoices();
-        if (max < 2)
-        {
-            // No choice cards available here: the customer reads the room.
-            Branch rolled = Rng.Next(100) < 50 ? RobBranch(c, p, s, nerve, goods) : OutBranch(c, p, s);
-            Action act = rolled.Act;
-            ask.SetNextDialogue(rolled.Line.nextDialogue.SetStartAction(() => ModSafety.Try("Gunpoint.Rolled", act)));
-            return head;
-        }
 
         ask = ask.NextDialogue().SetText("CLIENT", One(Tr.T("What do you want?"), Tr.T("...What do you want from me?"), Tr.T("Say it, then."), Tr.T("Well? What is it?"), Tr.T("Name it.")));
+        // "Get out" and the trigger always fit; the rest fill what room the
+        // dialogue box has (the public game has fewer choice bubbles than the
+        // beta): robbing first, then a debt, then a better price.
         int owed = DebtCollect.Owed(p);
-        int room = max;
-        if (owed > 0)
+        bool trigger = CanTrigger(c);
+        int room = max - 1 - (trigger ? 1 : 0);
+        bool rob = room-- > 0;
+        bool debt = owed > 0 && room-- > 0;
+        bool deal = tradeable && room-- > 0;
+        if (debt)
         {
             Action debtAct;
             bool refused;
             string said = DebtCollect.Threat(c, p, out debtAct, out refused);
             AddOption(ask, "coin", new Branch(Line(Tr.T("Pay what you owe. (") + owed + "₵)", said), () => { s.Outcome = refused ? "defied" : "debt"; debtAct(); }));
-            room--;
         }
 
-        AddOption(ask, "coin", RobBranch(c, p, s, nerve, goods));
-        if (tradeable && room >= 3)
+        if (rob)
+        {
+            AddOption(ask, "coin", RobBranch(c, p, s, nerve, goods));
+        }
+
+        if (deal)
         {
             AddOption(ask, "ok", DealBranch(c, p, s, nerve));
         }
 
         AddOption(ask, "cancel", OutBranch(c, p, s));
-        if (room >= 4 || (!(tradeable && room >= 3) && room >= 3))
-        {
-            AddTrigger(ask, c);
-        }
-
+        AddTrigger(ask, c);
         return head;
     }
 
@@ -376,6 +382,7 @@ public static class Gunpoint
 
         bool dares = Rng.Next(100) < Kin.DareOdds(p);
         string threat = string.Format(Tr.T("Let it go. Or you join {0}."), first);
+        if (MaxChoices() >= 2 + (CanTrigger(c) ? 1 : 0))
         AddOption(ask, "question", new Branch(Line(threat, dares
             ? One(string.Format(Tr.T("Then do it. Like you did {0}."), first), Tr.T("You don't scare me. You took that from me too."), Tr.T("I'm not letting it go. Shoot or don't."))
             : One(Tr.T("...Alright. Alright. I'm done. I won't come back."), Tr.T("I'll... let it go. Just let me walk out."), Tr.T("Okay. You win. I never came here."))),
@@ -411,7 +418,7 @@ public static class Gunpoint
         ask = ask.NextDialogue().SetText("CLIENT", One(Tr.T("Say it, then."), Tr.T("What do you want?")));
 
         int owed = PlayerStore.Instance != null && PlayerStore.Instance.storeClientData != null ? PlayerStore.Instance.storeClientData.businessPermitBribeAmount : 0;
-        if (Clerk.IsPermitVisit(c) && owed > 0)
+        if (Clerk.IsPermitVisit(c) && owed > 0 && MaxChoices() >= 2 + (CanTrigger(c) ? 1 : 0))
         {
             AddOption(ask, "coin", new Branch(Line(string.Format(Tr.T("Wipe what I owe. Now. ({0}₵)"), owed), quiet
                 ? Tr.T("...Fine. It's wiped. And we never speak of this, or of the money you've already given me.")
@@ -574,10 +581,17 @@ public static class Gunpoint
         }
     }
 
+    // Same count as the pleas use: when the game doesn't list its choice
+    // bubbles (seen on the public branch), three fit, as the pleas show.
     public static int MaxChoices()
     {
-        DialogUIManager ui = DialogUIManager.Instance;
-        return ui != null && ui.dialogChoiceBubbles != null ? ui.dialogChoiceBubbles.Count : 0;
+        return PleaTalk.MaxChoices();
+    }
+
+    // Whether AddTrigger will add the "[Pull the trigger]" card.
+    private static bool CanTrigger(StoreClient c)
+    {
+        return c != null && !c.nonShootable && DirectoryMaster.Item("cancel", false) != null;
     }
 
     private static Branch RobBranch(StoreClient c, Person p, Standoff s, int nerve, List<GameItem> goods)

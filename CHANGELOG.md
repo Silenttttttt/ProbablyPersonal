@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.76
+- **You can shoot again on the public game.** When the mod couldn't read how many answer bubbles the dialogue box has (the public branch), raising the gun rolled an answer for you: the customer said a line, the gun went down and they walked, and clicking only moved the talk on. Now the hold-up assumes three, as the pleas do, and with fewer than two the game's own reaction stays and a click fires.
+- **"Get out" and "[Pull the trigger]" always fit in a hold-up.** With three bubbles the trigger was the one left out (rob, better prices, get out). Now robbing, a debt and better prices fill whatever room is left after those two. The family reckoning and the Trade Board official work the same way.
+- **With few bubbles, pleas keep a way to help.** At three bubbles a desperate addict showed the bed and two no's. Now it's "I'll see what I can do", the bed (or clinic) and "Not my problem."; the polite no gives way first.
+
 ## 1.0.75
 - **You can sell to someone pleading again.** Since 1.0.65 the detox bed, the clinic place, "Sit down. Talk to me first." and calling Security replaced "I'll see what I can do", the answer that leads into selling them what they came for. So a desperate addict could only be bought a bed or turned away. The promise is back beside those offers. Only selling at cost to the hungry, thirsty or sick still takes its place, since that is itself the sale.
 
