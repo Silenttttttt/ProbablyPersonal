@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.69
+- **Necks on all six extra female engineer faces match their skin.** They all kept the overalls body's own dark neck shading; on lighter faces (the gas-mask one, and the one fixed in 1.0.68) it looked like a hole. Each neck is now shaded from that face's own skin.
+
 ## 1.0.68
 - **Fixed a made-up engineer face with no neck.** The pale-skinned engineer in teal overalls had the body's dark neck shading under a light face, so the head looked like it floated over a hole. The neck now matches her skin.
 
