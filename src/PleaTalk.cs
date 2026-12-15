@@ -165,19 +165,20 @@ public static class PleaTalk
                 break;
         }
 
-        // A real offer (at cost, the clinic, a bed, talking them down)
-        // replaces the vague promise, but only when you can make it: short of
-        // the clinic fee or the bed money, the promise comes back so there is
-        // still a way to help (1.0.74: with three bubbles, a greyed-out offer
-        // left only the two no's).
+        // Only selling at cost replaces the promise: it is itself the sale.
+        // The clinic, a bed, talking them down and Security are other ways to
+        // answer, so the promise (selling them what they came for) stays
+        // beside them (1.0.75: an addict could only get a bed or a no). Short
+        // of the money, the offer is greyed out and drops first.
         bool usable = special != null && (special.Enabled == null || special.Enabled());
+        bool isSale = id == "hungrySpacer" || id == "thirstySpacer" || id == "sickLowers";
         if (special != null)
         {
             special.Keep = usable ? 70 : 30;
             opts.Add(special);
         }
 
-        if (!usable)
+        if (!usable || !isSale)
         {
             opts.Insert(0, vow);
         }

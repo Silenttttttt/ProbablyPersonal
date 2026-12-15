@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.75
+- **You can sell to someone pleading again.** Since 1.0.65 the detox bed, the clinic place, "Sit down. Talk to me first." and calling Security replaced "I'll see what I can do", the answer that leads into selling them what they came for. So a desperate addict could only be bought a bed or turned away. The promise is back beside those offers. Only selling at cost to the hungry, thirsty or sick still takes its place, since that is itself the sale.
+
 ## 1.0.74
 - **Daily Security bulletins.** From day 5, every morning Security posts one rule for the day: a slip on the counter and a story in the paper. No chems to the Lower Levels, all water tested, weapons only to Security, a Black Market curfew, food or medicine rationing, no buying from scavengers, luxury goods for the Upper Levels only. Break it at the counter and you're told at once; about half the time someone saw it (always, if it was Security) and it goes on your file as "Breaking a Security bulletin", which shows up on the next citation. Three clean bulletin days in a row: Security standing +1. Its own switch in the settings; the run summary counts the ones you broke.
 - **"I'll see what I can do" is back when you can't afford the real offer.** Since 1.0.65 a few pleas swap the promise for a concrete offer (pay the clinic 80₵, a detox bed 60₵). With less cash than that the offer was greyed out and only the two no's were left, so you had to turn them away. The promise now shows whenever the offer can't be made.
