@@ -19,6 +19,7 @@ public static class Barter
         public int Step;
         public int Cap;
         public int Start;
+        public int Credit;   // value of wanted goods not yet turned into a step
     }
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, Terms> Deal =
@@ -296,6 +297,11 @@ public static class Barter
             return;
         }
 
+        Credit(c, (int)Math.Round((double)item.GetNegociatedValue()));
+    }
+
+    public static void Credit(StoreClient c, int value)
+    {
         Terms t = TermsFor(c);
         int floor = t.Start - t.Cap;
         if (c.wholesaleDiscount <= floor)
@@ -303,18 +309,24 @@ public static class Barter
             return;
         }
 
-        // A glass shiv is a weapon, but nobody knocks a few percent off a
-        // whole wholesale order for one: only pieces worth something count.
-        if (item.GetNegociatedValue() < MinWorth)
+        // Every MinWorth credits of what they asked for earns a step, however
+        // it's made up: three Nutrifruit seeds or two beers count, a glass
+        // shiv alone doesn't knock a few percent off a whole order.
+        t.Credit += value;
+        Person p = People.Of(c);
+        string who = p != null ? p.Name : c.displayName;
+        if (t.Credit < MinWorth)
         {
-            Person cheap = People.Of(c);
-            Notice.Toast((cheap != null ? cheap.Name : c.displayName) + Tr.T(" shrugs: that one's not worth a better price."));
+            Notice.Toast(who + string.Format(Tr.T(" takes it. Another {0}₵ of what's on the list and the price comes down."), MinWorth - t.Credit));
             return;
         }
 
-        c.wholesaleDiscount = Math.Max(floor, c.wholesaleDiscount - t.Step);
-        Person p = People.Of(c);
-        string who = p != null ? p.Name : c.displayName;
+        while (t.Credit >= MinWorth && c.wholesaleDiscount > floor)
+        {
+            t.Credit -= MinWorth;
+            c.wholesaleDiscount = Math.Max(floor, c.wholesaleDiscount - t.Step);
+        }
+
         Notice.Toast(who + Tr.T(" is pleased: wholesale discount now ") + Math.Abs(c.wholesaleDiscount) + "%.");
     }
 }

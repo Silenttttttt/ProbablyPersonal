@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.58
+- **Cheap goods a wholesale seller asks for add up.** Since 1.0.48 only pieces worth 20₵ or more counted toward their discount, so Nutrifruit seeds (8₵ once the research goes public) and single beers (18₵) never counted. Now every 20₵ of what they asked for earns a step, however it's made up: three seeds or two beers make one, and one cheap piece alone still doesn't buy a discount on the whole order.
+- **"No tab" means no.** A customer who turned down a tab could be asked again until they said yes. Their answer now stands for the visit.
+
 ## 1.0.57
 - **The dead don't report you.** The game books a stolen or contraband sale on your Security file the moment it's made, so a buyer you shot right after the sale still "reported" it. A report now waits until the buyer has walked out alive: shot, killed or taken by Security at the counter, they tell no one. Augs never report.
 

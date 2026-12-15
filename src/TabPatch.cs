@@ -148,10 +148,23 @@ public static class Tab
         "I pay what I have. That's how I keep out of trouble.",
     });
 
+    // Their answer stands for the visit: asking again doesn't change it.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object> Refused =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<StoreClient, object>();
+
     private static void Ask(NegociationUIManager ui, StoreClient c, Person p, int owed)
     {
+        object no;
+        if (Refused.TryGetValue(c, out no))
+        {
+            ui.OnConfirmPanelNo();
+            Notice.Say(p.Name, Tr.T("I said no. No tab."));
+            return;
+        }
+
         if (Rng.Next(100) >= AgreeChance(p))
         {
+            Refused.Add(c, new object());
             ui.OnConfirmPanelNo();
             Notice.Say(p.Name, Refusals[Rng.Next(Refusals.Length)]);
             return;

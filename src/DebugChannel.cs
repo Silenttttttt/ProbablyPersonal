@@ -276,6 +276,19 @@ public static class DebugChannel
                 PlayerStore.Instance.secData.CheckSoldContraband(it, cur);
                 return "sold contraband to " + cur.displayName + " (aug " + cur.isAug + "): crime " + before + " -> " + PlayerStore.Instance.secData.crimeAmount.Sum() + ", waiting " + Report.WaitingCount();
             }
+            case "barterval":
+            {
+                StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                if (cur == null) return "nobody at the counter";
+                var sb = new System.Text.StringBuilder("start " + cur.wholesaleDiscount + "%");
+                foreach (string v in rest.Split(','))
+                {
+                    Barter.Credit(cur, int.Parse(v));
+                    sb.Append(" | +" + v + " -> " + cur.wholesaleDiscount + "%");
+                }
+
+                return sb.ToString();
+            }
             case "srctag":
             {
                 StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
