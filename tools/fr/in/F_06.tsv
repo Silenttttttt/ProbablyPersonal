@@ -5,7 +5,10 @@ pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for
 pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
 pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
 pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
-pp.c0f6bce0	Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.
+pp.80498d17	Not enough filament ({0} of {1} units). Put 3D Printing Filament or a Filament Spool in the printer's Filament box.
+pp.ad92f2c7	Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament.
+pp.65926205	Filament: {0}/{1}
+pp.d5fa1293	Filament
 pp.bc213247	This seller wants something in return, and will cut the price for it.
 pp.cf080bc4	One item (bought)
 pp.6615e31e	One item
@@ -229,4 +232,3 @@ pp.37ddb277	Street demand for knock-offs
 pp.5f812b17	The street calls you a fence.
 pp.68fcc8a0	Thieves and the black market trust you now: friends' prices from thieves, deeper pockets from criminal buyers.
 pp.e9597071	Thieves are starting to trust you.
-pp.b1a0bc17	You buy what they bring and you don't call Security. Thieves give you a friends' price; criminal buyers bring more money.

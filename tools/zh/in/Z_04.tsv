@@ -57,7 +57,10 @@ pp.b0545b1d	The Appraiser Board will ask about your promotion one last time, for
 pp.c943475d	The Appraiser Board will ask again next week. Every time you put them off, the promotion fee goes up.
 pp.d302136b	The Appraiser Board has stopped offering you a promotion. You kept them waiting too long.
 pp.34ca693a	The power company billed {0}₵ for what your Bottle Printer drew through the Current Converter.
-pp.c0f6bce0	Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load.
+pp.80498d17	Not enough filament ({0} of {1} units). Put 3D Printing Filament or a Filament Spool in the printer's Filament box.
+pp.ad92f2c7	Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament.
+pp.65926205	Filament: {0}/{1}
+pp.d5fa1293	Filament
 pp.bc213247	This seller wants something in return, and will cut the price for it.
 pp.cf080bc4	One item (bought)
 pp.6615e31e	One item
@@ -245,6 +248,3 @@ pp.110d2a6d	₵ for
 pp.c5b6d810	. The other 
 pp.e9c35c9f	₵ is due by day 
 pp.9e55d3eb	Fake: half paid
-pp.e957259f	 could only pay half: 
-pp.94daf924	Here. And give me that thing back. We're square.
-pp.6702df16	Didn't know it was bad. We're square.

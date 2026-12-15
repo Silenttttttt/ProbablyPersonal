@@ -307,6 +307,26 @@ public static class DebugChannel
             }
             case "bm":
                 return BlackmailStory.DebugCmd(rest);
+            case "printerwin":
+            {
+                GameItem pr = DebugItems.Give("bottle_printer");
+                if (pr == null) return "no printer";
+                GameItem fil = DebugItems.Give("printer_plastic");
+                GameGridInventory bx = FilamentBox.Box(pr);
+                if (bx != null && fil != null) GraphUtils.TryAcceptAll(bx, fil);
+                pr.contentWindow.SetTitle(pr.GetDisplayName(true));
+                pr.contentWindow.Show();
+                return "opened; box " + (bx != null ? bx.childItems.Count : -1) + ", total " + BottleFilament.Total(pr);
+            }
+            case "spoolfit":
+            {
+                GameItem pr = DirectoryMaster.Item("bottle_printer", true);
+                GameItem sp = MaterialCompactorHelper.CreateCompactedFull("filament_spool");
+                GameGridInventory bx = FilamentBox.Box(pr);
+                return "spool units " + BottleFilament.UnitsIn(sp) + ", fits box " + (bx != null && GraphUtils.CanAccept(bx, sp));
+            }
+            case "bottletest2":
+                return BottleFilamentDebug.Run2();
             case "bottletest":
                 return BottleFilamentDebug.Run();
             case "loc":

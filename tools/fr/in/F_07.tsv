@@ -1,3 +1,4 @@
+pp.b1a0bc17	You buy what they bring and you don't call Security. Thieves give you a friends' price; criminal buyers bring more money.
 pp.35c49b27	Thieves don't count you as a friend any more.
 pp.f3e7979b	The street has stopped calling you a rat. Mostly.
 pp.a6e8834f	Word on the street: you're a rat.
@@ -106,8 +107,8 @@ pp.c9054b2d	Daily water from the tap
 pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
 pp.0c3717f8	Printed bottles aren't shabby
 pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
-pp.0d922269	Filament makes the Bottle Printer cheaper
-pp.902388ef	Load the Bottle Printer with filament (drop 3D Printing Filament or a Filament Spool on it) and each print draws 1, 1 or 2 kJ and uses a little filament instead of the game's 4, 5 or 9 kJ: about 70% of what buying the bottle costs. Without filament it prints as in the game. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: no filament, and no overnight bill.
+pp.f8e83f2c	Bottle Printer runs on filament
+pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.
 pp.2ebeb15d	More station events
 pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
 pp.1e916ba2	Station news and Security mood
@@ -202,5 +203,3 @@ pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the
 pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
 pp.96db570f	I lent 
 pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
-pp.d8695246	 won't pay. Maybe 
-pp.8eadc727	'll pay attention to the right tool. You sell those?

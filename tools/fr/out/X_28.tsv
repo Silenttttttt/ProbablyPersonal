@@ -1,0 +1,6 @@
+pp.80498d17	Pas assez de filament ({0} sur {1} unités). Mettez du filament d'impression 3D ou une bobine de filament dans le bac à filament de l'imprimante.
+pp.ad92f2c7	Filament : {0}/{1} unités. Chaque impression utilise 3, 6 ou 13 unités et tire 1, 1 ou 2 kJ. Chargez-le dans le bac à filament : 48 unités par filament d'impression 3D.
+pp.65926205	Filament : {0}/{1}
+pp.d5fa1293	Filament
+pp.f8e83f2c	L'imprimante à bouteilles marche au filament
+pp.809de758	L'imprimante à bouteilles a besoin de filament : mettez du filament d'impression 3D (48 unités) ou une bobine de filament dans son bac à filament. Chaque impression utilise 3, 6 ou 13 unités et ne tire que 1, 1 ou 2 kJ : une bouteille imprimée coûte environ 70 % du prix d'achat. L'énergie tirée d'un transformateur de courant que personne n'a payée est facturée pendant la nuit. Désactivé : elle imprime à l'énergie seule, comme dans le jeu.

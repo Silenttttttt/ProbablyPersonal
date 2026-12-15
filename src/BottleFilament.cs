@@ -27,9 +27,26 @@ public static class BottleFilament
         return item != null && item.identifier == "bottle_printer";
     }
 
+    // On the reel.
     public static int Units(GameItem printer)
     {
         return printer == null ? 0 : printer.GetTagReadonly(Tag).GetInt();
+    }
+
+    // On the reel plus what's waiting in the Filament box.
+    public static int Total(GameItem printer)
+    {
+        int n = Units(printer);
+        GameGridInventory box = FilamentBox.Box(printer);
+        if (box != null)
+        {
+            foreach (GameItem it in box.childItems)
+            {
+                n += UnitsIn(it);
+            }
+        }
+
+        return n;
     }
 
     public static void Set(GameItem printer, int units)
@@ -182,7 +199,7 @@ public static class BottlePrintPower
             return -1;
         }
 
-        return BottleFilament.Units(printer) >= BottleFilament.CostOf(bottle) ? BottleFilament.PowerOf(bottle) : -1;
+        return BottleFilament.Total(printer) >= BottleFilament.CostOf(bottle) ? BottleFilament.PowerOf(bottle) : -1;
     }
 }
 
@@ -191,20 +208,35 @@ public static class BottleFilamentCanDrawPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
 
-    public static void Prefix(GameItem gameItem, ref int amount)
+    public static bool Prefix(GameItem gameItem, ref int amount, ref bool __result)
     {
         int cost = amount;
         int cheap = -1;
+        bool refuse = false;
         ModSafety.Try("BottleFilamentCanDrawPatch.Prefix", () =>
         {
             GameItem printer;
             string bottle;
             cheap = BottlePrintPower.Cheap(gameItem, cost, out printer, out bottle);
+            // A print needs its filament: without enough, nothing comes out.
+            refuse = bottle != null && cheap < 0;
+            if (refuse)
+            {
+                Notice.Toast(string.Format(Tr.T("Not enough filament ({0} of {1} units). Put 3D Printing Filament or a Filament Spool in the printer's Filament box."), BottleFilament.Total(printer), BottleFilament.CostOf(bottle)));
+            }
         });
+        if (refuse)
+        {
+            __result = false;
+            return false;
+        }
+
         if (cheap >= 0)
         {
             amount = cheap;
         }
+
+        return true;
     }
 }
 
@@ -264,7 +296,14 @@ public static class BottleFilamentPrintPatch
         {
             if (__state.Filament)
             {
-                BottleFilament.Set(__state.Printer, BottleFilament.Units(__state.Printer) - BottleFilament.CostOf(__state.Bottle));
+                int need = BottleFilament.CostOf(__state.Bottle);
+                if (BottleFilament.Units(__state.Printer) < need)
+                {
+                    FilamentBox.WindAll(__state.Printer);
+                }
+
+                BottleFilament.Set(__state.Printer, BottleFilament.Units(__state.Printer) - need);
+                FilamentBox.Refresh(__state.Printer);
             }
 
             if (CurrentConverterHelper.IsCurrentConverter(gameItem))
@@ -325,8 +364,7 @@ public static class BottleFilamentTooltipPatch
             }
 
             int up = MachineBottlePrinter.GetUpgradeCount(item);
-            int have = BottleFilament.Units(item);
-            Func<string, int, int> kj = (id, game) => have >= BottleFilament.CostOf(id) ? BottleFilament.PowerOf(id) : game;
+            Func<string, int, int> kj = (id, game) => BottleFilament.PowerOf(id);
             builder.AddLine(" ");
             builder.AddLine(LocHelper.GetLocalizedMechanic("mech_bottle_printer_tooltip_print_small", kj("small_bottled_water", 4)), true, RenderHandler.ColorPalette.LightCyan);
             if (MachineBottlePrinter.IsNormalUnlocked(item))
@@ -347,7 +385,7 @@ public static class BottleFilamentTooltipPatch
                 builder.AddLine(LocHelper.GetLocalizedMechanic("mech_bottle_printer_tooltip_upgrade", up - 3, 6), true, RenderHandler.ColorPalette.LightOrange);
             }
 
-            builder.AddLine(string.Format(Tr.T("Filament: {0}/{1}. While loaded, prints draw 1, 1 or 2 kJ and use 3, 6 or 13 units instead of 4, 5 or 9 kJ. Drop 3D Printing Filament or a Filament Spool on it to load."), BottleFilament.Units(item), BottleFilament.Capacity), true, RenderHandler.ColorPalette.LightOrange);
+            builder.AddLine(string.Format(Tr.T("Filament: {0}/{1} units. Each print uses 3, 6 or 13 units and draws 1, 1 or 2 kJ. Load it in the printer's Filament box: 48 units per 3D Printing Filament."), BottleFilament.Total(item), BottleFilament.Capacity), true, RenderHandler.ColorPalette.LightOrange);
             return false;
         }, true);
     }
@@ -376,7 +414,7 @@ public static class BottleFilamentDebug
         GameItem printer = DirectoryMaster.Item("bottle_printer", true);
         sb.AppendLine("printer id " + printer.identifier + ", is printer " + BottleFilament.IsPrinter(printer));
         GameSlotInventory slot = GraphUtils.FindChildrenType<GameSlotInventory>(printer).FirstOrDefault();
-        GameGridInventory output = GraphUtils.FindChildrenType<GameGridInventory>(printer).FirstOrDefault();
+        GameGridInventory output = MachineHelper.GetBodyStorage(printer, 1) as GameGridInventory;
         if (slot == null || output == null)
         {
             return "printer inventories not found";
@@ -417,9 +455,38 @@ public static class BottleFilamentDebug
         sb.AppendLine("no filament:");
         round();
         GameItem plastic = DirectoryMaster.Item("printer_plastic", true);
-        sb.AppendLine("can load filament: " + BottleFilament.CanLoad(plastic, printer));
-        plastic.Target(printer);
-        sb.AppendLine("after drop: filament " + BottleFilament.Units(printer) + ", plastic destroyed " + (plastic.parentInventory == null));
+        GameGridInventory box = FilamentBox.Box(printer);
+        sb.AppendLine("filament box: " + (box != null) + ", accepts: " + (box != null && GraphUtils.CanAccept(box, plastic)));
+        if (box != null)
+        {
+            GraphUtils.TryAcceptAll(box, plastic);
+        }
+
+        sb.AppendLine("in the box: " + (box != null ? box.childItems.Count : -1) + ", reel " + BottleFilament.Units(printer) + ", total " + BottleFilament.Total(printer));
+        Kept = printer;
+        KeptRound = round;
+        KeptLog = () => sb.ToString();
+        return sb.ToString();
+    }
+
+    private static GameItem Kept;
+    private static Action KeptRound;
+    private static Func<string> KeptLog;
+
+    public static string Run2()
+    {
+        if (Kept == null)
+        {
+            return "run bottletest first";
+        }
+
+        GameItem printer = Kept;
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        GameGridInventory box = FilamentBox.Box(printer);
+        sb.AppendLine("before printing: reel " + BottleFilament.Units(printer) + ", total " + BottleFilament.Total(printer) + ", box holds " + (box != null ? box.childItems.Count : -1));
+        Action round = KeptRound;
+        Func<string> log = KeptLog;
+        int start = log().Length;
         sb.AppendLine("with filament:");
         round();
         bool night = CurrentConverterHelper.isNightCycle;
@@ -441,6 +508,132 @@ public static class BottleFilamentDebug
         {
             sb.AppendLine("tooltip threw: " + e.GetType().Name + " " + e.StackTrace);
         }
-        return sb.ToString();
+        return sb.ToString() + log().Substring(start);
+    }
+}
+
+// The printer's Filament box, filled like the feed dispenser's container:
+// put 3D Printing Filament or a Filament Spool in, and it's wound onto the
+// printer's reel (units), shown under the box.
+public static class FilamentBox
+{
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameGridInventory, MachineryText> Labels =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<GameGridInventory, MachineryText>();
+
+    public static string Label(int units)
+    {
+        return string.Format(Tr.T("Filament: {0}/{1}"), units, BottleFilament.Capacity);
+    }
+
+    // The game's window plus a Filament panel (its storage comes after the
+    // power slot and the output, so the game's own indexes are unchanged).
+    public static ValueTuple<PixelWindow, GameSlotInventory, GameGridInventory, MachineryButton, MachineryButton, MachineryButton> Window(bool isDraggable)
+    {
+        GameSlotInventory power = new GameSlotInventory();
+        GameGridInventory output = new GameGridInventory(4, 4);
+        MachineryButton small = new MachineryButton(LocHelper.GetLocalizedMechanicOrDefault("mech_bottle_printer_btn_print_small", "Print Small Bottle"));
+        MachineryButton normal = new MachineryButton(LocHelper.GetLocalizedMechanic("mech_bottle_printer_btn_print_normal"));
+        MachineryButton large = new MachineryButton(LocHelper.GetLocalizedMechanic("mech_bottle_printer_btn_print_large"));
+        GameGridInventory box = new GameGridInventory(3, 3);
+        MachineryText label = new MachineryText(Label(0), 6, TMPro.HorizontalAlignmentOptions.Center, false);
+        Labels.Add(box, label);
+        PixelWindow w = MachineHelper.CreateMachineryWindow(isDraggable,
+            MachineHelper.PowerPanel(power),
+            MachineHelper.Panel(LocHelper.GetLocalizedMechanic("mech_bottle_printer_label_output"), output, "output"),
+            MachineHelper.Panel(LocHelper.GetLocalizedMechanic("mech_bottle_printer_label_control"), MachineryStack.Vertical(small, normal, large), "control"),
+            MachineHelper.Panel(Tr.T("Filament"), MachineryStack.Vertical(box, label), "filament"));
+        return new ValueTuple<PixelWindow, GameSlotInventory, GameGridInventory, MachineryButton, MachineryButton, MachineryButton>(w, power, output, small, normal, large);
+    }
+
+    public static GameGridInventory Box(GameItem printer)
+    {
+        return printer == null ? null : MachineHelper.GetBodyStorage(printer, 2) as GameGridInventory;
+    }
+
+    public static void Refresh(GameItem printer)
+    {
+        GameGridInventory box = Box(printer);
+        MachineryText label;
+        if (box != null && Labels.TryGetValue(box, out label))
+        {
+            label.SetText(Label(BottleFilament.Total(printer)));
+        }
+    }
+
+    public static void Wire(GameItem printer)
+    {
+        GameGridInventory box = Box(printer);
+        if (box == null)
+        {
+            return;
+        }
+
+        box.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(item) && BottleFilament.UnitsIn(item) > 0
+            && BottleFilament.Total(printer) + BottleFilament.UnitsIn(item) <= BottleFilament.Capacity;
+        box.onSlotAddItemEndFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(box.onSlotAddItemEndFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem added, GameInventory _, SlotMarker __) =>
+        {
+            // It stays in the box (you can take it back out) until a print
+            // needs it; the label counts it already.
+            ModSafety.Try("FilamentBox.Added", () => Refresh(printer));
+        }));
+        box.onSlotRemoveItemEndFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(box.onSlotRemoveItemEndFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem gone, GameInventory _, SlotMarker __) =>
+            ModSafety.Try("FilamentBox.Removed", () => Refresh(printer))));
+        printer.onLoaded = (Action<GameItem>)Delegate.Combine(printer.onLoaded, (Action<GameItem>)(loaded => ModSafety.Try("FilamentBox.Loaded", () => Refresh(loaded))));
+        Refresh(printer);
+    }
+
+    // A print needs more than the reel holds: wind the box onto it.
+    public static void WindAll(GameItem printer)
+    {
+        GameGridInventory box = Box(printer);
+        if (box == null)
+        {
+            return;
+        }
+
+        foreach (GameItem it in box.childItems.ToList())
+        {
+            int add = BottleFilament.UnitsIn(it);
+            if (add > 0)
+            {
+                BottleFilament.Set(printer, BottleFilament.Units(printer) + add);
+                it.Destroy();
+            }
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(MachineBottlePrinter), "CreateMachineInventoryWindow")]
+public static class FilamentBoxWindowPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(bool isDraggable, ref ValueTuple<PixelWindow, GameSlotInventory, GameGridInventory, MachineryButton, MachineryButton, MachineryButton> __result)
+    {
+        if (!BottleFilament.On)
+        {
+            return true;
+        }
+
+        ValueTuple<PixelWindow, GameSlotInventory, GameGridInventory, MachineryButton, MachineryButton, MachineryButton> r = default(ValueTuple<PixelWindow, GameSlotInventory, GameGridInventory, MachineryButton, MachineryButton, MachineryButton>);
+        bool ok = ModSafety.TryGet("FilamentBoxWindowPatch.Prefix", () => { r = FilamentBox.Window(isDraggable); return true; }, false);
+        if (!ok)
+        {
+            return true;
+        }
+
+        __result = r;
+        return false;
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(MachineBottlePrinter), "BottlePrinter")]
+public static class FilamentBoxWirePatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem __result)
+    {
+        ModSafety.Try("FilamentBoxWirePatch.Postfix", () => { if (BottleFilament.On) FilamentBox.Wire(__result); });
     }
 }

@@ -303,7 +303,7 @@ Story characters the game left unfinished, or never connected, play out in order
 
 ### Bottle Printer
 - **Printed bottles are ordinary bottles.** The game marked every printed bottle Shabby (−75%), which also cut the price of the water inside. Bottles you already own lose the label when the shutter opens.
-- **Filament makes printing cheaper.** In the game a print draws 4, 5 or 9 kJ (a Current Converter turns that into 6, 8 or 14₵), more than buying the bottle. Drop 3D Printing Filament (48 units) or a Filament Spool on the printer to load it, up to 2400 units: while it has enough, a small, standard or large bottle draws 1, 1 or 2 kJ and uses 3, 6 or 13 units, about 70% of the bottle's price. Without filament it prints as in the game. The tooltip shows what's loaded and what each print draws.
+- **The printer runs on filament.** The printer's window has a Filament box, filled like the feed dispenser's container: put 3D Printing Filament (48 units) or a Filament Spool in it, up to 2400 units, and the count shows under the box. Each small, standard or large bottle uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ (the game's prints draw 4, 5 or 9 kJ, which a Current Converter turns into 6, 8 or 14₵, more than buying the bottle), so a printed bottle costs about 70% of buying one. Without enough filament nothing prints, and the printer says how much it has. Filament stays in the box, and can be taken back out, until a print needs it.
 - **No free printing at night.** A Current Converter doesn't charge at night, so the printer printed for nothing. Power it drew that nobody paid for goes on a tab, billed the next morning.
 
 ### Chemistry
