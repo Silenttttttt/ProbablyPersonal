@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.62
+- **The aug takeover can't run away anymore.** By day 55 a run could have 70+ people taken, most of whom never came back to your shop, so you couldn't clean them up and the station fell. Now only people who have been to your shop can be taken, at most one a day (two right after you let one walk out), and it stops spreading while 8 are out there.
+- **The taken come to your shop:** up to two a day who haven't been in since they were taken.
+- **Shooting a hidden aug lowers aug presence at once,** not days later when the morgue reports.
+- **Aug presence alerts:** the paper and a notice at 50, 70, 85 and 95, with a warning that 100 ends the run where it does.
+
 ## 1.0.61
 - **Wild's fixer works on witnesses, not your whole file.** The game's fixer took 15–25% plus a flat amount off every crime each night, so a manslaughter charge was gone in days. Now crimes have witnesses: shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Each night the fixer leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat (witness intimidation goes on your file). Crimes nobody witnessed lose only a little a night.
 - **People you broke the law with can give you up.** Sell someone contraband, buy hot goods from them or hold them at gunpoint, and if they end up in Security holding they are questioned: a grudge or no reason to protect you and they'll likely name you; a regular who trusts you rarely does, a loyal one almost never.

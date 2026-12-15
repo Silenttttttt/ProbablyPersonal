@@ -1177,3 +1177,14 @@ contraband	el contrabando
 stolen goods	la mercancía robada
 crime	el delito
 Security. You, with us. The shopkeeper has a witness.	Seguridad. Tú, con nosotros. El tendero tiene un testigo.
+ At 100 they stop hiding and the station is theirs: the run ends.	 Al llegar a 100 dejan de esconderse y la estación es suya: la partida termina.
+Aug sightings double	Se duplican los avistamientos de Augs
+Security admits it is losing count of the augs on the Lower Levels. Shopkeepers are asked to scan before they serve.	Seguridad admite que ya no lleva la cuenta de los Augs en los Niveles Inferiores. Se pide a los tenderos que escaneen antes de atender.
+Augs walk the corridors	Los Augs recorren los pasillos
+Whole stairwells are said to be taken. Families are locking doors against their own relatives.	Se dice que escaleras enteras han caído. Las familias cierran la puerta a sus propios parientes.
+Station on the brink	La estación al borde del abismo
+Security calls the aug situation critical. Every one left walking brings the day they stop hiding closer.	Seguridad califica la situación de crítica. Cada Aug que sale andando acerca el día en que dejen de esconderse.
+The augs are nearly in control	Los Augs casi tienen el control
+Sources inside Security say the station could fall within days.	Fuentes de Seguridad dicen que la estación podría caer en días.
+Aug presence is at {0}%.	Presencia aug al {0}%.
+Aug presence is at {0}%. Each aug you let walk out raises it, each one you put down lowers it.	Presencia aug al {0}%. Cada Aug que dejas ir la sube, cada uno que abates la baja.

@@ -89,7 +89,9 @@ public static class Infection
 
     private static bool Eligible(Person p)
     {
-        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0;
+        // Only people who have been to your shop at least once: anyone else
+        // is a takeover you could never find.
+        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0 && p.Visits > 0;
     }
 
     // A tracked customer is being queued with person p behind them.
@@ -166,6 +168,14 @@ public static class Infection
         bool hidden = IsOurs(c);
         bool morgue = GoesToMorgue(c);
         bool exposed = c.isAugScanned || !hidden || Rng.Next(100) < Math.Min(90, 50 + 8 * days);
+        // One less aug on the station, whatever Security rules today: the
+        // presence drops now, not when the morgue reports.
+        if (hidden && !p.AugDropped && PlayerStore.Instance != null)
+        {
+            p.AugDropped = true;
+            PlayerStore.Instance.augPresence = Math.Max(0, PlayerStore.Instance.augPresence - Difficulty.Rules.augKillPresenceDrop);
+        }
+
         if (morgue)
         {
             // Security ruled it manslaughter; the autopsy settles it.
@@ -332,7 +342,11 @@ public static class Infection
             int bounty = Bounty();
             store.ModCash(bounty);
             UndoKillStanding();
-            store.augPresence = Math.Max(0, store.augPresence - Difficulty.Rules.augKillPresenceDrop);
+            if (!dead.AugDropped)
+            {
+                dead.AugDropped = true;
+                store.augPresence = Math.Max(0, store.augPresence - Difficulty.Rules.augKillPresenceDrop);
+            }
             tail = Tr.T(" Security dropped the manslaughter charge and paid the aug bounty: +") + bounty + "₵."
                 + (Confiscation.State.Confiscated ? Tr.T(" An officer is bringing your shotgun back.") : "");
             if (Confiscation.State.Confiscated)
@@ -535,6 +549,83 @@ public static class Infection
         }
     }
 
+    public const int MaxTaken = 8;
+
+    // The taken come to your shop: each day up to two who haven't been in
+    // since they were taken (or in the last week) join the line.
+    public static void BringTaken(StoreClientManager manager)
+    {
+        if (!Active() || manager == null)
+        {
+            return;
+        }
+
+        int today = People.Today();
+        List<Person> due = People.State.All.Values
+            .Where(p => Taken(p) && !string.IsNullOrEmpty(p.Archetype) && today - p.AugDay >= 1 && (p.LastDay < p.AugDay || today - p.LastDay >= 6))
+            .OrderBy(p => p.AugDay).Take(2).ToList();
+        foreach (Person p in due)
+        {
+            bool already = manager.clientStack.Any(q => q != null && q.identifier == p.Archetype && q.spriteName != null && (q.spriteName == p.Sprite || q.spriteName == Faces.AugKey(p.Sprite)));
+            if (!already)
+            {
+                FakeTrade.Bring(p, false);
+            }
+        }
+    }
+
+    // The paper and a notice when the aug presence climbs: 50, 70, 85, 95.
+    private static readonly int[] Bands = { 50, 70, 85, 95 };
+
+    public static void Alerts()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null)
+        {
+            return;
+        }
+
+        int now = store.augPresence;
+        int band = 0;
+        foreach (int b in Bands)
+        {
+            if (now >= b)
+            {
+                band = b;
+            }
+        }
+
+        AftermathState st = Aftermath.State;
+        if (band <= st.AugAlertBand)
+        {
+            st.AugAlertBand = band;
+            return;
+        }
+
+        st.AugAlertBand = band;
+        bool ends = Difficulty.Rules.augGameOverAtFullPresence || StartingPerk.IsAugMenace();
+        string tail = ends ? Tr.T(" At 100 they stop hiding and the station is theirs: the run ends.") : "";
+        switch (band)
+        {
+            case 50:
+                News.Add(Tr.T("Aug sightings double"), Tr.T("Security admits it is losing count of the augs on the Lower Levels. Shopkeepers are asked to scan before they serve."), 3);
+                break;
+            case 70:
+                News.Add(Tr.T("Augs walk the corridors"), Tr.T("Whole stairwells are said to be taken. Families are locking doors against their own relatives."), 4);
+                break;
+            case 85:
+                News.Add(Tr.T("Station on the brink"), Tr.T("Security calls the aug situation critical. Every one left walking brings the day they stop hiding closer."), 5);
+                break;
+            default:
+                News.Add(Tr.T("The augs are nearly in control"), Tr.T("Sources inside Security say the station could fall within days."), 5);
+                break;
+        }
+
+        Notice.Post(string.Format(Tr.T("Aug presence is at {0}%."), now),
+            string.Format(Tr.T("Aug presence is at {0}%. Each aug you let walk out raises it, each one you put down lowers it."), now) + tail,
+            band >= 85 ? Notice.Bad : Notice.Neutral);
+    }
+
     // Each morning.
     public static void Spread()
     {
@@ -558,14 +649,28 @@ public static class Infection
             }
         }
 
+        Alerts();
         if (taken.Count == 0)
         {
             return;
         }
 
+        // It spreads slowly, and stops while enough of them are already out
+        // there: a takeover you can't reach isn't a fair fight.
+        if (taken.Count >= MaxTaken)
+        {
+            return;
+        }
+
         int newly = 0;
+        int most = today <= taken.Max(t => t.AugBoostUntil) ? 2 : 1;
         foreach (Person p in taken)
         {
+            if (newly >= most)
+            {
+                break;
+            }
+
             int boost = today <= p.AugBoostUntil ? 2 : 1;
             if (p.Links != null)
             {
@@ -577,7 +682,7 @@ public static class Infection
                         continue;
                     }
 
-                    if (Rng.Next(100) < Chance(link.Kind) * boost)
+                    if (newly < most && Rng.Next(100) < Chance(link.Kind) * boost)
                     {
                         q.AugDay = today;
                         newly++;
@@ -586,7 +691,7 @@ public static class Infection
             }
 
             // Now and then it reaches someone with no tie to them at all.
-            if (pool.Count > 0 && Rng.Next(100) < 3 * boost)
+            if (newly < most && pool.Count > 0 && Rng.Next(100) < 3 * boost)
             {
                 Person q = pool[Rng.Next(pool.Count)];
                 if (Eligible(q))

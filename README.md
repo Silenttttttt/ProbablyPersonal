@@ -215,7 +215,10 @@ Story characters the game left unfinished, or never connected, play out in order
   - 4% to other contacts
   - 3% to a random stranger
 
-  It spreads twice as fast for 3 days after you let one walk out. Taken people who are dead or in holding don't spread it, and story characters are never taken.
+  It spreads twice as fast for 3 days after you let one walk out. Taken people who are dead or in holding don't spread it, and story characters are never taken. Only people who have been to your shop at least once can be taken, at most one new person a day (two right after you let one walk out), and it stops spreading while 8 are already out there.
+- **The taken come to your shop.** Each day up to two taken people who haven't been in since they were taken (or for a week) join the line, so you can find them.
+- **Putting one down counts at once.** Shooting a hidden takeover lowers aug presence right away, not when the morgue reports days later.
+- **The paper warns you.** When aug presence passes 50, 70, 85 and 95 the paper runs the story and a notice says where it stands (and that the run ends at 100 on difficulties where it does).
 - **Tells and rumours.** A taken person says small, wrong things about their own life, such as a relative who "doesn't sleep anymore". That's your hint they may be an aug. The information dealer and Wild also pass on "acting strange" rumours, which are mostly true and sometimes paranoia. The paper notices as the outbreak grows.
 - **Shooting an aug: does the family believe it?**
   - **The game's own augs** are visibly augmented, so everyone can see what it was. The family grieves and doesn't blame you.
