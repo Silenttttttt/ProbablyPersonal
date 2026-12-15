@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.78
+- **Wild's Fixers do their job again.** Since 1.0.61 the fixer only worked on witnesses, and everything nobody witnessed lost just 5–9% a night: Operating without a License or old robberies hung around for days while you paid for Fixers 3. Now what nobody saw comes off as in the game (15/20/25% plus 50/150/400 a night by tier); only what a witness saw waits for the witness.
+- **One visit per witness.** Someone who witnessed two crimes got a separate roll for each, so the same person could withdraw one statement and report the intimidation over the other the same night. Now each witness gives one answer for everything they saw.
+
 ## 1.0.77
 - **Hotkeys no longer stay off after the People search.** Clicking the People tab's search box tells the game you're typing, which turns hotkeys off. If the box lost focus without a click elsewhere (closing the calendar with it selected, alt-tab), hotkeys stayed off until you clicked the box again. Now they come back as soon as the box isn't focused.
 - **The Passenger Cabin says what it is.** It had no description, so it looked like a mistake. It now reads: four passenger seats in a ship module, unfinished in the game itself, nothing uses it yet, worth its parts.

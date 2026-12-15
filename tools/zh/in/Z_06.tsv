@@ -67,7 +67,7 @@ pp.410de96f	From day 5, each morning Security posts one rule for the day (a slip
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
-pp.a7200a42	Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer no longer wipes your whole file: each night it leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat. Crimes nobody witnessed only lose a little. Off: the game's fixer.
+pp.255c271b	Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer clears what nobody saw as in the game, but what a witness saw stays until the witness is dealt with: each night it leans on one witness per tier, who may withdraw their statements (most of those crimes come off) or refuse and report the threat. Off: the game's fixer.
 pp.f05dc54a	Find out who broke in
 pp.ee07ceac	The morning after a burglary, a corridor fixer offers to find a witness for 50 credits. Ask the witness, pay them or put the shotgun on them for a name; then, when the thief comes in, ask for your things back, threaten Security, take it at gunpoint or let it go.
 pp.7bd3a92c	People you broke the law with can give you up

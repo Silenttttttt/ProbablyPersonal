@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 //    a witness may withdraw their statement: most of that crime comes off
 //    your file, and they don't forget who sent the visitor. A witness who
 //    won't scare tells Security someone threatened them.
-//  - Crimes nobody witnessed only lose a little a night (lost paperwork).
+//  - Crimes nobody witnessed the fixer clears as in the game (1.0.77).
 public sealed class WitnessCase
 {
     public string PersonId;
@@ -170,11 +170,19 @@ public static class Witnesses
             }
         }
 
-        // The cases still worth something on the file, heaviest first.
-        List<WitnessCase> open = S.Cases.Where(k => k.State == 0 && Amount(k.Crime) > 0).OrderByDescending(k => k.Amount).Take(tier).ToList();
-        foreach (WitnessCase k in open)
+        // One visit per witness (heaviest first, one per tier), and one
+        // outcome for everything they saw: before 1.0.77 each statement got
+        // its own roll, so the same person could withdraw one and report the
+        // threat over the other on the same night.
+        var visits = S.Cases.Where(k => k.State == 0 && Amount(k.Crime) > 0)
+            .GroupBy(k => k.PersonId)
+            .OrderByDescending(g => g.Sum(k => k.Amount))
+            .Take(tier)
+            .ToList();
+        foreach (var g in visits)
         {
-            Person p = People.State.All[k.PersonId];
+            Person p = People.State.All[g.Key];
+            string name = g.First().Name;
             int chance = 45 + 15 * tier;
             if (p.Grudge)
             {
@@ -188,32 +196,47 @@ public static class Witnesses
 
             if (Rng.Next(100) < chance)
             {
-                k.State = 1;
-                int off = Math.Min(Amount(k.Crime), (int)Math.Round(k.Amount * 0.8));
-                Reduce(k.Crime, off);
+                foreach (WitnessCase k in g)
+                {
+                    k.State = 1;
+                    Reduce(k.Crime, Math.Min(Amount(k.Crime), (int)Math.Round(k.Amount * 0.8)));
+                }
+
+                string what = string.Join(", ", g.Select(k => CrimeName(k.Crime)).Distinct().ToArray());
                 People.Hate(p, Tr.T("Wild's people leaned on them for you"));
-                Notice.Log(string.Format(Tr.T("Wild's people paid {0} a visit. {0} withdrew the statement about the {1}."), k.Name, CrimeName(k.Crime)), Notice.Good);
+                Notice.Log(string.Format(Tr.T("Wild's people paid {0} a visit. {0} withdrew the statement about the {1}."), name, what), Notice.Good);
                 RunTally.Inc("witness_withdrew");
                 News.Add(Tr.T("Witness withdraws statement"), Tr.T("A witness in a Lower Levels case has withdrawn their statement without explanation. Investigators would not say whether anyone had spoken to them."), 2);
             }
             else
             {
-                k.State = 2;
+                foreach (WitnessCase k in g)
+                {
+                    k.State = 2;
+                }
+
                 PlayerStore.Instance.secData.CommitCrime("ENDANGERMENT", Severity.Scale(80));
                 Aftermath.AddInspectionPressure(3);
                 People.Hate(p, Tr.T("Wild's people tried to scare them off"));
-                Notice.Log(string.Format(Tr.T("Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now."), k.Name), Notice.Bad);
+                Notice.Log(string.Format(Tr.T("Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now."), name), Notice.Bad);
                 RunTally.Inc("witness_refused");
-                News.Add(Tr.T("Witness reports threats"), k.Name + Tr.T(", a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file."), 2);
+                News.Add(Tr.T("Witness reports threats"), name + Tr.T(", a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file."), 2);
             }
         }
 
-        // What nobody witnessed only loses a little a night: lost paperwork.
+        // What nobody saw is paperwork, and the fixer makes paperwork go
+        // away as in the game: its percent and flat amount off each crime
+        // (Fixers 3: 25% + 400). Only what an open witness backs stays.
+        // (Before 1.0.77 it was 5-9% a night, so Fixers barely did anything
+        // to, say, Operating without a License.)
         SecData sec = PlayerStore.Instance.secData;
+        float pct = NetworkUpgradeList.WILD_FIXER_PERCENT[tier - 1] / 100f;
+        int flat = NetworkUpgradeList.WILD_FIXER_FLAT[tier - 1];
         for (int i = 0; i < sec.crimeAmount.Count; i++)
         {
             int unwitnessed = Math.Max(0, sec.crimeAmount[i] - Open(sec.crimeTypes[i]));
-            sec.crimeAmount[i] = Math.Max(0, sec.crimeAmount[i] - (int)Math.Round(unwitnessed * (0.03 + 0.02 * tier)));
+            int cut = Math.Min(unwitnessed, (int)(unwitnessed * pct) + flat);
+            sec.crimeAmount[i] = Math.Max(0, sec.crimeAmount[i] - cut);
         }
 
         return false;

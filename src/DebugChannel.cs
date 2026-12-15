@@ -377,6 +377,37 @@ public static class DebugChannel
             }
             case "witnesses":
                 return Witnesses.Debug();
+            case "fixertest":
+            {
+                // fixertest: Fixers 3 on, 700 of Operating without a License, and
+                // the person at the counter as the witness to two crimes.
+                foreach (string id in new[] { "WILD_FIXER", "WILD_FIXER2", "WILD_FIXER3" })
+                {
+                    NetworkUpgrade u;
+                    if (PlayerStore.Instance.networkUpgrade.TryGetValue(id, out u) && !u.IsUnlocked()) u.Unlock();
+                }
+
+                StoreService fx = StoreService.GetWildFixerService();
+                if (fx != null) fx.isUsing = true;
+                SecData sec = PlayerStore.Instance.secData;
+                sec.CommitCrime("OPERATING_WITHOUT_LICENSE", 700);
+                StoreClient wc = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                Person wp = People.Of(wc);
+                if (wp != null)
+                {
+                    sec.CommitCrime("MANSLAUGHTER", 300);
+                    sec.CommitCrime("FENCING", 200);
+                    Witnesses.Add(wp, "MANSLAUGHTER", 300);
+                    Witnesses.Add(wp, "FENCING", 200);
+                }
+
+                return "tier " + NetworkUpgrade.GetWildFixerTier() + ", service " + (fx != null && fx.isUsing) + ", witness " + (wp != null ? wp.Name : "none") + "; " + string.Join(", ", sec.crimeTypes.Select((t, i) => t + " " + sec.crimeAmount[i]).Where(x => !x.EndsWith(" 0")).ToArray());
+            }
+            case "crimes":
+            {
+                SecData sec = PlayerStore.Instance.secData;
+                return "total " + sec.GetTotalCrimeValue() + ": " + string.Join(", ", sec.crimeTypes.Select((t, i) => t + " " + sec.crimeAmount[i]).Where(x => !x.EndsWith(" 0")).ToArray()) + "\n" + Witnesses.Debug();
+            }
             case "fixer":
             {
                 int before = PlayerStore.Instance.secData.GetTotalCrimeValue();
