@@ -815,7 +815,7 @@ public static class DebugTrade
             }
 
             bool onCounter = EmporiumEntry.Instance.GetBackInvItems().Contains(it);
-            sb.AppendLine("#" + i + " " + name + " [" + it.identifier + "] x" + it.unitCount + " value " + (int)it.GetNegociatedValue() + (onCounter ? "  ON COUNTER" : "") + Wants(c, it));
+            sb.AppendLine("#" + i + " " + name + " [" + it.identifier + "] x" + it.unitCount + " value " + (int)it.GetNegociatedValue() + (onCounter ? "  ON COUNTER" : "") + Wants(c, it) + (!string.IsNullOrEmpty(filter) && !string.IsNullOrEmpty(it.shortDescription) ? "\n    " + it.shortDescription : ""));
         }
 
         return sb.Length == 0 ? "no stock matches" : sb.ToString();

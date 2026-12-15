@@ -37,7 +37,7 @@ public static class DebugItems
         {
             string id = raw.Trim();
             GameItem item = id.Length > 0 ? Give(id) : null;
-            sb.AppendLine(item != null ? "spawned " + item.GetDisplayName() + " [" + id + "] value " + (int)item.GetNegociatedValue() : "no item '" + id + "'");
+            sb.AppendLine(item != null ? "spawned " + item.GetDisplayName() + " [" + id + "] value " + (int)item.GetNegociatedValue() + (string.IsNullOrEmpty(item.shortDescription) ? "" : " | " + item.shortDescription) : "no item '" + id + "'");
         }
 
         return sb.ToString();

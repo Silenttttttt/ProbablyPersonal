@@ -303,8 +303,9 @@ public static class PeopleNetwork
         field.targetGraphic = bg;
         field.text = _search;
         field.onValueChanged.AddListener(v => ModSafety.Try("PeopleNetwork.Search", () => { _search = (v ?? "").Trim(); SetFilter(_filter); }));
-        field.onSelect.AddListener(v => { if (StoreUIManager.Instance != null) StoreUIManager.Instance.StartTyping(); });
-        field.onDeselect.AddListener(v => { if (StoreUIManager.Instance != null) StoreUIManager.Instance.StopTyping(); });
+        field.onSelect.AddListener(v => { if (StoreUIManager.Instance != null) { StoreUIManager.Instance.StartTyping(); SearchTyping.On = true; } });
+        field.onDeselect.AddListener(v => SearchTyping.Stop());
+        box.AddComponent<SearchTyping>().Field = field;
     }
 
     private static void PaintChips()
@@ -1029,5 +1030,51 @@ public static class PeopleNetworkHidePatch
     public static void Postfix(AdvCalendarUIManager __instance)
     {
         ModSafety.Try("PeopleNetwork.Hide", () => PeopleNetwork.Hide(__instance));
+    }
+}
+
+// The search box tells the game you're typing (hotkeys off) when you click
+// it. If it loses focus without a deselect (the calendar closes with it
+// selected, alt-tab), that never got undone and hotkeys stayed off until you
+// clicked the box again (1.0.77). Now it's undone as soon as the box isn't
+// focused or goes away.
+public class SearchTyping : MonoBehaviour
+{
+    public static bool On;
+    public TMP_InputField Field;
+
+    public static void Stop()
+    {
+        if (!On)
+        {
+            return;
+        }
+
+        On = false;
+        if (StoreUIManager.Instance != null)
+        {
+            StoreUIManager.Instance.StopTyping();
+        }
+    }
+
+    private void Update()
+    {
+        if (On && (Field == null || !Field.isFocused))
+        {
+            ModSafety.Try("SearchTyping.Update", Stop);
+        }
+    }
+
+    private void OnDisable()
+    {
+        ModSafety.Try("SearchTyping.OnDisable", Stop);
+    }
+
+    private void OnApplicationFocus(bool focus)
+    {
+        if (!focus)
+        {
+            ModSafety.Try("SearchTyping.Focus", Stop);
+        }
     }
 }

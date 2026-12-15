@@ -343,6 +343,8 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "typing":
+                return "typing " + StoreUIManager.Instance.IsTyping() + ", search flag " + SearchTyping.On + ", selected " + (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name : "none");
             case "bubbles":
                 // bubbles <n>: act as if the dialogue box had only n choice bubbles (0 = real).
                 int.TryParse(rest, out PleaTalk.ForceMax);

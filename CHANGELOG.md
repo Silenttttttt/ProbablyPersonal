@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.77
+- **Hotkeys no longer stay off after the People search.** Clicking the People tab's search box tells the game you're typing, which turns hotkeys off. If the box lost focus without a click elsewhere (closing the calendar with it selected, alt-tab), hotkeys stayed off until you clicked the box again. Now they come back as soon as the box isn't focused.
+- **The Passenger Cabin says what it is.** It had no description, so it looked like a mistake. It now reads: four passenger seats in a ship module, unfinished in the game itself, nothing uses it yet, worth its parts.
+
 ## 1.0.76
 - **You can shoot again on the public game.** When the mod couldn't read how many answer bubbles the dialogue box has (the public branch), raising the gun rolled an answer for you: the customer said a line, the gun went down and they walked, and clicking only moved the talk on. Now the hold-up assumes three, as the pleas do, and with fewer than two the game's own reaction stays and a click fires.
 - **"Get out" and "[Pull the trigger]" always fit in a hold-up.** With three bubbles the trigger was the one left out (rob, better prices, get out). Now robbing, a debt and better prices fill whatever room is left after those two. The family reckoning and the Trade Board official work the same way.

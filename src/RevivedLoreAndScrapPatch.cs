@@ -434,6 +434,12 @@ public static class RevivedLoreAndScrapHelper
                 if (item != null)
                 {
                     item.mayInventoryRemoveItemFunc = null;
+                    // It has no description in the game, so players kept
+                    // asking what it's for (1.0.77).
+                    if (itemId == "revived_passenger_cabin" && string.IsNullOrEmpty(item.shortDescription))
+                    {
+                        item.shortDescription = Tr.T("Four passenger seats in a ship module. Unfinished in the game itself: nothing on the station uses it yet. Worth its parts.");
+                    }
                 }
 
                 return item;
