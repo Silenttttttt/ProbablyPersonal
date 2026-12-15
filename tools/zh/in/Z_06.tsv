@@ -1,3 +1,9 @@
+pp.787e358c	Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you.
+pp.1d71a1d4	Barter wishes
+pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
+pp.6386ced3	Feuds between customers
+pp.e609bfd2	Serving one side of a feud is noticed by the other.
+pp.f3faf3cf	Augs take people over
 pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
 pp.031af829	Deeper wanted posters
 pp.a26204d2	Wanted people have contacts, tip-offs and their own way of being caught.
@@ -17,6 +23,8 @@ pp.942d9419	Serpico's evidence changes the station
 pp.74d28309	Where Serpico's evidence goes has lasting effects: a task force, a Lower Levels sweep, or the Black Market holding Security's leash. Off: his ending is as in the game.
 pp.e2475de1	Current Converter power on credit
 pp.b4e64376	Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.
+pp.fad020ea	Caught lies are personal
+pp.6a2aaccf	A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -240,11 +248,3 @@ pp.f5ffef6b	Careful. That thing has a long memory, and so do I.
 pp.0186496c	Go on. Say what you want, shopkeeper.
 pp.0c161350	I've had worse pointed at me by better.
 pp.87ea2df7	Hm. So this is how you run a shop.
-pp.a5cd8d3a	Slowly. What is it you think you're doing?
-pp.af169ea7	Of course. A shopkeeper with Security's gun. What do you want?
-pp.4599e03c	You aim like a Security goon. Speak.
-pp.2a51ad58	Go on then, do their work for them.
-pp.ef84b1b9	We've stared down worse than you in the lower vents.
-pp.1b1dd1f5	Brave, with a shotgun. What do you want?
-pp.64b32f52	Do you have ANY idea who you're aiming at?
-pp.471bb500	This is outrageous. Put that down this instant.

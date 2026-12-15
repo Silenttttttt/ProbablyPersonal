@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.67
+- **A caught lie is between you and that customer.** In the game, when a customer tests the water and finds it below its label (or spots rust, staleness or a scam on the item), the whole faction loses reputation, whoever it was. Now a regular who catches you trusts you less and remembers it, and their lines at the counter say so. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people, and only then does the faction lose the reputation. Strangers who aren't tracked and augs work as before. The water fountain's overnight penalty for mislabelled water is unchanged: nobody in particular bought that water.
+
 ## 1.0.66
 - **Calling Security on an aug works.** In the game it never did: "the Aug is gone again", and it counted as letting the aug walk out (aug presence up). Now Security usually catches it: aug presence drops by half of what a kill does, there's no bounty, and they bill you 40₵ for the call-out. About one in four gets away before they arrive, as before. The shotgun is still the better way.
 - **The mentor no longer says not to call Security on augs.** The line now says to use the gun if you can and call Security if you can't.

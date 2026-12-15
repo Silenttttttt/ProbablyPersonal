@@ -49,6 +49,15 @@ public static class Talk
         "You ever think about the people you shoot? I think about you."
     });
 
+    // Someone who caught a false label on what you sold them (CaughtLying).
+    private static readonly string[] Lied =
+    Tr.L(new[] {
+        "I'm testing everything you sell me now. Don't take it personally.",
+        "Last time the label lied. Let's see what this one says.",
+        "I brought my own test strips. You know why.",
+        "You sold me tap water with a nice sticker on it. I haven't forgotten."
+    });
+
     // Someone you overcharged, or squeezed on their own goods.
     private static readonly string[] Squeezed =
     Tr.L(new[] {
@@ -815,6 +824,11 @@ public static class Talk
         if (p.Shot > 0)
         {
             Add(o, 40, WasShot, me);
+        }
+
+        if (p.CaughtLying > 0)
+        {
+            Add(o, 35, Lied, me);
         }
 
         // Bargains they remember (BargainPatch).

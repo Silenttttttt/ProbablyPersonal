@@ -133,6 +133,12 @@ pp.f460eb72	They found Billy in the Deck 4 vents. Best pipe-fitter I ever had. I
 pp.05ecf539	Billy's running the vents with a scav crew, I hear. Tell him the Deck 4 valves still stick.
 pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he guards doors. Still, he's eating.
 pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
+pp.15c9f8a8	 caught the false label. {They} trust{s} you less, and {they}'ll remember it.
+pp.7d5b1609	you lied to them about what they were buying
+pp.50ab84a5	 caught you lying about what you sold {them}
+pp.e8a0193d	 again
+pp.49646131	. {They} hold{s} a grudge now and {are} telling people. 
+pp.5ba7887f	 reputation -
 pp.daa5d690	Dream Dust
 pp.d6db8d82	Nightmare Dust
 pp.6f6dea01	Caffeine Pill
@@ -242,9 +248,3 @@ pp.1a6a89c5	Shopkeeper disarmed after shooting
 pp.e0195e14	Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.
 pp.26e63776	The Aug emergency is over. Security is keeping your shotgun for good.
 pp.9b38ceea	An officer left your shotgun at the shutter overnight with a note: "Investigation cooled off. Behave."
-pp.c7f9b424	Security's investigation on you is down to 
-pp.939d25a0	%. An officer is bringing your shotgun back today.
-pp.c3705abb	Security returned your shotgun.
-pp.7160fb56	Morgue report came in. Your customer was an Aug after all.
-pp.5808e21f	The autopsy found the implants. You shot an Aug, not a citizen.
-pp.319a5ad6	Shopkeeper. The morgue cleared you. This is yours.

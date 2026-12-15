@@ -1202,3 +1202,16 @@ The aug you reported got away before Security arrived.	El Aug que denunciaste es
 If you can't use the gun, call Security. They'll come, but they're slow: some Augs get away before they arrive, and they bill you for the trouble.	Si no puedes usar el arma, llama a Seguridad. Vendrán, pero son lentos: algunos Augs escapan antes de que lleguen, y te cobran la molestia.
 Security comes for augs	Seguridad viene a por los Augs
 Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.	Llamar a Seguridad por un Aug funciona: casi siempre lo atrapan (la presencia aug baja la mitad que con un abatimiento, sin recompensa, y 40 créditos por la intervención) y a veces escapa antes. La escopeta sigue siendo mejor. El aviso del mentor lo dice. Desactivado: como en el juego, el Aug siempre escapa.
+ caught the false label. {They} trust{s} you less, and {they}'ll remember it.	 descubrió la etiqueta falsa. Ahora confía menos en ti, y no lo olvidará.
+you lied to them about what they were buying	le mentiste sobre lo que compraba
+ caught you lying about what you sold {them}	 te pilló mintiendo sobre lo que le vendiste
+ again	 otra vez
+. {They} hold{s} a grudge now and {are} telling people. 	. Ahora te guarda rencor y se lo está contando a todos. 
+ reputation -	 reputación -
+Caught lies are personal	Las mentiras descubiertas son personales
+A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time.	Un cliente habitual que descubre una etiqueta falsa (pureza del agua, óxido, frescura, una estafa en el objeto) confía menos en ti y lo recuerda, en vez de que toda la facción pierda reputación. Si te pillan dos veces, o alguien listo o ya enfadado, te guarda rencor y lo cuenta: entonces la facción pierde lo que el juego quitaría. Desactivado: la facción lo pierde siempre.
+Caught you lying about what you sold them	Te pilló mintiendo sobre lo que le vendiste
+I'm testing everything you sell me now. Don't take it personally.	Ahora pruebo todo lo que me vendes. No te lo tomes a mal.
+Last time the label lied. Let's see what this one says.	La última vez la etiqueta mentía. A ver qué dice esta.
+I brought my own test strips. You know why.	Traje mis propias tiras de prueba. Ya sabes por qué.
+You sold me tap water with a nice sticker on it. I haven't forgotten.	Me vendiste agua del grifo con una pegatina bonita. No lo he olvidado.

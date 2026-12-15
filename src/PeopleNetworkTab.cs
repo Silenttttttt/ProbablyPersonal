@@ -834,6 +834,11 @@ public static class PeopleNetwork
             you.Add(People.Capital(Tr.T("you ") + News.JoinNames(deals)) + ".");
         }
 
+        if (p.CaughtLying > 0)
+        {
+            you.Add(Red(Tr.T("Caught you lying about what you sold them") + (p.CaughtLying > 1 ? " " + p.CaughtLying + Tr.T(" times") : "") + "."));
+        }
+
         if (p.Shot > 0)
         {
             you.Add(Red(Tr.T("You shot them") + (p.Shot > 1 ? " " + p.Shot + Tr.T(" times") : "") + "."));
