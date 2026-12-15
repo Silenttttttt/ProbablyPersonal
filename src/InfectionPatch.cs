@@ -340,6 +340,7 @@ public static class Infection
 
             dead.AugSecCharge = 0;
             Confiscation.ForgetKill(dead.FateDay);
+            RunTally.Inc("autopsy_cleared");
             int bounty = Bounty();
             store.ModCash(bounty);
             UndoKillStanding();

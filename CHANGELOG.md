@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.73
+- **"Your Run" in the run summary.** When a run ends, a new tab shows the run in numbers, in the same boxes as the game's Overview: regulars who trusted you, grudges, people killed (and the taken), hold-ups, people reported (and how many were innocent), pleas helped and refused, Security fines, aug presence. Below it, what stood out: your closest regular, your worst enemy and why, the last killing, broken promises, confiscations and autopsies, Wild's fixer, lies caught, who gave you up, Security on augs, citations. The People tab keeps the names.
+- **No word from the dead.** A plea or a helped family could still be "telling everyone" about you after that person was shot or turned out to be an aug. Those follow-ups are skipped now.
+
 ## 1.0.72
 - **Security citations.** Each night something went on your Security file, a citation slip on the counter lists it crime by crime, so you can see what they have on you. Three or more offences in one day and Security fines you on the spot: a fifth of it (25 to 200₵) from the till, and the same amount comes off your file.
 - **A People page in the run summary.** When a run ends, the game's summary gets a People tab: who trusted you, who still holds a grudge, the taken you shot and the people you killed who were no aug, who went to holding on your word, who you reported for nothing, and the taken still out there.

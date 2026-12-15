@@ -911,6 +911,11 @@ public static class Aftermath
         int tier = aid.Tier(Need(id));
         string who = string.IsNullOrEmpty(aid.Name) ? Tr.T("They") : aid.Name;
         _pron = PersonFor(aid);
+        if (_pron != null && (_pron.Fate != People.Alive || _pron.AugDay >= 0))
+        {
+            return;
+        }
+
         _kept = aid.KeptWord && !aid.WordSaid ? Vary(Tr.T(" You kept your word, too (+") + PleaTalk.KeptRep + ").", Tr.T(" You said you'd see what you could do, and you did (+") + PleaTalk.KeptRep + ").", Tr.T(" Your promise held (+") + PleaTalk.KeptRep + ").", Tr.T(" People noticed you kept your word (+") + PleaTalk.KeptRep + ").") : null;
         aid.WordSaid = aid.WordSaid || aid.KeptWord;
         string how = Kind(aid);
@@ -1092,6 +1097,13 @@ public static class Aftermath
         _pron = PersonFor(rec);
         // Older records kept the job title ("Sick Child Caretaker") as the name.
         string who = rec != null && People.IsRealName(rec.Name) ? rec.Name : (_pron != null && People.IsRealName(_pron.Name) ? _pron.Name : null);
+        // Whoever asked is dead, in holding, or was an aug wearing their face:
+        // nobody is left to tell the corridor how it went (1.0.73).
+        if (_pron != null && (_pron.Fate != People.Alive || _pron.AugDay >= 0))
+        {
+            return;
+        }
+
         switch (id)
         {
             case "lover":

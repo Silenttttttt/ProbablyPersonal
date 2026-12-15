@@ -1055,6 +1055,11 @@ public static class PleaTalk
             return;
         }
 
+        if (from == null)
+        {
+            RunTally.Inc("plea_" + word);
+        }
+
         p.PleaWord = word;
         p.PleaWordFrom = from;
         p.PleaWordTold = false;

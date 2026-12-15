@@ -69,6 +69,7 @@ public static class Citations
             if (paid > 0)
             {
                 store.ModCash(-paid);
+                RunTally.Inc("fines", paid);
                 Settle(sec, entries, paid);
                 body += "\n\n" + Tr.T("Three or more offences in one day: fined ") + paid + Tr.T("₵, taken from the till. The same amount comes off your file.");
                 if (paid >= 100)
@@ -84,6 +85,7 @@ public static class Citations
             }
         }
 
+        RunTally.Inc("citations");
         Slip.Give(Tr.T("Security citation"), Slip.Dated(body));
     }
 

@@ -229,7 +229,7 @@ Story characters the game left unfinished, or never connected, play out in order
 - **Robbing an aug first doesn't pay.** An aug at gunpoint never gives up more than 60–100% of what its bounty would be, and there's no bounty after a robbery.
 - **Caught lies are personal.** A regular who catches a false label (water below its label, rust, staleness) trusts you less and remembers it, instead of the whole faction losing reputation. Twice, or by someone sharp or already angry, they hold a grudge and tell people, and then the faction loses it.
 - **Security citations.** A nightly slip lists what went on your Security file; three or more offences in a day and you're fined on the spot (the fine comes off the file).
-- **People page in the run summary.** Who trusted you, who holds a grudge, who you killed, who went to holding on your word, and the taken still out there.
+- **Your Run and People pages in the run summary.** The run in numbers (trust, grudges, killings, hold-ups, reports, pleas, fines, aug presence) with the moments that stood out, and the names behind them.
 - **Security waits for the morgue.** A kill still waiting on its autopsy doesn't speed up the investigation or bring the sentence officer, and a kill the autopsy cleared comes off the record Security weighs before taking the shotgun.
 - **Security comes for augs.** Calling them on an aug at the counter works: they usually catch it (half a kill's drop in aug presence, no bounty, a 40₵ call-out fee); about one in four gets away first. The mentor's warning says so too.
 - **Smaller penalty for the mod's augs.** Letting one of them walk out raises aug presence by half the usual amount.

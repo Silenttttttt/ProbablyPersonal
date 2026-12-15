@@ -34,6 +34,12 @@ public static class RunEpilogue
             return;
         }
 
+        AddPage(any, pages, tabs, sprites, Tr.T("Your Run"), FillRun);
+        AddPage(any, pages, tabs, sprites, Tr.T("People"), Fill);
+    }
+
+    private static void AddPage(CustomUIBuilder any, List<GameObject> pages, List<CustomUIElement> tabs, List<Sprite> sprites, string title, Action<CustomUIBuilder> fill)
+    {
         CustomUIManager manager = CustomUIManager.Instance;
         RectTransform host = pages[0].transform.parent as RectTransform;
         RectTransform tabRow = tabs[0].root != null ? tabs[0].root.transform.parent as RectTransform : null;
@@ -42,10 +48,10 @@ public static class RunEpilogue
             return;
         }
 
-        GameObject page = new GameObject("page_people", typeof(RectTransform));
+        GameObject page = new GameObject("page_mc", typeof(RectTransform));
         page.transform.SetParent(host, false);
         VerticalLayoutGroup layout = page.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = 10f;
+        layout.spacing = 14f;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
@@ -54,20 +60,142 @@ public static class RunEpilogue
         CustomUIBuilder pb = new CustomUIBuilder(manager, any.Handle, (RectTransform)page.transform);
         try
         {
-            Fill(pb);
+            fill(pb);
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[MoreConsequences] run summary People page: " + ex.Message);
+            Debug.LogWarning("[MoreConsequences] run summary page " + title + ": " + ex.Message);
         }
 
         page.SetActive(false);
         int index = pages.Count - 1;
         CustomUIBuilder tb = new CustomUIBuilder(manager, any.Handle, tabRow);
-        tb.AddButton(Tr.T("People"), () => Select(index));
+        tb.AddButton(title, () => Select(index));
         CustomUIElement tab = tb.Last;
         tabs.Add(tab);
         sprites.Add(tab != null && tab.button != null && tab.button.image != null ? tab.button.image.sprite : null);
+    }
+
+    private static void Call(string method, params object[] args)
+    {
+        HarmonyLib.AccessTools.Method(typeof(RunSummaryUI), method).Invoke(null, args);
+    }
+
+    private static void Stat(CustomUIBuilder b, string label, string value, Color color)
+    {
+        Call("StatPanel", b, label, value, color);
+    }
+
+    // The run in numbers: the same boxes and highlights as the game's Overview.
+    private static void FillRun(CustomUIBuilder b)
+    {
+        List<Person> all = People.State.All.Values.Where(p => !p.OffScreen && p.Visits > 0).ToList();
+        List<FateEvent> ledger = People.State.Ledger ?? new List<FateEvent>();
+        int trusted = all.Count(p => p.Fate == People.Alive && !p.Grudge && p.GoodTrades >= 6);
+        int grudges = all.Count(p => p.Fate == People.Alive && p.Grudge);
+        List<string> killed = ledger.Where(e => e.Kind == "killed").Select(e => e.Name).Distinct().ToList();
+        int augKills = killed.Count(n => all.Any(p => p.Name == n && p.AugDay >= 0));
+        int heldUp = Math.Max(all.Sum(p => p.HeldUp), Confiscation.State.Robberies != null ? Confiscation.State.Robberies.Count : 0);
+        int reported = ledger.Where(e => e.Kind == "arrested").Select(e => e.Name).Distinct().Count();
+        int wrong = ledger.Where(e => e.Kind == "wrongly reported").Select(e => e.Name).Distinct().Count();
+        // Saves from before the tally: what each person remembers of your last answer.
+        int helped = Math.Max(RunTally.Get("plea_kept"), all.Count(p => p.PleaWord == "kept" && p.PleaWordFrom == null));
+        int refused = Math.Max(RunTally.Get("plea_cold") + RunTally.Get("plea_honest"), all.Count(p => (p.PleaWord == "cold" || p.PleaWord == "honest") && p.PleaWordFrom == null));
+        int broke = Math.Max(RunTally.Get("plea_broke") + RunTally.Get("plea_short"), all.Count(p => (p.PleaWord == "broke" || p.PleaWord == "short") && p.PleaWordFrom == null));
+        PlayerStore store = PlayerStore.Instance;
+
+        b.BeginRow(14f);
+        Stat(b, Tr.T("Regulars Who Trusted You"), trusted.ToString(), Teal);
+        Stat(b, Tr.T("Holding a Grudge"), grudges.ToString(), grudges > trusted ? Rust : Cream);
+        Stat(b, Tr.T("People Killed"), (killed.Count - augKills) + (augKills > 0 ? "  (+" + augKills + Tr.T(" taken") + ")" : ""), killed.Count - augKills > 0 ? Rust : Cream);
+        Stat(b, Tr.T("Held Up at Gunpoint"), heldUp.ToString(), heldUp > 0 ? Rust : Cream);
+        b.End();
+        b.BeginRow(14f);
+        Stat(b, Tr.T("Reported to Security"), reported + (wrong > 0 ? "  (" + wrong + Tr.T(" innocent") + ")" : ""), Cream);
+        Stat(b, Tr.T("Pleas Helped / Refused"), helped + " / " + refused, helped >= refused ? Teal : Rust);
+        Stat(b, Tr.T("Security Fines"), RunTally.Get("fines") + " ₵", Cream);
+        Stat(b, Tr.T("Aug Presence"), (store != null ? store.augPresence : 0) + "%", store != null && store.augPresence >= 70 ? Rust : Cream);
+        b.End();
+
+        List<KeyValuePair<string, string>> hl = new List<KeyValuePair<string, string>>();
+        Person friend = all.Where(p => p.Fate == People.Alive && !p.Grudge && p.GoodTrades >= 6).OrderByDescending(p => p.GoodTrades).FirstOrDefault();
+        if (friend != null)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Closest Regular"), string.Format(Tr.T("{0}, trust {1}"), friend.Name, friend.GoodTrades)));
+        }
+
+        Person enemy = all.Where(p => p.Fate == People.Alive && p.Grudge).OrderByDescending(p => p.Fury * 10 + p.Shot * 5 + p.HeldUp * 3 + p.CaughtLying).FirstOrDefault();
+        if (enemy != null)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Worst Enemy"), enemy.Name + (string.IsNullOrEmpty(enemy.GrudgeWhy) ? "" : ": " + enemy.GrudgeWhy)));
+        }
+
+        FateEvent lastKill = ledger.LastOrDefault(e => e.Kind == "killed");
+        if (lastKill != null)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Last Killing"), string.Format(Tr.T("{0}, day {1}"), lastKill.Name, lastKill.Day)));
+        }
+
+        if (broke > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Broken Promises"), string.Format(Tr.T("\"I'll see what I can do\", then little or nothing: {0}"), broke)));
+        }
+
+        int taken = Confiscation.State.TimesTaken + RunTally.Get("autopsy_cleared");
+        if (taken > 0 || RunTally.Get("confiscated") > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Shotgun Confiscated"), string.Format(Tr.T("taken {0}, cleared by an autopsy {1}"), Math.Max(RunTally.Get("confiscated"), Confiscation.State.TimesTaken), RunTally.Get("autopsy_cleared"))));
+        }
+
+        int silenced = RunTally.Get("witness_withdrew"), talked = RunTally.Get("witness_refused");
+        if (silenced + talked > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Wild's Fixer"), string.Format(Tr.T("withdrew {0}, went to Security {1}"), silenced, talked)));
+        }
+
+        int lies = all.Sum(p => p.CaughtLying);
+        if (lies > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Lies Caught"), string.Format(Tr.T("false labels customers found: {0}"), lies)));
+        }
+
+        if (RunTally.Get("sold_out") > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Given Up"), string.Format(Tr.T("detainees who named you: {0}"), RunTally.Get("sold_out"))));
+        }
+
+        int augCalls = RunTally.Get("aug_report_caught") + RunTally.Get("aug_report_escaped");
+        if (augCalls > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Security on Augs"), string.Format(Tr.T("taken away {0}, got out first {1}"), RunTally.Get("aug_report_caught"), RunTally.Get("aug_report_escaped"))));
+        }
+
+        if (RunTally.Get("citations") > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Citations"), string.Format(Tr.T("slips from Security: {0}"), RunTally.Get("citations"))));
+        }
+
+        if (hl.Count == 0)
+        {
+            return;
+        }
+
+        Line(b, Tr.T("What Stood Out"), 22f, Cream, true);
+        for (int i = 0; i < hl.Count && i < 9; i += 3)
+        {
+            b.BeginRow(36f);
+            for (int j = i; j < Math.Min(i + 3, hl.Count); j++)
+            {
+                b.BeginColumn(2f);
+                Call("FixedWidth", b.CurrentContainer, 376f);
+                Call("ExpandChildrenWidth", b.CurrentContainer);
+                Line(b, hl[j].Key, 16f, Teal);
+                Line(b, hl[j].Value, 20f, Grey);
+                b.End();
+            }
+
+            b.End();
+        }
     }
 
     private static void Select(int index)

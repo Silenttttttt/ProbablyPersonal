@@ -296,13 +296,27 @@ pp.2a559d5b	Cultist
 pp.9f29fac4	How much I can get for these?
 pp.37dc99b5	Lower Levels Citizen
 pp.aff7d850	That's all I came to say. Think about it.
-pp.74821ac6	{0} and {1} others
-pp.ed512bcf	What became of them
-pp.0ab57e5f	You dealt with {0} people at your counter.
-pp.46f63358	{0} trusted you: {1}.
-pp.ad3f0048	{0} still hold a grudge: {1}.
-pp.c17bae19	You shot {0} people the augs had taken: {1}.
-pp.7d841de8	You killed {0} people who were no aug: {1}.
-pp.cfd8aba4	{0} went to Security holding on your word: {1}.
-pp.beb03370	{0} you reported had done nothing: {1}.
-pp.9578d7e6	{0} people the augs took are still out there, wearing faces you knew: {1}.
+pp.6959b1d7	Your Run
+pp.7e79dbcc	Regulars Who Trusted You
+pp.eda50b9d	Holding a Grudge
+pp.57dad07f	People Killed
+pp.837a1546	 taken
+pp.6b9d3fd4	Held Up at Gunpoint
+pp.aed57de7	Reported to Security
+pp.a81815f5	 innocent
+pp.aca56ecb	Pleas Helped / Refused
+pp.d5146d76	Security Fines
+pp.c82cd729	Aug Presence
+pp.774426f8	Closest Regular
+pp.7b3498c6	{0}, trust {1}
+pp.f8ee7510	Worst Enemy
+pp.f666b79d	Last Killing
+pp.acbbc39e	{0}, day {1}
+pp.bcee7c4e	Broken Promises
+pp.a9940e79	"I'll see what I can do", then little or nothing: {0}
+pp.0536b402	Shotgun Confiscated
+pp.b633a2d8	taken {0}, cleared by an autopsy {1}
+pp.fe448c67	Wild's Fixer
+pp.34c138ed	withdrew {0}, went to Security {1}
+pp.9e1ab3ce	Lies Caught
+pp.401004de	false labels customers found: {0}

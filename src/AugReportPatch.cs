@@ -78,11 +78,13 @@ public static class AugReport
                 if (caught)
                 {
                     PlayerStore.Instance.ModCash(-CallOutFee);
+                    RunTally.Inc("aug_report_caught");
                     Notice.Log(Tr.T("Security took an aug away from your counter and billed you for the call-out."), Notice.Good);
                     News.Add(Tr.T("Security takes aug at corridor shop"), Tr.T("Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. \"Call us,\" a spokesperson said. \"We'll come.\" The shop was billed for the call-out."), 2);
                 }
                 else
                 {
+                    RunTally.Inc("aug_report_escaped");
                     Notice.Log(Tr.T("The aug you reported got away before Security arrived."), Notice.Bad);
                 }
             });

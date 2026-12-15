@@ -305,6 +305,7 @@ public static class Confiscation
         State.ConfiscatedDay = People.Today();
         State.ReturnQueuedDay = -1;
         State.TimesTaken++;
+        RunTally.Inc("confiscated");
         // A worse record, a longer wait: 3 days, 3 more per recent killing
         // (this one included), 1 per robbery, 2 more each time it's been taken.
         State.HoldDays = Math.Max(MinHoldDays, Severity.Scale(MinHoldDays + 3 * Math.Max(1, Recent(State.Kills)) + Recent(State.Robberies) + 2 * (State.TimesTaken - 1)));

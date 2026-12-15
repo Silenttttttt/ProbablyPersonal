@@ -206,6 +206,55 @@ public static class DebugChannel
                 Citations.OnDayStart();
                 return "file " + before + " -> " + mid + " -> " + sec.GetTotalCrimeValue() + ", cash " + cash + " -> " + PlayerStore.Instance.playerCash;
             }
+            case "mislabel":
+            {
+                // mislabel [item id]: a bottle of water labelled High Quality, put on your side of the counter.
+                // mislabel base|rust: filled with that water, labelled High Quality.
+                GameItem g = ItemSpawner.Spawn("bottled_water");
+                if (g != null && rest.Trim() == "rust")
+                {
+                    WaterHelper.FillWithRustWater(g);
+                }
+                else if (g != null)
+                {
+                    WaterHelper.FillWithBaseWater(g);
+                }
+
+                ItemFeature f = g != null ? g.FindItemFeatureByCategory("CATEGORY_WATER_PURITY") : null;
+                if (f == null)
+                {
+                    return "no water purity feature on " + rest;
+                }
+
+                f.fakeCondition = ItemConditionList.conditionWaterPurity[1];
+                f.SetExposed(false);
+                WaterFeatureHelper.OnWaterLabelUpdated(f, 1);
+                PlayerStore.Instance.AddDirectSellingItemToTable(g, true);
+                StoreClient at = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                string why = at == null ? "nobody at the counter" : "can expose " + at.CanClientExposeAnyFeature(g) + ", this feature " + at.CanClientExposeThisFeature(f) + ", capacity set " + (at.canClientExposeFeature != null) + ", cheaper " + f.IsRealFeatureCheaper() + ", exposable " + f.isExposable + ", exposed " + f.IsExposed();
+                if (at != null)
+                {
+                    at.OnItemPlaced(g);
+                }
+
+                return why + "; " + g.identifier + ": real " + f.GetBaseRealDisplay() + ", label " + f.GetBaseFakeDisplay() + ", match " + f.IsFeatureMatch() + ", exposes " + f.WillClientExposeFeature();
+            }
+            case "morguenow":
+            {
+                // morguenow: every pending autopsy reports tomorrow morning.
+                int n = 0;
+                foreach (Person q in People.State.All.Values)
+                {
+                    if (MorgueHold.IsPending(q))
+                    {
+                        if (q.AugMorgue && q.AugTruthDay >= 0) q.AugTruthDay = People.Today() + 1;
+                        if (q.MorgueDay >= 0) q.MorgueDay = People.Today() + 1;
+                        n++;
+                    }
+                }
+
+                return n + " autopsies report tomorrow; confiscation record kills " + string.Join(",", Confiscation.State.Kills) + ", times taken " + Confiscation.State.TimesTaken;
+            }
             case "summary":
             {
                 // summary [tab]: open the game's run summary on that tab; summary close

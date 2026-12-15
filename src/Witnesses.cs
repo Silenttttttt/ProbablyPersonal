@@ -193,6 +193,7 @@ public static class Witnesses
                 Reduce(k.Crime, off);
                 People.Hate(p, Tr.T("Wild's people leaned on them for you"));
                 Notice.Log(string.Format(Tr.T("Wild's people paid {0} a visit. {0} withdrew the statement about the {1}."), k.Name, CrimeName(k.Crime)), Notice.Good);
+                RunTally.Inc("witness_withdrew");
                 News.Add(Tr.T("Witness withdraws statement"), Tr.T("A witness in a Lower Levels case has withdrawn their statement without explanation. Investigators would not say whether anyone had spoken to them."), 2);
             }
             else
@@ -202,6 +203,7 @@ public static class Witnesses
                 Aftermath.AddInspectionPressure(3);
                 People.Hate(p, Tr.T("Wild's people tried to scare them off"));
                 Notice.Log(string.Format(Tr.T("Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now."), k.Name), Notice.Bad);
+                RunTally.Inc("witness_refused");
                 News.Add(Tr.T("Witness reports threats"), k.Name + Tr.T(", a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file."), 2);
             }
         }
