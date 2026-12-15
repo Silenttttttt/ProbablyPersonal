@@ -24,6 +24,7 @@ public class MoreConsequencesMod : IMod
         ModSafety.Try("Features.Define", Features.Define);
         ModPatches.Apply();
         ModSafety.Try("Faces.DefineSettings", Faces.DefineSettings);
+        ModSafety.Try("MonitorSetting.Define", MonitorSetting.Define);
         ModSafety.Try("GameText.AddToMenu", GameText.AddToMenu);
 
         // See ModDataPersistence.cs: a brand new game never runs through

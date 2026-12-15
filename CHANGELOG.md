@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.63
+- **Pick the monitor the game opens on** (Settings, Interface, Monitor). It moves as soon as you pick one, and every time the game starts.
+
 ## 1.0.62
 - **The aug takeover can't run away anymore.** By day 55 a run could have 70+ people taken, most of whom never came back to your shop, so you couldn't clean them up and the station fell. Now only people who have been to your shop can be taken, at most one a day (two right after you let one walk out), and it stops spreading while 8 are out there.
 - **The taken come to your shop:** up to two a day who haven't been in since they were taken.

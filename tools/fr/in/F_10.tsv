@@ -34,6 +34,10 @@ pp.474591f2	Word's gotten around that you're genuinely stocking household goods 
 pp.16f48c5a	+ on display) - a dedicated Household supplier now deals with you directly.
 pp.1b5a5521	You're moving enough luxury goods (
 pp.c012d888	+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one.
+pp.bdcfb690	Wherever the system puts it
+pp.e60c8ab9	Monitor
+pp.d89d3cdc	Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts.
+pp.bce94677	Monitor {0}
 pp.e49edfe5	Security sweeps the Lower Levels
 pp.eff80b0f	Security Sweep
 pp.5384bb0f	Patrols are stopping people in every corridor. Buyers are jumpy and more likely to report what they're sold; drugs are scarce, and people are dumping weapons before they get searched.
@@ -172,5 +176,3 @@ pp.4c6b6ce2	Hey. Leroy. The guy in the uniform.
 pp.c201ffc8	Two weeks in holding, and a fine I'll be paying off till I'm forty.
 pp.b20a5067	You called them on me. I'd have called them too. I was wearing a fake badge in your shop.
 pp.10ef300c	All I ever wanted was the real one. Failed the entry twice. No reference.
-pp.a55c559c	Dad wrote me one in the end. First thing he ever wrote me. I start at the academy next week.
-pp.4b3993a1	Just wanted you to hear it from me.

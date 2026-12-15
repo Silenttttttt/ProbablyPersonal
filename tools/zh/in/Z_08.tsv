@@ -36,6 +36,10 @@ pp.474591f2	Word's gotten around that you're genuinely stocking household goods 
 pp.16f48c5a	+ on display) - a dedicated Household supplier now deals with you directly.
 pp.1b5a5521	You're moving enough luxury goods (
 pp.c012d888	+ on display) that a supplier has taken notice - don't expect it to be a legitimate one, this corner of the trade never had one.
+pp.bdcfb690	Wherever the system puts it
+pp.e60c8ab9	Monitor
+pp.d89d3cdc	Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts.
+pp.bce94677	Monitor {0}
 pp.e49edfe5	Security sweeps the Lower Levels
 pp.eff80b0f	Security Sweep
 pp.5384bb0f	Patrols are stopping people in every corridor. Buyers are jumpy and more likely to report what they're sold; drugs are scarce, and people are dumping weapons before they get searched.
@@ -244,7 +248,3 @@ pp.e86e2a8c	Regulars
 pp.eb929ba6	Grudges
 pp.6416a2d1	Owe you
 pp.f88ee545	Search by name or job...
-pp.1a331bc1	People you've met
-pp.e52f8e78	Heard of, never met (
-pp.15d7535a	 (dead)
-pp.c8b99d24	 (in holding)

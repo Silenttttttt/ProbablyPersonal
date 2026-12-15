@@ -1188,3 +1188,7 @@ The augs are nearly in control	Los Augs casi tienen el control
 Sources inside Security say the station could fall within days.	Fuentes de Seguridad dicen que la estación podría caer en días.
 Aug presence is at {0}%.	Presencia aug al {0}%.
 Aug presence is at {0}%. Each aug you let walk out raises it, each one you put down lowers it.	Presencia aug al {0}%. Cada Aug que dejas ir la sube, cada uno que abates la baja.
+Wherever the system puts it	Donde lo ponga el sistema
+Monitor	Monitor
+Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts.	En qué monitor se abre el juego. Se mueve en cuanto eliges uno, y cada vez que el juego arranca.
+Monitor {0}	Monitor {0}
