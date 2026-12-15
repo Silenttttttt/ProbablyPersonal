@@ -462,7 +462,7 @@ Plus generosity, bad medicine (3 and a headline), the dark shop with the power o
 The 10 revived intel reports use the game's own unused text, restored as written. The game's cut mentor notes and to-do list are left out: they are notes to you from your mentor, not something you'd find in a dump.
 
 ### Settings
-- **Monitor:** pick which monitor the game opens on (Interface). It moves right away and at every start.
+- **Monitor:** pick which monitor the game opens on, in the game's Options under Display (or the mod's Interface settings). It moves right away and at every start.
 Mods → the gear next to Probably Personal. Five sections (Station and economy, Customers, Violence and Security, Character stories, Interface), each switch with a one-line explanation, and one switch for everything that isn't about customers. Strength settings, shown as percentages, apply at once: tap water per day (25–400%), how often buyers want one item, how often buyers report contraband, and Fear. **No "From: Probably Personal" in the dialogue log** (on by default: the mod's visitors are the station's own people; other mods' customers keep their label). Off by default: **Buyers first in the line** (the game builds each morning's line in a fixed order and never sorts it; this puts ordinary buyers ahead of sellers, while story visits, Security, the landlord and scheduled visits keep their place).
 
 ### Safety and compatibility

@@ -37,6 +37,14 @@ public static class MonitorSetting
             () => Tr.T("Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts."));
         _entry.OnChanged += v => ModSafety.Try("MonitorSetting.Changed", Apply);
 
+        // Also in the game's own Options, under Display, where you'd look for it.
+        string[] list = choices.ToArray();
+        ModHelper.AddGameOptionDropdown("local.silent.moreconsequences", "display", "monitor", () => Tr.T("Monitor"),
+            () => list,
+            () => Math.Max(0, Array.IndexOf(list, _entry.Value)),
+            i => _entry.Set(i >= 0 && i < list.Length ? list[i] : Default),
+            () => Tr.T("Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts."));
+
         GameObject host = new GameObject("MoreConsequences_Monitor");
         UnityEngine.Object.DontDestroyOnLoad(host);
         host.AddComponent<MonitorPump>();

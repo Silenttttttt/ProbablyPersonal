@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.64
+- **The Monitor choice is in the game's own Options, under Display,** as well as in the mod's settings.
+
 ## 1.0.63
 - **Pick the monitor the game opens on** (Settings, Interface, Monitor). It moves as soon as you pick one, and every time the game starts.
 
