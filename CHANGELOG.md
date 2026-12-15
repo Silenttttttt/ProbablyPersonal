@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.65
+- **What a seller wants stays on the tablet.** The Wants row (and their per-item discount) showed during their opening lines and vanished once trading started; it now stays while they sell.
+- **Weapon requests only from buyers.** Someone with a rival only asks for a weapon when they came to buy, not while selling you a batch (a chemist asking for something that cuts or shoots came out of nowhere).
+
 ## 1.0.64
 - **The Monitor choice is in the game's own Options, under Display,** as well as in the mod's settings.
 

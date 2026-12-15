@@ -160,3 +160,46 @@ public static class BuyListPatch
         }
     }
 }
+
+// While a seller is selling, the tablet uses another layout that has no info
+// block, so the Wants row shown during their opening lines vanished once
+// trading started. Add it under the stock-page selector there too.
+[HarmonyLib.HarmonyPatch(typeof(NegociationUIManager), "BuildStockPageSelector")]
+public static class BuyListSellingPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(StoreClient storeClient, NegotiationTabletFrame ___frame, ref float __result)
+    {
+        try
+        {
+            if (storeClient == null || ___frame == null || ___frame.infoHost == null || storeClient.IsClientBuying() || storeClient.gunOrderData != null)
+            {
+                return;
+            }
+
+            string barter = Barter.Hint(storeClient);
+            if (string.IsNullOrEmpty(barter))
+            {
+                return;
+            }
+
+            List<TabletUI.TagSpec> wants = new List<TabletUI.TagSpec>();
+            foreach (string part in barter.Replace(Tr.T("Wants: "), "").Split(new[] { "  (" }, StringSplitOptions.None))
+            {
+                string text = part.TrimEnd(')').Trim();
+                if (text.Length > 0)
+                {
+                    wants.Add(new TabletUI.TagSpec(text, TabletStyle.TAG_INTEREST_BG, TabletStyle.TAG_INTEREST_TEXT));
+                }
+            }
+
+            float by = __result > 0f ? __result + 8f : 0f;
+            __result = by + TabletUI.InfoRow(___frame, ___frame.infoHost, by, "Wants", wants);
+        }
+        catch (Exception e)
+        {
+            ModSafety.Try("BuyListSellingPatch.Log", () => UnityEngine.Debug.Log("[MoreConsequences] BuyListSellingPatch: " + e.Message));
+        }
+    }
+}

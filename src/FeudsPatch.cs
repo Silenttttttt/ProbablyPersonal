@@ -46,7 +46,9 @@ public static class Feuds
     {
         Person p = People.Of(c);
         if (c == null || p == null || c.isAug || p.Unique || p.Fate != People.Alive || c.mainDialogue == null
-            || (c.clientIntent != StoreClient.ClientIntent.BUY && c.clientIntent != StoreClient.ClientIntent.SELLNBUY)
+            // Only someone who came to buy: a seller delivering a batch
+            // (a chemist, a junker) asking for a weapon on top came out of nowhere.
+            || c.clientIntent != StoreClient.ClientIntent.BUY || c.isOfferWholesale
             || p.FeudAskDay == People.Today() || p.ArmedDay >= 0 && People.Today() - p.ArmedDay < 7
             || OnTheJob(c) || (c.useClientBudget && c.GetBudget() <= 0))
         {
