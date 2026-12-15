@@ -1218,3 +1218,41 @@ You sold me tap water with a nice sticker on it. I haven't forgotten.	Me vendist
 Security waits for the morgue	Seguridad espera a la morgue
 While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game.	Mientras una autopsia está pendiente, el cargo por esa muerte no acelera la investigación, y ningún oficial viene a dictar sentencia hasta que la morgue informe. Matar a un aug oculto no puede terminar la partida antes de que la autopsia te exculpe. Una muerte exculpada también sale del historial que Seguridad pesa antes de quitarte la escopeta. Desactivado: como en el juego.
 Security's case on you is ready, but they're waiting for the morgue before acting on it.	El caso de Seguridad contra ti está listo, pero esperan a la morgue antes de actuar.
+Security takes aug at corridor shop	Seguridad se lleva a un aug de una tienda del pasillo
+Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come." The shop was billed for the call-out.	Agentes que respondieron a la llamada de un tendero redujeron a un aug en un mostrador de los Niveles Inferiores. "Llámennos", dijo un portavoz. "Vendremos." La tienda pagó la intervención.
+Corridor shop's labels questioned	Ponen en duda las etiquetas de una tienda del pasillo
+ says a Lower Levels shop sold goods that weren't what the label said. "Check everything you buy there," the customer warns.	 dice que una tienda de los Niveles Inferiores vendió productos que no eran lo que decía la etiqueta. "Revisad todo lo que compréis allí", advierte.
+Added to your Security file yesterday:	Añadido ayer a tu expediente de Seguridad:
+Total: 	Total: 
+Three or more offences in one day: fined 	Tres o más infracciones en un día: multa de 
+₵, taken from the till. The same amount comes off your file.	₵, sacada de la caja. La misma cantidad sale de tu expediente.
+Corridor shop fined	Multan a una tienda del pasillo
+Security fined a Lower Levels shop 	Seguridad multó en el acto a una tienda de los Niveles Inferiores con 
+ credits on the spot after several offences in a single day.	 créditos tras varias infracciones en un solo día.
+Security fined you 	Seguridad te multó con 
+₵ for yesterday's offences. See the citation on the counter.	₵ por las infracciones de ayer. Mira la citación en el mostrador.
+Three or more offences in one day. You couldn't pay the fine, so nothing comes off your file.	Tres o más infracciones en un día. No pudiste pagar la multa, así que nada sale de tu expediente.
+Security citation	Citación de Seguridad
+Security citations	Citaciones de Seguridad
+Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game.	Cada noche que algo entra en tu expediente de Seguridad, una citación lo detalla delito por delito. Con tres o más infracciones en un día, Seguridad te multa con una quinta parte (25 a 200 créditos) de la caja, y la misma cantidad sale de tu expediente. Desactivado: el expediente se llena en silencio, como en el juego.
+People page in the run summary	Página de gente en el resumen de la partida
+When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only.	Al terminar una partida, el resumen del juego gana una pestaña Gente: quién confiaba en ti, quién aún te guarda rencor, a quién mataste (y cuáles eran augs), quién fue a detención por tu palabra, y los tomados que siguen ahí fuera. Desactivado: solo el resumen del juego.
+"Not my problem"	"No es mi problema"
+ asked a Lower Levels shopkeeper for help this week and was told it was not the shop's problem. "I'll remember that when the shop needs us," a neighbour said.	 pidió ayuda a un tendero de los Niveles Inferiores esta semana y le dijeron que no era problema de la tienda. "Lo recordaré cuando la tienda nos necesite", dijo un vecino.
+What became of them	Qué fue de ellos
+Nobody here will remember the shop for long, for better or worse.	Nadie aquí recordará la tienda por mucho tiempo, para bien o para mal.
+Detainee names a shopkeeper	Un detenido señala a un tendero
+A Lower Levels resident in Security holding has named the shop that dealt with them. Investigators say a file is open.	Un residente de los Niveles Inferiores detenido por Seguridad ha señalado la tienda con la que trataba. Los investigadores dicen que hay un expediente abierto.
+Witness withdraws statement	Un testigo retira su declaración
+A witness in a Lower Levels case has withdrawn their statement without explanation. Investigators would not say whether anyone had spoken to them.	Un testigo de un caso de los Niveles Inferiores ha retirado su declaración sin explicación. Los investigadores no dijeron si alguien habló con él.
+Witness reports threats	Un testigo denuncia amenazas
+, a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file.	, testigo de un caso de los Niveles Inferiores, contó a Seguridad que unos hombres fueron a su puerta para que cambiara su versión. La denuncia se ha añadido al expediente.
+{0} and {1} others	{0} y {1} más
+You dealt with {0} people at your counter.	Trataste con {0} personas en tu mostrador.
+{0} trusted you: {1}.	{0} confiaban en ti: {1}.
+{0} still hold a grudge: {1}.	{0} aún te guardan rencor: {1}.
+You shot {0} people the augs had taken: {1}.	Disparaste a {0} personas que los augs habían tomado: {1}.
+You killed {0} people who were no aug: {1}.	Mataste a {0} personas que no eran augs: {1}.
+{0} went to Security holding on your word: {1}.	{0} fueron a detención de Seguridad por tu palabra: {1}.
+{0} you reported had done nothing: {1}.	{0} a los que denunciaste no habían hecho nada: {1}.
+{0} people the augs took are still out there, wearing faces you knew: {1}.	{0} personas que los augs tomaron siguen ahí fuera, con caras que conocías: {1}.

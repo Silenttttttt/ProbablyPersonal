@@ -1,3 +1,41 @@
+pp.a3c058ce	Smart. Keep it that way.
+pp.3f01e082	I don't take orders from the Revolution.
+pp.3467a66f	Nobody's giving orders. Yet. Remember I asked nicely.
+pp.0b597c16	Understood.
+pp.25e96f45	Good. Then we never spoke.
+pp.7d0e7d0e	Gladly.
+pp.61cb3fea	Thanks for the warning.
+pp.67b73559	That's the job. Stay sharp.
+pp.5ff4a570	And how do I know you're the real one?
+pp.018e9d5c	Fair question. Check the badge number with the precinct. I'll wait... or I won't. Busy day.
+pp.255c15b4	Good. Glad he's off the street.
+pp.860f43f8	So are we. Have a quiet day.
+pp.ee6549ba	What happens to him now?
+pp.c39f4e7b	Fraud, impersonating an officer. He'll have a long time to practise his lines.
+pp.2e7d64a7	He was wanted. I did what anyone would.
+pp.562cbeb2	Maybe. Not everyone down here would've.
+pp.894b395f	I didn't want it to end like that.
+pp.f173c105	...Yeah. Nobody ever does. I'll tell the others you said so.
+pp.5edee74b	Is there a reason you're telling me this?
+pp.4b2e05be	Just thought you should know. People talk.
+pp.dcd1833c	Favors
+pp.35a63db8	Make It Go Away
+pp.781562f4	Wild talks to whoever is angry at you. Every faction vendetta ends and any planned hit on your storefront is called off.\n\nRight now: 
+pp.ea7ab0bd	Clean Papers
+pp.3887c87b	Wild's friend in Security loses some paperwork. Extra inspection pressure from shootings, waste barrels and Officer Lun's spite is gone.\n\nRight now: 
+pp.1aa67322	Spring the Clerk
+pp.5a0d75cf	Wild gets the Trade Board official out of holding early. She comes back to your corridor knowing who got her out: no bribe debt, cheaper permit. Security will not like it.\n\nRight now: 
+pp.ad82000b	Ask Around
+pp.38b1c2b6	Wild tells you who on the station is angry at you, who is in holding, and what is planned against your shop. The answer goes to the Nightly Report.
+pp.7ea6931f	Collect Debts
+pp.994a365c	Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps 
+pp.311c5c30	%, and every one of them holds it against you.\n\nRight now: 
+pp.d6c09d89	Get the Gun Back
+pp.f2d833a9	Wild's contact in the evidence locker signs your shotgun out early. It's under the counter by morning, and the investigation on you stays exactly where it is.\n\nRight now: 
+pp.ba7a696f	Security is holding your shotgun.
+pp.4945fdd1	you have your shotgun. Wild would refund you.
+pp.c97324b6	Wild's contact in the evidence locker signed it out. Nobody at Security will say how.
+pp.3ae719af	Wild got your shotgun back.
 pp.112c9366	Smooth Things Over
 pp.e5fc1c0f	Wild buys a round for the 
 pp.69a5220b	 regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: 
@@ -60,8 +98,12 @@ pp.39ca6a26	Wild's Network has a Favors tab now.
 pp.a0a8edea	 walked in right after the shooting and saw the body. {They}'ll be Security's witness.
 pp.96a2b636	Wild's people leaned on them for you
 pp.92c68ed3	Wild's people paid {0} a visit. {0} withdrew the statement about the {1}.
+pp.a455ab66	Witness withdraws statement
+pp.3962aeb1	A witness in a Lower Levels case has withdrawn their statement without explanation. Investigators would not say whether anyone had spoken to them.
 pp.be4946a6	Wild's people tried to scare them off
 pp.0b9e168c	Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now.
+pp.c7eb1bee	Witness reports threats
+pp.2910b67c	, a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file.
 pp.15d44dc7	killing
 pp.304b0f53	contraband
 pp.1da0e538	stolen goods

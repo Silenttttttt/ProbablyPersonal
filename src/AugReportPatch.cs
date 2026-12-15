@@ -79,6 +79,7 @@ public static class AugReport
                 {
                     PlayerStore.Instance.ModCash(-CallOutFee);
                     Notice.Log(Tr.T("Security took an aug away from your counter and billed you for the call-out."), Notice.Good);
+                    News.Add(Tr.T("Security takes aug at corridor shop"), Tr.T("Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. \"Call us,\" a spokesperson said. \"We'll come.\" The shop was billed for the call-out."), 2);
                 }
                 else
                 {

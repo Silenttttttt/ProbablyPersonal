@@ -191,6 +191,7 @@ public static class ModDataPersistence
         BottleFilament.Load(modData);
         NightShift.Load(modData);
         Confiscation.Load(modData);
+        Citations.Reset();
 
         ClientMemoryStore.Memory.Clear();
         string clientMemoryJson;

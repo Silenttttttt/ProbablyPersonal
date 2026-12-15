@@ -837,6 +837,11 @@ public static class PleaTalk
                         Tr.T("\"Not my problem.\" ") + who + Tr.T(" made sure the whole deck knows you said it."),
                         who + Tr.T(" came to you in need and got \"not my problem\". People who've been there remember that."),
                         Tr.T("Word of how you sent ") + who + Tr.T(" off is going round."))) + " " + People.RepName(fac) + Tr.T(" reputation ") + hit + "." + ties + fewer, Notice.Bad);
+                    if (trait == "connected" || Rng.Next(100) < 40)
+                    {
+                        News.Add(Tr.T("\"Not my problem\""), who + Tr.T(" asked a Lower Levels shopkeeper for help this week and was told it was not the shop's problem. \"I'll remember that when the shop needs us,\" a neighbour said."), 2);
+                    }
+
                     return false;
                 }
 

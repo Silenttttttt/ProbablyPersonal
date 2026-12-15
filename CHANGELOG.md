@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.72
+- **Security citations.** Each night something went on your Security file, a citation slip on the counter lists it crime by crime, so you can see what they have on you. Three or more offences in one day and Security fines you on the spot: a fifth of it (25 to 200₵) from the till, and the same amount comes off your file.
+- **A People page in the run summary.** When a run ends, the game's summary gets a People tab: who trusted you, who still holds a grudge, the taken you shot and the people you killed who were no aug, who went to holding on your word, who you reported for nothing, and the taken still out there.
+- **More of what you do makes the paper:** a refused plea ("Not my problem"), a customer who caught a false label and holds a grudge, a detainee giving Security your name, a witness withdrawing a statement or reporting threats after Wild's fixer, Security taking an aug from your counter, and a big on-the-spot fine.
+
 ## 1.0.71
 - **Shooting an aug can't end the run before the autopsy.** A killing the field scan can't rule on goes to the morgue, but its manslaughter charge still sped up the investigation every night and could bring the sentence officer (prison) before the morgue found the implants. While an autopsy is pending, that charge no longer counts toward the investigation, and Security waits for the morgue before sending the sentence officer (one already on the way is called back until it reports).
 - **Kills the autopsy cleared come off the record Security weighs before taking the shotgun.** They stayed on it, so after two cleared aug kills the officer took the gun as if you were a repeat killer (and counted the earlier confiscation too). Existing saves are corrected. A kill still waiting on the morgue doesn't count either.

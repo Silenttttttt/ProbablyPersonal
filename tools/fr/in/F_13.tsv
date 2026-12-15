@@ -1,3 +1,29 @@
+pp.6b6243fd	"Not my problem" is a language the black market speaks. 
+pp.01ed698e	's people respect it: reputation +1.
+pp.b8d422d0	 didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1.
+pp.1ff8aac5	No lies, no maybes. 
+pp.a1de3315	's people noted it: black market reputation +1.
+pp.7ecb775f	 heard what you said.
+pp.90c48102	 is repeating your "not my problem" to anyone who'll listen.
+pp.b96960b1	"Not my problem." 
+pp.0d5d5bcd	 made sure the whole deck knows you said it.
+pp.9cd176a0	 came to you in need and got "not my problem". People who've been there remember that.
+pp.b01e6279	Word of how you sent 
+pp.16f8c18c	 off is going round.
+pp.b451813f	"Not my problem"
+pp.eaa85a4b	 asked a Lower Levels shopkeeper for help this week and was told it was not the shop's problem. "I'll remember that when the shop needs us," a neighbour said.
+pp.737e1cd9	You offered 
+pp.2ae7f813	 what {they} needed at cost. {They} couldn't stretch even to that.
+pp.21c9a7ae	 couldn't afford your at-cost price, but {they} know{s} you tried.
+pp.c867a0dd	Even at cost it was too much for 
+pp.bab04171	. The offer was noticed.
+pp.bdf9c266	 left without buying, but said you were the only one who offered a fair price.
+pp.d95a1aff	 left your store calmer than {they} came in. {They} {are} staying with a friend for a while. Lower Levels reputation +2.
+pp.3fe707d0	Your talk with 
+pp.6d92d2a0	 stuck. {They} went home and slept for the first time in days. Lower Levels reputation +2.
+pp.16b0d283	 says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2.
+pp.7e2380bd	Sitting 
+pp.4626669f	 down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2.
 pp.e9ad4872	Talking to 
 pp.1ca8cc74	 only wound {them} up. {They} left angrier than {they} came in.
 pp.ea31c3be	 went badly: every question made it worse.
@@ -270,66 +296,13 @@ pp.2a559d5b	Cultist
 pp.9f29fac4	How much I can get for these?
 pp.37dc99b5	Lower Levels Citizen
 pp.aff7d850	That's all I came to say. Think about it.
-pp.f34cb416	 was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.
-pp.d0f9d992	you sold {them} contraband
-pp.07af0a14	you bought hot goods from {them}
-pp.da17972c	you held {them} at gunpoint
-pp.45958b69	you held {them} at gunpoint more than once
-pp.f4a264b0	 gave Security your name.
-pp.f7a8a2df	 was questioned in Security holding and told them 
-pp.37588bea	. It's on your file now, and inspections come sooner.
-pp.08f7afaa	no roll seen yet
-pp.5ff0cf00	nobody at the counter
-pp.a4c2a14f	, tier 
-pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
-pp.a95fc9dd	no budget warning yet
-pp.974c9d78	no person record
-pp.135fbb8f	, grudge 
-pp.3d3cba87	, fake debt 
-pp.b6f86758	, tab 
-pp.0ce0ce53	, misses 
-pp.4d49fbe8	, archetype 
-pp.7b3ca354	 (known 
-pp.98a6857f	no frame
-pp.5a826e3b	not offered: 
-pp.7f08c611	no shortfall (
-pp.b19133d5	too small for a tab (
-pp.cf29a33f	over the limit (
-pp.21b7b530	's credit with you only goes to 
-pp.85afe3c4	₵. Too much for a tab.
-pp.0bd7ecfd	offered (limit 
-pp.5b116993	 could owe you the 
-pp.884639da	₵ instead
-pp.4328195a	 (credit up to 
-pp.322e1323	On their tab
-pp.f732370c	No tab: {0} already owes you {1}₵.
-pp.7d385d53	No tab: {0} didn't pay you last time.
-pp.187cbaf0	No tab: {0} holds a grudge against you.
-pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
-pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
-pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
-pp.4972c5fa	A debt to you? No. Take something off the counter instead.
-pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
-pp.a9f39020	I said no. No tab.
-pp.ee07655e	 owes you 
-pp.dd05a524	₵ on tab.
-pp.2ce0c5e3	 took the goods and owes you 
-pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
-pp.5f6d026c	 still owes you 
-pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
-pp.c18ce53d	Tab settled
-pp.0dff9d88	 paid off 
-pp.689e3c4c	 tab: 
-pp.25abd2d3	, plus 
-pp.1751b719	₵ "for trusting me"
-pp.22f0562f	. Nothing is owed.
-pp.4a87d4ce	 settled the tab: 
-pp.3edf96b9	 paid off the 
-pp.a73556af	₵ tab
-pp.870e97fb	 and put 
-pp.a5873055	₵ on top: "For trusting me."
-pp.32a7a76c	: "Told you I was good for it."
-pp.82ed4bb9	Tab: part payment
-pp.112b2025	₵ toward 
-pp.e5162e27	 tab. Still owed: 
-pp.beac44cb	₵, due by day 
+pp.74821ac6	{0} and {1} others
+pp.ed512bcf	What became of them
+pp.0ab57e5f	You dealt with {0} people at your counter.
+pp.46f63358	{0} trusted you: {1}.
+pp.ad3f0048	{0} still hold a grudge: {1}.
+pp.c17bae19	You shot {0} people the augs had taken: {1}.
+pp.7d841de8	You killed {0} people who were no aug: {1}.
+pp.cfd8aba4	{0} went to Security holding on your word: {1}.
+pp.beb03370	{0} you reported had done nothing: {1}.
+pp.9578d7e6	{0} people the augs took are still out there, wearing faces you knew: {1}.

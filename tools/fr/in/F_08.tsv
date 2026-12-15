@@ -1,3 +1,18 @@
+pp.8ad8a20f	Bargaining remembered
+pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
+pp.34ffa634	Gifts
+pp.1ab9b9e5	Give a customer something for free; they remember it.
+pp.b1de1f16	Handed-out Naloxgone saves lives
+pp.787e358c	Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you.
+pp.1d71a1d4	Barter wishes
+pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
+pp.6386ced3	Feuds between customers
+pp.e609bfd2	Serving one side of a feud is noticed by the other.
+pp.f3faf3cf	Augs take people over
+pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
+pp.031af829	Deeper wanted posters
+pp.a26204d2	Wanted people have contacts, tip-offs and their own way of being caught.
+pp.b444e31c	Your deeds in the newspaper
 pp.85ea787c	What you do at the counter makes the news, and the corridor reads it.
 pp.12b12248	Billy's story
 pp.2b1bd11f	Billy, the old pipe-fitter the game left unfinished, with his whole story: hungry, the reference, a Security job or the vents, the Medbay meds, his daughter. Off: he never comes, as in the game.
@@ -17,6 +32,10 @@ pp.fad020ea	Caught lies are personal
 pp.6a2aaccf	A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time.
 pp.a69c69ea	Security waits for the morgue
 pp.024f9741	While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game.
+pp.aedd9ca9	Security citations
+pp.54f0440f	Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game.
+pp.dcd23f26	People page in the run summary
+pp.e4a08621	When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -145,31 +164,3 @@ pp.8215e987	Word got round that nobody has brought you
 pp.967fd1e0	 in days. A scavenger with 
 pp.87413c97	 is coming today.
 pp.fadc32bb	[Ask Georgio as a friend]
-pp.4312a543	For you? Georgio does not take money from friends. The crate is on Georgio.
-pp.47388410	it
-pp.e8c56f55	Given to 
-pp.16f5b1f2	 so far: 
-pp.f94863f2	 credits' worth.
-pp.26bdbde7	You gave 
-pp.bfa2efae	 the 
-pp.c8154ed6	 for free.
-pp.2d069f86	She's walking again. Eating, even.
-pp.485c376d	The clinic said she wouldn't make the week. You didn't even charge me.
-pp.0d9b5c02	It isn't much. It's everything I saved since. Take it.
-pp.6f71e99b	She drew you a picture. I told her not to, it's embarrassing. Here it is anyway.
-pp.c7695469	The fever broke the night after. I sat up watching her breathe.
-pp.ddd3e904	And this. Don't argue with me.
-pp.70f0eed2	Do you remember me? The girl with the fever?
-pp.747458f7	She's back at school. Complaining about it, which means she's well.
-pp.b548d4da	I promised I'd come back. Here.
-pp.27a97ce9	Remember me? You patched me up and asked for nothing.
-pp.bb23516c	My people asked who helped me. I told them.
-pp.1e539d43	This is from them. And if anyone gives you trouble down here, say my name.
-pp.993b96fd	Stitches came out yesterday. Ugly scar. I like it.
-pp.64ed69f0	The ones who shot me had a bad week after. Not your concern.
-pp.70a9ffb1	This is your share. We pay our debts.
-pp.7b6e497b	You probably thought I died in some vent.
-pp.5a121a04	Nearly did. Then I remembered I owed a shopkeeper.
-pp.b29f6048	Take it. And keep your back door locked on Fridays. Trust me.
-pp.794868aa	I'm doing better. I don't know what I was thinking that night.
-pp.94ddf9aa	You treated me like a person when I wasn't acting like one.

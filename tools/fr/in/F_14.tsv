@@ -1,3 +1,69 @@
+pp.57dcd4c9	Nobody here will remember the shop for long, for better or worse.
+pp.f34cb416	 was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.
+pp.d0f9d992	you sold {them} contraband
+pp.07af0a14	you bought hot goods from {them}
+pp.da17972c	you held {them} at gunpoint
+pp.45958b69	you held {them} at gunpoint more than once
+pp.a78fdb37	Detainee names a shopkeeper
+pp.decd7f89	A Lower Levels resident in Security holding has named the shop that dealt with them. Investigators say a file is open.
+pp.f4a264b0	 gave Security your name.
+pp.f7a8a2df	 was questioned in Security holding and told them 
+pp.37588bea	. It's on your file now, and inspections come sooner.
+pp.08f7afaa	no roll seen yet
+pp.5ff0cf00	nobody at the counter
+pp.a4c2a14f	, tier 
+pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
+pp.a95fc9dd	no budget warning yet
+pp.974c9d78	no person record
+pp.135fbb8f	, grudge 
+pp.3d3cba87	, fake debt 
+pp.b6f86758	, tab 
+pp.0ce0ce53	, misses 
+pp.4d49fbe8	, archetype 
+pp.7b3ca354	 (known 
+pp.98a6857f	no frame
+pp.5a826e3b	not offered: 
+pp.7f08c611	no shortfall (
+pp.b19133d5	too small for a tab (
+pp.cf29a33f	over the limit (
+pp.21b7b530	's credit with you only goes to 
+pp.85afe3c4	₵. Too much for a tab.
+pp.0bd7ecfd	offered (limit 
+pp.5b116993	 could owe you the 
+pp.884639da	₵ instead
+pp.4328195a	 (credit up to 
+pp.322e1323	On their tab
+pp.f732370c	No tab: {0} already owes you {1}₵.
+pp.7d385d53	No tab: {0} didn't pay you last time.
+pp.187cbaf0	No tab: {0} holds a grudge against you.
+pp.960b06be	No tab: you don't know {0} well enough yet. One good trade first.
+pp.0dd181e0	No tabs. I don't owe anyone, and I'm not starting with you.
+pp.0cb04dc8	I'd rather go without than owe a shopkeeper.
+pp.4972c5fa	A debt to you? No. Take something off the counter instead.
+pp.d2018ac4	I pay what I have. That's how I keep out of trouble.
+pp.a9f39020	I said no. No tab.
+pp.ee07655e	 owes you 
+pp.dd05a524	₵ on tab.
+pp.2ce0c5e3	 took the goods and owes you 
+pp.0ab50f2f	. {They} said {they}'d be back in a few days to settle up.
+pp.5f6d026c	 still owes you 
+pp.c3026349	₵ from the tab {they} dodged. Report {them}, raise the shotgun, or have Wild collect.
+pp.c18ce53d	Tab settled
+pp.0dff9d88	 paid off 
+pp.689e3c4c	 tab: 
+pp.25abd2d3	, plus 
+pp.1751b719	₵ "for trusting me"
+pp.22f0562f	. Nothing is owed.
+pp.4a87d4ce	 settled the tab: 
+pp.3edf96b9	 paid off the 
+pp.a73556af	₵ tab
+pp.870e97fb	 and put 
+pp.a5873055	₵ on top: "For trusting me."
+pp.32a7a76c	: "Told you I was good for it."
+pp.82ed4bb9	Tab: part payment
+pp.112b2025	₵ toward 
+pp.e5162e27	 tab. Still owed: 
+pp.beac44cb	₵, due by day 
 pp.8b6a5cfb	 paid part of the tab.
 pp.e1e01dcd	 counted out 
 pp.4a62a1b9	₵ in small change: "It's all I've got this week. The rest soon, I swear." Still owed: 
@@ -154,24 +220,3 @@ pp.19c03e5a	That aug you shot... the family says it hadn't been him for days. I 
 pp.cc0280ba	People keep saying their relatives come home wrong. Smiling too much. I don't sleep well anymore.
 pp.bbdd2459	Everyone's got a cousin who's "not themselves" lately. It's not funny anymore.
 pp.ce42316e	An officer got shot at your counter, they say. Security's been in a mood ever since.
-pp.85ba53c8	Heard a Security officer took a bullet in here. Expect a lot more uniforms.
-pp.3f92ef09	An officer died at your counter. Somebody painted thanks on the wall on Deck 3. Security scrubbed it off twice.
-pp.20df2f2e	Security lost one of theirs in your shop. They're going to make the whole corridor pay for it.
-pp.c74126c0	The clinic made people sick. Bad supplies from some corridor shop, they're saying. Check your stock, will you?
-pp.5d9f3925	Heard patients got worse at the clinic, not better. Somebody sold them bad goods.
-pp.dfa95296	Someone on Deck 4 took too much of something. Bought it at a shop, they say. Heartbroken, poor thing.
-pp.85d399a4	There was a funeral on Deck 4. Pills from a corridor shop. Nobody's saying which.
-pp.3f79ce1f	Deck 4 looked after one of their own this week. A shop sent supplies, I heard. Nice to hear something good.
-pp.2c199a9c	Somebody was in a bad way and the whole block nursed them through it. That's the corridor at its best.
-pp.0bfe05c6	Someone broke down a door on Deck 4 to get at an ex. Tools came from a shop the day before, they say.
-pp.c48ddf2c	Heard about the break-in? Love makes people stupid. And somebody sold them the crowbar.
-pp.09b22575	Security found corporate waste in your shop, they say. Glowing barrels, right where people buy food.
-pp.215ac5a2	Is it true about the barrels Security dug out of your back room? I'm keeping my distance from it.
-pp.70e02ca5	Heard you shot the Trade Board woman. She lived. She'll remember, too.
-pp.d795ab5f	Heard the Board official got shot doing her rounds in here. Nobody's crying about it, but nobody's saying it out loud either.
-pp.d3e080e1	The Board official's dead. Shot at your counter, they say. They're sending someone new, and she'll be worse.
-pp.cba58700	So you finally shot the Trade Board woman. Half the shopkeepers on the deck are pretending to be sad.
-pp.5587b150	The Board woman got arrested for shaking down shops. Heard you reported her. That took nerve.
-pp.b13d6901	Heard you reported the Board official for all those "donations". About time.
-pp.b3df94e1	There was a fight on Deck 4. Someone's ex, someone's new partner. Both in the clinic now.
-pp.db8cdfb9	Deck 4 had a brawl over a breakup. Everyone was watching. Nobody stepped in.

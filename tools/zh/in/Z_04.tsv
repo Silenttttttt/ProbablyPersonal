@@ -1,3 +1,5 @@
+pp.4c5f8797	Name a price for the files. All of them. ({0}₵)
+pp.7f75faaa	Five weeks' worth, and I never see this shop again.
 pp.190d57be	One chip. That's all there ever was. Pleasure doing business.
 pp.5e65d210	You bought your file from the Blackmailer for {0}₵: one data chip, now in your pocket. She has left the station.
 pp.0ee7fe64	Sold you your file and left the station
@@ -135,6 +137,8 @@ pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he
 pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
 pp.15c9f8a8	 caught the false label. {They} trust{s} you less, and {they}'ll remember it.
 pp.7d5b1609	you lied to them about what they were buying
+pp.ba84faf3	Corridor shop's labels questioned
+pp.05ec8691	 says a Lower Levels shop sold goods that weren't what the label said. "Check everything you buy there," the customer warns.
 pp.50ab84a5	 caught you lying about what you sold {them}
 pp.e8a0193d	 again
 pp.49646131	. {They} hold{s} a grudge now and {are} telling people. 
@@ -184,6 +188,17 @@ pp.36c387b4	I've got a few credits. Is that enough for anything?
 pp.5a098b0d	Grandpa Cheng's regulars tell the corridor your shop kept his prices. Lower Levels reputation +2.
 pp.c7ee6ccc	Grandpa Cheng's regulars have found somewhere else to go, or nowhere.
 pp.d049fadc	<color=#6ecf5f>Player:</color> 
+pp.943dc251	Added to your Security file yesterday:
+pp.8d325d1f	Total: 
+pp.5489c60f	Three or more offences in one day: fined 
+pp.830636ef	₵, taken from the till. The same amount comes off your file.
+pp.5198355d	Corridor shop fined
+pp.b019c3ac	Security fined a Lower Levels shop 
+pp.f060297e	 credits on the spot after several offences in a single day.
+pp.a86eb01c	Security fined you 
+pp.1f6fe9af	₵ for yesterday's offences. See the citation on the counter.
+pp.30601973	Three or more offences in one day. You couldn't pay the fine, so nothing comes off your file.
+pp.31c6be20	Security citation
 pp.476e16d4	Scanner reads nothing. No implants I can see.
 pp.ccdbba8f	Field scan's clean. That doesn't mean much, but it's what I've got.
 pp.0292f542	Nothing on the scanner. Looks like a person to me.
@@ -233,18 +248,3 @@ pp.1a5af705	Keep the shotgun. For now. The Augs are a bigger problem than you.
 pp.7b1ede5a	I should take that gun off you. But we need every barrel pointed at the Augs.
 pp.bbdb1226	The shotgun stays with you. Make sure the next one you shoot is an Aug.
 pp.6aae476e	We're stretched thin. Keep the weapon. Don't make me regret it.
-pp.f0bead2e	Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you.
-pp.d4f07c18	Hold on to it. But next time, scan before you shoot.
-pp.455db043	Security took your shotgun.
-pp.b2be7301	Security confiscated your shotgun pending the investigation. 
-pp.629c9ad9	They'll bring it back in 
-pp.4183e9d4	 days if the investigation on you stays under 
-pp.a075fb20	% (now 
-pp.c418711c	It comes back once the investigation on you is under 
-pp.3d89ab4c	%), and not before 
-pp.a4c520bc	 days have passed.
-pp.ea79a77d	 If the autopsy finds implants, it comes back right away, and the manslaughter charge comes off the investigation.
-pp.1a6a89c5	Shopkeeper disarmed after shooting
-pp.e0195e14	Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.
-pp.26e63776	The Aug emergency is over. Security is keeping your shotgun for good.
-pp.9b38ceea	An officer left your shotgun at the shutter overnight with a note: "Investigation cooled off. Behave."

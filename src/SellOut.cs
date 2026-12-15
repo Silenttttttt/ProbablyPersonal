@@ -124,6 +124,7 @@ public static class SellOut
         p.HeldUp = 0;
         Aftermath.AddInspectionPressure(4);
         string list = told.Count == 1 ? told[0] : string.Join(", ", told.GetRange(0, told.Count - 1).ToArray()) + Tr.T(" and ") + told[told.Count - 1];
+        News.Add(Tr.T("Detainee names a shopkeeper"), Tr.T("A Lower Levels resident in Security holding has named the shop that dealt with them. Investigators say a file is open."), 2);
         Notice.Post(p.Name + Tr.T(" gave Security your name."),
             who + Pron.Fill(p, Tr.T(" was questioned in Security holding and told them ") + list + Tr.T(". It's on your file now, and inspections come sooner.")),
             Notice.Bad);

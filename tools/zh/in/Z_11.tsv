@@ -1,3 +1,24 @@
+pp.9d2ee900	husband
+pp.4d340f1a	spouse
+pp.f0d1a827	girlfriend
+pp.d3eb718d	boyfriend
+pp.3e53464e	ex-wife
+pp.dab92efa	ex-husband
+pp.b5410655	ex-girlfriend
+pp.2ebad617	ex-boyfriend
+pp.64bd38f2	and 
+pp.7e112c03	 are seeing each other.
+pp.50863daf	 have become friends.
+pp.14b4813d	borrowed money from 
+pp.6a978453	 can't stand each other.
+pp.49cad574	 split up.
+pp.7b8e8c19	 had a falling-out.
+pp.3ca1d698	 buried the hatchet.
+pp.2c6b7ef6	 are back together.
+pp.cf374f29	 settled their debt.
+pp.aa15906e	 heard what happened to {them}, and keeps out of it.
+pp.467f06bc	 blames you for {their} death and is keeping away from your shop.
+pp.115d27e7	 heard it was you who killed {them},
 pp.0bbc89b3	 and will deal with you coldly from now on.
 pp.71e045cb	 knows who killed {them}. Expect a visit.
 pp.899d94a9	 will not let 
@@ -157,11 +178,24 @@ pp.2a559d5b	Cultist
 pp.9f29fac4	How much I can get for these?
 pp.37dc99b5	Lower Levels Citizen
 pp.aff7d850	That's all I came to say. Think about it.
+pp.74821ac6	{0} and {1} others
+pp.ed512bcf	What became of them
+pp.0ab57e5f	You dealt with {0} people at your counter.
+pp.46f63358	{0} trusted you: {1}.
+pp.ad3f0048	{0} still hold a grudge: {1}.
+pp.c17bae19	You shot {0} people the augs had taken: {1}.
+pp.7d841de8	You killed {0} people who were no aug: {1}.
+pp.cfd8aba4	{0} went to Security holding on your word: {1}.
+pp.beb03370	{0} you reported had done nothing: {1}.
+pp.9578d7e6	{0} people the augs took are still out there, wearing faces you knew: {1}.
+pp.57dcd4c9	Nobody here will remember the shop for long, for better or worse.
 pp.f34cb416	 was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.
 pp.d0f9d992	you sold {them} contraband
 pp.07af0a14	you bought hot goods from {them}
 pp.da17972c	you held {them} at gunpoint
 pp.45958b69	you held {them} at gunpoint more than once
+pp.a78fdb37	Detainee names a shopkeeper
+pp.decd7f89	A Lower Levels resident in Security holding has named the shop that dealt with them. Investigators say a file is open.
 pp.f4a264b0	 gave Security your name.
 pp.f7a8a2df	 was questioned in Security holding and told them 
 pp.37588bea	. It's on your file now, and inspections come sooner.
@@ -214,37 +248,3 @@ pp.4a87d4ce	 settled the tab:
 pp.3edf96b9	 paid off the 
 pp.a73556af	₵ tab
 pp.870e97fb	 and put 
-pp.a5873055	₵ on top: "For trusting me."
-pp.32a7a76c	: "Told you I was good for it."
-pp.82ed4bb9	Tab: part payment
-pp.112b2025	₵ toward 
-pp.e5162e27	 tab. Still owed: 
-pp.beac44cb	₵, due by day 
-pp.8b6a5cfb	 paid part of the tab.
-pp.e1e01dcd	 counted out 
-pp.4a62a1b9	₵ in small change: "It's all I've got this week. The rest soon, I swear." Still owed: 
-pp.2ae8443d	 shrugged when you brought up the tab: "What tab?" 
-pp.9b5ee101	Your trust in 
-pp.f7c8f1b8	{them} is gone, but the 
-pp.2547afaa	₵ is still {theirs}: report {them} to Security, raise the shotgun next time {they} come{s} in, or have Wild collect.
-pp.b907d9d6	 can't pay the tab yet.
-pp.cebdf134	 couldn't pay the 
-pp.4e7451b8	₵: "Next week. Things are tight." That's the one extension; 
-pp.0e92e1a4	skip again and it's a debt {they're} dodging.
-pp.3893f82a	 never came back to settle 
-pp.7c3daa08	 tab. You won't extend 
-pp.a0dd8d96	 credit again, but the 
-pp.fb4d0a52	₵ is still owed: report {them} if {they} show{s} up, or have Wild collect.
-pp.6b94b7c7	's tab of 
-pp.21a2c162	₵ died with 
-pp.4a8fb4dd	Dodged a 
-pp.1015d718	₵ tab · Reportable
-pp.bcadbac1	Owes 
-pp.6633a847	Let's keep this short. I haven't forgotten.
-pp.e4caa967	I'm only here because nobody else has what I need.
-pp.55a13c0c	Don't smile at me. Just trade.
-pp.f82b9a62	I told myself I'd never come back here. Yet here we are.
-pp.0fcb56d8	Count everything twice. I will.
-pp.501b4468	You and I both know how the last time went.
-pp.2ace20aa	I'll take my business elsewhere the day there's an elsewhere.
-pp.116e9ccc	Funny how you need customers and I need supplies. Nothing more than that.

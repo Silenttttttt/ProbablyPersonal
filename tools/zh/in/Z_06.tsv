@@ -1,3 +1,18 @@
+pp.aeebb218	Rent collector comes last
+pp.232f92a9	The landlord asking for rent is always the last customer of the day.
+pp.513294f1	Bad chemistry batches come back to you
+pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
+pp.2e7a64a7	One-item buyers
+pp.7efcffaf	Some buyers only want one thing and leave once they have it.
+pp.9fb42210	Credit for regulars
+pp.f57f8d71	Regulars who trust you can buy on a tab and pay it back later, or not.
+pp.8a6fa262	Fake goods and fake debts
+pp.8808c422	Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.
+pp.8ad8a20f	Bargaining remembered
+pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
+pp.34ffa634	Gifts
+pp.1ab9b9e5	Give a customer something for free; they remember it.
+pp.b1de1f16	Handed-out Naloxgone saves lives
 pp.787e358c	Naloxgone you hand out from the clinic volunteer can bring back someone who overdoses on what you sold, and whoever took it remembers you.
 pp.1d71a1d4	Barter wishes
 pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
@@ -27,6 +42,10 @@ pp.fad020ea	Caught lies are personal
 pp.6a2aaccf	A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time.
 pp.a69c69ea	Security waits for the morgue
 pp.024f9741	While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game.
+pp.aedd9ca9	Security citations
+pp.54f0440f	Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game.
+pp.dcd23f26	People page in the run summary
+pp.e4a08621	When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -229,22 +248,3 @@ pp.d1217bd6	 came back and paid you
 pp.096bb75b	 credits.
 pp.8dcc4cc1	 came back to repay your gift: 
 pp.a335c806	Gift repaid
-pp.aac58bf7	 paid you back 
-pp.0e62ae07	₵ for what you gave 
-pp.ea448949	 when 
-pp.735e3085	{they} could not pay.
-pp.de897825	Sell
-pp.6e24ba52	Holds a grudge
-pp.bf58dd79	Hand it over.
-pp.b25a548b	Better prices. Now.
-pp.f67c2193	Get out.
-pp.54e3074d	no client
-pp.c2fe21db	Security
-pp.10c6a3ff	Your weapon is noted. State the purpose of this interaction.
-pp.4c6dd3bb	Hostility detected. This body would prefer to remain intact.
-pp.3d9e0a89	Lower the weapon. This transaction was proceeding within acceptable parameters.
-pp.b89b6561	That is a Security-issue shotgun. Recalculating. What do you require?
-pp.1e77550d	Fear response... simulated. What do you want, shopkeeper?
-pp.dd19ee8b	You're pointing that at the wrong person.
-pp.f5ffef6b	Careful. That thing has a long memory, and so do I.
-pp.0186496c	Go on. Say what you want, shopkeeper.

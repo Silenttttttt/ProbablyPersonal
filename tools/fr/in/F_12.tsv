@@ -1,3 +1,36 @@
+pp.c87517ea	Shop wrecked overnight
+pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
+pp.afcab926	 lost one of their own there.
+pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
+pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
+pp.7badb1f0	the Lower Levels
+pp.a2cfc3e7	the Upper Levels
+pp.66223479	the Mid Levels
+pp.ac653951	the Black Market
+pp.437c3d4f	the Revolution
+pp.eca0d273	the tourists
+pp.3af0e3ed	Lower Levels
+pp.bf279c8a	Upper Levels
+pp.5de682c4	Mid Levels
+pp.e200d6fc	Black Market
+pp.cbbca68e	Revolution
+pp.b840f25e	Tourists
+pp.9bd93595	Independent
+pp.069aacf2	Revolution sympathizer
+pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
+pp.eaa32551	) is too low for them to come when you call.
+pp.041dada0	Security ignores your calls (reputation too low)
+pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
+pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
+pp.70598946	Dispatch: "We know your shop. Two minutes."
+pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
+pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
+pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
+pp.95eb542c	Dispatch: "Copy. Unit on its way."
+pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
+pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
+pp.ea68c36b	 · Came for 
+pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
 pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
 pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
 pp.d6b71669	Tell me more.
@@ -197,27 +230,3 @@ pp.aeb323cf	Help that comes after "not my problem" lands colder.
 pp.ff3126fe	 took it and said nothing.
 pp.ec1f9556	 Fewer people will come to you asking for help this week.
 pp.be99c3dd	's crew heard you told {them} flat out it wasn't your problem. Down there, a hard no beats a soft maybe: black market reputation +1.
-pp.6b6243fd	"Not my problem" is a language the black market speaks. 
-pp.01ed698e	's people respect it: reputation +1.
-pp.b8d422d0	 didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1.
-pp.1ff8aac5	No lies, no maybes. 
-pp.a1de3315	's people noted it: black market reputation +1.
-pp.7ecb775f	 heard what you said.
-pp.90c48102	 is repeating your "not my problem" to anyone who'll listen.
-pp.b96960b1	"Not my problem." 
-pp.0d5d5bcd	 made sure the whole deck knows you said it.
-pp.9cd176a0	 came to you in need and got "not my problem". People who've been there remember that.
-pp.b01e6279	Word of how you sent 
-pp.16f8c18c	 off is going round.
-pp.737e1cd9	You offered 
-pp.2ae7f813	 what {they} needed at cost. {They} couldn't stretch even to that.
-pp.21c9a7ae	 couldn't afford your at-cost price, but {they} know{s} you tried.
-pp.c867a0dd	Even at cost it was too much for 
-pp.bab04171	. The offer was noticed.
-pp.bdf9c266	 left without buying, but said you were the only one who offered a fair price.
-pp.d95a1aff	 left your store calmer than {they} came in. {They} {are} staying with a friend for a while. Lower Levels reputation +2.
-pp.3fe707d0	Your talk with 
-pp.6d92d2a0	 stuck. {They} went home and slept for the first time in days. Lower Levels reputation +2.
-pp.16b0d283	 says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2.
-pp.7e2380bd	Sitting 
-pp.4626669f	 down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2.

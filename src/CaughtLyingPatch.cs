@@ -58,6 +58,7 @@ public static class CaughtLying
             Rep.Mod(faction, -factionLoss);
         }
 
+        News.Add(Tr.T("Corridor shop's labels questioned"), p.Name + Tr.T(" says a Lower Levels shop sold goods that weren't what the label said. \"Check everything you buy there,\" the customer warns."), 2);
         Notice.Log(p.Name + Pron.Fill(p, Tr.T(" caught you lying about what you sold {them}")) + (p.CaughtLying > 1 ? Tr.T(" again") : "") + Pron.Fill(p, Tr.T(". {They} hold{s} a grudge now and {are} telling people. ")) + People.RepName(faction) + Tr.T(" reputation -") + factionLoss + ".", Notice.Bad);
     }
 

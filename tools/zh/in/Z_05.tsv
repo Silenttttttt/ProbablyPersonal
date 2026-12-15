@@ -1,3 +1,18 @@
+pp.f0bead2e	Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you.
+pp.d4f07c18	Hold on to it. But next time, scan before you shoot.
+pp.455db043	Security took your shotgun.
+pp.b2be7301	Security confiscated your shotgun pending the investigation. 
+pp.629c9ad9	They'll bring it back in 
+pp.4183e9d4	 days if the investigation on you stays under 
+pp.a075fb20	% (now 
+pp.c418711c	It comes back once the investigation on you is under 
+pp.3d89ab4c	%), and not before 
+pp.a4c520bc	 days have passed.
+pp.ea79a77d	 If the autopsy finds implants, it comes back right away, and the manslaughter charge comes off the investigation.
+pp.1a6a89c5	Shopkeeper disarmed after shooting
+pp.e0195e14	Security has confiscated the shotgun of a Lower Levels shopkeeper after a customer was shot dead at the counter. A manslaughter investigation is under way.
+pp.26e63776	The Aug emergency is over. Security is keeping your shotgun for good.
+pp.9b38ceea	An officer left your shotgun at the shutter overnight with a note: "Investigation cooled off. Behave."
 pp.c7f9b424	Security's investigation on you is down to 
 pp.939d25a0	%. An officer is bringing your shotgun back today.
 pp.c3705abb	Security returned your shotgun.
@@ -233,18 +248,3 @@ pp.d5a85a71	Wholesale buys everything
 pp.aa11678a	When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game.
 pp.aadb59ce	Counter grows when full
 pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
-pp.aeebb218	Rent collector comes last
-pp.232f92a9	The landlord asking for rent is always the last customer of the day.
-pp.513294f1	Bad chemistry batches come back to you
-pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
-pp.2e7a64a7	One-item buyers
-pp.7efcffaf	Some buyers only want one thing and leave once they have it.
-pp.9fb42210	Credit for regulars
-pp.f57f8d71	Regulars who trust you can buy on a tab and pay it back later, or not.
-pp.8a6fa262	Fake goods and fake debts
-pp.8808c422	Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.
-pp.8ad8a20f	Bargaining remembered
-pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
-pp.34ffa634	Gifts
-pp.1ab9b9e5	Give a customer something for free; they remember it.
-pp.b1de1f16	Handed-out Naloxgone saves lives

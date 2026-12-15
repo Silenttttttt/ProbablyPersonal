@@ -193,6 +193,37 @@ public static class DebugChannel
 
                 StoreUIManager.Instance.Shoot();
                 return "fired";
+            case "citetest":
+            {
+                // citetest: three offences on the file, then the night's citation.
+                SecData sec = PlayerStore.Instance.secData;
+                int cash = PlayerStore.Instance.playerCash;
+                int before = sec.GetTotalCrimeValue();
+                sec.CommitCrime("FRAUD", 60);
+                sec.CommitCrime("ENDANGERMENT", 90);
+                sec.CommitCrime("FRAUD", 40);
+                int mid = sec.GetTotalCrimeValue();
+                Citations.OnDayStart();
+                return "file " + before + " -> " + mid + " -> " + sec.GetTotalCrimeValue() + ", cash " + cash + " -> " + PlayerStore.Instance.playerCash;
+            }
+            case "summary":
+            {
+                // summary [tab]: open the game's run summary on that tab; summary close
+                if (rest == "close")
+                {
+                    RunSummaryUI.Close();
+                    return "closed";
+                }
+
+                bool ok = RunSummaryUI.Open("debug", true, () => { }, () => { });
+                int tab;
+                if (ok && int.TryParse(rest, out tab))
+                {
+                    HarmonyLib.AccessTools.Method(typeof(RunSummaryUI), "SelectPage").Invoke(null, new object[] { tab });
+                }
+
+                return ok ? "run summary open" : "run summary can't open";
+            }
             case "take":
             {
                 // take <name>: that person was taken over three days ago and comes in next.
