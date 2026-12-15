@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.68
+- **Fixed a made-up engineer face with no neck.** The pale-skinned engineer in teal overalls had the body's dark neck shading under a light face, so the head looked like it floated over a hole. The neck now matches her skin.
+
 ## 1.0.67
 - **A caught lie is between you and that customer.** In the game, when a customer tests the water and finds it below its label (or spots rust, staleness or a scam on the item), the whole faction loses reputation, whoever it was. Now a regular who catches you trusts you less and remembers it, and their lines at the counter say so. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people, and only then does the faction lose the reputation. Strangers who aren't tracked and augs work as before. The water fountain's overnight penalty for mislabelled water is unchanged: nobody in particular bought that water.
 
