@@ -128,6 +128,7 @@ public static class ModDataPersistence
         NightShift.Reset();
         ChengStory.Reset();
         BlackmailStory.Reset();
+        Report.Reset();
         BottleFilament.Reset();
         Confiscation.Reset();
     }

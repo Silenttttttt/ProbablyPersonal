@@ -1204,7 +1204,7 @@ pp.78c86ead,"Après une fusillade, la Sécurité peut confisquer le fusil à pom
 pp.4b444e86,"La peur éloigne les clients"
 pp.736a2168,"Les fusillades et les braquages à votre comptoir font fuir les clients pendant un moment."
 pp.72e7d03e,"La contrebande n'est consignée que si elle est signalée"
-pp.bfa22175,"La Sécurité n'enregistre une vente de contrebande que si l'acheteur vous signale. Désactivé : chaque vente est enregistrée, comme dans le jeu."
+pp.2319e825,"La Sécurité n'enregistre une vente de contrebande que si l'acheteur vous dénonce, une fois ressorti vivant. Les augs ne dénoncent jamais. Désactivé : chaque vente est enregistrée sur-le-champ, comme dans le jeu."
 pp.ec1e2095,"Les inspections arrivent plus tôt après des incidents"
 pp.31efad93,"Fusillades, signalements et mauvais lots avancent la prochaine inspection de la Sécurité."
 pp.434fbcfc,"Le préposé aux licences se laisse soudoyer"

@@ -263,6 +263,19 @@ public static class DebugChannel
             }
             case "rep":
                 return string.Join(", ", PlayerStore.Instance.storeReputations.Select(r => r.factionId.Replace("FACTION_", "") + " " + r.GetReputationExact().ToString("0.#")).ToArray());
+            case "crime":
+                if (!string.IsNullOrEmpty(rest)) Report.ForceChance = int.Parse(rest);
+                return "crime total " + PlayerStore.Instance.secData.crimeAmount.Sum() + ", waiting " + Report.WaitingCount() + ", force " + Report.ForceChance;
+            case "sellcontra":
+            {
+                StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                if (cur == null) return "nobody at the counter";
+                GameItem it = DirectoryMaster.Item("bottled_water", true);
+                ContrabandHelper.InitContrabandItem(it);
+                int before = PlayerStore.Instance.secData.crimeAmount.Sum();
+                PlayerStore.Instance.secData.CheckSoldContraband(it, cur);
+                return "sold contraband to " + cur.displayName + " (aug " + cur.isAug + "): crime " + before + " -> " + PlayerStore.Instance.secData.crimeAmount.Sum() + ", waiting " + Report.WaitingCount();
+            }
             case "srctag":
             {
                 StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;

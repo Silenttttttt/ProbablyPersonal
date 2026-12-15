@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.57
+- **The dead don't report you.** The game books a stolen or contraband sale on your Security file the moment it's made, so a buyer you shot right after the sale still "reported" it. A report now waits until the buyer has walked out alive: shot, killed or taken by Security at the counter, they tell no one. Augs never report.
+
 ## 1.0.56
 - **Your suppliers don't report you.** Ashish, the chem courier, could tell Security about the chemicals you sold him (a small chance, raised by challenge difficulty). Suppliers never report the shop they deal with now, and Black Market, Revolution and Cartel buyers never report what they came to buy.
 - **No "From: Probably Personal" in the dialogue log.** The game labels every customer a mod sends, and the mod's visitors are the station's own people (many are the game's own characters, like Grandpa Cheng and the food bank buyer). The label is gone for them; customers other mods add keep theirs. A switch in Interface brings it back.
