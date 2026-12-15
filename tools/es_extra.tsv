@@ -1192,3 +1192,13 @@ Wherever the system puts it	Donde lo ponga el sistema
 Monitor	Monitor
 Which monitor the game opens on. It moves as soon as you pick one, and every time the game starts.	En qué monitor se abre el juego. Se mueve en cuanto eliges uno, y cada vez que el juego arranca.
 Monitor {0}	Monitor {0}
+Got it. Took three of us to hold it down.	Lo tenemos. Hicimos falta tres para sujetarlo.
+Next time use the shotgun. We're stretched thin, and these things don't wait for us.	La próxima vez usa la escopeta. Andamos cortos de gente, y estas cosas no nos esperan.
+The call-out goes on your account: {0}₵.	La intervención va a tu cuenta: {0}₵.
+Damn it. It was gone before we got here.	Maldita sea. Ya se había ido cuando llegamos.
+We're too slow for these things. If you've got the shotgun, use it.	Somos demasiado lentos para estas cosas. Si tienes la escopeta, úsala.
+Security took an aug away from your counter and billed you for the call-out.	Seguridad se llevó un Aug de tu mostrador y te cobró la intervención.
+The aug you reported got away before Security arrived.	El Aug que denunciaste escapó antes de que llegara Seguridad.
+If you can't use the gun, call Security. They'll come, but they're slow: some Augs get away before they arrive, and they bill you for the trouble.	Si no puedes usar el arma, llama a Seguridad. Vendrán, pero son lentos: algunos Augs escapan antes de que lleguen, y te cobran la molestia.
+Security comes for augs	Seguridad viene a por los Augs
+Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.	Llamar a Seguridad por un Aug funciona: casi siempre lo atrapan (la presencia aug baja la mitad que con un abatimiento, sin recompensa, y 40 créditos por la intervención) y a veces escapa antes. La escopeta sigue siendo mejor. El aviso del mentor lo dice. Desactivado: como en el juego, el Aug siempre escapa.

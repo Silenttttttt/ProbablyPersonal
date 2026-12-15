@@ -103,6 +103,14 @@ pp.664ecd0e	; the rest went on your record, Security reputation down further)
 pp.aefc9cac	, Security and Lower Levels reputation down, inspections sooner for 6 days.
 pp.aee384de	Nobody traced the waste barrels to you. This time.
 pp.4d6ae227	Fear
+pp.d23beed5	Got it. Took three of us to hold it down.
+pp.5ae5b519	Next time use the shotgun. We're stretched thin, and these things don't wait for us.
+pp.9ce2155d	The call-out goes on your account: {0}₵.
+pp.e6143ad8	Damn it. It was gone before we got here.
+pp.6319a562	We're too slow for these things. If you've got the shotgun, use it.
+pp.8e865294	Security took an aug away from your counter and billed you for the call-out.
+pp.11bcf72f	The aug you reported got away before Security arrived.
+pp.fbc1a491	If you can't use the gun, call Security. They'll come, but they're slow: some Augs get away before they arrive, and they bill you for the trouble.
 pp.43705885	 won't forget you tried to blackmail {them}.
 pp.4ee6bc3f	 won't forget you called {them} an aug to {their} face.
 pp.60882f77	 won't forget the price you gave {them}.
@@ -204,13 +212,3 @@ pp.8ec253bd	You told me to get a job. Well. They want someone to vouch for me.
 pp.b8c23f13	I know you don't owe me anything. But you're the only shopkeeper who knows my name.
 pp.cb43991a	I'll vouch for you.
 pp.4d7b2442	You... thank you. I won't make you regret it.
-pp.1140a16e	You vouched for Billy with Security. Your name is on his application now, for better or worse.
-pp.439ca634	Here's 20₵ for a clean shirt. Try without me.
-pp.953e5a6a	A clean shirt. They might still say yes.
-pp.ac03a8a3	I don't vouch for people.
-pp.547cb6f1	Right. Of course. Sorry I asked.
-pp.bbaf185a	Billy again. No, not food this time.
-pp.4c85b41b	Security is hiring for the night shift. A bunk and two meals a day.
-pp.06c0a343	They want a reference. Somebody with a business license.
-pp.c3e3d35b	Nobody on the corridor has seen Billy for a while. The vent he slept by is empty.
-pp.5e248c10	Man found dead in Deck 4 ventilation

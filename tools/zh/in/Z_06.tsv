@@ -1,3 +1,11 @@
+pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
+pp.031af829	Deeper wanted posters
+pp.a26204d2	Wanted people have contacts, tip-offs and their own way of being caught.
+pp.b444e31c	Your deeds in the newspaper
+pp.85ea787c	What you do at the counter makes the news, and the corridor reads it.
+pp.12b12248	Billy's story
+pp.2b1bd11f	Billy, the old pipe-fitter the game left unfinished, with his whole story: hungry, the reference, a Security job or the vents, the Medbay meds, his daughter. Off: he never comes, as in the game.
+pp.0cca37d0	Grandpa Cheng's story
 pp.d8d2b989	Grandpa Cheng's story, which the game has written but never sends: his last food for the food bank, Sawyer's verdict, his regulars. Off: he never comes, as in the game.
 pp.9499fec0	The Blackmailer's story
 pp.72d9fb5e	The Blackmailer from the Questionable Past start is a person: you can ask for two more days, buy your file, learn who she is from an informant and use it, or shoot her (her dead man's switch may be real). Her brother comes by after. Off: pay or refuse, as in the game.
@@ -9,6 +17,8 @@ pp.942d9419	Serpico's evidence changes the station
 pp.74d28309	Where Serpico's evidence goes has lasting effects: a task force, a Lower Levels sweep, or the Black Market holding Security's leash. Off: his ending is as in the game.
 pp.e2475de1	Current Converter power on credit
 pp.b4e64376	Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.
+pp.7a20591f	Security comes for augs
+pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
 pp.a7200a42	Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer no longer wipes your whole file: each night it leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat. Crimes nobody witnessed only lose a little. Off: the game's fixer.
 pp.f05dc54a	Find out who broke in
@@ -238,13 +248,3 @@ pp.ef84b1b9	We've stared down worse than you in the lower vents.
 pp.1b1dd1f5	Brave, with a shotgun. What do you want?
 pp.64b32f52	Do you have ANY idea who you're aiming at?
 pp.471bb500	This is outrageous. Put that down this instant.
-pp.9d1e64d9	I'll have your licence for this. What do you want?
-pp.2f138bdb	Is this how they do business down here? Unbelievable.
-pp.f5c8e8a6	My family will hear about this. Speak quickly.
-pp.d477ce18	Whoa, whoa! I'm not an Aug! Please!
-pp.0a0ce15a	Please, I don't want trouble. What do you want?
-pp.b7617afd	Don't shoot! I'll do whatever you say!
-pp.b82d8470	Okay, okay, hands where you can see them. What is it?
-pp.3ce553a6	I've got kids! Please! What do you want from me?
-pp.da97d5bf	I didn't do anything! Tell me what you want!
-pp.5398114e	Again?! That's it. I'm leaving.

@@ -1,9 +1,16 @@
+pp.d8d2b989	Grandpa Cheng's story, which the game has written but never sends: his last food for the food bank, Sawyer's verdict, his regulars. Off: he never comes, as in the game.
+pp.9499fec0	The Blackmailer's story
+pp.72d9fb5e	The Blackmailer from the Questionable Past start is a person: you can ask for two more days, buy your file, learn who she is from an informant and use it, or shoot her (her dead man's switch may be real). Her brother comes by after. Off: pay or refuse, as in the game.
+pp.87e5b7de	Sergeant Mercer (the off-duty officer)
+pp.921da83a	The off-duty officer who buys snacks and beer is one man, Sgt. Dale Mercer, with his own lines, his fall and his visit from the docks. Off: an unnamed officer, as in the game.
 pp.498b6171	Leroy, the fake inspector
 pp.f1d4009a	Leroy is Mercer's son: lines at his arrest, and his return from holding to ask you for a reference. Off: the game's one-time impostor.
 pp.942d9419	Serpico's evidence changes the station
 pp.74d28309	Where Serpico's evidence goes has lasting effects: a task force, a Lower Levels sweep, or the Black Market holding Security's leash. Off: his ending is as in the game.
 pp.e2475de1	Current Converter power on credit
 pp.b4e64376	Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.
+pp.7a20591f	Security comes for augs
+pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
 pp.a7200a42	Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer no longer wipes your whole file: each night it leans on one witness per tier, who may withdraw their statement (most of that crime comes off) or refuse and report the threat. Crimes nobody witnessed only lose a little. Off: the game's fixer.
 pp.f05dc54a	Find out who broke in
@@ -181,25 +188,3 @@ pp.5b3b9142	Nobody's tried anything since. Word gets around.
 pp.048ab56f	My stall's doing better than ever.
 pp.d3b9f40b	Your cut. Partners look after partners.
 pp.3616f711	The kids haven't been sick since. The cabin finally feels like a home.
-pp.0c55678e	My neighbours keep asking where I got help. I tell them.
-pp.91b1bd18	Please, take this. Don't argue.
-pp.6f739199	Their father's money finally came through.
-pp.9535b78c	I told the kids about the shopkeeper who helped. They want to meet you.
-pp.b7ef9390	First thing I did was come here. Take it.
-pp.f0d8bfe0	You probably don't remember me.
-pp.6f11217a	You helped me when I couldn't pay. I'm back on my feet now.
-pp.36ba47fa	This is for you. Thank you.
-pp.2a0b9a7b	I said I'd be back. People never believe that.
-pp.b783d959	Things turned around. Slowly, then all at once.
-pp.dbdd3f79	Here. With interest.
-pp.ce1dc1bf	Remember the day I came in with nothing?
-pp.2e4aae38	You didn't make me beg. That matters more than you think.
-pp.5ec466e4	Take this. Please.
-pp.86396f4a	 Black market reputation +4.
-pp.752b2f4f	 Their neighbours are talking about it: Lower Levels reputation +4.
-pp.4f47b068	 {They} also called in a favour with Security: any extra inspection pressure on you is gone.
-pp.851f13e8	Corridor shop's quiet kindness
-pp.5c6a1dfa	 says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt.
-pp.d1217bd6	 came back and paid you 
-pp.096bb75b	 credits.
-pp.8dcc4cc1	 came back to repay your gift: 

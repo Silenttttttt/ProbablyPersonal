@@ -432,7 +432,8 @@ public static class Infection
     // Turned in: held, and spreading nothing, until Security lets them go.
     public static void OnAugReported(StoreClient c, Person p)
     {
-        if (p == null)
+        // Got away before Security arrived: still out there, still them.
+        if (p == null || (AugReport.Client == c && !AugReport.Caught))
         {
             return;
         }
@@ -524,6 +525,11 @@ public static class Infection
     // Shot, arrested, or let go: who they were matters to the spread.
     public static void OnLeftAlive(StoreClient c)
     {
+        if (AugReport.Client == c && AugReport.Caught)
+        {
+            return;
+        }
+
         Person p = People.Of(c);
         if (Taken(p))
         {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.66
+- **Calling Security on an aug works.** In the game it never did: "the Aug is gone again", and it counted as letting the aug walk out (aug presence up). Now Security usually catches it: aug presence drops by half of what a kill does, there's no bounty, and they bill you 40₵ for the call-out. About one in four gets away before they arrive, as before. The shotgun is still the better way.
+- **The mentor no longer says not to call Security on augs.** The line now says to use the gun if you can and call Security if you can't.
+
 ## 1.0.65
 - **What a seller wants stays on the tablet.** The Wants row (and their per-item discount) showed during their opening lines and vanished once trading started; it now stays while they sell.
 - **Weapon requests only from buyers.** Someone with a rival only asks for a weapon when they came to buy, not while selling you a batch (a chemist asking for something that cuts or shoots came out of nowhere).
