@@ -166,13 +166,18 @@ public static class PleaTalk
         }
 
         // A real offer (at cost, the clinic, a bed, talking them down)
-        // replaces the vague promise.
+        // replaces the vague promise, but only when you can make it: short of
+        // the clinic fee or the bed money, the promise comes back so there is
+        // still a way to help (1.0.74: with three bubbles, a greyed-out offer
+        // left only the two no's).
+        bool usable = special != null && (special.Enabled == null || special.Enabled());
         if (special != null)
         {
-            special.Keep = special.Enabled == null || special.Enabled() ? 70 : 30;
+            special.Keep = usable ? 70 : 30;
             opts.Add(special);
         }
-        else
+
+        if (!usable)
         {
             opts.Insert(0, vow);
         }

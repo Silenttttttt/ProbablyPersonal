@@ -1388,6 +1388,10 @@ public static class GunpointCrimeNamePatch
         {
             __result = Tr.T("Armed robbery");
         }
+        else if (crimeID == Bulletins.Crime)
+        {
+            __result = Tr.T("Breaking a Security bulletin");
+        }
     }
 }
 

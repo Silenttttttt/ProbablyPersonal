@@ -1287,3 +1287,24 @@ taken away {0}, got out first {1}	llevados {0}, escaparon antes {1}
 Citations	Citaciones
 slips from Security: {0}	citaciones de Seguridad: {0}
 What Stood Out	Lo que destacó
+No chemicals or narcotics to Lower Levels residents.	Nada de químicos ni narcóticos para residentes de los Niveles Inferiores.
+All water sold must be tested first.	Toda el agua vendida debe analizarse antes.
+No weapons or ammunition sold to anyone but Security.	Nada de armas ni munición para nadie salvo Seguridad.
+Black Market curfew: no trade with Black Market customers.	Toque de queda del Mercado Negro: nada de tratos con clientes del Mercado Negro.
+Food rationing: no more than three food items per customer.	Racionamiento: no más de tres alimentos por cliente.
+Salvage controls: buy nothing from scavengers.	Control de chatarra: no compres nada a los chatarreros.
+Luxury goods are for Upper Levels residents only.	Los artículos de lujo son solo para residentes de los Niveles Superiores.
+Medical supplies are rationed: no more than two per customer.	Suministros médicos racionados: no más de dos por cliente.
+Three days in a row you kept to Security's bulletins. They noticed: Security standing +1.	Tres días seguidos cumpliendo los boletines de Seguridad. Lo notaron: Seguridad +1.
+Security bulletin	Boletín de Seguridad
+By order of Station Security, for today only:	Por orden de la Seguridad de la Estación, solo por hoy:
+Breaches go on your file.	Las infracciones van a tu expediente.
+Station Security has posted today's order for Lower Levels traders: {0}	La Seguridad de la Estación ha publicado la orden del día para los comerciantes de los Niveles Inferiores: {0}
+That broke today's Security bulletin, and someone noticed. It's on your file.	Eso rompió el boletín de Seguridad de hoy, y alguien lo vio. Va a tu expediente.
+You broke today's Security bulletin ({0}) and it was reported. It's on your file.	Rompiste el boletín de Seguridad de hoy ({0}) y lo denunciaron. Va a tu expediente.
+That broke today's Security bulletin. Nobody seems to have noticed.	Eso rompió el boletín de Seguridad de hoy. Parece que nadie se dio cuenta.
+Daily Security bulletins	Boletines diarios de Seguridad
+From day 5, each morning Security posts one rule for the day (a slip on the counter and a line in the paper): no chems to the Lower Levels, test all water, no weapons except to Security, rationing, and so on. Break it and about half the time someone notices and it goes on your file. Three clean bulletin days in a row: Security standing +1. Off: no bulletins.	Desde el día 5, cada mañana Seguridad publica una norma para el día (una nota en el mostrador y una línea en el periódico): nada de químicos a los Niveles Inferiores, analizar toda el agua, armas solo para Seguridad, racionamiento, etc. Si la rompes, más o menos la mitad de las veces alguien lo nota y va a tu expediente. Tres días seguidos sin infracciones: Seguridad +1. Desactivado: sin boletines.
+Breaking a Security bulletin	Romper un boletín de Seguridad
+Security Bulletins	Boletines de Seguridad
+broken: {0}	rotos: {0}

@@ -1,3 +1,19 @@
+pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
+pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
+pp.b5398f7b	That weapon is evidence now. Hand it over.
+pp.51129f86	You're done carrying that. Hand it here.
+pp.28e1cf6a	Shotgun on the counter. You've lost the right to it for now.
+pp.ead67a3c	When the investigation cools off, an officer will bring it back.
+pp.d6219cf0	Keep your nose clean and you'll see it again.
+pp.3607808a	Augs or not, we're not arming a killer.
+pp.443036fc	If the Augs come knocking, call us. Like everyone else.
+pp.aa5df763	It comes back when your file says you can be trusted with it.
+pp.f0b9e830	Don't make me come back for anything else.
+pp.da61b97a	You can keep the gun for now. We can't afford missing out on taking out the Augs.
+pp.1a5af705	Keep the shotgun. For now. The Augs are a bigger problem than you.
+pp.7b1ede5a	I should take that gun off you. But we need every barrel pointed at the Augs.
+pp.bbdb1226	The shotgun stays with you. Make sure the next one you shoot is an Aug.
+pp.6aae476e	We're stretched thin. Keep the weapon. Don't make me regret it.
 pp.f0bead2e	Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you.
 pp.d4f07c18	Hold on to it. But next time, scan before you shoot.
 pp.455db043	Security took your shotgun.
@@ -232,19 +248,3 @@ pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water
 pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
 pp.c9054b2d	Daily water from the tap
 pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
-pp.0c3717f8	Printed bottles aren't shabby
-pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
-pp.f8e83f2c	Bottle Printer runs on filament
-pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.
-pp.2ebeb15d	More station events
-pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
-pp.1e916ba2	Station news and Security mood
-pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
-pp.5c98dbef	Food sellers when you run low
-pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
-pp.e05a77ca	Suppliers for your machines
-pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
-pp.d5a85a71	Wholesale buys everything
-pp.aa11678a	When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game.
-pp.aadb59ce	Counter grows when full
-pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.

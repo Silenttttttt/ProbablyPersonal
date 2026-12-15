@@ -134,6 +134,7 @@ public static class ModDataPersistence
         BottleFilament.Reset();
         Confiscation.Reset();
         RunTally.Reset();
+        Bulletins.Reset();
     }
 
     public static void BeforeSave(PlayerStore store)
@@ -165,6 +166,7 @@ public static class ModDataPersistence
         BottleFilament.Save(modData);
         Confiscation.Save(modData);
         RunTally.Save(modData);
+        Bulletins.Save(modData);
     }
 
     public static void AfterLoad(PlayerStore store)
@@ -194,6 +196,7 @@ public static class ModDataPersistence
         NightShift.Load(modData);
         Confiscation.Load(modData);
         RunTally.Load(modData);
+        Bulletins.Load(modData);
         Citations.Reset();
 
         ClientMemoryStore.Memory.Clear();

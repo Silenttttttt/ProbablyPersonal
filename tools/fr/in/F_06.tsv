@@ -70,6 +70,22 @@ pp.ed06eaf5	Burglar caught at corridor shop
 pp.b544b414	 was arrested at a Lower Levels shop over a break-in, named by a witness.
 pp.12a9b81d	 was arrested for the break-in.
 pp.def2afde	Security took {0} in on the witness's word and recovered {1}₵ for your {2}. {0} will be held for about {3} days.
+pp.7c2ec73e	No chemicals or narcotics to Lower Levels residents.
+pp.43e789ae	All water sold must be tested first.
+pp.40425911	No weapons or ammunition sold to anyone but Security.
+pp.57209967	Black Market curfew: no trade with Black Market customers.
+pp.7fb04a7a	Food rationing: no more than three food items per customer.
+pp.d1c22220	Salvage controls: buy nothing from scavengers.
+pp.0b6783e7	Luxury goods are for Upper Levels residents only.
+pp.0fd7acd7	Medical supplies are rationed: no more than two per customer.
+pp.0a258b7e	Three days in a row you kept to Security's bulletins. They noticed: Security standing +1.
+pp.45b49ff6	Security bulletin
+pp.f7ea149d	By order of Station Security, for today only:
+pp.f132b72a	Breaches go on your file.
+pp.435eea11	Station Security has posted today's order for Lower Levels traders: {0}
+pp.15a09089	That broke today's Security bulletin, and someone noticed. It's on your file.
+pp.746ff1b5	You broke today's Security bulletin ({0}) and it was reported. It's on your file.
+pp.d431778a	That broke today's Security bulletin. Nobody seems to have noticed.
 pp.bc213247	This seller wants something in return, and will cut the price for it.
 pp.cf080bc4	One item (bought)
 pp.6615e31e	One item
@@ -179,17 +195,3 @@ pp.477ae634	This goes on your file as manslaughter. Expect questions.
 pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
 pp.d0d6487d	Manslaughter. That's the word that'll be on the report.
 pp.06969672	Someone upstairs will want to know about this. Manslaughter, at least.
-pp.a62c560a	Hand over the shotgun. You'll get it back when this is cleared up.
-pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
-pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
-pp.b5398f7b	That weapon is evidence now. Hand it over.
-pp.51129f86	You're done carrying that. Hand it here.
-pp.28e1cf6a	Shotgun on the counter. You've lost the right to it for now.
-pp.ead67a3c	When the investigation cools off, an officer will bring it back.
-pp.d6219cf0	Keep your nose clean and you'll see it again.
-pp.3607808a	Augs or not, we're not arming a killer.
-pp.443036fc	If the Augs come knocking, call us. Like everyone else.
-pp.aa5df763	It comes back when your file says you can be trusted with it.
-pp.f0b9e830	Don't make me come back for anything else.
-pp.da61b97a	You can keep the gun for now. We can't afford missing out on taking out the Augs.
-pp.1a5af705	Keep the shotgun. For now. The Augs are a bigger problem than you.

@@ -255,6 +255,8 @@ public static class DebugChannel
 
                 return n + " autopsies report tomorrow; confiscation record kills " + string.Join(",", Confiscation.State.Kills) + ", times taken " + Confiscation.State.TimesTaken;
             }
+            case "bulletin":
+                return Bulletins.Debug(rest);
             case "summary":
             {
                 // summary [tab]: open the game's run summary on that tab; summary close
@@ -340,6 +342,17 @@ public static class DebugChannel
                 bool before = ItemFeatureHelper.IsShabby(old);
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
+            }
+            case "cash":
+            {
+                // cash <n>: set the till to n credits.
+                int n;
+                if (int.TryParse(rest, out n))
+                {
+                    PlayerStore.Instance.ModCash(n - PlayerStore.Instance.playerCash);
+                }
+
+                return "cash " + PlayerStore.Instance.playerCash;
             }
             case "rep":
                 return string.Join(", ", PlayerStore.Instance.storeReputations.Select(r => r.factionId.Replace("FACTION_", "") + " " + r.GetReputationExact().ToString("0.#")).ToArray());

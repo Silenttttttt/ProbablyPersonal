@@ -1,7 +1,63 @@
+pp.c009c021	They have so much, yet they share so little.
+pp.4ab5b9b2	But there are more of us than there are of them. 
+pp.820593fb	Together, we could change things.
+pp.0b5d58d4	You snitched on me?
+pp.724c2068	You can't arrest me! I didn't do anything illegal!
+pp.94ca64f3	How about inciting a riot?
+pp.f8b4d520	You are coming with us!
+pp.e8e446ac	Revolutionary
+pp.7efdd499	Hey man, do you have anything to take the edge off?
+pp.b8bd60a0	<i>*SPASM*</i>
+pp.c9d3558b	Oxymore, Dream dust, anything.
+pp.267c70fc	I said I want to barter these for drugs
+pp.2530d77b	Do you have some or not?!
+pp.0c2c29f6	That's the stuff!
+pp.747fe288	Addict
+pp.7f2bef3b	The true flower has bloom in the edge of the night.
+pp.7bcac794	???
+pp.3d3dc21e	You got guns?
+pp.28ce8004	I need them without serial numbers
+pp.839654c5	Sorry, Can't help you.
+pp.158c24ba	Militiaman
+pp.88099c89	I just cooked up a new batch.
+pp.e520881b	You want some?
+pp.0c3358b6	Lower Levels Chemist
+pp.34b694bd	<i>Greeting shopkeeper.</i>
+pp.d6c6cd74	<i>We require more blood.</i>
+pp.2a559d5b	Cultist
+pp.9f29fac4	How much I can get for these?
+pp.37dc99b5	Lower Levels Citizen
+pp.aff7d850	That's all I came to say. Think about it.
+pp.6959b1d7	Your Run
+pp.7e79dbcc	Regulars Who Trusted You
+pp.eda50b9d	Holding a Grudge
+pp.57dad07f	People Killed
+pp.837a1546	 taken
+pp.6b9d3fd4	Held Up at Gunpoint
+pp.aed57de7	Reported to Security
+pp.a81815f5	 innocent
+pp.aca56ecb	Pleas Helped / Refused
+pp.d5146d76	Security Fines
+pp.c82cd729	Aug Presence
+pp.774426f8	Closest Regular
+pp.7b3498c6	{0}, trust {1}
+pp.f8ee7510	Worst Enemy
+pp.f666b79d	Last Killing
+pp.acbbc39e	{0}, day {1}
+pp.bcee7c4e	Broken Promises
+pp.a9940e79	"I'll see what I can do", then little or nothing: {0}
+pp.0536b402	Shotgun Confiscated
+pp.b633a2d8	taken {0}, cleared by an autopsy {1}
+pp.fe448c67	Wild's Fixer
+pp.34c138ed	withdrew {0}, went to Security {1}
+pp.9e1ab3ce	Lies Caught
+pp.401004de	false labels customers found: {0}
 pp.dc9b9a5f	Given Up
 pp.4e98f039	detainees who named you: {0}
 pp.30daaa78	Security on Augs
 pp.4618d3db	taken away {0}, got out first {1}
+pp.355c58bf	Security Bulletins
+pp.bbfd227c	broken: {0}
 pp.5a5e5a45	Citations
 pp.1551b6de	slips from Security: {0}
 pp.fae88508	What Stood Out
@@ -215,20 +271,3 @@ pp.a2fbd90c	If {kin} comes in flashing money, it's mine.
 pp.b7294af9	Lent {kin} a hundred. Saw {them} at the noodle bar the same night.
 pp.453ceeca	Since {kin} is gone, the corridor's quieter. Not saying thank you. Just saying.
 pp.f8dae5de	I heard what happened to {kin}. I won't pretend to be sad.
-pp.66ad6d6a	Life's easier without {kin} around. Funny how that works.
-pp.7b29daf2	Your name's not popular with {fac} right now. I came anyway. Quietly.
-pp.8a1ba04e	If anyone from {fac} asks, I was never here.
-pp.022da5d5	People are talking about you on my deck. Not nicely.
-pp.911c210e	I had to take the long way round so nobody saw me come in.
-pp.406493c9	Security's sniffing around this corridor a lot lately.
-pp.f25fa386	Saw an inspector two doors down. Hide anything you don't want found.
-pp.54eff57a	Every checkpoint's doubled. Someone's in trouble, and it's not me.
-pp.e887775d	They searched my bag twice on the way here.
-pp.a61edc0d	Heard you pulled the shotgun on someone over a tab. Half the corridor says good for you. The other half's counting what they owe.
-pp.f6b37a4e	People are saying you'll point a gun at a debtor now. I always pay, just so you know.
-pp.7b178343	Heard you handed a fugitive to Security right at this counter. Some call it civic duty. Some call it something else.
-pp.c6dd0656	My whole block's arguing about you turning that fugitive in. I'm staying out of it.
-pp.4e9355e2	That forger got picked up. Heard it was you who pressed charges. Good. Fakes make everyone look bad.
-pp.473d5adf	One less fake-seller on the deck, and I hear that's your doing.
-pp.2050ce98	Someone's been telling everyone a shopkeeper helped them out when they were broke. Sounded like you.
-pp.4605128a	Heard a story about a shop that gave somebody what they needed on credit, and they came back and paid. Doesn't happen much down here.

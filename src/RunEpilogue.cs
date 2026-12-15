@@ -170,6 +170,11 @@ public static class RunEpilogue
             hl.Add(new KeyValuePair<string, string>(Tr.T("Security on Augs"), string.Format(Tr.T("taken away {0}, got out first {1}"), RunTally.Get("aug_report_caught"), RunTally.Get("aug_report_escaped"))));
         }
 
+        if (RunTally.Get("bulletin_broken") > 0)
+        {
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Security Bulletins"), string.Format(Tr.T("broken: {0}"), RunTally.Get("bulletin_broken"))));
+        }
+
         if (RunTally.Get("citations") > 0)
         {
             hl.Add(new KeyValuePair<string, string>(Tr.T("Citations"), string.Format(Tr.T("slips from Security: {0}"), RunTally.Get("citations"))));

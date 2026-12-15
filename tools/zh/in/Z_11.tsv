@@ -1,3 +1,22 @@
+pp.c2838d77	follows {0}
+pp.883f811f	looks after {0}
+pp.ac3095f6	rival of {0}
+pp.0e220b92	owes money to {0}
+pp.1b05b103	is owed money by {0}
+pp.f53998ce	ex-partner of {0}
+pp.b689b005	knows {0}
+pp.3131ba31	{0} of {1}
+pp.fe691321	sister
+pp.35bc1205	brother
+pp.7acc5059	sibling
+pp.23e3d71a	mother
+pp.b0fee263	father
+pp.eacdfcfd	parent
+pp.0ba81191	daughter
+pp.e0363a7b	son
+pp.e5a0205d	child
+pp.3799e184	cousin
+pp.03285dfc	wife
 pp.9d2ee900	husband
 pp.4d340f1a	spouse
 pp.f0d1a827	girlfriend
@@ -206,6 +225,8 @@ pp.dc9b9a5f	Given Up
 pp.4e98f039	detainees who named you: {0}
 pp.30daaa78	Security on Augs
 pp.4618d3db	taken away {0}, got out first {1}
+pp.355c58bf	Security Bulletins
+pp.bbfd227c	broken: {0}
 pp.5a5e5a45	Citations
 pp.1551b6de	slips from Security: {0}
 pp.fae88508	What Stood Out
@@ -227,24 +248,3 @@ pp.da17972c	you held {them} at gunpoint
 pp.45958b69	you held {them} at gunpoint more than once
 pp.a78fdb37	Detainee names a shopkeeper
 pp.decd7f89	A Lower Levels resident in Security holding has named the shop that dealt with them. Investigators say a file is open.
-pp.f4a264b0	 gave Security your name.
-pp.f7a8a2df	 was questioned in Security holding and told them 
-pp.37588bea	. It's on your file now, and inspections come sooner.
-pp.08f7afaa	no roll seen yet
-pp.5ff0cf00	nobody at the counter
-pp.a4c2a14f	, tier 
-pp.fcf377ad	 kept something back for you: "Saved this one. Didn't show it to anyone else."
-pp.a95fc9dd	no budget warning yet
-pp.974c9d78	no person record
-pp.135fbb8f	, grudge 
-pp.3d3cba87	, fake debt 
-pp.b6f86758	, tab 
-pp.0ce0ce53	, misses 
-pp.4d49fbe8	, archetype 
-pp.7b3ca354	 (known 
-pp.98a6857f	no frame
-pp.5a826e3b	not offered: 
-pp.7f08c611	no shortfall (
-pp.b19133d5	too small for a tab (
-pp.cf29a33f	over the limit (
-pp.21b7b530	's credit with you only goes to 

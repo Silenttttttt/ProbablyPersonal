@@ -1,3 +1,19 @@
+pp.0c3717f8	Printed bottles aren't shabby
+pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
+pp.f8e83f2c	Bottle Printer runs on filament
+pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.
+pp.2ebeb15d	More station events
+pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
+pp.1e916ba2	Station news and Security mood
+pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
+pp.5c98dbef	Food sellers when you run low
+pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
+pp.e05a77ca	Suppliers for your machines
+pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
+pp.d5a85a71	Wholesale buys everything
+pp.aa11678a	When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game.
+pp.aadb59ce	Counter grows when full
+pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
 pp.aeebb218	Rent collector comes last
 pp.232f92a9	The landlord asking for rent is always the last customer of the day.
 pp.513294f1	Bad chemistry batches come back to you
@@ -46,6 +62,8 @@ pp.aedd9ca9	Security citations
 pp.54f0440f	Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game.
 pp.dcd23f26	People page in the run summary
 pp.e4a08621	When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only.
+pp.061a40f8	Daily Security bulletins
+pp.410de96f	From day 5, each morning Security posts one rule for the day (a slip on the counter and a line in the paper): no chems to the Lower Levels, test all water, no weapons except to Security, rationing, and so on. Break it and about half the time someone notices and it goes on your file. Three clean bulletin days in a row: Security standing +1. Off: no bulletins.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -230,21 +248,3 @@ pp.91b1bd18	Please, take this. Don't argue.
 pp.6f739199	Their father's money finally came through.
 pp.9535b78c	I told the kids about the shopkeeper who helped. They want to meet you.
 pp.b7ef9390	First thing I did was come here. Take it.
-pp.f0d8bfe0	You probably don't remember me.
-pp.6f11217a	You helped me when I couldn't pay. I'm back on my feet now.
-pp.36ba47fa	This is for you. Thank you.
-pp.2a0b9a7b	I said I'd be back. People never believe that.
-pp.b783d959	Things turned around. Slowly, then all at once.
-pp.dbdd3f79	Here. With interest.
-pp.ce1dc1bf	Remember the day I came in with nothing?
-pp.2e4aae38	You didn't make me beg. That matters more than you think.
-pp.5ec466e4	Take this. Please.
-pp.86396f4a	 Black market reputation +4.
-pp.752b2f4f	 Their neighbours are talking about it: Lower Levels reputation +4.
-pp.4f47b068	 {They} also called in a favour with Security: any extra inspection pressure on you is gone.
-pp.851f13e8	Corridor shop's quiet kindness
-pp.5c6a1dfa	 says a Lower Levels shopkeeper gave {them} what {they} needed when {they} could not pay, and came back this week to settle the debt.
-pp.d1217bd6	 came back and paid you 
-pp.096bb75b	 credits.
-pp.8dcc4cc1	 came back to repay your gift: 
-pp.a335c806	Gift repaid

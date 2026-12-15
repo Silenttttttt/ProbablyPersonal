@@ -1,3 +1,23 @@
+pp.8bbe34dc	Second shooting in a few days: Security inspections will come sooner until things cool down.
+pp.6d855c88	Your Security informant warned you late: with this mod the informant gives less notice than in the base game.
+pp.06654f3c	You own production equipment now, so a supplier for that kind of goods will start visiting.
+pp.77a6b702	Customers remember you. Trade fairly with the same person and they give you better terms each visit; shoot or report them and they turn cold.
+pp.ece1230b	A station-wide event has started. Events change customers and how often Security inspects: check the newspaper.
+pp.0430782f	medical supplies
+pp.aad1af3c	household goods
+pp.c2fe2d8f	The food bank handed out the food you sold them (about 
+pp.40049bbc	₵ worth). Nobody on your corridor needs to steal food from you until day 
+pp.90a9dba8	a bag of it
+pp.2ffc4a0b	a bag of them
+pp.1e51df51	Word got round you're short of 
+pp.4611b871	. A scavenger who likes your shop is bringing 
+pp.361b9f12	 today.
+pp.6b86a214	Nobody has brought you 
+pp.a91496e7	 in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with 
+pp.8215e987	Word got round that nobody has brought you 
+pp.967fd1e0	 in days. A scavenger with 
+pp.87413c97	 is coming today.
+pp.fadc32bb	[Ask Georgio as a friend]
 pp.4312a543	For you? Georgio does not take money from friends. The crate is on Georgio.
 pp.47388410	it
 pp.e8c56f55	Given to 
@@ -258,33 +278,3 @@ pp.ec982ca7	No. And you just lost a customer, and all of mine.
 pp.eb278429	robbed {them} of {0}₵
 pp.b03f066a	took 
 pp.dbce8643	{their} goods
-pp.1cfb8071	forced a better price out of 
-pp.fb0f92ed	tried to rob 
-pp.15a9214b	 and got nothing
-pp.2f8c0236	ran {them} out of the shop
-pp.ec6efa0a	took their money
-pp.cce5f828	took their goods
-pp.522af14c	 and money
-pp.fde61d07	forced a better price out of them
-pp.4614570b	tried to rob them
-pp.d658186e	ran them out of the shop
-pp.a2523866	The corridor
-pp.85329e09	Someone outside saw you hold 
-pp.54d7e1ca	 at gunpoint before you shot 
-pp.771560c8	 reputation 
-pp.833fede1	You held 
-pp.9d1a1c9d	 at gunpoint and 
-pp.0523d5b2	Someone saw the hold-up.
-pp.a2b3a222	 called your bluff.
-pp.6a655b88	 won't forget the shotgun.
-pp.ddb1935c	Shopkeeper robs customer at gunpoint
-pp.9cab4f5f	Shopkeeper robs customers at gunpoint
-pp.6522a587	 over the last few days.
-pp.1edb6bf8	 one after another, on the same day.
-pp.0fd76cbb	 all say the same Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun
-pp.f1078c62	 says a Lower Levels shopkeeper held them up at the counter with a Security-issue shotgun and took what they had.
-pp.6bf2f624	 didn't go to Security. People like 
-pp.9da15cb0	 send friends instead: expect them at the storefront one of these nights.
-pp.c83179ed	 didn't go to Security, but the Black Market heard: your name is worth a little less there.
-pp.6ca44658	 told the cell, not Security. The Revolution is keeping its people away from your counter for a while.
-pp.7eb9e6c0	 told the cell, not Security. The Revolution thinks less of you.

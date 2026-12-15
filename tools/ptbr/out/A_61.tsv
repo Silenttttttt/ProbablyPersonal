@@ -1,0 +1,21 @@
+pp.7c2ec73e	Nada de químicos ou narcóticos para moradores dos Níveis Inferiores.
+pp.43e789ae	Toda água vendida precisa ser testada antes.
+pp.40425911	Nada de armas ou munição para ninguém além da Segurança.
+pp.57209967	Toque de recolher do Mercado Negro: nenhuma troca com clientes do Mercado Negro.
+pp.7fb04a7a	Racionamento de comida: no máximo três itens de comida por cliente.
+pp.d1c22220	Controle de sucata: não compre nada de catadores.
+pp.0b6783e7	Artigos de luxo são só para moradores dos Níveis Superiores.
+pp.0fd7acd7	Suprimentos médicos racionados: no máximo dois por cliente.
+pp.0a258b7e	Três dias seguidos cumprindo os boletins da Segurança. Eles notaram: Segurança +1.
+pp.45b49ff6	Boletim da Segurança
+pp.f7ea149d	Por ordem da Segurança da Estação, válido só para hoje:
+pp.f132b72a	Infrações vão para a sua ficha.
+pp.435eea11	A Segurança da Estação publicou a ordem do dia para os comerciantes dos Níveis Inferiores: {0}
+pp.15a09089	Isso violou o boletim da Segurança de hoje, e alguém viu. Foi para a sua ficha.
+pp.746ff1b5	Você violou o boletim da Segurança de hoje ({0}) e alguém denunciou. Foi para a sua ficha.
+pp.d431778a	Isso violou o boletim da Segurança de hoje. Parece que ninguém notou.
+pp.061a40f8	Boletins diários da Segurança
+pp.410de96f	A partir do dia 5, toda manhã a Segurança publica uma regra para o dia (um papel no balcão e uma nota no jornal): nada de químicos para os Níveis Inferiores, testar toda água, armas só para a Segurança, racionamento, e por aí vai. Quebre a regra e, em cerca de metade das vezes, alguém nota e vai para a sua ficha. Três dias seguidos sem infração: Segurança +1. Desligado: sem boletins.
+pp.fda6fa5a	Violar um boletim da Segurança
+pp.355c58bf	Boletins da Segurança
+pp.bbfd227c	violados: {0}

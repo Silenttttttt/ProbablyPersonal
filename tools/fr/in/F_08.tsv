@@ -1,3 +1,15 @@
+pp.aadb59ce	Counter grows when full
+pp.309f720f	When a seller's goods don't fit on the front counter, it gets more room instead of losing the offer.
+pp.aeebb218	Rent collector comes last
+pp.232f92a9	The landlord asking for rent is always the last customer of the day.
+pp.513294f1	Bad chemistry batches come back to you
+pp.6ec8d329	A risky or impure batch you sold can bring complaints and a closer look from Security.
+pp.2e7a64a7	One-item buyers
+pp.7efcffaf	Some buyers only want one thing and leave once they have it.
+pp.9fb42210	Credit for regulars
+pp.f57f8d71	Regulars who trust you can buy on a tab and pay it back later, or not.
+pp.8a6fa262	Fake goods and fake debts
+pp.8808c422	Sellers who sold you fakes owe you the difference and may come back to pay, refuse, or keep away.
 pp.8ad8a20f	Bargaining remembered
 pp.6e750a41	Squeezing customers on price, blackmail and threats change how they see you.
 pp.34ffa634	Gifts
@@ -36,6 +48,8 @@ pp.aedd9ca9	Security citations
 pp.54f0440f	Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game.
 pp.dcd23f26	People page in the run summary
 pp.e4a08621	When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only.
+pp.061a40f8	Daily Security bulletins
+pp.410de96f	From day 5, each morning Security posts one rule for the day (a slip on the counter and a line in the paper): no chems to the Lower Levels, test all water, no weapons except to Security, rationing, and so on. Break it and about half the time someone notices and it goes on your file. Three clean bulletin days in a row: Security standing +1. Off: no bulletins.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -144,23 +158,3 @@ pp.05e41cf3	 where the weapon that killed
 pp.a9484d7b	 came from.
 pp.35d7ed57	 A note about this was added to your notes.
 pp.c0b3f4f8	Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes.
-pp.8bbe34dc	Second shooting in a few days: Security inspections will come sooner until things cool down.
-pp.6d855c88	Your Security informant warned you late: with this mod the informant gives less notice than in the base game.
-pp.06654f3c	You own production equipment now, so a supplier for that kind of goods will start visiting.
-pp.77a6b702	Customers remember you. Trade fairly with the same person and they give you better terms each visit; shoot or report them and they turn cold.
-pp.ece1230b	A station-wide event has started. Events change customers and how often Security inspects: check the newspaper.
-pp.0430782f	medical supplies
-pp.aad1af3c	household goods
-pp.c2fe2d8f	The food bank handed out the food you sold them (about 
-pp.40049bbc	₵ worth). Nobody on your corridor needs to steal food from you until day 
-pp.90a9dba8	a bag of it
-pp.2ffc4a0b	a bag of them
-pp.1e51df51	Word got round you're short of 
-pp.4611b871	. A scavenger who likes your shop is bringing 
-pp.361b9f12	 today.
-pp.6b86a214	Nobody has brought you 
-pp.a91496e7	 in days, and the Lower Levels aren't fond of you. One scavenger will come today anyway, with 
-pp.8215e987	Word got round that nobody has brought you 
-pp.967fd1e0	 in days. A scavenger with 
-pp.87413c97	 is coming today.
-pp.fadc32bb	[Ask Georgio as a friend]
