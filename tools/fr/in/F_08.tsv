@@ -15,6 +15,8 @@ pp.e2475de1	Current Converter power on credit
 pp.b4e64376	Short on cash, a Current Converter still runs: what it draws goes on the power bill, paid overnight. A bill you can't pay stays owed and the converter is cut off until a night when it's paid. Off: no cash, no power, as in the game.
 pp.fad020ea	Caught lies are personal
 pp.6a2aaccf	A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time.
+pp.a69c69ea	Security waits for the morgue
+pp.024f9741	While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game.
 pp.7a20591f	Security comes for augs
 pp.fa84f9fd	Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away.
 pp.fa3c45e5	Crimes have witnesses; Wild's fixer works on them
@@ -171,11 +173,3 @@ pp.5a121a04	Nearly did. Then I remembered I owed a shopkeeper.
 pp.b29f6048	Take it. And keep your back door locked on Fridays. Trust me.
 pp.794868aa	I'm doing better. I don't know what I was thinking that night.
 pp.94ddf9aa	You treated me like a person when I wasn't acting like one.
-pp.6014dfc2	I found work. Here, for what you gave me.
-pp.7aa33b92	I'm seeing someone new. Slowly. Carefully.
-pp.cb1d0b42	That night... I'm glad you didn't sell me what I asked for first.
-pp.77d522c6	This is for listening. Nobody else did.
-pp.aafb6e64	I moved decks. New cabin, new neighbours, new me. Mostly.
-pp.9487e96d	I kept thinking about how kind you were.
-pp.cee633bf	Please. For you.
-pp.fc07d5cd	I'm clean. Eleven days.

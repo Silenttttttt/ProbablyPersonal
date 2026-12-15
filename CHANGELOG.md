@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.71
+- **Shooting an aug can't end the run before the autopsy.** A killing the field scan can't rule on goes to the morgue, but its manslaughter charge still sped up the investigation every night and could bring the sentence officer (prison) before the morgue found the implants. While an autopsy is pending, that charge no longer counts toward the investigation, and Security waits for the morgue before sending the sentence officer (one already on the way is called back until it reports).
+- **Kills the autopsy cleared come off the record Security weighs before taking the shotgun.** They stayed on it, so after two cleared aug kills the officer took the gun as if you were a repeat killer (and counted the earlier confiscation too). Existing saves are corrected. A kill still waiting on the morgue doesn't count either.
+
 ## 1.0.70
 - **A seller you bought out with one wholesale press leaves.** With goods on several stock pages, the game said “Anything else you want to buy?” after the first page, and that line drowned out the goodbye after the last one, so Juan (and any big seller) stood at an empty counter. The in-between lines are held back; if you run out of cash before the last page, they ask once, as the game does.
 

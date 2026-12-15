@@ -69,6 +69,48 @@ public static class Confiscation
         State = new GunpointState();
     }
 
+    // A kill the autopsy cleared was an aug: it comes off the record, and so
+    // does the confiscation it cost you (1.0.71).
+    public static void ForgetKill(int day)
+    {
+        if (day < 0 || State.Kills == null || !State.Kills.Remove(day))
+        {
+            return;
+        }
+
+        if (State.ConfiscatedDay == day && State.TimesTaken > 0)
+        {
+            State.TimesTaken--;
+        }
+    }
+
+    // Records from before 1.0.71 kept kills the autopsy later cleared.
+    private static void Tidy()
+    {
+        if (State.Kills == null || State.Kills.Count == 0)
+        {
+            return;
+        }
+
+        foreach (int day in new List<int>(State.Kills))
+        {
+            bool cleared = People.State.All.Values.Any(p => p.Fate == People.Dead && p.FateDay == day && p.AugDay >= 0 && !p.AugMorgue && p.AugTruthDay < 0);
+            if (cleared)
+            {
+                ForgetKill(day);
+            }
+        }
+    }
+
+    // Recent kills on the record, not counting the ones the morgue hasn't ruled on.
+    public static int RecentKills()
+    {
+        Tidy();
+        int today = People.Today();
+        int pending = People.State.All.Values.Count(p => p.Fate == People.Dead && today - p.FateDay <= RecordDays && MorgueHold.IsPending(p));
+        return Math.Max(0, Recent(State.Kills) - pending);
+    }
+
     private static int Recent(List<int> days)
     {
         int today = People.Today();
@@ -91,7 +133,7 @@ public static class Confiscation
     // Percent chance Security takes the gun after this kill.
     public static int Score()
     {
-        int score = Recent(State.Kills) * 40 + Recent(State.Robberies) * 15 + Recent(State.Reported) * 15 + Investigation() * 6 / 10 + State.TimesTaken * 10;
+        int score = RecentKills() * 40 + Recent(State.Robberies) * 15 + Recent(State.Reported) * 15 + Investigation() * 6 / 10 + State.TimesTaken * 10;
         if (StoreReputation.GetSecReputation() < 0)
         {
             score += 15;
@@ -129,7 +171,7 @@ public static class Confiscation
         StoreClient shot = shotAt != null ? shotAt.GetClientBlueprint() : null;
         Person dead = People.Of(shot);
         string killed = dead != null ? dead.Name : shot != null ? shot.displayName : null;
-        int priorKills = Recent(State.Kills);
+        int priorKills = RecentKills();
         int priorRobs = Recent(State.Robberies);
         int score = Score();
         bool take = score >= 60 || Rng.Next(100) < score;
@@ -242,6 +284,11 @@ public static class Confiscation
         if (take)
         {
             Confiscate(morgue);
+        }
+
+        if (morgue)
+        {
+            MorgueHold.Recall();
         }
     }
 

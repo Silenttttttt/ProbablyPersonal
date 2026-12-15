@@ -339,6 +339,7 @@ public static class Infection
             }
 
             dead.AugSecCharge = 0;
+            Confiscation.ForgetKill(dead.FateDay);
             int bounty = Bounty();
             store.ModCash(bounty);
             UndoKillStanding();
@@ -424,6 +425,7 @@ public static class Infection
             if (p.MorgueDay >= 0 && today >= p.MorgueDay)
             {
                 p.MorgueDay = -1;
+                p.MorgueCharge = 0;
                 Notice.Log(Tr.T("The morgue finished with ") + p.Name + Pron.Fill(p, Tr.T(": no implants. {They} {were} exactly who {they} said. The manslaughter charge stands.")), Notice.Bad);
             }
         }
@@ -895,6 +897,7 @@ public static class MorgueChargePatch
             {
                 // A person: the autopsy only confirms it.
                 p.MorgueDay = Infection.AutopsyDay();
+                p.MorgueCharge += Math.Max(0, Manslaughter() - __state);
             }
         });
     }

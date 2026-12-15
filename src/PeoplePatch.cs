@@ -71,6 +71,7 @@ public sealed class Person
     public int AugCharged;       // manslaughter statements given against you over them (withdrawn when it comes out)
     public bool AugMorgue;       // Security ruled the killing manslaughter; the autopsy will clear you (1.0.50)
     public bool AugDropped;      // their death already counted against the aug presence (1.0.62)
+    public int MorgueCharge;     // the manslaughter charge over a person the autopsy hasn't reported on yet (1.0.71)
     public int AugSecCharge;     // Security's own manslaughter charge over them (dropped by the autopsy)
     public int MorgueDay = -1;   // a person Security couldn't rule on at the counter: the day the autopsy reports (no implants)
     public int MournUntil = -1; // after facing you about it, they don't come in to trade until this day
