@@ -343,6 +343,13 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "modsettings":
+            {
+                // modsettings: open this mod's settings window (as Mods -> settings does) and list the section names.
+                LoadedMod mod = ModLoader.Mods.Find(m => m.Manifest.ID == Wild.ModId);
+                ModConfigWindow.Open(mod);
+                return "sections: " + string.Join(" | ", ModConfig.For(Wild.ModId).Sections.ToArray());
+            }
             case "typing":
                 return "typing " + StoreUIManager.Instance.IsTyping() + ", search flag " + SearchTyping.On + ", selected " + (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name : "none");
             case "bubbles":

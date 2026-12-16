@@ -190,7 +190,7 @@ public static class Clerk
             return State.Visits <= 1 ? Tr.T("Sits on both the Appraiser and Trade Boards") : Tr.T("Has never taken a bribe from you");
         }
 
-        return Tr.T("Has taken ") + State.Bribes + " bribe" + (State.Bribes == 1 ? "" : "s") + " (" + State.BribeTotal + "₵)" + (Corrupt ? Tr.T(" · Reportable") : "");
+        return string.Format(State.Bribes == 1 ? Tr.T("Has taken {0} bribe ({1}₵)") : Tr.T("Has taken {0} bribes ({1}₵)"), State.Bribes, State.BribeTotal) + (Corrupt ? Tr.T(" · Reportable") : "");
     }
 
     public static string Announce()

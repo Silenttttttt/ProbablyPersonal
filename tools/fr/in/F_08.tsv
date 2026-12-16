@@ -105,6 +105,12 @@ pp.05508fa3	How often buyers report contraband
 pp.31674b8d	How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.
 pp.9f5bbcf0	Fear strength
 pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.
+pp.c71cc952	Station and economy
+pp.f4b7b47e	Customers
+pp.3770a8ad	Violence and Security
+pp.7d000dd0	Interface
+pp.b8d41109	Character stories
+pp.a79c251d	Faces
 pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
 pp.96db570f	I lent 
 pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
@@ -157,4 +163,3 @@ pp.1bad6c24	 know
 pp.05e41cf3	 where the weapon that killed 
 pp.a9484d7b	 came from.
 pp.35d7ed57	 A note about this was added to your notes.
-pp.c0b3f4f8	Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes.

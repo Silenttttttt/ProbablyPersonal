@@ -726,17 +726,17 @@ public static class PeopleNetwork
 
     private static string PleaMemory(Person p)
     {
-        string from = p.PleaWordFrom ?? "someone";
+        string from = p.PleaWordFrom ?? Tr.T("someone");
         switch (p.PleaWord)
         {
-            case "broke": return Red("You promised to help them and didn't.");
-            case "short": return Red("You promised help and gave them next to nothing.");
-            case "kept": return "You kept your promise to help them.";
-            case "cold": return Red("You told them their trouble was not your problem.");
-            case "honest": return "You told them honestly you couldn't help.";
-            case "heard_broke": return Red("Heard from " + from + " that you break promises.");
-            case "heard_cold": return Red("Heard how you turned " + from + " away.");
-            case "heard_kept": return "Heard from " + from + " that you keep your word.";
+            case "broke": return Red(Tr.T("You promised to help them and didn't."));
+            case "short": return Red(Tr.T("You promised help and gave them next to nothing."));
+            case "kept": return Tr.T("You kept your promise to help them.");
+            case "cold": return Red(Tr.T("You told them their trouble was not your problem."));
+            case "honest": return Tr.T("You told them honestly you couldn't help.");
+            case "heard_broke": return Red(string.Format(Tr.T("Heard from {0} that you break promises."), from));
+            case "heard_cold": return Red(string.Format(Tr.T("Heard how you turned {0} away."), from));
+            case "heard_kept": return string.Format(Tr.T("Heard from {0} that you keep your word."), from);
             default: return null;
         }
     }
@@ -754,10 +754,24 @@ public static class PeopleNetwork
     {
         switch (kind)
         {
-            case "killed": return "you killed them";
-            case "arrested": return "arrested on your report";
-            case "wrongly reported": return "you reported them; they'd done nothing";
-            case "released": return "out of holding";
+            case "killed": return Tr.T("you killed them");
+            case "arrested": return Tr.T("arrested on your report");
+            case "wrongly reported": return Tr.T("you reported them; they'd done nothing");
+            case "released": return Tr.T("out of holding");
+        }
+
+        if (kind != null && kind.StartsWith("killed by ", StringComparison.Ordinal))
+        {
+            return string.Format(Tr.T("killed by {0}"), kind.Substring(10));
+        }
+
+        if (kind != null && kind.StartsWith("arrested for killing ", StringComparison.Ordinal))
+        {
+            return string.Format(Tr.T("arrested for killing {0}"), kind.Substring(21));
+        }
+
+        switch (kind)
+        {
             default: return kind;
         }
     }
@@ -770,7 +784,7 @@ public static class PeopleNetwork
     private static string Ago(int day)
     {
         int d = People.Today() - day;
-        return "day " + day + (d <= 0 ? Tr.T(" (today)") : d == 1 ? Tr.T(" (yesterday)") : " (" + d + Tr.T(" days ago)"));
+        return string.Format(Tr.T("day {0}"), day) + (d <= 0 ? Tr.T(" (today)") : d == 1 ? Tr.T(" (yesterday)") : " (" + d + Tr.T(" days ago)"));
     }
 
     // The tablet header's hover: the card without what the header already
@@ -806,10 +820,10 @@ public static class PeopleNetwork
         {
             lines.Add("");
             lines.Add(People.Capital(People.Standing(p)) + ".");
-            string visits = p.Visits + (p.Visits == 1 ? " visit" : " visits");
+            string visits = p.Visits == 1 ? Tr.T("1 visit") : string.Format(Tr.T("{0} visits"), p.Visits);
             if (p.GoodTrades > 0)
             {
-                visits += ", " + p.GoodTrades + " good " + (p.GoodTrades == 1 ? "trade" : "trades");
+                visits += ", " + (p.GoodTrades == 1 ? Tr.T("1 good trade") : string.Format(Tr.T("{0} good trades"), p.GoodTrades));
             }
 
             lines.Add(visits + ".");
@@ -907,7 +921,7 @@ public static class PeopleNetwork
         if (p.Fate == People.Dead)
         {
             FateEvent death = People.State.Ledger.LastOrDefault(e => e != null && e.Name == p.Name && e.Kind != null && (e.Kind == "killed" || e.Kind.StartsWith("killed by")));
-            string how = death == null ? "Dead" : death.Kind == "killed" ? "You killed " + Pron.Fill(p, "{them}") : "Killed by " + death.Kind.Substring(10);
+            string how = death == null ? Tr.T("Dead") : death.Kind == "killed" ? Pron.Fill(p, Tr.T("You killed {them}")) : string.Format(Tr.T("Killed by {0}"), death.Kind.Substring(10));
             you.Add(Red(how + (p.FateDay > 0 ? Tr.T(" on day ") + p.FateDay : death != null ? Tr.T(" on day ") + death.Day : "") + "."));
         }
         else if (p.Fate == People.Jailed)
@@ -928,7 +942,7 @@ public static class PeopleNetwork
         if (past.Count > 0)
         {
             lines.Add("");
-            lines.Add("<b>History</b>");
+            lines.Add("<b>" + Tr.T("History") + "</b>");
             foreach (FateEvent e in past)
             {
                 lines.Add(Tr.T("Day ") + e.Day + ": " + Happened(e.Kind));
@@ -939,7 +953,7 @@ public static class PeopleNetwork
         if (ties.Count > 0)
         {
             lines.Add("");
-            lines.Add("<b>Ties</b>");
+            lines.Add("<b>" + Tr.T("Ties") + "</b>");
             foreach (Tie t in ties)
             {
                 lines.Add("<color=" + Hex(KindColor(t.Kind)) + ">" + t.Label + "</color>  " + t.Who.Name + (Seen(t.Who) ? "" : " ?"));

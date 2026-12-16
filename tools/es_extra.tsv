@@ -1310,3 +1310,51 @@ Security Bulletins	Boletines de Seguridad
 broken: {0}	rotos: {0}
 Four passenger seats in a ship module. Unfinished in the game itself: nothing on the station uses it yet. Worth its parts.	Cuatro asientos de pasajeros en un módulo de nave. Sin terminar en el propio juego: nada en la estación lo usa todavía. Vale por sus piezas.
 Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer clears what nobody saw as in the game, but what a witness saw stays until the witness is dealt with: each night it leans on one witness per tier, who may withdraw their statements (most of those crimes come off) or refuse and report the threat. Off: the game's fixer.	Dispara a alguien en el mostrador y el siguiente cliente ve el cuerpo; un comprador que denuncia tu contrabando también es testigo. El fixer de Wild borra lo que nadie vio como en el juego, pero lo que vio un testigo se queda hasta que se resuelva el testigo: cada noche presiona a un testigo por nivel, que puede retirar sus declaraciones (la mayor parte de esos delitos desaparece) o negarse y denunciar la amenaza. Desactivado: el fixer del juego.
+Station and economy	Estación y economía
+Customers	Clientes
+Violence and Security	Violencia y Seguridad
+Interface	Interfaz
+Character stories	Historias de personajes
+Faces	Caras
+Has taken {0} bribe ({1}₵)	Aceptó {0} soborno ({1}₵)
+Has taken {0} bribes ({1}₵)	Aceptó {0} sobornos ({1}₵)
+You promised to help them and didn't.	Prometiste ayudar y no lo hiciste.
+You promised help and gave them next to nothing.	Prometiste ayuda y no diste casi nada.
+You kept your promise to help them.	Cumpliste tu promesa de ayudar.
+You told them their trouble was not your problem.	Le dijiste que su problema no era tuyo.
+You told them honestly you couldn't help.	Le dijiste con sinceridad que no podías ayudar.
+Heard from {0} that you break promises.	Oyó de {0} que no cumples tus promesas.
+Heard how you turned {0} away.	Oyó cómo echaste a {0}.
+Heard from {0} that you keep your word.	Oyó de {0} que cumples tu palabra.
+you killed them	lo mataste
+arrested on your report	detenido por tu denuncia
+you reported them; they'd done nothing	lo denunciaste y no había hecho nada
+out of holding	salió de detención
+killed by {0}	muerto a manos de {0}
+arrested for killing {0}	detenido por matar a {0}
+day {0}	día {0}
+1 visit	1 visita
+{0} visits	{0} visitas
+1 good trade	1 buen trato
+{0} good trades	{0} buenos tratos
+Dead	Muerto
+You killed {them}	Mataste a {them}
+Killed by {0}	Muerto a manos de {0}
+History	Historial
+Ties	Lazos
+Sharp-eyed	Ojo avizor
+Trusting	Confiado
+Well-off	Adinerado
+Broke	Pelado
+Well-connected	Bien conectado
+Loyal	Leal
+almost always spots fakes and expired goods	casi siempre detecta falsificaciones y productos caducados
+almost never spots fakes or expired goods	casi nunca detecta falsificaciones ni productos caducados
+carries more cash than most	lleva más dinero que la mayoría
+carries little cash, happy to buy fakes cheap	lleva poco dinero, compra falsificaciones si son baratas
+what you do to them counts double	lo que le hagas cuenta el doble
+warms up to you twice as fast	te coge confianza el doble de rápido
+Reportable	Denunciable
+new face	cara nueva
+seen around	visto por aquí
+Came for {0}	Vino por {0}

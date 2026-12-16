@@ -1,3 +1,9 @@
+pp.9cf70ed1	Not after that stunt.
+pp.4f9a108a	Yeah. Figured.
+pp.2184e73a	The Revolution doesn't ask for references. Maybe they'll have me.
+pp.13afefa2	You turned Leroy down. He's gone to the Revolution, who don't ask for references.
+pp.7df87d2a	Dad's on the docks now. His name's worth less than mine.
+pp.578633c2	Dad's a sergeant, and he won't write me one. Says it'd look like covering for family.
 pp.57bda157	You've got a business license. Would you vouch for me?
 pp.ff10b9e5	Cadet Leroy, reporting. Real badge this time.
 pp.d4e9e566	And it fits. Can you believe it? It actually fits.
@@ -12,7 +18,8 @@ pp.9d339ce0	The Trade Board has a new official on your corridor:
 pp.44754403	. Same uniform, same desk, a new face behind it.
 pp.380b486e	Sits on both the Appraiser and Trade Boards
 pp.2f740afa	Has never taken a bribe from you
-pp.7503be44	Has taken 
+pp.72ca2125	Has taken {0} bribe ({1}₵)
+pp.662f160e	Has taken {0} bribes ({1}₵)
 pp.74e06452	 works for both the Appraiser Board and the Trade Board. She can be bribed instead of buying the permit, and each bribe makes her greedier.
 pp.3956d2ba	 has taken 
 pp.e9d52c78	 bribe(s) from you, 
@@ -64,12 +71,31 @@ pp.c8b99d24	 (in holding)
 pp.907f5666	No known ties.
 pp.07c478cc	Click a face to follow their ties.
 pp.1794b256	 more (see right)
+pp.9ac70eba	You promised to help them and didn't.
+pp.299dd049	You promised help and gave them next to nothing.
+pp.be85498e	You kept your promise to help them.
+pp.ef221cf8	You told them their trouble was not your problem.
+pp.25422cd1	You told them honestly you couldn't help.
+pp.afe946d0	Heard from {0} that you break promises.
+pp.943b001a	Heard how you turned {0} away.
+pp.6607778d	Heard from {0} that you keep your word.
+pp.7a6f03a5	you killed them
+pp.0db81ea9	arrested on your report
+pp.5f19babe	you reported them; they'd done nothing
+pp.d1e8ec93	out of holding
+pp.ffd3b203	killed by {0}
+pp.8b8d75d8	arrested for killing {0}
+pp.9c23fc83	day {0}
 pp.ee831725	 (today)
 pp.b1464d1a	 (yesterday)
 pp.01fc1a88	 days ago)
 pp.7bfb3ad2	\n\n<i>Click the name to open their page in People.</i>
 pp.89424bee	their people
 pp.18b286f1	<i>Heard of, never met.</i>
+pp.09d3a6b7	1 visit
+pp.5f58efff	{0} visits
+pp.541f3f4f	1 good trade
+pp.2feb426d	{0} good trades
 pp.4940ad28	Last seen 
 pp.615e12f4	, first on day 
 pp.75a83082	gave them 
@@ -98,11 +124,29 @@ pp.3b6000b1	Conned you with a hard-luck story on day
 pp.4a8c5931	Glad 
 pp.eae76e04	 is gone.
 pp.61e8656a	Had been taken over by an aug (day 
+pp.1cc05547	Dead
+pp.4f152f01	You killed {them}
+pp.7156a6a3	Killed by {0}
 pp.f0903634	 on day 
 pp.b471bf55	In holding
 pp.9e7af375	 until day 
 pp.7ed32e15	Out of holding since day 
+pp.7d96597f	History
 pp.2c72af87	Day 
+pp.ddf86896	Ties
+pp.535a9d69	Sharp-eyed
+pp.2c69cb6b	Trusting
+pp.fc6edad1	Well-off
+pp.0b872b2e	Broke
+pp.c1bf1033	Well-connected
+pp.9a1a4ad2	Loyal
+pp.09b16c55	almost always spots fakes and expired goods
+pp.ac9f7efc	almost never spots fakes or expired goods
+pp.f4b5c212	carries more cash than most
+pp.17a9c1c9	carries little cash, happy to buy fakes cheap
+pp.9fb25729	what you do to them counts double
+pp.5c80b0ae	warms up to you twice as fast
+pp.b6f1bed7	Reportable
 pp.06af9fb7	\t(create failed: 
 pp.d138d26e	: heads 
 pp.b69c895e	, people 
@@ -113,6 +157,8 @@ pp.f078eddf	has heard good things about you
 pp.5007fda8	never met you
 pp.25711060	a regular who trusts you
 pp.a8650aa7	has dealt with you before
+pp.1fc756fa	new face
+pp.f141b233	seen around
 pp.64333524	 is starting to know you.
 pp.109f197e	 took a bullet in your store and lived. {They} will not forget it.
 pp.53147e7f	 dead. 
@@ -186,6 +232,7 @@ pp.cbbca68e	Revolution
 pp.b840f25e	Tourists
 pp.9bd93595	Independent
 pp.069aacf2	Revolution sympathizer
+pp.4a8fb4dd	Dodged a 
 pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
 pp.eaa32551	) is too low for them to come when you call.
 pp.041dada0	Security ignores your calls (reputation too low)
@@ -198,53 +245,6 @@ pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot
 pp.95eb542c	Dispatch: "Copy. Unit on its way."
 pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
 pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
-pp.ea68c36b	 · Came for 
+pp.5bd309b6	Came for {0}
 pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
 pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
-pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
-pp.d6b71669	Tell me more.
-pp.3856333a	I'm sorry. I don't have anything for you.
-pp.cd3e6926	I'm sorry. I can't help you today.
-pp.423d1e79	I'll pay for her place in the clinic queue. (80₵)
-pp.5aad34da	I'll pay for a detox bed at the clinic. (60₵)
-pp.abc317f8	I'll see what I can do.
-pp.f51f6037	I'll see what I can do. (-
-pp.3b82600d	Your word (-
-pp.77eda088	Sit down. Talk to me first.
-pp.838dbdec	I'm calling Security.
-pp.d4ac26b8	Please. I don't know who else to ask.
-pp.ceec8f43	She's burning up. The clinic won't see her for weeks. Please.
-pp.efb2c021	I'll pay you back. I swear on her life. Just help me.
-pp.d2c73d2f	Everyone keeps telling me to wait. She can't wait.
-pp.98d017d7	I can't go to a clinic. They'll call it in. Will you help me or not?
-pp.6df51e05	Bleeding on your floor. Sorry. Can you help?
-pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
-pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
-pp.2a879b0e	So? Are you going to help me or not?
-pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
-pp.8bf878ce	Just give me what I asked for. Please.
-pp.a404b574	You don't understand. Nobody understands.
-pp.7c68ec17	Come on. Just this once. Please.
-pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
-pp.44f91173	My hands... look at my hands. Please.
-pp.b814335a	Just enough to get through tonight. That's all.
-pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
-pp.52e3f498	I'm not asking for charity. Just what a home needs.
-pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
-pp.dd3c15fe	Haven't eaten in two days. Anything?
-pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
-pp.55fe602c	Water. Please. The recyclers on my ship died.
-pp.c61141b9	My throat's sand. Anything to drink?
-pp.5e3fd286	Half my block is sick. We need supplies.
-pp.68fbb0dc	The cough's spreading. Can you spare anything?
-pp.78a7d9c2	Can you help me?
-pp.692bd23f	I'm in a bad way. Can you help?
-pp.d77be04f	I wouldn't ask if I had anyone else.
-pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
-pp.4fa60d01	I remember you. You made me a promise once. 
-pp.4a28b501	You told me you'd help, last time. I'm still waiting. 
-pp.c565209e	Don't tell me you'll see what you can do. Not again. 
-pp.5eb9ae34	Last time you promised and gave me scraps. 
-pp.c0648ecd	You said you'd help. What you gave didn't last a day. 
-pp.945f476e	I haven't forgotten how little your promise was worth. 
-pp.fab1fccb	Last time was barely anything. Still, here I am. 

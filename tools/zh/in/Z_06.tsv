@@ -119,6 +119,12 @@ pp.05508fa3	How often buyers report contraband
 pp.31674b8d	How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.
 pp.9f5bbcf0	Fear strength
 pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.
+pp.c71cc952	Station and economy
+pp.f4b7b47e	Customers
+pp.3770a8ad	Violence and Security
+pp.7d000dd0	Interface
+pp.b8d41109	Character stories
+pp.a79c251d	Faces
 pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
 pp.96db570f	I lent 
 pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
@@ -242,9 +248,3 @@ pp.3d6cb750	I owe you. Here.
 pp.5b3b9142	Nobody's tried anything since. Word gets around.
 pp.048ab56f	My stall's doing better than ever.
 pp.d3b9f40b	Your cut. Partners look after partners.
-pp.3616f711	The kids haven't been sick since. The cabin finally feels like a home.
-pp.0c55678e	My neighbours keep asking where I got help. I tell them.
-pp.91b1bd18	Please, take this. Don't argue.
-pp.6f739199	Their father's money finally came through.
-pp.9535b78c	I told the kids about the shopkeeper who helped. They want to meet you.
-pp.b7ef9390	First thing I did was come here. Take it.

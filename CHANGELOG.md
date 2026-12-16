@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.79
+- **The People tab and the tablet are fully translated.** Some of their text skipped translation and stayed in English in every language: "new face" and "seen around", visit and good-trade counts, "day N", the six traits and what they mean, plea memories ("You kept your promise to help them."...), what happened to someone ("arrested on your report", "killed by..."), "Dead", "You killed...", the History and Ties headings, "Came for...", "Reportable", and the Trade Board official's bribe count. Thanks to Senpai for the list.
+- **Tablet tags keep their colour and order in every language.** Which tag is red, amber or grey, and which gives way first when the line is full, was decided by matching English words, so it quietly stopped working once they were translated. Tags now carry what they mean.
+- **Mod settings section names are translated** (Station and economy, Customers, Violence and Security, Interface, Character stories, Faces).
+
 ## 1.0.78
 - **Wild's Fixers do their job again.** Since 1.0.61 the fixer only worked on witnesses, and everything nobody witnessed lost just 5–9% a night: Operating without a License or old robberies hung around for days while you paid for Fixers 3. Now what nobody saw comes off as in the game (15/20/25% plus 50/150/400 a night by tier); only what a witness saw waits for the witness.
 - **One visit per witness.** Someone who witnessed two crimes got a separate roll for each, so the same person could withdraw one statement and report the intimidation over the other the same night. Now each witness gives one answer for everything they saw.

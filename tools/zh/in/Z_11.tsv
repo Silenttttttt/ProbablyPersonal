@@ -1,3 +1,50 @@
+pp.0e44ac76	 is alive, in holding, and telling everyone who called it in.
+pp.e86520c4	 After "not my problem", the credit was halved.
+pp.29e2b067	 People still remember you said it wasn't your problem (half credit).
+pp.313b309a	 Kind help, cold words: half the goodwill.
+pp.13fe4adf	 "Not my problem" took the shine off it (half credit).
+pp.990de474	 You'd told {them} it was not your problem, and that got around too.
+pp.5b3bde60	 Telling {them} "not my problem" made it worse.
+pp.c9b89ce3	 What you said to {them}, "not my problem", is being repeated.
+pp.2dda0e06	 "Not my problem," you told {them}. People heard.
+pp.3c0f71ce	 And you had promised to see what you could do.
+pp.ded8107f	 Your promise made it worse.
+pp.a3d91960	 {They} had counted on your word.
+pp.9bc33066	 {They} waited on your promise instead of looking elsewhere.
+pp.8c0e4724	 You'd said you couldn't help, then did anyway (+1).
+pp.914cf87c	 Nobody expected it after your no, which made it count (+1).
+pp.c8e4357f	 A no that turned into help: people noticed (+1).
+pp.169ff7a2	 You under-promised and delivered (+1).
+pp.c1907789	 You had nothing {they} needed, and said so: nobody blames you.
+pp.994f309d	 Your shelves were bare and you said it straight: no blame.
+pp.ea041896	 Everyone knows you had nothing to give: it isn't held against you.
+pp.fd74c4df	 You were honest about having nothing: your name stays out of it.
+pp.c54a6ec5	 You said no plainly, so it stings less (half).
+pp.2c8fe67b	 An honest no softened it (half).
+pp.8def3408	 At least you didn't string {them} along (half).
+pp.10881c96	 Your plain "I can't help" took some of the edge off (half).
+pp.2cf3c417	 Paying the clinic queue kept it above board: Security +1.
+pp.8a774018	 The clinic has your name on the receipt: Security +1.
+pp.6246bc6a	 Through the clinic, on the record: Security +1.
+pp.ad04d8ac	 The queue fee went through proper channels: Security +1.
+pp.837b3fee	 Selling at cost got noticed (+1).
+pp.105c9c9c	 Your at-cost price is being talked about (+1).
+pp.a796ac14	 "At cost", {they} keep saying (+1).
+pp.10c72ad6	 People heard you sold at cost (+1).
+pp.e9440b0d	 You had offered it at cost (half).
+pp.e8cb23e6	 Your at-cost offer softened it (half).
+pp.b78b98c9	 At least you offered a fair price (half).
+pp.ca6af265	 {They} remember you offered it at cost (half).
+pp.38807f58	the station
+pp.c7f588ed	You've docked at 
+pp.dca66558	. Explore the rooms - some are hostile.
+pp.b602e2e0	{0}'s {1}
+pp.e7eba64d	crewmate
+pp.47471ec7	follower
+pp.1f670c4c	family of {0}
+pp.bed9025c	partner of {0}
+pp.9d6ec6a0	friend of {0}
+pp.c74dddfd	works with {0}
 pp.c2838d77	follows {0}
 pp.883f811f	looks after {0}
 pp.ac3095f6	rival of {0}
@@ -201,50 +248,3 @@ pp.aff7d850	That's all I came to say. Think about it.
 pp.6959b1d7	Your Run
 pp.7e79dbcc	Regulars Who Trusted You
 pp.eda50b9d	Holding a Grudge
-pp.57dad07f	People Killed
-pp.837a1546	 taken
-pp.6b9d3fd4	Held Up at Gunpoint
-pp.aed57de7	Reported to Security
-pp.a81815f5	 innocent
-pp.aca56ecb	Pleas Helped / Refused
-pp.d5146d76	Security Fines
-pp.c82cd729	Aug Presence
-pp.774426f8	Closest Regular
-pp.7b3498c6	{0}, trust {1}
-pp.f8ee7510	Worst Enemy
-pp.f666b79d	Last Killing
-pp.acbbc39e	{0}, day {1}
-pp.bcee7c4e	Broken Promises
-pp.a9940e79	"I'll see what I can do", then little or nothing: {0}
-pp.0536b402	Shotgun Confiscated
-pp.b633a2d8	taken {0}, cleared by an autopsy {1}
-pp.fe448c67	Wild's Fixer
-pp.34c138ed	withdrew {0}, went to Security {1}
-pp.9e1ab3ce	Lies Caught
-pp.401004de	false labels customers found: {0}
-pp.dc9b9a5f	Given Up
-pp.4e98f039	detainees who named you: {0}
-pp.30daaa78	Security on Augs
-pp.4618d3db	taken away {0}, got out first {1}
-pp.355c58bf	Security Bulletins
-pp.bbfd227c	broken: {0}
-pp.5a5e5a45	Citations
-pp.1551b6de	slips from Security: {0}
-pp.fae88508	What Stood Out
-pp.74821ac6	{0} and {1} others
-pp.ed512bcf	What became of them
-pp.0ab57e5f	You dealt with {0} people at your counter.
-pp.46f63358	{0} trusted you: {1}.
-pp.ad3f0048	{0} still hold a grudge: {1}.
-pp.c17bae19	You shot {0} people the augs had taken: {1}.
-pp.7d841de8	You killed {0} people who were no aug: {1}.
-pp.cfd8aba4	{0} went to Security holding on your word: {1}.
-pp.beb03370	{0} you reported had done nothing: {1}.
-pp.9578d7e6	{0} people the augs took are still out there, wearing faces you knew: {1}.
-pp.57dcd4c9	Nobody here will remember the shop for long, for better or worse.
-pp.f34cb416	 was questioned in Security holding about who {they} deal{s} with, and kept your name out of it.
-pp.d0f9d992	you sold {them} contraband
-pp.07af0a14	you bought hot goods from {them}
-pp.da17972c	you held {them} at gunpoint
-pp.45958b69	you held {them} at gunpoint more than once
-pp.a78fdb37	Detainee names a shopkeeper

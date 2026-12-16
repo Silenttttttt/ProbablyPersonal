@@ -1,3 +1,20 @@
+pp.a6d41ef2	 will keep away from the shop for a few days.
+pp.eb131f02	Third body this week
+pp.7a364e09	Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.
+pp.c24522f2	 dead, and {they} knew people. 
+pp.fa63067e	 will answer it.
+pp.23f01a14	 dead at your counter. {They} will not be back.
+pp.ebc42aa6	Upper Levels resident killed below
+pp.7bdef78e	 came down from the Upper Levels and did not go back up. Security has sent word it is "taking an interest" in the shop.
+pp.59d6f02d	An Upper Levels death brings Security's attention: inspections will come sooner.
+pp.b7988173	The Revolution is calling 
+pp.029aea8e	 a martyr. Security, quietly, is not sorry.
+pp.7a473f64	Security doesn't mind one less Black Market runner. The Black Market minds.
+pp.6e1c9681	A dead visitor is bad for business on the whole station: inspectors will be by sooner.
+pp.02b22965	The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.
+pp.3a19dfc4	Revolution sympathizer detained
+pp.ff818669	 was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.
+pp.aac7cd2e	Security took the tip. The Revolution knows.
 pp.6bf7a15e	 was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.
 pp.a49d40de	 was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.
 pp.a5092ecf	Arrest at corridor shop
@@ -37,6 +54,7 @@ pp.cbbca68e	Revolution
 pp.b840f25e	Tourists
 pp.9bd93595	Independent
 pp.069aacf2	Revolution sympathizer
+pp.4a8fb4dd	Dodged a 
 pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
 pp.eaa32551	) is too low for them to come when you call.
 pp.041dada0	Security ignores your calls (reputation too low)
@@ -49,7 +67,7 @@ pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot
 pp.95eb542c	Dispatch: "Copy. Unit on its way."
 pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
 pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
-pp.ea68c36b	 · Came for 
+pp.5bd309b6	Came for {0}
 pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
 pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
 pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
@@ -217,17 +235,3 @@ pp.33671e79	The clinic has no child under
 pp.ed07d47c	's name. The story was an act.
 pp.38708796	 It was a con: helping earned you nothing.
 pp.3c64c9af	{0} heard "I'll see what I can do" and then paid full price. {They} got what {they} needed, but nobody calls that keeping your word.
-pp.85f38ec1	: you promised to see what you could do, and what you handed over was barely a gesture. Lower Levels reputation -1.
-pp.fb8427d6	 expected more after "I'll see what I can do". What you gave won't last {them} the day. Lower Levels reputation -1.
-pp.85737478	"I'll see what I can do" turned out to mean almost nothing for 
-pp.ba38d5aa	. {They} noticed. Lower Levels reputation -1.
-pp.bc6fc404	 is telling people your promises come cheap: what you gave was a fraction of what {they} needed. Lower Levels reputation -1.
-pp.bf3dd5af	 heard about it too.
-pp.dd4f0af8	: you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no.
-pp.18c14f21	You promised 
-pp.0ba1da6d	 you'd see what you could do. You did nothing, and {they} waited for it.
-pp.461bf62e	 told the stairwell you promised help and never delivered. {They} won't ask twice.
-pp.17600b10	"I'll see what I can do", you told 
-pp.8c30101a	. Nothing came of it, and the corridor knows.
-pp.c9e5e61a	 Lower Levels reputation 
-pp.64dd33c4	 knows you had nothing {they} needed. You said so, and nobody holds it against you.

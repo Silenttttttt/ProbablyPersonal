@@ -611,29 +611,59 @@ public static class People
 
     public static string TraitLabel(string trait)
     {
-        for (int i = 0; i + 1 < TraitLabels.Length; i += 2)
+        switch (trait)
         {
-            if (TraitLabels[i] == trait)
-            {
-                return TraitLabels[i + 1];
-            }
+            case "sharp": return Tr.T("Sharp-eyed");
+            case "gullible": return Tr.T("Trusting");
+            case "flush": return Tr.T("Well-off");
+            case "broke": return Tr.T("Broke");
+            case "connected": return Tr.T("Well-connected");
+            case "loyal": return Tr.T("Loyal");
+            default: return trait;
         }
-
-        return trait;
     }
 
     public static string TraitMeaning(string trait)
     {
         switch (trait)
         {
-            case "sharp": return "almost always spots fakes and expired goods";
-            case "gullible": return "almost never spots fakes or expired goods";
-            case "flush": return "carries more cash than most";
-            case "broke": return "carries little cash, happy to buy fakes cheap";
-            case "connected": return "what you do to them counts double";
-            case "loyal": return "warms up to you twice as fast";
+            case "sharp": return Tr.T("almost always spots fakes and expired goods");
+            case "gullible": return Tr.T("almost never spots fakes or expired goods");
+            case "flush": return Tr.T("carries more cash than most");
+            case "broke": return Tr.T("carries little cash, happy to buy fakes cheap");
+            case "connected": return Tr.T("what you do to them counts double");
+            case "loyal": return Tr.T("warms up to you twice as fast");
             default: return "";
         }
+    }
+
+    // Tablet tags by what they mean, so their colour and which one gives way
+    // first don't depend on the language they're shown in (1.0.79: these
+    // were matched by their English words).
+    public const char TagCame = 'c', TagNew = 'n', TagTrait = 't', TagBad = 'r', TagOwed = 'a';
+    private static readonly Dictionary<string, char> TagKinds = new Dictionary<string, char>();
+
+    public static string Tag(string text, char kind)
+    {
+        if (!string.IsNullOrEmpty(text))
+        {
+            TagKinds[text.Trim()] = kind;
+        }
+
+        return text;
+    }
+
+    public static char TagKind(string text)
+    {
+        char k;
+        return text != null && TagKinds.TryGetValue(text.Trim(), out k) ? k : ' ';
+    }
+
+    // "Reportable" as it shows on its own and after " · " in a status.
+    public static bool IsReportable(string piece)
+    {
+        string t = (piece ?? "").Trim();
+        return t == "Reportable" || t == Tr.T("Reportable") || t == Tr.T(" · Reportable").Replace("·", "").Trim();
     }
 
     // The game spawns one named character under many client identifiers
@@ -1946,7 +1976,7 @@ public static class People
             return Tr.T("has dealt with you before");
         }
 
-        return p.Visits <= 1 ? "new face" : "seen around";
+        return p.Visits <= 1 ? Tr.T("new face") : Tr.T("seen around");
     }
 
     // Trust is earned by real business: how much changes hands and how good
@@ -2513,13 +2543,20 @@ public static class People
             parts.Add(Tr.T("Independent"));
         }
 
+        if (p.Faction == "FACTION_REVOLUTION" && parts.Count > 0)
+        {
+            Tag(parts[parts.Count - 1], TagBad);
+        }
+
         if (IsRebel(c) && p.Faction != "FACTION_REVOLUTION")
         {
-            parts.Add(Tr.T("Revolution sympathizer"));
+            parts.Add(Tag(Tr.T("Revolution sympathizer"), TagBad));
         }
 
         if (Clerk.IsClerk(c))
         {
+            Tag(Tr.T("Reportable"), TagBad);
+            Tag(Tr.T(" · Reportable").Replace("·", "").Trim(), TagBad);
             parts.Add(Clerk.Status());
             return string.Join(" · ", parts.ToArray());
         }
@@ -2531,7 +2568,7 @@ public static class People
 
         if (!p.Unique)
         {
-            parts.Add(TraitLabel(p.Trait));
+            parts.Add(Tag(TraitLabel(p.Trait), TagTrait));
         }
 
         // Debts first, one "Reportable" for all of them. When someone owes you,
@@ -2539,8 +2576,10 @@ public static class People
         // standing out keeps the line from wrapping into the section bar.
         bool reportable = false;
         int debts = 0;
-        foreach (string status in new[] { FakeTrade.Status(p), Tab.Status(p) })
+        string[] statuses = { FakeTrade.Status(p), Tab.Status(p) };
+        for (int si = 0; si < statuses.Length; si++)
         {
+            string status = statuses[si];
             if (status == null)
             {
                 continue;
@@ -2548,13 +2587,15 @@ public static class People
 
             foreach (string piece in status.Split(new[] { " · " }, StringSplitOptions.RemoveEmptyEntries))
             {
-                if (piece == "Reportable")
+                if (IsReportable(piece))
                 {
                     reportable = true;
                 }
                 else
                 {
-                    parts.Add(piece);
+                    // A fake, or a tab they ran out on, is held against them; an open tab is money owed.
+                    bool dodged = si == 1 && piece.StartsWith(Tr.T("Dodged a ").Trim(), StringComparison.Ordinal);
+                    parts.Add(Tag(piece, si == 0 || dodged ? TagBad : TagOwed));
                     debts++;
                 }
             }
@@ -2562,12 +2603,12 @@ public static class People
 
         if (reportable)
         {
-            parts.Add("Reportable");
+            parts.Add(Tag(Tr.T("Reportable"), TagBad));
         }
 
         if (debts == 0)
         {
-            parts.Add(Capital(Standing(p)));
+            parts.Add(Tag(Capital(Standing(p)), p.Grudge ? TagBad : p.Visits <= 1 && !(p.Shot > 0) && p.GoodTrades < 2 ? TagNew : ' '));
         }
 
         return string.Join(" · ", parts.ToArray());
@@ -3164,7 +3205,7 @@ public static class PeopleHeaderPatch
                 reason = reason.Trim().TrimStart(':').Trim();
                 if (reason.Length > 0)
                 {
-                    line += Tr.T(" · Came for ") + char.ToLowerInvariant(reason[0]) + reason.Substring(1);
+                    line += " · " + People.Tag(string.Format(Tr.T("Came for {0}"), char.ToLowerInvariant(reason[0]) + reason.Substring(1)), People.TagCame);
                     vanilla = "";
                 }
             }
@@ -3215,6 +3256,14 @@ public static class PeopleHeaderPatch
         Func<string, int> worth = t =>
         {
             string l = t.ToLowerInvariant();
+            switch (People.TagKind(t))
+            {
+                case People.TagCame: return 0;
+                case People.TagNew: return 1;
+                case People.TagTrait: return 2;
+                case People.TagBad: case People.TagOwed: return 9;
+            }
+
             if (l.StartsWith("came for")) return 0;
             if (l.Contains("new face") || l.Contains("stranger")) return 1;
             if (TraitTag(t)) return 2;
@@ -3236,9 +3285,9 @@ public static class PeopleHeaderPatch
 
     private static bool TraitTag(string t)
     {
-        for (int i = 1; i < People.TraitLabelPairs.Length; i += 2)
+        for (int i = 0; i < People.TraitLabelPairs.Length; i += 2)
         {
-            if (People.TraitLabelPairs[i] == t)
+            if (People.TraitLabelPairs[i + 1] == t || People.TraitLabel(People.TraitLabelPairs[i]) == t)
             {
                 return true;
             }
@@ -3413,7 +3462,24 @@ public static class PeopleHeaderPatch
             string t = parts[i];
             string lower = t.ToLowerInvariant();
             string color = "#2F6B5E";
-            if (lower.Contains("revolution") || lower.Contains("grudge") || lower.Contains("wanted") || lower.Contains("hostile") || lower.Contains("corrupt") || lower.Contains("lost") || lower.Contains("bitter"))
+            char kind = People.TagKind(t);
+            if (kind == People.TagBad)
+            {
+                color = "#A23B2A";
+            }
+            else if (kind == People.TagOwed)
+            {
+                color = "#8A6A1E";
+            }
+            else if (kind == People.TagNew)
+            {
+                color = "#5E5A52";
+            }
+            else if (kind != ' ')
+            {
+                // A trait or an ordinary standing: the default colour.
+            }
+            else if (lower.Contains("revolution") || lower.Contains("grudge") || lower.Contains("wanted") || lower.Contains("hostile") || lower.Contains("corrupt") || lower.Contains("lost") || lower.Contains("bitter"))
             {
                 color = "#A23B2A";
             }

@@ -318,3 +318,58 @@ public static class Features
         return string.Join(", ", off.ToArray());
     }
 }
+
+// The settings window shows each section's name as given when the entries
+// were defined, before the mod's language is known, so they stayed in
+// English (1.0.79). Translate them each time the window opens.
+[HarmonyLib.HarmonyPatch(typeof(ModConfigWindow), "Open")]
+public static class FeatureSectionNamesPatch
+{
+    private static readonly Dictionary<ConfigEntry, string> English = new Dictionary<ConfigEntry, string>();
+
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix(LoadedMod mod)
+    {
+        ModSafety.Try("FeatureSectionNames", () =>
+        {
+            if (mod == null || mod.Manifest == null || mod.Manifest.ID != Wild.ModId)
+            {
+                return;
+            }
+
+            ModConfig cfg = ModConfig.For(Wild.ModId);
+            System.Reflection.PropertyInfo prop = HarmonyLib.AccessTools.Property(typeof(ConfigEntry), "Section");
+            if (cfg == null || prop == null)
+            {
+                return;
+            }
+
+            foreach (ConfigEntry e in cfg.Entries)
+            {
+                string en;
+                if (!English.TryGetValue(e, out en))
+                {
+                    en = e.Section;
+                    English[e] = en;
+                }
+
+                prop.SetValue(e, Label(en), null);
+            }
+        });
+    }
+
+    private static string Label(string en)
+    {
+        switch (en)
+        {
+            case "Station and economy": return Tr.T("Station and economy");
+            case "Customers": return Tr.T("Customers");
+            case "Violence and Security": return Tr.T("Violence and Security");
+            case "Interface": return Tr.T("Interface");
+            case "Character stories": return Tr.T("Character stories");
+            case "Faces": return Tr.T("Faces");
+            default: return en;
+        }
+    }
+}

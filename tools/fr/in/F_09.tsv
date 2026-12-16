@@ -1,3 +1,4 @@
+pp.c0b3f4f8	Shooting a customer costs reputation with their faction, and their people remember it. A note about this was added to your notes.
 pp.8bbe34dc	Second shooting in a few days: Security inspections will come sooner until things cool down.
 pp.6d855c88	Your Security informant warned you late: with this mod the informant gives less notice than in the base game.
 pp.06654f3c	You own production equipment now, so a supplier for that kind of goods will start visiting.
@@ -274,7 +275,3 @@ pp.e8f86852	You won't do it. I can see it in your hands.
 pp.e5dc9822	Not a chance. Everyone in this corridor will hear about this.
 pp.c0415687	I'd rather take the shot.
 pp.fdcdcdd8	You want it? Come and take it off me.
-pp.ec982ca7	No. And you just lost a customer, and all of mine.
-pp.eb278429	robbed {them} of {0}₵
-pp.b03f066a	took 
-pp.dbce8643	{their} goods
