@@ -152,7 +152,6 @@ pp.a29fae5e	I'll let that go, this once. Don't buy from him again.
 pp.99e959cc	Billy. That's one of ours.
 pp.3615108f	The one you vouched for, if I remember his file. That took something to say.
 pp.e58d6e65	Thank you, merchant. Security won't forget it.
-pp.b73de7d2	you named him to Security
 pp.6dbb32be	You named Billy to Security over the Medbay theft.
 pp.f0ecab27	Haven't seen anything.
 pp.1e952d68	Hm. You vouched for one of our new night guards, didn't you? If you hear anything, you know where to find us.
@@ -248,3 +247,4 @@ pp.4903be6f	You paid the Blackmailer {0} times, {1}₵ in all. She has left the 
 pp.59ad5c07	Left the station
 pp.8425c5ed	I don't have it this week. Give me two days.
 pp.63645427	Two days. It'll be {0}₵ then, for my trouble. Don't make me come back a third time.
+pp.4c5f8797	Name a price for the files. All of them. ({0}₵)

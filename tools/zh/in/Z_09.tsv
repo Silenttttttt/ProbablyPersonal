@@ -1,12 +1,3 @@
-pp.9cf70ed1	Not after that stunt.
-pp.4f9a108a	Yeah. Figured.
-pp.2184e73a	The Revolution doesn't ask for references. Maybe they'll have me.
-pp.13afefa2	You turned Leroy down. He's gone to the Revolution, who don't ask for references.
-pp.7df87d2a	Dad's on the docks now. His name's worth less than mine.
-pp.578633c2	Dad's a sergeant, and he won't write me one. Says it'd look like covering for family.
-pp.57bda157	You've got a business license. Would you vouch for me?
-pp.ff10b9e5	Cadet Leroy, reporting. Real badge this time.
-pp.d4e9e566	And it fits. Can you believe it? It actually fits.
 pp.09b3b1ee	Dad came to the passing-out. Stood at the back in his dock jacket.
 pp.7d3ccc53	Dad pretends he isn't proud. He's bad at it.
 pp.3928ca0d	Listen. If your shop ever comes up on the inspection board, you'll hear it from me first.
@@ -115,8 +106,6 @@ pp.69b8b39d	, due day
 pp.accdde5b	, paid short 
 pp.68388ce2	₵ on tab
 pp.f962781d	, came back without it 
-pp.0eed1486	you shot them
-pp.18a42d9e	you squeezed them on price
 pp.b9d3918a	Holds a grudge against you
 pp.e079d773	Blames you for 
 pp.7321e9f1	's death.
@@ -134,6 +123,86 @@ pp.7ed32e15	Out of holding since day
 pp.7d96597f	History
 pp.2c72af87	Day 
 pp.ddf86896	Ties
+pp.af4b0baa	you killed {0}, who owed them money
+pp.ba528a98	You killed {0}, who owed me money.
+pp.093128bb	you killed {0}
+pp.efd96e2f	You killed {0}.
+pp.accf3411	you had {0} arrested
+pp.cd095dcd	You had {0} arrested.
+pp.5f486b8e	they blame you for what happened to {0}
+pp.5e4d0f53	I blame you for what happened to {0}.
+pp.592cef94	you pulled a gun on {0} when they came about {1}
+pp.7a674cee	You pulled a gun on {0} when they came about {1}.
+pp.e07cd2be	you threw {0} out when they came about {1}
+pp.6c5bb8d0	You threw {0} out when they came about {1}.
+pp.47e0c516	you pulled a gun on {0}
+pp.7483cb48	You pulled a gun on {0}.
+pp.2ceb015b	the weapon that killed {0} came from your shop
+pp.c5a9394f	The weapon that killed {0} came from your shop.
+pp.0a4e0b2e	{0} hurt them with a weapon from your shop
+pp.31aeead4	{0} hurt me with a weapon from your shop.
+pp.cbdf3bfc	you sold them bad goods ({0})
+pp.d2d97f4a	You sold me bad goods ({0}).
+pp.af025614	you held them at gunpoint and took their money
+pp.993fbcc8	You held me at gunpoint and took my money.
+pp.897f1bc7	you held them at gunpoint and took their goods and money
+pp.2ad03ea9	You held me at gunpoint and took my goods and money.
+pp.5c125a52	you held them at gunpoint and took their goods
+pp.3d83752e	You held me at gunpoint and took my goods.
+pp.598e47b9	you held them at gunpoint and forced a better price out of them
+pp.a79f2345	You held me at gunpoint and forced a better price out of me.
+pp.2216899d	you held them at gunpoint and tried to rob them
+pp.4b931f91	You held me at gunpoint and tried to rob me.
+pp.9230d0bc	you held them at gunpoint and ran them out of the shop
+pp.fb6cc986	You held me at gunpoint and ran me out of the shop.
+pp.89c15408	you pulled the shotgun over their debt
+pp.aa33943e	You pulled the shotgun over my debt.
+pp.a125cc97	you pulled the shotgun to collect their debt
+pp.cc4d0761	You pulled the shotgun to collect my debt.
+pp.e43e552c	Wild's people collected their debt to you
+pp.ae7a6eb1	You sent Wild's people to collect my debt.
+pp.605e12b8	they skipped out on their tab and you cut them off
+pp.b693c6cb	I missed my tab and you cut me off.
+pp.173d2745	the fake medicine you sold them hurt their patients
+pp.cf79ead9	The fake medicine you sold me hurt my patients.
+pp.efff3294	you called Security on them
+pp.cb5b8862	You called Security on me.
+pp.b106c3d6	you promised to help and gave them nothing
+pp.5d4e2204	You promised to help and gave me nothing.
+pp.38f5488f	you told them "Not my problem." when they needed help
+pp.5eba4f6e	You told me "Not my problem." when I needed help.
+pp.b73de7d2	you named him to Security
+pp.519a9252	You named me to Security.
+pp.96a2b636	Wild's people leaned on them for you
+pp.9ff614c9	You sent Wild's people to lean on me.
+pp.be4946a6	Wild's people tried to scare them off
+pp.462f575b	You sent Wild's people to scare me off.
+pp.707efc58	you sold Grandpa Cheng's last food
+pp.08f83862	You sold Grandpa Cheng's last food.
+pp.d7699d47	you threw him out after he lost his stripes
+pp.93539bc3	You threw me out after I lost my stripes.
+pp.c598ba89	you pulled a shotgun on them for a name
+pp.2b65d191	You pulled a shotgun on me for a name.
+pp.1f3383a9	you took your stolen goods back at gunpoint
+pp.543b67a5	You took your stolen goods back at gunpoint.
+pp.a4d315fe	you reported them to Security
+pp.e675299c	You reported me to Security.
+pp.7d5b1609	you lied to them about what they were buying
+pp.98742e8c	You lied to me about what I was buying.
+pp.9c1dc3f5	you tried to blackmail them
+pp.33fae705	You tried to blackmail me.
+pp.4b874195	you called them an aug to their face
+pp.c17b077f	You called me an aug to my face.
+pp.9224ab3c	you squeezed them at your counter one time too many
+pp.cfc74b2a	You squeezed me at your counter one time too many.
+pp.21f3f8e4	you overcharged them
+pp.d8f92732	You overcharged me.
+pp.cb952bf7	your price made them walk out
+pp.9b49d20f	Your price made me walk out.
+pp.0eed1486	you shot them
+pp.d66fe9b4	You shot me.
+pp.18a42d9e	you squeezed them on price
+pp.2554e55c	You squeezed me on price.
 pp.535a9d69	Sharp-eyed
 pp.2c69cb6b	Trusting
 pp.fc6edad1	Well-off
@@ -179,72 +248,3 @@ pp.80ec486e	 dead. People noticed.
 pp.a6d41ef2	 will keep away from the shop for a few days.
 pp.eb131f02	Third body this week
 pp.7a364e09	Another customer has been shot dead in the same Lower Levels shop. Residents are asking how many more it takes before Security shuts the place.
-pp.c24522f2	 dead, and {they} knew people. 
-pp.fa63067e	 will answer it.
-pp.23f01a14	 dead at your counter. {They} will not be back.
-pp.ebc42aa6	Upper Levels resident killed below
-pp.7bdef78e	 came down from the Upper Levels and did not go back up. Security has sent word it is "taking an interest" in the shop.
-pp.59d6f02d	An Upper Levels death brings Security's attention: inspections will come sooner.
-pp.b7988173	The Revolution is calling 
-pp.029aea8e	 a martyr. Security, quietly, is not sorry.
-pp.7a473f64	Security doesn't mind one less Black Market runner. The Black Market minds.
-pp.6e1c9681	A dead visitor is bad for business on the whole station: inspectors will be by sooner.
-pp.02b22965	The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.
-pp.3a19dfc4	Revolution sympathizer detained
-pp.ff818669	 was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.
-pp.aac7cd2e	Security took the tip. The Revolution knows.
-pp.6bf7a15e	 was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.
-pp.a49d40de	 was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.
-pp.a5092ecf	Arrest at corridor shop
-pp.7504a5da	 was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.
-pp.1ea7ef59	 is in holding for about 
-pp.7f666da2	 days.
-pp.ae9c30cd	 was arrested on your report and will be held for about 
-pp.f6b55b47	 arrested
-pp.a83fdde7	 was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold 
-pp.103e63a6	 days. 
-pp.a6d2d4fa	 has not taken it well.
-pp.bb8ddc81	 will keep their distance for a week.
-pp.4ac9fff8	 was arrested on your report. 
-pp.f39d737f	Expect {them} back in about 
-pp.7a010ae3	 days, and not friendly.
-pp.0b18ff5b	 is out of holding and back on the station. They remember who put them there.
-pp.70257590	 released
-pp.0f02f2f5	 walked out of Security holding this morning. 
-pp.971269c4	Asked about the shopkeeper who reported {them}, {they} declined to comment.
-pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.
-pp.c87517ea	Shop wrecked overnight
-pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
-pp.afcab926	 lost one of their own there.
-pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
-pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
-pp.7badb1f0	the Lower Levels
-pp.a2cfc3e7	the Upper Levels
-pp.66223479	the Mid Levels
-pp.ac653951	the Black Market
-pp.437c3d4f	the Revolution
-pp.eca0d273	the tourists
-pp.3af0e3ed	Lower Levels
-pp.bf279c8a	Upper Levels
-pp.5de682c4	Mid Levels
-pp.e200d6fc	Black Market
-pp.cbbca68e	Revolution
-pp.b840f25e	Tourists
-pp.9bd93595	Independent
-pp.069aacf2	Revolution sympathizer
-pp.4a8fb4dd	Dodged a 
-pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
-pp.eaa32551	) is too low for them to come when you call.
-pp.041dada0	Security ignores your calls (reputation too low)
-pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
-pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
-pp.70598946	Dispatch: "We know your shop. Two minutes."
-pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
-pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
-pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
-pp.95eb542c	Dispatch: "Copy. Unit on its way."
-pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
-pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
-pp.5bd309b6	Came for {0}
-pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
-pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.

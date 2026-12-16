@@ -468,6 +468,91 @@ public static class People
         }
     }
 
+    // Grudge reasons stay in English on the record (the code checks them:
+    // "you killed ...", "gunpoint"). This shows one in the player's language:
+    // as the card puts it ("you killed Ana"), or in their own words ("You
+    // killed Ana."). Before 1.0.80 they showed in English in every language.
+    public static string WhyText(string why, bool own)
+    {
+        if (string.IsNullOrEmpty(why))
+        {
+            return why;
+        }
+
+        foreach (string[] t in WhyTemplates())
+        {
+            System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(why, t[0]);
+            if (m.Success)
+            {
+                object[] args = new object[m.Groups.Count - 1];
+                for (int i = 1; i < m.Groups.Count; i++)
+                {
+                    args[i - 1] = m.Groups[i].Value;
+                }
+
+                return string.Format(own ? t[2] : t[1], args);
+            }
+        }
+
+        // Older records kept a translated reason, or one this list doesn't know.
+        string shown = Tr.T(why);
+        if (!own)
+        {
+            return shown;
+        }
+
+        if (Tr.Language == "" || Tr.Language.StartsWith("en"))
+        {
+            shown = System.Text.RegularExpressions.Regex.Replace(why, @"\b(them|their|they)\b", mm => mm.Value == "them" ? "me" : mm.Value == "their" ? "my" : "I");
+        }
+
+        return Capital(shown) + ".";
+    }
+
+    private static IEnumerable<string[]> WhyTemplates()
+    {
+        yield return new[] { @"^you killed (.+), who owed them money$", Tr.T("you killed {0}, who owed them money"), Tr.T("You killed {0}, who owed me money.") };
+        yield return new[] { @"^you killed (.+)$", Tr.T("you killed {0}"), Tr.T("You killed {0}.") };
+        yield return new[] { @"^you had (.+) arrested$", Tr.T("you had {0} arrested"), Tr.T("You had {0} arrested.") };
+        yield return new[] { @"^they blame you for what happened to (.+)$", Tr.T("they blame you for what happened to {0}"), Tr.T("I blame you for what happened to {0}.") };
+        yield return new[] { @"^you pulled a gun on (.+) when \w+ came about (.+)$", Tr.T("you pulled a gun on {0} when they came about {1}"), Tr.T("You pulled a gun on {0} when they came about {1}.") };
+        yield return new[] { @"^you threw (.+) out when \w+ came about (.+)$", Tr.T("you threw {0} out when they came about {1}"), Tr.T("You threw {0} out when they came about {1}.") };
+        yield return new[] { @"^you pulled a gun on (.+)$", Tr.T("you pulled a gun on {0}"), Tr.T("You pulled a gun on {0}.") };
+        yield return new[] { @"^the weapon that killed (.+) came from your shop$", Tr.T("the weapon that killed {0} came from your shop"), Tr.T("The weapon that killed {0} came from your shop.") };
+        yield return new[] { @"^(.+) hurt them with a weapon from your shop$", Tr.T("{0} hurt them with a weapon from your shop"), Tr.T("{0} hurt me with a weapon from your shop.") };
+        yield return new[] { @"^you sold them bad goods \((.+)\)$", Tr.T("you sold them bad goods ({0})"), Tr.T("You sold me bad goods ({0}).") };
+        yield return new[] { "^you held them at gunpoint and took their money$", Tr.T("you held them at gunpoint and took their money"), Tr.T("You held me at gunpoint and took my money.") };
+        yield return new[] { "^you held them at gunpoint and took their goods and money$", Tr.T("you held them at gunpoint and took their goods and money"), Tr.T("You held me at gunpoint and took my goods and money.") };
+        yield return new[] { "^you held them at gunpoint and took their goods$", Tr.T("you held them at gunpoint and took their goods"), Tr.T("You held me at gunpoint and took my goods.") };
+        yield return new[] { "^you held them at gunpoint and forced a better price out of them$", Tr.T("you held them at gunpoint and forced a better price out of them"), Tr.T("You held me at gunpoint and forced a better price out of me.") };
+        yield return new[] { "^you held them at gunpoint and tried to rob them$", Tr.T("you held them at gunpoint and tried to rob them"), Tr.T("You held me at gunpoint and tried to rob me.") };
+        yield return new[] { "^you held them at gunpoint and ran them out of the shop$", Tr.T("you held them at gunpoint and ran them out of the shop"), Tr.T("You held me at gunpoint and ran me out of the shop.") };
+        yield return new[] { "^you pulled the shotgun over their debt$", Tr.T("you pulled the shotgun over their debt"), Tr.T("You pulled the shotgun over my debt.") };
+        yield return new[] { "^you pulled the shotgun to collect their debt$", Tr.T("you pulled the shotgun to collect their debt"), Tr.T("You pulled the shotgun to collect my debt.") };
+        yield return new[] { "^Wild's people collected their debt to you$", Tr.T("Wild's people collected their debt to you"), Tr.T("You sent Wild's people to collect my debt.") };
+        yield return new[] { "^they skipped out on their tab and you cut them off$", Tr.T("they skipped out on their tab and you cut them off"), Tr.T("I missed my tab and you cut me off.") };
+        yield return new[] { "^the fake medicine you sold them hurt their patients$", Tr.T("the fake medicine you sold them hurt their patients"), Tr.T("The fake medicine you sold me hurt my patients.") };
+        yield return new[] { "^you called Security on them$", Tr.T("you called Security on them"), Tr.T("You called Security on me.") };
+        yield return new[] { "^you promised to help and gave them nothing$", Tr.T("you promised to help and gave them nothing"), Tr.T("You promised to help and gave me nothing.") };
+        yield return new[] { @"^you told them ""Not my problem\."" when they needed help$", Tr.T("you told them \"Not my problem.\" when they needed help"), Tr.T("You told me \"Not my problem.\" when I needed help.") };
+        yield return new[] { "^you named him to Security$", Tr.T("you named him to Security"), Tr.T("You named me to Security.") };
+        yield return new[] { "^Wild's people leaned on them for you$", Tr.T("Wild's people leaned on them for you"), Tr.T("You sent Wild's people to lean on me.") };
+        yield return new[] { "^Wild's people tried to scare them off$", Tr.T("Wild's people tried to scare them off"), Tr.T("You sent Wild's people to scare me off.") };
+        yield return new[] { "^you sold Grandpa Cheng's last food$", Tr.T("you sold Grandpa Cheng's last food"), Tr.T("You sold Grandpa Cheng's last food.") };
+        yield return new[] { "^you threw him out after he lost his stripes$", Tr.T("you threw him out after he lost his stripes"), Tr.T("You threw me out after I lost my stripes.") };
+        yield return new[] { "^you pulled a shotgun on them for a name$", Tr.T("you pulled a shotgun on them for a name"), Tr.T("You pulled a shotgun on me for a name.") };
+        yield return new[] { "^you took your stolen goods back at gunpoint$", Tr.T("you took your stolen goods back at gunpoint"), Tr.T("You took your stolen goods back at gunpoint.") };
+        yield return new[] { "^you reported them to Security$", Tr.T("you reported them to Security"), Tr.T("You reported me to Security.") };
+        yield return new[] { "^you lied to them about what they were buying$", Tr.T("you lied to them about what they were buying"), Tr.T("You lied to me about what I was buying.") };
+        yield return new[] { "^you tried to blackmail them$", Tr.T("you tried to blackmail them"), Tr.T("You tried to blackmail me.") };
+        yield return new[] { "^you called them an aug to their face$", Tr.T("you called them an aug to their face"), Tr.T("You called me an aug to my face.") };
+        yield return new[] { "^you squeezed them at your counter one time too many$", Tr.T("you squeezed them at your counter one time too many"), Tr.T("You squeezed me at your counter one time too many.") };
+        yield return new[] { "^you overcharged them$", Tr.T("you overcharged them"), Tr.T("You overcharged me.") };
+        yield return new[] { "^your price made them walk out$", Tr.T("your price made them walk out"), Tr.T("Your price made me walk out.") };
+        yield return new[] { "^you shot them$", Tr.T("you shot them"), Tr.T("You shot me.") };
+        yield return new[] { "^you squeezed them on price$", Tr.T("you squeezed them on price"), Tr.T("You squeezed me on price.") };
+    }
+
     public static int Today()
     {
         StoreStation station = StoreStation.Instance;
@@ -2274,7 +2359,7 @@ public static class People
 
         p.Fate = Jailed;
         p.FateDay = today;
-        Hate(p, Tr.T("you reported them to Security"));
+        Hate(p, "you reported them to Security");
 
         if (guilty)
         {

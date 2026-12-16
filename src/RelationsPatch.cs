@@ -1020,7 +1020,7 @@ public static class Kin
         Dialogue at = d;
         for (int i = 0; i < lines.Length; i++)
         {
-            string line = dead != null ? Pron.Fill(dead, lines[i]) : lines[i].Replace("{They}", "They").Replace("{them}", "them");
+            string line = dead != null ? Pron.Fill(dead, lines[i]) : Pron.Apply(0, lines[i]);
             at = i == 0 ? at.SetText(c.displayName, line) : at.NextDialogue().SetText(c.displayName, line);
         }
 
@@ -1138,7 +1138,7 @@ public static class Kin
     {
         string first = Names.First(p.BloodFor);
         int bloodMoney = BloodMoneyFor(dead);
-        Func<string, string> they = t => dead != null ? Pron.Fill(dead, t) : t.Replace("{They}", "They").Replace("{they}", "they").Replace("{them}", "them");
+        Func<string, string> they = t => dead != null ? Pron.Fill(dead, t) : Pron.Apply(0, t);
         Action leave = () => DialogUIManager.Instance.CurrentClientLeave();
         Func<string, string, Dialogue> reply = (mine, theirs) =>
         {

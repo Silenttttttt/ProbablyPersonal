@@ -755,7 +755,7 @@ public static class BillyStory
                 Person billy = Him();
                 if (billy != null)
                 {
-                    People.Hate(billy, Tr.T("you named him to Security"));
+                    People.Hate(billy, "you named him to Security");
                 }
 
                 Notice.Log(Tr.T("You named Billy to Security over the Medbay theft."), Notice.Neutral);

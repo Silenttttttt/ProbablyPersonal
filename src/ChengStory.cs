@@ -372,7 +372,7 @@ public static class ChengStory
                     Rep.Mod("FACTION_LOWER_LEVEL", -4);
                     if (me != null)
                     {
-                        People.Hate(me, Tr.T("you sold Grandpa Cheng's last food"));
+                        People.Hate(me, "you sold Grandpa Cheng's last food");
                     }
 
                     Settle(Tr.T("Sawyer told the corridor you sold Grandpa Cheng's last food. Lower Levels reputation -4, and Sawyer holds it against you."), Notice.Bad);

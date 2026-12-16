@@ -49,7 +49,7 @@ public static class CaughtLying
 
         if (!hadGrudge)
         {
-            People.Hate(p, Tr.T("you lied to them about what they were buying"));
+            People.Hate(p, "you lied to them about what they were buying");
         }
 
         string faction = c.clientFaction;

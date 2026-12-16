@@ -268,20 +268,20 @@ public static class WorldEventsState
         string body = null;
         if (status.identifier == "martial_law")
         {
-            body = EventUnused.MartialLaw().newsDescription;
+            body = MartialLawNews();
         }
         else if (status.identifier == "security_budget_cut")
         {
-            body = EventUnused.SecurityBudgetCut().newsDescription;
+            body = BudgetCutNews();
         }
 
         if (string.IsNullOrEmpty(body))
         {
-            body = status.description;
+            body = Desc(status);
         }
 
         int today = People.Today();
-        return new Headline { Day = today, Until = today + Math.Max(0, _daysRemaining - 1), Title = status.displayName, Key = status.identifier, Body = body, Countdown = true };
+        return new Headline { Day = today, Until = today + Math.Max(0, _daysRemaining - 1), Title = Name(status), Key = status.identifier, Body = body, Countdown = true };
     }
     private static int _cooldownDaysRemaining { get { return Aftermath.State.WorldEventCooldown; } set { Aftermath.State.WorldEventCooldown = value; } }
 
@@ -348,6 +348,25 @@ public static class WorldEventsState
         return shift;
     }
 
+    // Debug: worldevent <identifier> starts that Security status now.
+    public static string DebugStart(string id)
+    {
+        foreach (Func<FactionStatus> make in AllEvents)
+        {
+            FactionStatus status = make();
+            if (status != null && status.identifier == id)
+            {
+                ActiveStatus = status;
+                _daysRemaining = status.duration > 0 ? status.duration : PermanentEventFallbackDurationDays;
+                Announce(BuildStartMessage(status), status.orderModifier >= 0);
+                Headline h = CurrentHeadline();
+                return h.Title + " | " + h.Body + "\n" + BuildStartMessage(status) + "\n" + BuildEndMessage(status);
+            }
+        }
+
+        return "no status " + id;
+    }
+
     private static void StartRandomEvent()
     {
         int index = _harshEventBiasDaysRemaining > 0 ? PickHarshBiasedIndex() : RNG.GetRandomIntExculsive(0, AllEvents.Length);
@@ -410,7 +429,7 @@ public static class WorldEventsState
         }
 
         Announce(BuildEndMessage(endedStatus), false);
-        News.Add(endedStatus.displayName + Tr.T(" is over"), BuildEndMessage(endedStatus), 1);
+        News.Add(string.Format(Tr.T("{0} is over"), Name(endedStatus)), BuildEndMessage(endedStatus), 1);
     }
 
     // Layers in EventUnused's own real text
@@ -423,10 +442,10 @@ public static class WorldEventsState
         switch (status.identifier)
         {
             case "martial_law":
-                narrative = EventUnused.MartialLaw().newsDescription;
+                narrative = MartialLawNews();
                 break;
             case "security_budget_cut":
-                narrative = EventUnused.SecurityBudgetCut().newsDescription;
+                narrative = BudgetCutNews();
                 break;
         }
 
@@ -436,10 +455,10 @@ public static class WorldEventsState
 
         if (!string.IsNullOrEmpty(narrative))
         {
-            return status.displayName + ": " + narrative + "\n" + status.description + durationNote;
+            return Name(status) + ": " + narrative + "\n" + Desc(status) + durationNote;
         }
 
-        return status.displayName + ": " + status.description + durationNote;
+        return Name(status) + ": " + Desc(status) + durationNote;
     }
 
     // Real "lifted" text only exists for martial_law (EventUnused.MartialLawLifted,
@@ -450,10 +469,59 @@ public static class WorldEventsState
     {
         if (status.identifier == "martial_law")
         {
-            return EventUnused.MartialLawLifted().newsDescription;
+            return Tr.T("Martial law has been lifted and the station return back to normal");
         }
 
-        return status.displayName + Tr.T(" is over. Things on the station return to normal.");
+        return string.Format(Tr.T("{0} is over. Things on the station return to normal."), Name(status));
+    }
+
+    // The game's Security statuses and their news are written in English with
+    // no translation keys, so the mod carries their text (1.0.80: the paper
+    // said "Martial Law: ..." in English in every language). Thanks to Senpai.
+    private static string Name(FactionStatus status)
+    {
+        switch (status.identifier)
+        {
+            case "martial_law": return Tr.T("Martial Law");
+            case "security_crackdown": return Tr.T("Security Crackdown");
+            case "security_checkpoint": return Tr.T("Security Checkpoint");
+            case "security_budget_cut": return Tr.T("Security Budget Cut");
+            case "security_budget_increase": return Tr.T("Security Budget Increase");
+            case "reduced_patrol": return Tr.T("Reduced Patrol");
+            case "extra_patrol": return Tr.T("Extra Patrol");
+            case "surveillance_upgrade": return Tr.T("Surveillance Upgrade");
+            case "emergency_lockdown": return Tr.T("Emergency Lockdown");
+            case "tactical_deployment": return Tr.T("ERT Deployment");
+            default: return status.displayName;
+        }
+    }
+
+    private static string Desc(FactionStatus status)
+    {
+        switch (status.identifier)
+        {
+            case "martial_law": return Tr.T("Martial Law has been declared on the station, giving Security significantly more power by suspending individual rights and freedoms.");
+            case "security_crackdown": return Tr.T("Security has launched a station-wide crackdown, increasing detentions and searches, but stretching resources thin.");
+            case "security_checkpoint": return Tr.T("Security has set up checkpoints on the station, slowing down movement through key areas.");
+            case "security_budget_cut": return Tr.T("Security is facing budget cuts, reducing their resource, which embolden criminal on the Station.");
+            case "security_budget_increase": return Tr.T("Security has received a budget increase, causing some criminals to lay low.");
+            case "reduced_patrol": return Tr.T("Security has reduced patrol coverage, leading to increased criminal activity and disorder.");
+            case "extra_patrol": return Tr.T("Security has increased patrol coverage, discouraging criminal activity and improving order.");
+            case "surveillance_upgrade": return Tr.T("New surveillance systems have been installed, improving security response times and reducing criminal activity.");
+            case "emergency_lockdown": return Tr.T("An emergency lockdown has been initiated, cutting off movement and forcing order, at a heavy cost to resources.");
+            case "tactical_deployment": return Tr.T("Security has deployed Emergency Response Teams, increasing security presence and maintaining order.");
+            default: return status.description;
+        }
+    }
+
+    private static string MartialLawNews()
+    {
+        return Tr.T("Martial law has been declared to reestablish order on the station. Businesses can expect less customer as resident must stay home except for essential activities. Security checkpoint will be established over every level.");
+    }
+
+    private static string BudgetCutNews()
+    {
+        return Tr.T("Significant budget cuts has been implemented on the station's security. These measures aims to improve the cost effectiveness. All schedules inspections has been pushed back. All actives investigation will be impacted by the budget cut.");
     }
 
     private static void Announce(string message, bool isHarsh)

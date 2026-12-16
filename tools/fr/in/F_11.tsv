@@ -1,3 +1,6 @@
+pp.bda7dcb6	They're asking questions about the Medbay. Whole shift is sweating.
+pp.1f8f13e4	You gave them Billy's name. The night shift remembers who talks.
+pp.f483642b	Billy took the fall. Alone. Funny how that works. Heard he sold his uniform, too. Some kid's wearing it doing "inspections".
 pp.76d62b12	Billy took the fall. Alone. Funny how that works.
 pp.0b70a9d4	Billy says you're good people. Next round's on him.
 pp.e98ccae4	My boy's a cadet now. I wrote the reference myself in the end. First thing I ever wrote him.
@@ -36,7 +39,6 @@ pp.2c4dc70b	Leroy's asking about the academy again. Maybe this time I'll write h
 pp.32085b8a	Dale Mercer came by from the docks. You told him you were sorry it landed on him.
 pp.3b40ea14	Get out of my shop.
 pp.a10e3cc4	Sure. Twenty-two years of friends in Security, shopkeeper. Some of them still have stripes.
-pp.d7699d47	you threw him out after he lost his stripes
 pp.3568c38e	You threw Dale Mercer out. His friends on the force noticed: inspections come sooner for ten days.
 pp.ff547afa	Dock patrol. The task force took my stripes.
 pp.e66351af	Serpico's notebook. My name, third from the top. You know where he took it. Everybody does.
@@ -177,8 +179,6 @@ pp.69b8b39d	, due day
 pp.accdde5b	, paid short 
 pp.68388ce2	₵ on tab
 pp.f962781d	, came back without it 
-pp.0eed1486	you shot them
-pp.18a42d9e	you squeezed them on price
 pp.b9d3918a	Holds a grudge against you
 pp.e079d773	Blames you for 
 pp.7321e9f1	's death.
@@ -196,45 +196,30 @@ pp.7ed32e15	Out of holding since day
 pp.7d96597f	History
 pp.2c72af87	Day 
 pp.ddf86896	Ties
-pp.535a9d69	Sharp-eyed
-pp.2c69cb6b	Trusting
-pp.fc6edad1	Well-off
-pp.0b872b2e	Broke
-pp.c1bf1033	Well-connected
-pp.9a1a4ad2	Loyal
-pp.09b16c55	almost always spots fakes and expired goods
-pp.ac9f7efc	almost never spots fakes or expired goods
-pp.f4b5c212	carries more cash than most
-pp.17a9c1c9	carries little cash, happy to buy fakes cheap
-pp.9fb25729	what you do to them counts double
-pp.5c80b0ae	warms up to you twice as fast
-pp.b6f1bed7	Reportable
-pp.06af9fb7	\t(create failed: 
-pp.d138d26e	: heads 
-pp.b69c895e	, people 
-pp.0f6e6b62	 (alive 
-pp.e628dfb2	holds a grudge
-pp.eef2ef27	you shot them once
-pp.f078eddf	has heard good things about you
-pp.5007fda8	never met you
-pp.25711060	a regular who trusts you
-pp.a8650aa7	has dealt with you before
-pp.1fc756fa	new face
-pp.f141b233	seen around
-pp.64333524	 is starting to know you.
-pp.109f197e	 took a bullet in your store and lived. {They} will not forget it.
-pp.53147e7f	 dead. 
-pp.2152441a	 will want an answer for it.
-pp.ccd1bb97	Wanted fugitive shot dead
-pp.9c83e265	 was shot dead in a corridor shop on the Lower Levels. Security confirmed the bounty has been paid. 
-pp.77192665	 has promised the shopkeeper will hear from them.
-pp.8c8f7b21	No further comment was given.
-pp.07ce43a3	 killed in shop
-pp.8198e650	 was shot dead at a shop counter on the Lower Levels. 
-pp.30b4416f	 is said to be keeping its people away from the shop, and few expect the matter to end there.
-pp.16354d4e	 knows it was you.
-pp.8c2054d7	 dead at your counter. 
-pp.6a6792bd	 know it happened in your store: expect fewer of their people for two weeks, and expect them to answer it.
-pp.862321ef	Shooting at corridor shop
-pp.26f38db8	 was shot dead while doing business at a Lower Levels shop. Neighbours say the shopkeeper fired first.
-pp.80ec486e	 dead. People noticed.
+pp.af4b0baa	you killed {0}, who owed them money
+pp.ba528a98	You killed {0}, who owed me money.
+pp.093128bb	you killed {0}
+pp.efd96e2f	You killed {0}.
+pp.accf3411	you had {0} arrested
+pp.cd095dcd	You had {0} arrested.
+pp.5f486b8e	they blame you for what happened to {0}
+pp.5e4d0f53	I blame you for what happened to {0}.
+pp.592cef94	you pulled a gun on {0} when they came about {1}
+pp.7a674cee	You pulled a gun on {0} when they came about {1}.
+pp.e07cd2be	you threw {0} out when they came about {1}
+pp.6c5bb8d0	You threw {0} out when they came about {1}.
+pp.47e0c516	you pulled a gun on {0}
+pp.7483cb48	You pulled a gun on {0}.
+pp.2ceb015b	the weapon that killed {0} came from your shop
+pp.c5a9394f	The weapon that killed {0} came from your shop.
+pp.0a4e0b2e	{0} hurt them with a weapon from your shop
+pp.31aeead4	{0} hurt me with a weapon from your shop.
+pp.cbdf3bfc	you sold them bad goods ({0})
+pp.d2d97f4a	You sold me bad goods ({0}).
+pp.af025614	you held them at gunpoint and took their money
+pp.993fbcc8	You held me at gunpoint and took my money.
+pp.897f1bc7	you held them at gunpoint and took their goods and money
+pp.2ad03ea9	You held me at gunpoint and took my goods and money.
+pp.5c125a52	you held them at gunpoint and took their goods
+pp.3d83752e	You held me at gunpoint and took my goods.
+pp.598e47b9	you held them at gunpoint and forced a better price out of them

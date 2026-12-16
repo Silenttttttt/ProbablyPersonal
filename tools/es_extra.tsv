@@ -1358,3 +1358,119 @@ Reportable	Denunciable
 new face	cara nueva
 seen around	visto por aquí
 Came for {0}	Vino por {0}
+1 person owes you {1}₵ that's overdue: 	1 persona te debe {1}₵ atrasados: 
+{0} people owe you {1}₵ that's overdue: 	{0} personas te deben {1}₵ atrasados: 
+Wild will connect your water line to a sewer, giving you 2-7 liters of Gutterflow a day, depending on the line's pressure. The purity of the water changes every day.	Wild conectará tu tubería de agua a una cloaca, lo que te da de 2 a 7 litros de Gutterflow al día, según la presión de la línea. La pureza del agua cambia cada día.
+Wild will connect your water line to an industrial discharge pipe, giving you Rustwater: cleaner than Gutterflow, and 6-11 liters a day depending on the line's pressure. The purity of the water changes every day.	Wild conectará tu tubería de agua a una tubería de descarga industrial, lo que te da Rustwater: más limpia que la Gutterflow, y de 6 a 11 litros al día según la presión de la línea. La pureza del agua cambia cada día.
+You will start with the water lines already connected to Rustwater (6-11 liters a day).	Empiezas con las tuberías ya conectadas a la Rustwater (de 6 a 11 litros al día).
+Coward.	Cobarde.
+...Goodbye.	...Adiós.
+you killed {0}, who owed them money	mataste a {0}, que le debía dinero
+You killed {0}, who owed me money.	Mataste a {0}, que me debía dinero.
+you killed {0}	mataste a {0}
+You killed {0}.	Mataste a {0}.
+you had {0} arrested	hiciste arrestar a {0}
+You had {0} arrested.	Hiciste arrestar a {0}.
+they blame you for what happened to {0}	te culpa por lo que le pasó a {0}
+I blame you for what happened to {0}.	Te culpo por lo que le pasó a {0}.
+you pulled a gun on {0} when they came about {1}	apuntaste con un arma a {0}, que vino por {1}
+You pulled a gun on {0} when they came about {1}.	Apuntaste con un arma a {0}, que vino por {1}.
+you threw {0} out when they came about {1}	echaste a {0}, que vino por {1}
+You threw {0} out when they came about {1}.	Echaste a {0}, que vino por {1}.
+you pulled a gun on {0}	apuntaste con un arma a {0}
+You pulled a gun on {0}.	Apuntaste con un arma a {0}.
+the weapon that killed {0} came from your shop	el arma que mató a {0} salió de tu tienda
+The weapon that killed {0} came from your shop.	El arma que mató a {0} salió de tu tienda.
+{0} hurt them with a weapon from your shop	{0} lo hirió con un arma de tu tienda
+{0} hurt me with a weapon from your shop.	{0} me hirió con un arma de tu tienda.
+you sold them bad goods ({0})	le vendiste mercancía mala ({0})
+You sold me bad goods ({0}).	Me vendiste mercancía mala ({0}).
+you held them at gunpoint and took their money	lo encañonaste y le quitaste el dinero
+You held me at gunpoint and took my money.	Me encañonaste y me quitaste el dinero.
+you held them at gunpoint and took their goods and money	lo encañonaste y le quitaste la mercancía y el dinero
+You held me at gunpoint and took my goods and money.	Me encañonaste y me quitaste la mercancía y el dinero.
+you held them at gunpoint and took their goods	lo encañonaste y le quitaste la mercancía
+You held me at gunpoint and took my goods.	Me encañonaste y me quitaste la mercancía.
+you held them at gunpoint and forced a better price out of them	lo encañonaste para sacarle un mejor precio
+You held me at gunpoint and forced a better price out of me.	Me encañonaste para sacarme un mejor precio.
+you held them at gunpoint and tried to rob them	lo encañonaste e intentaste robarle
+You held me at gunpoint and tried to rob me.	Me encañonaste e intentaste robarme.
+you held them at gunpoint and ran them out of the shop	lo encañonaste y lo echaste de la tienda
+You held me at gunpoint and ran me out of the shop.	Me encañonaste y me echaste de la tienda.
+you pulled the shotgun over their debt	sacaste la escopeta por su deuda
+You pulled the shotgun over my debt.	Sacaste la escopeta por mi deuda.
+you pulled the shotgun to collect their debt	sacaste la escopeta para cobrar su deuda
+You pulled the shotgun to collect my debt.	Sacaste la escopeta para cobrar mi deuda.
+Wild's people collected their debt to you	la gente de Wild te cobró su deuda
+You sent Wild's people to collect my debt.	Mandaste a la gente de Wild a cobrar mi deuda.
+they skipped out on their tab and you cut them off	no pagó su fiado y le cortaste el crédito
+I missed my tab and you cut me off.	No pagué mi fiado y me cortaste el crédito.
+the fake medicine you sold them hurt their patients	la medicina falsa que le vendiste dañó a sus pacientes
+The fake medicine you sold me hurt my patients.	La medicina falsa que me vendiste dañó a mis pacientes.
+you called Security on them	le llamaste a Seguridad
+You called Security on me.	Me llamaste a Seguridad.
+you promised to help and gave them nothing	prometiste ayudar y no le diste nada
+You promised to help and gave me nothing.	Prometiste ayudar y no me diste nada.
+you told them "Not my problem." when they needed help	le dijiste "No es mi problema." cuando necesitaba ayuda
+You told me "Not my problem." when I needed help.	Me dijiste "No es mi problema." cuando necesitaba ayuda.
+You named me to Security.	Me delataste a Seguridad.
+You sent Wild's people to lean on me.	Mandaste a la gente de Wild a presionarme.
+You sent Wild's people to scare me off.	Mandaste a la gente de Wild a asustarme.
+You sold Grandpa Cheng's last food.	Vendiste la última comida del abuelo Cheng.
+You threw me out after I lost my stripes.	Me echaste después de que perdí los galones.
+You pulled a shotgun on me for a name.	Me apuntaste con la escopeta por un nombre.
+You took your stolen goods back at gunpoint.	Recuperaste tus cosas robadas a punta de pistola.
+You reported me to Security.	Me denunciaste a Seguridad.
+You lied to me about what I was buying.	Me mentiste sobre lo que estaba comprando.
+you tried to blackmail them	intentaste chantajearlo
+You tried to blackmail me.	Intentaste chantajearme.
+you called them an aug to their face	lo llamaste aug a la cara
+You called me an aug to my face.	Me llamaste aug a la cara.
+you squeezed them at your counter one time too many	lo exprimiste en el mostrador demasiadas veces
+You squeezed me at your counter one time too many.	Me exprimiste en el mostrador demasiadas veces.
+you overcharged them	le cobraste de más
+You overcharged me.	Me cobraste de más.
+your price made them walk out	tu precio lo hizo irse
+Your price made me walk out.	Tu precio me hizo irme.
+You shot me.	Me disparaste.
+You squeezed me on price.	Me exprimiste en el precio.
+{0} says you promise and don't deliver. 	{0} dice que prometes y no cumples. 
+I heard what you promised {0}. 	Oí lo que le prometiste a {0}. 
+{0} told me not to bother with your promises. 	{0} me dijo que no me fiara de tus promesas. 
+Word is you strung {0} along. 	Dicen que le diste largas a {0}. 
+{0} told me what you said to them. 	{0} me contó lo que le dijiste. 
+I know how you treated {0}. 	Sé cómo trataste a {0}. 
+{0} says you don't help people like us. 	{0} dice que no ayudas a gente como nosotros. 
+After what you said to {0}, I almost didn't come. 	Después de lo que le dijiste a {0}, casi no vengo. 
+{0} says you keep your word. 	{0} dice que cumples tu palabra. 
+You helped {0}. That's why I'm here. 	Ayudaste a {0}. Por eso estoy aquí. 
+{0} sent me. Said you'd come through. 	{0} me mandó. Dijo que cumplirías. 
+I heard you came through for {0}. 	Oí que ayudaste a {0}. 
+{0} is over	{0} ha terminado
+Martial law has been lifted and the station return back to normal	La ley marcial se ha levantado y la estación vuelve a la normalidad.
+{0} is over. Things on the station return to normal.	{0} ha terminado. La estación vuelve a la normalidad.
+Martial Law	Ley marcial
+Security Crackdown	Ofensiva de Seguridad
+Security Checkpoint	Controles de Seguridad
+Security Budget Cut	Recorte del presupuesto de Seguridad
+Security Budget Increase	Aumento del presupuesto de Seguridad
+Reduced Patrol	Patrullas reducidas
+Extra Patrol	Patrullas extra
+Surveillance Upgrade	Mejora de la vigilancia
+Emergency Lockdown	Cierre de emergencia
+ERT Deployment	Despliegue de equipos de respuesta
+Martial Law has been declared on the station, giving Security significantly more power by suspending individual rights and freedoms.	Se ha declarado la ley marcial en la estación: Seguridad gana mucho más poder y se suspenden los derechos y libertades individuales.
+Security has launched a station-wide crackdown, increasing detentions and searches, but stretching resources thin.	Seguridad ha lanzado una ofensiva en toda la estación, con más detenciones y registros, pero con los recursos al límite.
+Security has set up checkpoints on the station, slowing down movement through key areas.	Seguridad ha montado controles en la estación, lo que frena el paso por las zonas clave.
+Security is facing budget cuts, reducing their resource, which embolden criminal on the Station.	Seguridad sufre recortes de presupuesto y tiene menos recursos, lo que envalentona a los criminales de la Estación.
+Security has received a budget increase, causing some criminals to lay low.	Seguridad ha recibido más presupuesto, y algunos criminales se esconden.
+Security has reduced patrol coverage, leading to increased criminal activity and disorder.	Seguridad ha reducido las patrullas, y aumentan el crimen y el desorden.
+Security has increased patrol coverage, discouraging criminal activity and improving order.	Seguridad ha reforzado las patrullas, lo que desalienta el crimen y mejora el orden.
+New surveillance systems have been installed, improving security response times and reducing criminal activity.	Se han instalado nuevos sistemas de vigilancia: Seguridad responde más rápido y baja el crimen.
+An emergency lockdown has been initiated, cutting off movement and forcing order, at a heavy cost to resources.	Se ha iniciado un cierre de emergencia que corta el paso e impone el orden, con un gran coste de recursos.
+Security has deployed Emergency Response Teams, increasing security presence and maintaining order.	Seguridad ha desplegado equipos de respuesta de emergencia, reforzando su presencia y manteniendo el orden.
+Martial law has been declared to reestablish order on the station. Businesses can expect less customer as resident must stay home except for essential activities. Security checkpoint will be established over every level.	Se ha declarado la ley marcial para restablecer el orden en la estación. Los negocios tendrán menos clientes, ya que los residentes deben quedarse en casa salvo para lo esencial. Habrá controles de Seguridad en todos los niveles.
+Significant budget cuts has been implemented on the station's security. These measures aims to improve the cost effectiveness. All schedules inspections has been pushed back. All actives investigation will be impacted by the budget cut.	La seguridad de la estación ha sufrido grandes recortes de presupuesto para mejorar su rentabilidad. Todas las inspecciones programadas se han aplazado y todas las investigaciones en curso se verán afectadas.
+Revolution Contact	Contacto de la Revolución
+Security Officer	Agente de Seguridad
+Lower Levels Neighbor	Vecino de los Niveles Inferiores

@@ -1,3 +1,88 @@
+pp.05414391	...Right. Of course it isn't.
+pp.3d7dedce	It never is, for people like you.
+pp.b58e3834	I'll remember that. So will everyone I know.
+pp.515e939e	Fine. Fine. I'll figure it out myself.
+pp.0ce6486e	You'd do that? For someone you don't know? I... thank you.
+pp.549f1f14	The queue fee? That's... that's tonight, then. Not three weeks.
+pp.ad049e41	I'll go straight there. Straight there.
+pp.e8f584a0	Nobody's ever paid for anything of ours. Thank you.
+pp.66f8373c	A bed. Yeah. Maybe. I'll... I'll think about it.
+pp.c2cb59fd	Detox. Right. Sure. ...Thanks, I guess.
+pp.6dfe9067	You're paying? For me? ...I'll try. I'll try.
+pp.f7a4a57e	That's not what I asked for. But okay.
+pp.3b11f6ac	At cost? ...Thank you. I mean it.
+pp.b968cc9b	You're not having me on? Thanks.
+pp.df170148	That's decent of you. Really.
+pp.d9ae4af5	At cost. Huh. I'll tell the others.
+pp.c9a74321	Sit down a minute. Tell me what actually happened.
+pp.8b5e9fcb	...Fine. One minute.
+pp.205f4885	Why do you even care?
+pp.021bfaa4	...Okay. Okay. From the start.
+pp.d6853768	I'm calling Security. They can take you to a clinic.
+pp.d25ab459	You what? No. No, no. Forget I was here.
+pp.4e9dc791	You'd hand me to them? Bleeding?
+pp.03d06006	Big mistake. My crew hears everything.
+pp.fe4d4b55	Cuffs and a clinic. Thanks for nothing.
+pp.522adcf6	Go on.
+pp.985d873d	Medicine
+pp.d63556b0	Water
+pp.76d8137e	 at cost for you. (-
+pp.ef0332c1	Kind price (-
+pp.5ce940fc	She's my sister's girl. The clinic queue is three weeks long and she doesn't have three weeks.
+pp.a8808bc4	Her parents went up to the Upper Levels for work and never came back. It's just me now.
+pp.45e3db61	The water on our deck went bad. She drank it before anyone knew.
+pp.fab40201	Turf fight over a docking bay. My crew will pay you back, if I live to tell them who helped.
+pp.6db4cc02	Wrong place, wrong night. They thought I was someone else.
+pp.a84c0234	Owed the wrong people. They sent a reminder.
+pp.1c1061ec	Six years. Then one morning they're gone, moved in with someone from the upper decks.
+pp.2efb8c54	They said they needed space. On this station. Space.
+pp.b4dbe39d	I found the messages. Months of them.
+pp.67d0cb07	I worked the refinery until my hands shook too much. Then the shaking was all I had.
+pp.afdda727	Started with painkillers after the accident. Then the pain was the drugs.
+pp.9859c5de	Lost my kid's custody last month. Made it worse. Made everything worse.
+pp.cace0eff	Their father works the ice haulers. Six months gone, and the money stopped coming.
+pp.4dd4b947	My ration card got flagged. Clerical error, they said. Three weeks to fix.
+pp.6c1f34d5	Lost my work last month. Since then it's one thing after another.
+pp.84c821cc	Got robbed on the stairs. Everything. Even my shoes.
+pp.1e805d8a	My contract ended and nobody's hiring my kind.
+pp.849862c7	Not many people down here would notice if I went.
+pp.fc82911d	relative
+pp.046cf469	My 
+pp.fc9b94e1	 will hear how this goes.
+pp.a6e03571	's my 
+pp.c78fbe82	. We look out for each other.
+pp.7e6704b7	, told me to try your shop.
+pp.96ae1d2e	You paid 
+pp.b0a6c88b	₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks.
+pp.55913f64	₵ for a clinic bed for the Desperate Addict. Whether they show up is up to them.
+pp.ac45c436	Gunshot wound. You're coming with us.
+pp.dc3f5911	I need a doctor, not cuffs!
+pp.af7c5566	You'll get both.
+pp.5d47df6f	His crew knows you called Security on him: black market reputation -3, Security +1.
+pp.cbacf9bb	Someone
+pp.8dd27ea2	 Whatever you gave is gone.
+pp.70d5cee1	 At least {they} paid for it.
+pp.6a456a69	 wasn't going hungry. By noon your food was on a stall two decks down: 
+pp.ba14a0d7	 sold it to them.
+pp.44d52d56	The "starving" 
+pp.69b5e5c7	 ate well last night, at a noodle bar, on what your food fetched at resale.
+pp.fd643231	 has no kids at home. What you gave was on a market stall by the next morning.
+pp.f5146d54	The "family" 
+pp.c76e9fe0	 was asking for was a story. Your goods went to a reseller.
+pp.cd7ea566	 sold your water on the next deck at twice the price.
+pp.4b6190b1	Turns out 
+pp.b31ceacd	 has a tap at home. Your water went to a reseller.
+pp.74b0511c	 wasn't sick. {They} sold your medicine to a back-room pharmacist the same afternoon.
+pp.5fa64781	's fever was gone the moment {they} left your shop. Your medicine was resold within the hour.
+pp.e5bbb4ca	 never went near a detox bed. {They} traded what you gave for a fix.
+pp.08be4735	The clinic has never heard of 
+pp.c967e607	. What you gave went straight to {their} dealer.
+pp.d69386c8	There is no sick girl. 
+pp.7cd72b14	 runs the same story at every counter on the deck.
+pp.33671e79	The clinic has no child under 
+pp.ed07d47c	's name. The story was an act.
+pp.38708796	 It was a con: helping earned you nothing.
+pp.3c64c9af	{0} heard "I'll see what I can do" and then paid full price. {They} got what {they} needed, but nobody calls that keeping your word.
 pp.85f38ec1	: you promised to see what you could do, and what you handed over was barely a gesture. Lower Levels reputation -1.
 pp.fb8427d6	 expected more after "I'll see what I can do". What you gave won't last {them} the day. Lower Levels reputation -1.
 pp.85737478	"I'll see what I can do" turned out to mean almost nothing for 
@@ -155,119 +240,3 @@ pp.f0d1a827	girlfriend
 pp.d3eb718d	boyfriend
 pp.3e53464e	ex-wife
 pp.dab92efa	ex-husband
-pp.b5410655	ex-girlfriend
-pp.2ebad617	ex-boyfriend
-pp.64bd38f2	and 
-pp.7e112c03	 are seeing each other.
-pp.50863daf	 have become friends.
-pp.14b4813d	borrowed money from 
-pp.6a978453	 can't stand each other.
-pp.49cad574	 split up.
-pp.7b8e8c19	 had a falling-out.
-pp.3ca1d698	 buried the hatchet.
-pp.2c6b7ef6	 are back together.
-pp.cf374f29	 settled their debt.
-pp.aa15906e	 heard what happened to {them}, and keeps out of it.
-pp.467f06bc	 blames you for {their} death and is keeping away from your shop.
-pp.115d27e7	 heard it was you who killed {them},
-pp.0bbc89b3	 and will deal with you coldly from now on.
-pp.71e045cb	 knows who killed {them}. Expect a visit.
-pp.899d94a9	 will not let 
-pp.29296a7e	's death go. Expect 
-pp.d25d21cc	 people at the storefront.
-pp.2502c111	 knows what {they} bought from you,
-pp.bb97d4b7	 heard you had {them} arrested,
-pp.6b1f39ad	 is better off with {them} gone,
-pp.04f53d21	 and knows who to thank.
-pp.a7a621f7	 will never see that money now, and blames you.
-pp.5c8a8a22	 trusts you now and says so to the people close to {them}.
-pp.49542fb8	 heard what you did for 
-pp.62afee24	, and think better of you for it.
-pp.489ae07a	 came for 
-pp.bb1db84a	 and wrecked the counter.
-pp.7e2444ad	 walked in, said 
-pp.6d6dd7b1	's name, and smashed up the counter before leaving: 
-pp.d9e6e1df	 credits of damage. 
-pp.ef3ba559	there was nothing in the till to pay for it. 
-pp.5061290d	{They} won't come in to trade for a long while.
-pp.53fd2c26	Scene at corridor shop
-pp.bb219ba7	A relative of 
-pp.8f752a10	, who died in a Lower Levels shop, returned there yesterday and tore the counter apart. Nobody called Security.
-pp.98845abf	 came to face you about 
-pp.f84cd328	You killed my {0}, {1}.
-pp.c0eb2829	I wanted to see the face of the one who did it.
-pp.d8ea2daa	I'm not here to buy and I'm not here to sell. Just so you remember me.
-pp.ffa538fd	{0} was my {1}.
-pp.1556f20d	{They} came in here to trade and never came home.
-pp.bea7892a	I won't take a credit from you. Not ever.
-pp.8a46aaa5	Do you know who I am? {0}'s {1}.
-pp.8e89f0d2	You put {them} down at this counter.
-pp.cbc7066b	Look at me. That's all I came for.
-pp.824c13a9	 gave Security a statement about 
-pp.bb1065ae	's death. Your manslaughter record grows, and inspections come sooner.
-pp.9a6c8e9e	Shopkeeper pulls gun on mourner
-pp.95bc9c9c	A Lower Levels shopkeeper held a shotgun on the relative of a customer who died at the same counter.
-pp.046169ef	 backed down. Lower Levels reputation -2.
-pp.fc721a62	{0} backed down from the shotgun and won't come about {1} again.
-pp.0876a2b8	{They} went to Security anyway, the moment {they} were out the door.
-pp.3d9ed8d2	{They} kept away from Security, out of fear.
-pp.64c502d7	 The corridor heard you pulled a gun on a grieving family: Lower Levels reputation -2.
-pp.7a4f9134	 ran to Security. Lower Levels reputation -3.
-pp.ff936607	 called your bluff. Lower Levels reputation -3.
-pp.0ce827fe	 ran from the shotgun straight to Security, and told everyone on the way how you answer for {0} (Lower Levels reputation -3).
-pp.61a3bbcf	 stared down the shotgun over {0}, went to Security, and {they}'ll be back. Lower Levels reputation -3.
-pp.c51ad21f	Take this, for 
-pp.3c2a49aa	{They} drew on me first.
-pp.b3d2e4fd	I'm sorry.
-pp.3374c3c3	Sorry. You say it like it weighs something. ...I won't come back for more.
-pp.b9c34afd	Sorry? 
-pp.bb2c16b2	You robbed 
-pp.fdd93b9d	 first. 
-pp.6a5ffad5	Keep it. I'm going to Security.
-pp.722ce1df	 won't come back for more.
-pp.8bf8fca9	 you were sorry about 
-pp.ef93a1ab	. It mended nothing, but 
-pp.0ef342be	{they} won't come back for more. {They} won't forgive you either.
-pp.f160aa20	 didn't believe you.
-pp.e70cf071	 didn't believe you were sorry about 
-pp.12d7f4b7	: you'd robbed 
-pp.c6bd80eb	 before you shot 
-pp.5a53317a	{They} went to Security, and {they}'ll be back.
-pp.7881520b	...For the burial. Not for you.
-pp.6b44a027	Keep your money. I didn't come to sell 
-pp.65ffd91d	 to you.
-pp.6b2d5315	 threw your money back.
-pp.e84ee199	 threw your money back
-pp.2e505b1d	{They} won't deal with you for a couple of weeks.
-pp.d229aebf	You didn't have the money.
-pp.00bf6354	 watched you count out less than you offered for 
-pp.0293418f	, and left.
-pp.67d8db9c	 took the money. -
-pp.ad574cc4	 took 
-pp.42109a20	 credits for 
-pp.5043591e	's burial. 
-pp.d3ffe8b4	{They} still won't forgive you, but {they}'ll trade again in a few days.
-pp.d93de795	That wasn't {them} any more. It was an aug wearing {their} face.
-pp.2e295da7	...The way {they} talked, at the end. The nights {they} didn't sleep. ...I think I knew.
-pp.2730eafa	Don't you dare. 
-pp.efae3cf8	{They} were tired, that's all.
-pp.cc7f2bbf	 won't hear it.
-pp.afe1ebda	 won't believe 
-pp.1a7dd299	 was an aug. Not yet.
-pp.ad78bfc3	...Maybe. I'll ask around. If you're lying, I'll know.
-pp.2767837c	Liar. Everyone on this deck is going to hear what you are.
-pp.4f9a3993	 half believes you, for now.
-pp.12141a85	 half believes 
-pp.1cdf8c6b	 drew on you. 
-pp.4298cc68	{They}'ll ask around.
-pp.eee680ba	 caught your lie. Lower Levels reputation -2.
-pp.101a93e7	 didn't believe 
-pp.313c413d	 drew on you
-pp.e35ce717	: everyone heard you'd held 
-pp.f8d99ae4	 at gunpoint first
-pp.5f1d4491	Now the whole corridor hears it from {them}: Lower Levels reputation -2.
-pp.3d553d2b	I'm going. You'll see me again.
-pp.2511cf97	 will be back. Lower Levels reputation -2.
-pp.aa95dd66	You threw 
-pp.1ba066d7	 out. 
-pp.2497abe4	{They} told the corridor how you treat the families of the dead (Lower Levels reputation -2), and {they}'ll be back.

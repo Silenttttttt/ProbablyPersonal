@@ -291,8 +291,28 @@ public static class FaucetTextPatch
 {
     public static bool Prepare() { return ModPatches.Open; }
 
-    public static void Postfix(ref string __result)
+    public static void Postfix(string table, string key, ref string __result)
     {
+        // By key, so it works whatever language the game is in (1.0.80: it
+        // matched the English text, so other languages still said unlimited).
+        if (table == "NetworkUpgrade" && key == "network_GUTTERFLOW_TAP_desc")
+        {
+            __result = Tr.T("Wild will connect your water line to a sewer, giving you 2-7 liters of Gutterflow a day, depending on the line's pressure. The purity of the water changes every day.");
+            return;
+        }
+
+        if (table == "NetworkUpgrade" && key == "network_RUSTWATER_TAP_desc")
+        {
+            __result = Tr.T("Wild will connect your water line to an industrial discharge pipe, giving you Rustwater: cleaner than Gutterflow, and 6-11 liters a day depending on the line's pressure. The purity of the water changes every day.");
+            return;
+        }
+
+        if (table == "PerkTable" && key == "perk_working_pipes_desc")
+        {
+            __result = Tr.T("You will start with the water lines already connected to Rustwater (6-11 liters a day).");
+            return;
+        }
+
         if (__result == null || __result.IndexOf("unlimited ", StringComparison.Ordinal) < 0)
         {
             return;

@@ -575,9 +575,9 @@ public static class Gunpoint
             case "goods":
                 return One(Tr.T("Happy now? I hope it chokes you."), Tr.T("Everyone's going to hear about this."), Tr.T("I'll be back. Not alone."), Tr.T("Thief. Thief with a shop."), Tr.T("You'll pay for that. One way or another."), Tr.T("Keep it. Keep looking over your shoulder too."));
             case "defied":
-                return One(Tr.T("That's what I thought."), Tr.T("Next time, pull the trigger or don't pick it up."), Tr.T("I'll be seeing you."), Tr.T("Remember this when your shop's quiet."), "Coward.", Tr.T("Nice talk. We'll finish it somewhere else."));
+                return One(Tr.T("That's what I thought."), Tr.T("Next time, pull the trigger or don't pick it up."), Tr.T("I'll be seeing you."), Tr.T("Remember this when your shop's quiet."), Tr.T("Coward."), Tr.T("Nice talk. We'll finish it somewhere else."));
             default:
-                return One(Tr.T("I'm going. Don't... don't follow me."), Tr.T("Never again. Never coming back here."), Tr.T("You're insane, you know that?"), Tr.T("I'm leaving. Just let me leave."), Tr.T("My hands are still shaking. Thanks for that."), "...Goodbye.");
+                return One(Tr.T("I'm going. Don't... don't follow me."), Tr.T("Never again. Never coming back here."), Tr.T("You're insane, you know that?"), Tr.T("I'm leaving. Just let me leave."), Tr.T("My hands are still shaking. Thanks for that."), Tr.T("...Goodbye."));
         }
     }
 
@@ -823,11 +823,12 @@ public static class Gunpoint
         if (p != null)
         {
             // Kept with plain "them": the card shows it, and they say it in the first person.
-            string plain = outcome == "robbed" ? Tr.T("took their money")
-                : outcome == "goods" ? Tr.T("took their goods") + (cash > 0 ? Tr.T(" and money") : "")
-                : outcome == "discount" ? Tr.T("forced a better price out of them")
-                : outcome == "defied" ? Tr.T("tried to rob them")
-                : Tr.T("ran them out of the shop");
+            // Kept in English: the record is checked for "gunpoint" (People.WhyText shows it translated).
+            string plain = outcome == "robbed" ? "took their money"
+                : outcome == "goods" ? "took their goods" + (cash > 0 ? " and money" : "")
+                : outcome == "discount" ? "forced a better price out of them"
+                : outcome == "defied" ? "tried to rob them"
+                : "ran them out of the shop";
             People.Hate(p, "you held them at gunpoint and " + plain);
             p.GoodTrades = Math.Max(0, p.GoodTrades - (robbery ? 3 : 1));
             p.TrustXp = 0;

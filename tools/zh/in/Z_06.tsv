@@ -1,7 +1,3 @@
-pp.0c3717f8	Printed bottles aren't shabby
-pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
-pp.f8e83f2c	Bottle Printer runs on filament
-pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.
 pp.2ebeb15d	More station events
 pp.da4e054b	Four more events in the newspaper and calendar: security sweep, water rationing, payday at the docks and a corridor strike, each with its own effect.
 pp.1e916ba2	Station news and Security mood
@@ -248,3 +244,7 @@ pp.3d6cb750	I owe you. Here.
 pp.5b3b9142	Nobody's tried anything since. Word gets around.
 pp.048ab56f	My stall's doing better than ever.
 pp.d3b9f40b	Your cut. Partners look after partners.
+pp.3616f711	The kids haven't been sick since. The cabin finally feels like a home.
+pp.0c55678e	My neighbours keep asking where I got help. I tell them.
+pp.91b1bd18	Please, take this. Don't argue.
+pp.6f739199	Their father's money finally came through.

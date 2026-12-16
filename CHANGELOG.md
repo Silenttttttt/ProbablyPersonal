@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.80
+- **World events are translated.** The game writes its ten Security statuses (Martial Law, Security Crackdown, Extra Patrol...) and the martial-law and budget-cut news in English with no translation keys, so the paper printed them in English in every language. The mod now carries that text itself. Thanks to Senpai.
+- **Grudge reasons are translated.** Why someone holds a grudge ("you held them at gunpoint and took their money", "you killed ...") showed in English on the People page, the run summary and in what customers say to you. It's kept in English on the record (the game checks it), and shown in your language, as the card puts it and in the person's own words.
+- **The rest of the leftovers:** what people say when they heard about your promises from someone else, the overdue-debts summary, two hold-up lines, the tap upgrades' description (it only changed in English), and four Spanish names.
+
 ## 1.0.79
 - **The People tab and the tablet are fully translated.** Some of their text skipped translation and stayed in English in every language: "new face" and "seen around", visit and good-trade counts, "day N", the six traits and what they mean, plea memories ("You kept your promise to help them."...), what happened to someone ("arrested on your report", "killed by..."), "Dead", "You killed...", the History and Ties headings, "Came for...", "Reportable", and the Trade Board official's bribe count. Thanks to Senpai for the list.
 - **Tablet tags keep their colour and order in every language.** Which tag is red, amber or grey, and which gives way first when the line is full, was decided by matching English words, so it quietly stopped working once they were translated. Tags now carry what they mean.

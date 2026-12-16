@@ -885,10 +885,10 @@ public static class PeopleNetwork
             string why = p.GrudgeWhy;
             if (string.IsNullOrEmpty(why))
             {
-                why = p.Shot > 0 ? Tr.T("you shot them") : !string.IsNullOrEmpty(p.BloodFor) ? null : p.Squeezed > 0 ? Tr.T("you squeezed them on price") : null;
+                why = p.Shot > 0 ? "you shot them" : !string.IsNullOrEmpty(p.BloodFor) ? null : p.Squeezed > 0 ? "you squeezed them on price" : null;
             }
 
-            you.Add(Red(Tr.T("Holds a grudge against you") + (string.IsNullOrEmpty(why) ? "." : ": " + why + ".")));
+            you.Add(Red(Tr.T("Holds a grudge against you") + (string.IsNullOrEmpty(why) ? "." : ": " + People.WhyText(why, false) + ".")));
         }
 
         if (!string.IsNullOrEmpty(p.BloodFor) && !p.Settled)

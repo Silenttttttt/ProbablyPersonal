@@ -68,7 +68,7 @@ public static class Bargains
                 else if (walkedOut) WalkedOut(p);
                 break;
             case BargainType.Blackmail:
-                Grudge(p, Pron.Fill(p, Tr.T(" won't forget you tried to blackmail {them}.")));
+                Grudge(p, Pron.Fill(p, Tr.T(" won't forget you tried to blackmail {them}.")), "you tried to blackmail them");
                 if (!string.IsNullOrEmpty(c.wantedPosterId))
                 {
                     Street.OnShakedown();
@@ -78,7 +78,7 @@ public static class Bargains
             case BargainType.Threaten:
                 if (!c.isAug)
                 {
-                    Grudge(p, Pron.Fill(p, Tr.T(" won't forget you called {them} an aug to {their} face.")));
+                    Grudge(p, Pron.Fill(p, Tr.T(" won't forget you called {them} an aug to {their} face.")), "you called them an aug to their face");
                 }
 
                 break;
@@ -102,7 +102,7 @@ public static class Bargains
         People.AddTrust(p, -percent / 25.0);
         if (percent >= 50 || p.Squeezed >= 3 || (p.Trait == "sharp" && percent >= 25))
         {
-            Grudge(p, p.Squeezed >= 3 ? Tr.T(" is tired of being squeezed at your counter.") : Pron.Fill(p, Tr.T(" knows exactly how much you overcharged {them}.")));
+            Grudge(p, p.Squeezed >= 3 ? Tr.T(" is tired of being squeezed at your counter.") : Pron.Fill(p, Tr.T(" knows exactly how much you overcharged {them}.")), p.Squeezed >= 3 ? "you squeezed them at your counter one time too many" : "you overcharged them");
         }
     }
 
@@ -110,18 +110,19 @@ public static class Bargains
     {
         if (Rng.Next(100) < 50)
         {
-            Grudge(p, Tr.T(" walked out over your price and is still angry about it."));
+            Grudge(p, Tr.T(" walked out over your price and is still angry about it."), "your price made them walk out");
         }
     }
 
-    private static void Grudge(Person p, string why)
+    // why: the notice (translated); key: the reason kept on their record, in English (see People.WhyText).
+    private static void Grudge(Person p, string why, string key)
     {
         if (p.Grudge)
         {
             return;
         }
 
-        People.Hate(p, why.Trim().TrimEnd('.'));
+        People.Hate(p, key);
         Notice.Log(p.Name + why, Notice.Bad);
     }
 

@@ -556,7 +556,7 @@ public static class NightShift
                 St.DockDone = 3;
                 if (m != null)
                 {
-                    People.Hate(m, Tr.T("you threw him out after he lost his stripes"));
+                    People.Hate(m, "you threw him out after he lost his stripes");
                 }
 
                 Aftermath.AddInspectionPressure(10);

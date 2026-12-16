@@ -343,6 +343,13 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "worldevent":
+                return WorldEventsState.DebugStart(rest);
+            case "grudgetext":
+            {
+                // grudgetext: every grudge reason on record, as the card and the person put it.
+                return string.Join("\n", People.State.All.Values.Where(q => !string.IsNullOrEmpty(q.GrudgeWhy)).Select(q => q.GrudgeWhy).Distinct().Take(25).Select(w => w + "  =>  " + People.WhyText(w, false) + "  /  " + People.WhyText(w, true)).ToArray());
+            }
             case "modsettings":
             {
                 // modsettings: open this mod's settings window (as Mods -> settings does) and list the section names.

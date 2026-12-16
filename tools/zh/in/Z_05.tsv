@@ -1,9 +1,3 @@
-pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
-pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
-pp.b5398f7b	That weapon is evidence now. Hand it over.
-pp.51129f86	You're done carrying that. Hand it here.
-pp.28e1cf6a	Shotgun on the counter. You've lost the right to it for now.
-pp.ead67a3c	When the investigation cools off, an officer will bring it back.
 pp.d6219cf0	Keep your nose clean and you'll see it again.
 pp.3607808a	Augs or not, we're not arming a killer.
 pp.443036fc	If the Augs come knocking, call us. Like everyone else.
@@ -186,9 +180,8 @@ pp.d1256169	Okay! Okay! Take it, it's all I have!
 pp.76e467b3	Okay! Okay! Here, 
 pp.d4e93d79	₵. Take it!
 pp.9babf604	nobody owes you money that's overdue. Wild would refund you.
-pp.cac8f890	 person owes
-pp.d88bbeed	 people owe
-pp.0d6fad8d	₵ that's overdue: 
+pp.d6960bc1	1 person owes you {1}₵ that's overdue: 
+pp.33b427b5	{0} people owe you {1}₵ that's overdue: 
 pp.199dc3ac	. You'd get about 
 pp.2ec29ce0	Wild's people visited 
 pp.f2cc0935	 about the 
@@ -246,5 +239,12 @@ pp.6b359d74	 L left.
 pp.a42ff342	 Your upgrades add 
 pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
 pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
+pp.999b595c	Wild will connect your water line to a sewer, giving you 2-7 liters of Gutterflow a day, depending on the line's pressure. The purity of the water changes every day.
+pp.0ec6b22e	Wild will connect your water line to an industrial discharge pipe, giving you Rustwater: cleaner than Gutterflow, and 6-11 liters a day depending on the line's pressure. The purity of the water changes every day.
+pp.3e623730	You will start with the water lines already connected to Rustwater (6-11 liters a day).
 pp.c9054b2d	Daily water from the tap
 pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
+pp.0c3717f8	Printed bottles aren't shabby
+pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
+pp.f8e83f2c	Bottle Printer runs on filament
+pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.

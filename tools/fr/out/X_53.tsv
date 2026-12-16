@@ -1,0 +1,113 @@
+pp.d6960bc1	1 personne vous doit {1}₵ en retard : 
+pp.33b427b5	{0} personnes vous doivent {1}₵ en retard : 
+pp.999b595c	Wild raccordera votre conduite d'eau à un égout, ce qui vous donne 2 à 7 litres de Gutterflow par jour selon la pression de la ligne. La pureté de l'eau change chaque jour.
+pp.0ec6b22e	Wild raccordera votre conduite d'eau à un tuyau de rejet industriel, ce qui vous donne de la Rustwater : plus propre que la Gutterflow, 6 à 11 litres par jour selon la pression de la ligne. La pureté de l'eau change chaque jour.
+pp.3e623730	Vous commencez avec les conduites déjà raccordées à la Rustwater (6 à 11 litres par jour).
+pp.3f1d32f1	Lâche.
+pp.ad90d73e	...Adieu.
+pp.af4b0baa	vous avez tué {0}, qui lui devait de l'argent
+pp.ba528a98	Vous avez tué {0}, qui me devait de l'argent.
+pp.093128bb	vous avez tué {0}
+pp.efd96e2f	Vous avez tué {0}.
+pp.accf3411	vous avez fait arrêter {0}
+pp.cd095dcd	Vous avez fait arrêter {0}.
+pp.5f486b8e	vous tient pour responsable de ce qui est arrivé à {0}
+pp.5e4d0f53	Je vous tiens pour responsable de ce qui est arrivé à {0}.
+pp.592cef94	vous avez braqué une arme sur {0}, venu pour {1}
+pp.7a674cee	Vous avez braqué une arme sur {0}, venu pour {1}.
+pp.e07cd2be	vous avez mis {0} dehors, venu pour {1}
+pp.6c5bb8d0	Vous avez mis {0} dehors, venu pour {1}.
+pp.47e0c516	vous avez braqué une arme sur {0}
+pp.7483cb48	Vous avez braqué une arme sur {0}.
+pp.2ceb015b	l'arme qui a tué {0} venait de votre boutique
+pp.c5a9394f	L'arme qui a tué {0} venait de votre boutique.
+pp.0a4e0b2e	{0} l'a blessé avec une arme de votre boutique
+pp.31aeead4	{0} m'a blessé avec une arme de votre boutique.
+pp.cbdf3bfc	vous lui avez vendu de la mauvaise marchandise ({0})
+pp.d2d97f4a	Vous m'avez vendu de la mauvaise marchandise ({0}).
+pp.af025614	vous l'avez braqué et lui avez pris son argent
+pp.993fbcc8	Vous m'avez braqué et pris mon argent.
+pp.897f1bc7	vous l'avez braqué et lui avez pris ses marchandises et son argent
+pp.2ad03ea9	Vous m'avez braqué et pris mes marchandises et mon argent.
+pp.5c125a52	vous l'avez braqué et lui avez pris ses marchandises
+pp.3d83752e	Vous m'avez braqué et pris mes marchandises.
+pp.598e47b9	vous l'avez braqué pour lui arracher un meilleur prix
+pp.a79f2345	Vous m'avez braqué pour m'arracher un meilleur prix.
+pp.2216899d	vous l'avez braqué et avez tenté de le voler
+pp.4b931f91	Vous m'avez braqué et avez tenté de me voler.
+pp.9230d0bc	vous l'avez braqué et chassé de la boutique
+pp.fb6cc986	Vous m'avez braqué et chassé de la boutique.
+pp.89c15408	vous avez sorti le fusil pour sa dette
+pp.aa33943e	Vous avez sorti le fusil pour ma dette.
+pp.a125cc97	vous avez sorti le fusil pour recouvrer sa dette
+pp.cc4d0761	Vous avez sorti le fusil pour recouvrer ma dette.
+pp.e43e552c	les gens de Wild ont recouvré sa dette pour vous
+pp.ae7a6eb1	Vous avez envoyé les gens de Wild recouvrer ma dette.
+pp.605e12b8	n'a pas réglé son ardoise et vous lui avez coupé le crédit
+pp.b693c6cb	Je n'ai pas réglé mon ardoise et vous m'avez coupé le crédit.
+pp.173d2745	les faux médicaments que vous lui avez vendus ont nui à ses patients
+pp.cf79ead9	Les faux médicaments que vous m'avez vendus ont nui à mes patients.
+pp.efff3294	vous avez appelé la Sécurité contre lui
+pp.cb5b8862	Vous avez appelé la Sécurité contre moi.
+pp.b106c3d6	vous avez promis d'aider et ne lui avez rien donné
+pp.5d4e2204	Vous avez promis d'aider et ne m'avez rien donné.
+pp.38f5488f	vous lui avez dit « Pas mon problème. » quand il avait besoin d'aide
+pp.5eba4f6e	Vous m'avez dit « Pas mon problème. » quand j'avais besoin d'aide.
+pp.519a9252	Vous m'avez livré à la Sécurité.
+pp.9ff614c9	Vous avez envoyé les gens de Wild faire pression sur moi.
+pp.462f575b	Vous avez envoyé les gens de Wild pour m'intimider.
+pp.08f83862	Vous avez vendu la dernière nourriture de Grand-père Cheng.
+pp.93539bc3	Vous m'avez mis dehors après que j'ai perdu mes galons.
+pp.2b65d191	Vous avez braqué un fusil sur moi pour un nom.
+pp.543b67a5	Vous avez repris vos biens volés sous la menace d'une arme.
+pp.e675299c	Vous m'avez signalé à la Sécurité.
+pp.98742e8c	Vous m'avez menti sur ce que j'achetais.
+pp.9c1dc3f5	vous avez tenté de le faire chanter
+pp.33fae705	Vous avez tenté de me faire chanter.
+pp.4b874195	vous l'avez traité d'aug en face
+pp.c17b077f	Vous m'avez traité d'aug en face.
+pp.9224ab3c	vous l'avez trop souvent étranglé au comptoir
+pp.cfc74b2a	Vous m'avez trop souvent étranglé au comptoir.
+pp.21f3f8e4	vous lui avez fait payer trop cher
+pp.d8f92732	Vous m'avez fait payer trop cher.
+pp.cb952bf7	votre prix l'a fait partir
+pp.9b49d20f	Votre prix m'a fait partir.
+pp.d66fe9b4	Vous m'avez tiré dessus.
+pp.2554e55c	Vous m'avez étranglé sur le prix.
+pp.6d1f4bd9	{0} dit que vous promettez sans tenir. 
+pp.f906dd28	J'ai entendu ce que vous avez promis à {0}. 
+pp.5b2f6737	{0} m'a dit de ne pas compter sur vos promesses. 
+pp.43b62290	On dit que vous avez fait lanterner {0}. 
+pp.a7d2a855	{0} m'a raconté ce que vous lui avez dit. 
+pp.4545ff1b	Je sais comment vous avez traité {0}. 
+pp.31730b63	{0} dit que vous n'aidez pas les gens comme nous. 
+pp.ac1d7e75	Après ce que vous avez dit à {0}, j'ai failli ne pas venir. 
+pp.4ebeb16a	{0} dit que vous tenez parole. 
+pp.d02c1158	Vous avez aidé {0}. C'est pour ça que je suis là. 
+pp.08c7e18d	{0} m'envoie. Il paraît que vous assurez. 
+pp.198abc7d	On m'a dit que vous aviez aidé {0}. 
+pp.29f4b327	{0} est terminé
+pp.fa4de200	La loi martiale a été levée et la station revient à la normale.
+pp.81fe3322	{0} est terminé. La station revient à la normale.
+pp.25b137a9	Loi martiale
+pp.7c7bd0d5	Répression de la Sécurité
+pp.380ff9ab	Points de contrôle de la Sécurité
+pp.9466069c	Budget de la Sécurité réduit
+pp.70dff1c4	Budget de la Sécurité augmenté
+pp.1d10fe79	Patrouilles réduites
+pp.4fcfa969	Patrouilles renforcées
+pp.e2d0d34c	Surveillance renforcée
+pp.e1190381	Confinement d'urgence
+pp.ac61e509	Déploiement des équipes d'intervention
+pp.de2578b6	La loi martiale a été déclarée sur la station : la Sécurité gagne beaucoup plus de pouvoir et les droits et libertés individuels sont suspendus.
+pp.1ed69b2d	La Sécurité a lancé une répression sur toute la station : plus d'arrestations et de fouilles, mais des moyens à bout.
+pp.d9b521b3	La Sécurité a installé des points de contrôle sur la station, ralentissant les déplacements dans les zones clés.
+pp.81a39d78	La Sécurité subit des coupes budgétaires et manque de moyens, ce qui enhardit les criminels de la Station.
+pp.52ac42e9	La Sécurité a reçu une hausse de budget, et certains criminels se font discrets.
+pp.bd22d8cf	La Sécurité a réduit ses patrouilles, et la criminalité et le désordre augmentent.
+pp.9495901a	La Sécurité a renforcé ses patrouilles, ce qui décourage la criminalité et améliore l'ordre.
+pp.099d2cf8	De nouveaux systèmes de surveillance ont été installés : la Sécurité réagit plus vite et la criminalité recule.
+pp.acff9ffe	Un confinement d'urgence a été déclenché : les déplacements sont coupés et l'ordre imposé, à un lourd coût en ressources.
+pp.21b4e5bd	La Sécurité a déployé des équipes d'intervention d'urgence, renforçant sa présence et maintenant l'ordre.
+pp.9e0dcaa4	La loi martiale a été déclarée pour rétablir l'ordre sur la station. Les commerces doivent s'attendre à moins de clients, les résidents devant rester chez eux sauf pour l'essentiel. Des points de contrôle de la Sécurité seront installés à chaque niveau.
+pp.08a01240	La sécurité de la station subit d'importantes coupes budgétaires, censées améliorer sa rentabilité. Toutes les inspections prévues sont repoussées, et toutes les enquêtes en cours en seront affectées.

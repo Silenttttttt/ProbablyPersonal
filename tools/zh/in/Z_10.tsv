@@ -1,3 +1,72 @@
+pp.c24522f2	 dead, and {they} knew people. 
+pp.fa63067e	 will answer it.
+pp.23f01a14	 dead at your counter. {They} will not be back.
+pp.ebc42aa6	Upper Levels resident killed below
+pp.7bdef78e	 came down from the Upper Levels and did not go back up. Security has sent word it is "taking an interest" in the shop.
+pp.59d6f02d	An Upper Levels death brings Security's attention: inspections will come sooner.
+pp.b7988173	The Revolution is calling 
+pp.029aea8e	 a martyr. Security, quietly, is not sorry.
+pp.7a473f64	Security doesn't mind one less Black Market runner. The Black Market minds.
+pp.6e1c9681	A dead visitor is bad for business on the whole station: inspectors will be by sooner.
+pp.02b22965	The corridor is scared of your counter now. Some neighbours will shop elsewhere for a while.
+pp.3a19dfc4	Revolution sympathizer detained
+pp.ff818669	 was detained at a Lower Levels shop after the shopkeeper alerted Security. The Revolution has called the shopkeeper a collaborator.
+pp.aac7cd2e	Security took the tip. The Revolution knows.
+pp.6bf7a15e	 was taken in as a Revolution sympathizer and will be held for a week or two. Security thinks better of you (+3). The Revolution does not (-6) and will keep away and answer it.
+pp.a49d40de	 was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.
+pp.a5092ecf	Arrest at corridor shop
+pp.7504a5da	 was led out of a Lower Levels shop in restraints after the shopkeeper raised the alarm.
+pp.1ea7ef59	 is in holding for about 
+pp.7f666da2	 days.
+pp.ae9c30cd	 was arrested on your report and will be held for about 
+pp.f6b55b47	 arrested
+pp.a83fdde7	 was arrested at a shop counter on the Lower Levels after the shopkeeper pressed the alarm. Security expects to hold 
+pp.103e63a6	 days. 
+pp.a6d2d4fa	 has not taken it well.
+pp.bb8ddc81	 will keep their distance for a week.
+pp.4ac9fff8	 was arrested on your report. 
+pp.f39d737f	Expect {them} back in about 
+pp.7a010ae3	 days, and not friendly.
+pp.0b18ff5b	 is out of holding and back on the station. They remember who put them there.
+pp.70257590	 released
+pp.0f02f2f5	 walked out of Security holding this morning. 
+pp.971269c4	Asked about the shopkeeper who reported {them}, {they} declined to comment.
+pp.64c44d06	 sent people to wreck the storefront overnight. The lights and the door camera were on, and they left it. Paying the power bill saved you this time.
+pp.c87517ea	Shop wrecked overnight
+pp.38b4e8b5	A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: 
+pp.afcab926	 lost one of their own there.
+pp.642e47fa	 answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.
+pp.c6cbf800	 The shop was dark; a paid power service keeps the lights and door camera on.
+pp.7badb1f0	the Lower Levels
+pp.a2cfc3e7	the Upper Levels
+pp.66223479	the Mid Levels
+pp.ac653951	the Black Market
+pp.437c3d4f	the Revolution
+pp.eca0d273	the tourists
+pp.3af0e3ed	Lower Levels
+pp.bf279c8a	Upper Levels
+pp.5de682c4	Mid Levels
+pp.e200d6fc	Black Market
+pp.cbbca68e	Revolution
+pp.b840f25e	Tourists
+pp.9bd93595	Independent
+pp.069aacf2	Revolution sympathizer
+pp.4a8fb4dd	Dodged a 
+pp.0e147ac4	Dispatch doesn't pick up. Your standing with Security (
+pp.eaa32551	) is too low for them to come when you call.
+pp.041dada0	Security ignores your calls (reputation too low)
+pp.3e145b46	Dispatch: "On our way. Good to hear from you, shopkeeper."
+pp.29a4d673	Dispatch: "Units en route. Thanks for keeping your corridor clean."
+pp.70598946	Dispatch: "We know your shop. Two minutes."
+pp.18994d35	Dispatch: "You? Calling us? ...Fine. Someone will come when someone comes."
+pp.7e959b72	Dispatch: "Noted. Funny, your name's on our board too."
+pp.7a4f68b1	Dispatch: "We'll send someone. Don't touch anything, and don't shoot anyone."
+pp.95eb542c	Dispatch: "Copy. Unit on its way."
+pp.0d59a6d7	Dispatch: "Hold them there. Officers incoming."
+pp.91e039a7	Dispatch: "Report logged. Stay behind the counter."
+pp.5bd309b6	Came for {0}
+pp.baa00995	 Credits has been added to your account. Internal Affairs has detained a corrupt official thanks to your assistance.
+pp.293079e7	 Credits has been added to your account. Security has detained a fraudster selling forged goods thanks to your assistance.
 pp.4814c229	 Credits has been added to your account. Security has detained a Revolution sympathizer thanks to your assistance.
 pp.d6b71669	Tell me more.
 pp.3856333a	I'm sorry. I don't have anything for you.
@@ -57,6 +126,18 @@ pp.26be859c	You were straight with me last time.
 pp.a1d56180	Last time you said you had nothing. Got anything now? 
 pp.40c7b166	You didn't lie to me before. I appreciated that. 
 pp.d5936f9c	You told me the truth last time, so I'm back. 
+pp.6d1f4bd9	{0} says you promise and don't deliver. 
+pp.f906dd28	I heard what you promised {0}. 
+pp.5b2f6737	{0} told me not to bother with your promises. 
+pp.43b62290	Word is you strung {0} along. 
+pp.a7d2a855	{0} told me what you said to them. 
+pp.4545ff1b	I know how you treated {0}. 
+pp.31730b63	{0} says you don't help people like us. 
+pp.ac1d7e75	After what you said to {0}, I almost didn't come. 
+pp.4ebeb16a	{0} says you keep your word. 
+pp.d02c1158	You helped {0}. That's why I'm here. 
+pp.08c7e18d	{0} sent me. Said you'd come through. 
+pp.198abc7d	I heard you came through for {0}. 
 pp.bcf93b9b	You said that last time.
 pp.3e513370	Heard that before. From you.
 pp.8ca1a831	...Sure you will.
@@ -167,84 +248,3 @@ pp.85f38ec1	: you promised to see what you could do, and what you handed over wa
 pp.fb8427d6	 expected more after "I'll see what I can do". What you gave won't last {them} the day. Lower Levels reputation -1.
 pp.85737478	"I'll see what I can do" turned out to mean almost nothing for 
 pp.ba38d5aa	. {They} noticed. Lower Levels reputation -1.
-pp.bc6fc404	 is telling people your promises come cheap: what you gave was a fraction of what {they} needed. Lower Levels reputation -1.
-pp.bf3dd5af	 heard about it too.
-pp.dd4f0af8	: you said you would see what you could do, then gave {them} nothing. A broken promise is worse than a no.
-pp.18c14f21	You promised 
-pp.0ba1da6d	 you'd see what you could do. You did nothing, and {they} waited for it.
-pp.461bf62e	 told the stairwell you promised help and never delivered. {They} won't ask twice.
-pp.17600b10	"I'll see what I can do", you told 
-pp.8c30101a	. Nothing came of it, and the corridor knows.
-pp.c9e5e61a	 Lower Levels reputation 
-pp.64dd33c4	 knows you had nothing {they} needed. You said so, and nobody holds it against you.
-pp.4329e27f	You told 
-pp.47f6bf68	 straight you had nothing for {them}. {They} went elsewhere without a grudge.
-pp.5745f3d3	 left with nothing, but not with a grudge: your shelves really were bare of what {they} needed.
-pp.4c89fa4f	Nobody blames a shop for empty shelves. 
-pp.85c4d1ec	 says you were honest with {them}.
-pp.11f1346f	 trusts you a little more for it.
-pp.cb31ada5	 you couldn't help. It stings, but a plain no is better than a promise you won't keep.
-pp.819ee7b2	 took your honest "I can't help you today" without a scene. {They} won't count on you, but won't curse you either.
-pp.4595e693	You said no to 
-pp.1ad88148	, plainly. {They} went to try somewhere else.
-pp.c1c04c0f	 heard a straight no from you and moved on. Nobody's calling it kindness, nobody's calling it a betrayal.
-pp.7f845812	 saw what was on your shelves, though.
-pp.706a79d9	 got what {they} needed from you, but after "not my problem" nobody is calling it kindness.
-pp.78334a54	 it wasn't your problem, then sold {them} what {they} needed anyway. The corridor gives you half the credit.
-pp.2d5daf5c	 won't forget the "not my problem", even if what you handed over helped.
-pp.aeb323cf	Help that comes after "not my problem" lands colder. 
-pp.ff3126fe	 took it and said nothing.
-pp.ec1f9556	 Fewer people will come to you asking for help this week.
-pp.be99c3dd	's crew heard you told {them} flat out it wasn't your problem. Down there, a hard no beats a soft maybe: black market reputation +1.
-pp.6b6243fd	"Not my problem" is a language the black market speaks. 
-pp.01ed698e	's people respect it: reputation +1.
-pp.b8d422d0	 didn't like your answer, but {their} crew likes a trader who doesn't make promises: black market reputation +1.
-pp.1ff8aac5	No lies, no maybes. 
-pp.a1de3315	's people noted it: black market reputation +1.
-pp.7ecb775f	 heard what you said.
-pp.90c48102	 is repeating your "not my problem" to anyone who'll listen.
-pp.b96960b1	"Not my problem." 
-pp.0d5d5bcd	 made sure the whole deck knows you said it.
-pp.9cd176a0	 came to you in need and got "not my problem". People who've been there remember that.
-pp.b01e6279	Word of how you sent 
-pp.16f8c18c	 off is going round.
-pp.b451813f	"Not my problem"
-pp.eaa85a4b	 asked a Lower Levels shopkeeper for help this week and was told it was not the shop's problem. "I'll remember that when the shop needs us," a neighbour said.
-pp.737e1cd9	You offered 
-pp.2ae7f813	 what {they} needed at cost. {They} couldn't stretch even to that.
-pp.21c9a7ae	 couldn't afford your at-cost price, but {they} know{s} you tried.
-pp.c867a0dd	Even at cost it was too much for 
-pp.bab04171	. The offer was noticed.
-pp.bdf9c266	 left without buying, but said you were the only one who offered a fair price.
-pp.d95a1aff	 left your store calmer than {they} came in. {They} {are} staying with a friend for a while. Lower Levels reputation +2.
-pp.3fe707d0	Your talk with 
-pp.6d92d2a0	 stuck. {They} went home and slept for the first time in days. Lower Levels reputation +2.
-pp.16b0d283	 says you were the first person who listened. {They} {are} letting it go. Lower Levels reputation +2.
-pp.7e2380bd	Sitting 
-pp.4626669f	 down worked. Nobody got hurt, and the neighbours noticed. Lower Levels reputation +2.
-pp.e9ad4872	Talking to 
-pp.1ca8cc74	 only wound {them} up. {They} left angrier than {they} came in.
-pp.ea31c3be	 went badly: every question made it worse.
-pp.4a88c61a	 didn't want to talk. {They} stormed out mid-sentence.
-pp.3c6dde87	You tried to talk 
-pp.fa88a42e	 down. {They} heard a lecture instead.
-pp.407bc9e1	Shouting match turns into brawl on Deck 4
-pp.153f15de	Security broke up a fight between a Lower Levels resident and their former partner's new companion. Both were taken to the clinic.
-pp.95580cfc	A Lower Levels addict walked into a clinic this week with a bed already paid for. Staff say a corridor shopkeeper covered it.
-pp.7ad70cba	 actually used the clinic bed you paid for. Lower Levels reputation +3.
-pp.1c23770b	The clinic bed you paid for wasn't wasted: 
-pp.7db4e1ac	 checked in. Lower Levels reputation +3.
-pp.db950130	 is three days into detox in the bed you paid for. Lower Levels reputation +3.
-pp.85e0276f	Against the odds, 
-pp.846a6621	 showed up at the clinic. {They} told the staff who paid. Lower Levels reputation +3.
-pp.d589c893	 never showed up at the clinic. Your money paid for an empty bed.
-pp.02728548	The clinic bed you paid for stayed empty. 
-pp.1e388fef	 went the other way.
-pp.ea38a1be	 skipped the detox bed. {They} {were} seen on the corridor that night, using.
-pp.018a672c	No sign of 
-pp.8586a7ff	 at the clinic.
-pp.f4968d8b	 The clinic refunded 
-pp.6b7573a0	 spent the night in a Security clinic ward, cuffed to the bed.
-pp.74895435	 lived. Security has him, and his crew has your name.
-pp.c0d13124	Security patched 
-pp.c71c5ee7	 up and booked him. He'll be out before long.

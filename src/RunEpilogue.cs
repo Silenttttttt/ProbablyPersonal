@@ -127,7 +127,7 @@ public static class RunEpilogue
         Person enemy = all.Where(p => p.Fate == People.Alive && p.Grudge).OrderByDescending(p => p.Fury * 10 + p.Shot * 5 + p.HeldUp * 3 + p.CaughtLying).FirstOrDefault();
         if (enemy != null)
         {
-            hl.Add(new KeyValuePair<string, string>(Tr.T("Worst Enemy"), enemy.Name + (string.IsNullOrEmpty(enemy.GrudgeWhy) ? "" : ": " + enemy.GrudgeWhy)));
+            hl.Add(new KeyValuePair<string, string>(Tr.T("Worst Enemy"), enemy.Name + (string.IsNullOrEmpty(enemy.GrudgeWhy) ? "" : ": " + People.WhyText(enemy.GrudgeWhy, false))));
         }
 
         FateEvent lastKill = ledger.LastOrDefault(e => e.Kind == "killed");

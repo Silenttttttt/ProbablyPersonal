@@ -1,4 +1,3 @@
-pp.d25a3bee	Security kept what was in her pockets. People say your name was on it.
 pp.efe0691b	She always said she had something on you. Guess it's gone now, like her.
 pp.f31be678	Six years, they gave her. For files nobody else wanted.
 pp.a2f16775	I wanted to see who you were.
@@ -45,7 +44,6 @@ pp.30ba683d	Here. Now talk. ({0}₵)
 pp.6eca9c4d	{0}. Carried it out under a tarp like nobody'd notice.
 pp.d956c7c3	[Point the shotgun] Name. Now.
 pp.661107ca	Okay! Okay. {0}. It was {0}. Put that down.
-pp.c598ba89	you pulled a shotgun on them for a name
 pp.fdcef095	Forget it.
 pp.42e8b461	Suit yourself.
 pp.f79c4353	{0} named {1} as the one who took your {2}. When {1} comes in, you can have it out.
@@ -60,12 +58,10 @@ pp.c195531e	[Press the alarm]
 pp.98fddb2d	Security. You, with us. The shopkeeper has a witness.
 pp.fbbb49ba	[Point the shotgun] Hand it over.
 pp.b6aa5ee4	Easy! Easy... here. Take it. You're crazy, you know that?
-pp.1f3383a9	you took your stolen goods back at gunpoint
 pp.7cbaaa04	Get out. We're not done.
 pp.6f3e6c73	Whatever.
 pp.376562f1	You got your {0} back from {1}.
 pp.14b80055	{1} had already sold your {0} and paid you {2}₵ for it.
-pp.a4d315fe	you reported them to Security
 pp.ed06eaf5	Burglar caught at corridor shop
 pp.b544b414	 was arrested at a Lower Levels shop over a break-in, named by a witness.
 pp.12a9b81d	 was arrested for the break-in.
@@ -100,7 +96,6 @@ pp.05ecf539	Billy's running the vents with a scav crew, I hear. Tell him the Dec
 pp.5fa9cc93	Heard Billy got into Security. Thirty years fixing pipes, and now he guards doors. Still, he's eating.
 pp.3ffc053d	If an old man named Billy comes by, feed him for me. He fixed this station for thirty years. I couldn't stop them selling his contract.
 pp.15c9f8a8	 caught the false label. {They} trust{s} you less, and {they}'ll remember it.
-pp.7d5b1609	you lied to them about what they were buying
 pp.ba84faf3	Corridor shop's labels questioned
 pp.05ec8691	 says a Lower Levels shop sold goods that weren't what the label said. "Check everything you buy there," the customer warns.
 pp.50ab84a5	 caught you lying about what you sold {them}
@@ -134,7 +129,6 @@ pp.9a064ad2	...Alright. That's what he'd have wanted.
 pp.30a60794	You gave the food bank the {0}₵ you made on Grandpa Cheng's last food. Sawyer let it go.
 pp.07a2157e	It was free food. This is a shop.
 pp.f02ce71f	Then this is a warning, shopkeeper.
-pp.707efc58	you sold Grandpa Cheng's last food
 pp.87ccf426	Sawyer told the corridor you sold Grandpa Cheng's last food. Lower Levels reputation -4, and Sawyer holds it against you.
 pp.0f02bc2e	You know what the food bank got from his last pantry? {0} things. You sold {1} of them, for {2} credits.
 pp.d59dc4d1	He fed me when I was a kid. He gave you his last.
@@ -195,3 +189,9 @@ pp.477ae634	This goes on your file as manslaughter. Expect questions.
 pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
 pp.d0d6487d	Manslaughter. That's the word that'll be on the report.
 pp.06969672	Someone upstairs will want to know about this. Manslaughter, at least.
+pp.a62c560a	Hand over the shotgun. You'll get it back when this is cleared up.
+pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
+pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
+pp.b5398f7b	That weapon is evidence now. Hand it over.
+pp.51129f86	You're done carrying that. Hand it here.
+pp.28e1cf6a	Shotgun on the counter. You've lost the right to it for now.

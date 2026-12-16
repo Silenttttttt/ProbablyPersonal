@@ -642,8 +642,7 @@ public static class Talk
         }
 
         // "you held them at gunpoint" -> "You held me at gunpoint."
-        string said = System.Text.RegularExpressions.Regex.Replace(why, @"\b(them|their|they)\b", m => m.Value == "them" ? "me" : m.Value == "their" ? "my" : "I");
-        return People.Capital(said) + ". " + GrudgeEnds[Rng.Next(GrudgeEnds.Length)];
+        return People.WhyText(why, true) + " " + GrudgeEnds[Rng.Next(GrudgeEnds.Length)];
     }
 
     private static void Insert(StoreClient c, List<string> said)

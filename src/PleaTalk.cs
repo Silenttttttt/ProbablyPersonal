@@ -357,7 +357,8 @@ public static class PleaTalk
             return "";
         }
 
-        string from = p.PleaWordFrom ?? "someone";
+        string from = p.PleaWordFrom ?? Tr.T("someone");
+        Func<string, string> f = t => string.Format(t, from);
         switch (p.PleaWord)
         {
             case "broke": return One(Tr.T("Last time you said you'd see what you could do. Then nothing. "), Tr.T("I remember you. You made me a promise once. "), Tr.T("You told me you'd help, last time. I'm still waiting. "), Tr.T("Don't tell me you'll see what you can do. Not again. "));
@@ -365,9 +366,9 @@ public static class PleaTalk
             case "kept": return One(Tr.T("You came through for me before. "), Tr.T("You kept your word last time. I haven't forgotten. "), Tr.T("I told people you were good for it. "), Tr.T("Last time you said you'd help, and you did. "));
             case "cold": return One(Tr.T("I know what you said last time. I'm asking anyway. "), Tr.T("Not your problem, you said. It still isn't, I suppose. "), Tr.T("I swore I'd never ask you again. Yet here I am. "), Tr.T("You sent me off last time. "));
             case "honest": return One(Tr.T("You were straight with me last time. "), Tr.T("Last time you said you had nothing. Got anything now? "), Tr.T("You didn't lie to me before. I appreciated that. "), Tr.T("You told me the truth last time, so I'm back. "));
-            case "heard_broke": return One(from + " says you promise and don't deliver. ", "I heard what you promised " + from + ". ", from + " told me not to bother with your promises. ", "Word is you strung " + from + " along. ");
-            case "heard_cold": return One(from + " told me what you said to them. ", "I know how you treated " + from + ". ", from + " says you don't help people like us. ", "After what you said to " + from + ", I almost didn't come. ");
-            case "heard_kept": return One(from + " says you keep your word. ", "You helped " + from + ". That's why I'm here. ", from + " sent me. Said you'd come through. ", "I heard you came through for " + from + ". ");
+            case "heard_broke": return f(One(Tr.T("{0} says you promise and don't deliver. "), Tr.T("I heard what you promised {0}. "), Tr.T("{0} told me not to bother with your promises. "), Tr.T("Word is you strung {0} along. ")));
+            case "heard_cold": return f(One(Tr.T("{0} told me what you said to them. "), Tr.T("I know how you treated {0}. "), Tr.T("{0} says you don't help people like us. "), Tr.T("After what you said to {0}, I almost didn't come. ")));
+            case "heard_kept": return f(One(Tr.T("{0} says you keep your word. "), Tr.T("You helped {0}. That's why I'm here. "), Tr.T("{0} sent me. Said you'd come through. "), Tr.T("I heard you came through for {0}. ")));
             default: return "";
         }
     }

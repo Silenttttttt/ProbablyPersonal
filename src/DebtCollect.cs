@@ -153,7 +153,7 @@ public static class DebtCollect
         }
 
         int total = d.Sum(Owed);
-        return d.Count + (d.Count == 1 ? Tr.T(" person owes") : Tr.T(" people owe")) + " you " + total + Tr.T("₵ that's overdue: ") + string.Join(", ", d.Take(4).Select(p => p.Name + " (" + Owed(p) + "₵)").ToArray()) + (d.Count > 4 ? ", ..." : "") + Tr.T(". You'd get about ") + (total * (100 - WildCutPercent) / 100) + "₵.";
+        return string.Format(d.Count == 1 ? Tr.T("1 person owes you {1}₵ that's overdue: ") : Tr.T("{0} people owe you {1}₵ that's overdue: "), d.Count, total) + string.Join(", ", d.Take(4).Select(p => p.Name + " (" + Owed(p) + "₵)").ToArray()) + (d.Count > 4 ? ", ..." : "") + Tr.T(". You'd get about ") + (total * (100 - WildCutPercent) / 100) + "₵.";
     }
 
     public static void Collect()

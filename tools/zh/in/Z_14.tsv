@@ -1,3 +1,84 @@
+pp.d3413763	You pulled a gun on me over {0}. I'm still standing.
+pp.d4b2b9a8	Shotgun's under the counter, I know. Ring it up.
+pp.c76f6de6	You threw me out over 
+pp.0fbc3acf	. I came back. Think about that.
+pp.69007c4c	Last time you told me to get out. I'm still here.
+pp.9b119653	Heard {kin} didn't walk out of here. I'll be quick.
+pp.e238d88c	So this is the counter where {kin} got shot. Lovely.
+pp.fd6b8a40	People are saying a customer died right where I'm standing.
+pp.8fc0a14f	I nearly didn't come. After what happened to {kin}.
+pp.7f392a0e	Is that what I think it is on the floor? Never mind. Don't tell me.
+pp.970ea521	Word is you held up {kin} with that shotgun. I've got nothing worth taking.
+pp.d2aa3392	I heard what you did to {kin}. Keep your hands where I can see them.
+pp.83a1639f	People say you rob customers now. I'll keep this short.
+pp.5cb96dec	{kin} told half the corridor about you and that gun.
+pp.a8391f28	Saw the paper. A shopkeeper robbing customers. Didn't think it'd be you.
+pp.78421dbf	Heard Security took your shotgun. Can't say I'm sorry.
+pp.b004ae75	No gun behind the counter these days, I hear. Good.
+pp.bd19a8c9	They say Security's holding your shotgun. Feels safer in here already.
+pp.3ce2d2c9	Someone really went to town on your storefront.
+pp.c26690de	Nice paint job on the shutter. Who did you upset?
+pp.12663440	Your front's a mess. People are saying you had it coming.
+pp.eabdd2c9	I haven't forgotten.
+pp.f423cd9c	Don't think I've let it go.
+pp.6bfc39d9	So don't expect a smile.
+pp.65e8183d	Remember that when you name your price.
+pp.c02c07d9	I'm only here because I have to be.
+pp.963335ee	people
+pp.99f912f0	acquaintance
+pp.b93e80fe	I keep my nose out of politics.
+pp.a3c058ce	Smart. Keep it that way.
+pp.3f01e082	I don't take orders from the Revolution.
+pp.3467a66f	Nobody's giving orders. Yet. Remember I asked nicely.
+pp.0b597c16	Understood.
+pp.25e96f45	Good. Then we never spoke.
+pp.7d0e7d0e	Gladly.
+pp.61cb3fea	Thanks for the warning.
+pp.67b73559	That's the job. Stay sharp.
+pp.5ff4a570	And how do I know you're the real one?
+pp.018e9d5c	Fair question. Check the badge number with the precinct. I'll wait... or I won't. Busy day.
+pp.255c15b4	Good. Glad he's off the street.
+pp.860f43f8	So are we. Have a quiet day.
+pp.ee6549ba	What happens to him now?
+pp.c39f4e7b	Fraud, impersonating an officer. He'll have a long time to practise his lines.
+pp.2e7d64a7	He was wanted. I did what anyone would.
+pp.562cbeb2	Maybe. Not everyone down here would've.
+pp.894b395f	I didn't want it to end like that.
+pp.f173c105	...Yeah. Nobody ever does. I'll tell the others you said so.
+pp.5edee74b	Is there a reason you're telling me this?
+pp.4b2e05be	Just thought you should know. People talk.
+pp.dcd1833c	Favors
+pp.35a63db8	Make It Go Away
+pp.781562f4	Wild talks to whoever is angry at you. Every faction vendetta ends and any planned hit on your storefront is called off.\n\nRight now: 
+pp.ea7ab0bd	Clean Papers
+pp.3887c87b	Wild's friend in Security loses some paperwork. Extra inspection pressure from shootings, waste barrels and Officer Lun's spite is gone.\n\nRight now: 
+pp.1aa67322	Spring the Clerk
+pp.5a0d75cf	Wild gets the Trade Board official out of holding early. She comes back to your corridor knowing who got her out: no bribe debt, cheaper permit. Security will not like it.\n\nRight now: 
+pp.ad82000b	Ask Around
+pp.38b1c2b6	Wild tells you who on the station is angry at you, who is in holding, and what is planned against your shop. The answer goes to the Nightly Report.
+pp.7ea6931f	Collect Debts
+pp.994a365c	Wild sends someone round to everyone who owes you and is late: dodged tabs, unpaid fakes. They pay. Wild keeps 
+pp.311c5c30	%, and every one of them holds it against you.\n\nRight now: 
+pp.d6c09d89	Get the Gun Back
+pp.f2d833a9	Wild's contact in the evidence locker signs your shotgun out early. It's under the counter by morning, and the investigation on you stays exactly where it is.\n\nRight now: 
+pp.ba7a696f	Security is holding your shotgun.
+pp.4945fdd1	you have your shotgun. Wild would refund you.
+pp.c97324b6	Wild's contact in the evidence locker signed it out. Nobody at Security will say how.
+pp.3ae719af	Wild got your shotgun back.
+pp.112c9366	Smooth Things Over
+pp.e5fc1c0f	Wild buys a round for the 
+pp.69a5220b	 regulars who hold the oldest grudges against you, and talks you up. They stop holding it against you. Family of someone you killed won't listen.\n\nRight now: 
+pp.7f41c0c5	Calm the Corridor
+pp.34756b1e	Wild's people tell a better story about the shooting and the hold-ups at your counter. Customers stop staying away over them. A wrecked storefront still scares them off.\n\nRight now: 
+pp.58018a0e	people are avoiding your counter (Fear on the attractiveness meter).
+pp.26edf85d	nobody is staying away over a shooting or robbery. Wild would refund you.
+pp.2e85e4fc	A tank above the shop fills overnight from your water line.
+pp.b41b6a9e	A pump on your water line pulls harder than the station meant you to.
+pp.3b4e7b37	A wider pipe from the main. Low-pressure days are never as bad.
+pp.3ba8c517	 The tap gives 
+pp.43f96a0a	 more liters every day.
+pp.c9af670c	Wild: "Nothing to fix. Keep your money."
+pp.e670a453	There was nothing for Wild to do there, so he gave the price back as Favor.
 pp.0d84d00c	 more days)
 pp.657e0ac3	 plans a hit
 pp.ba61d5fd	nobody is after you. Wild would refund you.
@@ -44,11 +125,9 @@ pp.76df75a2	Wild heard you handed
 pp.39fecc92	 to Security. He does not like snitches: Favor -
 pp.39ca6a26	Wild's Network has a Favors tab now.
 pp.a0a8edea	 walked in right after the shooting and saw the body. {They}'ll be Security's witness.
-pp.96a2b636	Wild's people leaned on them for you
 pp.92c68ed3	Wild's people paid {0} a visit. {0} withdrew the statement about the {1}.
 pp.a455ab66	Witness withdraws statement
 pp.3962aeb1	A witness in a Lower Levels case has withdrawn their statement without explanation. Investigators would not say whether anyone had spoken to them.
-pp.be4946a6	Wild's people tried to scare them off
 pp.0b9e168c	Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now.
 pp.c7eb1bee	Witness reports threats
 pp.2910b67c	, a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file.
@@ -56,8 +135,31 @@ pp.15d44dc7	killing
 pp.304b0f53	contraband
 pp.1da0e538	stolen goods
 pp.a20702f5	crime
-pp.84da266b	 is over
+pp.29f4b327	{0} is over
 pp.0c2f2b31	 (expected to last about 
 pp.6f248868	 day(s).)
 pp.8f0afe88	 (no fixed end in sight.)
-pp.badc86e6	 is over. Things on the station return to normal.
+pp.fa4de200	Martial law has been lifted and the station return back to normal
+pp.81fe3322	{0} is over. Things on the station return to normal.
+pp.25b137a9	Martial Law
+pp.7c7bd0d5	Security Crackdown
+pp.380ff9ab	Security Checkpoint
+pp.9466069c	Security Budget Cut
+pp.70dff1c4	Security Budget Increase
+pp.1d10fe79	Reduced Patrol
+pp.4fcfa969	Extra Patrol
+pp.e2d0d34c	Surveillance Upgrade
+pp.e1190381	Emergency Lockdown
+pp.ac61e509	ERT Deployment
+pp.de2578b6	Martial Law has been declared on the station, giving Security significantly more power by suspending individual rights and freedoms.
+pp.1ed69b2d	Security has launched a station-wide crackdown, increasing detentions and searches, but stretching resources thin.
+pp.d9b521b3	Security has set up checkpoints on the station, slowing down movement through key areas.
+pp.81a39d78	Security is facing budget cuts, reducing their resource, which embolden criminal on the Station.
+pp.52ac42e9	Security has received a budget increase, causing some criminals to lay low.
+pp.bd22d8cf	Security has reduced patrol coverage, leading to increased criminal activity and disorder.
+pp.9495901a	Security has increased patrol coverage, discouraging criminal activity and improving order.
+pp.099d2cf8	New surveillance systems have been installed, improving security response times and reducing criminal activity.
+pp.acff9ffe	An emergency lockdown has been initiated, cutting off movement and forcing order, at a heavy cost to resources.
+pp.21b4e5bd	Security has deployed Emergency Response Teams, increasing security presence and maintaining order.
+pp.9e0dcaa4	Martial law has been declared to reestablish order on the station. Businesses can expect less customer as resident must stay home except for essential activities. Security checkpoint will be established over every level.
+pp.08a01240	Significant budget cuts has been implemented on the station's security. These measures aims to improve the cost effectiveness. All schedules inspections has been pushed back. All actives investigation will be impacted by the budget cut.

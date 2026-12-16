@@ -316,7 +316,7 @@ public static class BreakIn
                 gun.NextDialogue().SetText(me, string.Format(Tr.T("Okay! Okay. {0}. It was {0}. Put that down."), name)).SetEndAction(() =>
                 {
                     w.HeldUp++;
-                    People.Hate(w, Tr.T("you pulled a shotgun on them for a name"));
+                    People.Hate(w, "you pulled a shotgun on them for a name");
                     if (!string.IsNullOrEmpty(w.Faction))
                     {
                         Rep.Mod(w.Faction, -2, true);
@@ -417,7 +417,7 @@ public static class BreakIn
                 gun.NextDialogue().SetText(me, Tr.T("Easy! Easy... here. Take it. You're crazy, you know that?")).SetEndAction(() =>
                 {
                     t.HeldUp++;
-                    People.Hate(t, Tr.T("you took your stolen goods back at gunpoint"));
+                    People.Hate(t, "you took your stolen goods back at gunpoint");
                     Recover(t, "gun");
                 });
             }));
@@ -478,7 +478,7 @@ public static class BreakIn
         t.Fate = People.Jailed;
         t.FateDay = today;
         t.ReleaseDay = today + 7 + Rng.Next(6);
-        People.Hate(t, Tr.T("you reported them to Security"));
+        People.Hate(t, "you reported them to Security");
         People.Record(today, t, null, "arrested", false);
         Rep.Mod(StoreClient.FACTION_SECURITY, 1, true);
         PlayerStore.Instance.ModCash(S.Value);
