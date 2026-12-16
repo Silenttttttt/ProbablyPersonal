@@ -343,6 +343,30 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "fakeface":
+            {
+                // fakeface <creator> [mod]: act like a character mod: supply a
+                // portrait the game doesn't have, give it to that customer (as
+                // that mod's own character with "mod") and queue them.
+                string[] a = rest.Split(' ');
+                Func<StoreClient> mk;
+                if (!Creators.TryGetValue(a[0], out mk))
+                {
+                    return "unknown creator";
+                }
+
+                FakePortraitPatch.Key = "pp_test_portrait";
+                StoreClient fc = mk();
+                fc.spriteName = FakePortraitPatch.Key;
+                fc.possibleSprites = null;
+                if (a.Length > 1 && a[1] == "mod")
+                {
+                    fc.sourceModId = "test.other.mod";
+                }
+
+                PlayerStore.Instance.storeClientManager.AddNextClient(fc);
+                return "queued " + fc.displayName + " (" + fc.identifier + "), face now " + fc.spriteName + ", supplied " + Faces.Supplied(FakePortraitPatch.Key);
+            }
             case "worldevent":
                 return WorldEventsState.DebugStart(rest);
             case "grudgetext":
@@ -910,5 +934,33 @@ public class DebugChannelPump : MonoBehaviour
         catch (Exception)
         {
         }
+    }
+}
+
+// Debug only (fakeface): answers for one made-up portrait name the way a
+// character mod would, with its own picture.
+[HarmonyLib.HarmonyPatch(typeof(SpriteDict), "GetSprite")]
+public static class FakePortraitPatch
+{
+    public static string Key;
+    private static UnityEngine.Sprite _made;
+
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix(string key, ref UnityEngine.Sprite __result)
+    {
+        if (Key == null || key != Key)
+        {
+            return true;
+        }
+
+        if (_made == null)
+        {
+            UnityEngine.Texture2D t = new UnityEngine.Texture2D(64, 64);
+            _made = UnityEngine.Sprite.Create(t, new UnityEngine.Rect(0, 0, 64, 64), new UnityEngine.Vector2(0.5f, 0.5f));
+        }
+
+        __result = _made;
+        return false;
     }
 }

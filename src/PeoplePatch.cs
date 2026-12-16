@@ -686,6 +686,14 @@ public static class People
             && SingleFace(c) && !string.IsNullOrEmpty(c.displayName);
     }
 
+    // Another mod's character, or a face another mod supplies: theirs to
+    // draw, so the mod never swaps it for one of its own picks (1.0.81).
+    public static bool ForeignFace(StoreClient c)
+    {
+        return c != null && ((!string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences")
+            || (!string.IsNullOrEmpty(c.spriteName) && Faces.Supplied(c.spriteName)));
+    }
+
     private static bool SingleFace(StoreClient c)
     {
         return c.possibleSprites == null || c.possibleSprites.Count <= 1;
@@ -971,7 +979,7 @@ public static class People
     // game picks any face from the pool for them.
     private static void MatchFaceToRole(StoreClient c)
     {
-        if (c == null || string.IsNullOrEmpty(c.identifier) || string.IsNullOrEmpty(c.spriteName))
+        if (c == null || string.IsNullOrEmpty(c.identifier) || string.IsNullOrEmpty(c.spriteName) || ForeignFace(c))
         {
             return;
         }
@@ -1180,7 +1188,11 @@ public static class People
                 return false;
             }
 
-            WidenFaces(c);
+            if (!ForeignFace(c))
+            {
+                WidenFaces(c);
+            }
+
             DedupeFaces();
 
             // Some visitors come back as themselves: vanilla rebuilds them
@@ -1196,7 +1208,7 @@ public static class People
                 return !optional;
             }
 
-            if (back == null)
+            if (back == null && !ForeignFace(c))
             {
                 RetireDeadFace(c);
             }
@@ -1929,7 +1941,7 @@ public static class People
             Trait = Traits[Rng.Next(Traits.Length)]
         };
         HashSet<string> taken = TakenFaces();
-        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && (taken.Contains(HeadOf(sprite)) || !Faces.Exists(sprite)))
+        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && !ForeignFace(c) && (taken.Contains(HeadOf(sprite)) || !Faces.Exists(sprite)))
         {
             string face = FreeOrDeadFace(sprite, taken, person.Name);
             if (face != null)
@@ -1947,7 +1959,12 @@ public static class People
 
     private static void ApplyIdentity(StoreClient c, Person p)
     {
-        if (!string.IsNullOrEmpty(p.Sprite))
+        if (ForeignFace(c))
+        {
+            // Another mod drew this face: it stays, and it's theirs now.
+            p.Sprite = c.spriteName;
+        }
+        else if (!string.IsNullOrEmpty(p.Sprite))
         {
             // A face that is gone (extra faces turned off, a portrait mod
             // removed) is swapped for the one the game just drew for them.

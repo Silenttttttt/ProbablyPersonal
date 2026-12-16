@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.81
+- **Other mods' faces are left alone.** The mod treated any portrait the game itself doesn't list as missing and gave that person an ordinary face, and it re-faced walk-ins to keep one face per person. A portrait or character mod's faces (VA-11 characters, a modded merchant) aren't in the game's list, so they got replaced. Now a portrait another mod supplies counts as real, and another mod's characters, or anyone wearing another mod's face, keep it. Thanks to frank.
+
 ## 1.0.80
 - **World events are translated.** The game writes its ten Security statuses (Martial Law, Security Crackdown, Extra Patrol...) and the martial-law and budget-cut news in English with no translation keys, so the paper printed them in English in every language. The mod now carries that text itself. Thanks to Senpai.
 - **Grudge reasons are translated.** Why someone holds a grudge ("you held them at gunpoint and took their money", "you killed ...") showed in English on the People page, the run summary and in what customers say to you. It's kept in English on the record (the game checks it), and shown in your language, as the card puts it and in the person's own words.

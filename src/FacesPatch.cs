@@ -61,10 +61,58 @@ public static class Faces
         get { return _augSetting == null || _augSetting.Value; }
     }
 
+    // Whether this portrait shows: the game has it, or another mod supplies
+    // it. Before 1.0.81 only the game's own list counted, so a portrait mod's
+    // or a character mod's own faces (VA-11 characters, a modded merchant)
+    // looked missing and the mod gave those people an ordinary face.
     public static bool Exists(string key)
     {
         SpriteDict dict = SpriteDict.Instance;
-        return dict == null || dict.spriteDictionary == null || dict.spriteDictionary.ContainsKey(key);
+        if (dict == null || dict.spriteDictionary == null || string.IsNullOrEmpty(key) || dict.spriteDictionary.ContainsKey(key))
+        {
+            return true;
+        }
+
+        return Supplied(key);
+    }
+
+    // The game hands back one of its own random faces for a name it doesn't
+    // have; a mod that supplies the portrait hands back its own picture.
+    private static readonly Dictionary<string, bool> SuppliedCache = new Dictionary<string, bool>();
+
+    // Mods can add portraits after the first look: ask again each day.
+    public static void ForgetSupplied()
+    {
+        SuppliedCache.Clear();
+    }
+
+    public static bool Supplied(string key)
+    {
+        SpriteDict dict = SpriteDict.Instance;
+        if (dict == null || dict.spriteDictionary == null || string.IsNullOrEmpty(key) || dict.spriteDictionary.ContainsKey(key))
+        {
+            return false;
+        }
+
+        bool known;
+        if (SuppliedCache.TryGetValue(key, out known))
+        {
+            return known;
+        }
+
+        bool supplied = false;
+        try
+        {
+            Sprite s = dict.GetSprite(key);
+            supplied = s != null && !dict.spriteDictionary.ContainsValue(s);
+        }
+        catch (Exception)
+        {
+            supplied = false;
+        }
+
+        SuppliedCache[key] = supplied;
+        return supplied;
     }
 
     // The game's own portraits sit ten to a sheet. A portrait mod's are
@@ -352,5 +400,6 @@ public static class FacesDayPatch
     {
         Tr.Ready = true;
         ModSafety.Try("FacesDayPatch.Prefix", () => Faces.AddTo(SpriteDict.Instance));
+        Faces.ForgetSupplied();
     }
 }
