@@ -691,7 +691,7 @@ public static class People
     public static bool ForeignFace(StoreClient c)
     {
         return c != null && ((!string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences")
-            || (!string.IsNullOrEmpty(c.spriteName) && Faces.Supplied(c.spriteName)));
+            || (!string.IsNullOrEmpty(c.spriteName) && (Faces.Supplied(c.spriteName) || Faces.ModArt(c.spriteName))));
     }
 
     private static bool SingleFace(StoreClient c)

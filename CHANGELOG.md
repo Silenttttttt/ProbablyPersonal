@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.82
+- **Faces a mod adds to the game's own portrait list are left alone too.** 1.0.81 covered portraits another mod serves itself and characters another mod creates; a mod can also put new faces straight into the game's list, and a walk-in wearing one could still be re-faced. The game's own portraits are loaded from its files, and a mod's are built while the game runs, so any face built at runtime that isn't the mod's own now counts as another mod's, whatever the mod. No list of mods involved.
+
 ## 1.0.81
 - **Other mods' faces are left alone.** The mod treated any portrait the game itself doesn't list as missing and gave that person an ordinary face, and it re-faced walk-ins to keep one face per person. A portrait or character mod's faces (VA-11 characters, a modded merchant) aren't in the game's list, so they got replaced. Now a portrait another mod supplies counts as real, and another mod's characters, or anyone wearing another mod's face, keep it. Thanks to frank.
 

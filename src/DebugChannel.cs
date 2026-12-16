@@ -343,6 +343,34 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "addface":
+            {
+                // addface <creator>: act like a mod that adds a new face to the
+                // game's own portrait list, and queue that customer wearing it.
+                Func<StoreClient> mk2;
+                if (!Creators.TryGetValue(rest.Trim(), out mk2))
+                {
+                    return "unknown creator";
+                }
+
+                const string key = "pp_modded_face1";
+                if (!SpriteDict.Instance.spriteDictionary.ContainsKey(key))
+                {
+                    UnityEngine.Texture2D t = new UnityEngine.Texture2D(64, 64);
+                    SpriteDict.Instance.spriteDictionary[key] = UnityEngine.Sprite.Create(t, new UnityEngine.Rect(0, 0, 64, 64), new UnityEngine.Vector2(0.5f, 0.5f));
+                }
+
+                StoreClient ac = mk2();
+                ac.spriteName = key;
+                PlayerStore.Instance.storeClientManager.AddNextClient(ac);
+                return "queued " + ac.displayName + ", face " + ac.spriteName + ", mod art " + Faces.ModArt(key) + ", foreign " + People.ForeignFace(ac);
+            }
+            case "modart":
+            {
+                // modart: every portrait the mod would treat as another mod's art.
+                List<string> keys = SpriteDict.Instance.spriteDictionary.Keys.Where(Faces.ModArt).ToList();
+                return keys.Count + " of " + SpriteDict.Instance.spriteDictionary.Count + ": " + string.Join(", ", keys.Take(40).ToArray());
+            }
             case "fakeface":
             {
                 // fakeface <creator> [mod]: act like a character mod: supply a

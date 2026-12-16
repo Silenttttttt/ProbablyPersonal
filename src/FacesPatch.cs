@@ -80,6 +80,23 @@ public static class Faces
     // have; a mod that supplies the portrait hands back its own picture.
     private static readonly Dictionary<string, bool> SuppliedCache = new Dictionary<string, bool>();
 
+    // A face in the game's list that another mod put there. The game's own
+    // portraits are loaded from its files; a mod builds its pictures while
+    // the game runs, and Unity gives objects made that way negative ids.
+    // Ours are known. Works for any mod, with no list of mods.
+    public static bool ModArt(string key)
+    {
+        SpriteDict dict = SpriteDict.Instance;
+        Sprite s;
+        return dict != null && dict.spriteDictionary != null && !string.IsNullOrEmpty(key)
+            && dict.spriteDictionary.TryGetValue(key, out s) && Runtime(s) && !Ours.Contains(s);
+    }
+
+    private static bool Runtime(Sprite s)
+    {
+        return s != null && (s.GetInstanceID() < 0 || (s.texture != null && s.texture.GetInstanceID() < 0));
+    }
+
     // Mods can add portraits after the first look: ask again each day.
     public static void ForgetSupplied()
     {
