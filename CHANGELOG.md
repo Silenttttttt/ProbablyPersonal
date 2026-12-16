@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.83
+- **The information dealer only says someone holds a grudge when they do.** The briefing said "gets out of holding in N days, and holds a grudge" about everyone in holding, including people jailed over a feud who have nothing against you. Now only those who really hold a grudge get that, and they're listed first; someone due out today says so instead of "in 0 days". Thanks to Senpai.
+
 ## 1.0.82
 - **Faces a mod adds to the game's own portrait list are left alone too.** 1.0.81 covered portraits another mod serves itself and characters another mod creates; a mod can also put new faces straight into the game's list, and a walk-in wearing one could still be re-faced. The game's own portraits are loaded from its files, and a mod's are built while the game runs, so any face built at runtime that isn't the mod's own now counts as another mod's, whatever the mod. No list of mods involved.
 

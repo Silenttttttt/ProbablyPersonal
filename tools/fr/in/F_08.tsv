@@ -1,3 +1,8 @@
+pp.8f6bc7c6	Faction news (martial law, budget cuts, patrols) that changes how closely Security watches the shops.
+pp.5c98dbef	Food sellers when you run low
+pp.aed9c622	A food seller is sent when nobody has offered food for a few days.
+pp.e05a77ca	Suppliers for your machines
+pp.36ab8aa4	Owning a machine brings the trader who sells what it needs.
 pp.d5a85a71	Wholesale buys everything
 pp.aa11678a	When a seller brings more than the counter holds, one press of the wholesale button buys all of it, as long as you can pay. What finds no room on your side or in your inventory stays on theirs, already yours. Off: one counter's worth per press, as in the game.
 pp.aadb59ce	Counter grows when full
@@ -137,15 +142,3 @@ pp.b48e6c87	bare hands
 pp.f4238d6a	 finally went at each other. 
 pp.7a972229	 is at the clinic.
 pp.f4af2738	 caught up with 
-pp.addb43fc	 in a stairwell. 
-pp.45ff8fb7	 will live, but won't forget it.
-pp.86143c44	A fight on the corridor: 
-pp.196615cc	 put 
-pp.38d81d99	 in the clinic.
-pp.60fc484d	 got the worst of it when 
-pp.d189e026	 came looking. Nobody called Security.
-pp.cb131d4d	Corridor talk: 
-pp.3b357578	 had 
-pp.96d67cb8	 from your shop.
-pp.0852fc03	Killed over a feud
-pp.4ed1659f	 was found dead on the Lower Levels. Neighbours say 

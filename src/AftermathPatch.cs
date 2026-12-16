@@ -1289,14 +1289,14 @@ public static class Aftermath
             }
         }
 
-        int held = 0;
-        foreach (Person p in People.State.All.Values)
+        // Only those who really hold it against you say so (1.0.83: everyone
+        // in holding did, even someone jailed over a feud). They come first.
+        foreach (Person p in People.State.All.Values.Where(q => q.Fate == People.Jailed).OrderByDescending(q => q.Grudge).Take(3))
         {
-            if (p.Fate == People.Jailed && held < 3)
-            {
-                held++;
-                lines.Add(p.Name + Tr.T(" gets out of holding in ") + Math.Max(0, p.ReleaseDay - today) + Tr.T(" day(s), and holds a grudge."));
-            }
+            int days = Math.Max(0, p.ReleaseDay - today);
+            lines.Add(string.Format(days <= 0
+                ? (p.Grudge ? Tr.T("{0} is due out of holding today, and holds a grudge.") : Tr.T("{0} is due out of holding today."))
+                : (p.Grudge ? Tr.T("{0} gets out of holding in {1} day(s), and holds a grudge.") : Tr.T("{0} gets out of holding in {1} day(s).")), p.Name, days));
         }
 
         foreach (PendingOutcome pending in State.Queue)

@@ -173,8 +173,10 @@ pp.b0db6938	 days
 pp.a226e491	. Keep the power service paid: a lit shop turns half of them away.
 pp.fbaa2225	 is keeping its people away from you for 
 pp.9a1dce26	 more day(s).
-pp.0dec8721	 gets out of holding in 
-pp.e83ab0ad	 day(s), and holds a grudge.
+pp.3263fcaa	{0} is due out of holding today, and holds a grudge.
+pp.ca2ca602	{0} is due out of holding today.
+pp.73b1c860	{0} gets out of holding in {1} day(s), and holds a grudge.
+pp.7cbe5698	{0} gets out of holding in {1} day(s).
 pp.b3214089	Security is tracing waste barrels. Any still in your shop in 
 pp.c8774c02	 day(s) can be found.
 pp.f2c2b9b1	That lover you armed is asking where a certain someone sleeps. It will not end quietly.
@@ -246,5 +248,3 @@ pp.9ce2155d	The call-out goes on your account: {0}₵.
 pp.e6143ad8	Damn it. It was gone before we got here.
 pp.6319a562	We're too slow for these things. If you've got the shotgun, use it.
 pp.8e865294	Security took an aug away from your counter and billed you for the call-out.
-pp.74a00617	Security takes aug at corridor shop
-pp.ba9882f8	Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come." The shop was billed for the call-out.

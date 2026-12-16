@@ -1,3 +1,31 @@
+pp.bed9025c	partner of {0}
+pp.9d6ec6a0	friend of {0}
+pp.c74dddfd	works with {0}
+pp.c2838d77	follows {0}
+pp.883f811f	looks after {0}
+pp.ac3095f6	rival of {0}
+pp.0e220b92	owes money to {0}
+pp.1b05b103	is owed money by {0}
+pp.f53998ce	ex-partner of {0}
+pp.b689b005	knows {0}
+pp.3131ba31	{0} of {1}
+pp.fe691321	sister
+pp.35bc1205	brother
+pp.7acc5059	sibling
+pp.23e3d71a	mother
+pp.b0fee263	father
+pp.eacdfcfd	parent
+pp.0ba81191	daughter
+pp.e0363a7b	son
+pp.e5a0205d	child
+pp.3799e184	cousin
+pp.03285dfc	wife
+pp.9d2ee900	husband
+pp.4d340f1a	spouse
+pp.f0d1a827	girlfriend
+pp.d3eb718d	boyfriend
+pp.3e53464e	ex-wife
+pp.dab92efa	ex-husband
 pp.b5410655	ex-girlfriend
 pp.2ebad617	ex-boyfriend
 pp.64bd38f2	and 
@@ -322,7 +350,3 @@ pp.3decb54b	I'm testing everything you sell me now. Don't take it personally.
 pp.bc3a3a1f	Last time the label lied. Let's see what this one says.
 pp.3ab0167a	I brought my own test strips. You know why.
 pp.33db0df5	You sold me tap water with a nice sticker on it. I haven't forgotten.
-pp.8c78a372	Same prices as last time? Or are you feeling greedy again?
-pp.20e05264	I checked what you charged me last time. I know what that stuff's worth.
-pp.da78aa37	Let's keep it honest today. I still remember the last deal.
-pp.ca4862b8	You squeezed me last time. I'm only here because the next shop's worse.

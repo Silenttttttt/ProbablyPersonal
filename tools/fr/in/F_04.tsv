@@ -36,8 +36,10 @@ pp.b0db6938	 days
 pp.a226e491	. Keep the power service paid: a lit shop turns half of them away.
 pp.fbaa2225	 is keeping its people away from you for 
 pp.9a1dce26	 more day(s).
-pp.0dec8721	 gets out of holding in 
-pp.e83ab0ad	 day(s), and holds a grudge.
+pp.3263fcaa	{0} is due out of holding today, and holds a grudge.
+pp.ca2ca602	{0} is due out of holding today.
+pp.73b1c860	{0} gets out of holding in {1} day(s), and holds a grudge.
+pp.7cbe5698	{0} gets out of holding in {1} day(s).
 pp.b3214089	Security is tracing waste barrels. Any still in your shop in 
 pp.c8774c02	 day(s) can be found.
 pp.f2c2b9b1	That lover you armed is asking where a certain someone sleeps. It will not end quietly.
@@ -209,5 +211,3 @@ pp.4b333ceb	Billy left without a word. Nobody on the corridor has seen him since
 pp.a7ecb434	Security hiring in the Lower Levels
 pp.6d0d708d	Security is taking on night-shift guards from the Lower Levels. No experience needed. A bunk and two meals a day come with the badge.
 pp.90a12733	You fed Billy again, after everything. He said he'd pay you back one day, and left before you could answer.
-pp.29fd54a7	You're the only one who ever gave me anything. Would you put your name down for me?
-pp.8ec253bd	You told me to get a job. Well. They want someone to vouch for me.

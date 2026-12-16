@@ -343,6 +343,17 @@ public static class DebugChannel
                 int fixedN = PrintedBottleRepairPatch.Repair();
                 return "printed bottle shabby: " + ItemFeatureHelper.IsShabby(printed) + "; planted old shabby bottle: " + before + " -> repaired " + fixedN + ", still shabby: " + ItemFeatureHelper.IsShabby(old);
             }
+            case "jail":
+            {
+                // jail <grudge 0|1> <name>: put a living person in holding for 4 days.
+                string[] a = rest.Split(new[] { ' ' }, 2);
+                Person jp = People.State.All.Values.FirstOrDefault(q => q.Fate != People.Dead && q.Name != null && q.Name.StartsWith(a[1], StringComparison.OrdinalIgnoreCase));
+                if (jp == null) return "nobody";
+                jp.Fate = People.Jailed;
+                jp.ReleaseDay = People.Today() + 4;
+                jp.Grudge = a[0] == "1";
+                return jp.Name + " jailed, grudge " + jp.Grudge;
+            }
             case "addface":
             {
                 // addface <creator>: act like a mod that adds a new face to the
@@ -703,6 +714,7 @@ public static class DebugChannel
         { "thief", StoreClientList.CreateThief },
         { "rebel", StoreClientListRev.CreateRevolutionaryBuyer },
         { "sickchild", StoreClientListTier.CreateSickChildCaretaker },
+        { "infodealer", StoreClientListInformation.CreateShadyCustomer },
         { "miner", StoreClientList.CreateMiner },
         { "lover", StoreClientListMinor.CreateLover },
         { "addict", StoreClientListTierSubstance.CreateDesperateAddict },
