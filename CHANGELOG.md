@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.84
+- **A promised or kind-price sale no longer counts as "paid full price".** After "I'll see what I can do" (-20%) or "Food at cost" (-40%), the follow-up still said they heard your word and then paid full price, because the record compared what they paid with the already discounted price. It now compares with the price before the discount. Thanks to Senpai.
+
 ## 1.0.83
 - **The information dealer only says someone holds a grudge when they do.** The briefing said "gets out of holding in N days, and holds a grudge" about everyone in holding, including people jailed over a feud who have nothing against you. Now only those who really hold a grudge get that, and they're listed first; someone due out today says so instead of "in 0 days". Thanks to Senpai.
 

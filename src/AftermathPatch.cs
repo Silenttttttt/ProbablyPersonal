@@ -736,6 +736,17 @@ public static class Aftermath
         }
     }
 
+    // The item's value without the plea discounts (your word -20%, kind price
+    // -40%), so a promised or kind sale doesn't count as "paid full price".
+    private static long WorthBeforePlea(GameItem item)
+    {
+        long worth = item.GetCurrentValue();
+        int off = 0;
+        if (item.FindItemFeatureByID("mc_promise_price") != null) off += PleaTalk.PromisePercent;
+        if (item.FindItemFeatureByID("mc_kind_price") != null) off += PleaTalk.KindPercent;
+        return off > 0 && off < 100 ? worth * 100 / (100 - off) : worth;
+    }
+
     private static void RecordAid(StoreClient c, GameItem item, int price, bool given)
     {
         AidRecord aid;
@@ -762,7 +773,7 @@ public static class Aftermath
         {
             aid.Paid += value;
             long worth = 0;
-            ModSafety.Try("Aftermath.Fair", () => worth = item.GetCurrentValue());
+            ModSafety.Try("Aftermath.Fair", () => worth = WorthBeforePlea(item));
             aid.Fair += (int)Math.Max(value, worth);
         }
 
