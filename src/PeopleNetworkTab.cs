@@ -194,6 +194,14 @@ public static class PeopleNetwork
 
         Frames.Clear();
         _font = m.totalWealthTMP != null ? m.totalWealthTMP.font : null;
+        // Chinese, Japanese and Korean need the game's font for that script:
+        // the tablet's own font has no such glyphs and the text came out blank.
+        TMP_FontAsset script = null;
+        ModSafety.Try("People.ScriptFont", () => script = ScriptFont());
+        if (script != null)
+        {
+            _font = script;
+        }
         ModSafety.Try("People.DedupeFaces", People.DedupeFaces);
         Dictionary<string, Person> all = People.State.All;
         GameObject area = New("Area", _section.transform, AreaTopLeft, AreaSize, centred: true);
@@ -973,6 +981,19 @@ public static class PeopleNetwork
         rt.anchoredPosition = topLeft;
         rt.sizeDelta = size;
         return go;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static TMP_FontAsset ScriptFont()
+    {
+        UnityEngine.Localization.Locale locale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
+        string code = locale != null ? locale.Identifier.Code : null;
+        if (FontLoader.Instance == null || string.IsNullOrEmpty(code) || !(code.StartsWith("zh") || code.StartsWith("ja") || code.StartsWith("ko")))
+        {
+            return null;
+        }
+
+        return FontLoader.Instance.GetFontByRole(FontLoader.FontRole.Noto_Sans, locale);
     }
 
     private static TextMeshProUGUI Text(Transform parent, string s, float size, Color color, Vector2 topLeft, Vector2 box, TextAlignmentOptions align)

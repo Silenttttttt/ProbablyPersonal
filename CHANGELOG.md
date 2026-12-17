@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.87
+- **The People tab shows Chinese, Japanese and Korean text.** It drew everything in the tablet's Western font, which has no such characters, so in Chinese the tabs, the search box and the details came out blank. It now uses the game's own font for the language. Thanks to Simba.
+
 ## 1.0.86
 - **Spanish fixes from FastWey.** Scavengers are now "residueros" everywhere, the word the game's own Spanish uses, instead of "chatarreros" (bulletins, junker lines, Billy's crew, the field manual).
 - **The chemicals bulletin says what it counts.** "No chemicals or narcotics to Lower Levels residents" also covers anything with a chemical purity, even medicine; the slip now says so, in every language. Thanks to FastWey.
