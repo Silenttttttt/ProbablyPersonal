@@ -785,7 +785,7 @@ public static class DebugChannel
         StringBuilder sb = new StringBuilder();
         foreach (Person p in all.Take(80))
         {
-            sb.AppendLine(People.Describe(p) + " | " + p.Sprite + " | visits " + p.Visits + " trust " + p.GoodTrades + " (" + Math.Round(p.TrustXp, 2) + ") | " + People.Standing(p) + " | fate " + p.Fate + (p.AugDay >= 0 ? " | TAKEN day " + p.AugDay : "") + (p.FakeCount > 0 ? " | fakes " + p.FakeCount + " owes " + p.FakeDebt + (p.FakeDenied ? " DENIED" : "") : "") + (p.TabDebt > 0 ? " | tab " + p.TabDebt + " due " + p.TabDueDay + " misses " + p.TabMisses : "") + " | links " + (p.Links != null ? p.Links.Count : 0));
+            sb.AppendLine(People.Describe(p) + " | " + p.Sprite + " | visits " + p.Visits + " trust " + p.GoodTrades + " (" + Math.Round(p.TrustXp, 2) + ") | " + People.Standing(p) + " | fate " + p.Fate + (p.AugDay >= 0 ? " | TAKEN day " + p.AugDay : "") + (p.FakeCount > 0 ? " | fakes " + p.FakeCount + " owes " + p.FakeDebt + (p.FakeDenied ? " DENIED" : "") : "") + (p.TabDebt > 0 ? " | tab " + p.TabDebt + " due " + p.TabDueDay + " misses " + p.TabMisses : "") + (p.ConDay >= 0 ? " | conned day " + p.ConDay : "") + (p.Grudge ? " | GRUDGE" : "") + (!string.IsNullOrEmpty(p.PleaWord) ? " | plea " + p.PleaWord : "") + " | links " + (p.Links != null ? p.Links.Count : 0));
             if (p.Links != null && p.Links.Count > 0 && p.Links.Count < 12)
             {
                 sb.AppendLine("   ties: " + string.Join(", ", p.Links.Where(l => l != null && l.To != null && People.State.All.ContainsKey(l.To)).Select(l =>

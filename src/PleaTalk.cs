@@ -823,6 +823,19 @@ public static class PleaTalk
                     return false;
                 }
 
+                if (p != null && p.ConDay >= 0)
+                {
+                    // They conned you with a sob story before: nobody blames
+                    // you for not believing them again. No reputation hit, no
+                    // grudge, and their people don't turn on you over it.
+                    Remember(p, "cold", null);
+                    Notice.Log(Pron.Fill(who, One(
+                        who + Tr.T(" conned you with a hard-luck story before. You told {them} it wasn't your problem, and nobody blames you for it."),
+                        Tr.T("\"Not my problem\", you told ") + who + Tr.T(". After the last story {they} sold you, people understand."),
+                        who + Tr.T(" tried to repeat your \"not my problem\" around the deck. Everyone remembers how {they} conned you, so it went nowhere."))) + fewer, Notice.Neutral);
+                    return false;
+                }
+
                 {
                     int hit = trait == "connected" ? -4 : trait == "flush" ? -1 : -2;
                     Rep.Mod(fac, hit, false);
@@ -968,6 +981,12 @@ public static class PleaTalk
 
     // How what you said colours their outcome line: reputation scaling (in
     // percent, for gains and for losses) and a short line saying why.
+    private static bool Conned(AidRecord aid)
+    {
+        Person p = aid != null ? Aftermath.PersonFor(aid) : null;
+        return p != null && p.ConDay >= 0;
+    }
+
     public static void Tone(AidRecord aid, bool helped, out int gainPct, out int lossPct, out string tail)
     {
         gainPct = 100;
@@ -981,6 +1000,11 @@ public static class PleaTalk
                 {
                     gainPct = 50;
                     tail = One(Tr.T(" After \"not my problem\", the credit was halved."), Tr.T(" People still remember you said it wasn't your problem (half credit)."), Tr.T(" Kind help, cold words: half the goodwill."), Tr.T(" \"Not my problem\" took the shine off it (half credit)."));
+                }
+                else if (Conned(aid))
+                {
+                    lossPct = 0;
+                    tail = One(Tr.T(" {They} had conned you before, so nobody blames you for turning {them} away."), Tr.T(" After the last story {they} sold you, nobody holds your no against you."));
                 }
                 else
                 {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.85
+- **Turning away someone who conned you isn't held against you.** If someone already conned you with a hard-luck story and comes back asking for help, "Not my problem" no longer costs reputation, makes them hold a grudge or turns their people against you; nobody blames you for not believing them again. Their later outcome line says so too. It still counts as the "not my problem" answer, and still means fewer people come asking that week. Thanks to Senpai.
+
 ## 1.0.84
 - **A promised or kind-price sale no longer counts as "paid full price".** After "I'll see what I can do" (-20%) or "Food at cost" (-40%), the follow-up still said they heard your word and then paid full price, because the record compared what they paid with the already discounted price. It now compares with the price before the discount. Thanks to Senpai.
 
