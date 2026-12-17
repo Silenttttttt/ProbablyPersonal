@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.86
+- **Spanish fixes from FastWey.** Scavengers are now "residueros" everywhere, the word the game's own Spanish uses, instead of "chatarreros" (bulletins, junker lines, Billy's crew, the field manual).
+- **The chemicals bulletin says what it counts.** "No chemicals or narcotics to Lower Levels residents" also covers anything with a chemical purity, even medicine; the slip now says so, in every language. Thanks to FastWey.
+
 ## 1.0.85
 - **Turning away someone who conned you isn't held against you.** If someone already conned you with a hard-luck story and comes back asking for help, "Not my problem" no longer costs reputation, makes them hold a grudge or turns their people against you; nobody blames you for not believing them again. Their later outcome line says so too. It still counts as the "not my problem" answer, and still means fewer people come asking that week. Thanks to Senpai.
 

@@ -35,7 +35,7 @@ public static class Bulletins
     {
         switch (rule)
         {
-            case "chem_ll": return Tr.T("No chemicals or narcotics to Lower Levels residents.");
+            case "chem_ll": return Tr.T("No chemicals or narcotics to Lower Levels residents (anything with a chemical purity counts, even medicine).");
             case "water_tested": return Tr.T("All water sold must be tested first.");
             case "no_arms": return Tr.T("No weapons or ammunition sold to anyone but Security.");
             case "bm_curfew": return Tr.T("Black Market curfew: no trade with Black Market customers.");
