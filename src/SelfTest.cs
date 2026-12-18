@@ -528,7 +528,21 @@ public static class SelfTest
                 return;
             }
 
-            if (gap >= 2f && clear >= 0f)
+            if (PeopleHeaderPatch.HeaderOwnedElsewhere())
+            {
+                // Another mod sizes the name (its box sits a few points into
+                // the line under it by design): what matters is one line,
+                // clear of the bar.
+                if (frame.clientSubtitle.textInfo.lineCount == 1 && clear >= -1f && gap >= -6f)
+                {
+                    Pass("header.layout", detail + " (another mod lays out the header)");
+                }
+                else
+                {
+                    Fail("header.layout", detail + " (another mod lays out the header; details should be one line clear of the bar)");
+                }
+            }
+            else if (gap >= 2f && clear >= 0f)
             {
                 Pass("header.layout", detail);
             }

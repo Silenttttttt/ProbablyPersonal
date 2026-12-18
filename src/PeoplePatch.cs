@@ -3312,6 +3312,17 @@ public static class PeopleHeaderPatch
                 }
             }
 
+            // Another mod lays out this header (Better Cashier keeps the name
+            // at its own size and the details on one short line, and re-applies
+            // that every few frames): leave the name and the rects to it, and
+            // keep the details to that one line.
+            bool foreign = HeaderOwnedElsewhere();
+            if (foreign && vanilla.Length > 0)
+            {
+                line += " · " + vanilla;
+                vanilla = "";
+            }
+
             string tail = Marker + (vanilla.Length > 0 ? "\n<size=85%><color=#5E5A52>" + vanilla + "</color></size>" : "");
 
             // Too many tags for the room above the section bar: drop the least
@@ -3321,7 +3332,7 @@ public static class PeopleHeaderPatch
             {
                 sub.text = Styled(string.Join(" · ", parts.ToArray())) + tail;
                 int drop = parts.Count > 3 ? Expendable(parts) : -1;
-                if (Layout(___frame, sub, drop < 0) || drop < 0)
+                if ((foreign ? OneLine(sub, drop < 0) : Layout(___frame, sub, drop < 0)) || drop < 0)
                 {
                     break;
                 }
@@ -3349,7 +3360,7 @@ public static class PeopleHeaderPatch
 
     // A bigger name, then the details directly under it, all fitted above the
     // section bar. Measured from the bar itself, so extra lines push the name
-    // up instead of spilling over it. Base sizes are remembered so repeated
+    // up instead of spilling over it. The base size is fixed, so repeated
     // refreshes do not compound.
     // Which tag to give up first: why they came, then "New face", then their
     // trait; what they hold against you (grudges, wanted, fakes) goes last.
@@ -3398,6 +3409,64 @@ public static class PeopleHeaderPatch
         return false;
     }
 
+    private static bool? _foreignHeader;
+
+    // Whether another mod also patches the header layout.
+    internal static bool HeaderOwnedElsewhere()
+    {
+        if (_foreignHeader == null)
+        {
+            bool found = false;
+            ModSafety.Try("People.ForeignHeader", () =>
+            {
+                HarmonyLib.Patches info = HarmonyLib.Harmony.GetPatchInfo(HarmonyLib.AccessTools.Method(typeof(NegociationUIManager), "RefreshClientHeader"));
+                found = info != null && info.Postfixes.Concat(info.Prefixes).Any(x => x.owner != ModPatches.Owner);
+            });
+            _foreignHeader = found;
+        }
+
+        return _foreignHeader.Value;
+    }
+
+    // The details on the one line another mod's header leaves them, in the
+    // width it gives: false when they don't fit and shrinking wasn't allowed.
+    private static bool OneLine(TMPro.TextMeshProUGUI sub, bool shrink)
+    {
+        sub.gameObject.SetActive(true);
+        if (sub.text.IndexOf('\n') >= 0)
+        {
+            sub.text = sub.text.Replace("\n", "  ");
+        }
+
+        float w = sub.rectTransform.rect.width;
+        if (w < 50f)
+        {
+            return true;
+        }
+
+        sub.enableAutoSizing = false;
+        sub.enableWordWrapping = false;
+        // Overflow, not Ellipsis: the line is a little taller than the 22
+        // the other mod gives it, and Ellipsis drops a line that doesn't fit
+        // its height, leaving nothing. Its width is fitted below.
+        sub.overflowMode = TMPro.TextOverflowModes.Overflow;
+        sub.margin = UnityEngine.Vector4.zero;
+        sub.fontSize = 15f;
+        float wide = sub.GetPreferredValues(sub.text, 100000f, 0f).x;
+        if (wide <= w)
+        {
+            return true;
+        }
+
+        if (!shrink && 15f * w / wide < 12f)
+        {
+            return false;
+        }
+
+        sub.fontSize = Math.Max(11f, 15f * w / wide);
+        return true;
+    }
+
     // Returns false when the details don't fit at full size and shrinking
     // wasn't allowed (the caller then drops a tag and tries again).
     private static bool Layout(NegotiationTabletFrame frame, TMPro.TextMeshProUGUI sub, bool shrink)
@@ -3408,18 +3477,29 @@ public static class PeopleHeaderPatch
             return true;
         }
 
-        float[] remembered;
-        if (!BaseSize.TryGetValue(name, out remembered))
-        {
-            remembered = new[] { name.fontSize };
-            BaseSize.Add(name, remembered);
-        }
-
-        float nameBase = remembered[0] > 0f ? remembered[0] : 20f;
+        // A fixed base, the game's own name size (22): reading it off the
+        // text worked until another mod set it first (Better Cashier: 36,
+        // which another 40% pushed the details under the section bar).
+        float nameBase = 22f;
         name.enableAutoSizing = false;
         name.fontSize = nameBase * 1.4f;
         name.fontStyle = TMPro.FontStyles.Bold;
         float nameH = nameBase * 1.4f * 1.3f;
+        // One line, shrunk if a long name doesn't fit: wrapping put a second
+        // line of the name over the details.
+        float nameW = 530f;
+        name.enableWordWrapping = false;
+        name.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+        Action fitName = () =>
+        {
+            float wide = name.GetPreferredValues(name.text, 100000f, 0f).x;
+            if (wide > nameW && wide > 0f)
+            {
+                name.fontSize = Math.Max(nameBase * 0.8f, name.fontSize * nameW / wide);
+                nameH = name.fontSize * 1.3f;
+            }
+        };
+        fitName();
 
         // Where the section bar starts, measured in the name's parent (the
         // units the game itself lays the name out in).
@@ -3442,7 +3522,7 @@ public static class PeopleHeaderPatch
         // shown smaller, and text measured wider than it renders wraps into
         // more lines than planned and runs under the section bar.
         float Width = 500f;
-        WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, 530f, nameH);
+        WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, nameW, nameH);
         UnityEngine.RectTransform measureParent = sub.rectTransform.parent as UnityEngine.RectTransform;
         if (measureParent != null)
         {
@@ -3465,9 +3545,14 @@ public static class PeopleHeaderPatch
         if (subH > room)
         {
             // Tight: a slightly smaller name leaves the details more room.
-            name.fontSize = nameBase * 1.2f;
-            nameH = nameBase * 1.2f * 1.3f;
-            WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, 530f, nameH);
+            if (name.fontSize > nameBase * 1.2f)
+            {
+                name.fontSize = nameBase * 1.2f;
+                nameH = nameBase * 1.2f * 1.3f;
+            }
+
+            fitName();
+            WildNetworkUI.SetRect(name.rectTransform, 48f, 70f, nameW, nameH);
             room = bottom - TopLimit - nameH - Gap;
         }
         if (!shrink)
@@ -3497,7 +3582,7 @@ public static class PeopleHeaderPatch
 
         float nameTop = Math.Max(TopLimit, Math.Min(70f, bottom - subH - Gap - nameH));
         float subTop = nameTop + nameH + Gap;
-        WildNetworkUI.SetRect(name.rectTransform, 48f, nameTop, 530f, nameH);
+        WildNetworkUI.SetRect(name.rectTransform, 48f, nameTop, nameW, nameH);
 
         // Put the details right under the name, in the subtitle's own parent.
         UnityEngine.Vector3[] nc = new UnityEngine.Vector3[4];
@@ -3532,9 +3617,6 @@ public static class PeopleHeaderPatch
         UnityEngine.Vector3 local = parent.InverseTransformPoint(world);
         return parent.rect.yMax - local.y;
     }
-
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<TMPro.TextMeshProUGUI, float[]> BaseSize =
-        new System.Runtime.CompilerServices.ConditionalWeakTable<TMPro.TextMeshProUGUI, float[]>();
 
     // Line 1: what they do (bold) and who they belong to. Line 2: what
     // matters about them, each tag coloured by meaning.

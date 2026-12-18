@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.88
+- **Works with Better Cashier.** Better Cashier sets the customer's name in the trade window at its own size and keeps it there; the mod enlarged that again and pushed the line under it (job, faction, trust, grudges) under the section bar, over the items. When another mod lays out that header now, the mod leaves the name to it and fits its details on the one line it leaves. Without such a mod the header looks as before. Thanks to Spotty.
+- **A long name stays on one line** in the trade window, shrinking a little if it must, instead of wrapping over the details.
+- **"Kind price (-40%)" no longer reads "(-40%) (-40%)"**, nor "Your word (-20%)": the game adds the percentage itself.
+
 ## 1.0.87
 - **The People tab shows Chinese, Japanese and Korean text.** It drew everything in the tablet's Western font, which has no such characters, so in Chinese the tabs, the search box and the details came out blank. It now uses the game's own font for the language. Thanks to Simba.
 

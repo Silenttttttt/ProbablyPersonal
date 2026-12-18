@@ -120,7 +120,7 @@ public static class PleaTalk
         string promise = empty ? Tr.T("I'll see what I can do.") : Tr.T("I'll see what I can do. (-") + PromisePercent + "%)";
         Dialogue promiseNext = Reply(id, "promise", p);
         promiseNext.SetText("PLAYER", promise);
-        Option vow = new Option { Icon = "ok", Label = promise, Next = promiseNext, Act = () => { Set(id, "promise"); if (!empty) Discount(c, PromisePercent, "mc_promise_price", Tr.T("Your word (-") + PromisePercent + "%)"); }, Keep = empty ? 50 : 90 };
+        Option vow = new Option { Icon = "ok", Label = promise, Next = promiseNext, Act = () => { Set(id, "promise"); if (!empty) Discount(c, PromisePercent, "mc_promise_price", Tr.T("Your word")); }, Keep = empty ? 50 : 90 };
         Option more = new Option { Icon = "question", Label = MoreLabel, Next = MoreAbout(c), Act = () => Set(id, "asked"), Keep = 10 };
         opts.Add(more);
 
@@ -420,7 +420,7 @@ public static class PleaTalk
     private static void KindPrice(StoreClient c, string id)
     {
         Set(id, "kind");
-        Discount(c, KindPercent, "mc_kind_price", Tr.T("Kind price (-") + KindPercent + "%)");
+        Discount(c, KindPercent, "mc_kind_price", Tr.T("Kind price"));
     }
 
     // Whatever they'd buy (the game's own check), so it matches their needs exactly.
