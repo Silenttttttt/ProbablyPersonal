@@ -36,7 +36,7 @@ public static class Bulletins
         switch (rule)
         {
             case "chem_ll": return Tr.T("No chemicals or narcotics to Lower Levels residents (anything with a chemical purity counts, even medicine).");
-            case "water_tested": return Tr.T("All water sold must be tested first.");
+            case "water_tested": return Tr.T("All water sold must be tested today.");
             case "no_arms": return Tr.T("No weapons or ammunition sold to anyone but Security.");
             case "bm_curfew": return Tr.T("Black Market curfew: no trade with Black Market customers.");
             case "rationing": return Tr.T("Food rationing: no more than three food items per customer.");
@@ -61,6 +61,8 @@ public static class Bulletins
     public static void Load(Dictionary<string, string> modData)
     {
         State = new BulletinState();
+        int loaded = People.Today();
+        LoadDay = loaded > 0 ? loaded : -1;
         string json;
         if (modData.TryGetValue(SaveKey, out json) && !string.IsNullOrEmpty(json))
         {
@@ -78,6 +80,7 @@ public static class Bulletins
     public static void Reset()
     {
         State = new BulletinState();
+        LoadDay = -1;
     }
 
     // Each morning: settle yesterday's, post today's.
@@ -89,6 +92,11 @@ public static class Bulletins
         }
 
         int today = People.Today();
+        if (LoadDay < 0)
+        {
+            LoadDay = today;
+        }
+
         if (State.Day == today)
         {
             return;
@@ -155,15 +163,107 @@ public static class Bulletins
         return id.IndexOf("scav", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("junk", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
+    // "Tested first" means tested today: the order is for today only, and a
+    // test from last week says nothing about today. The game's own checks
+    // (flashlight, testing strip) note the day here. Water whose test day
+    // isn't known (tested before this session, or bought already labelled)
+    // counts as tested only on the day the save was loaded.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, int[]> TestDay =
+        new System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, int[]>();
+    public static int LoadDay = -1;
+
+    public static void OnTested(GameItem item)
+    {
+        if (item == null)
+        {
+            return;
+        }
+
+        int[] day;
+        if (TestDay.TryGetValue(item, out day))
+        {
+            day[0] = People.Today();
+        }
+        else
+        {
+            TestDay.Add(item, new[] { People.Today() });
+        }
+
+        Unflag(item);
+    }
+
+    private static bool IsWater(GameItem item)
+    {
+        return (item.IsTag("WATER") || Any(item, "WATER", "WATER_RATION")) && item.IsTag("LIQUID_CONTAINER_TAG") && !WaterHelper.IsEmpty(item);
+    }
+
     private static bool Untested(GameItem item)
     {
-        if (!(item.IsTag("WATER") || Any(item, "WATER", "WATER_RATION")) || !item.IsTag("LIQUID_CONTAINER_TAG") || WaterHelper.IsEmpty(item))
+        if (!IsWater(item))
         {
             return false;
         }
 
         ItemFeature f = WaterFeatureHelper.GetWaterFeature(item);
-        return f != null && !f.IsFeatureDiscovered() && !f.IsExposed();
+        if (f == null)
+        {
+            return false;
+        }
+
+        int today = People.Today();
+        int[] day;
+        if (TestDay.TryGetValue(item, out day))
+        {
+            return day[0] != today;
+        }
+
+        return (!f.IsFeatureDiscovered() && !f.IsExposed()) || (LoadDay >= 0 && LoadDay != today);
+    }
+
+    public const string FlagId = "mc_not_tested_today";
+
+    public static string DebugWater(GameItem item)
+    {
+        ItemFeature f = WaterFeatureHelper.GetWaterFeature(item);
+        int[] day;
+        bool known = TestDay.TryGetValue(item, out day);
+        return item.GetDisplayName() + ": water " + IsWater(item) + ", purity feature " + (f != null) + (f != null ? " discovered " + f.IsFeatureDiscovered() + " exposed " + f.IsExposed() : "")
+            + ", test day " + (known ? day[0].ToString() : "unknown") + ", load day " + LoadDay + ", untested today " + Untested(item) + ", flag " + (item.FindItemFeatureByID(FlagId) != null);
+    }
+
+    // While the water order is up, untested water put on the counter says so.
+    private static void Flag(GameItem item, StoreClient c)
+    {
+        if (item == null || !Active() || State.Rule != "water_tested" || !GeneralHelper.IsItemOwned(item) || item.FindItemFeatureByID(FlagId) != null || !Untested(item))
+        {
+            return;
+        }
+
+        ItemFeature f = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+        f.identifier = FlagId;
+        f.category = FlagId;
+        // Under Condition, beside the water's purity, and with no "(0%)": it
+        // says something about the bottle, not its price.
+        f.valueStage = ItemFeature.ValueStage.Innate;
+        f.SetPublicDisplay(Tr.T("Not tested today"));
+        f.SetActualDisplay(Tr.T("Not tested today"));
+        f.isFeatureMatch = true;
+        f.SetPreExposedValueMod(0);
+        item.AddItemFeature(f);
+    }
+
+    private static void Unflag(GameItem item)
+    {
+        ModSafety.Try("Bulletins.Unflag", () => item.RemoveItemFeatureByID(FlagId));
+    }
+
+    // An item put on the counter for the customer (the game's own step that
+    // adds a customer's price changes): flag it while the water order is up.
+    public static void OnCounter(GameItem item)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        StoreClient c = store != null && store.currentClientInstance != null ? store.currentClientInstance.GetClientBlueprint() : null;
+        Flag(item, c);
     }
 
     // You sold this item to this customer.
@@ -264,7 +364,11 @@ public static class Bulletins
     // Debug: bulletin [rule]
     public static string Debug(string rest)
     {
-        if (rest != null && rest.StartsWith("streak "))
+        if (rest != null && rest.StartsWith("loadday "))
+        {
+            int.TryParse(rest.Substring(8), out LoadDay);
+        }
+        else if (rest != null && rest.StartsWith("streak "))
         {
             int n;
             int.TryParse(rest.Substring(7), out n);
@@ -277,7 +381,7 @@ public static class Bulletins
             State.Broken = 0;
         }
 
-        return "bulletin day " + State.Day + ", rule " + (State.Rule ?? "none") + " (" + Text(State.Rule ?? "") + "), broken " + State.Broken + ", clean streak " + State.CleanStreak + ", active " + Active();
+        return "bulletin day " + State.Day + ", rule " + (State.Rule ?? "none") + " (" + Text(State.Rule ?? "") + "), broken " + State.Broken + ", clean streak " + State.CleanStreak + ", active " + Active() + ", load day " + LoadDay;
     }
 }
 
@@ -308,6 +412,53 @@ public static class BulletinBuyPatch
             StoreClient c = __instance.currentClientInstance != null ? __instance.currentClientInstance.GetClientBlueprint() : null;
             Bulletins.OnBought(gameItem, c);
         });
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(ItemFeature), "GetFormattedFakeModifier")]
+public static class BulletinFlagTextPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ItemFeature __instance, ref string __result)
+    {
+        if (__instance != null && __instance.identifier == Bulletins.FlagId)
+        {
+            __result = "";
+        }
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(GameItem), "OnAddedToWeightedArea")]
+public static class BulletinCounterPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem __instance)
+    {
+        ModSafety.Try("BulletinCounterPatch", () => Bulletins.OnCounter(__instance));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(WaterFeatureHelper), "HandleWaterCheckFlashlight")]
+public static class BulletinFlashlightPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem targetGameItem)
+    {
+        ModSafety.Try("BulletinFlashlightPatch", () => Bulletins.OnTested(targetGameItem));
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(WaterFeatureHelper), "HandleWaterCheckTestingStrip")]
+public static class BulletinStripPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem targetGameItem)
+    {
+        ModSafety.Try("BulletinStripPatch", () => Bulletins.OnTested(targetGameItem));
     }
 }
 

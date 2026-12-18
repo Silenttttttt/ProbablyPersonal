@@ -583,8 +583,11 @@ public static class Infection
         }
     }
 
-    // The paper and a notice when the aug presence climbs: 50, 70, 85, 95.
-    private static readonly int[] Bands = { 50, 70, 85, 95 };
+    // How far the augs have spread is never shown as a number: the corridor
+    // talks about it more and more (TalkPatch), the paper runs a story each
+    // time it gets worse, and the morning report passes on what people say.
+    // When it eases off, people say that too.
+    private static readonly int[] Bands = { 20, 35, 50, 65, 80, 90, 95 };
 
     public static void Alerts()
     {
@@ -605,34 +608,74 @@ public static class Infection
         }
 
         AftermathState st = Aftermath.State;
-        if (band <= st.AugAlertBand)
+        int was = st.AugAlertBand;
+        // Saves from before 1.0.89 kept the old steps (50/70/85/95).
+        if (was > 0 && Array.IndexOf(Bands, was) < 0)
         {
-            st.AugAlertBand = band;
-            return;
+            was = Bands.Where(b => b <= was).DefaultIfEmpty(0).Max();
+        }
+
+        // Falling back under a step only counts once it is clearly under, so
+        // a reading that hovers at a step doesn't flip the story every day.
+        if (band < was && now > was - 5)
+        {
+            band = was;
         }
 
         st.AugAlertBand = band;
-        bool ends = Difficulty.Rules.augGameOverAtFullPresence || StartingPerk.IsAugMenace();
-        string tail = ends ? Tr.T(" At 100 they stop hiding and the station is theirs: the run ends.") : "";
-        switch (band)
+        if (band == was)
         {
-            case 50:
-                News.Add(Tr.T("Aug sightings double"), Tr.T("Security admits it is losing count of the augs on the Lower Levels. Shopkeepers are asked to scan before they serve."), 3);
-                break;
-            case 70:
-                News.Add(Tr.T("Augs walk the corridors"), Tr.T("Whole stairwells are said to be taken. Families are locking doors against their own relatives."), 4);
-                break;
-            case 85:
-                News.Add(Tr.T("Station on the brink"), Tr.T("Security calls the aug situation critical. Every one left walking brings the day they stop hiding closer."), 5);
-                break;
-            default:
-                News.Add(Tr.T("The augs are nearly in control"), Tr.T("Sources inside Security say the station could fall within days."), 5);
-                break;
+            return;
         }
 
-        Notice.Post(string.Format(Tr.T("Aug presence is at {0}%."), now),
-            string.Format(Tr.T("Aug presence is at {0}%. Each aug you let walk out raises it, each one you put down lowers it."), now) + tail,
-            band >= 85 ? Notice.Bad : Notice.Neutral);
+        if (band < was)
+        {
+            // Better than it was: one story, one line, whichever band it fell to.
+            News.Add(Tr.T("Fewer aug sightings"), Tr.T("Security reports fewer sightings this week. Shopkeepers who scan and refuse to serve augs are credited with holding the line."), 2);
+            Notice.Log(Tr.T("People in the corridor say it's been quieter: fewer neighbours \"not themselves\" this week."), Notice.Good);
+            return;
+        }
+
+        bool ends = Difficulty.Rules.augGameOverAtFullPresence || StartingPerk.IsAugMenace();
+        switch (band)
+        {
+            case 20:
+                News.Add(Tr.T("Neighbours \"not themselves\""), Tr.T("Residents report relatives who smile wrong and forget old jokes. Security asks shops to scan before they serve: every aug that walks out takes someone else, every one stopped is one fewer."), 3);
+                Notice.Log(Tr.T("A few customers mentioned someone they know acting strange lately."), Notice.Neutral);
+                break;
+            case 35:
+                News.Add(Tr.T("Aug sightings climb"), Tr.T("More reports of augs wearing familiar faces on the Lower Levels. Security says shops that let them walk are making it worse."), 3);
+                Notice.Log(Tr.T("The aug talk is spreading in the corridor. People look at each other a beat too long."), Notice.Neutral);
+                break;
+            case 50:
+                News.Add(Tr.T("Aug sightings double"), Tr.T("Security admits it is losing count of the augs on the Lower Levels. Shopkeepers are asked to scan before they serve."), 3);
+                Notice.Log(Tr.T("Everyone at the counter has an aug story now, and some of them are about people you know."), Notice.Neutral);
+                break;
+            case 65:
+                News.Add(Tr.T("Stairwells locked against augs"), Tr.T("Whole blocks are bolting their doors at night. Families are turning away their own relatives at the threshold."), 4);
+                Notice.Log(Tr.T("People are locking stairwells and checking each other's eyes. The corridor is afraid."), Notice.Bad);
+                break;
+            case 80:
+                News.Add(Tr.T("Augs walk the corridors"), ends
+                    ? Tr.T("Security calls the aug situation critical. Officers say privately that if the augs stop hiding, the station falls in a night.")
+                    : Tr.T("Security calls the aug situation critical. Patrols are doubled and still losing ground."), 5);
+                Notice.Log(Tr.T("Customers whisper that the augs barely bother hiding anymore. Every one that walks out of a shop brings it closer."), Notice.Bad);
+                break;
+            case 90:
+                News.Add(Tr.T("Station on the brink"), ends
+                    ? Tr.T("Sources inside Security say the station could fall within days. Every aug left walking brings the day they stop hiding closer.")
+                    : Tr.T("Sources inside Security say whole decks are lost. Every aug left walking makes it worse."), 5);
+                Notice.Log(Tr.T("The corridor has gone quiet. Nobody trusts anybody, and people talk about the augs as if they've already won."), Notice.Bad);
+                break;
+            default:
+                News.Add(Tr.T("The augs are nearly in control"), ends
+                    ? Tr.T("Security is preparing to seal the decks. If the augs come out of hiding now, there will be nothing left to seal.")
+                    : Tr.T("Security is sealing decks one by one. Nobody knows who is still themselves."), 5);
+                Notice.Log(ends
+                    ? Tr.T("People say it could happen any night now: the augs stop pretending, and the station is theirs.")
+                    : Tr.T("People say the augs hardly pretend anymore."), Notice.Bad);
+                break;
+        }
     }
 
     // Each morning.

@@ -121,7 +121,7 @@ pp.b544b414	 was arrested at a Lower Levels shop over a break-in, named by a wit
 pp.12a9b81d	 was arrested for the break-in.
 pp.def2afde	Security took {0} in on the witness's word and recovered {1}₵ for your {2}. {0} will be held for about {3} days.
 pp.de8ab163	No chemicals or narcotics to Lower Levels residents (anything with a chemical purity counts, even medicine).
-pp.43e789ae	All water sold must be tested first.
+pp.fa9ec7fb	All water sold must be tested today.
 pp.40425911	No weapons or ammunition sold to anyone but Security.
 pp.57209967	Black Market curfew: no trade with Black Market customers.
 pp.7fb04a7a	Food rationing: no more than three food items per customer.
@@ -133,6 +133,7 @@ pp.45b49ff6	Security bulletin
 pp.f7ea149d	By order of Station Security, for today only:
 pp.f132b72a	Breaches go on your file.
 pp.435eea11	Station Security has posted today's order for Lower Levels traders: {0}
+pp.2b5d837e	Not tested today
 pp.15a09089	That broke today's Security bulletin, and someone noticed. It's on your file.
 pp.746ff1b5	You broke today's Security bulletin ({0}) and it was reported. It's on your file.
 pp.d431778a	That broke today's Security bulletin. Nobody seems to have noticed.
@@ -247,4 +248,3 @@ pp.a62c560a	Hand over the shotgun. You'll get it back when this is cleared up.
 pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
 pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
 pp.b5398f7b	That weapon is evidence now. Hand it over.
-pp.51129f86	You're done carrying that. Hand it here.

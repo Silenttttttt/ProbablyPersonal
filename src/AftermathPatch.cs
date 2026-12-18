@@ -96,7 +96,7 @@ public sealed class AftermathState
     public Dictionary<string, int> SupplySold = new Dictionary<string, int>();     // last day you sold that kind of goods
     public Dictionary<string, int> SupplyPromised = new Dictionary<string, int>();
     public int FoodBankUntil = -1;   // food bank fed the corridor: no food thieves until this day
-    public int AugAlertBand;          // last aug presence warning given (50/70/85/95)
+    public int AugAlertBand;          // last aug presence step told (20/35/50/65/80/90/95; 50/70/85/95 before 1.0.89)
     public int ColdUntil = -1;       // "Not my problem." got around: half the people in need don't bother asking until this day
     public int FoodBankGiven;        // credits of food sold to the food bank, reported next morning
     public HashSet<string> WantedShown = new HashSet<string>();

@@ -284,7 +284,10 @@ public static class Faces
 
             // A repaint of a portrait (femaleEng8's hair stopped in a flat cut
             // above the shoulders; made-up faces whose head sat in the collar).
-            // Never over a portrait mod's version.
+            // Never over a portrait mod's version. A repainted face with a
+            // taken-over version (faceaug) needs that one redone from the
+            // repaint too (repaint + the implant pixels), or a taken person
+            // shows the old art (1.0.89: all 12 redone).
             if (kind == "fix")
             {
                 Sprite orig;

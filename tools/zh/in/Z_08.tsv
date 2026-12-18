@@ -1,3 +1,4 @@
+pp.2678cab2	...Right. Let's get this over with.
 pp.4029db83	Your prices, then. Quickly.
 pp.0b7f9e05	Fine. Let's trade. Carefully.
 pp.15873bf4	I'm still here. Don't make me regret it.
@@ -60,17 +61,34 @@ pp.981d0fcf	We should talk more. All of us. Together.
 pp.050f0a6b	Food tastes of nothing now. It's very efficient.
 pp.8710ac2e	Your eyes are tired. I could fix that.
 pp.127007e5	I remember what I liked to buy. I'll buy it. That is what I'd do.
-pp.349418e7	 At 100 they stop hiding and the station is theirs: the run ends.
+pp.89c8e875	Fewer aug sightings
+pp.de5f49b6	Security reports fewer sightings this week. Shopkeepers who scan and refuse to serve augs are credited with holding the line.
+pp.9f7d7643	People in the corridor say it's been quieter: fewer neighbours "not themselves" this week.
+pp.fd5d8032	Neighbours "not themselves"
+pp.7c8f21cd	Residents report relatives who smile wrong and forget old jokes. Security asks shops to scan before they serve: every aug that walks out takes someone else, every one stopped is one fewer.
+pp.e8e88e38	A few customers mentioned someone they know acting strange lately.
+pp.4b591e9d	Aug sightings climb
+pp.b0148b2e	More reports of augs wearing familiar faces on the Lower Levels. Security says shops that let them walk are making it worse.
+pp.6ab07125	The aug talk is spreading in the corridor. People look at each other a beat too long.
 pp.b676b76d	Aug sightings double
 pp.afd72218	Security admits it is losing count of the augs on the Lower Levels. Shopkeepers are asked to scan before they serve.
+pp.b20cbb29	Everyone at the counter has an aug story now, and some of them are about people you know.
+pp.fc845064	Stairwells locked against augs
+pp.da855e70	Whole blocks are bolting their doors at night. Families are turning away their own relatives at the threshold.
+pp.32cde307	People are locking stairwells and checking each other's eyes. The corridor is afraid.
 pp.0138253e	Augs walk the corridors
-pp.4e5d5f20	Whole stairwells are said to be taken. Families are locking doors against their own relatives.
+pp.1244d32a	Security calls the aug situation critical. Officers say privately that if the augs stop hiding, the station falls in a night.
+pp.bf89c51f	Security calls the aug situation critical. Patrols are doubled and still losing ground.
+pp.8582be49	Customers whisper that the augs barely bother hiding anymore. Every one that walks out of a shop brings it closer.
 pp.51dbc117	Station on the brink
-pp.609bdfc3	Security calls the aug situation critical. Every one left walking brings the day they stop hiding closer.
+pp.d9eb2aa0	Sources inside Security say the station could fall within days. Every aug left walking brings the day they stop hiding closer.
+pp.a60cb379	Sources inside Security say whole decks are lost. Every aug left walking makes it worse.
+pp.f270bb9a	The corridor has gone quiet. Nobody trusts anybody, and people talk about the augs as if they've already won.
 pp.dc840d17	The augs are nearly in control
-pp.783735f9	Sources inside Security say the station could fall within days.
-pp.852cf119	Aug presence is at {0}%.
-pp.30b93b3a	Aug presence is at {0}%. Each aug you let walk out raises it, each one you put down lowers it.
+pp.58b7aa65	Security is preparing to seal the decks. If the augs come out of hiding now, there will be nothing left to seal.
+pp.70134394	Security is sealing decks one by one. Nobody knows who is still themselves.
+pp.7b4c26c9	People say it could happen any night now: the augs stop pretending, and the station is theirs.
+pp.7116376b	People say the augs hardly pretend anymore.
 pp.4d44964a	Residents report relatives "not themselves"
 pp.bb1f53fa	Several Lower Levels families have come to Security saying a husband, a sister, a friend is suddenly not the person they knew. Security says it has no comment on augmentation rumours.
 pp.dd6c0e93	 has been acting strange lately. People who know them say they are not the same.
@@ -230,21 +248,3 @@ pp.acb3966f	Don't mind the fit. The uniform's... new issue. A bit roomy.
 pp.dacad4a1	My dad used to be a sergeant! Dale Mercer! Ask anyone!
 pp.a6b0b8e4	My dad's a sergeant! Dale Mercer! Ask him!
 pp.ac2cd14b	And the uniform's not even stolen! Some old guy named Billy sold it to me! Fifty credits and a hot meal!
-pp.e7f1c067	Billy. Of course it was.
-pp.3684e547	Mercer's kid? Then I know exactly which locker this came out of.
-pp.4c6b6ce2	Hey. Leroy. The guy in the uniform.
-pp.c201ffc8	Two weeks in holding, and a fine I'll be paying off till I'm forty.
-pp.b20a5067	You called them on me. I'd have called them too. I was wearing a fake badge in your shop.
-pp.10ef300c	All I ever wanted was the real one. Failed the entry twice. No reference.
-pp.a55c559c	Dad wrote me one in the end. First thing he ever wrote me. I start at the academy next week.
-pp.4b3993a1	Just wanted you to hear it from me.
-pp.039cad4d	Leroy came by out of holding. His father wrote him a reference after all: he starts at the academy.
-pp.318bf364	After I tried to con you? ...I won't forget this.
-pp.6bcdb5cb	You vouched for Leroy with Security. The fake inspector is going to the academy, on your word.
-pp.9cf70ed1	Not after that stunt.
-pp.4f9a108a	Yeah. Figured.
-pp.2184e73a	The Revolution doesn't ask for references. Maybe they'll have me.
-pp.13afefa2	You turned Leroy down. He's gone to the Revolution, who don't ask for references.
-pp.7df87d2a	Dad's on the docks now. His name's worth less than mine.
-pp.578633c2	Dad's a sergeant, and he won't write me one. Says it'd look like covering for family.
-pp.57bda157	You've got a business license. Would you vouch for me?

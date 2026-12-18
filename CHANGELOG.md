@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.89
+- **The aug spread is told by the station, not a number.** No more "Aug presence is at 56%" popup: as it climbs, the paper runs a story at each step (seven now, from the first "not themselves" rumours to Security sealing the decks), the morning report passes on what the corridor is saying, and customers bring the augs up more and more often (rumours, then fear, then panic). When it drops, people say it's been quieter. The rules (each aug that walks out spreads it, each one stopped is one fewer, and when it can end the run) are in the paper's stories.
+- **The water bulletin means tested today.** "All water sold must be tested today": water tested on an earlier day counts as untested again. While that order is up, untested water you put on the counter says "Not tested today" under Condition; a strip or flashlight test clears it. On the day you load a save, water already labelled counts as tested.
+- **Taken faces keep the fixed hair.** Twelve faces whose hair was repainted (it ended in a flat cut above the shoulders) still showed the old art once an aug took them over. Their taken versions are redone from the repaint.
+- **Grandpa Cheng's referral has a name.** Someone in a character's story the game only calls "Lower Level Citizen" was filed under that title; they get a name of their own like anyone else, and older saves rename them on their next visit.
+
 ## 1.0.88
 - **Works with Better Cashier.** Better Cashier sets the customer's name in the trade window at its own size and keeps it there; the mod enlarged that again and pushed the line under it (job, faction, trust, grudges) under the section bar, over the items. When another mod lays out that header now, the mod leaves the name to it and fits its details on the one line it leaves. Without such a mod the header looks as before. Thanks to Spotty.
 - **A long name stays on one line** in the trade window, shrinking a little if it must, instead of wrapping over the details.

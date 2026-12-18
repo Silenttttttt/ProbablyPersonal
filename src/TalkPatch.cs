@@ -272,6 +272,30 @@ public static class Talk
         { "Aug put down at corridor shop", Tr.L(new[] {
             "They say an aug walked in here wearing someone's face, and you shot it. The family thanked you. Can you imagine being thanked for that?",
             "That aug you shot... the family says it hadn't been him for days. I keep looking at my neighbours now." }) },
+        { "Neighbours \"not themselves\"", Tr.L(new[] {
+            "Did you see the paper? Relatives who smile wrong. I laughed, then I thought about my uncle.",
+            "Security wants shops to scan everyone now. Are you going to scan me?" }) },
+        { "Aug sightings climb", Tr.L(new[] {
+            "The paper says more augs every week. And that shops letting them walk make it worse. No pressure.",
+            "More aug sightings, they say. I've started counting the people I trust. It's a short list." }) },
+        { "Aug sightings double", Tr.L(new[] {
+            "Security's lost count of them, the paper says. That's the part that scares me.",
+            "Twice as many augs as last month. Whoever's letting them walk, I hope they sleep badly." }) },
+        { "Stairwells locked against augs", Tr.L(new[] {
+            "Our stairwell's bolted at night now. My neighbour's own son had to sleep in the corridor.",
+            "Families turning away family. That's where we are." }) },
+        { "Augs walk the corridors", Tr.L(new[] {
+            "Patrols doubled and they're still losing. I keep thinking about what happens when the augs stop hiding.",
+            "The paper says critical. Down here we just say it's bad." }) },
+        { "Station on the brink", Tr.L(new[] {
+            "Days, they say. The station could fall in days. And we're still here buying groceries.",
+            "If they stop pretending, it's over. Everyone knows it." }) },
+        { "The augs are nearly in control", Tr.L(new[] {
+            "Security's talking about sealing the decks. Sealing them with who inside?",
+            "Nearly in control. That's the headline. I keep reading it like it'll change." }) },
+        { "Fewer aug sightings", Tr.L(new[] {
+            "Fewer augs this week, the paper says. Shops scanning, people being careful. Maybe it works.",
+            "Quieter on my block lately. Nobody's celebrating yet." }) },
         { "Residents report relatives \"not themselves\"", Tr.L(new[] {
             "People keep saying their relatives come home wrong. Smiling too much. I don't sleep well anymore.",
             "Everyone's got a cousin who's \"not themselves\" lately. It's not funny anymore." }) },
@@ -390,6 +414,23 @@ public static class Talk
 
         return false;
     }
+
+    private static readonly string[] AugRumour =
+    Tr.L(new[] {
+        "My neighbour says her brother came back from the docks different. Probably nothing. Probably.",
+        "You hear the aug stories? I thought it was just talk, but people keep telling them.",
+        "Security put up scanner notices on our deck. Nobody reads them. Maybe they should.",
+        "Someone on my block forgot his own daughter's name. Says he's just tired."
+    });
+
+    private static readonly string[] AugPanic =
+    Tr.L(new[] {
+        "Half my block is gone. Not dead. Gone. They still walk around with the same faces.",
+        "Security's doubling patrols and it doesn't matter. They're everywhere. Are you even checking anymore?",
+        "If they stop hiding, it's over. That's what everyone says. Nobody says when.",
+        "I don't open my door after dark. Neither should you. Scan everyone, please.",
+        "My sister came by yesterday. I didn't let her in. I don't know if that makes me smart or a monster."
+    });
 
     private static readonly string[] AugFear =
     Tr.L(new[] {
@@ -599,6 +640,14 @@ public static class Talk
         Insert(c, said);
     }
 
+    // Debug: what this person might bring up, with weights.
+    public static string DebugOptions(Person p, StoreClient c)
+    {
+        List<Option> o = Gather(p, c);
+        int total = o.Sum(x => x.Weight);
+        return string.Join("\n", o.Select(x => x.Weight + "/" + total + "  " + (x.Pool.Length > 0 ? x.Pool[0] : "")).ToArray());
+    }
+
     private static readonly string[] HeardKilling =
     {
         Tr.T("Heard {kin} didn't walk out of here. I'll be quick."),
@@ -760,14 +809,14 @@ public static class Talk
     // What's been talked about today: a topic someone already brought up
     // isn't raised again by the next customer (two in a row about cousins
     // taken by augs). Aug fear and the "not themselves" story are one topic.
-    private static readonly HashSet<object> SaidToday = new HashSet<object>();
+    private static readonly Dictionary<object, int> SaidToday = new Dictionary<object, int>();
     private static int _saidDay = -1;
     private static readonly object AugTopic = new object();
 
     private static object Topic(string[] pool)
     {
         string[] residents;
-        if (pool == AugFear || (NewsTalk.TryGetValue("Residents report relatives \"not themselves\"", out residents) && pool == residents))
+        if (pool == AugFear || pool == AugRumour || pool == AugPanic || (NewsTalk.TryGetValue("Residents report relatives \"not themselves\"", out residents) && pool == residents))
         {
             return AugTopic;
         }
@@ -783,12 +832,30 @@ public static class Talk
             SaidToday.Clear();
         }
 
-        SaidToday.Add(Topic(pool));
+        object t = Topic(pool);
+        int n;
+        SaidToday.TryGetValue(t, out n);
+        SaidToday[t] = n + 1;
+    }
+
+    // How often a topic can come up in a day: once, except the augs, which
+    // people talk about more the further they spread (up to four times).
+    private static int Cap(object topic)
+    {
+        if (topic != AugTopic)
+        {
+            return 1;
+        }
+
+        PlayerStore store = PlayerStore.Instance;
+        int presence = store != null ? store.augPresence : 0;
+        return 1 + Math.Min(3, presence / 25);
     }
 
     private static void Add(List<Option> list, int weight, string[] pool, Dictionary<string, string> vars)
     {
-        if (_saidDay == People.Today() && SaidToday.Contains(Topic(pool)))
+        int n;
+        if (_saidDay == People.Today() && SaidToday.TryGetValue(Topic(pool), out n) && n >= Cap(Topic(pool)))
         {
             return;
         }
@@ -991,9 +1058,22 @@ public static class Talk
             }
         }
 
-        if (taken >= 2)
+        // The augs come up more the further they've spread (the game's aug
+        // presence), from rumours to fear to panic, and more often when
+        // people the player knows have been taken.
+        PlayerStore st = PlayerStore.Instance;
+        int presence = st != null ? st.augPresence : 0;
+        if (presence >= 80)
         {
-            Add(o, 8 + 2 * Math.Min(taken, 10), AugFear, me);
+            Add(o, 10 + presence / 4 + 2 * Math.Min(taken, 10), AugPanic, me);
+        }
+        else if (presence >= 50 || taken >= 2)
+        {
+            Add(o, 8 + presence / 5 + 2 * Math.Min(taken, 10), AugFear, me);
+        }
+        else if (presence >= 20)
+        {
+            Add(o, 6 + presence / 5, AugRumour, me);
         }
 
         // Temperament.

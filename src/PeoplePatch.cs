@@ -671,6 +671,27 @@ public static class People
         return _characters.Contains(name.Trim()) || name.StartsWith("Dr. ", StringComparison.Ordinal);
     }
 
+    // The game's catch-all titles for someone with no job of their own.
+    private static bool GenericTitle(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return false;
+        }
+
+        foreach (string key in new[] { "name_lower_levels_citizen", "name_upper_level_citizen", "name_thief" })
+        {
+            string local = null;
+            ModSafety.Try("People.GenericTitle", () => local = LocHelper.GetLocalizedClientName(key));
+            if (name == local)
+            {
+                return true;
+            }
+        }
+
+        return name == "Lower Level Citizen" || name == "Upper Level Citizen" || name == "Thief";
+    }
+
     private static bool IsUnique(StoreClient c)
     {
         return KeyToken(c) != null || IsCharacterName(c.displayName) || ModCharacter(c);
@@ -1112,6 +1133,24 @@ public static class People
                     FromMod = ModCharacter(c) ? c.sourceModId : null
                 };
                 State.All[id] = person;
+            }
+
+            // Someone in a character's story the game only calls by a generic
+            // title ("Lower Level Citizen": the customer Grandpa Cheng sends
+            // you) is a person with a name like anyone else, kept across
+            // visits. Older saves filed them under the title: renamed here.
+            if (!wanted && !isThem && !c.isAug && GenericTitle(person.Name))
+            {
+                person.Role = person.Name;
+                person.Name = FreshName(PickFirst(c.spriteName, c.displayName), null);
+            }
+
+            if (!wanted && !isThem && !string.IsNullOrEmpty(person.Name) && GenericTitle(c.displayName))
+            {
+                string title = c.displayName;
+                c.realName = person.Name;
+                c.displayName = person.Name;
+                Names.Retitle(c.mainDialogue, title, person.Name);
             }
 
             // Their portrait as they look today (Eleanor changes clothes). A

@@ -727,6 +727,50 @@ public static class DebugTrade
             }
             case "itemart":
                 return DebugSprites.ItemArt(rest.Trim());
+            case "water":
+            {
+                List<GameItem> owned = Owned();
+                int idx;
+                GameItem it = rest.Trim().StartsWith("#") && int.TryParse(rest.Trim().Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
+                return it == null ? "no stock item " + rest : Bulletins.DebugWater(it);
+            }
+            case "strip":
+            {
+                // strip #n: use a testing strip on that stock item (the game's own check).
+                List<GameItem> owned = Owned();
+                int idx;
+                GameItem it = rest.Trim().StartsWith("#") && int.TryParse(rest.Trim().Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
+                if (it == null)
+                {
+                    return "no stock item " + rest;
+                }
+
+                WaterFeatureHelper.HandleWaterCheckTestingStrip(it);
+                return "tested " + it.GetDisplayName();
+            }
+            case "talkopts":
+            {
+                StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                Person who = People.Of(cur);
+                return who == null ? "nobody at the counter" : Talk.DebugOptions(who, cur);
+            }
+            case "augp":
+            {
+                // augp <n>: set the aug presence (as if augs had walked out or been put down).
+                int v;
+                if (int.TryParse(rest.Trim(), out v))
+                {
+                    PlayerStore.Instance.augPresence = v;
+                }
+
+                return "aug presence " + PlayerStore.Instance.augPresence + ", told step " + Aftermath.State.AugAlertBand;
+            }
+            case "augface":
+            {
+                // augface <key>: build that face's taken-over version and dump it.
+                string k = Faces.AugKey(rest.Trim());
+                return k == null ? "no aug version of " + rest.Trim() : DebugSprites.Dump(k);
+            }
             case "dumpsprite":
                 return DebugSprites.Dump(rest);
             case "slips":

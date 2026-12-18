@@ -1,3 +1,65 @@
+pp.09d3a6b7	1 visit
+pp.5f58efff	{0} visits
+pp.541f3f4f	1 good trade
+pp.2feb426d	{0} good trades
+pp.4940ad28	Last seen 
+pp.615e12f4	, first on day 
+pp.75a83082	gave them 
+pp.33e4de48	 good deal
+pp.ec49d6e1	 good deals
+pp.5179b6cb	squeezed them 
+pp.17ae1f8e	 time
+pp.441c5b47	 times
+pp.cef097f4	you 
+pp.135d4e1f	Caught you lying about what you sold them
+pp.8862f626	You shot them
+pp.5430c23c	Sold you 
+pp.36c8df8b	{0} fakes
+pp.9a1d1d18	Denied it to your face: reportable as fraud.
+pp.364a33d5	₵ for the fake
+pp.69b8b39d	, due day 
+pp.accdde5b	, paid short 
+pp.68388ce2	₵ on tab
+pp.f962781d	, came back without it 
+pp.b9d3918a	Holds a grudge against you
+pp.e079d773	Blames you for 
+pp.7321e9f1	's death.
+pp.3b6000b1	Conned you with a hard-luck story on day 
+pp.4a8c5931	Glad 
+pp.eae76e04	 is gone.
+pp.61e8656a	Had been taken over by an aug (day 
+pp.1cc05547	Dead
+pp.4f152f01	You killed {them}
+pp.7156a6a3	Killed by {0}
+pp.f0903634	 on day 
+pp.b471bf55	In holding
+pp.9e7af375	 until day 
+pp.7ed32e15	Out of holding since day 
+pp.7d96597f	History
+pp.2c72af87	Day 
+pp.ddf86896	Ties
+pp.af4b0baa	you killed {0}, who owed them money
+pp.ba528a98	You killed {0}, who owed me money.
+pp.093128bb	you killed {0}
+pp.efd96e2f	You killed {0}.
+pp.accf3411	you had {0} arrested
+pp.cd095dcd	You had {0} arrested.
+pp.5f486b8e	they blame you for what happened to {0}
+pp.5e4d0f53	I blame you for what happened to {0}.
+pp.592cef94	you pulled a gun on {0} when they came about {1}
+pp.7a674cee	You pulled a gun on {0} when they came about {1}.
+pp.e07cd2be	you threw {0} out when they came about {1}
+pp.6c5bb8d0	You threw {0} out when they came about {1}.
+pp.47e0c516	you pulled a gun on {0}
+pp.7483cb48	You pulled a gun on {0}.
+pp.2ceb015b	the weapon that killed {0} came from your shop
+pp.c5a9394f	The weapon that killed {0} came from your shop.
+pp.0a4e0b2e	{0} hurt them with a weapon from your shop
+pp.31aeead4	{0} hurt me with a weapon from your shop.
+pp.cbdf3bfc	you sold them bad goods ({0})
+pp.d2d97f4a	You sold me bad goods ({0}).
+pp.af025614	you held them at gunpoint and took their money
+pp.993fbcc8	You held me at gunpoint and took my money.
 pp.897f1bc7	you held them at gunpoint and took their goods and money
 pp.2ad03ea9	You held me at gunpoint and took my goods and money.
 pp.5c125a52	you held them at gunpoint and took their goods
@@ -216,41 +278,3 @@ pp.c565209e	Don't tell me you'll see what you can do. Not again.
 pp.5eb9ae34	Last time you promised and gave me scraps. 
 pp.c0648ecd	You said you'd help. What you gave didn't last a day. 
 pp.945f476e	I haven't forgotten how little your promise was worth. 
-pp.fab1fccb	Last time was barely anything. Still, here I am. 
-pp.59bde29b	You came through for me before. 
-pp.3d00ec82	You kept your word last time. I haven't forgotten. 
-pp.2c0f1d61	I told people you were good for it. 
-pp.cbc7cd66	Last time you said you'd help, and you did. 
-pp.d2f3eddb	I know what you said last time. I'm asking anyway. 
-pp.97649e12	Not your problem, you said. It still isn't, I suppose. 
-pp.e5b922fd	I swore I'd never ask you again. Yet here I am. 
-pp.0449d13e	You sent me off last time. 
-pp.26be859c	You were straight with me last time. 
-pp.a1d56180	Last time you said you had nothing. Got anything now? 
-pp.40c7b166	You didn't lie to me before. I appreciated that. 
-pp.d5936f9c	You told me the truth last time, so I'm back. 
-pp.6d1f4bd9	{0} says you promise and don't deliver. 
-pp.f906dd28	I heard what you promised {0}. 
-pp.5b2f6737	{0} told me not to bother with your promises. 
-pp.43b62290	Word is you strung {0} along. 
-pp.a7d2a855	{0} told me what you said to them. 
-pp.4545ff1b	I know how you treated {0}. 
-pp.31730b63	{0} says you don't help people like us. 
-pp.ac1d7e75	After what you said to {0}, I almost didn't come. 
-pp.4ebeb16a	{0} says you keep your word. 
-pp.d02c1158	You helped {0}. That's why I'm here. 
-pp.08c7e18d	{0} sent me. Said you'd come through. 
-pp.198abc7d	I heard you came through for {0}. 
-pp.bcf93b9b	You said that last time.
-pp.3e513370	Heard that before. From you.
-pp.8ca1a831	...Sure you will.
-pp.249f28c7	I'll believe it when I see it.
-pp.040418ef	Thank you. Really. I won't forget it.
-pp.621e2127	That's more than anyone else said today.
-pp.64620877	I'll hold you to that.
-pp.17b50ad3	You mean it? ...Okay. Okay.
-pp.a52f2261	Nothing? ...Alright. Thanks for not pretending.
-pp.b964b0a4	I can see the shelves. Fair enough.
-pp.ed0ceb86	Okay. At least you said it straight.
-pp.b5e79c11	Right. I'll try down the corridor.
-pp.2d9563e4	Not your fault. Nobody's got anything this week.
