@@ -734,6 +734,18 @@ public static class DebugTrade
                 GameItem it = rest.Trim().StartsWith("#") && int.TryParse(rest.Trim().Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
                 return it == null ? "no stock item " + rest : Bulletins.DebugWater(it);
             }
+            case "netbuy":
+            {
+                // netbuy <id>: unlock a network upgrade (as if bought), or list ours.
+                NetworkUpgrade u;
+                if (!string.IsNullOrEmpty(rest.Trim()) && PlayerStore.Instance.networkUpgrade.TryGetValue(rest.Trim(), out u))
+                {
+                    u.Unlock();
+                }
+
+                return string.Join(", ", new[] { AugUpgrades.Ears, AugUpgrades.Hotline, AugUpgrades.Watch }.Select(id => id + " " + (PlayerStore.Instance.networkUpgrade.ContainsKey(id) ? (ModHelper.IsNetworkUpgradeUnlocked(id) ? "bought" : "for sale") : "missing") + (NetworkUpgrade.IsHiddenForRun(id) ? " (hidden)" : "")).ToArray()) + "; trusting regulars " + AugUpgrades.Trusting()
+                    + "; ears told: " + string.Join(", ", People.State.All.Values.Where(q => q.EarsDay >= 0).Select(q => q.Name + " day " + q.EarsDay).ToArray());
+            }
             case "personset":
             {
                 // personset <name>|<Name or Sprite>|<value>: edit a record (to rebuild an older save's state).
@@ -746,6 +758,18 @@ public static class DebugTrade
 
                 if (a[1].Trim() == "Name") who.Name = a[2].Trim();
                 else if (a[1].Trim() == "Sprite") who.Sprite = a[2].Trim();
+                else
+                {
+                    System.Reflection.FieldInfo fi = typeof(Person).GetField(a[1].Trim());
+                    if (fi == null)
+                    {
+                        return "no field " + a[1];
+                    }
+
+                    fi.SetValue(who, Convert.ChangeType(a[2].Trim(), fi.FieldType));
+                    return who.Name + "." + fi.Name + " = " + fi.GetValue(who);
+                }
+
                 return who.Id + ": " + who.Name + " / " + who.Sprite;
             }
             case "fill":

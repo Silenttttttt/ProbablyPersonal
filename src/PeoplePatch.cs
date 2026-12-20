@@ -43,6 +43,7 @@ public sealed class Person
     public string FavorFor;
     public bool OffScreen;  // mentioned by someone, never walked in (yet)
     public int AugDay = -1; // day an aug took them over; -1 = still themselves
+    public int EarsDay = -1; // day Wild's people told you they were taken (AugUpgrades, 1.0.91)
     public int AugBoostUntil;
     public double TrustXp;  // progress toward the next point of trust
     public int TrustDay = -1;

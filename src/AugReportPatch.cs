@@ -30,7 +30,7 @@ public static class AugReport
         }
 
         Client = c;
-        Caught = Rng.Next(100) < CatchPercent;
+        Caught = Rng.Next(100) < AugUpgrades.CatchPercent(CatchPercent);
     }
 
     public static bool Mine(StoreClient c)
@@ -63,7 +63,7 @@ public static class AugReport
         {
             last = d.SetText(sec, Tr.T("Got it. Took three of us to hold it down.")).NextDialogue()
                 .SetText(sec, Tr.T("Next time use the shotgun. We're stretched thin, and these things don't wait for us.")).NextDialogue()
-                .SetText(sec, string.Format(Tr.T("The call-out goes on your account: {0}₵."), CallOutFee));
+                .SetText(sec, (AugUpgrades.CallOutFee(CallOutFee) > 0 ? string.Format(Tr.T("The call-out goes on your account: {0}₵."), CallOutFee) : Tr.T("Wild's line got us here fast. No charge for the call-out.")));
         }
         else
         {
@@ -77,10 +77,13 @@ public static class AugReport
             {
                 if (caught)
                 {
-                    PlayerStore.Instance.ModCash(-CallOutFee);
+                    bool billed = AugUpgrades.CallOutFee(CallOutFee) > 0;
+                    PlayerStore.Instance.ModCash(-AugUpgrades.CallOutFee(CallOutFee));
                     RunTally.Inc("aug_report_caught");
-                    Notice.Log(Tr.T("Security took an aug away from your counter and billed you for the call-out."), Notice.Good);
-                    News.Add(Tr.T("Security takes aug at corridor shop"), Tr.T("Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. \"Call us,\" a spokesperson said. \"We'll come.\" The shop was billed for the call-out."), 2);
+                    Notice.Log(billed ? Tr.T("Security took an aug away from your counter and billed you for the call-out.") : Tr.T("Security took an aug away from your counter. Wild's line meant no call-out fee."), Notice.Good);
+                    News.Add(Tr.T("Security takes aug at corridor shop"), billed
+                        ? Tr.T("Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. \"Call us,\" a spokesperson said. \"We'll come.\" The shop was billed for the call-out.")
+                        : Tr.T("Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. \"Call us,\" a spokesperson said. \"We'll come.\""), 2);
                 }
                 else
                 {

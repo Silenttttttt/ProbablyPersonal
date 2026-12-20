@@ -108,13 +108,25 @@ pp.4d6ae227	Fear
 pp.d23beed5	Got it. Took three of us to hold it down.
 pp.5ae5b519	Next time use the shotgun. We're stretched thin, and these things don't wait for us.
 pp.9ce2155d	The call-out goes on your account: {0}₵.
+pp.35a3ed0f	Wild's line got us here fast. No charge for the call-out.
 pp.e6143ad8	Damn it. It was gone before we got here.
 pp.6319a562	We're too slow for these things. If you've got the shotgun, use it.
 pp.8e865294	Security took an aug away from your counter and billed you for the call-out.
+pp.5c3c59c2	Security took an aug away from your counter. Wild's line meant no call-out fee.
 pp.74a00617	Security takes aug at corridor shop
 pp.ba9882f8	Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come." The shop was billed for the call-out.
+pp.62ea2489	Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come."
 pp.11bcf72f	The aug you reported got away before Security arrived.
 pp.fbc1a491	If you can't use the gun, call Security. They'll come, but they're slow: some Augs get away before they arrive, and they bill you for the trouble.
+pp.d3e870f0	Corridor ears
+pp.34126187	Wild's people listen at stairwells and noodle bars. Some mornings they'll tell you who you know hasn't been themselves lately, so you can scan them before you serve them.
+pp.6233d6d5	Aug hotline
+pp.c858fed5	Wild gets you a direct line to the Security squad that hunts augs. When you call one in, they come faster (it gets away less often) and they don't bill you the {0} credit call-out.
+pp.e407a4e9	Neighbourhood watch
+pp.ebcd122b	Wild helps the regulars who trust you organise: they watch their own stairwells and turn away relatives who aren't themselves. Every night the augs lose a little ground, more the more people trust you.
+pp.429cf8ca	Your regulars' watch turned away two who weren't themselves last night. The corridor breathes a little easier.
+pp.be063ea2	Your regulars' watch turned someone away at a stairwell last night.
+pp.7aff1cf9	Wild's people say {0} hasn't been the same since about day {1}. Scan {them} before you serve {them}.
 pp.43705885	 won't forget you tried to blackmail {them}.
 pp.4ee6bc3f	 won't forget you called {them} an aug to {their} face.
 pp.60882f77	 won't forget the price you gave {them}.
@@ -189,25 +201,3 @@ pp.9994dd26	So it's the vents again. At least I know which ones stay warm. I ins
 pp.a84e5845	Could you spare anything?
 pp.225d6900	Cold week. The Upper Levels turned the heat down on Deck 4 again.
 pp.cd25c4a0	Thirty years I was the one they called to turn it back up.
-pp.d092a183	Anything to eat?
-pp.3dd8b223	Still here. Mostly.
-pp.e79183d0	I have a daughter in the Upper Levels. Nine years. She doesn't know where I sleep.
-pp.77632961	Sorry. You didn't ask. Food?
-pp.d675abc4	Hello, I am Billy
-pp.23e8b9c4	Can you please spare some food?
-pp.49d4ef20	I don't have any money.
-pp.f1525efb	Hi again. It's Billy.
-pp.b9e1357e	What you gave me last time, I made it last two days.
-pp.49b3a5a2	Thirty-one years I fixed the pipes on Deck 4. Then the Upper Levels sold the maintenance contract, and me with it.
-pp.c4a0306d	Could you spare a little more?
-pp.3e2e9657	Billy again. I'm looking for a job, I swear.
-pp.d930753d	Nobody hires someone who sleeps in the vents.
-pp.8ee54cb6	So... food?
-pp.31dccaae	It's Billy again. I know you said you can't.
-pp.6735df5c	I just haven't eaten since.
-pp.fae4bb3c	Anything at all?
-pp.c3ba1cb6	Nellis, the Chief Engineer, was my foreman back then. He fought the sale. Lost.
-pp.4b333ceb	Billy left without a word. Nobody on the corridor has seen him since.
-pp.a7ecb434	Security hiring in the Lower Levels
-pp.6d0d708d	Security is taking on night-shift guards from the Lower Levels. No experience needed. A bunk and two meals a day come with the badge.
-pp.90a12733	You fed Billy again, after everything. He said he'd pay you back one day, and left before you could answer.

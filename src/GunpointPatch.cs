@@ -459,7 +459,7 @@ public static class Gunpoint
         what = Pron.Fill(p, what);
         if (quiet)
         {
-            Notice.Log(Pron.Fill(p, string.Format(Tr.T("{0} won't report that you {1}: {they} took too many of your bribes to go near Security."), Clerk.Name, what)), Notice.Neutral);
+            Notice.Log(string.Format(Pron.Fill(p, Tr.T("{0} won't report that you {1}: {they} took too many of your bribes to go near Security.")), Clerk.Name, what), Notice.Neutral);
             return;
         }
 

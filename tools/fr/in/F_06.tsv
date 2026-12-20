@@ -1,3 +1,22 @@
+pp.8d4b019a	The brother, Tomas, is a dock hand who can't work a terminal. There are no copies.
+pp.01a45903	One chip. She keeps it in her coat, every visit. Do what you like with that.
+pp.c14f8379	Not interested.
+pp.575d2afb	Suit yourself. Enjoy paying her.
+pp.ff47937f	You're paying the woman in the grey coat. Every seventh day, like clockwork.
+pp.e10b2869	So are four other shops on this deck. Some of them would like her gone.
+pp.a22271c7	I know who she is. Information costs.
+pp.00bc6577	The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. Her brother has no copies: there is one chip, and she carries it.
+pp.db261cef	The Blackmailer is Ilse Vantorre, a records clerk who stole Precinct 6's case files. She says her brother Tomas holds copies.
+pp.21f7fc6a	She was bleeding me dry. She knew what she was doing.
+pp.950ae395	So did you. The whole corridor will know what you are.
+pp.f81262e3	Maybe. She's still my sister.
+pp.5f571a4f	You killed his sister
+pp.0a5ab95f	You put his sister in a cell
+pp.fdbd8c94	Tomas Vantorre is telling the corridor how his sister died at your counter.
+pp.e59b4523	I'm sorry it came to this.
+pp.a52bc0bd	For the funeral. (50₵)
+pp.963694a6	For her lawyer. (50₵)
+pp.80112041	...I didn't expect that. Thank you.
 pp.8bca62d6	You gave Tomas Vantorre 50₵ for his sister. Word gets around the corridor.
 pp.3bf7bf1b	I'm Tomas. Ilse's brother.
 pp.3104ab84	They gave me her coat. Nothing in the pockets.
@@ -84,6 +103,7 @@ pp.f7ea149d	By order of Station Security, for today only:
 pp.f132b72a	Breaches go on your file.
 pp.435eea11	Station Security has posted today's order for Lower Levels traders: {0}
 pp.2b5d837e	Not tested today
+pp.216b3b1f	That broke today's Security bulletin. {0} trusts you and won't say a word.
 pp.15a09089	That broke today's Security bulletin, and someone noticed. It's on your file.
 pp.746ff1b5	You broke today's Security bulletin ({0}) and it was reported. It's on your file.
 pp.d431778a	That broke today's Security bulletin. Nobody seems to have noticed.
@@ -173,24 +193,3 @@ pp.c9e573f4	Hey, what the hell?! You just killed a real person!
 pp.9e07b5f7	That's... that's not an Aug. That's a citizen. You shot a citizen!
 pp.017b9328	No implants. No nothing. This was a person, Shopkeeper!
 pp.2a82d43f	Scanner's clean. You just put down an innocent customer.
-pp.8169a62e	Oh, for... That's blood. Real blood. What have you done?
-pp.f23ff684	Not an Aug. Not even close. You just murdered someone in your own shop.
-pp.2e2f3a96	Stop. Put it down. That was a human being.
-pp.bfc27765	And this isn't the first body out of this shop, is it?
-pp.1397d168	Again. Your name is already on my screen for the last one.
-pp.6955c6ac	How many is that now? Don't answer.
-pp.84260073	We just finished the paperwork on your last 'mistake'.
-pp.b240ef2e	Twice in a few days. That's not an accident, that's a habit.
-pp.fe83561d	The morgue knows your address by now.
-pp.9e80afac	First the hold-ups, now this. We've heard about your counter.
-pp.1d6ce7fa	People say you've been waving that thing at customers for their wallets.
-pp.36007611	We had complaints about you and that shotgun. Now we have a corpse.
-pp.1e04c1a5	Robbing people wasn't enough, then?
-pp.f75f1933	I read the complaints about you this morning. I should have come sooner.
-pp.609a4ae1	Customers have been reporting you. Now I see why.
-pp.dd9f9e87	We will start a manslaughter investigation on you.
-pp.71562971	There'll be a manslaughter case. Don't leave the station.
-pp.477ae634	This goes on your file as manslaughter. Expect questions.
-pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
-pp.d0d6487d	Manslaughter. That's the word that'll be on the report.
-pp.06969672	Someone upstairs will want to know about this. Manslaughter, at least.

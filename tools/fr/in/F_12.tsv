@@ -1,3 +1,55 @@
+pp.8020e7c7	 credits changed hands. The Board promised its next official would be "beyond reproach", and cheaper.
+pp.d13e7c88	 was arrested for extortion. Security paid you 100₵.
+pp.0bff21f7	 was taken in for extortion. Security paid you 100₵ and thinks better of you; your bribe debt is wiped. The Boards will send a replacement in about 10 days, and the permit will cost 25% less from now on.
+pp.8f9b4d6e	One-item buyer
+pp.20e5fdbc	One item only
+pp.8390060e	People
+pp.4c0fb3de	lent them money
+pp.f5b922df	owes them money
+pp.d18a160c	boss
+pp.4e5363ac	works for them
+pp.521d0429	family
+pp.63d10eb9	partner
+pp.4b1a7548	ex
+pp.cba09f8d	friend
+pp.93497378	crew
+pp.306b41cb	rival
+pp.8248749b	knows
+pp.eafe0e73	You haven't met anyone yet.
+pp.75afe364	All
+pp.d0f8541f	Tied
+pp.e86e2a8c	Regulars
+pp.eb929ba6	Grudges
+pp.6416a2d1	Owe you
+pp.f88ee545	Search by name or job...
+pp.1a331bc1	People you've met
+pp.e52f8e78	Heard of, never met (
+pp.15d7535a	 (dead)
+pp.c8b99d24	 (in holding)
+pp.907f5666	No known ties.
+pp.07c478cc	Click a face to follow their ties.
+pp.1794b256	 more (see right)
+pp.9ac70eba	You promised to help them and didn't.
+pp.299dd049	You promised help and gave them next to nothing.
+pp.be85498e	You kept your promise to help them.
+pp.ef221cf8	You told them their trouble was not your problem.
+pp.25422cd1	You told them honestly you couldn't help.
+pp.afe946d0	Heard from {0} that you break promises.
+pp.943b001a	Heard how you turned {0} away.
+pp.6607778d	Heard from {0} that you keep your word.
+pp.7a6f03a5	you killed them
+pp.0db81ea9	arrested on your report
+pp.5f19babe	you reported them; they'd done nothing
+pp.d1e8ec93	out of holding
+pp.ffd3b203	killed by {0}
+pp.8b8d75d8	arrested for killing {0}
+pp.9c23fc83	day {0}
+pp.ee831725	 (today)
+pp.b1464d1a	 (yesterday)
+pp.01fc1a88	 days ago)
+pp.7bfb3ad2	\n\n<i>Click the name to open their page in People.</i>
+pp.89424bee	their people
+pp.18b286f1	<i>Heard of, never met.</i>
 pp.09d3a6b7	1 visit
 pp.5f58efff	{0} visits
 pp.541f3f4f	1 good trade
@@ -253,28 +305,3 @@ pp.69bb79ed	Don't look at the blood. Look at me. Can you help?
 pp.5dcff1f5	Five minutes and I'm gone. Just give me something to stop this.
 pp.2a879b0e	So? Are you going to help me or not?
 pp.a4c158d0	Everyone tells me to move on. I don't want to move on. Help me.
-pp.8bf878ce	Just give me what I asked for. Please.
-pp.a404b574	You don't understand. Nobody understands.
-pp.7c68ec17	Come on. Just this once. Please.
-pp.a0e554fa	I'm good for it. I'm always good for it. Mostly.
-pp.44f91173	My hands... look at my hands. Please.
-pp.b814335a	Just enough to get through tonight. That's all.
-pp.2011bfd4	Our cabin's falling apart and the kids keep getting sick. I need the basics.
-pp.52e3f498	I'm not asking for charity. Just what a home needs.
-pp.713a7826	Three kids, one ration card, and nothing left to clean with. You do the maths.
-pp.dd3c15fe	Haven't eaten in two days. Anything?
-pp.d4769388	Ship docked late, galley's closed. Help a spacer out?
-pp.55fe602c	Water. Please. The recyclers on my ship died.
-pp.c61141b9	My throat's sand. Anything to drink?
-pp.5e3fd286	Half my block is sick. We need supplies.
-pp.68fbb0dc	The cough's spreading. Can you spare anything?
-pp.78a7d9c2	Can you help me?
-pp.692bd23f	I'm in a bad way. Can you help?
-pp.d77be04f	I wouldn't ask if I had anyone else.
-pp.b2f65862	Last time you said you'd see what you could do. Then nothing. 
-pp.4fa60d01	I remember you. You made me a promise once. 
-pp.4a28b501	You told me you'd help, last time. I'm still waiting. 
-pp.c565209e	Don't tell me you'll see what you can do. Not again. 
-pp.5eb9ae34	Last time you promised and gave me scraps. 
-pp.c0648ecd	You said you'd help. What you gave didn't last a day. 
-pp.945f476e	I haven't forgotten how little your promise was worth. 

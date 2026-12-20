@@ -1,7 +1,19 @@
+pp.8e865294	Security took an aug away from your counter and billed you for the call-out.
+pp.5c3c59c2	Security took an aug away from your counter. Wild's line meant no call-out fee.
 pp.74a00617	Security takes aug at corridor shop
 pp.ba9882f8	Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come." The shop was billed for the call-out.
+pp.62ea2489	Officers answering a shopkeeper's call restrained an aug at a Lower Levels counter. "Call us," a spokesperson said. "We'll come."
 pp.11bcf72f	The aug you reported got away before Security arrived.
 pp.fbc1a491	If you can't use the gun, call Security. They'll come, but they're slow: some Augs get away before they arrive, and they bill you for the trouble.
+pp.d3e870f0	Corridor ears
+pp.34126187	Wild's people listen at stairwells and noodle bars. Some mornings they'll tell you who you know hasn't been themselves lately, so you can scan them before you serve them.
+pp.6233d6d5	Aug hotline
+pp.c858fed5	Wild gets you a direct line to the Security squad that hunts augs. When you call one in, they come faster (it gets away less often) and they don't bill you the {0} credit call-out.
+pp.e407a4e9	Neighbourhood watch
+pp.ebcd122b	Wild helps the regulars who trust you organise: they watch their own stairwells and turn away relatives who aren't themselves. Every night the augs lose a little ground, more the more people trust you.
+pp.429cf8ca	Your regulars' watch turned away two who weren't themselves last night. The corridor breathes a little easier.
+pp.be063ea2	Your regulars' watch turned someone away at a stairwell last night.
+pp.7aff1cf9	Wild's people say {0} hasn't been the same since about day {1}. Scan {them} before you serve {them}.
 pp.43705885	 won't forget you tried to blackmail {them}.
 pp.4ee6bc3f	 won't forget you called {them} an aug to {their} face.
 pp.60882f77	 won't forget the price you gave {them}.
@@ -236,15 +248,3 @@ pp.f5037ad9	Fired from Security
 pp.1b1fcd74	Security guard, and a friend
 pp.509d81d2	Found dead in the Deck 4 vents
 pp.7124053f	Gone. Holds it against you
-pp.9f8ef6ce	Gone
-pp.d657f02b	Ilse Vantorre's brother
-pp.7fcacd53	Blackmailer, once a Security records clerk
-pp.28d47519	Careful. You don't know what happens to those files if I don't walk out of here.
-pp.b6d043a1	Go on. The second my heart stops, my brother sends everything I have on you.
-pp.b5a73fbf	Two days, as agreed. With my fee for waiting: {0}₵.
-pp.f6c714a3	Half, as we agreed. {0}₵.
-pp.1a877086	Here. {0}₵.
-pp.f72f61f6	That's ten. I'm leaving the station, and I'm taking your file with me. We're done.
-pp.4903be6f	You paid the Blackmailer {0} times, {1}₵ in all. She has left the station. It's over.
-pp.59ad5c07	Left the station
-pp.8425c5ed	I don't have it this week. Give me two days.

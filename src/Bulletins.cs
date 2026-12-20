@@ -341,8 +341,22 @@ public static class Bulletins
     {
         State.Broken++;
         RunTally.Inc("bulletin_broken");
-        bool seen = c.clientFaction == StoreClient.FACTION_SECURITY || Rng.Next(100) < 50;
+        // Whether it reaches Security is mostly up to the customer: a regular
+        // who trusts you keeps it to themselves, someone who knows you a
+        // little usually does, a stranger is a coin toss. Security's own
+        // people always report it.
+        Person p = People.Of(c);
+        bool security = c.clientFaction == StoreClient.FACTION_SECURITY;
+        bool trusts = p != null && !p.Grudge && p.Shot == 0 && p.GoodTrades >= 6;
+        int odds = p != null && p.Grudge ? 90 : p != null && !p.Grudge && p.GoodTrades >= 2 ? 25 : 50;
+        bool seen = security || (!trusts && Rng.Next(100) < odds);
         string what = item.GetDisplayName();
+        if (!security && trusts)
+        {
+            Notice.Toast(string.Format(Tr.T("That broke today's Security bulletin. {0} trusts you and won't say a word."), p.Name));
+            return;
+        }
+
         if (seen)
         {
             PlayerStore store = PlayerStore.Instance;

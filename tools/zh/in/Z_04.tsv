@@ -1,3 +1,15 @@
+pp.9f8ef6ce	Gone
+pp.d657f02b	Ilse Vantorre's brother
+pp.7fcacd53	Blackmailer, once a Security records clerk
+pp.28d47519	Careful. You don't know what happens to those files if I don't walk out of here.
+pp.b6d043a1	Go on. The second my heart stops, my brother sends everything I have on you.
+pp.b5a73fbf	Two days, as agreed. With my fee for waiting: {0}₵.
+pp.f6c714a3	Half, as we agreed. {0}₵.
+pp.1a877086	Here. {0}₵.
+pp.f72f61f6	That's ten. I'm leaving the station, and I'm taking your file with me. We're done.
+pp.4903be6f	You paid the Blackmailer {0} times, {1}₵ in all. She has left the station. It's over.
+pp.59ad5c07	Left the station
+pp.8425c5ed	I don't have it this week. Give me two days.
 pp.63645427	Two days. It'll be {0}₵ then, for my trouble. Don't make me come back a third time.
 pp.4c5f8797	Name a price for the files. All of them. ({0}₵)
 pp.7f75faaa	Five weeks' worth, and I never see this shop again.
@@ -134,6 +146,7 @@ pp.f7ea149d	By order of Station Security, for today only:
 pp.f132b72a	Breaches go on your file.
 pp.435eea11	Station Security has posted today's order for Lower Levels traders: {0}
 pp.2b5d837e	Not tested today
+pp.216b3b1f	That broke today's Security bulletin. {0} trusts you and won't say a word.
 pp.15a09089	That broke today's Security bulletin, and someone noticed. It's on your file.
 pp.746ff1b5	You broke today's Security bulletin ({0}) and it was reported. It's on your file.
 pp.d431778a	That broke today's Security bulletin. Nobody seems to have noticed.
@@ -235,16 +248,3 @@ pp.fe83561d	The morgue knows your address by now.
 pp.9e80afac	First the hold-ups, now this. We've heard about your counter.
 pp.1d6ce7fa	People say you've been waving that thing at customers for their wallets.
 pp.36007611	We had complaints about you and that shotgun. Now we have a corpse.
-pp.1e04c1a5	Robbing people wasn't enough, then?
-pp.f75f1933	I read the complaints about you this morning. I should have come sooner.
-pp.609a4ae1	Customers have been reporting you. Now I see why.
-pp.dd9f9e87	We will start a manslaughter investigation on you.
-pp.71562971	There'll be a manslaughter case. Don't leave the station.
-pp.477ae634	This goes on your file as manslaughter. Expect questions.
-pp.d5dcd0e1	I'm opening a manslaughter investigation. Effective now.
-pp.d0d6487d	Manslaughter. That's the word that'll be on the report.
-pp.06969672	Someone upstairs will want to know about this. Manslaughter, at least.
-pp.a62c560a	Hand over the shotgun. You'll get it back when this is cleared up.
-pp.99fb6b45	The gun. Now. Security property, Security decides who holds it.
-pp.71c1fcc3	Give me the shotgun. Slowly. Stock first.
-pp.b5398f7b	That weapon is evidence now. Hand it over.

@@ -1,3 +1,16 @@
+pp.b4b9d929	 would give more (Wild's network).
+pp.6305af61	Water rationing
+pp.8f7412e6	 of 
+pp.6b359d74	 L left.
+pp.a42ff342	 Your upgrades add 
+pp.277c6210	Nothing comes out. The treatment plant is down, and so is your water line.
+pp.52b374ba	The tap sputters and stops. You've used today's water; the line comes back tomorrow.
+pp.999b595c	Wild will connect your water line to a sewer, giving you 2-7 liters of Gutterflow a day, depending on the line's pressure. The purity of the water changes every day.
+pp.0ec6b22e	Wild will connect your water line to an industrial discharge pipe, giving you Rustwater: cleaner than Gutterflow, and 6-11 liters a day depending on the line's pressure. The purity of the water changes every day.
+pp.3e623730	You will start with the water lines already connected to Rustwater (6-11 liters a day).
+pp.c9054b2d	Daily water from the tap
+pp.c2aba586	The tap gives a few liters a day depending on the line's pressure, instead of unlimited water.
+pp.0c3717f8	Printed bottles aren't shabby
 pp.a127c02e	Bottles from the Bottle Printer are ordinary bottles. Off: the game marks every printed bottle Shabby (-75%), which cuts the price of the water inside too.
 pp.f8e83f2c	Bottle Printer runs on filament
 pp.809de758	The Bottle Printer needs filament: put 3D Printing Filament (48 units) or a Filament Spool in its Filament box. Each print uses 3, 6 or 13 units and draws only 1, 1 or 2 kJ, so a printed bottle costs about 70% of buying one. Power drawn through a Current Converter that nobody paid for is billed overnight. Off: it prints from power alone, as in the game.
@@ -33,6 +46,8 @@ pp.1d71a1d4	Barter wishes
 pp.061b7fa3	Some customers would rather trade goods than pay, and bring the budget for it.
 pp.6386ced3	Feuds between customers
 pp.e609bfd2	Serving one side of a feud is noticed by the other.
+pp.461b058d	Upgrades against augs
+pp.4cb5418d	Three upgrades in Wild's network once the augs appear: Corridor ears (who you know has been taken), Aug hotline (Security comes faster and free) and Neighbourhood watch (regulars who trust you push the augs back each night). Off: they're hidden, as in the game.
 pp.f3faf3cf	Augs take people over
 pp.287e2804	During the aug phase, people you know can be taken over; the face is theirs, the voice isn't.
 pp.031af829	Deeper wanted posters
@@ -233,18 +248,3 @@ pp.aafb6e64	I moved decks. New cabin, new neighbours, new me. Mostly.
 pp.9487e96d	I kept thinking about how kind you were.
 pp.cee633bf	Please. For you.
 pp.fc07d5cd	I'm clean. Eleven days.
-pp.2e87b3f5	Nobody gave me anything for free before. Not once.
-pp.2bb98379	I don't have much. Take this anyway.
-pp.2432c030	Three weeks. Still shaky, but three weeks.
-pp.dd69b3ad	I got a job sorting scrap. Pays nothing. It's honest.
-pp.6eaf3c4a	Here. The first credits I didn't spend on a fix.
-pp.b1d236cf	I relapsed once. Then I remembered you didn't give up on me.
-pp.ded9fa1f	So I didn't either.
-pp.cbb3564f	This is yours.
-pp.91cab99e	They came back, the ones who robbed me. I was ready this time.
-pp.7c23fa20	Shopkeepers have to look out for each other down here.
-pp.3d6cb750	I owe you. Here.
-pp.5b3b9142	Nobody's tried anything since. Word gets around.
-pp.048ab56f	My stall's doing better than ever.
-pp.d3b9f40b	Your cut. Partners look after partners.
-pp.3616f711	The kids haven't been sick since. The cabin finally feels like a home.

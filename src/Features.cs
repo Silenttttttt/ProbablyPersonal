@@ -73,6 +73,7 @@ public static class Features
             "BarterTradePatch", "BarterWishBudgetPatch"),
         F("feuds", () => Tr.T("Feuds between customers"), () => Tr.T("Serving one side of a feud is noticed by the other."),
             "FeudsTradePatch"),
+        F("aug_upgrades", () => Tr.T("Upgrades against augs"), () => Tr.T("Three upgrades in Wild's network once the augs appear: Corridor ears (who you know has been taken), Aug hotline (Security comes faster and free) and Neighbourhood watch (regulars who trust you push the augs back each night). Off: they're hidden, as in the game.")),
         F("augs", () => Tr.T("Augs take people over"), () => Tr.T("During the aug phase, people you know can be taken over; the face is theirs, the voice isn't."),
             "InfectionLeftAlivePatch", "AugShakePatch", "MorgueVerdictPatch", "MorgueChargePatch"),
         F("wanted", () => Tr.T("Deeper wanted posters"), () => Tr.T("Wanted people have contacts, tip-offs and their own way of being caught."),

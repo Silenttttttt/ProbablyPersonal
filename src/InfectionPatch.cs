@@ -702,6 +702,7 @@ public static class Infection
         }
 
         Alerts();
+        ModSafety.Try("AugUpgrades.Morning", AugUpgrades.Morning);
         if (taken.Count == 0)
         {
             return;

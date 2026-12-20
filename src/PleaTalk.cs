@@ -678,7 +678,7 @@ public static class PleaTalk
                 {
                     // "I'll see what I can do", then full price: they got what
                     // they needed, but that isn't what you promised.
-                    Notice.Log(Pron.Fill(who, string.Format(Tr.T("{0} heard \"I'll see what I can do\" and then paid full price. {They} got what {they} needed, but nobody calls that keeping your word."), who)), Notice.Neutral);
+                    Notice.Log(string.Format(Pron.Fill(who, Tr.T("{0} heard \"I'll see what I can do\" and then paid full price. {They} got what {they} needed, but nobody calls that keeping your word.")), who), Notice.Neutral);
                     return false;
                 }
 

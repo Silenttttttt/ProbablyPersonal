@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.91
+- **Upgrades against the augs.** Once the augs show up in a run, Wild's network sells three, paid like his others:
+  - **Corridor ears** (Informant): some mornings Wild's people tell you who you know has been taken, and since when, so you can scan them before you serve them.
+  - **Aug hotline** (Service): when you call Security on an aug, it gets away less often, and there's no call-out fee.
+  - **Neighbourhood watch** (Favor, after Corridor ears): regulars who trust you watch their own stairwells. With four or more of them the augs lose a little ground every night, more with ten or more.
+  They stay hidden until the augs appear, and can be switched off in the mod's settings ("Upgrades against augs").
+- **A regular who trusts you won't report a broken bulletin.** Breaking today's Security order in front of someone who trusts you stays between you. Someone who has dealt with you a few times reports it less often than a stranger, someone holding a grudge almost always does, and Security's own people always do. It still breaks your run of clean days.
+- **Two lost lines are back.** The clerk's "won't report you, too many of your bribes" note and the "heard your word and then paid full price" follow-up failed before they showed. They now appear.
+
 ## 1.0.90
 - **The cartel handler stays himself.** A few of the game's portraits don't say in their name whether they're a man or a woman (cartel_handler, the merchants, the retired specialists...), and the mod tossed a coin: the cartel's handler in his yakuza suit could get a woman's name, and on a first visit even a woman's face. Those portraits now have their gender set, and a portrait drawn for one character is never swapped for another face. Saves where it already happened fix themselves on his next visit: his own face, and a name that fits it. Thanks to FD_Stalker.
 

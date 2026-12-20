@@ -1,3 +1,39 @@
+pp.2cdae5e4	Tap water per day
+pp.ea116a39	How much of the daily tap allowance you get: 100 is the mod's 2-7 liters (6-11 on rustwater), 200 doubles it.
+pp.5f9e320a	How often buyers want one item
+pp.e5dd5201	How often a buyer only wants one thing: 100 is the mod's 15% (30% for broke customers), 0 never.
+pp.05508fa3	How often buyers report contraband
+pp.31674b8d	How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely.
+pp.9f5bbcf0	Fear strength
+pp.03b07a0f	How strongly shootings and robberies scare customers off: 100 is the mod's, 0 none.
+pp.c71cc952	Station and economy
+pp.f4b7b47e	Customers
+pp.3770a8ad	Violence and Security
+pp.7d000dd0	Interface
+pp.b8d41109	Character stories
+pp.a79c251d	Faces
+pp.2e3a3942	 owes me and keeps laughing about it. I need something that stops the laughing.
+pp.96db570f	I lent 
+pp.910b6a51	 money. I'm done asking nicely. Got anything with an edge? Or a trigger?
+pp.d8695246	 won't pay. Maybe 
+pp.8eadc727	'll pay attention to the right tool. You sell those?
+pp.f497236b	If you had a blade, or something louder, I'd take it. 
+pp.62ecc7ab	 and I need to talk about what 
+pp.748cf325	 me.
+pp.28bd1edd	 has been making my life hell. If you've got something that'd make 
+pp.fe863352	 think twice, I'm buying.
+pp.0faaf9fd	You know 
+pp.c87084a5	? Then you know why I need a weapon.
+pp.88a20dfe	I want something that ends arguments. Mine is with 
+pp.2af86434	Don't ask what it's for. ...Fine. It's for 
+pp.b8883ea8	. Got anything?
+pp.77050bb7	Every time I walk past 
+pp.648c61f0	{they} start{s}
+pp.26045da8	 something. Not anymore. What have you got that cuts or shoots?
+pp.13be0ffe	a gun
+pp.caf1592e	a blade
+pp.b48e6c87	bare hands
+pp.f4238d6a	 finally went at each other. 
 pp.7a972229	 is at the clinic.
 pp.f4af2738	 caught up with 
 pp.addb43fc	 in a stairwell. 
@@ -251,45 +287,3 @@ pp.dc0465ed	You're robbing me in your own shop. Unbelievable. Take it.
 pp.7f9837c5	Okay. It's on the counter. It's yours. I'm not moving.
 pp.3f53d02d	Take the goods. I'll remember the face behind the gun.
 pp.67d5d205	This is all I have. 
-pp.fce7054a	₵. That's rent. Please.
-pp.50f9439b	₵. That's it. I swear, that's it.
-pp.665c4652	You're robbing ME? Here. 
-pp.d2bca739	₵. Feel big?
-pp.256d9759	Take it. 
-pp.747498af	₵. I'll go hungry, you happy?
-pp.c1c8d62d	That's everything. 
-pp.70ca136d	₵ and a bus token.
-pp.b66b0486	Okay! Okay. 
-pp.dde94ba4	₵. Take it.
-pp.5fc9fe2d	Here. 
-pp.5396f507	₵. Don't shoot.
-pp.f82d8525	₵. That's what I've got on me. Please.
-pp.97b779bb	Fine. 
-pp.ede5c3c9	₵. You'll regret this.
-pp.caad2e6b	₵. Just take it and put that down.
-pp.4a02682b	There. 
-pp.76bb7ecc	₵. Is that what a life costs in here?
-pp.9c085270	% your way. Just put it down.
-pp.0b033e5c	Okay, okay, better prices. You win.
-pp.24d20e67	...Fine. Let's call it a discount.
-pp.11346009	You'll get your price. Lower the gun.
-pp.43e0bbc6	Alright! Alright. Whatever you say. Business as usual, yes?
-pp.b4b9703d	A gun to haggle with. Fine. 
-pp.01c5a7c4	Gladly. You'll see me again, though.
-pp.f3c5f247	I'm going. Remember this moment.
-pp.4faed908	Walk out with my back to you? Fine. Don't miss.
-pp.2846fc3c	Easy. I'm leaving. Next time I won't be alone.
-pp.2ff381b5	Sure. Enjoy that shotgun while you have it.
-pp.59106a3b	I'm leaving. My lawyer won't.
-pp.707cb58d	Gladly! What a disgusting little shop.
-pp.df3a3657	You'll be hearing from the Upper Levels about this.
-pp.f68e8f41	Don't you dare follow me.
-pp.8b619def	Fine. I'll take my business somewhere civilised.
-pp.b74f3b84	Going! I'm going! Don't shoot!
-pp.e20f8990	Please, I'm leaving, I'm leaving!
-pp.2af7cbb2	Okay! Okay, I'm out! Don't...
-pp.8eb902fc	I'm sorry, I'm sorry, whatever I did, I'm sorry!
-pp.c70ec758	I won't come back, I swear!
-pp.42221e00	Running. See? I'm running.
-pp.d0ddb549	I'm Security, you idiot. Pull that trigger and see what happens.
-pp.34a9580a	Robbing an officer? I'm writing this down. Every word.
