@@ -34,6 +34,7 @@ public class MoreConsequencesMod : IMod
         // non-Harmony mod event) or they could carry over a previous save's
         // data within the same running game process.
         ModHook.OnNewGameStarted += ModDataPersistence.ResetInMemoryState;
+        ModHook.OnCreateTooltipLate += Bulletins.Tooltip;
 
         // Testing channel (idle unless debug.on exists in the mod's data folder).
         ModSafety.Try("DebugChannel.Start", DebugChannel.Start);
@@ -54,6 +55,7 @@ public class MoreConsequencesMod : IMod
     public void OnDisable()
     {
         ModHook.OnNewGameStarted -= ModDataPersistence.ResetInMemoryState;
+        ModHook.OnCreateTooltipLate -= Bulletins.Tooltip;
         ModSafety.Try("Wild.Unregister", Wild.Unregister);
         ModSafety.Try("Supplier.Unregister", Supplier.Unregister);
         ModSafety.Try("MoreEvents.Unregister", MoreEvents.Unregister);

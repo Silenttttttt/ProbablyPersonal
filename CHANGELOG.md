@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.92
+- **Untested water says so on the shelf too.** While "All water sold must be tested today" is up, each bottle you haven't tested today shows "Not tested today" in its tooltip, under its label, wherever it sits (shelf, stock, display case), not only once it's on the counter. It goes as soon as you test the bottle or the order ends.
+
 ## 1.0.91
 - **Upgrades against the augs.** Once the augs show up in a run, Wild's network sells three, paid like his others:
   - **Corridor ears** (Informant): some mornings Wild's people tell you who you know has been taken, and since when, so you can scan them before you serve them.

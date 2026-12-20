@@ -257,6 +257,23 @@ public static class Bulletins
         ModSafety.Try("Bulletins.Unflag", () => item.RemoveItemFeatureByID(FlagId));
     }
 
+    // The item's tooltip (shelf, stock, anywhere): while the water order is
+    // up, untested water says so under its label. Worked out each time, so it
+    // goes the moment the bottle is tested or the order ends.
+    public static void Tooltip(RichTextBuilder b, GameItem item)
+    {
+        ModSafety.Try("Bulletins.Tooltip", () =>
+        {
+            if (b == null || item == null || !Features.Enabled("bulletins") || !Active() || State.Rule != "water_tested"
+                || !GeneralHelper.IsItemOwned(item) || item.FindItemFeatureByID(FlagId) != null || !Untested(item))
+            {
+                return;
+            }
+
+            b.AddLine(Tr.T("Not tested today"), true, RenderHandler.ColorPalette.LightOrange);
+        });
+    }
+
     // An item put on the counter for the customer (the game's own step that
     // adds a customer's price changes): flag it while the water order is up.
     public static void OnCounter(GameItem item)

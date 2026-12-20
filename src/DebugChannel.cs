@@ -75,6 +75,16 @@ public static class DebugChannel
 
         switch (verb)
         {
+            case "mem":
+            {
+                // Object counts and memory, to spot a leak by sampling over time.
+                Func<Type, int> n = t => Resources.FindObjectsOfTypeAll(t).Length;
+                return "frame " + Time.frameCount + ", fps " + (1f / Mathf.Max(0.0001f, Time.smoothDeltaTime)).ToString("0")
+                    + ", Texture2D " + n(typeof(Texture2D)) + ", RenderTexture " + n(typeof(RenderTexture)) + ", Sprite " + n(typeof(Sprite))
+                    + ", Mesh " + n(typeof(Mesh)) + ", Material " + n(typeof(Material)) + ", GameObject " + n(typeof(GameObject))
+                    + ", texture MB " + (Texture.currentTextureMemory / 1048576) + ", unity MB " + (UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576)
+                    + ", gfx MB " + (UnityEngine.Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver() / 1048576) + ", mono MB " + (GC.GetTotalMemory(false) / 1048576);
+            }
             case "ping":
                 return "pong, frame " + Time.frameCount + ", scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", store " + (Loaded() ? "day " + StoreStation.Instance.dayCounter : "not loaded");
             case "selftest":
