@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.90
+- **The cartel handler stays himself.** A few of the game's portraits don't say in their name whether they're a man or a woman (cartel_handler, the merchants, the retired specialists...), and the mod tossed a coin: the cartel's handler in his yakuza suit could get a woman's name, and on a first visit even a woman's face. Those portraits now have their gender set, and a portrait drawn for one character is never swapped for another face. Saves where it already happened fix themselves on his next visit: his own face, and a name that fits it. Thanks to FD_Stalker.
+
 ## 1.0.89
 - **The aug spread is told by the station, not a number.** No more "Aug presence is at 56%" popup: as it climbs, the paper runs a story at each step (seven now, from the first "not themselves" rumours to Security sealing the decks), the morning report passes on what the corridor is saying, and customers bring the augs up more and more often (rumours, then fear, then panic). When it drops, people say it's been quieter. The rules (each aug that walks out spreads it, each one stopped is one fewer, and when it can end the run) are in the paper's stories.
 - **The water bulletin means tested today.** "All water sold must be tested today": water tested on an earlier day counts as untested again. While that order is up, untested water you put on the counter says "Not tested today" under Condition; a strip or flashlight test clears it. On the day you load a save, water already labelled counts as tested.

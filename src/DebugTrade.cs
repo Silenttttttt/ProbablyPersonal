@@ -734,6 +734,38 @@ public static class DebugTrade
                 GameItem it = rest.Trim().StartsWith("#") && int.TryParse(rest.Trim().Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
                 return it == null ? "no stock item " + rest : Bulletins.DebugWater(it);
             }
+            case "personset":
+            {
+                // personset <name>|<Name or Sprite>|<value>: edit a record (to rebuild an older save's state).
+                string[] a = rest.Split('|');
+                Person who = a.Length == 3 ? People.State.All.Values.FirstOrDefault(q => q.Name == a[0].Trim()) : null;
+                if (who == null)
+                {
+                    return "nobody named " + (a.Length > 0 ? a[0] : "");
+                }
+
+                if (a[1].Trim() == "Name") who.Name = a[2].Trim();
+                else if (a[1].Trim() == "Sprite") who.Sprite = a[2].Trim();
+                return who.Id + ": " + who.Name + " / " + who.Sprite;
+            }
+            case "fill":
+            {
+                // fill #n <grade>: pour water of that grade (2 Basewater, 4 Rustwater, 5 Gutterflow) into that stock item.
+                string[] a = rest.Trim().Split(' ');
+                List<GameItem> owned = Owned();
+                int idx, grade = 2;
+                GameItem it = a[0].StartsWith("#") && int.TryParse(a[0].Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
+                if (it == null)
+                {
+                    return "no stock item " + rest;
+                }
+
+                if (a.Length > 1) int.TryParse(a[1], out grade);
+                WaterHelper.AddWater(it, grade, 500000);
+                StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;
+                return "filled " + it.GetDisplayName() + ": shows '" + WaterFeatureHelper.GetCurrentWaterDisplay(it) + "', accepted labels '" + WaterFeatureHelper.HIGH_QUALITY_WATER_DISPLAY + "' / '" + WaterFeatureHelper.BASE_WATER_DISPLAY + "'"
+                    + (cur != null ? ", " + cur.identifier + " buys it: " + cur.IsClientBuyingThisItem(it, false) + ", will accept: " + (cur.willAcceptItem != null ? cur.willAcceptItem(it).ToString() : "-") : "");
+            }
             case "strip":
             {
                 // strip #n: use a testing strip on that stock item (the game's own check).

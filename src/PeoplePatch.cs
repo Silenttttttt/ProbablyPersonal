@@ -174,8 +174,23 @@ public static class People
 
     // +1 a woman, -1 a man, 0 can't tell. The face decides first (the game
     // names faces "male..." / "female..."), then what the role says.
+    // The game's portraits whose key doesn't say (cartel_handler is a man in
+    // a yakuza suit; a coin toss named him Sabina). Checked by eye.
+    private static readonly Dictionary<string, int> FaceGender = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+    {
+        { "admin", 1 }, { "blackmailer", 1 }, { "retired_aquafarmer", 1 }, { "retired_chemist", 1 },
+        { "cartel_handler", -1 }, { "case_enjoyer", -1 }, { "courrier", -1 }, { "inventor", -1 },
+        { "merchant", -1 }, { "shadyMerchant", -1 }, { "waffle_enjoyer", -1 }
+    };
+
     public static int Gender(string sprite, string role)
     {
+        int known;
+        if (!string.IsNullOrEmpty(sprite) && FaceGender.TryGetValue(sprite.EndsWith("_aug", StringComparison.Ordinal) ? sprite.Substring(0, sprite.Length - 4) : sprite, out known))
+        {
+            return known;
+        }
+
         if (!string.IsNullOrEmpty(sprite))
         {
             if (sprite.StartsWith("female", StringComparison.OrdinalIgnoreCase) || HasWord(sprite, FemaleWords))
@@ -1980,7 +1995,10 @@ public static class People
             Trait = Traits[Rng.Next(Traits.Length)]
         };
         HashSet<string> taken = TakenFaces();
-        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && !ForeignFace(c) && (taken.Contains(HeadOf(sprite)) || !Faces.Exists(sprite)))
+        // Only faces from a numbered pool (maleLower3) are swapped for a free
+        // one: a portrait drawn for one character (cartel_handler) is theirs,
+        // or the cartel's handler turned into a woman with someone's face.
+        if (!string.IsNullOrEmpty(sprite) && !IsUnique(c) && !ForeignFace(c) && ((taken.Contains(HeadOf(sprite)) && PoolOf(sprite) != sprite) || !Faces.Exists(sprite)))
         {
             string face = FreeOrDeadFace(sprite, taken, person.Name);
             if (face != null)
@@ -1998,6 +2016,15 @@ public static class People
 
     private static void ApplyIdentity(StoreClient c, Person p)
     {
+        // Filed under a character's own portrait (f:cartel_handler#0) but
+        // given another face by older versions: the portrait is theirs.
+        string own = c.spriteName;
+        if (!ForeignFace(c) && !string.IsNullOrEmpty(own) && PoolOf(own) == own && p.Sprite != own && p.Id != null
+            && p.Id.StartsWith("f:" + own + "#", StringComparison.Ordinal) && Faces.Exists(own))
+        {
+            p.Sprite = own;
+        }
+
         if (ForeignFace(c))
         {
             // Another mod drew this face: it stays, and it's theirs now.
