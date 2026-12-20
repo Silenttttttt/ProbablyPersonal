@@ -135,6 +135,7 @@ public static class ModDataPersistence
         Confiscation.Reset();
         RunTally.Reset();
         Bulletins.Reset();
+        Slip.Reset();
     }
 
     public static void BeforeSave(PlayerStore store)
@@ -167,6 +168,7 @@ public static class ModDataPersistence
         Confiscation.Save(modData);
         RunTally.Save(modData);
         Bulletins.Save(modData);
+        Slip.Save(modData);
     }
 
     public static void AfterLoad(PlayerStore store)
@@ -197,6 +199,7 @@ public static class ModDataPersistence
         Confiscation.Load(modData);
         RunTally.Load(modData);
         Bulletins.Load(modData);
+        ModSafety.Try("Slip.Load", () => Slip.Load(modData));
         Citations.Reset();
 
         ClientMemoryStore.Memory.Clear();

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.93
+- **One slip a day.** A slip handed to you while today's earlier one is still on the counter joins it: one "Today's papers" slip with a heading per part (the bulletin, a citation, debts collected...), instead of several slips you can only read one at a time.
+- **Slips survive a reload.** The game doesn't save what's on the front counter, and it saves each morning just after the morning's slips are put there, so loading that save lost them (the bulletin stayed in the paper, but its slip was gone). Today's slips are now kept in the mod's save and put back on the counter when you load.
+- **The Trade Board donation shows what each item counts for.** When the official asks for a "donation", each item's row showed 0₵ and only the Donate button had the total. Each row now shows what that item adds to it.
+
 ## 1.0.92
 - **Untested water says so on the shelf too.** While "All water sold must be tested today" is up, each bottle you haven't tested today shows "Not tested today" in its tooltip, under its label, wherever it sits (shelf, stock, display case), not only once it's on the counter. It goes as soon as you test the bottle or the order ends.
 
