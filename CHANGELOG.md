@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.94
+- **Water buyers take your water again.** They compare your bottle's water, named in the current language, with names the game stores once, the first time it deals with water. If the language changed after that (the game starting in one language and switching to the one you picked), the names never matched again: every water buyer turned down every bottle ("I want Basewater"), whatever was in it, and the trade window said they'd buy nothing you have. The stored names now follow the language: after every load, every morning, and whenever the language changes. The same names are used for Security's water inspections and the display case, which are fixed too. Thanks to deltaplays010 for the screenshots.
+
 ## 1.0.93
 - **One slip a day.** A slip handed to you while today's earlier one is still on the counter joins it: one "Today's papers" slip with a heading per part (the bulletin, a citation, debts collected...), instead of several slips you can only read one at a time.
 - **Slips survive a reload.** The game doesn't save what's on the front counter, and it saves each morning just after the morning's slips are put there, so loading that save lost them (the bulletin stayed in the paper, but its slip was gone). Today's slips are now kept in the mod's save and put back on the counter when you load.

@@ -75,6 +75,15 @@ public static class DebugChannel
 
         switch (verb)
         {
+            case "locinfo":
+                // What the water buyers compare: the names the game stored once vs the names it shows now.
+                return "system " + Application.systemLanguage + ", locale " + (UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale != null ? UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code : "none")
+                    + ", stored HQ '" + WaterFeatureHelper.HIGH_QUALITY_WATER_DISPLAY + "' base '" + WaterFeatureHelper.BASE_WATER_DISPLAY + "', now HQ '" + WaterFeatureHelper.WATER_DISPLAY_LOCALIZED[1] + "' base '" + WaterFeatureHelper.WATER_DISPLAY_LOCALIZED[2] + "'";
+            case "waterstale":
+                // Recreates the stale state seen when the game starts in another language: stored water names in Spanish.
+                WaterFeatureHelper.PURE_WATER_DISPLAY = "Agua pura"; WaterFeatureHelper.HIGH_QUALITY_WATER_DISPLAY = "Aguaclara"; WaterFeatureHelper.BASE_WATER_DISPLAY = "Aguabase";
+                WaterFeatureHelper.WATER_DISPLAY[0] = "Agua pura"; WaterFeatureHelper.WATER_DISPLAY[1] = "Aguaclara"; WaterFeatureHelper.WATER_DISPLAY[2] = "Aguabase";
+                return "stored water names set to Spanish";
             case "mem":
             {
                 // Object counts and memory, to spot a leak by sampling over time.

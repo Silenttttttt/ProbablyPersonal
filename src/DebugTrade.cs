@@ -838,6 +838,13 @@ public static class DebugTrade
                 return "the next plea you helped settles as a con";
             case "spawn":
                 return DebugItems.Spawn(rest);
+            case "premade":
+            {
+                // premade hq|basehq: a water seller's bottle (honest High-Quality, or Basewater labelled High-Quality), put on the counter as yours.
+                GameItem w = rest.Trim() == "basehq" ? WaterPremadeHelper.BaseWaterAsHQWater("large_bottled_water") : WaterPremadeHelper.AccurateHighQualityWater("large_bottled_water");
+                PlayerStore.Instance.AddDirectSellingItemToTable(w, true);
+                return "premade " + w.GetDisplayName() + ": shows '" + WaterFeatureHelper.GetCurrentWaterDisplay(w) + "'";
+            }
             case "spawnwant":
             {
                 int n;

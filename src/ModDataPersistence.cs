@@ -200,6 +200,7 @@ public static class ModDataPersistence
         RunTally.Load(modData);
         Bulletins.Load(modData);
         ModSafety.Try("Slip.Load", () => Slip.Load(modData));
+        WaterNames.Sync();
         Citations.Reset();
 
         ClientMemoryStore.Memory.Clear();
