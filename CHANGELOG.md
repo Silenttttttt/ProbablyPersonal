@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.96
+- **Other mods' characters keep their names.** A mod's character the game doesn't know (Vanilla Overhaul - Gunsmith's Vex) was taken for a walk-in and given a random name, because that mod doesn't tag its customers as its own. Clients whose id names their mod ("gunsmith_expansion.vex") count as that mod's characters now: their own name, one person across visits. Saves where one got a random name get theirs back. Thanks to Sundernera.
+
 ## 1.0.95
 - **The Merchant and the cartel's people can't be taken by augs.** The augs' spread could take over anyone you'd met, including characters on a schedule: the Sunday Merchant came in two days early, twitching like an aug, and shooting him counted as manslaughter (Security's field check reads a takeover as human unless you scanned it). Characters with a portrait of their own and the recurring visitors (the Merchant, the Shady Merchant, the cartel's handler and men) are left alone now, and saves where one was taken get them back. Thanks to FD_Stalker.
 - **A promise kept during a price event counts.** "I'll see what I can do" or a kind price during an event that raised prices could read as "paid full price" the next day: the price they paid had the event's surcharge in it, the price it was compared with didn't. Both now come from the same trade price. Thanks to FD_Stalker.

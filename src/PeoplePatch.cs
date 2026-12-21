@@ -719,8 +719,21 @@ public static class People
     // own characters. Its many-faced walk-ins are treated like the game's.
     private static bool ModCharacter(StoreClient c)
     {
-        return !string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences"
+        return (!string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences" || ModClientId(c.identifier))
             && SingleFace(c) && !string.IsNullOrEmpty(c.displayName);
+    }
+
+    // The game's own client types never have a dot in their id; mods that
+    // don't tag their clients (Vanilla Overhaul - Gunsmith's Vex is
+    // "gunsmith_expansion.vex") still name them "theirmod.someone" (1.0.95).
+    private static bool ModClientId(string identifier)
+    {
+        return !string.IsNullOrEmpty(identifier) && identifier.IndexOf('.') > 0 && !identifier.StartsWith("local.silent.moreconsequences", StringComparison.Ordinal);
+    }
+
+    private static string ModOf(StoreClient c)
+    {
+        return !string.IsNullOrEmpty(c.sourceModId) ? c.sourceModId : c.identifier.Substring(0, c.identifier.IndexOf('.'));
     }
 
     // Another mod's character, or a face another mod supplies: theirs to
@@ -1146,7 +1159,7 @@ public static class People
                     Faction = FactionOf(c),
                     Unique = true,
                     Trait = "connected",
-                    FromMod = ModCharacter(c) ? c.sourceModId : null
+                    FromMod = ModCharacter(c) ? ModOf(c) : null
                 };
                 State.All[id] = person;
             }
@@ -2977,6 +2990,44 @@ public static class People
     // name and the character's name as their job. Give them their name back.
     private static void RestoreCharacters()
     {
+        // Another mod's character filed as a walk-in by an older version
+        // (Vex got a random name): their own name and one record again.
+        foreach (Person p in State.All.Values.ToList())
+        {
+            if (p.Unique || !ModClientId(p.Archetype) || string.IsNullOrEmpty(p.Role) || GenericTitle(p.Role))
+            {
+                continue;
+            }
+
+            string uid = "u:" + p.Archetype;
+            if (State.All.ContainsKey(uid))
+            {
+                continue;
+            }
+
+            string old = p.Id;
+            State.All.Remove(old);
+            p.Id = uid;
+            foreach (Person q in State.All.Values)
+            {
+                if (q.Links != null)
+                {
+                    foreach (Link l in q.Links)
+                    {
+                        if (l.To == old)
+                        {
+                            l.To = uid;
+                        }
+                    }
+                }
+            }
+
+            p.Name = p.Role;
+            p.Unique = true;
+            p.FromMod = p.Archetype.Substring(0, p.Archetype.IndexOf('.'));
+            State.All[uid] = p;
+        }
+
         foreach (Person p in State.All.Values)
         {
             // Another mod's characters are named by that mod.

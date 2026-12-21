@@ -743,6 +743,20 @@ public static class DebugChannel
         { "doctor", StoreClientListTier.CreateLowLevelDoctor },
         { "chengref", StoreClientUniqueList.GrandpaChengReferral },
         { "waterbuyer", StoreClientListEvent.CreateGenericWaterBuyer },
+        { "modchar", () =>
+            {
+                // Another mod's character that doesn't tag its clients (like Gunsmith's Vex).
+                StoreClient c = new StoreClient();
+                c.identifier = "testmod.vex";
+                c.displayName = "Vex";
+                c.spriteName = "maleLower3";
+                StoreClientFactionSetup.InitLowerLevelCitizen(c);
+                c.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+                c.mainDialogue.SetText(c.displayName, "Just passing through.");
+                c.AddBasicDialog();
+                c.CompleteClientCreation();
+                return c;
+            } },
         { "cartelintro", StoreClientListCartel.CreateCartelIntro },
         { "cartelweekly", StoreClientListCartel.CreateCartelHandlerWeekly },
         { "cartelcheckin", StoreClientListCartel.CreateCartelHandlerCheckin },
