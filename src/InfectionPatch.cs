@@ -91,7 +91,47 @@ public static class Infection
     {
         // Only people who have been to your shop at least once: anyone else
         // is a takeover you could never find.
-        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0 && p.Visits > 0;
+        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0 && p.Visits > 0 && !Character(p);
+    }
+
+    // Someone the game draws with a portrait of their own (the Merchant, the
+    // cartel's handler, the courier...): a scheduled character, not a face
+    // from the crowd. Taking them over sent the Sunday Merchant in early,
+    // twitching like an aug, and shooting him was manslaughter (1.0.95).
+    // Older saves can have such a character filed with a crowd face, so the
+    // recurring visits themselves count too.
+    private static readonly HashSet<string> Scheduled = new HashSet<string>
+    {
+        "merchant", "shadyMerchant", "cartelIntro", "cartelSec", "cartelSecSnitched", "cartelHandlerCheckin", "cartelHandlerWeekly"
+    };
+
+    public static bool Character(Person p)
+    {
+        if (p == null)
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrEmpty(p.Sprite) && p.Sprite.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9') == p.Sprite)
+        {
+            return true;
+        }
+
+        if (!string.IsNullOrEmpty(p.Archetype) && Scheduled.Contains(p.Archetype))
+        {
+            return true;
+        }
+
+        string id = p.Id ?? "";
+        foreach (string s in Scheduled)
+        {
+            if (id.StartsWith("g:" + s + "#", StringComparison.Ordinal))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // A tracked customer is being queued with person p behind them.
@@ -105,7 +145,7 @@ public static class Infection
         int today = People.Today();
 
         // The game picked this customer to be an aug: the person is taken.
-        if (c.isAug && p.AugDay < 0)
+        if (c.isAug && p.AugDay < 0 && !Character(p))
         {
             p.AugDay = today;
         }
@@ -397,6 +437,13 @@ public static class Infection
         int today = People.Today();
         foreach (Person p in People.State.All.Values)
         {
+            // Saves where a character was taken over get them back.
+            if (Taken(p) && Character(p))
+            {
+                p.AugDay = -1;
+                continue;
+            }
+
             if (p.Fate != People.Dead || p.AugDay < 0 || p.AugTruthDay >= 0)
             {
                 continue;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.95
+- **The Merchant and the cartel's people can't be taken by augs.** The augs' spread could take over anyone you'd met, including characters on a schedule: the Sunday Merchant came in two days early, twitching like an aug, and shooting him counted as manslaughter (Security's field check reads a takeover as human unless you scanned it). Characters with a portrait of their own and the recurring visitors (the Merchant, the Shady Merchant, the cartel's handler and men) are left alone now, and saves where one was taken get them back. Thanks to FD_Stalker.
+- **A promise kept during a price event counts.** "I'll see what I can do" or a kind price during an event that raised prices could read as "paid full price" the next day: the price they paid had the event's surcharge in it, the price it was compared with didn't. Both now come from the same trade price. Thanks to FD_Stalker.
+
 ## 1.0.94
 - **Water buyers take your water again.** They compare your bottle's water, named in the current language, with names the game stores once, the first time it deals with water. If the language changed after that (the game starting in one language and switching to the one you picked), the names never matched again: every water buyer turned down every bottle ("I want Basewater"), whatever was in it, and the trade window said they'd buy nothing you have. The stored names now follow the language: after every load, every morning, and whenever the language changes. The same names are used for Security's water inspections and the display case, which are fixed too. Thanks to deltaplays010 for the screenshots.
 

@@ -738,13 +738,34 @@ public static class Aftermath
 
     // The item's value without the plea discounts (your word -20%, kind price
     // -40%), so a promised or kind sale doesn't count as "paid full price".
+    // The trade price itself with only the plea discounts switched off (the
+    // way the game reads a donation's worth), so an event or market surcharge
+    // counts on both sides: a promised sale during a price event read as
+    // "paid full price" (1.0.95).
     private static long WorthBeforePlea(GameItem item)
     {
-        long worth = item.GetCurrentValue();
-        int off = 0;
-        if (item.FindItemFeatureByID("mc_promise_price") != null) off += PleaTalk.PromisePercent;
-        if (item.FindItemFeatureByID("mc_kind_price") != null) off += PleaTalk.KindPercent;
-        return off > 0 && off < 100 ? worth * 100 / (100 - off) : worth;
+        List<ItemFeature> off = new List<ItemFeature>();
+        foreach (string id in new[] { "mc_promise_price", "mc_kind_price" })
+        {
+            ItemFeature f = item.FindItemFeatureByID(id);
+            if (f != null && !f.isDisabled)
+            {
+                f.isDisabled = true;
+                off.Add(f);
+            }
+        }
+
+        try
+        {
+            return item.GetNegociatedValue();
+        }
+        finally
+        {
+            foreach (ItemFeature f in off)
+            {
+                f.isDisabled = false;
+            }
+        }
     }
 
     private static void RecordAid(StoreClient c, GameItem item, int price, bool given)
