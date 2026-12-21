@@ -148,7 +148,7 @@ public static class SelfTest
             List<string> alone = new List<string>();
             foreach (Person p in People.State.All.Values)
             {
-                if (!p.OffScreen && p.Fate != People.Dead && (p.Visits > 0 || p.Unique) && (p.Links == null || p.Links.Count == 0))
+                if (!p.OffScreen && p.Fate != People.Dead && (p.Visits > 0 || p.Unique) && !Kin.Theirs(p) && (p.Links == null || p.Links.Count == 0))
                 {
                     alone.Add(p.Name);
                 }

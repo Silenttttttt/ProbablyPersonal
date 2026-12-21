@@ -527,6 +527,12 @@ public static class DebugChannel
 
                 return sb.ToString();
             }
+            case "modof":
+            {
+                // modof: which mod the mod thinks made a game-built customer (should be none).
+                StoreClient u = StoreClientUniqueList.CreateEleanorUncle();
+                return u.identifier + " '" + u.displayName + "' sprite " + u.spriteName + " faces " + (u.possibleSprites == null ? -1 : u.possibleSprites.Count) + " -> " + (ModClients.Of(u) ?? "game") + " | " + ModClients.Trace();
+            }
             case "srctag":
             {
                 StoreClient cur = PlayerStore.Instance.currentClientInstance != null ? PlayerStore.Instance.currentClientInstance.GetClientBlueprint() : null;

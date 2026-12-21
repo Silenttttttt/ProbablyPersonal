@@ -133,7 +133,8 @@ public static class CastTies
     {
         foreach (Person p in People.State.All.Values.ToList())
         {
-            if (p.OffScreen || p.Fate == People.Dead || BillyStory.IsHim(p) || (p.Visits <= 0 && !p.Unique))
+            // Another mod's characters: their mod writes who is in their life.
+            if (p.OffScreen || p.Fate == People.Dead || BillyStory.IsHim(p) || Kin.Theirs(p) || (p.Visits <= 0 && !p.Unique))
             {
                 continue;
             }

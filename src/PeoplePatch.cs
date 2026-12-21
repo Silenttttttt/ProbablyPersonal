@@ -109,6 +109,7 @@ public sealed class PeopleState
     public HashSet<string> PendingTies = new HashSet<string>(); // learned from tomorrow morning's report
     public int KnownVersion;
     public int RoleVersion;
+    public Dictionary<string, string> ModClients = new Dictionary<string, string>(); // customer type -> the mod that makes it (1.0.97)
 }
 
 public sealed class PersonTag
@@ -713,34 +714,26 @@ public static class People
         return KeyToken(c) != null || IsCharacterName(c.displayName) || ModCharacter(c);
     }
 
-    // A one-face character another mod added (it tags its clients with
-    // ModHelper.SetClientSource) is somebody in that mod's story: they keep
-    // the name it gave them and are one person across visits, like the game's
-    // own characters. Its many-faced walk-ins are treated like the game's.
+    // A one-face character another mod added is somebody in that mod's
+    // story: they keep the name it gave them ("Admirer", "DeepSeek", "Vex")
+    // and are one person across visits, like the game's own characters. Its
+    // many-faced walk-ins, and anyone it only calls by a generic title, are
+    // treated like the game's. Which mod made a customer: ModClients (1.0.97).
     private static bool ModCharacter(StoreClient c)
     {
-        return (!string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences" || ModClientId(c.identifier))
-            && SingleFace(c) && !string.IsNullOrEmpty(c.displayName);
-    }
-
-    // The game's own client types never have a dot in their id; mods that
-    // don't tag their clients (Vanilla Overhaul - Gunsmith's Vex is
-    // "gunsmith_expansion.vex") still name them "theirmod.someone" (1.0.95).
-    private static bool ModClientId(string identifier)
-    {
-        return !string.IsNullOrEmpty(identifier) && identifier.IndexOf('.') > 0 && !identifier.StartsWith("local.silent.moreconsequences", StringComparison.Ordinal);
+        return ModOf(c) != null && SingleFace(c) && !string.IsNullOrEmpty(c.displayName) && !GenericTitle(c.displayName);
     }
 
     private static string ModOf(StoreClient c)
     {
-        return !string.IsNullOrEmpty(c.sourceModId) ? c.sourceModId : c.identifier.Substring(0, c.identifier.IndexOf('.'));
+        return ModClients.Of(c);
     }
 
-    // Another mod's character, or a face another mod supplies: theirs to
+    // Another mod's customer, or a face another mod supplies: theirs to
     // draw, so the mod never swaps it for one of its own picks (1.0.81).
     public static bool ForeignFace(StoreClient c)
     {
-        return c != null && ((!string.IsNullOrEmpty(c.sourceModId) && c.sourceModId != "local.silent.moreconsequences")
+        return c != null && (ModClients.Of(c) != null
             || (!string.IsNullOrEmpty(c.spriteName) && (Faces.Supplied(c.spriteName) || Faces.ModArt(c.spriteName))));
     }
 
@@ -1148,6 +1141,29 @@ public static class People
                 person = State.All.Values.FirstOrDefault(q => q.Unique && q.Name == shown);
             }
 
+            // Another mod's character: the same person across every customer
+            // type their mod gives them (The Admirer is a new type each
+            // visit), and their record back from an older version that filed
+            // them as a walk-in.
+            string fromMod = ModCharacter(c) ? ModOf(c) : null;
+            if (person == null && fromMod != null)
+            {
+                person = State.All.Values.FirstOrDefault(q => q.Unique && (q.FromMod == fromMod || q.FromMod == "mod") && q.Name == shown);
+                string face = c.spriteName;
+                bool named = ModClients.NamedFace(face);
+                foreach (Person filed in State.All.Values
+                    .Where(q => !q.Unique && q.Role == shown && (q.Archetype == c.identifier || (named && q.Sprite == face))).ToList())
+                {
+                    person = Reclaim(filed, fromMod);
+                }
+            }
+
+            // Repaired from a save by their portrait alone: now their mod is known.
+            if (person != null && fromMod != null && person.FromMod == "mod")
+            {
+                person.FromMod = fromMod;
+            }
+
             if (person == null)
             {
                 person = new Person
@@ -1159,7 +1175,7 @@ public static class People
                     Faction = FactionOf(c),
                     Unique = true,
                     Trait = "connected",
-                    FromMod = ModCharacter(c) ? ModOf(c) : null
+                    FromMod = fromMod
                 };
                 State.All[id] = person;
             }
@@ -2985,6 +3001,51 @@ public static class People
         }
     }
 
+    // A mod's character an older version filed as a walk-in, with a made-up
+    // name and the mod's name for them as their job: their own name again,
+    // and one record (merged into the one they have now, if any).
+    private static Person Reclaim(Person p, string mod)
+    {
+        string uid = "u:" + p.Archetype;
+        Person into;
+        if (!State.All.TryGetValue(uid, out into))
+        {
+            into = State.All.Values.FirstOrDefault(q => q != p && q.Unique && (q.FromMod == mod || q.FromMod == "mod" || mod == "mod" && !string.IsNullOrEmpty(q.FromMod)) && q.Name == p.Role);
+        }
+
+        // The ties an older version made up for them (a cousin, a rival)
+        // go: their story is their mod's.
+        State.All.Remove(p.Id);
+        Untie(p);
+        if (into != null)
+        {
+            into.Visits += p.Visits;
+            into.GoodTrades += p.GoodTrades;
+            return into;
+        }
+
+        p.Id = uid;
+        p.Name = p.Role;
+        p.Unique = true;
+        p.FromMod = mod;
+        State.All[uid] = p;
+        return p;
+    }
+
+    private static void Untie(Person p)
+    {
+        p.Links = new List<Link>();
+        foreach (Person q in State.All.Values.ToList())
+        {
+            if (q.Links != null && q.Links.RemoveAll(l => l.To == p.Id) > 0
+                && q.OffScreen && q.Links.Count == 0 && q.Id != null && !q.Id.StartsWith("o:cast:", StringComparison.Ordinal))
+            {
+                // Someone made up only to be in their life.
+                State.All.Remove(q.Id);
+            }
+        }
+    }
+
     // Saves from before story characters were recognised by the game's keys:
     // a character (Dr. Jackson) filed as an ordinary person with a made-up
     // name and the character's name as their job. Give them their name back.
@@ -2994,38 +3055,16 @@ public static class People
         // (Vex got a random name): their own name and one record again.
         foreach (Person p in State.All.Values.ToList())
         {
-            if (p.Unique || !ModClientId(p.Archetype) || string.IsNullOrEmpty(p.Role) || GenericTitle(p.Role))
+            string mod = p.Unique ? null : ModClients.OfRecord(p, State.All.Values);
+            if (mod != null && !string.IsNullOrEmpty(p.Role) && !GenericTitle(p.Role))
             {
-                continue;
+                Reclaim(p, mod);
             }
+        }
 
-            string uid = "u:" + p.Archetype;
-            if (State.All.ContainsKey(uid))
-            {
-                continue;
-            }
-
-            string old = p.Id;
-            State.All.Remove(old);
-            p.Id = uid;
-            foreach (Person q in State.All.Values)
-            {
-                if (q.Links != null)
-                {
-                    foreach (Link l in q.Links)
-                    {
-                        if (l.To == old)
-                        {
-                            l.To = uid;
-                        }
-                    }
-                }
-            }
-
-            p.Name = p.Role;
-            p.Unique = true;
-            p.FromMod = p.Archetype.Substring(0, p.Archetype.IndexOf('.'));
-            State.All[uid] = p;
+        foreach (Person p in State.All.Values.Where(q => Kin.Theirs(q) && q.Links != null && q.Links.Count > 0).ToList())
+        {
+            Untie(p);
         }
 
         foreach (Person p in State.All.Values)

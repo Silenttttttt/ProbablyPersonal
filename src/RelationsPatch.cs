@@ -273,8 +273,20 @@ public static class Kin
         }
     }
 
+    // Another mod's character belongs to that mod's story: no relatives,
+    // friends or rivals made up for them (1.0.97).
+    public static bool Theirs(Person p)
+    {
+        return p != null && !string.IsNullOrEmpty(p.FromMod);
+    }
+
     private static string Connect(Person a, Person b, string kind, string role = null)
     {
+        if (Theirs(a) || Theirs(b))
+        {
+            return null;
+        }
+
         foreach (Link existing in LinksOf(a))
         {
             if (existing.To == b.Id)
@@ -487,7 +499,7 @@ public static class Kin
 
             if (q.Unique)
             {
-                if (q.Faction == p.Faction && !string.IsNullOrEmpty(q.Faction) && q.Name != q.Role)
+                if (!Theirs(q) && q.Faction == p.Faction && !string.IsNullOrEmpty(q.Faction) && q.Name != q.Role)
                 {
                     figures.Add(q);
                 }
@@ -592,6 +604,11 @@ public static class Kin
     // registry off-screen and may walk in one day as themselves.
     private static void MaybeMention(Person p, bool always = false)
     {
+        if (Theirs(p))
+        {
+            return;
+        }
+
         if (!always && Rng.Next(100) >= 50)
         {
             return;
@@ -636,6 +653,11 @@ public static class Kin
     // brother of the man you shot, the partner of your regular.
     private static bool TryBecomeMentioned(Person p)
     {
+        if (Theirs(p))
+        {
+            return false;
+        }
+
         if (Rng.Next(100) >= 30)
         {
             return false;

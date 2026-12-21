@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.97
+- **Other mods' characters keep their names, whichever mod they come from.** 1.0.96 only recognised characters whose id names their mod. Mods that build their customers themselves with ordinary ids (AI Emporium's DeepSeek, Gemini and the rest, The Admirer) still had them taken for walk-ins, given random names ("Selin Kovac" for DeepSeek) and made-up relatives. The mod now finds which mod made each customer the way the game finds a calling mod: from the code that built it. It also remembers which customer types belong to a mod, and as a last resort goes by a portrait a mod supplies. Every mod's one-face characters keep the name their mod gives them, are one person across visits (The Admirer is a new customer type each visit), and get no invented family, friends or rivals: their mod writes their story. Their many-faced walk-ins are still treated like the game's. Saves where one got a random name get it back, with the made-up relatives gone. Thanks to Sundernera.
+
 ## 1.0.96
 - **Other mods' characters keep their names.** A mod's character the game doesn't know (Vanilla Overhaul - Gunsmith's Vex) was taken for a walk-in and given a random name, because that mod doesn't tag its customers as its own. Clients whose id names their mod ("gunsmith_expansion.vex") count as that mod's characters now: their own name, one person across visits. Saves where one got a random name get theirs back. Thanks to Sundernera.
 
