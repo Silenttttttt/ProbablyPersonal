@@ -79,6 +79,39 @@ public static class MorgueHold
         }
     }
 
+    // Takes the charges waiting on the morgue off the file for a moment
+    // (what the record and the sentence warning read); Restore puts them back.
+    public static int Lift()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || store.secData == null || !Enabled())
+        {
+            return 0;
+        }
+
+        int cases;
+        int charge = PendingCharge(out cases);
+        int i = store.secData.crimeTypes.IndexOf("MANSLAUGHTER");
+        if (charge <= 0 || i < 0)
+        {
+            return 0;
+        }
+
+        int taken = Math.Min(charge, store.secData.crimeAmount[i]);
+        store.secData.crimeAmount[i] -= taken;
+        return taken;
+    }
+
+    public static void Restore(int taken)
+    {
+        PlayerStore store = PlayerStore.Instance;
+        int i = store != null && store.secData != null ? store.secData.crimeTypes.IndexOf("MANSLAUGHTER") : -1;
+        if (taken > 0 && i >= 0)
+        {
+            store.secData.crimeAmount[i] += taken;
+        }
+    }
+
     public static void Told()
     {
         int today = People.Today();
@@ -108,16 +141,7 @@ public static class MorgueHoldNightPatch
                 return;
             }
 
-            int cases;
-            int charge = MorgueHold.PendingCharge(out cases);
-            int i = __instance.crimeTypes.IndexOf("MANSLAUGHTER");
-            if (charge <= 0 || i < 0)
-            {
-                return;
-            }
-
-            taken = Math.Min(charge, __instance.crimeAmount[i]);
-            __instance.crimeAmount[i] -= taken;
+            taken = MorgueHold.Lift();
         });
         __state = taken;
     }
@@ -166,5 +190,40 @@ public static class MorgueHoldOfficerPatch
             MorgueHold.Told();
             return false;
         }, true);
+    }
+}
+
+// The Security record while an autopsy is pending: the charge waiting on the
+// morgue is listed as such, and left out of the total, the case officer and
+// the expected sentence until the morgue rules (1.0.98). The game books
+// manslaughter the moment you shoot, so it read as settled before the autopsy.
+[HarmonyLib.HarmonyPatch(typeof(RecordUIManager), "Init")]
+public static class MorgueHoldRecordPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Prefix(out int __state)
+    {
+        __state = 0;
+        int taken = 0;
+        ModSafety.Try("MorgueHoldRecordPatch.Prefix", () => taken = MorgueHold.Lift());
+        __state = taken;
+    }
+
+    public static void Postfix(RecordUIManager __instance, int __state)
+    {
+        if (__state <= 0)
+        {
+            return;
+        }
+
+        ModSafety.Try("MorgueHoldRecordPatch.Postfix", () =>
+        {
+            MorgueHold.Restore(__state);
+            if (__instance.suspectedCrimeTMP != null)
+            {
+                __instance.suspectedCrimeTMP.text = string.Format(Tr.T("MANSLAUGHTER, AWAITING AUTOPSY ({0}<sprite name=\"c\" tint=1 >)"), __state) + "\n" + __instance.suspectedCrimeTMP.text;
+            }
+        });
     }
 }

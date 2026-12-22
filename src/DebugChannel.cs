@@ -527,6 +527,32 @@ public static class DebugChannel
 
                 return sb.ToString();
             }
+            case "sentencewarn":
+            {
+                // sentencewarn: forget the band already warned about and warn again.
+                Confiscation.State.SentenceBand = 0;
+                int before = PlayerStore.Instance.nightLogs.Count;
+                Gunpoint.SentenceWarning();
+                return "band " + Confiscation.State.SentenceBand + " | " + string.Join(" / ", PlayerStore.Instance.nightLogs.Skip(before).ToArray());
+            }
+            case "record":
+            {
+                // record: open the Security record and print what it shows.
+                RecordUIManager.Instance.OpenUI();
+                RecordUIManager r = RecordUIManager.Instance;
+                return r.suspectedCrimeTMP.text + "\nofficer " + r.officerNameTMP.text + " | sentence " + r.projectSentanceTMP.text + " | file total " + PlayerStore.Instance.secData.GetTotalCrimeValue();
+            }
+            case "reportui":
+            {
+                // reportui: the Nightly Report's lines: size, and whether they scroll.
+                StartOfDayUIManager m = StartOfDayUIManager.Instance;
+                RectTransform content = m.contentGroupObject.GetComponent<RectTransform>();
+                UnityEngine.UI.ScrollRect sr = content.GetComponentInParent<UnityEngine.UI.ScrollRect>();
+                List<string> sizes = new List<string>();
+                foreach (TMPro.TextMeshProUGUI t in m.contentGroupObject.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true)) sizes.Add(t.fontSize.ToString("0.#") + (t.enableAutoSizing ? "a" : "") + "[" + t.fontSizeMin + "-" + t.fontSizeMax + "]");
+                return "lines " + sizes.Count + " sizes " + string.Join(",", sizes.ToArray()) + " | content h " + content.rect.height.ToString("0") + " w " + content.rect.width.ToString("0")
+                    + (sr != null ? " | viewport h " + sr.viewport.rect.height.ToString("0") + " w " + sr.viewport.rect.width.ToString("0") + " pos " + sr.verticalNormalizedPosition.ToString("0.00") : " | no scroll") + " | parent " + content.parent.name + " < " + content.parent.parent.name + " | prefab " + m.startOfDayTMPPrefab.GetComponent<TMPro.TextMeshProUGUI>().fontSize + "[" + m.startOfDayTMPPrefab.GetComponent<TMPro.TextMeshProUGUI>().fontSizeMax + "] auto " + m.startOfDayTMPPrefab.GetComponent<TMPro.TextMeshProUGUI>().enableAutoSizing + " | attractiveness " + AdvCalendarUIManager.Instance.storeAttractivenessTMP.fontSize;
+            }
             case "modof":
             {
                 // modof: which mod the mod thinks made a game-built customer (should be none).

@@ -112,6 +112,12 @@ public static class Slip
         return station != null ? station.dayCounter : -1;
     }
 
+    public static bool HasToday(string title)
+    {
+        int day = Day();
+        return today.Exists(k => k.Day == day && k.Title == title);
+    }
+
     public static void Save(Dictionary<string, string> modData)
     {
         int day = Day();

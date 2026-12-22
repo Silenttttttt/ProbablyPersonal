@@ -1121,15 +1121,18 @@ public static class Gunpoint
             return;
         }
 
-        int total = store.secData.GetTotalCrimeValue();
+        // A charge waiting on the morgue isn't settled yet.
+        int pending = 0;
+        ModSafety.Try("SentenceWarning.Pending", () => { int n; pending = MorgueHold.Enabled() ? MorgueHold.PendingCharge(out n) : 0; });
+        int total = Math.Max(0, store.secData.GetTotalCrimeValue() - pending);
         int band = total >= 1500 ? 3 : total >= 300 ? 2 : total >= 100 ? 1 : 0;
         GunpointState st = Confiscation.State;
         if (band > st.SentenceBand && band >= 2)
         {
-            Notice.Post(band == 3 ? Tr.T("Your Security record now means execution.") : Tr.T("Your Security record now means prison."),
-                band == 3
-                    ? Tr.T("If Security arrests you now, they will execute you: your record is that bad. It only fades slowly, a little each day you stay clean.")
-                    : Tr.T("If Security arrests you now, you go to prison: your record is that bad. A few more crimes and it would be an execution."),
+            // In Wild's voice in the Nightly Report, not a game-rule popup.
+            Notice.Log(band == 3
+                ? Tr.T("Wild sent word: \"Your file at Security is past anything they lock up. If they pick you up now, you don't come back. Stay clean and it thins, slowly.\"")
+                : Tr.T("Wild sent word: \"Your file at Security is thick enough now. If they pick you up, it's a cell, not a fine. Stay clean and it thins, slowly.\""),
                 Notice.Bad);
         }
 

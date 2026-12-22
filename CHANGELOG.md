@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.98
+- **The Nightly Report is readable again.** The game shrinks every line to fit the box, down to tiny print on a busy morning. Lines now keep a readable size and the report scrolls, with a thin bar on the right when there's more.
+- **A killing waiting on the morgue isn't on your record as settled.** The game books manslaughter the moment you shoot; the morgue then decides whether it was an aug. The Security record now lists that charge as "awaiting autopsy", outside the estimated total, the case officer and the expected sentence, until the morgue reports. The morning citation says the same.
+- **The Security bulletin slip is there after a load.** A save made before slips were saved (1.0.93) had today's bulletin posted but no slip to put back, so the order was only in the paper. Loading now hands you today's bulletin slip whenever it's missing.
+- **Wild warns you about your record, not a popup.** When your record grows bad enough that an arrest means prison (or execution), Wild sends word in the Nightly Report instead of a game-style popup. A charge still waiting on the morgue doesn't count toward it.
+
 ## 1.0.97
 - **Other mods' characters keep their names, whichever mod they come from.** 1.0.96 only recognised characters whose id names their mod. Mods that build their customers themselves with ordinary ids (AI Emporium's DeepSeek, Gemini and the rest, The Admirer) still had them taken for walk-ins, given random names ("Selin Kovac" for DeepSeek) and made-up relatives. The mod now finds which mod made each customer the way the game finds a calling mod: from the code that built it. It also remembers which customer types belong to a mod, and as a last resort goes by a portrait a mod supplies. Every mod's one-face characters keep the name their mod gives them, are one person across visits (The Admirer is a new customer type each visit), and get no invented family, friends or rivals: their mod writes their story. Their many-faced walk-ins are still treated like the game's. Saves where one got a random name get it back, with the made-up relatives gone. Thanks to Sundernera.
 

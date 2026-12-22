@@ -83,6 +83,22 @@ public static class Bulletins
         LoadDay = -1;
     }
 
+    private static void GiveSlip(string text)
+    {
+        Slip.Give(Tr.T("Security bulletin"), Slip.Dated(Tr.T("By order of Station Security, for today only:") + "\n\n" + text + "\n\n" + Tr.T("Breaches go on your file.")));
+    }
+
+    // After a load: today's order still on the counter. A save from before
+    // slips were saved (1.0.93) had none to put back, and the order was
+    // already posted, so the counter stayed empty.
+    public static void AfterLoad()
+    {
+        if (Features.Enabled("bulletins") && State.Rule != null && State.Day == People.Today() && !Slip.HasToday(Tr.T("Security bulletin")))
+        {
+            GiveSlip(Text(State.Rule));
+        }
+    }
+
     // Each morning: settle yesterday's, post today's.
     public static void OnDayStart()
     {
@@ -134,7 +150,7 @@ public static class Bulletins
         pool.Remove(State.LastRule ?? "");
         State.Rule = pool[Rng.Next(pool.Count)];
         string text = Text(State.Rule);
-        Slip.Give(Tr.T("Security bulletin"), Slip.Dated(Tr.T("By order of Station Security, for today only:") + "\n\n" + text + "\n\n" + Tr.T("Breaches go on your file.")));
+        GiveSlip(text);
         News.Add(Tr.T("Security bulletin"), string.Format(Tr.T("Station Security has posted today's order for Lower Levels traders: {0}"), text), 1);
     }
 

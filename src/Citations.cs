@@ -55,10 +55,13 @@ public static class Citations
         int offences = entries.Count;
         int total = entries.Sum(e => e.Amount);
         List<string> lines = new List<string>();
+        int cases = 0;
+        int pending = MorgueHold.Enabled() ? MorgueHold.PendingCharge(out cases) : 0;
         foreach (var g in entries.GroupBy(e => e.Crime).OrderByDescending(g => g.Sum(e => e.Amount)))
         {
             int n = g.Count();
-            lines.Add("- " + sec.GetCrimeString(g.Key) + ": " + g.Sum(e => e.Amount) + "₵" + (n > 1 ? " (x" + n + ")" : ""));
+            lines.Add("- " + sec.GetCrimeString(g.Key) + ": " + g.Sum(e => e.Amount) + "₵" + (n > 1 ? " (x" + n + ")" : "")
+                + (g.Key == "MANSLAUGHTER" && pending > 0 ? Tr.T(", awaiting autopsy") : ""));
         }
 
         string body = Tr.T("Added to your Security file yesterday:") + "\n" + string.Join("\n", lines.ToArray()) + "\n\n" + Tr.T("Total: ") + total + "₵.";
