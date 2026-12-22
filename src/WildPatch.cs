@@ -395,7 +395,9 @@ public static class Wild
     public static void OnReported(StoreClient c)
     {
         PlayerStore store = PlayerStore.Instance;
-        if (store == null || c == null || !c.reported || c.isWanted)
+        // Calling Security on an aug isn't snitching: Wild sells you ways to
+        // fight them.
+        if (store == null || c == null || !c.reported || c.isWanted || c.isAug)
         {
             return;
         }

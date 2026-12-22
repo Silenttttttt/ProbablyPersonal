@@ -673,6 +673,21 @@ public static class Talk
         "They say Security's holding your shotgun. Feels safer in here already."
     });
 
+    // Security building a case on you: the corridor notices before you do.
+    private static readonly string[] HeardInvestigation =
+    Tr.L(new[] {
+        "Security's been asking around the corridor about you.",
+        "An officer asked me what you sell here. I said I didn't know.",
+        "Word is there's a file on you at Security. A thick one."
+    });
+
+    private static readonly string[] HeardCaseClosing =
+    Tr.L(new[] {
+        "Security's been to every stall on this level asking about you. I'd keep a bag packed.",
+        "Someone saw your name on an officer's tablet. Just saying.",
+        "People say Security's about to come for you. I came anyway."
+    });
+
     private static readonly string[] HeardWrecked =
     Tr.L(new[] {
         "Someone really went to town on your storefront.",
@@ -945,6 +960,12 @@ public static class Talk
         if (PlayerStore.Instance != null && PlayerStore.Instance.isVandalized)
         {
             Add(o, 20, HeardWrecked, me);
+        }
+
+        SecData sec = PlayerStore.Instance != null ? PlayerStore.Instance.secData : null;
+        if (sec != null && sec.GetTotalCrimeValue() >= 100 && sec.evidenceLevel >= 50)
+        {
+            Add(o, sec.evidenceLevel >= 90 ? 30 : 15, sec.evidenceLevel >= 90 ? HeardCaseClosing : HeardInvestigation, me);
         }
 
         // People in their life.

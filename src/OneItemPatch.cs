@@ -107,7 +107,7 @@ public static class OneItem
         }
         c.onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(c.onItemAddedToCounters, (Action<GameItem>)(item =>
         {
-            if (GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID(BonusId) == null)
+            if (GeneralHelper.IsItemOwned(item) && ForSale(item) && item.FindItemFeatureByID(BonusId) == null)
             {
                 item.AddItemFeature(Bonus(pct));
             }
@@ -120,6 +120,33 @@ public static class OneItem
             }
         }));
         HarmonyLib.AccessTools.Method(typeof(StoreClient), "StampOwnedCounterItems").Invoke(c, new object[] { (Func<ItemFeature>)(() => Bonus(pct)) });
+        Sweep(false);
+    }
+
+    // Papers on the counter (slips, the Security record) aren't for sale:
+    // the label stuck to a bulletin slip and stayed (1.0.99).
+    private static bool ForSale(GameItem item)
+    {
+        return item != null && !item.IsGameItemType("DOCUMENT") && item.identifier != "slip";
+    }
+
+    // Takes the label off papers, or (each morning) off everything: nobody
+    // is at the counter then, and older saves kept some.
+    public static void Sweep(bool all)
+    {
+        EmporiumEntry e = EmporiumEntry.Instance;
+        if (e == null)
+        {
+            return;
+        }
+
+        foreach (GameItem item in e.GetAllItems())
+        {
+            if (item != null && item.itemFeatures != null && (all || !ForSale(item)))
+            {
+                item.itemFeatures.RemoveAll(f => f != null && f.identifier == BonusId);
+            }
+        }
     }
 
     private static bool Clearance(StoreClient c)
@@ -324,5 +351,16 @@ public static class OneItemDonePatch
 
         StoreClient c = currentInstance.GetClientBlueprint();
         __result = ModSafety.TryGet("OneItemDonePatch.Postfix", () => c.clientIntent == StoreClient.ClientIntent.BUY && OneItem.Done(c), false);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "BeginDay")]
+public static class OneItemDaySweepPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("OneItem.Sweep", () => OneItem.Sweep(true));
     }
 }

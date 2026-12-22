@@ -1102,7 +1102,7 @@ public static class Gunpoint
             return;
         }
 
-        store.secData.CommitCrime(robbery ? ArmedRobbery : "ENDANGERMENT", amount);
+        store.secData.CommitCrime(robbery ? ArmedRobbery : Threatening, amount);
         Aftermath.AddInspectionPressure(pressure);
         Confiscation.State.Reported.Add(People.Today());
         Notice.Post(Tr.T("Someone reported you to Security."), line + " " + (robbery ? Tr.T("Armed robbery") : Tr.T("Threatening a customer")) + Tr.T(" is on your file now, and inspections come sooner."), Notice.Bad);
@@ -1140,6 +1140,11 @@ public static class Gunpoint
     }
 
     public const string ArmedRobbery = "MC_ARMED_ROBBERY";
+    // The mod's crimes each under their own name on the file (1.0.98): they
+    // were booked as the game's Consumer Endangerment, which is about selling
+    // dangerous goods.
+    public const string Threatening = "MC_THREATENING";
+    public const string WitnessIntimidation = "MC_WITNESS_INTIMIDATION";
 
     // The people tied to them hear about it. One sentence for all of them.
     private static string Ties(Person p, string outcome)
@@ -1405,6 +1410,14 @@ public static class GunpointCrimeNamePatch
         if (crimeID == Gunpoint.ArmedRobbery)
         {
             __result = Tr.T("Armed robbery");
+        }
+        else if (crimeID == Gunpoint.Threatening)
+        {
+            __result = Tr.T("Threatening a customer");
+        }
+        else if (crimeID == Gunpoint.WitnessIntimidation)
+        {
+            __result = Tr.T("Witness intimidation");
         }
         else if (crimeID == Bulletins.Crime)
         {

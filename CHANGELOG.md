@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.99
+- **A confiscated shotgun stays confiscated.** Opening the shutter could put it back on its rack while Security still held it: the game hands the gun back through a step small enough to be inlined, which skipped the mod's block. Opening the shutter, loading, and the morning now put it away again while it's held, and it can't be raised.
+- **Reporting an aug isn't snitching.** Wild took 80 favor for "handing someone to Security" when the one you called Security on was an aug. He no longer minds.
+- **Crimes go on the file under their own names.** Threatening a customer at gunpoint and witness intimidation were booked as the game's "Consumer Endangerment", which is about selling dangerous goods. They now show as "Threatening a customer" and "Witness intimidation" on the record and the citation.
+- **The corridor talks about the case against you.** While Security is investigating you, customers sometimes mention it ("Security's been asking around the corridor about you"), more pointedly once the case is nearly ready.
+- **No more respirator cut off at the collar.** One of the mod's made-up engineer portraits used a head wearing a respirator; on the overalls the mask was cut off flat at the collar and its top edge sat over the eyes. That portrait has a new head (and its taken-over version is redone), and masked heads are kept out of made-up portraits.
+- **Papers don't get the one-item buyer's label.** A one-item buyer's bonus label stuck to whatever you owned on the counter, slips included, and could stay there. Papers never get it now, and any left over are cleared after a load and each morning.
+- **The witness who reports threats is "her" or "him", not "their".**
+
 ## 1.0.98
 - **The Nightly Report is readable again.** The game shrinks every line to fit the box, down to tiny print on a busy morning. Lines now keep a readable size and the report scrolls, with a thin bar on the right when there's more.
 - **A killing waiting on the morgue isn't on your record as settled.** The game books manslaughter the moment you shoot; the morgue then decides whether it was an aug. The Security record now lists that charge as "awaiting autopsy", outside the estimated total, the case officer and the expected sentence, until the morgue reports. The morning citation says the same.

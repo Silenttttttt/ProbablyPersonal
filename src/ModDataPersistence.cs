@@ -201,6 +201,7 @@ public static class ModDataPersistence
         Bulletins.Load(modData);
         ModSafety.Try("Slip.Load", () => Slip.Load(modData));
         ModSafety.Try("Bulletins.AfterLoad", Bulletins.AfterLoad);
+        ModSafety.Try("OneItem.Sweep", () => OneItem.Sweep(true));
         WaterNames.Sync();
         Citations.Reset();
 

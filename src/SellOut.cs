@@ -115,7 +115,7 @@ public static class SellOut
 
         if (p.HeldUp > 0)
         {
-            store.secData.CommitCrime("ENDANGERMENT", Severity.Scale(Math.Min(400, 60 * p.HeldUp)));
+            store.secData.CommitCrime(Gunpoint.Threatening, Severity.Scale(Math.Min(400, 60 * p.HeldUp)));
             told.Add(p.HeldUp == 1 ? Tr.T("you held {them} at gunpoint") : Tr.T("you held {them} at gunpoint more than once"));
         }
 

@@ -422,6 +422,26 @@ public static class Confiscation
     }
 
     // The game's own permit and all-clear code hands the gun back on its own; not while it's held.
+    // The game hands the gun back through Shotgun.ReturnIfLost, which is
+    // small enough for the runtime to inline into its callers, and an
+    // inlined copy skips the patch above: Muni opened the shutter and the
+    // confiscated gun was back on its rack. So the callers check too
+    // (1.0.98): while Security holds it, it stays off the rack.
+    public static void Enforce()
+    {
+        PlayerStore store = PlayerStore.Instance;
+        if (store == null || !Blocks() || !store.isShootingUnlocked)
+        {
+            return;
+        }
+
+        store.isShootingUnlocked = false;
+        if (StoreUIManager.Instance != null && StoreUIManager.Instance.shotgun != null)
+        {
+            StoreUIManager.Instance.shotgun.SetActive(false);
+        }
+    }
+
     public static bool Blocks()
     {
         return State.Confiscated && !_returning;
@@ -556,6 +576,47 @@ public static class ConfiscationDayPatch
     public static void Postfix()
     {
         ModSafety.Try("ConfiscationDayPatch.Postfix", Confiscation.OnDayStart);
+        ModSafety.Try("ConfiscationDayPatch.Enforce", Confiscation.Enforce);
         ModSafety.Try("SellOut.OnDayStart", SellOut.OnDayStart);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(StoreShutterButton), "HandlePermit")]
+public static class ConfiscationShutterPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("ConfiscationShutterPatch", Confiscation.Enforce);
+    }
+}
+
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "LoadGame")]
+public static class ConfiscationLoadPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("ConfiscationLoadPatch", Confiscation.Enforce);
+    }
+}
+
+// Whatever else gave it back: it can't be raised while Security holds it.
+[HarmonyLib.HarmonyPatch(typeof(StoreUIManager), "EnterShootingMode")]
+public static class ConfiscationAimPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static bool Prefix()
+    {
+        bool held = ModSafety.TryGet("ConfiscationAimPatch", Confiscation.Blocks, false);
+        if (held)
+        {
+            ModSafety.Try("ConfiscationAimPatch.Enforce", Confiscation.Enforce);
+        }
+
+        return !held;
     }
 }

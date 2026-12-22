@@ -215,12 +215,12 @@ public static class Witnesses
                     k.State = 2;
                 }
 
-                PlayerStore.Instance.secData.CommitCrime("ENDANGERMENT", Severity.Scale(80));
+                PlayerStore.Instance.secData.CommitCrime(Gunpoint.WitnessIntimidation, Severity.Scale(80));
                 Aftermath.AddInspectionPressure(3);
                 People.Hate(p, "Wild's people tried to scare them off");
                 Notice.Log(string.Format(Tr.T("Wild's people leaned on {0}, who wouldn't scare and told Security someone threatened them. Witness intimidation is on your file now."), name), Notice.Bad);
                 RunTally.Inc("witness_refused");
-                News.Add(Tr.T("Witness reports threats"), name + Tr.T(", a witness in a Lower Levels case, told Security that men came to their door to change their story. The complaint has been added to the file."), 2);
+                News.Add(Tr.T("Witness reports threats"), name + Pron.Fill(p, Tr.T(", a witness in a Lower Levels case, told Security that men came to {their} door to change {their} story. The complaint has been added to the file.")), 2);
             }
         }
 
@@ -249,6 +249,8 @@ public static class Witnesses
             case "MANSLAUGHTER": return Tr.T("killing");
             case "CONTRABAND_TRAFFICKING": case "DRUG_TRAFFICKING": case "WEAPON_TRAFFICKING": case "CARD_TRAFFICKING": return Tr.T("contraband");
             case "FENCING": return Tr.T("stolen goods");
+            case Gunpoint.ArmedRobbery: return Tr.T("robbery");
+            case Gunpoint.Threatening: return Tr.T("threats");
             default: return Tr.T("crime");
         }
     }
