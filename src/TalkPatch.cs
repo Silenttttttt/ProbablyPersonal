@@ -709,7 +709,7 @@ public static class Talk
         return People.WhyText(why, true) + " " + GrudgeEnds[Rng.Next(GrudgeEnds.Length)];
     }
 
-    private static void Insert(StoreClient c, List<string> said)
+    public static void Insert(StoreClient c, List<string> said)
     {
         Dialogue first = c.mainDialogue;
         if (first.choices != null && first.choices.Count > 0)

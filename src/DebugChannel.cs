@@ -636,6 +636,12 @@ public static class DebugChannel
                 return BottleFilamentDebug.Run();
             case "loc":
                 return ModHelper.GetLocalized(ModId, rest);
+            case "sellchem":
+                return rest + " batches: " + string.Join(" ", Enumerable.Range(0, 8).Select(i => ((int)Math.Round(ChemicalProductHelper.GetPurity(DirectoryMaster.Item(rest, false)))).ToString()).ToArray());
+            case "purity":
+                return string.Join(", ", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i != null).Select(i => i.identifier + " " + (int)Math.Round(ChemicalProductHelper.GetPurity(i))).ToArray()) + " | shift " + SellerBatches.Shift(PlayerStore.Instance.currentClientInstance?.GetClientBlueprint());
+            case "gameloc":
+                return string.Join(" | ", rest.Split(' ').Select(k => k + "=" + LocHelper.GetLocalizedDialogue(k)).ToArray());
             case "teach":
                 FieldManualHelper.Teach(rest, "debug: " + rest);
                 return "taught " + rest;
@@ -791,6 +797,10 @@ public static class DebugChannel
         { "hungry", StoreClientListTier.CreateHungrySpacer },
         { "augmed", () => StoreClientList.CreateAugMed() },
         { "augmat", () => StoreClientList.CreateAugMaterial() },
+        { "santa", StoreClientUniqueList.CreateGeorgioSanta },
+        { "surplusdealer", StoreClientListSurplus.CreateSubstanceSurplusClient },
+        { "augdoctor", () => { StoreClient d = StoreClientListTier.CreateLowLevelDoctor(); AugHelper.MakeDisguisedAug(d, 3); return d; } },
+        { "augseller", () => { StoreClient d = StoreClientListSupplier.CreateScavMedSeller(); AugHelper.MakeDisguisedAug(d, 2); return d; } },
         { "doctor", StoreClientListTier.CreateLowLevelDoctor },
         { "chengref", StoreClientUniqueList.GrandpaChengReferral },
         { "waterbuyer", StoreClientListEvent.CreateGenericWaterBuyer },

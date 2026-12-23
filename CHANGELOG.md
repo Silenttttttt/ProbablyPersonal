@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.102
+- **Augs talk like augs again.** Most augs you meet with the mod are taken people wearing their own face, and they spoke only in their usual voice, so after the first few the aug lines were simply gone. Every aug now slips into the game's own aug lines when it starts talking ("This unit has— I mean, I need some", "Budget allocated", "Requesting..."), more of them the further gone it is, whichever system made it: a taken neighbour, the game's own disguised buyers, or another mod's. A taken person also gets someone in their life wrong, or says something no person would. Thanks to FEXOFENADINE THE TERRIBLE.
+- **Every cook has their own batches.** Pills and powders a seller brings used to all be the same street purity. Now it depends on who cooked them: some sellers are reliably sloppy, most sell street standard, a few are careful, and anyone can turn out a bad batch now and then. Worth scanning what you buy, since a cheap batch is a risk when you sell it on. Can be turned off in the mod settings. Thanks to STEPHANVS.
+- Checked against the game's 102-Rev2 update (autosave, decorations, the Christmas visitor): everything still applies, and Santa keeps his name.
+
 ## 1.0.101
 - **Security sees the chip you saw.** A taken person wears their own face with the implant chip showing, and twitches, but if you shot them Security's field check still said "No implants I can see" and booked a killing. Now the officer sees the chip too: he calls it an implant, leaves you your gun, and the morgue confirms it the next morning (instead of two to five days later). Without a visible chip (no scanner, no tells) it's still the morgue's call. The people who knew them saw the chip as well, so they don't blame you. Thanks to UNseen.
 

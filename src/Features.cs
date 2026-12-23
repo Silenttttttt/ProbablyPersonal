@@ -54,6 +54,8 @@ public static class Features
             "RentLastPatch"),
         F("chem_batches", () => Tr.T("Bad chemistry batches come back to you"), () => Tr.T("A risky or impure batch you sold can bring complaints and a closer look from Security."),
             "ChemBatchConsequenceTradePatch", "ChemBatchRiskInspectionCadencePatch"),
+        F("seller_batches", () => Tr.T("Every cook has their own batches"), () => Tr.T("Pills and powders a seller brings vary with who cooked them: some sellers are reliably sloppy, most sell street standard, a few are careful, and anyone can have a bad batch. Off: every batch is street standard, as in the game."),
+            "SellerBatchPatch"),
 
         // ---- Customers ----
         S(Customers),

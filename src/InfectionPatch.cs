@@ -187,7 +187,6 @@ public static class Infection
 
         c.displayName = p.Name;
         c.realName = p.Name;
-        AddTell(c, p);
         ModSafety.Try("Teach.takeover", () => FieldManualHelper.Teach("takeover", Tr.T("Something about ") + p.Name + Tr.T(" is off today.")));
     }
 
@@ -507,25 +506,13 @@ public static class Infection
         Notice.Log(p.Name + Pron.Fill(p, Tr.T(" is in Security holding as an aug. Whatever came in with {them} stays in the cell, for now.")), Notice.Good);
     }
 
-    // What the thing wearing them says. Taken people get one line wrong about
-    // the people in their life.
-    public static void AddTell(StoreClient c, Person p)
+    // What the thing wearing them says (AugVoice puts it in): a line wrong
+    // about the people in their life, or (null) nothing personal.
+    public static string TellLine(Person p)
     {
-        if (c == null || c.mainDialogue == null || p == null || Rng.Next(100) >= 65)
+        if (p == null)
         {
-            return;
-        }
-
-        Dialogue last = c.mainDialogue;
-        int guard = 0;
-        while (last.nextDialogue != null && guard++ < 60)
-        {
-            last = last.nextDialogue;
-        }
-
-        if (last.choices != null && last.choices.Count > 0)
-        {
-            return;
+            return null;
         }
 
         string line = null;
@@ -559,27 +546,28 @@ public static class Infection
             }
         }
 
-        if (line == null)
-        {
-            string[] generic =
-            new[] {
-                Tr.T("I used to come here, didn't I. I remember the shelves. I remember being... someone who wanted things."),
-                Tr.T("Funny. My hands don't shake anymore."),
-                Tr.T("Everyone on my deck is so tired. They'll feel better soon."),
-                Tr.T("I don't need to sleep. Did you know you don't need to either?"),
-                Tr.T("You have a nice shop. It would be nicer with fewer... worries."),
-                Tr.T("The light in here is very bright. I can see everything now."),
-                Tr.T("My name? It's on my card. Yes. That's my name."),
-                Tr.T("I'm the same as before. Everybody keeps asking. I'm the same."),
-                Tr.T("We should talk more. All of us. Together."),
-                Tr.T("Food tastes of nothing now. It's very efficient."),
-                Tr.T("Your eyes are tired. I could fix that."),
-                Tr.T("I remember what I liked to buy. I'll buy it. That is what I'd do.")
-            };
-            line = generic[Rng.Next(generic.Length)];
-        }
+        return line;
+    }
 
-        last.NextDialogue().SetText(c.displayName, line);
+    // Said by any taken person with nothing personal to get wrong.
+    public static string GenericTell()
+    {
+        string[] generic =
+        new[] {
+            Tr.T("I used to come here, didn't I. I remember the shelves. I remember being... someone who wanted things."),
+            Tr.T("Funny. My hands don't shake anymore."),
+            Tr.T("Everyone on my deck is so tired. They'll feel better soon."),
+            Tr.T("I don't need to sleep. Did you know you don't need to either?"),
+            Tr.T("You have a nice shop. It would be nicer with fewer... worries."),
+            Tr.T("The light in here is very bright. I can see everything now."),
+            Tr.T("My name? It's on my card. Yes. That's my name."),
+            Tr.T("I'm the same as before. Everybody keeps asking. I'm the same."),
+            Tr.T("We should talk more. All of us. Together."),
+            Tr.T("Food tastes of nothing now. It's very efficient."),
+            Tr.T("Your eyes are tired. I could fix that."),
+            Tr.T("I remember what I liked to buy. I'll buy it. That is what I'd do.")
+        };
+        return generic[Rng.Next(generic.Length)];
     }
 
     // Shot, arrested, or let go: who they were matters to the spread.
