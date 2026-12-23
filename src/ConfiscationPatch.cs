@@ -181,7 +181,21 @@ public static class Confiscation
         pause.nextDialogue = null;
         Dialogue d;
         bool morgue = Infection.FieldScanUnsure(shot);
-        if (morgue)
+        bool chip = morgue && Infection.ChipShowing(shot);
+        if (chip)
+        {
+            // The chip is right there on the face: Security sees it too. Only
+            // the morgue can make it official, but nobody takes your gun for it.
+            take = false;
+            d = pause.NextDialogue().SetText(sec, One(
+                Tr.T("That's a chip by the ear. Looks like an implant to me."),
+                Tr.T("See that, behind the ear? I'd bet my badge that's an implant."),
+                Tr.T("Twitching, and a chip on the side of the head. I've seen enough augs to know one.")))
+                .NextDialogue().SetText(sec, One(
+                Tr.T("The morgue still has to confirm it. Paperwork. Keep your gun, you'll hear from them tomorrow."),
+                Tr.T("I can't sign it off until the morgue opens it up. Should be quick with that chip showing.")));
+        }
+        else if (morgue)
         {
             // The field scan can't tell a person from a hidden takeover: not
             // a certainty, a ruling, and the morgue has the last word.
@@ -207,62 +221,66 @@ public static class Confiscation
             Tr.T("Stop. Put it down. That was a human being.")));
         }
 
-        if (priorKills > 0)
+        // A chip in plain sight: no lecture about manslaughter or the gun.
+        if (!chip)
         {
-            d = d.NextDialogue().SetText(sec, One(
-                Tr.T("And this isn't the first body out of this shop, is it?"),
-                Tr.T("Again. Your name is already on my screen for the last one."),
-                Tr.T("How many is that now? Don't answer."),
-                Tr.T("We just finished the paperwork on your last 'mistake'."),
-                Tr.T("Twice in a few days. That's not an accident, that's a habit."),
-                Tr.T("The morgue knows your address by now.")));
-        }
-        else if (priorRobs > 0)
-        {
-            d = d.NextDialogue().SetText(sec, One(
-                Tr.T("First the hold-ups, now this. We've heard about your counter."),
-                Tr.T("People say you've been waving that thing at customers for their wallets."),
-                Tr.T("We had complaints about you and that shotgun. Now we have a corpse."),
-                Tr.T("Robbing people wasn't enough, then?"),
-                Tr.T("I read the complaints about you this morning. I should have come sooner."),
-                Tr.T("Customers have been reporting you. Now I see why.")));
-        }
+            if (priorKills > 0)
+            {
+                d = d.NextDialogue().SetText(sec, One(
+                    Tr.T("And this isn't the first body out of this shop, is it?"),
+                    Tr.T("Again. Your name is already on my screen for the last one."),
+                    Tr.T("How many is that now? Don't answer."),
+                    Tr.T("We just finished the paperwork on your last 'mistake'."),
+                    Tr.T("Twice in a few days. That's not an accident, that's a habit."),
+                    Tr.T("The morgue knows your address by now.")));
+            }
+            else if (priorRobs > 0)
+            {
+                d = d.NextDialogue().SetText(sec, One(
+                    Tr.T("First the hold-ups, now this. We've heard about your counter."),
+                    Tr.T("People say you've been waving that thing at customers for their wallets."),
+                    Tr.T("We had complaints about you and that shotgun. Now we have a corpse."),
+                    Tr.T("Robbing people wasn't enough, then?"),
+                    Tr.T("I read the complaints about you this morning. I should have come sooner."),
+                    Tr.T("Customers have been reporting you. Now I see why.")));
+            }
 
-        d = d.NextDialogue().SetText(sec, One(
-            Tr.T("We will start a manslaughter investigation on you."),
-            Tr.T("There'll be a manslaughter case. Don't leave the station."),
-            Tr.T("This goes on your file as manslaughter. Expect questions."),
-            Tr.T("I'm opening a manslaughter investigation. Effective now."),
-            Tr.T("Manslaughter. That's the word that'll be on the report."),
-            Tr.T("Someone upstairs will want to know about this. Manslaughter, at least.")));
+            d = d.NextDialogue().SetText(sec, One(
+                Tr.T("We will start a manslaughter investigation on you."),
+                Tr.T("There'll be a manslaughter case. Don't leave the station."),
+                Tr.T("This goes on your file as manslaughter. Expect questions."),
+                Tr.T("I'm opening a manslaughter investigation. Effective now."),
+                Tr.T("Manslaughter. That's the word that'll be on the report."),
+                Tr.T("Someone upstairs will want to know about this. Manslaughter, at least.")));
 
-        if (take)
-        {
-            d = d.NextDialogue().SetText(sec, One(
-                Tr.T("Hand over the shotgun. You'll get it back when this is cleared up."),
-                Tr.T("The gun. Now. Security property, Security decides who holds it."),
-                Tr.T("Give me the shotgun. Slowly. Stock first."),
-                Tr.T("That weapon is evidence now. Hand it over."),
-                Tr.T("You're done carrying that. Hand it here."),
-                Tr.T("Shotgun on the counter. You've lost the right to it for now.")))
-                .NextDialogue().SetText(sec, One(
-                Tr.T("When the investigation cools off, an officer will bring it back."),
-                Tr.T("Keep your nose clean and you'll see it again."),
-                Tr.T("Augs or not, we're not arming a killer."),
-                Tr.T("If the Augs come knocking, call us. Like everyone else."),
-                Tr.T("It comes back when your file says you can be trusted with it."),
-                Tr.T("Don't make me come back for anything else.")));
-        }
-        else
-        {
-            d = d.NextDialogue().SetText(sec, One(
-                Tr.T("You can keep the gun for now. We can't afford missing out on taking out the Augs."),
-                Tr.T("Keep the shotgun. For now. The Augs are a bigger problem than you."),
-                Tr.T("I should take that gun off you. But we need every barrel pointed at the Augs."),
-                Tr.T("The shotgun stays with you. Make sure the next one you shoot is an Aug."),
-                Tr.T("We're stretched thin. Keep the weapon. Don't make me regret it."),
-                Tr.T("Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you."),
-                Tr.T("Hold on to it. But next time, scan before you shoot.")));
+            if (take)
+            {
+                d = d.NextDialogue().SetText(sec, One(
+                    Tr.T("Hand over the shotgun. You'll get it back when this is cleared up."),
+                    Tr.T("The gun. Now. Security property, Security decides who holds it."),
+                    Tr.T("Give me the shotgun. Slowly. Stock first."),
+                    Tr.T("That weapon is evidence now. Hand it over."),
+                    Tr.T("You're done carrying that. Hand it here."),
+                    Tr.T("Shotgun on the counter. You've lost the right to it for now.")))
+                    .NextDialogue().SetText(sec, One(
+                    Tr.T("When the investigation cools off, an officer will bring it back."),
+                    Tr.T("Keep your nose clean and you'll see it again."),
+                    Tr.T("Augs or not, we're not arming a killer."),
+                    Tr.T("If the Augs come knocking, call us. Like everyone else."),
+                    Tr.T("It comes back when your file says you can be trusted with it."),
+                    Tr.T("Don't make me come back for anything else.")));
+            }
+            else
+            {
+                d = d.NextDialogue().SetText(sec, One(
+                    Tr.T("You can keep the gun for now. We can't afford missing out on taking out the Augs."),
+                    Tr.T("Keep the shotgun. For now. The Augs are a bigger problem than you."),
+                    Tr.T("I should take that gun off you. But we need every barrel pointed at the Augs."),
+                    Tr.T("The shotgun stays with you. Make sure the next one you shoot is an Aug."),
+                    Tr.T("We're stretched thin. Keep the weapon. Don't make me regret it."),
+                    Tr.T("Orders say armed shopkeepers stay armed while the Augs are out there. Lucky you."),
+                    Tr.T("Hold on to it. But next time, scan before you shoot.")));
+            }
         }
 
         d.SetEndAction(() =>

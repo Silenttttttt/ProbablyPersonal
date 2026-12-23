@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.101
+- **Security sees the chip you saw.** A taken person wears their own face with the implant chip showing, and twitches, but if you shot them Security's field check still said "No implants I can see" and booked a killing. Now the officer sees the chip too: he calls it an implant, leaves you your gun, and the morgue confirms it the next morning (instead of two to five days later). Without a visible chip (no scanner, no tells) it's still the morgue's call. The people who knew them saw the chip as well, so they don't blame you. Thanks to UNseen.
+
 ## 1.0.100
 - **The people the game needs can't be killed off-screen.** The mod's own corridor deaths (feuds, aug takeovers, overdoses) could pick someone the game's progression depends on: a feud killed the Appraiser Board member, and the board never came back to promote you. Story characters, the clerk who runs both boards, and anyone the game sends who can't be turned away are now out of their reach.
 - **And if one is dead anyway, the game still gets its visit.** In saves where it already happened (or however it happens), a dead clerk is replaced by a new official at once, a job someone held goes to someone new, and a named character the game still sends turns out not to be dead after all. The visit always happens. Thanks to Mr Moonwide.

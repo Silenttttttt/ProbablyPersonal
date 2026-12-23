@@ -55,6 +55,14 @@ public static class Infection
         return c != null && !c.isAugScanned && !(c.isAug && !IsOurs(c)) && Active() && !OwnsScanner() && Features.On("MorgueVerdictPatch");
     }
 
+    // A taken person wears their own face with the implant chip showing:
+    // anyone looking (you, Security, their family) can see it, even though
+    // only the morgue can prove it (1.0.101).
+    public static bool ChipShowing(StoreClient c)
+    {
+        return c != null && !string.IsNullOrEmpty(c.spriteName) && c.spriteName.EndsWith("_aug", StringComparison.Ordinal);
+    }
+
     public static int AutopsyDay()
     {
         return People.Today() + 2 + Rng.Next(4);
@@ -207,7 +215,7 @@ public static class Infection
         int days = wasTaken ? Math.Max(0, today - p.AugDay) : 0;
         bool hidden = IsOurs(c);
         bool morgue = GoesToMorgue(c);
-        bool exposed = c.isAugScanned || !hidden || Rng.Next(100) < Math.Min(90, 50 + 8 * days);
+        bool exposed = c.isAugScanned || !hidden || ChipShowing(c) || Rng.Next(100) < Math.Min(90, 50 + 8 * days);
         // One less aug on the station, whatever Security rules today: the
         // presence drops now, not when the morgue reports.
         if (hidden && !p.AugDropped && PlayerStore.Instance != null)
@@ -220,7 +228,9 @@ public static class Infection
         {
             // Security ruled it manslaughter; the autopsy settles it.
             p.AugMorgue = true;
-            p.AugTruthDay = today + 2 + Rng.Next(4);
+            // With the chip in plain sight the morgue only has to confirm it.
+            // (checked in the night step, before the day turns: today = tomorrow's report)
+            p.AugTruthDay = ChipShowing(c) ? today : today + 2 + Rng.Next(4);
             if (exposed)
             {
                 // The people who knew them saw the change: they don't blame
