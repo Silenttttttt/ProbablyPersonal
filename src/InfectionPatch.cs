@@ -91,7 +91,7 @@ public static class Infection
     {
         // Only people who have been to your shop at least once: anyone else
         // is a takeover you could never find.
-        return p != null && !p.Unique && p.Fate == People.Alive && p.AugDay < 0 && p.Visits > 0 && !Character(p);
+        return p != null && !People.Protected(p) && p.Fate == People.Alive && p.AugDay < 0 && p.Visits > 0 && !Character(p);
     }
 
     // Someone the game draws with a portrait of their own (the Merchant, the

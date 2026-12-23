@@ -98,6 +98,15 @@ public static class Clerk
         }
 
         int today = People.Today();
+        // Her record died off the counter (older versions let a corridor feud
+        // kill her): both boards stopped coming for good. A replacement now.
+        Person rec;
+        if (State.Fate == 0 && People.State.All.TryGetValue(PersonId, out rec) && rec.Fate != People.Alive)
+        {
+            State.Fate = rec.Fate == People.Dead ? 1 : 2;
+            State.ReturnDay = today;
+        }
+
         if (State.Fate != 0)
         {
             if (today < State.ReturnDay)

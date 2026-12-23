@@ -959,7 +959,23 @@ public static class Talk
 
         if (PlayerStore.Instance != null && PlayerStore.Instance.isVandalized)
         {
-            Add(o, 20, HeardWrecked, me);
+            // Who wrecked it decides what they say: the Butcher getting back at
+            // you is not the same as a faction you angered.
+            string who;
+            string cause = Wreck.Cause(out who);
+            if (cause == "revenge")
+            {
+                bool crooked = Street.IsCriminal(c) || p.Faction == "FACTION_BLACK_MARKET";
+                Add(o, 30, crooked ? Wreck.RevengeCrooked : Wreck.RevengeOrdinary, new Dictionary<string, string> { { "who", who } });
+            }
+            else if (cause == "faction")
+            {
+                Add(o, 25, p.Faction == who ? Wreck.FactionOwn : Wreck.FactionOther, new Dictionary<string, string> { { "fac", People.FactionName(who) } });
+            }
+            else
+            {
+                Add(o, 20, HeardWrecked, me);
+            }
         }
 
         SecData sec = PlayerStore.Instance != null ? PlayerStore.Instance.secData : null;

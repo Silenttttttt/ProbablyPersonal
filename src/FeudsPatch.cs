@@ -21,7 +21,7 @@ public static class Feuds
         {
             Person q;
             if (l != null && (l.Kind == "rival" || l.Kind == "owed") && l.To != null
-                && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive && q.Id != p.Id)
+                && People.State.All.TryGetValue(l.To, out q) && q.Fate == People.Alive && q.Id != p.Id && !People.Protected(q))
             {
                 yield return q;
             }
@@ -137,7 +137,7 @@ public static class Feuds
         foreach (Person p in People.State.All.Values.Where(q => q.ArmedDay >= 0).ToList())
         {
             Person foe;
-            if (p.Fate != People.Alive || string.IsNullOrEmpty(p.FeudWith) || !People.State.All.TryGetValue(p.FeudWith, out foe) || foe.Fate != People.Alive || today - p.ArmedDay > 6)
+            if (p.Fate != People.Alive || string.IsNullOrEmpty(p.FeudWith) || !People.State.All.TryGetValue(p.FeudWith, out foe) || foe.Fate != People.Alive || People.Protected(foe) || today - p.ArmedDay > 6)
             {
                 Disarm(p);
                 continue;
@@ -154,7 +154,7 @@ public static class Feuds
         // Feuds flare without your help too, now and then.
         if (Rng.Next(100) < 6)
         {
-            List<Person> angry = People.State.All.Values.Where(q => q.Fate == People.Alive && !q.Unique && q.Visits > 0 && Foes(q).Any()).ToList();
+            List<Person> angry = People.State.All.Values.Where(q => q.Fate == People.Alive && !People.Protected(q) && q.Visits > 0 && Foes(q).Any()).ToList();
             if (angry.Count > 0)
             {
                 Person a = angry[Rng.Next(angry.Count)];

@@ -535,6 +535,25 @@ public static class DebugChannel
                 Gunpoint.SentenceWarning();
                 return "band " + Confiscation.State.SentenceBand + " | " + string.Join(" / ", PlayerStore.Instance.nightLogs.Skip(before).ToArray());
             }
+            case "wreck":
+            {
+                // wreck butcher | wreck <FACTION_ID>: the storefront wrecked by that cause.
+                PlayerStore st = PlayerStore.Instance;
+                st.isVandalized = true;
+                st.daySinceLastVandalism = 0;
+                if (rest == "butcher")
+                {
+                    st.storeClientData.isButcherVandalismDone = true;
+                    st.storeClientData.butcherVandalismMorningDay = People.Today();
+                }
+                else
+                {
+                    Wreck.Record("faction:" + rest);
+                }
+
+                string w;
+                return "wrecked; cause " + Wreck.Cause(out w) + " (" + w + ")";
+            }
             case "record":
             {
                 // record: open the Security record and print what it shows.

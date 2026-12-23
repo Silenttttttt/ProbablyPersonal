@@ -1572,7 +1572,7 @@ public static class Aftermath
     private static void MarkDied(string personId, string how)
     {
         Person p;
-        if (string.IsNullOrEmpty(personId) || !People.State.All.TryGetValue(personId, out p) || p.Fate != People.Alive)
+        if (string.IsNullOrEmpty(personId) || !People.State.All.TryGetValue(personId, out p) || p.Fate != People.Alive || People.Protected(p))
         {
             return;
         }

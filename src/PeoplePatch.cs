@@ -57,6 +57,7 @@ public sealed class Person
     public int FakeDueDay = -1; // day they are due back at the counter about the fake
     public int FakeMisses;      // came back and paid only part of it
     public string FromMod;      // a character another mod added (its mod id)
+    public bool Needed;         // someone the game keeps sending (a board, a permit, a story beat): never killed off-screen (1.0.99)
     public int TabDebt;         // credits they owe on tab (Tab)
     public int TabDueDay = -1;  // day they are due back to settle it
     public int TabMisses;       // times they came back without paying
@@ -110,6 +111,8 @@ public sealed class PeopleState
     public int KnownVersion;
     public int RoleVersion;
     public Dictionary<string, string> ModClients = new Dictionary<string, string>(); // customer type -> the mod that makes it (1.0.97)
+    public string WreckBy;     // who wrecked the storefront last (Wreck, 1.0.99)
+    public int WreckDay = -100;
 }
 
 public sealed class PersonTag
@@ -986,6 +989,16 @@ public static class People
     // Returns false when this client must not be queued (dead, in holding, or
     // staying away during a vendetta).
     // Give a story client a persistent name and a registry entry.
+    // Someone the game's own progression needs: its story characters, the
+    // clerk who runs both boards, and anyone it sends who can't be turned
+    // away. The mod's off-screen deaths (corridor feuds, aug takeovers,
+    // overdoses) never pick them: a feud killed the Appraiser Board member
+    // and the board never came back to promote you.
+    public static bool Protected(Person p)
+    {
+        return p != null && (p.Unique || p.Needed || (p.Id != null && p.Id.StartsWith("o:clerk:", StringComparison.Ordinal)));
+    }
+
     public static Person Adopt(StoreClient c, string id, string name, string trait)
     {
         Person p;
@@ -997,6 +1010,7 @@ public static class People
 
         p.Name = name;
         p.Role = c.displayName;
+        p.Needed = true;
         if (!string.IsNullOrEmpty(c.spriteName))
         {
             p.Sprite = c.spriteName;
@@ -1228,9 +1242,23 @@ public static class People
                 }
             }
 
+            if (!c.dismissable || Booked(c))
+            {
+                person.Needed = true;
+            }
+
             // Vanilla owns the capture state of wanted characters.
             if (!wanted)
             {
+                // The game still needs them (a promotion, a permit, a story
+                // beat): whatever the mod's corridor did to them, the visit
+                // happens. A named character the game sends was never really
+                // dead; a job someone held goes to someone new.
+                if (person.Fate == Dead && (!c.dismissable || Booked(c)))
+                {
+                    person = Successor(person, c, id, today);
+                }
+
                 if (person.Fate == Dead)
                 {
                     LastRefusal = "if (person.Fate == Dead)";
@@ -2597,6 +2625,7 @@ public static class People
 
             store.isVandalized = true;
             store.daySinceLastVandalism = 0;
+            Wreck.Record("killed:" + faction);
             News.Add(Tr.T("Shop wrecked overnight"), Tr.T("A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: ") + FactionName(faction) + Tr.T(" lost one of their own there."), 3);
             Notice.Log(Capital(FactionName(faction)) + Tr.T(" answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.") + (Aftermath.PowerOn() ? "" : Tr.T(" The shop was dark; a paid power service keeps the lights and door camera on.")), Notice.Bad);
         }
@@ -3044,6 +3073,57 @@ public static class People
                 State.All.Remove(q.Id);
             }
         }
+    }
+
+    private static Person Successor(Person dead, StoreClient c, string id, int today)
+    {
+        if (IsCharacterName(dead.Name))
+        {
+            dead.Fate = Alive;
+            dead.FateDay = 0;
+            Notice.Log(string.Format(Tr.T("{0} is back on the corridor. The talk of {1} death was wrong."), dead.Name, Pron.Fill(dead, "{their}")), Notice.Neutral);
+            return dead;
+        }
+
+        string newId = id + "~" + today;
+        Person next;
+        if (!State.All.TryGetValue(newId, out next))
+        {
+            next = new Person
+            {
+                Id = newId,
+                Archetype = dead.Archetype,
+                Name = FreshName(PickFirst(c.spriteName, c.displayName), null),
+                Role = dead.Role,
+                Faction = dead.Faction,
+                Unique = true,
+                Needed = true,
+                Trait = dead.Trait
+            };
+            State.All[newId] = next;
+            Notice.Log(string.Format(Tr.T("{0} has a new face since {1} died: {2}."), Capital(dead.Role ?? c.displayName), dead.Name, next.Name), Notice.Neutral);
+        }
+
+        // Later visits find the successor under the type's own key.
+        string was = dead.Id;
+        State.All.Remove(was);
+        dead.Id = was + "~dead" + dead.FateDay;
+        State.All[dead.Id] = dead;
+        foreach (Person q in State.All.Values)
+        {
+            foreach (Link l in q.Links ?? new List<Link>())
+            {
+                if (l.To == was)
+                {
+                    l.To = dead.Id;
+                }
+            }
+        }
+
+        State.All.Remove(newId);
+        next.Id = id;
+        State.All[id] = next;
+        return next;
     }
 
     // Saves from before story characters were recognised by the game's keys:

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.100
+- **The people the game needs can't be killed off-screen.** The mod's own corridor deaths (feuds, aug takeovers, overdoses) could pick someone the game's progression depends on: a feud killed the Appraiser Board member, and the board never came back to promote you. Story characters, the clerk who runs both boards, and anyone the game sends who can't be turned away are now out of their reach.
+- **And if one is dead anyway, the game still gets its visit.** In saves where it already happened (or however it happens), a dead clerk is replaced by a new official at once, a job someone held goes to someone new, and a named character the game still sends turns out not to be dead after all. The visit always happens. Thanks to Mr Moonwide.
+- **The corridor knows who wrecked your shop.** When the Butcher or John Smith gets back at you for turning them in, ordinary customers are on your side ("Paint washes off. The Butcher is still locked up.") and crooks sneer ("That's what talking to Security gets you around here."), and it makes the paper. When a faction wrecks it, its own people say you had it coming and others wonder what you did. It used to be "people are saying you had it coming" whoever did it. Thanks to Sundernera.
+
 ## 1.0.99
 - **A confiscated shotgun stays confiscated.** Opening the shutter could put it back on its rack while Security still held it: the game hands the gun back through a step small enough to be inlined, which skipped the mod's block. Opening the shutter, loading, and the morning now put it away again while it's held, and it can't be raised.
 - **Reporting an aug isn't snitching.** Wild took 80 favor for "handing someone to Security" when the one you called Security on was an aug. He no longer minds.
