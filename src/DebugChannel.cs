@@ -646,6 +646,12 @@ public static class DebugChannel
                 {
                     ShopMarks.Shot();
                 }
+                else if (rest == "clean")
+                {
+                    StoreService j = StoreService.GetJanitorialService();
+                    j.isUsing = true;
+                    ps.HandleJanitorial();
+                }
                 else if (rest == "clear")
                 {
                     ps.isVandalized = false;

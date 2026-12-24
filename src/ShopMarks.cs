@@ -8,7 +8,8 @@ using System.Collections.Generic;
 //    word, or RAT from the Butcher's or John Smith's people) and crossed out
 //    your poster, until the janitorial service cleans it, the same moment the
 //    game stops counting the store as vandalized.
-//  - A shooting at the counter leaves blood on it that day and the next.
+//  - A shooting at the counter leaves blood on it until the janitorial
+//    service next cleans the store (or three days, if nobody ever does).
 //  - While Security's evidence on you is at half or more, its notice hangs on
 //    the wall.
 // They live in slots of their own the Decoration tab doesn't list, so they
@@ -81,7 +82,7 @@ public static class ShopMarks
                 id = Tag();
                 break;
             case CounterSlot:
-                id = People.Today() - People.State.BloodDay <= 1 ? "pp_mark_blood" : null;
+                id = People.Today() - People.State.BloodDay <= 3 ? "pp_mark_blood" : null;
                 break;
             case NoticeSlot:
                 id = Confiscation.Investigation() >= 50 ? "pp_mark_notice" : null;
@@ -209,5 +210,25 @@ public static class ShopMarksKillPatch
     public static void Postfix()
     {
         ShopMarks.Shot();
+    }
+}
+
+// A paid cleaning night washes the blood off too (the game clears vandalism
+// in the same step, before the night's new vandalism).
+[HarmonyLib.HarmonyPatch(typeof(PlayerStore), "HandleJanitorial")]
+public static class ShopMarksCleanPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        ModSafety.Try("ShopMarks.Clean", () =>
+        {
+            StoreService j = StoreService.GetJanitorialService();
+            if (j != null && j.unlocked && j.isUsing && People.State != null)
+            {
+                People.State.BloodDay = -100;
+            }
+        });
     }
 }
