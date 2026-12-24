@@ -888,6 +888,12 @@ public static class Talk
             { "rel", "family" }
         };
 
+        // The holidays, and what you gave to Santa's drive (Holiday.cs).
+        foreach (KeyValuePair<int, string[]> h in Holiday.Talk(p))
+        {
+            Add(o, h.Key, h.Value, me);
+        }
+
         // Thieves and the black market talk about where you stand with them.
         int streetBand = Street.Cred >= 30 && !p.Grudge ? 1 : Street.Cred <= -30 ? -1 : 0;
         string[] street = Street.IsCriminal(c) ? Street.Lines(streetBand) : null;

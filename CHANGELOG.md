@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.104
+- **Your shop shows what happened.** Using the store decorations the game added in 102-Rev2, what happens in your shop now shows on it. When it's vandalized, whoever did it sprays the wall in their colour (the Lower Levels: GET OUT, the black market: PAY UP, the Revolution: SCAB, Security: OBEY; the Butcher's or John Smith's people: RAT) until the janitorial service cleans it. A shooting at the counter leaves blood on it that day and the next. While Security's evidence on you is at half or more, its notice hangs on the wall. These aren't decorations you pick, so they don't show in the Decoration tab. Can be turned off in the mod settings.
+- **The holidays get talked about.** During the season customers talk about it, and notice if you put decorations up. What you give Santa's drive gets around the Lower Levels: generous, a token, or nothing. Passing off goods with false labels on the poor (the drive's sorters find them) costs Lower Levels reputation and makes the paper. Can be turned off in the mod settings.
+- **The Decoration tab fits on the tablet.** With the mod's People tab, the game's new Decoration tab stuck out past the edge of the calendar. The tabs now fit.
+
 ## 1.0.103
 - **The Nightly Report stays readable after loading a mid-day save.** The game's new autosave can save after the morning; loading it rebuilds the report already shown that day through a different path, which skipped the mod's readable size and scrolling, so the lines shrank to tiny print again. That path gets the same treatment now.
 

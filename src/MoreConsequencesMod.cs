@@ -43,6 +43,7 @@ public class MoreConsequencesMod : IMod
         ModSafety.Try("SelfTest.Register", () => ModHelper.AddDebugFunction("local.silent.moreconsequences", "Probably Personal", "Run self-test", () => ModSafety.Try("SelfTest.Run", () => SelfTest.Run())));
 
         // Wild's Network "Favors" tab.
+        ModSafety.Try("ShopMarks.Register", ShopMarks.Register);
         ModSafety.Try("Wild.Register", Wild.Register);
         ModSafety.Try("Supplier.Register", Supplier.Register);
         ModSafety.Try("MoreEvents.Register", () => { if (Features.Enabled("more_events")) MoreEvents.Register(); });

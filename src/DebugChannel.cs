@@ -638,6 +638,70 @@ public static class DebugChannel
                 return ModHelper.GetLocalized(ModId, rest);
             case "sellchem":
                 return rest + " batches: " + string.Join(" ", Enumerable.Range(0, 8).Select(i => ((int)Math.Round(ChemicalProductHelper.GetPurity(DirectoryMaster.Item(rest, false)))).ToString()).ToArray());
+            case "marks":
+            {
+                // marks <ll|bm|rev|sec|any|blood|clear>: what the shop's walls show.
+                PlayerStore ps = PlayerStore.Instance;
+                if (rest == "blood")
+                {
+                    ShopMarks.Shot();
+                }
+                else if (rest == "clear")
+                {
+                    ps.isVandalized = false;
+                    People.State.BloodDay = -100;
+                }
+                else if (rest.Length > 0)
+                {
+                    ps.isVandalized = true;
+                    string f = rest == "ll" ? StoreClient.FACTION_LOWER : rest == "bm" ? StoreClient.FACTION_CRIME : rest == "rev" ? "FACTION_REVOLUTION" : rest == "sec" ? StoreClient.FACTION_SECURITY : "FACTION_NONE";
+                    Wreck.Record("faction:" + f);
+                }
+
+                ShopMarks.Refresh();
+                return "wall " + ShopMarks.Showing(ShopMarks.WallSlot)?.Id + ", counter " + ShopMarks.Showing(ShopMarks.CounterSlot)?.Id + ", notice " + ShopMarks.Showing(ShopMarks.NoticeSlot)?.Id + ", evidence " + Confiscation.Investigation();
+            }
+            case "xmasdonate":
+            {
+                // xmasdonate <value> [fake]: Santa's drive finishes with that much given, optionally a mislabelled bottle among it.
+                string[] a = rest.Split(' ');
+                XmasHelper.OnSantaArrived();
+                if (a.Length > 1 && a[1] == "fake")
+                {
+                    GameItem g = ItemSpawner.Spawn("bottled_water");
+                    WaterHelper.FillWithRustWater(g);
+                    ItemFeature f = g.FindItemFeatureByCategory("CATEGORY_WATER_PURITY");
+                    f.fakeCondition = ItemConditionList.conditionWaterPurity[1];
+                    f.SetExposed(false);
+                    XmasHelper.TakeDonation(g);
+                }
+
+                XmasHelper.OnSantaDonationsFinished(int.Parse(a[0]));
+                return "given " + People.State.XmasGiven + ", fakes " + People.State.XmasFakes + ", day " + People.State.XmasDay + "; LL rep " + StoreReputation.GetLLReputation();
+            }
+            case "tabsui":
+            {
+                Transform g = AdvCalendarUIManager.Instance.statusButton.transform.parent;
+                RectTransform gr = (RectTransform)g;
+                string r = g.name + " rect " + gr.rect + " pos " + gr.anchoredPosition + " comps " + string.Join(",", g.GetComponents<Component>().Select(x => x.GetType().Name).ToArray());
+                UnityEngine.UI.HorizontalLayoutGroup h = g.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+                if (h != null) r += " | spacing " + h.spacing + " ctrlW " + h.childControlWidth + " expW " + h.childForceExpandWidth + " pad " + h.padding;
+                foreach (Transform c in g)
+                {
+                    RectTransform cr = (RectTransform)c;
+                    UnityEngine.UI.LayoutElement le = c.GetComponent<UnityEngine.UI.LayoutElement>();
+                    r += " | " + c.name + (c.gameObject.activeSelf ? "" : "(off)") + " " + cr.anchoredPosition + " " + cr.rect.size + (le != null ? " le " + le.preferredWidth + "/" + le.minWidth : "");
+                }
+
+                return r;
+            }
+            case "xmasdeco":
+                return "unlocked " + StoreDecorationHelper.UnlockTheme(StoreDecorationHelper.THEME_XMAS);
+            case "holidaytalk":
+            {
+                Person hp = People.State.All.Values.FirstOrDefault(q => q.Fate == People.Alive && q.Faction == StoreClient.FACTION_LOWER && !q.Unique);
+                return string.Join(" | ", Holiday.Talk(hp).Select(kv => kv.Key + ": " + kv.Value[0]).ToArray()) + " (season " + XmasHelper.IsSeason() + ")";
+            }
             case "savenow":
                 return AutosaveHelper.BeginManualSave() ?? "saving";
             case "purity":

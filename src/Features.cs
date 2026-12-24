@@ -54,6 +54,10 @@ public static class Features
             "RentLastPatch"),
         F("chem_batches", () => Tr.T("Bad chemistry batches come back to you"), () => Tr.T("A risky or impure batch you sold can bring complaints and a closer look from Security."),
             "ChemBatchConsequenceTradePatch", "ChemBatchRiskInspectionCadencePatch"),
+        F("holiday", () => Tr.T("The holidays get talked about"), () => Tr.T("During the season customers talk about the holidays and notice your decorations, and what you gave to Santa's drive gets around: generous, a token, nothing, or goods with false labels passed off on the poor. Off: nobody mentions it."),
+            "HolidayFinishedPatch"),
+        F("shop_marks", () => Tr.T("Your shop shows what happened"), () => Tr.T("Vandals spray the wall in their colours until the store is cleaned, a shooting leaves blood on the counter for a day, and Security's notice hangs on the wall while they're building a case. Off: the store looks the same whatever happens."),
+            "ShopMarksActivePatch"),
         F("seller_batches", () => Tr.T("Every cook has their own batches"), () => Tr.T("Pills and powders a seller brings vary with who cooked them: some sellers are reliably sloppy, most sell street standard, a few are careful, and anyone can have a bad batch. Off: every batch is street standard, as in the game."),
             "SellerBatchPatch"),
 

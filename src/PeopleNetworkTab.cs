@@ -74,6 +74,36 @@ public static class PeopleNetwork
         _section.SetActive(false);
     }
 
+    // The tab row is narrower than its buttons: with People and the game's
+    // Decoration tab (102-Rev2) the last one stuck out past the tablet. The
+    // row is made as wide as its buttons, still centred.
+    public static void FitTabs(AdvCalendarUIManager m)
+    {
+        RectTransform row = m != null && m.statusButton != null ? m.statusButton.transform.parent as RectTransform : null;
+        HorizontalLayoutGroup h = row != null ? row.GetComponent<HorizontalLayoutGroup>() : null;
+        if (h == null || row.anchorMin.x != row.anchorMax.x)
+        {
+            return;
+        }
+
+        float total = 0f;
+        int n = 0;
+        foreach (Transform c in row)
+        {
+            if (c.gameObject.activeSelf)
+            {
+                total += ((RectTransform)c).rect.width;
+                n++;
+            }
+        }
+
+        total += h.spacing * Math.Max(0, n - 1) + h.padding.left + h.padding.right;
+        if (total > row.rect.width + 0.5f)
+        {
+            row.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, total);
+        }
+    }
+
     public static void Hide(AdvCalendarUIManager m)
     {
         if (_section != null)
@@ -1054,6 +1084,7 @@ public static class PeopleNetworkOpenPatch
     public static void Postfix(AdvCalendarUIManager __instance)
     {
         ModSafety.Try("PeopleNetwork.Ensure", () => PeopleNetwork.Ensure(__instance));
+        ModSafety.Try("PeopleNetwork.FitTabs", () => PeopleNetwork.FitTabs(__instance));
     }
 }
 

@@ -113,6 +113,10 @@ public sealed class PeopleState
     public Dictionary<string, string> ModClients = new Dictionary<string, string>(); // customer type -> the mod that makes it (1.0.97)
     public string WreckBy;     // who wrecked the storefront last (Wreck, 1.0.99)
     public int WreckDay = -100;
+    public int BloodDay = -100; // a shooting at the counter (ShopMarks, 1.0.104)
+    public int XmasGiven = -1;  // what you gave Santa's drive (Holiday, 1.0.104)
+    public int XmasFakes;
+    public int XmasDay = -100;
 }
 
 public sealed class PersonTag
