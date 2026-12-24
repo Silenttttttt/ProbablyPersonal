@@ -14,6 +14,11 @@ public static class ReportScrollPatch
 
     public static void Postfix(StartOfDayUIManager __instance)
     {
+        Apply(__instance);
+    }
+
+    public static void Apply(StartOfDayUIManager __instance)
+    {
         ModSafety.Try("ReportScroll", () =>
         {
             GameObject group = __instance.contentGroupObject;
@@ -120,5 +125,24 @@ public static class ReportScrollPatch
         scroll.verticalScrollbar = bar;
         scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
         return scroll;
+    }
+}
+
+// Loading a save made after the morning (102-Rev2 autosaves) rebuilds the
+// report already shown that day through its own path; it gets the same
+// readable lines and scroll.
+[HarmonyLib.HarmonyPatch]
+public static class ReportScrollRestorePatch
+{
+    public static bool Prepare() { return ModPatches.Open && TargetMethod() != null; }
+
+    public static System.Reflection.MethodBase TargetMethod()
+    {
+        return HarmonyLib.AccessTools.Method(typeof(StartOfDayUIManager), "RestoreShownReport");
+    }
+
+    public static void Postfix(StartOfDayUIManager __instance)
+    {
+        ReportScrollPatch.Apply(__instance);
     }
 }

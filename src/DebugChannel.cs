@@ -638,6 +638,8 @@ public static class DebugChannel
                 return ModHelper.GetLocalized(ModId, rest);
             case "sellchem":
                 return rest + " batches: " + string.Join(" ", Enumerable.Range(0, 8).Select(i => ((int)Math.Round(ChemicalProductHelper.GetPurity(DirectoryMaster.Item(rest, false)))).ToString()).ToArray());
+            case "savenow":
+                return AutosaveHelper.BeginManualSave() ?? "saving";
             case "purity":
                 return string.Join(", ", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i != null).Select(i => i.identifier + " " + (int)Math.Round(ChemicalProductHelper.GetPurity(i))).ToArray()) + " | shift " + SellerBatches.Shift(PlayerStore.Instance.currentClientInstance?.GetClientBlueprint());
             case "gameloc":
