@@ -95,6 +95,62 @@ public static class SelfTest
         return _out.ToString();
     }
 
+    // Debug ("facesim <n>"): a fresh station, n walk-ins through the real door,
+    // then who ended up sharing a head. The save's own people are put back.
+    public static string FaceSim(int n)
+    {
+        if (!DebugChannel.Loaded())
+        {
+            return "No game loaded: load a save first.";
+        }
+
+        Dictionary<string, string> snapshot = new Dictionary<string, string>();
+        People.Save(snapshot);
+        Aftermath.Save(snapshot);
+        PlayerStore store = PlayerStore.Instance;
+        int cash = store.playerCash;
+        int favor = store.wildFavor;
+        Notice.Muted = true;
+        StringBuilder sb = new StringBuilder();
+        string[] kinds = { "foodseller", "medseller", "spacer", "farmer", "thief", "rebel", "infodealer", "miner", "lover", "hungry", "augmed", "augmat",
+            "surplusdealer", "doctor", "waterbuyer", "thirsty", "stamp", "blackmarket", "inventor", "iceminer" };
+        try
+        {
+            People.State.All.Clear();
+            int let = 0, failed = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                try
+                {
+                    if (People.Admit(DebugChannel.Make(kinds[UnityEngine.Random.Range(0, kinds.Length)]))) let++;
+                }
+                catch (Exception)
+                {
+                    failed++;
+                }
+
+                if (i % Math.Max(1, n / 5) == 0)
+                {
+                    List<Person> met = People.State.All.Values.Where(p => !p.Unique && !string.IsNullOrEmpty(p.Sprite)).ToList();
+                    List<IGrouping<string, Person>> twins = met.GroupBy(p => People.HeadOf(p.Sprite)).Where(g => g.Count(p => p.Fate != People.Dead) > 1).ToList();
+                    sb.AppendLine(i + " walk-ins: " + let + " let in, " + failed + " errors, " + met.Count + " people, " + twins.Count + " shared heads "
+                        + string.Join("; ", twins.Take(8).Select(g => string.Join("/", g.Select(p => p.Archetype + ":" + p.Sprite + (p.Visits == 0 ? "(unmet)" : "")).ToArray())).ToArray()));
+                }
+            }
+        }
+        finally
+        {
+            Notice.Muted = false;
+            People.Load(snapshot);
+            Aftermath.Load(snapshot);
+            store.playerCash = cash;
+            store.wildFavor = favor;
+            ModSafety.Try("SelfTest.RestoreHeader", RestoreHeader);
+        }
+
+        return sb.ToString();
+    }
+
     // Lists read by position (water grades) must give the same line every
     // time; only Dialogue pools skip a repeat.
     private static void Lines()

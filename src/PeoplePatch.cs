@@ -1537,46 +1537,50 @@ public static class People
         new[] { "augBMFemale2", "femaleBM3", "femaleBM6" },
         new[] { "augBMFemale3", "femaleBM4" },
         new[] { "augBMMale1", "maleBM2" },
-        new[] { "augBMMale3", "maleBM4", "maleBM9", "maleMerc1" },
+        new[] { "augBMMale2", "maleBM3" },
+        new[] { "augBMMale3", "maleBM4", "maleBM7", "maleBM9", "maleMerc1" },
         new[] { "augLLFemale1", "femaleLower1" },
-        new[] { "augLLFemale2", "femaleEng4", "femaleLower19", "femaleLower2" },
+        new[] { "augLLFemale2", "femaleLower19", "femaleLower2" },
         new[] { "augLLFemale3", "femaleLower3", "femaleMed3" },
         new[] { "augLLMale1", "maleLower1", "maleSci3" },
         new[] { "augLLMale2", "maleLower2" },
+        new[] { "augLLMale3", "maleEng7", "maleLower5" },
         new[] { "augULFemale1", "femaleMed4", "femaleUpper1", "femaleUpper14" },
-        new[] { "augULFemale3", "femaleUpper4" },
+        new[] { "augULFemale2", "femaleUpper2" },
+        new[] { "augULFemale3", "femaleMed5", "femaleUpper20", "femaleUpper4" },
         new[] { "augULMale1", "maleMed7", "maleUpper1", "maleUpper10" },
-        new[] { "augULMale2", "maleUpper3" },
+        new[] { "augULMale2", "maleMed3", "maleUpper3" },
         new[] { "augULMale3", "maleUpper6" },
         new[] { "femaleEng3", "femaleLower18", "femaleLower5" },
+        new[] { "femaleEng4", "femaleLower21", "femaleLower9" },
         new[] { "femaleEng5", "femaleLower8" },
         new[] { "femaleEng6", "femaleScav13", "femaleScav17" },
         new[] { "femaleEng7", "femaleScav10", "femaleScav19" },
-        new[] { "femaleEng8", "femaleUpper26" },
+        new[] { "femaleEng8", "femaleUpper26", "femaleUpper5" },
         new[] { "femaleFarmer1", "femaleFarmer3" },
-        new[] { "femaleLower10", "femaleLower15" },
-        new[] { "femaleLower11", "femaleLower20" },
+        new[] { "femaleLower10", "femaleLower15", "femaleMed7", "femaleSci4" },
+        new[] { "femaleLower11", "femaleLower20", "femaleMed6" },
         new[] { "femaleLower13", "femaleSci3" },
         new[] { "femaleLower14", "femaleLower16" },
         new[] { "femaleLower17", "femaleLower6", "femaleSci6" },
-        new[] { "femaleLower21", "femaleLower9" },
         new[] { "femaleLower4", "femaleSci5" },
-        new[] { "femaleMed5", "femaleUpper20" },
         new[] { "femaleMed8", "femaleUpper13", "femaleUpper18" },
         new[] { "femaleRev5", "femaleRev9" },
         new[] { "femaleRev6", "femaleRev8" },
         new[] { "femaleScav1", "femaleScav15", "femaleScav2", "femaleScav20", "trailer_scav1" },
         new[] { "femaleScav11", "femaleScav16" },
-        new[] { "femaleScav14", "femaleScav4" },
         new[] { "femaleScav18", "femaleScav3" },
-        new[] { "femaleScav6", "femaleScav7" },
         new[] { "femaleSci10", "femaleUpper10", "femaleUpper24" },
-        new[] { "femaleSci7", "femaleUpper11", "femaleUpper25" },
+        new[] { "femaleSci7", "femaleUpper11", "femaleUpper16", "femaleUpper25" },
         new[] { "femaleSci8", "femaleUpper12", "femaleUpper17" },
         new[] { "femaleSci9", "femaleUpper15", "femaleUpper21", "femaleUpper7" },
+        new[] { "femaleUpper19", "femaleUpper3" },
+        new[] { "femaleUpper22", "femaleUpper8" },
+        new[] { "femaleUpper23", "femaleUpper9" },
         new[] { "maleBM5", "maleBM8" },
-        new[] { "maleEng7", "maleLower5" },
+        new[] { "maleEng10", "maleScav6" },
         new[] { "maleEng8", "maleLower10" },
+        new[] { "maleEng9", "maleLower6" },
         new[] { "maleFarmer2", "maleFarmer5" },
         new[] { "maleFarmer3", "maleFarmer6" },
         new[] { "maleLower11", "maleSci7" },
@@ -2010,15 +2014,15 @@ public static class People
 
         if (available.Count == 0)
         {
-            if (room)
+            if (room && (!faceKeyed || HasFreeFace(c.spriteName)))
             {
                 return CreatePerson(c, prefix + ids);
             }
 
-            // This face is spoken for (its person died recently): someone
-            // else who does the same job comes instead, wearing their own
-            // face. Jobs with only a couple of faces (miners) would otherwise
-            // stop coming at all.
+            // This face is spoken for (its person died recently, or every
+            // face they could wear is someone's): someone else who does the
+            // same job comes instead, wearing their own face. Jobs with only
+            // a couple of faces (miners) would otherwise stop coming at all.
             if (faceKeyed)
             {
                 List<Person> sameJob = State.All.Values
@@ -2030,7 +2034,8 @@ public static class People
                 }
             }
 
-            return null;
+            // Nobody you know does this job: a shared look beats no customer.
+            return room ? CreatePerson(c, prefix + ids) : null;
         }
 
         // A new face only while the station has faces nobody wears: past
@@ -2043,6 +2048,8 @@ public static class People
         return available[Rng.Next(available.Count)];
     }
 
+    // Counts only faces a new person would really be given (CreatePerson):
+    // their own class's clothes.
     private static bool HasFreeFace(string sprite)
     {
         if (string.IsNullOrEmpty(sprite))
@@ -2051,7 +2058,7 @@ public static class People
         }
 
         HashSet<string> taken = TakenFaces();
-        return !taken.Contains(HeadOf(sprite)) || FreeFace(sprite, taken) != null;
+        return !taken.Contains(HeadOf(sprite)) || FreeFace(sprite, taken, null, false) != null;
     }
 
     private static Person CreatePerson(StoreClient c, string id)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.110
+- **No more cut-off jaws or long necks.** All 38 of the mod's job portraits (engineers, medics and scientists: a head from one portrait in another's work clothes) are redrawn from scratch, and so are their taken-over versions. Heads, necks and collars line up the way they do in the game's own art, and long hair falls over the shoulders. Thanks to FD_Stalker.
+- **One face, one person.** The mod keeps a list of portraits that share a head, so the same face in other clothes is never a second person. It missed 7 job portraits and some with only the hair or skin recoloured. Every portrait is now compared with every other. The mod also could make a new person when no free face in the right clothes was left, so they doubled someone else's; now someone you already know who does that job comes instead. In long saves that already have more people than faces, some still share one.
+
 ## 1.0.109
 1.0.108 never reached the Workshop. This is everything in it except the portrait redraws: the job portraits stay as they were in 1.0.107 while they're redone properly.
 - **Working people wear working clothes.** In long runs, when every face of a scavenger's or worker's own kind was taken, the mod lent them any face at all, so Lower Levels scavengers turned up in Upper Levels gowns and laurel wreaths. Now two people share a look before anyone wears another class's clothes, and saves where it happened give them their own back. Thanks to FD_Stalker.

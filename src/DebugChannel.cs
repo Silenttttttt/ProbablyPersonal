@@ -418,6 +418,11 @@ public static class DebugChannel
                 PlayerStore.Instance.storeClientManager.AddNextClient(wc);
                 return "queued " + wc.displayName + " wearing " + fk + " (mcf." + a[1] + ")";
             }
+            case "facesim":
+            {
+                int walkins;
+                return SelfTest.FaceSim(int.TryParse(rest.Trim(), out walkins) ? walkins : 300);
+            }
             case "showface":
             {
                 // showface <mcf number> [aug]: put one of the mod's portraits on
@@ -431,7 +436,7 @@ public static class DebugChannel
 
                 if (a.Length > 1 && a[1] == "aug")
                 {
-                    fk += "_aug";
+                    fk = Faces.AugKey(fk) ?? fk + " (no taken version)";
                 }
 
                 UnityEngine.Sprite sp = SpriteDict.Instance.GetSprite(fk);
@@ -1022,6 +1027,11 @@ public static class DebugChannel
         { "juan", StoreClientListWanted.CreateWanted7 },
         { "gunofficer", Confiscation.ReturnOfficer }
     };
+
+    internal static StoreClient Make(string what)
+    {
+        return Creators[what]();
+    }
 
     private static string Queue(string what)
     {
