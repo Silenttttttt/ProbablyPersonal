@@ -344,7 +344,7 @@ public static class Bulletins
 
         if (broke)
         {
-            Breach(item, c);
+            Breach(item, c, true);
         }
     }
 
@@ -359,7 +359,7 @@ public static class Bulletins
         bool broke = (State.Rule == "bm_curfew" && c.clientFaction == "FACTION_BLACK_MARKET") || (State.Rule == "no_scav_buy" && IsScav(c));
         if (broke)
         {
-            Breach(item, c);
+            Breach(item, c, false);
         }
     }
 
@@ -371,7 +371,7 @@ public static class Bulletins
         return n + 1;
     }
 
-    private static void Breach(GameItem item, StoreClient c)
+    private static void Breach(GameItem item, StoreClient c, bool sold)
     {
         State.Broken++;
         RunTally.Inc("bulletin_broken");
@@ -401,7 +401,9 @@ public static class Bulletins
             }
 
             Notice.Toast(Tr.T("That broke today's Security bulletin, and someone noticed. It's on your file."));
-            Notice.Log(string.Format(Tr.T("You broke today's Security bulletin ({0}) and it was reported. It's on your file."), what), Notice.Bad);
+            // Read in the next morning's report, under the next day's
+            // bulletin: say which order it was, not "today's".
+            Notice.Log(string.Format(sold ? Tr.T("Selling {0} broke the Security bulletin of day {1} (\"{2}\"). A customer reported it: it's on your file.") : Tr.T("Buying {0} broke the Security bulletin of day {1} (\"{2}\"). A customer reported it: it's on your file."), what, People.Today(), Text(State.Rule)), Notice.Bad);
         }
         else
         {

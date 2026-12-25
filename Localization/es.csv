@@ -3605,4 +3605,6 @@ pp.0a09162a,"Lo que diste a la colecta de Santa se comenta en los Niveles Bajos.
 pp.29cce235,"Pared"
 pp.fc0f33c3,"Mostrador"
 pp.0ab330d1,"Aviso"
+pp.8c0e7ecf,"Vender {0} incumplió el boletín de Seguridad del día {1} (""{2}""). Un cliente lo denunció: está en tu expediente."
+pp.1b4b640d,"Comprar {0} incumplió el boletín de Seguridad del día {1} (""{2}""). Un cliente lo denunció: está en tu expediente."
 # ---- end of generated block ----

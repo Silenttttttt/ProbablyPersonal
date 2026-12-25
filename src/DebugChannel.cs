@@ -708,6 +708,15 @@ public static class DebugChannel
                 Person hp = People.State.All.Values.FirstOrDefault(q => q.Fate == People.Alive && q.Faction == StoreClient.FACTION_LOWER && !q.Unique);
                 return string.Join(" | ", Holiday.Talk(hp).Select(kv => kv.Key + ": " + kv.Value[0]).ToArray()) + " (season " + XmasHelper.IsSeason() + ")";
             }
+            case "breachtest":
+            {
+                // breachtest: an untested bottle sold to a Security officer under the water order.
+                Bulletins.Debug("water_tested");
+                GameItem w = ItemSpawner.Spawn("bottled_water");
+                WaterHelper.FillWithBaseWater(w);
+                Bulletins.OnSold(w, StoreClientListSecurity.CreateSecurityOfficer());
+                return Bulletins.Debug(null);
+            }
             case "aquascan":
             {
                 // aquascan: a fresh bottle on the counter, before and after an AquaScan reading.

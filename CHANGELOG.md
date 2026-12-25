@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.106
+- **A broken bulletin is reported under the right order.** A breach reaches you in the next morning's report, under the next day's bulletin, and it said "You broke today's Security bulletin": selling untested water read as breaking the luxury-goods order posted that morning. The line now says what you sold or bought, which day's order it broke, and what that order said.
+
 ## 1.0.105
 - **The AquaScan counts as testing water.** While Security's order to test water is up, a bottle checked with the AquaScan still said "Not tested today": only the flashlight and the testing strip counted. Now the AquaScan does, and so does any other check that finds out what's in a bottle, another mod's tools included.
 
