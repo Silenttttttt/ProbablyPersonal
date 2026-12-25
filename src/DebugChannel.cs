@@ -727,6 +727,35 @@ public static class DebugChannel
                 WaterHelper.SetLastScanResult(w);
                 return "before: " + before + " || after: " + Bulletins.DebugWater(w);
             }
+            case "slips":
+            {
+                // slips: every slip the store holds, with where it is.
+                EmporiumEntry e = EmporiumEntry.Instance;
+                return string.Join(" | ", e.GetAllItems().Where(g => g != null && g.identifier == "slip").Select(g =>
+                    (e.frontInvinvElement.childItems.Contains(g) ? "counter" : "elsewhere") + ": " + (g.IsTag("SLIP_TITLE") ? g.GetTagReadonly("SLIP_TITLE").GetString() : "?") + " / "
+                    + (g.IsTag("SLIP_BODY") ? g.GetTagReadonly("SLIP_BODY").GetString().Replace("\n", " ").Substring(0, Math.Min(90, g.GetTagReadonly("SLIP_BODY").GetString().Length)) : "")).ToArray());
+            }
+            case "oldslips":
+            {
+                // oldslips: yesterday's bulletin left in the inventory, and yesterday's joined papers on the counter; then the morning clean-up.
+                int y = People.Today() - 1;
+                string bul = Tr.T("By order of Station Security, for today only:") + "\n\n" + Tr.T("All water sold must be tested today.") + "\n\n" + Tr.T("Breaches go on your file.");
+                GameItem a = ModHelper.SpawnItem("slip");
+                a.ModifyTag("SLIP_TITLE", x => x.Enable().SetString(Tr.T("Security bulletin")), false);
+                a.ModifyTag("SLIP_BODY", x => x.Enable().SetString(Tr.T("Day ") + y + "\n\n" + bul), false);
+                GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, a);
+                GameItem b = ModHelper.SpawnItem("slip");
+                b.ModifyTag("SLIP_TITLE", x => x.Enable().SetString(Tr.T("Today's papers")), false);
+                b.ModifyTag("SLIP_BODY", x => x.Enable().SetString(Tr.T("Day ") + y + "\n\n" + Tr.T("Security bulletin").ToUpperInvariant() + "\n" + bul + "\n\nDEBT RECOVERED\nSecurity recovered 40₵ from Someone. Added to your account."), false);
+                PlayerStore.Instance.AddDirectSellingItemToTable(b, true);
+                string before = Run("slips", null);
+                int gone = Slip.RemoveOld(Tr.T("Security bulletin"), Tr.T("By order of Station Security, for today only:"));
+                return "before: " + before + " || removed/trimmed " + gone + " || after: " + Run("slips", null);
+            }
+            case "gamever":
+                return string.Join(", ", ModLoader.Mods.Where(m => m.Manifest.ID == ModId).SelectMany(m => m.Manifest.GameVersions).Select(ModGameVersion.Describe).ToArray()) + "; warning " + ModLoader.Mods.Where(m => m.Manifest.ID == ModId).Select(m => ModGameVersion.NeedsWarning(m.Manifest.GameVersions)).FirstOrDefault();
+            case "aid":
+                return string.Join(" | ", Aftermath.State.Aid.Select(kv => kv.Key + ": given " + kv.Value.Given + ", paid " + kv.Value.Paid + ", extra " + kv.Value.Extra + ", acted " + kv.Value.Acted + ", full price " + kv.Value.FullPrice()).ToArray());
             case "savenow":
                 return AutosaveHelper.BeginManualSave() ?? "saving";
             case "purity":

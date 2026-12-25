@@ -5,11 +5,11 @@ using Newtonsoft.Json;
 // A paper slip on the counter, the same kind the game hands you after a
 // report: proof of money that changed hands. Double-click it to read it.
 //
-// The game saves every inventory but the front counter, where slips land, and
-// it saves each morning right after the morning's slips are handed out (the
-// bulletin, a citation, debts collected overnight). Loading that save lost
-// them. So today's slips are kept in the mod's save, and a load puts them
-// back on the counter (1.0.93).
+// Until 102-Rev2 the game saved every inventory but the front counter, where
+// slips land, and it saves each morning right after the morning's slips are
+// handed out (the bulletin, a citation, debts collected overnight). Loading
+// that save lost them. So today's slips are kept in the mod's save, and a
+// load puts back whichever didn't come back with it (1.0.93, 1.0.108).
 public static class Slip
 {
     public class Kept
@@ -125,7 +125,7 @@ public static class Slip
         modData[SaveKey] = JsonConvert.SerializeObject(today);
     }
 
-    // After a load the counter is empty: put today's slips back.
+    // After a load: put back today's slips that didn't come back with it.
     public static void Load(Dictionary<string, string> modData)
     {
         Reset();
@@ -138,14 +138,128 @@ public static class Slip
             return;
         }
 
+        // Only what isn't already here: a slip moved to the inventory was
+        // always saved with it, and since 102-Rev2 the game saves the counter
+        // too, so putting everything back doubled them (1.0.108).
+        List<GameItem> held = Held();
         int day = Day();
         foreach (Kept k in saved)
         {
-            if (k != null && k.Day == day && Place(k.Title, k.Body))
+            if (k == null || k.Day != day)
+            {
+                continue;
+            }
+
+            GameItem found = held.Find(g => Says(g, k));
+            if (found != null)
+            {
+                today.Add(k);
+                if (OnCounter(found))
+                {
+                    // Later slips today join it, as before the load.
+                    open = found;
+                    openDay = day;
+                    if (!openParts.Exists(o => o.Title == k.Title && o.Body == k.Body))
+                    {
+                        openParts.Add(k);
+                    }
+                }
+            }
+            else if (Place(k.Title, k.Body))
             {
                 today.Add(k);
             }
         }
+    }
+
+    // Throw away a kind of slip from earlier days, wherever it was left (the
+    // counter, the inventory, a shelf): a day's order means nothing the next
+    // day. On a slip that joined several papers only that part goes.
+    // body: a phrase only that kind of slip has.
+    public static int RemoveOld(string title, string body)
+    {
+        int day = Day(), gone = 0;
+        string head = title.ToUpperInvariant() + "\n";
+        foreach (GameItem g in Held())
+        {
+            string t = Tag(g, "SLIP_TITLE"), b = Tag(g, "SLIP_BODY");
+            if (b == null || b.IndexOf(body, StringComparison.Ordinal) < 0 || b.StartsWith(Tr.T("Day ") + day + "\n", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            int at = b.IndexOf(head, StringComparison.Ordinal);
+            if (t == title || at < 0)
+            {
+                ModSafety.Try("Slip.RemoveOld", () => g.Destroy());
+                gone++;
+                continue;
+            }
+
+            // Its part runs to the next part's heading (or the end).
+            int next = NextHeading(b, at + head.Length);
+            string rest = (b.Substring(0, at) + (next < 0 ? "" : b.Substring(next))).TrimEnd('\n');
+            ModSafety.Try("Slip.RemoveOld", () => g.ModifyTag("SLIP_BODY", x => x.Enable().SetString(rest), false));
+            gone++;
+        }
+
+        if (gone > 0)
+        {
+            today.RemoveAll(k => k.Title == title && k.Day != day);
+        }
+
+        return gone;
+    }
+
+    // Where the next "HEADING\n" line of a joined slip starts, or -1.
+    private static int NextHeading(string b, int from)
+    {
+        int i = from;
+        while ((i = b.IndexOf("\n\n", i, StringComparison.Ordinal)) >= 0)
+        {
+            int start = i + 2, end = b.IndexOf('\n', start);
+            if (end > start)
+            {
+                string line = b.Substring(start, end - start);
+                if (line.Length > 1 && line == line.ToUpperInvariant() && line != line.ToLowerInvariant())
+                {
+                    return start;
+                }
+            }
+
+            i = start;
+        }
+
+        return -1;
+    }
+
+    private static string Tag(GameItem g, string tag)
+    {
+        string v = null;
+        ModSafety.Try("Slip.Tag", () => v = g.IsTag(tag) ? g.GetTagReadonly(tag).GetString() : null);
+        return v;
+    }
+
+    private static List<GameItem> Held()
+    {
+        List<GameItem> all = null;
+        ModSafety.Try("Slip.Held", () => all = EmporiumEntry.Instance != null ? EmporiumEntry.Instance.GetAllItems() : null);
+        return (all ?? new List<GameItem>()).FindAll(g => g != null && g.identifier == "slip");
+    }
+
+    // This slip (alone, or joined into today's papers) carries that part.
+    private static bool Says(GameItem slip, Kept k)
+    {
+        string text = null;
+        ModSafety.Try("Slip.Says", () => text = slip.IsTag("SLIP_BODY") ? slip.GetTagReadonly("SLIP_BODY").GetString() : null);
+        if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(k.Body))
+        {
+            return false;
+        }
+
+        string stamp = Dated("");
+        string body = stamp.Length > 0 && k.Body.StartsWith(stamp, StringComparison.Ordinal) ? k.Body.Substring(stamp.Length) : k.Body;
+        return text.Contains(body);
     }
 
     public static void Reset()

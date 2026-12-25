@@ -292,6 +292,12 @@ public static class SelfTest
             if (wrong.Count == 0) Pass("faces.uniform", "only the jobs the game dresses that way wear a uniform");
             else Fail("faces.uniform", wrong.Count + " in someone else's uniform: " + string.Join(", ", wrong.Take(4).ToArray()));
         });
+        Check("faces.class", () =>
+        {
+            List<string> wrong = People.WrongClass();
+            if (wrong.Count == 0) Pass("faces.class", "nobody outside the Upper Levels wears Upper Levels clothes (but the game's own few)");
+            else Fail("faces.class", wrong.Count + " in Upper Levels clothes: " + string.Join(", ", wrong.Take(4).ToArray()));
+        });
         Check("names.officer", () =>
         {
             StoreClient a = StoreClientListSecurity.CreateSecurityOfficer();

@@ -131,10 +131,10 @@ public static class PleaTalk
                 special = new Option { Icon = "coin", Label = ClinicLabel, Next = Reply(id, "clinic", p), Act = () => PayClinic(c, id, 80), Enabled = () => Cash() >= 80 };
                 break;
             case "desperateAddict":
-                special = new Option { Icon = "coin", Label = BedLabel, Next = Reply(id, "bed", p), Act = () => PayBed(id, 60), Enabled = () => Cash() >= 60 };
+                special = new Option { Icon = "coin", Label = BedLabel, Next = Reply(id, "bed", p), Act = () => PayBed(c, id, 60), Enabled = () => Cash() >= 60 };
                 break;
             case "lover":
-                special = new Option { Icon = "question", Label = Tr.T("Sit down. Talk to me first."), Next = Reply(id, "talk", p), Act = () => TalkDown(id) };
+                special = new Option { Icon = "question", Label = Tr.T("Sit down. Talk to me first."), Next = Reply(id, "talk", p), Act = () => TalkDown(c, id) };
                 break;
             case "woundedMan":
             {
@@ -495,13 +495,7 @@ public static class PleaTalk
 
         store.ModCash(-cost, true);
         Set(id, "clinic");
-        AidRecord aid;
-        if (!Aftermath.State.Aid.TryGetValue(id, out aid))
-        {
-            Person p = People.Of(c);
-            aid = new AidRecord { Day = People.Today(), PersonId = p != null ? p.Id : null, Name = People.NameOrNull(c, p), Sprite = c.spriteName, Faction = c.clientFaction };
-            Aftermath.State.Aid[id] = aid;
-        }
+        AidRecord aid = Aid(c, id);
 
         // Paid at the clinic, it counts as much as 100₵ of goods given.
         aid.Given += cost;
@@ -511,7 +505,23 @@ public static class PleaTalk
         Notice.Log(Tr.T("You paid ") + cost + Tr.T("₵ for the sick child's place in the clinic queue. She'll be seen tonight, not in three weeks."), Notice.Good);
     }
 
-    private static void PayBed(string id, int cost)
+    // Their aid record, made when you first help (it's what the follow-up
+    // weighs: what you gave, what you sold and how).
+    private static AidRecord Aid(StoreClient c, string id)
+    {
+        AidRecord aid;
+        if (!Aftermath.State.Aid.TryGetValue(id, out aid))
+        {
+            Person p = People.Of(c);
+            aid = new AidRecord { Day = People.Today(), PersonId = p != null ? p.Id : null, Name = People.NameOrNull(c, p), Sprite = c.spriteName, Faction = c.clientFaction };
+            Aftermath.State.Aid[id] = aid;
+        }
+
+        aid.Acted = true;
+        return aid;
+    }
+
+    private static void PayBed(StoreClient c, string id, int cost)
     {
         PlayerStore store = PlayerStore.Instance;
         if (store == null || store.playerCash < cost)
@@ -520,12 +530,16 @@ public static class PleaTalk
         }
 
         store.ModCash(-cost, true);
+        // Money given for their sake: help, whatever you sell them next
+        // (it was told as "a sale, not help" when you also sold them a drink).
+        Aid(c, id).Given += cost;
         Set(id, Rng.Next(100) < 45 ? "bed_taken" : "bed_skipped");
         Notice.Log(Tr.T("You paid ") + cost + Tr.T("₵ for a clinic bed for the Desperate Addict. Whether they show up is up to them."), Notice.Neutral);
     }
 
-    private static void TalkDown(string id)
+    private static void TalkDown(StoreClient c, string id)
     {
+        Aid(c, id);
         Set(id, Rng.Next(100) < 55 ? "calmed" : "riled");
     }
 

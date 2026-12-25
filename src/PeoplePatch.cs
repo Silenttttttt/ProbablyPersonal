@@ -1462,6 +1462,16 @@ public static class People
             && Uniform(PoolOf(q.Sprite)) && !UniformJobs.Contains(q.Archetype)).Select(q => q.Name + " (" + q.Archetype + ", " + q.Sprite + ")").ToList();
     }
 
+    // Self-test: working people in Upper Levels clothes.
+    public static List<string> WrongClass()
+    {
+        return State.All.Values.Where(q => !q.Unique && q.Faction != "FACTION_UPPER_LEVEL" && q.Faction != "FACTION_TOURIST" && !string.IsNullOrEmpty(q.Sprite)
+            && PoolOf(q.Sprite).EndsWith("Upper", StringComparison.Ordinal) && !UpperDressed.Contains(q.Archetype ?? "") && string.IsNullOrEmpty(q.FromMod))
+            .Select(q => q.Name + " (" + q.Archetype + ", " + q.Faction + ", " + q.Sprite + ")").ToList();
+    }
+
+    private static readonly HashSet<string> UpperDressed = new HashSet<string> { "lotteryWinnerMinor", "corporateBuyer" };
+
     private static readonly HashSet<string> UniformJobs = new HashSet<string>
     {
         "annoyedEngineer", "clinicNurse", "clinicVolunteer", "criminalBuyerMerc", "farmerMinor", "farmerSeedBuyer", "farmer_standard",
@@ -1613,11 +1623,12 @@ public static class People
     // walk in again) before sharing one with the living.
     private static string FreeOrDeadFace(string sprite, HashSet<string> taken, string name, HashSet<string> living = null)
     {
-        // Clothes of their own class first, even a dead person's face; only
-        // then anything that fits.
+        // Clothes of their own class only, even a dead person's face. When
+        // even those run out (a long run meets hundreds of people) two people
+        // share a look rather than a scavenger turning up in an Upper Levels
+        // gown with a laurel wreath (1.0.108).
         living = living ?? TakenFaces(true);
-        return FreeFace(sprite, taken, name, false) ?? FreeFace(sprite, living, name, false)
-            ?? FreeFace(sprite, taken, name) ?? FreeFace(sprite, living, name);
+        return FreeFace(sprite, taken, name, false) ?? FreeFace(sprite, living, name, false);
     }
 
     // Older saves filed a disguised wanted character under the disguise
@@ -1777,7 +1788,7 @@ public static class People
         string own = PoolOf(hint ?? "");
         foreach (string pool in female ? FemaleFaces : MaleFaces)
         {
-            if (Uniform(pool) && pool != own)
+            if ((Uniform(pool) && pool != own) || (own.Length > 0 && Dressy(pool) != Dressy(own)))
             {
                 continue;
             }
@@ -1839,12 +1850,17 @@ public static class People
             }
         }
 
-        // Older versions lent Lower Levels people Upper Levels faces when the
-        // lower pool ran out: give them working clothes back.
-        foreach (Person p in State.All.Values.Where(q => !q.Unique && q.Faction == "FACTION_LOWER_LEVEL" && !string.IsNullOrEmpty(q.Sprite) && PoolOf(q.Sprite).EndsWith("Upper", StringComparison.Ordinal)).ToList())
+        // Older versions lent working people Upper Levels faces when their
+        // own ran out: give them working clothes back, sharing a face if they
+        // must. Only the game's own few (the lottery winner, the corporate
+        // buyer) wear Upper Levels clothes without being from there.
+        foreach (Person p in State.All.Values.Where(q => !q.Unique && q.Faction != "FACTION_UPPER_LEVEL" && q.Faction != "FACTION_TOURIST" && !string.IsNullOrEmpty(q.Sprite)
+            && PoolOf(q.Sprite).EndsWith("Upper", StringComparison.Ordinal) && !UpperDressed.Contains(q.Archetype ?? "") && string.IsNullOrEmpty(q.FromMod)).ToList())
         {
-            string hint = p.Sprite.StartsWith("female", StringComparison.Ordinal) ? "femaleLower0" : "maleLower0";
-            string face = FreeFace(hint, taken, p.Name, false) ?? FreeFace(hint, living, p.Name, false);
+            bool female = Gender(p.Sprite, null) > 0;
+            bool scav = (p.Archetype ?? "").IndexOf("scav", StringComparison.OrdinalIgnoreCase) >= 0 || (p.Archetype ?? "").IndexOf("miner", StringComparison.OrdinalIgnoreCase) >= 0;
+            string hint = (female ? "female" : "male") + (scav ? "Scav0" : "Lower0");
+            string face = FreeOrDeadFace(hint, taken, p.Name, living) ?? LeastWorn(hint, p.Name);
             if (face != null)
             {
                 p.Sprite = face;

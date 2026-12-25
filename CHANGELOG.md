@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.108
+- **No more cut-off jaws or long necks.** Some of the mod's made-up job portraits (a head from one portrait on another's work clothes) had the head placed wrong: one engineer's collar covered his chin, and a few scientists and a medic had too much neck, with leftover skin or collar of the original body showing. Every made-up portrait was checked against the game's own, and those five (and their taken-over versions) are redrawn. Thanks to FD_Stalker.
+- **Working people wear working clothes.** In long runs, when every face of a scavenger's or worker's own kind was taken, the mod lent them any face at all, so Lower Levels scavengers turned up in Upper Levels gowns and laurel wreaths. Now two people share a look before anyone wears another class's clothes, and saves where it happened give them their own back. Thanks to FD_Stalker.
+- **A detox bed is help.** Paying for the addict's clinic bed (or talking someone down) and then selling them something at full price was told days later as "a sale, not help". Help you give besides the sale now counts. Thanks to FD_Stalker.
+- **One bulletin slip, and yesterday's goes away.** Loading a save could put a second copy of today's slips on the counter (the game now saves the counter itself, and a slip moved to your inventory always was). Today's slips are only put back if they're missing. And each morning yesterday's Security bulletin is taken away wherever you left it, before the new one comes. Thanks to FD_Stalker.
+- **No warning in the mod list.** The mod now says it works with every 1.0 game version, so the game's mod list doesn't flag it after an update.
+
 ## 1.0.107
 - **The mod's lines don't cut into what customers came to say.** Some of the mod's lines went right after a customer's first line, in the middle of their own: a Security buyer said "buying on behalf of Security", then "Someone's going to come asking about…", then "we also accept donations". Every line the mod adds now comes after everything they came in saying. When it's about something else (the news, people they know, a killing), it opens with a turn of phrase ("One more thing.", "Oh, and before I forget."), so it doesn't read as part of their business. Thanks to FD_Stalker.
 

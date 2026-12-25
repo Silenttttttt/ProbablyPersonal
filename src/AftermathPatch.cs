@@ -65,10 +65,13 @@ public sealed class AidRecord
     public int Extra;       // help that counts for more than its price (the clinic queue fee)
     public int Fair;        // what the paid-for items were worth to them, before any discount
 
-    // Sold at their full worth: the need is met, but it was a sale, not help.
+    public bool Acted;      // helped beyond the trade: paid a bed or the clinic, talked them down (1.0.108)
+
+    // Sold at their full worth and nothing else: the need is met, but it was
+    // a sale, not help.
     public bool FullPrice()
     {
-        return Given == 0 && Extra == 0 && Paid > 0 && Paid * 10 >= Fair * 9;
+        return Given == 0 && Extra == 0 && !Acted && Paid > 0 && Paid * 10 >= Fair * 9;
     }
 
     public int Tier(int need)

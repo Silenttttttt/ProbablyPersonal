@@ -83,6 +83,12 @@ public static class Bulletins
         LoadDay = -1;
     }
 
+    // Yesterday's order, wherever it was left, goes before today's arrives.
+    private static void ClearOld()
+    {
+        Slip.RemoveOld(Tr.T("Security bulletin"), Tr.T("By order of Station Security, for today only:"));
+    }
+
     private static void GiveSlip(string text)
     {
         Slip.Give(Tr.T("Security bulletin"), Slip.Dated(Tr.T("By order of Station Security, for today only:") + "\n\n" + text + "\n\n" + Tr.T("Breaches go on your file.")));
@@ -93,6 +99,7 @@ public static class Bulletins
     // already posted, so the counter stayed empty.
     public static void AfterLoad()
     {
+        ModSafety.Try("Bulletins.ClearOld", ClearOld);
         if (Features.Enabled("bulletins") && State.Rule != null && State.Day == People.Today() && !Slip.HasToday(Tr.T("Security bulletin")))
         {
             GiveSlip(Text(State.Rule));
@@ -117,6 +124,8 @@ public static class Bulletins
         {
             return;
         }
+
+        ModSafety.Try("Bulletins.ClearOld", ClearOld);
 
         if (State.Rule != null && State.Day >= 0)
         {
