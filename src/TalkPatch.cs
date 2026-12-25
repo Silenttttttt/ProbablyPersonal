@@ -17,6 +17,7 @@ public static class Talk
 
     private sealed class Option
     {
+        public bool Aside;
         public int Weight;
         public string[] Pool;
         public Dictionary<string, string> Vars;
@@ -609,7 +610,7 @@ public static class Talk
         if (p.Grudge)
         {
             List<string> cold = new List<string> { ReckonLine(p) ?? GrudgeLine(p) };
-            Insert(c, cold);
+            Insert(c, cold, false, null);
             return;
         }
 
@@ -628,6 +629,7 @@ public static class Talk
 
         int lines = Rng.Next(100) < 25 ? 2 : 1;
         List<string> said = new List<string>();
+        bool aside = false;
         for (int i = 0; i < lines && options.Count > 0; i++)
         {
             Option pick = Pick(options);
@@ -635,9 +637,10 @@ public static class Talk
             options.RemoveAll(o => Topic(o.Pool) == Topic(pick.Pool));
             Said(pick.Pool);
             said.Add(Fill(pick.Pool[Rng.Next(pick.Pool.Length)], pick.Vars));
+            aside |= i == 0 && pick.Aside;
         }
 
-        Insert(c, said);
+        Insert(c, said, aside, null);
     }
 
     // Debug: what this person might bring up, with weights.
@@ -709,7 +712,45 @@ public static class Talk
         return People.WhyText(why, true) + " " + GrudgeEnds[Rng.Next(GrudgeEnds.Length)];
     }
 
+    // Said on the way in after their pitch, about something else (the news,
+    // people they know, the station): it opens with a word that turns to it
+    // ("One more thing."), so it doesn't read as part of what they came for.
+    private static readonly string[] Leads = Tr.L(new[] {
+        "One more thing.",
+        "Oh, and before I forget.",
+        "Anyway.",
+        "Something else, while I'm here."
+    });
+
+    // About you, how they feel coming in: no lead, it's what they open with.
+    private static HashSet<string[]> _direct;
+
+    private static bool Direct(string[] pool)
+    {
+        if (_direct == null)
+        {
+            _direct = new HashSet<string[]> { Grudge, WasShot, Lied, Squeezed, Favoured, Trusted, RegularBuyer, Returning, FirstVisit, Loyal, Gullible, Sharp, Broke, Flush, Vendetta, KinKilledByYou };
+        }
+
+        return _direct.Contains(pool);
+    }
+
+    // A line of the mod's for this customer, after everything they came in
+    // saying and before any answers, never between two of their own lines.
+    public static void Aside(StoreClient c, string line, string title = null)
+    {
+        if (c != null && c.mainDialogue != null && !string.IsNullOrEmpty(line))
+        {
+            Insert(c, new List<string> { line }, true, title);
+        }
+    }
+
     public static void Insert(StoreClient c, List<string> said)
+    {
+        Insert(c, said, false, null);
+    }
+
+    public static void Insert(StoreClient c, List<string> said, bool aside, string title)
     {
         Dialogue first = c.mainDialogue;
         if (first.choices != null && first.choices.Count > 0)
@@ -728,13 +769,24 @@ public static class Talk
             after = after.nextDialogue;
         }
 
+        int theirs = 1;
+        for (Dialogue x = first; x != after && x != null && theirs < 40; x = x.nextDialogue)
+        {
+            theirs++;
+        }
+
+        if (aside && theirs >= 2 && said.Count > 0)
+        {
+            said[0] = Leads[Rng.Next(Leads.Length)] + " " + said[0];
+        }
+
         Action end = after.endAction;
         float delay = after.endActionDelay;
         after.endAction = null;
         foreach (string line in said)
         {
             Dialogue d = new Dialogue();
-            d.SetText(c.displayName, line);
+            d.SetText(title ?? c.displayName, line);
             d.nextDialogue = after.nextDialogue;
             after.nextDialogue = d;
             after = d;
@@ -875,7 +927,7 @@ public static class Talk
             return;
         }
 
-        list.Add(new Option { Weight = weight, Pool = pool, Vars = vars });
+        list.Add(new Option { Weight = weight, Pool = pool, Vars = vars, Aside = !Direct(pool) });
     }
 
     private static List<Option> Gather(Person p, StoreClient c)
@@ -900,6 +952,10 @@ public static class Talk
         if (street != null)
         {
             Add(o, 60, street, me);
+            if (o.Count > 0 && o[o.Count - 1].Pool == street)
+            {
+                o[o.Count - 1].Aside = false;
+            }
         }
 
         // History with you.

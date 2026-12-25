@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.107
+- **The mod's lines don't cut into what customers came to say.** Some of the mod's lines went right after a customer's first line, in the middle of their own: a Security buyer said "buying on behalf of Security", then "Someone's going to come asking about…", then "we also accept donations". Every line the mod adds now comes after everything they came in saying. When it's about something else (the news, people they know, a killing), it opens with a turn of phrase ("One more thing.", "Oh, and before I forget."), so it doesn't read as part of their business. Thanks to FD_Stalker.
+
 ## 1.0.106
 - **A broken bulletin is reported under the right order.** A breach reaches you in the next morning's report, under the next day's bulletin, and it said "You broke today's Security bulletin": selling untested water read as breaking the luxury-goods order posted that morning. The line now says what you sold or bought, which day's order it broke, and what that order said.
 

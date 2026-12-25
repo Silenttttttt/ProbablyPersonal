@@ -205,13 +205,11 @@ public static class NightShift
     }
 
     // A line slipped in after a visitor's opening line.
+    // Once they've said what they came to say (it used to go right after
+    // their first line, cutting into it).
     public static void AfterFirst(StoreClient c, string title, string line)
     {
-        Dialogue first = c.mainDialogue;
-        Dialogue d = new Dialogue();
-        d.SetText(title, line);
-        d.nextDialogue = first.nextDialogue;
-        first.nextDialogue = d;
+        Talk.Aside(c, line, title);
     }
 
     // Visits take turns: what's happening with Billy, then his own life

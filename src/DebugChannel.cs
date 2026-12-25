@@ -889,6 +889,7 @@ public static class DebugChannel
         { "augmed", () => StoreClientList.CreateAugMed() },
         { "augmat", () => StoreClientList.CreateAugMaterial() },
         { "santa", StoreClientUniqueList.CreateGeorgioSanta },
+        { "secbuyer", StoreClientList.CreateSecRequisitionOfficer },
         { "surplusdealer", StoreClientListSurplus.CreateSubstanceSurplusClient },
         { "augdoctor", () => { StoreClient d = StoreClientListTier.CreateLowLevelDoctor(); AugHelper.MakeDisguisedAug(d, 3); return d; } },
         { "augseller", () => { StoreClient d = StoreClientListSupplier.CreateScavMedSeller(); AugHelper.MakeDisguisedAug(d, 2); return d; } },

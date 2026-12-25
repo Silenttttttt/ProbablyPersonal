@@ -210,6 +210,7 @@ public static class Names
             }));
         }
 
+        int greetAt = options.Count;
         if (met && today - lastSeen <= 30)
         {
             options.Add(Pick(new[]
@@ -245,16 +246,27 @@ public static class Names
         }));
 
         // Most pressing first: history over small talk.
-        string said = options[0];
+        int at = 0;
         if (options.Count > 1 && Rng.Next(100) < 25)
         {
-            said = options[Rng.Next(options.Count)];
+            at = Rng.Next(options.Count);
         }
 
-        Dialogue d = new Dialogue();
-        d.SetText(c.displayName, said);
-        d.nextDialogue = first.nextDialogue;
-        first.nextDialogue = d;
+        string said = options[at];
+        bool greeting = at == greetAt && (!met || today - lastSeen <= 30);
+        if (greeting)
+        {
+            // Saying hello: right after their own hello.
+            Dialogue d = new Dialogue();
+            d.SetText(c.displayName, said);
+            d.nextDialogue = first.nextDialogue;
+            first.nextDialogue = d;
+            return;
+        }
+
+        // Anything else after what they came for, not in the middle of it
+        // ("on behalf of the department... / [this] / we also accept donations").
+        Talk.Aside(c, said);
     }
 
     // Lines built with the old name baked in as the speaker.
