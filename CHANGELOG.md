@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.105
+- **The AquaScan counts as testing water.** While Security's order to test water is up, a bottle checked with the AquaScan still said "Not tested today": only the flashlight and the testing strip counted. Now the AquaScan does, and so does any other check that finds out what's in a bottle, another mod's tools included.
+
 ## 1.0.104
 - **Your shop shows what happened.** Using the store decorations the game added in 102-Rev2, what happens in your shop now shows on it. When it's vandalized, whoever did it sprays the wall in their colour (the Lower Levels: GET OUT, the black market: PAY UP, the Revolution: SCAB, Security: OBEY; the Butcher's or John Smith's people: RAT) until you pay the janitorial service to clean it (the game charges more to clean a vandalized store). A shooting at the counter leaves blood on it until the next cleaning night. While Security's evidence on you is at half or more, its notice hangs on the wall. These aren't decorations you pick, so they don't show in the Decoration tab. Can be turned off in the mod settings.
 - **The holidays get talked about.** During the season customers talk about it, and notice if you put decorations up. What you give Santa's drive gets around the Lower Levels: generous, a token, or nothing. Passing off goods with false labels on the poor (the drive's sorters find them) costs Lower Levels reputation and makes the paper. Can be turned off in the mod settings.

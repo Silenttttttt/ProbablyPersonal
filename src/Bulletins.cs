@@ -181,7 +181,8 @@ public static class Bulletins
 
     // "Tested first" means tested today: the order is for today only, and a
     // test from last week says nothing about today. The game's own checks
-    // (flashlight, testing strip) note the day here. Water whose test day
+    // (flashlight, testing strip, AquaScan, anything that discovers the
+    // water's purity) note the day here. Water whose test day
     // isn't known (tested before this session, or bought already labelled)
     // counts as tested only on the day the save was loaded.
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, int[]> TestDay =
@@ -506,6 +507,35 @@ public static class BulletinStripPatch
     public static void Postfix(GameItem targetGameItem)
     {
         ModSafety.Try("BulletinStripPatch", () => Bulletins.OnTested(targetGameItem));
+    }
+}
+
+// The AquaScan shows the reading in its window and stamps the bottle's last
+// scan, without marking the label as checked: it counted for nothing (1.0.105).
+[HarmonyLib.HarmonyPatch(typeof(WaterHelper), "SetLastScanResult")]
+public static class BulletinScanPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(GameItem gameItem)
+    {
+        ModSafety.Try("BulletinScanPatch", () => Bulletins.OnTested(gameItem));
+    }
+}
+
+// Any other check that finds out what's in a bottle (another tool, another
+// mod's) does it by discovering its water purity: that counts too.
+[HarmonyLib.HarmonyPatch(typeof(ItemFeature), "DiscoverFeature")]
+public static class BulletinDiscoverPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix(ItemFeature __instance)
+    {
+        if (__instance != null && __instance.category == "CATEGORY_WATER_PURITY")
+        {
+            ModSafety.Try("BulletinDiscoverPatch", () => Bulletins.OnTested(__instance.GetParentItem()));
+        }
     }
 }
 

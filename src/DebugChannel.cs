@@ -708,6 +708,16 @@ public static class DebugChannel
                 Person hp = People.State.All.Values.FirstOrDefault(q => q.Fate == People.Alive && q.Faction == StoreClient.FACTION_LOWER && !q.Unique);
                 return string.Join(" | ", Holiday.Talk(hp).Select(kv => kv.Key + ": " + kv.Value[0]).ToArray()) + " (season " + XmasHelper.IsSeason() + ")";
             }
+            case "aquascan":
+            {
+                // aquascan: a fresh bottle on the counter, before and after an AquaScan reading.
+                GameItem w = ItemSpawner.Spawn("bottled_water");
+                WaterHelper.FillWithBaseWater(w);
+                PlayerStore.Instance.AddDirectSellingItemToTable(w, true);
+                string before = Bulletins.DebugWater(w);
+                WaterHelper.SetLastScanResult(w);
+                return "before: " + before + " || after: " + Bulletins.DebugWater(w);
+            }
             case "savenow":
                 return AutosaveHelper.BeginManualSave() ?? "saving";
             case "purity":
