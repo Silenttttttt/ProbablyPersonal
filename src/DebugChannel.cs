@@ -395,6 +395,54 @@ public static class DebugChannel
                 PlayerStore.Instance.storeClientManager.AddNextClient(ac);
                 return "queued " + ac.displayName + ", face " + ac.spriteName + ", mod art " + Faces.ModArt(key) + ", foreign " + People.ForeignFace(ac);
             }
+            case "withface":
+            {
+                // withface <creator> <mcf number>: queue that customer wearing
+                // one of the mod's portraits (e.g. withface doctor 0134).
+                string[] a = rest.Split(' ');
+                Func<StoreClient> mk3;
+                if (a.Length < 2 || !Creators.TryGetValue(a[0], out mk3))
+                {
+                    return "usage: withface <creator> <mcf number>";
+                }
+
+                string fk;
+                if (!Faces.KeyOf.TryGetValue(a[1], out fk))
+                {
+                    return "no portrait mcf." + a[1];
+                }
+
+                StoreClient wc = mk3();
+                wc.spriteName = fk;
+                wc.possibleSprites = null;
+                PlayerStore.Instance.storeClientManager.AddNextClient(wc);
+                return "queued " + wc.displayName + " wearing " + fk + " (mcf." + a[1] + ")";
+            }
+            case "showface":
+            {
+                // showface <mcf number> [aug]: put one of the mod's portraits on
+                // whoever is at the counter, as the game's own debug panel does.
+                string[] a = rest.Split(' ');
+                string fk;
+                if (!Faces.KeyOf.TryGetValue(a[0], out fk))
+                {
+                    return "no portrait mcf." + a[0];
+                }
+
+                if (a.Length > 1 && a[1] == "aug")
+                {
+                    fk += "_aug";
+                }
+
+                UnityEngine.Sprite sp = SpriteDict.Instance.GetSprite(fk);
+                if (sp == null || StoreUIManager.Instance == null || StoreUIManager.Instance.clientGameObject == null)
+                {
+                    return "nothing to show " + fk + " on";
+                }
+
+                StoreUIManager.Instance.clientGameObject.image.sprite = sp;
+                return "showing " + fk;
+            }
             case "modart":
             {
                 // modart: every portrait the mod would treat as another mod's art.

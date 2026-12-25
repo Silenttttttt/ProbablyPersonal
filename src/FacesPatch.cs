@@ -25,6 +25,8 @@ public static class Faces
     private static int _addedCount;
     internal static readonly Dictionary<string, byte[]> AugPng = new Dictionary<string, byte[]>();
     private static readonly HashSet<Sprite> Ours = new HashSet<Sprite>();
+    // The key each made-up portrait got this session, by its file number (debug).
+    public static readonly Dictionary<string, string> KeyOf = new Dictionary<string, string>();
     private static ConfigEntry<bool> _extraSetting;
     private static ConfigEntry<bool> _augSetting;
 
@@ -380,6 +382,7 @@ public static class Faces
 
             Ours.Add(sprite);
             d[pool + n] = sprite;
+            KeyOf[parts[1]] = pool + n;
             next[pool] = n + 1;
             lastFace = pool + n;
             added++;
