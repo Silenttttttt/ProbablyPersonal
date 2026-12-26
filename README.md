@@ -326,7 +326,7 @@ Story characters the game left unfinished, or never connected, play out in order
 - **The locked buttons say why.** Print Bottle and Print Large Bottle are locked until the printer is upgraded with Common Electronics (3, then 9 in all); hovering them now says so.
 
 ### Chemistry
-- **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value).
+- **14 new chem-finisher recipes.** Each of the 7 products gets a "Street-Cut" version (cheaper, less volume, low purity when found as loot) and a "Lab-Grade" version (more volume, high purity, higher value). They have their own switch in Settings (Station and economy).
 - **Batch quality matters when you sell.** A batch under 45% purity brings inspections up to 2 days sooner for about 6 days. A batch of 90% purity or more sold to a returning customer type counts as an extra good trade.
 
 ### Docking

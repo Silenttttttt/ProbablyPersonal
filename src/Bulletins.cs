@@ -19,6 +19,7 @@ public sealed class BulletinState
     public string LastRule;
     public Dictionary<string, int> FoodTo = new Dictionary<string, int>(); // food sold per customer today (rationing)
     public Dictionary<string, int> MedsTo = new Dictionary<string, int>();
+    public HashSet<int> Tested = new HashSet<int>(); // water tested today, by the item's id in the save (water_tested)
 }
 
 public static class Bulletins
@@ -75,6 +76,7 @@ public static class Bulletins
 
         if (State.FoodTo == null) State.FoodTo = new Dictionary<string, int>();
         if (State.MedsTo == null) State.MedsTo = new Dictionary<string, int>();
+        if (State.Tested == null) State.Tested = new HashSet<int>();
     }
 
     public static void Reset()
@@ -148,6 +150,7 @@ public static class Bulletins
         State.Broken = 0;
         State.FoodTo.Clear();
         State.MedsTo.Clear();
+        State.Tested.Clear();
         State.LastRule = State.Rule;
         if (today < FirstDay)
         {
@@ -191,30 +194,19 @@ public static class Bulletins
     // "Tested first" means tested today: the order is for today only, and a
     // test from last week says nothing about today. The game's own checks
     // (flashlight, testing strip, AquaScan, anything that discovers the
-    // water's purity) note the day here. Water whose test day
-    // isn't known (tested before this session, or bought already labelled)
-    // counts as tested only on the day the save was loaded.
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, int[]> TestDay =
-        new System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, int[]>();
+    // water's purity) note the bottle here until the next morning, and the save
+    // keeps the note. Water already known without one (tested in an older save,
+    // or bought already labelled) counts as tested only on the day of the load.
     public static int LoadDay = -1;
 
     public static void OnTested(GameItem item)
     {
-        if (item == null)
+        if (item == null || !Features.Enabled("bulletins"))
         {
             return;
         }
 
-        int[] day;
-        if (TestDay.TryGetValue(item, out day))
-        {
-            day[0] = People.Today();
-        }
-        else
-        {
-            TestDay.Add(item, new[] { People.Today() });
-        }
-
+        State.Tested.Add(item.GetUniqueID());
         Unflag(item);
     }
 
@@ -236,14 +228,12 @@ public static class Bulletins
             return false;
         }
 
-        int today = People.Today();
-        int[] day;
-        if (TestDay.TryGetValue(item, out day))
+        if (State.Tested.Contains(item.GetUniqueID()))
         {
-            return day[0] != today;
+            return false;
         }
 
-        return (!f.IsFeatureDiscovered() && !f.IsExposed()) || (LoadDay >= 0 && LoadDay != today);
+        return (!f.IsFeatureDiscovered() && !f.IsExposed()) || (LoadDay >= 0 && LoadDay != People.Today());
     }
 
     public const string FlagId = "mc_not_tested_today";
@@ -251,10 +241,8 @@ public static class Bulletins
     public static string DebugWater(GameItem item)
     {
         ItemFeature f = WaterFeatureHelper.GetWaterFeature(item);
-        int[] day;
-        bool known = TestDay.TryGetValue(item, out day);
         return item.GetDisplayName() + ": water " + IsWater(item) + ", purity feature " + (f != null) + (f != null ? " discovered " + f.IsFeatureDiscovered() + " exposed " + f.IsExposed() : "")
-            + ", test day " + (known ? day[0].ToString() : "unknown") + ", load day " + LoadDay + ", untested today " + Untested(item) + ", flag " + (item.FindItemFeatureByID(FlagId) != null);
+            + ", id " + item.GetUniqueID() + ", tested today " + State.Tested.Contains(item.GetUniqueID()) + ", load day " + LoadDay + ", untested today " + Untested(item) + ", flag " + (item.FindItemFeatureByID(FlagId) != null);
     }
 
     // While the water order is up, untested water put on the counter says so.
@@ -510,7 +498,9 @@ public static class BulletinFlashlightPatch
     }
 }
 
-[HarmonyLib.HarmonyPatch(typeof(WaterFeatureHelper), "HandleWaterCheckTestingStrip")]
+// The strip item's own check. WaterFeatureHelper has one of the same name that
+// nothing in the game calls: hooked there, strips counted for nothing (1.0.111).
+[HarmonyLib.HarmonyPatch(typeof(WaterTestHelper), "HandleWaterCheckTestingStrip")]
 public static class BulletinStripPatch
 {
     public static bool Prepare() { return ModPatches.Open; }

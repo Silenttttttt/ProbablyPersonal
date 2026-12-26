@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.111
+- **Testing strips count for Security's water order.** On "All water sold must be tested today" days, water checked with a strip still broke the bulletin: the mod was listening to a strip check the game no longer uses. Strips now count like the flashlight and the AquaScan, and the test is remembered if you save and load the same day. Thanks to UNseen.
+- **A switch for the Street-Cut and Lab-Grade recipes.** Mods → Probably Personal → settings → Station and economy → "Street-Cut and Lab-Grade recipes" turns off the 14 recipes the mod adds to the Chem Finisher (after a restart). Ones you already made stay, and a finisher set to one goes back to the game's own recipe. Thanks to STEPHANVS.
+
 ## 1.0.110
 - **No more cut-off jaws or long necks.** All 38 of the mod's job portraits (engineers, medics and scientists: a head from one portrait in another's work clothes) are redrawn from scratch, and so are their taken-over versions. Heads, necks and collars line up the way they do in the game's own art, and long hair falls over the shoulders. Thanks to FD_Stalker.
 - **One face, one person.** The mod keeps a list of portraits that share a head, so the same face in other clothes is never a second person. It missed 7 job portraits and some with only the hair or skin recoloured. Every portrait is now compared with every other. The mod also could make a new person when no free face in the right clothes was left, so they doubled someone else's; now someone you already know who does that job comes instead. In long saves that already have more people than faces, some still share one.

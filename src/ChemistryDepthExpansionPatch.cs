@@ -367,6 +367,42 @@ public static class ChemRecipeEnsure
     }
 }
 
+// Recipes switched off (the items stay known, so ones already made keep
+// working): a finisher still set to one goes back to the plain recipe, or the
+// game would look up a recipe that isn't there every second.
+[HarmonyLib.HarmonyPatch(typeof(ModHook), "FireOnGameLoadedLate")]
+public static class ChemRecipeOffPatch
+{
+    public static bool Prepare() { return ModPatches.Open; }
+
+    public static void Postfix()
+    {
+        if (!Features.Enabled("chem_recipes"))
+        {
+            ModSafety.Try("ChemRecipeOffPatch.Postfix", ResetFinishers);
+        }
+    }
+
+    private static void ResetFinishers()
+    {
+        foreach (GameItem machine in EmporiumEntry.Instance.GetAllItems())
+        {
+            if (!machine.IsTag(MachineChemFinisher.SELECTED_CHEM_ID_TAG))
+            {
+                continue;
+            }
+
+            string id = machine.GetTagReadonly(MachineChemFinisher.SELECTED_CHEM_ID_TAG).GetString() ?? "";
+            if (id.StartsWith("mc_") && (id.EndsWith("_cut") || id.EndsWith("_lab")))
+            {
+                // mc_dream_dust_cut -> dream_dust
+                string plain = id.Substring(3, id.Length - 7);
+                machine.ModifyTag(MachineChemFinisher.SELECTED_CHEM_ID_TAG, (TagState state) => { state.Enable().SetString(plain); }, false);
+            }
+        }
+    }
+}
+
 // The hooks below deliberately sit on methods that never touch
 // ChemFinisherRecipe: Harmony compiles a patched method up front, and
 // compiling anything that reads the recipe list would run that static

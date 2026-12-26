@@ -60,6 +60,8 @@ public static class Features
             "ShopMarksActivePatch"),
         F("seller_batches", () => Tr.T("Every cook has their own batches"), () => Tr.T("Pills and powders a seller brings vary with who cooked them: some sellers are reliably sloppy, most sell street standard, a few are careful, and anyone can have a bad batch. Off: every batch is street standard, as in the game."),
             "SellerBatchPatch"),
+        F("chem_recipes", () => Tr.T("Street-Cut and Lab-Grade recipes"), () => Tr.T("The Chem Finisher gets two more recipes for each product: a cheap Street-Cut version that takes less and a Lab-Grade one that takes more and sells for more, 14 in all. Off: only the game's own recipes. Ones you already made stay."),
+            "ChemRecipeEnsureNewGamePatch", "ChemRecipeEnsureBeginDayPatch", "ChemRecipeEnsureGameLoadedPatch"),
 
         // ---- Customers ----
         S(Customers),

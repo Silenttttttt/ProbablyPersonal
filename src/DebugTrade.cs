@@ -792,7 +792,7 @@ public static class DebugTrade
             }
             case "strip":
             {
-                // strip #n: use a testing strip on that stock item (the game's own check).
+                // strip #n: use a real testing strip item on that stock item, as the player does.
                 List<GameItem> owned = Owned();
                 int idx;
                 GameItem it = rest.Trim().StartsWith("#") && int.TryParse(rest.Trim().Substring(1), out idx) && idx >= 0 && idx < owned.Count ? owned[idx] : null;
@@ -801,8 +801,40 @@ public static class DebugTrade
                     return "no stock item " + rest;
                 }
 
-                WaterFeatureHelper.HandleWaterCheckTestingStrip(it);
-                return "tested " + it.GetDisplayName();
+                GameItem strip = DirectoryMaster.Item("water_test_strip", true);
+                if (!strip.mayItemTargetItemFunc(strip, it))
+                {
+                    return "a strip can't be used on " + it.GetDisplayName();
+                }
+
+                strip.onItemTargetItemFunc(strip, it);
+                return "tested " + it.GetDisplayName() + " with " + strip.GetDisplayName();
+            }
+            case "finisher":
+            {
+                // finisher [new | recipe id]: the recipes on offer and what each Chem Finisher is set to
+                // (or set them all). new: swaps your first water purifier for a finisher.
+                if (rest.Trim() == "new")
+                {
+                    GameItem old = Owned().FirstOrDefault(i => i.identifier == "water_purifier");
+                    if (old != null) old.Destroy();
+                    GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.invElement, DirectoryMaster.Item("chem_finisher", true));
+                    rest = "";
+                }
+
+                List<GameItem> machines = EmporiumEntry.Instance.GetAllItems().Where(m => m.identifier == "chem_finisher").ToList();
+                foreach (GameItem m in machines)
+                {
+                    if (rest.Trim().Length > 0)
+                    {
+                        ChemFinisherUIManager.Instance.currentItem = m;
+                        ChemFinisherUIManager.Instance.OnChemRecipeSelected(rest.Trim());
+                    }
+                }
+
+                List<string> ids = ChemFinisherRecipe.chemFinisherRecipes.Select(r => r.identifier).ToList();
+                return ids.Count + " recipes, " + ids.Count(i => i.StartsWith("mc_")) + " ours; finishers: " + string.Join(", ", machines.Select(m =>
+                    m.IsTag("SELECTED_CHEM_ID_TAG") ? m.GetTagReadonly("SELECTED_CHEM_ID_TAG").GetString() + (ids.Contains(m.GetTagReadonly("SELECTED_CHEM_ID_TAG").GetString()) ? "" : " (NO SUCH RECIPE)") : "none").ToArray());
             }
             case "talkopts":
             {
