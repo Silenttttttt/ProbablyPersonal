@@ -259,6 +259,12 @@ public static class PeopleNetwork
         _met = met;
         _heard = heard;
         _area = area.transform;
+        string word = Gossip.Summary();
+        if (word != null)
+        {
+            Text(area.transform, word, 17f, Ink, new Vector2(2f, 56f), new Vector2(AreaSize.x - 4f, 50f), TextAlignmentOptions.BottomLeft);
+        }
+
         Filters(area.transform);
         Grid(area.transform, Filtered(met, all), _filter == 0 || _filter == 1 ? heard.Where(Matches).ToList() : new List<Person>(), all);
 
@@ -880,6 +886,12 @@ public static class PeopleNetwork
         // Between the two of you.
         List<string> you = new List<string>();
         Referrals.Card(p, you);
+        string favour = Favours.Card(p);
+        if (favour != null)
+        {
+            you.Add(favour);
+        }
+
         string heard = Gossip.Card(p);
         if (heard != null)
         {

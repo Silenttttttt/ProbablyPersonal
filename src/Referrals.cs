@@ -32,6 +32,8 @@ public sealed class Sending
 public sealed class ReferralState
 {
     public List<Sending> Due = new List<Sending>();
+    public List<GoodWord> Words = new List<GoodWord>();   // people talking to someone for you (AskAround)
+    public List<Shun> Shuns = new List<Shun>();            // people you said you wouldn't serve (Favours)
     public double Budget;       // strangers who may still walk in
     public int BudgetDay = -1;
     public int LastAsk = -100;  // day a regular last asked to send someone
@@ -67,6 +69,8 @@ public static class Referrals
         }
 
         State.Due = State.Due ?? new List<Sending>();
+        State.Words = State.Words ?? new List<GoodWord>();
+        State.Shuns = State.Shuns ?? new List<Shun>();
     }
 
     public static void Reset() { State = new ReferralState(); }
@@ -253,6 +257,19 @@ public static class Referrals
         {
             State.Due.Add(new Sending { From = dead.Id, To = q.Id, Why = "blood", Due = People.Today() });
         }
+    }
+
+    // AskAround: someone they could send who has something to sell.
+    public static Person Someone(Person p)
+    {
+        return !On || p.NoSendUntil > People.Today() || State.Due.Exists(s => s.From == p.Id) ? null : Candidate(p, true);
+    }
+
+    public static string SendSeller(Person p, Person m)
+    {
+        Kin.Reveal(p, m);
+        Send(p, m, "asked", true);
+        return string.Format(Tr.T("My {0} {1} might. I'll say to come by and bring it along."), Kin.RelWord(Kin.LinksOf(p).Find(l => l.To == m.Id), m), Names.First(m.Name));
     }
 
     // Who, of the people on their way, this customer could be: same faction,
@@ -484,6 +501,7 @@ public static class Referrals
         at.endAction = null;
         Dialogue ask = new Dialogue();
         ask.SetText(c.displayName, asks[Rng.Next(asks.Length)]);
+        PleaTalk.ClearView(ask);
         at.nextDialogue = ask;
         Func<string, string, Dialogue> reply = (mine, theirs) =>
         {

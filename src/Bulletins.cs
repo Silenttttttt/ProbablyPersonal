@@ -36,6 +36,13 @@ public sealed class BulletinState
     public string Checker;       // who it is (person id)
     public bool Checked;         // they came and went
     public bool Tipped;          // a regular warned you
+    public int OfficerDay = -1;  // an officer comes by about it (OrderVisits, 1.2.0)
+    public int PaperDay = -1;    // someone comes round with a paper against it
+    public bool Pledged;         // you gave the officer your word
+    public bool Warned;          // someone who owed you warns you of the next one
+    public int PledgedAt;        // breaches they already knew of then
+    public bool Exempt;          // you paid for an exception
+    public bool Signed;          // you signed the paper
     public int QuietUntil = -1;  // inspections come later until this day
     public Dictionary<string, int> FoodTo = new Dictionary<string, int>(); // food sold per customer today (rationing)
     public Dictionary<string, int> MedsTo = new Dictionary<string, int>();
@@ -167,7 +174,7 @@ public static class Bulletins
         }
     }
 
-    private static int Standing { get { return OneItem.FactionRep(StoreClient.FACTION_SECURITY); } }
+    public static int Standing { get { return OneItem.FactionRep(StoreClient.FACTION_SECURITY); } }
 
     // Quiet days between orders: more of them when Security trusts you.
     private static int Gap()
@@ -210,6 +217,13 @@ public static class Bulletins
             return;
         }
 
+        if (State.Rule != null && today <= State.Until && OrderVisits.Withdrawn())
+        {
+            State.LastRule = State.Rule;
+            State.Rule = null;
+            State.NextDay = today + Math.Max(2, Gap());
+        }
+
         if (State.Rule != null && today <= State.Until)
         {
             GiveSlip();
@@ -233,10 +247,17 @@ public static class Bulletins
         {
             Post(today);
         }
-        else if (today == State.NextDay - 1 && State.Next == null && Standing >= 30)
+        else if (today == State.NextDay - 1 && State.Next == null && (Standing >= 30 || State.Warned))
         {
             // They trust you enough to say what's coming.
             State.Next = Choose(out State.NextWhy);
+            if (State.Warned)
+            {
+                State.Warned = false;
+                Notice.Log(string.Format(Tr.T("Word came early, as promised: tomorrow Security posts an order. {0}"), Text(State.Next)), Notice.Good);
+                return;
+            }
+
             GiveSlip(Tr.T("In force from tomorrow. You are told a day ahead as a trader in good standing."), State.Next, State.NextWhy);
         }
     }
@@ -255,6 +276,8 @@ public static class Bulletins
         State.Checker = null;
         State.Checked = false;
         State.Tipped = false;
+        State.Pledged = State.Exempt = State.Signed = false;
+        OrderVisits.Plan(today);
         int rep = Standing;
         State.Check = Rng.Next(100) < Severity.Against(rep >= 50 ? 15 : rep <= -20 ? 60 : 35);
         if (rep >= 60)
@@ -310,6 +333,12 @@ public static class Bulletins
         if (State.Reported > 0)
         {
             State.CleanStreak = 0;
+            if (State.Pledged && State.Reported > State.PledgedAt)
+            {
+                Rep.Mod(StoreClient.FACTION_SECURITY, -3);
+                Notice.Log(Tr.T("You gave an officer your word on the order, and they know you broke it. Security standing -3."), Notice.Bad);
+            }
+
             if (State.Reported >= 3)
             {
                 Aftermath.AddInspectionPressure(4);
@@ -317,6 +346,11 @@ public static class Bulletins
             }
 
             return;
+        }
+
+        if (State.Exempt && State.Broken == 0)
+        {
+            return;     // paid for: neither kept nor broken
         }
 
         if (State.Broken > 0)
@@ -329,6 +363,12 @@ public static class Bulletins
         State.Favours = Math.Min(2, State.Favours + 1);
         bool third = State.CleanStreak % 3 == 0;
         Rep.Mod(StoreClient.FACTION_SECURITY, third ? 3 : 1);
+        if (State.Pledged)
+        {
+            Rep.Mod(StoreClient.FACTION_SECURITY, 1);
+            Notice.Log(Tr.T("You kept the word you gave the officer: Security standing +1 more."), Notice.Good);
+        }
+
         if (third)
         {
             State.QuietUntil = People.Today() + 6;
@@ -489,9 +529,9 @@ public static class Bulletins
             bool against = wanted && Against(item, c, n);
             if (against && had == null)
             {
-                item.AddItemFeature(Label(AgainstId, Tr.T("Against Security's order"), Premium(c), ItemFeature.ValueStage.Market));
+                item.AddItemFeature(Label(AgainstId, State.Exempt ? Tr.T("Nobody else may sell this") : Tr.T("Against Security's order"), Premium(c), ItemFeature.ValueStage.Market));
                 object told;
-                if (!Warned.TryGetValue(c, out told))
+                if (!State.Exempt && !Warned.TryGetValue(c, out told))
                 {
                     Warned.Add(c, c);
                     Notice.Toast(Tr.T("Selling them this would break Security's order."));
@@ -640,7 +680,7 @@ public static class Bulletins
 
     private static bool Outlaw(StoreClient c)
     {
-        return c.isWanted || c.clientFaction == "FACTION_BLACK_MARKET" || c.clientFaction == "FACTION_REVOLUTION" || c.clientFaction == "FACTION_CARTEL";
+        return c.isWanted || Gossip.Outlaws(c.clientFaction);
     }
 
     private static readonly string[] BuyerAsks = Tr.L(new[] {
@@ -677,7 +717,7 @@ public static class Bulletins
 
         bool sells = c.clientIntent == StoreClient.ClientIntent.SELL || c.clientIntent == StoreClient.ClientIntent.SELLNBUY;
         bool buys = c.clientIntent == StoreClient.ClientIntent.BUY || c.clientIntent == StoreClient.ClientIntent.SELLNBUY;
-        if (buys && (State.Check || ForceCheck) && State.Checker == null && p.Visits <= 1 && p.SentBy == null && !p.Grudge && !Outlaw(c) && State.Rule != "no_scav_buy"
+        if (buys && (State.Check || ForceCheck) && !State.Exempt && State.Checker == null && p.Visits <= 1 && p.SentBy == null && !p.Grudge && !Outlaw(c) && State.Rule != "no_scav_buy"
             && (ForceCheck || Rng.Next(100) < 35))
         {
             ForceCheck = false;
@@ -773,6 +813,20 @@ public static class Bulletins
 
     private static void Breach(GameItem item, StoreClient c, bool sold)
     {
+        if (State.Exempt)
+        {
+            Person served = People.Of(c);
+            object seen;
+            if (served != null && !served.Unique && !Warned.TryGetValue(c, out seen))
+            {
+                Warned.Add(c, c);
+                People.AddTrust(served, 0.6);
+                Referrals.Spark(served, "served", 25);
+            }
+
+            return;
+        }
+
         State.Broken++;
         RunTally.Inc("bulletin_broken");
         Person p = People.Of(c);
@@ -806,6 +860,7 @@ public static class Bulletins
                 {
                     // You served them when nobody else would.
                     People.AddTrust(p, 0.6);
+                    p.ServedOrder = true;
                     Referrals.Spark(p, "served", 25);
                 }
             }
@@ -827,7 +882,7 @@ public static class Bulletins
         }
 
         int amount = Math.Max(20, (int)item.GetNegociatedValue() / 2);
-        amount = checker ? amount * 2 : Standing <= -20 ? amount * 3 / 2 : amount;
+        amount = checker ? amount * 2 : Standing <= -20 || State.Pledged ? amount * 3 / 2 : amount;
         PlayerStore store = PlayerStore.Instance;
         if (store != null && store.secData != null)
         {
@@ -871,6 +926,10 @@ public static class Bulletins
         {
             int.TryParse(rest.Substring(8), out State.Favours);
         }
+        else if (rest != null && rest.StartsWith("standing "))
+        {
+            StoreReputation.GetStoreReputation(StoreClient.FACTION_SECURITY).SetReputation(int.Parse(rest.Substring(9)));
+        }
         else if (rest == "check")
         {
             ForceCheck = true;
@@ -882,11 +941,12 @@ public static class Bulletins
             State.Broken = State.Reported = State.Served = 0;
             State.Checker = null;
             State.Checked = State.Tipped = false;
+            State.Pledged = State.Exempt = State.Signed = false;
         }
 
         return "bulletin day " + State.Day + ", rule " + (State.Rule ?? "none") + " (" + Text(State.Rule ?? "") + "), broken " + State.Broken + ", clean streak " + State.CleanStreak + ", active " + Active() + ", load day " + LoadDay
             + ", until " + State.Until + ", next " + State.NextDay + " " + State.Next + ", why " + State.Why + ", reported " + State.Reported + ", served " + State.Served + ", favours " + State.Favours
-            + ", check " + State.Check + " by " + State.Checker + " done " + State.Checked + ", tipped " + State.Tipped + ", standing " + Standing;
+            + ", check " + State.Check + " by " + State.Checker + " done " + State.Checked + ", tipped " + State.Tipped + ", standing " + Standing + ", pledged " + State.Pledged + ", exempt " + State.Exempt + ", signed " + State.Signed + ", officer day " + State.OfficerDay + ", paper day " + State.PaperDay;
     }
 }
 

@@ -1385,6 +1385,8 @@ public static class Aftermath
         ModSafety.Try("Kin.Drift", Kin.Drift);
         ModSafety.Try("Feuds.Night", Feuds.Night);
         ModSafety.Try("Gossip.Night", Gossip.Night);
+        ModSafety.Try("AskAround.Night", AskAround.Night);
+        ModSafety.Try("Favours.Night", Favours.Night);
         ModSafety.Try("Referrals.OnDay", Referrals.OnDay);
         ModSafety.Try("Kin.BloodVisits", Kin.BloodVisits);
         ModSafety.Try("Gunpoint.Settle", Gunpoint.Settle);

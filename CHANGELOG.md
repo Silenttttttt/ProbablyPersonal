@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.0
+**What people say about you**
+- **They repeat what you did.** Gossip used to be only good or bad. Now it's the thing itself, with a name: you held Cyrus at gunpoint, you helped Nadia and asked for nothing, you gave Mina up to Security. Whoever hears it brings it up at the counter and says who told them, and it's on their card.
+- **The same story is good news to one and bad to another.** The black market likes a shop that sells what others won't, and hates one that talks to Security. The Upper Levels are the other way round. Someone broke cares that you squeeze people on price; someone well off doesn't.
+- **It changes how they shop.** Heard you rob people? Most of their money stays home. Heard you cheat? They check everything twice.
+- **Your name in one line.** The People page says how many speak well of you and how many badly, and what the loudest one is telling people.
+
+**Ask people around**
+- Anyone who has dealt with you a few times gets an **Ask** button beside the sale. Every few days they'll answer one question: what people are saying about you, whether they'd talk to someone for you, who has something to sell, or what Security is up to.
+- **A good word can end a grudge.** Someone tied to a person who's angry with you can talk to them. You'll owe them a favour for it, and it doesn't always work. A robbery is harder to talk away than a price, and a killing never is.
+
+**Favours**
+- **They owe you.** Give someone something, keep a promise to them or sign their paper, and they owe you one. Ask, and they'll speak for you to everyone they know, tell Security you broke no order (part of that charge comes off your file), or warn you a day before the next one.
+- **You owe them.** Have someone talk to a friend for you and they come to collect within days: money, no service for a rival until a set day, or a lie to Security that may not hold.
+- **People hear if you don't pay.** Refuse, and it's what they tell everyone about you. Serve the rival anyway and they find out.
+
+**The people behind Security's orders**
+- **An officer may come by.** Give your word (worth more kept, and it costs you if they find out you broke it), pay for an exception and sell what no other shop can, name someone who isn't keeping to it, or say nothing.
+- **Someone may bring a paper against the order.** Sign it and the Lower Levels like you more, Security less, and the order may be withdrawn. Say you can't, or tell Security who's collecting names.
+- Visits, favours and the Ask button each have their own switch in the settings.
+
+**Fixes**
+- The tablet no longer lies over the answers when someone asks you something in the middle of a sale: it folds away and comes back.
+
 ## 1.1.0
 **People arrive through people**
 - **You meet the station slowly.** Nearly every early customer used to be someone new, and by about day 30 every face was used up. Now there's a crowd in the first ten days, then about one new person a day, so new faces last to about day 90. The rest of the time it's people you know. "How fast you meet new people" in the settings changes the pace at any time.

@@ -585,6 +585,47 @@ public static class SelfTest
                 Referrals.Load(was);
             }
         });
+        Check("gossip.deeds", () =>
+        {
+            string of;
+            Person robbed = new Person { Name = "Ana Test", Grudge = true, GrudgeWhy = "you held them at gunpoint and took their money" };
+            Person kin = new Person { Name = "Bo Test", Grudge = true, GrudgeWhy = "you killed Cy Test, who owed them money" };
+            Person helped = new Person { Name = "Di Test", Helped = true, GoodTrades = 2 };
+            bool stories = Gossip.Story(robbed, out of) == "robbed" && of == "Ana Test" && Gossip.Story(kin, out of) == "killed" && of == "Cy Test" && Gossip.Story(helped, out of) == "helped"
+                && Gossip.Story(new Person { Name = "Ed Test" }, out of) == null;
+            Person thief = new Person { Faction = "FACTION_BLACK_MARKET" }, lady = new Person { Faction = "FACTION_UPPER_LEVEL" }, spacer = new Person { Faction = "FACTION_LOWER_LEVEL" };
+            bool judged = Gossip.Judge(thief, "contra") > 0 && Gossip.Judge(lady, "contra") < 0 && Gossip.Judge(spacer, "contra") == 0 && Gossip.Judge(thief, "ratted") < 0 && Gossip.Judge(lady, "ratted") > 0;
+            if (stories && judged) Pass("gossip.deeds", "people tell what happened to them, and each side judges it its own way");
+            else Fail("gossip.deeds", "stories " + stories + ", judged " + judged);
+        });
+        Check("ask.word", () =>
+        {
+            Person by = new Person { Id = "a", Name = "Ana Test", GoodTrades = 8 }, soft = new Person { Id = "b", Heard = -2 }, hard = new Person { Id = "c", Grudge = true, GrudgeWhy = "you held them at gunpoint" };
+            Kin.LinksOf(by).Add(new Link { To = "b", Kind = "family" });
+            Kin.LinksOf(by).Add(new Link { To = "c", Kind = "crew" });
+            int a = AskAround.Odds(by, soft), b = AskAround.Odds(by, hard);
+            if (a > b && b >= 1 && a <= 100) Pass("ask.word", "a sister who heard something bad " + a + "%, a crewmate you robbed " + b + "%");
+            else Fail("ask.word", a + " / " + b);
+        });
+        Check("favours.count", () =>
+        {
+            if (!Favours.On)
+            {
+                Pass("favours.count", "switched off");
+                return;
+            }
+
+            Person p = new Person { Id = "a", Name = "Ana Test" };
+            Favours.Earn(p);
+            bool even = p.Owes == 1 && Favours.Spend(p) && p.Owes == 0;
+            bool due = !Favours.Spend(p) && p.Owes == -1 && p.CollectDay > People.Today();
+            string of;
+            p.Grudge = true;
+            p.GrudgeWhy = "you owed them a favour and wouldn't pay";
+            bool told = Gossip.Story(p, out of) == "debt" && People.WhyText(p.GrudgeWhy, true).Length > 0;
+            if (even && due && told) Pass("favours.count", "one owed cancels one asked; past that they come to collect");
+            else Fail("favours.count", "even " + even + ", due " + due + ", told " + told);
+        });
         Check("gossip.belief", () =>
         {
             Person teller = new Person { Id = "a", Name = "Ana Test", Grudge = true, GrudgeWhy = "you killed Bo" };
@@ -592,9 +633,9 @@ public static class SelfTest
             for (int i = 0; i < 200; i++)
             {
                 Person q = new Person { Id = "b", Name = "Bea Test" }, regular = new Person { Id = "c", Name = "Cy Test", GoodTrades = 8 }, foe = new Person { Id = "d", Name = "Di Test" };
-                Gossip.Tell(teller, q, "family", -3);
-                Gossip.Tell(teller, regular, "family", -3);
-                Gossip.Tell(teller, foe, "rival", -3);
+                Gossip.Tell(teller, q, "family");
+                Gossip.Tell(teller, regular, "family");
+                Gossip.Tell(teller, foe, "rival");
                 if (q.Heard < 0) swayed++;
                 if (regular.Heard != 0 || regular.Grudge) turned++;
                 if (foe.Heard > 0) rival++;

@@ -3609,3 +3609,140 @@ I will. Look after {0} for me.	Se lo diré. Cuídame bien a {0}.
 {0} always has something. I'll say to bring it along.	{0} siempre tiene algo. Le diré que lo traiga.
 Fair enough. Another time.	Está bien. Otra vez será.
 Selling them this would break Security's order.	Venderle esto incumpliría la orden de Seguridad.
+Ask. I can't promise I know.	Pregunta. No prometo saberlo.
+People say many things. They will say fewer.	La gente dice muchas cosas. Dirá menos.
+What's Security up to?	¿En qué anda Seguridad?
+What are people saying about me?	¿Qué dice la gente de mí?
+Would you talk to {0} for me?	¿Hablarías con {0} por mí?
+Know anyone with something to sell?	¿Conoces a alguien que tenga algo para vender?
+Never mind.	Déjalo.
+Nothing worth repeating. Down here that's a good sign.	Nada que merezca repetirse. Aquí abajo, eso es buena señal.
+And they're not the only one.	Y no es la única persona que lo dice.
+Most people speak well of you, mind.	Eso sí, casi todos hablan bien de ti.
+{0} is telling people {1}.	{0} va contando que {1}.
+{0} speaks up for you. Says {1}.	{0} da la cara por ti. Dice que {1}.
+I can try. You'll owe me for this one.	Puedo intentarlo. Me deberás una.
+{0} spoke to {1} for you. {1} wouldn't hear it.	{0} habló con {1} en tu favor. {1} no quiso escuchar.
+{0} spoke to {1} for you. {1} is letting the grudge go.	{0} habló con {1} en tu favor. {1} deja atrás el rencor.
+{0} spoke to {1} for you. {1} is ready to forget what they heard.	{0} habló con {1} en tu favor. {1} está por olvidar lo que oyó.
+They'll post something in the next few days. The patrols always get chatty before they do.	Publicarán algo en los próximos días. Las patrullas siempre se ponen habladoras antes.
+Nobody in plain clothes this time, from what I hear. Just the order.	Esta vez no hay nadie de paisano, por lo que oigo. Solo la orden.
+They had someone going round in plain clothes. They've been and gone.	Tenían a alguien dando vueltas de paisano. Ya pasó por aquí.
+There's someone in plain clothes going round. A new face, asks about the rules. Sell strangers nothing you shouldn't.	Hay alguien de paisano dando vueltas. Una cara nueva que pregunta por las normas. No vendas a desconocidos nada que no debas.
+Ask	Preguntar
+You gave an officer your word on the order, and they know you broke it. Security standing -3.	Le diste tu palabra a un agente sobre la orden, y saben que la incumpliste. Reputación con Seguridad -3.
+You kept the word you gave the officer: Security standing +1 more.	Cumpliste la palabra que le diste al agente: reputación con Seguridad +1 más.
+Nobody else may sell this	Nadie más puede vender esto
+Ask people around	Preguntar a la gente
+An Ask button beside the sale for anyone who knows you: what people are saying about you, whether they'd talk to someone for you, who has something to sell, what Security is up to. Off: no button.	Un botón Preguntar junto a la venta para quien te conoce: qué dice la gente de ti, si hablaría con alguien por ti, quién tiene algo para vender, en qué anda Seguridad. Desactivado: sin botón.
+Visits about Security's orders	Visitas por las órdenes de Seguridad
+While an order is up, an officer may ask for your word on it (or sell you an exception), and someone from the corridor may ask you to sign against it. Off: orders come only as a slip.	Mientras hay una orden, un agente puede pedirte tu palabra (o venderte una excepción), y alguien del pasillo puede pedirte que firmes en contra. Desactivado: las órdenes llegan solo en papel.
+you held {0} at gunpoint	apuntaste con un arma a {0}
+you cheated {0}	engañaste a {0}
+you broke a promise to {0}	rompiste una promesa a {0}
+you turned {0} away	le diste la espalda a {0}
+you gave {0} up to Security	entregaste a {0} a Seguridad
+you squeezed {0} on price	le apretaste el precio a {0}
+you helped {0} and asked for nothing	ayudaste a {0} sin pedir nada
+you kept your word to {0}	cumpliste tu palabra con {0}
+you served {0} against Security's order	atendiste a {0} contra la orden de Seguridad
+you sell {0} what nobody else will	le vendes a {0} lo que nadie más vende
+you're fair with {0}	eres justo con {0}
+you wronged {0}	le hiciste daño a {0}
+Heard {of} died at this counter. I'll be quick, and I'm not carrying much.	Dicen que {of} murió en este mostrador. Seré breve, y no llevo mucho encima.
+Heard you held {of} at gunpoint. Most of my money stayed home.	Dicen que apuntaste con un arma a {of}. Casi todo mi dinero se quedó en casa.
+Heard you cheated {of}. I check everything twice.	Dicen que engañaste a {of}. Yo lo reviso todo dos veces.
+Heard you promised {of} help and forgot about it.	Dicen que le prometiste ayuda a {of} y te olvidaste.
+Heard you turned {of} away when it mattered.	Dicen que le diste la espalda a {of} cuando más falta hacía.
+Heard you turned {of} in. Good. Someone has to.	Dicen que entregaste a {of}. Bien. Alguien tiene que hacerlo.
+Heard you gave {of} to Security. So I'll say as little as I can.	Dicen que entregaste a {of} a Seguridad. Así que hablaré lo justo.
+Heard you squeezed {of} on price. Don't try it with me.	Dicen que le apretaste el precio a {of}. Conmigo ni lo intentes.
+Heard you helped {of} for nothing. People remember that.	Dicen que ayudaste a {of} sin pedir nada. La gente se acuerda de eso.
+Heard you kept your word to {of}. That's rare down here.	Dicen que cumpliste tu palabra con {of}. Eso es raro aquí abajo.
+Heard you served {of} when Security said no. That's my kind of shop.	Dicen que atendiste a {of} cuando Seguridad dijo que no. Así me gustan las tiendas.
+Heard you sold to {of} against orders. Careful who's watching.	Dicen que le vendiste a {of} contra la orden. Cuidado con quién mira.
+Heard you had what {of} couldn't find anywhere else.	Dicen que tenías lo que {of} no encontraba en ningún sitio.
+Heard what {of} buys here. I'd rather not know.	Sé lo que {of} compra aquí. Prefiero no saberlo.
+Heard you're fair with {of}. Let's see.	Dicen que eres justo con {of}. Ya veremos.
+Heard about you and {of}. I'm only here because I have to be.	Sé lo tuyo con {of}. Vengo solo porque no me queda otra.
+Heard you and {kin} don't get along. Neither do we.	Dicen que tú y {kin} no se llevan bien. Nosotros tampoco.
+Heard you're thick with {kin}. That's no recommendation.	Dicen que eres uña y carne con {kin}. No es una recomendación.
+{kin} told me.	Me lo contó {kin}.
+Heard from {0} that {1}.	{0} le contó que {1}.
+Word on you: nobody has much to say yet.	Lo que se dice de ti: nadie tiene mucho que contar todavía.
+Word on you: {0} speak well of you, {1} badly.	Lo que se dice de ti: {0} hablan bien, {1} hablan mal.
+{0}: strangers keep away until day {1}.	{0}: los desconocidos no se acercan hasta el día {1}.
+Everyone wants to see the shop.	Todo el mundo quiere ver la tienda.
+Shopkeeper. You've seen the order.	Tendero. Ya ha visto la orden.
+Can I put you down as keeping to it?	¿Puedo apuntar que la va a cumplir?
+Put me down. You have my word.	Apúnteme. Tiene mi palabra.
+I've read it. That's all.	La he leído. Nada más.
+Good. We'll remember it. Either way.	Bien. Lo recordaremos. Para bien o para mal.
+What would an exception cost? ({0}₵)	¿Cuánto costaría una excepción? ({0}₵)
+There's a form. There's a fee. Now it says you're allowed. Keep it to yourself.	Hay un formulario. Hay una tasa. Ahora dice que está autorizado. No lo vaya contando.
+You're exempt from this order.	Estás exento de esta orden.
+You paid Security {0}₵ for an exception. Until the order ends you may sell what other shops can't, and people will pay extra for it.	Pagaste {0}₵ a Seguridad por una excepción. Hasta que termine la orden puedes vender lo que otras tiendas no pueden, y la gente pagará más por ello.
+{0} isn't keeping to it.	{0} no la está cumpliendo.
+Is that so. We look after people who help us.	No me diga. Cuidamos de quien nos ayuda.
+Reading it is the easy part.	Leerla es la parte fácil.
+Security took {0} in.	Seguridad se llevó a {0}.
+You gave Security {0}'s name over the order. {0} will be held for about {1} days. Security standing +2, and they'll let a breach of yours go. The street heard who talked.	Le diste a Seguridad el nombre de {0} por la orden. {0} estará en detención unos {1} días. Reputación con Seguridad +2, y dejarán pasar un incumplimiento tuyo. La calle sabe quién habló.
+I'm not here to buy. Some of us are going round with a paper about Security's order.	No vengo a comprar. Algunos vamos pasando un papel sobre la orden de Seguridad.
+Enough names from enough shops and they have to look at it again. Will you sign?	Con suficientes nombres de suficientes tiendas, tendrán que revisarla. ¿Firmas?
+Give me the pen.	Dame el bolígrafo.
+I can't put my name on that.	No puedo poner mi nombre ahí.
+Security will hear about this.	Seguridad se va a enterar de esto.
+Good. People will hear you signed.	Bien. La gente sabrá que firmaste.
+You signed against the order.	Firmaste contra la orden.
+You put your name on {0}'s paper against Security's order. Lower Levels +2, Security -2. If enough shops signed, the order may be withdrawn.	Pusiste tu nombre en el papel de {0} contra la orden de Seguridad. Niveles Inferiores +2, Seguridad -2. Si firmaron suficientes tiendas, puede que retiren la orden.
+I understand. More than you'd think.	Lo entiendo. Más de lo que crees.
+...I thought better of you. We all did.	...Pensaba mejor de ti. Todos lo pensábamos.
+You told Security about {0}'s paper.	Le contaste a Seguridad lo del papel de {0}.
+You told Security who was collecting names against their order. Security +2, Lower Levels -3. {0} won't forget it.	Le dijiste a Seguridad quién reunía nombres contra su orden. Seguridad +2, Niveles Inferiores -3. {0} no lo olvidará.
+Security has withdrawn its order: too many names on the paper, yours among them.	Seguridad ha retirado su orden: demasiados nombres en el papel, el tuyo entre ellos.
+Security withdraws order	Seguridad retira una orden
+Station Security has withdrawn its latest order for Lower Levels traders after a petition signed by shopkeepers across the corridors. A spokesman called it a scheduled review.	La Seguridad de la Estación ha retirado su última orden para los comerciantes de los Niveles Inferiores tras una petición firmada por tenderos de todos los pasillos. Un portavoz lo llamó una revisión programada.
+My {0} {1} might. I'll say to come by and bring it along.	Quizá mi {0} {1}. Le diré que pase y lo traiga.
+you signed {0}'s paper against Security's order	firmaste el papel de {0} contra la orden de Seguridad
+Heard you signed {of}'s paper. Not everyone would.	Dicen que firmaste el papel de {of}. No lo haría cualquiera.
+Heard you signed {of}'s paper. Security reads those, you know.	Dicen que firmaste el papel de {of}. Seguridad lee esas cosas, ¿sabes?
+You owe me one.	Me debes una.
+I do. What do you need?	Es verdad. ¿Qué necesitas?
+I can try. I owed you one, so we're even.	Puedo intentarlo. Te debía una, así que quedamos en paz.
+Word came early, as promised: tomorrow Security posts an order. {0}	El aviso llegó pronto, como prometieron: mañana Seguridad publica una orden. {0}
+Tell people I'm all right.	Dile a la gente que soy de fiar.
+Consider it done. Everyone I know will hear it.	Dalo por hecho. Lo sabrán todos los que conozco.
+Tell Security I broke no order.	Dile a Seguridad que no incumplí ninguna orden.
+I was here all day and saw nothing. That's what I'll say.	Estuve aquí todo el día y no vi nada. Eso diré.
+Warn me before Security's next order.	Avísame antes de la próxima orden de Seguridad.
+I hear things before they go up on the wall. You'll know a day ahead.	Me entero de las cosas antes de que las cuelguen. Lo sabrás un día antes.
+{0} speaks well of you to anyone who'll listen.	{0} habla bien de ti a quien quiera escuchar.
+{0} put in a good word for you with someone close.	{0} habló bien de ti con alguien de confianza.
+{0} put in a good word for you with {1} people.	{0} habló bien de ti con {1} personas.
+Someone told Security you broke no order. {0} comes off your file.	Alguien le dijo a Seguridad que no incumpliste ninguna orden. Se quitan {0} de tu expediente.
+{0} comes in here. For the next few days, don't serve {them}. For me.	{0} suele venir por aquí. Los próximos días, no le vendas nada. Hazlo por mí.
+If Security asks, I was here all of yesterday. You remember me well.	Si Seguridad pregunta, ayer estuve aquí todo el día. Te acuerdas muy bien de mí.
+I'm short this week. {0}₵, and we're even.	Esta semana ando mal de dinero. {0}₵ y quedamos en paz.
+I did you a favour. I'm here about mine.	Te hice un favor. Vengo por el mío.
+Fair's fair. ({0}₵)	Lo justo es justo. ({0}₵)
+Fair's fair. Consider it done.	Lo justo es justo. Dalo por hecho.
+Not this time.	Esta vez no.
+Then we're even. Pleasure.	Entonces estamos en paz. Un placer.
+So that's how it is. I'll remember, and so will others.	Así que es eso. Lo recordaré, y los demás también.
+You paid {0} back for the favour: {1}₵. You're even.	Le devolviste el favor a {0}: {1}₵. Están en paz.
+Don't serve {0} until day {1}.	No atiendas a {0} hasta el día {1}.
+You told {0} you wouldn't trade with {1} until day {2}. Do it anyway and {0} will hear.	Le dijiste a {0} que no comerciarías con {1} hasta el día {2}. Si lo haces, {0} se enterará.
+You covered for {0}, and Security didn't believe a word. Security standing -3.	Encubriste a {0}, y Seguridad no se creyó ni una palabra. Reputación con Seguridad -3.
+You covered for {0} with Security. They bought it. You're even.	Encubriste a {0} ante Seguridad. Se lo creyeron. Están en paz.
+You owed {0} a favour and wouldn't pay. {0} is telling people.	Le debías un favor a {0} y no quisiste pagar. {0} lo va contando.
+You told {0} you wouldn't serve {1}.	Le dijiste a {0} que no atenderías a {1}.
+You traded with {1} after telling {0} you wouldn't. {0} heard, and trusts you less.	Comerciaste con {1} después de decirle a {0} que no lo harías. {0} se enteró y confía menos en ti.
+You kept your word to {0} about {1}.	Cumpliste tu palabra con {0} sobre {1}.
+Owes you a favour.	Te debe un favor.
+You owe {them} a favour.	Le debes un favor.
+Favours owed	Favores pendientes
+Someone you helped owes you one: ask, and they'll speak for you, tell Security you broke no order, or warn you before the next. Someone who did you a favour comes to collect: money, no service for a rival, or a lie to Security. Refuse and people hear you don't pay. Off: nobody keeps count.	Quien recibió tu ayuda te debe una: pregunta y hablará bien de ti, le dirá a Seguridad que no incumpliste ninguna orden o te avisará antes de la próxima. Quien te hizo un favor viene a cobrarlo: dinero, no atender a un rival o una mentira a Seguridad. Niégate y se sabrá que no pagas. Desactivado: nadie lleva la cuenta.
+you owed {0} a favour and wouldn't pay	le debías un favor a {0} y no quisiste pagar
+Heard you owed {of} a favour and wouldn't pay. So don't ask me for one.	Dicen que le debías un favor a {of} y no quisiste pagar. Así que no me pidas uno.
+you owed them a favour and wouldn't pay	le debías un favor y no quisiste pagar
+You owed me a favour and wouldn't pay.	Me debías un favor y no quisiste pagar.

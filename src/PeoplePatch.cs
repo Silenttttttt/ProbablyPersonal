@@ -98,6 +98,15 @@ public sealed class Person
     public string SentNewsOf;
     public int Heard;           // what others told them about you, 3 to -3 (Gossip, 1.1.0)
     public string HeardFrom;
+    public string HeardWhat;    // the deed (Gossip.Story), and who it happened to
+    public string HeardOf;
+    public bool Helped;         // you gave them something for nothing
+    public int Owes;            // favours: above 0 they owe you, below 0 you owe them (Favours, 1.2.0)
+    public int CollectDay = -1; // day they come about it
+    public bool SignedFor;      // you signed their paper against an order
+    public int ToldDay = -100;  // day somebody last told you what they say about you
+    public bool ServedOrder;    // you served them when Security's order said not to
+    public int AskedAbout = -100; // day you last asked them around (AskAround, 1.2.0)
     public int HeardGoodDay = -1; // last day a deal went well for them
     public bool HeardTold;      // brought it up at the counter
     public bool PlainClothes;   // turned out to work for Security (Bulletins, 1.1.0)
@@ -572,6 +581,7 @@ public static class People
         yield return new[] { "^Wild's people collected their debt to you$", Tr.T("Wild's people collected their debt to you"), Tr.T("You sent Wild's people to collect my debt.") };
         yield return new[] { "^they skipped out on their tab and you cut them off$", Tr.T("they skipped out on their tab and you cut them off"), Tr.T("I missed my tab and you cut me off.") };
         yield return new[] { "^the fake medicine you sold them hurt their patients$", Tr.T("the fake medicine you sold them hurt their patients"), Tr.T("The fake medicine you sold me hurt my patients.") };
+        yield return new[] { "^you owed them a favour and wouldn't pay$", Tr.T("you owed them a favour and wouldn't pay"), Tr.T("You owed me a favour and wouldn't pay.") };
         yield return new[] { "^you called Security on them$", Tr.T("you called Security on them"), Tr.T("You called Security on me.") };
         yield return new[] { "^you promised to help and gave them nothing$", Tr.T("you promised to help and gave them nothing"), Tr.T("You promised to help and gave me nothing.") };
         yield return new[] { @"^you told them ""Not my problem\."" when they needed help$", Tr.T("you told them \"Not my problem.\" when they needed help"), Tr.T("You told me \"Not my problem.\" when I needed help.") };
@@ -2399,7 +2409,7 @@ public static class People
         }
 
         AddTrust(p, xp);
-        ModSafety.Try("Referrals.OnTrustUp", () => { Gossip.OnTrustUp(p); Referrals.OnTrustUp(p); });
+        ModSafety.Try("Referrals.OnTrustUp", () => { Gossip.OnTrustUp(p); Referrals.OnTrustUp(p); Favours.OnTrade(p); });
         ModSafety.Try("SellOut.OnTrade", () => SellOut.OnTrade(p, playerSold, item, value));
     }
 

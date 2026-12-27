@@ -38,3 +38,15 @@ bulletins, tied to Security standing and standing with the person. Players asked
 | W9 | Real play test on the test save, save compat (old save, downgrade) | done 1.1.0 |
 | W11 | Gossip (Muni: "can people think differently of you based on what others tell them", "and can that cause events too"): src/Gossip.cs | done 1.1.0 |
 | W10 | README, changelog, Workshop description, release, reply NekoMilo | waiting for Muni's upload, then reply |
+
+## 1.2.0 (Muni, 27/12/2026: "improve it much further")
+| ID | Task | Status |
+|----|------|--------|
+| X1 | Gossip carries the deed (robbed Cyrus, helped Nadia...), judged by who hears it; effects and lines per deed | done 1.2.0 |
+| X2 | "Ask" button at the counter: what's said about you, talk to X for me, who sells, what Security is up to | done 1.2.0 |
+| X3 | Officer visit during an order: give your word, buy an exception, name someone | done 1.2.0 |
+| X4 | Petition against an order: sign, refuse, tell Security; may be withdrawn | done 1.2.0 |
+| X5 | People page: your name on the station in one line | done 1.2.0 |
+| X6 | See in real play what 1.1.0 only simulated: avoid, rush, a day's notice, tips; other languages on screen | done 1.2.0 |
+| X8 | Favours owed both ways (Muni: "and maybe favors about that"): src/Favours.cs | done 1.2.0 |
+| X7 | 5 languages, self-tests, changelog, release | done 1.2.0 |

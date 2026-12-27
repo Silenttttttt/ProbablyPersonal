@@ -286,6 +286,20 @@ public static class PleaTalk
         return n;
     }
 
+    // The tablet lies over the speech bubble and the answers: folded away
+    // while this line is up, if it was open.
+    public static void ClearView(Dialogue ask)
+    {
+        ask.SetStartAction(() => ModSafety.Try("PleaTalk.ClearView", () =>
+        {
+            NegociationUIManager tablet = NegociationUIManager.Instance;
+            if (tablet != null && tablet.IsOpen)
+            {
+                tablet.CloseUI();
+            }
+        }));
+    }
+
     public static void AddOption(Dialogue ask, string icon, string label, Dialogue next, Action act, Func<bool> enabled = null)
     {
         GameItem card = DirectoryMaster.Item(icon, false);
@@ -706,6 +720,7 @@ public static class PleaTalk
                         p.GoodTrades += trait == "loyal" ? 2 : 1;
                         p.Grudge = false;
                         Remember(p, "kept", null);
+                        Favours.Earn(p);
                         Referrals.Spark(p, "kept", tier >= 2 ? 70 : 35);
                         if (tier >= 2)
                         {

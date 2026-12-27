@@ -426,6 +426,26 @@ public static class DebugChannel
             }
             case "ordersim":
                 return SelfTest.OrderSim(100);
+            case "ask":
+                return AskAround.Debug(rest);
+            case "collect":
+            {
+                string[] ca = rest.Split('|');
+                Person cp = People.State.All.Values.FirstOrDefault(q => q.Name == ca[0]);
+                if (cp == null) return "nobody called " + ca[0];
+                PlayerStore.Instance.storeClientManager.AddNextClient(Favours.Collect(cp, ca.Length > 1 ? ca[1] : null));
+                return cp.Name + " comes to collect";
+            }
+            case "officer":
+                PlayerStore.Instance.storeClientManager.AddNextClient(OrderVisits.Officer());
+                return "officer queued";
+            case "paper":
+            {
+                Person sp = People.State.All.Values.FirstOrDefault(q => q.Name == rest);
+                if (sp == null) return "nobody called " + rest;
+                PlayerStore.Instance.storeClientManager.AddNextClient(OrderVisits.Paper(sp));
+                return "paper from " + sp.Name;
+            }
             case "gossip":
                 return Gossip.Debug(rest);
             case "openperson":

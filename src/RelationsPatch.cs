@@ -778,6 +778,8 @@ public static class Kin
 
         p.Heard = m.Heard;
         p.HeardFrom = m.HeardFrom;
+        p.HeardWhat = m.HeardWhat;
+        p.HeardOf = m.HeardOf;
 
         if (!string.IsNullOrEmpty(m.FavorFor))
         {
@@ -1028,6 +1030,8 @@ public static class Kin
     // A gift to someone in need reaches their family and friends.
     public static void OnGift(Person p)
     {
+        p.Helped = true;
+        Favours.Earn(p);
         Referrals.Spark(p, "gift", 70);
         List<string> names = new List<string>();
         foreach (Link link in LinksOf(p))

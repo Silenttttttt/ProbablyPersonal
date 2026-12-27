@@ -131,6 +131,12 @@ public static class Street
         Change(IsCriminal(c) || c.IsSellingStolen() || c.IsSellingContraband() ? -12 : -4);
     }
 
+    // You gave Security a name, or told them who was signing what.
+    public static void Named()
+    {
+        Change(-8);
+    }
+
     // Vanilla calls this for both an arrest and a shootout.
     public static void OnWantedCaptured(StoreClient c, bool shot)
     {
