@@ -50,3 +50,19 @@ bulletins, tied to Security standing and standing with the person. Players asked
 | X6 | See in real play what 1.1.0 only simulated: avoid, rush, a day's notice, tips; other languages on screen | done 1.2.0 |
 | X8 | Favours owed both ways (Muni: "and maybe favors about that"): src/Favours.cs | done 1.2.0 |
 | X7 | 5 languages, self-tests, changelog, release | done 1.2.0 |
+
+## 1.3.0: orders come from events, and set events off (Muni, 27/12/2026: "events cause them, and they cause events , you see")
+- Cause: a station event, a Security status or something you did -> an order a day or two later that names it. Nothing
+  happened: no order (after a long quiet, now and then a routine one that says so).
+- Effect: when an order ends it leaves a station event, different if it held or was broken (your breaches count).
+- Loop: that event can be the cause of the next order. src/OrderChain.cs
+
+| ID | Task | Status |
+|----|------|--------|
+| Y1 | Causes: table, queue, timing, reasons on the slip and in the paper | done 1.3.0 |
+| Y2 | Effects: 16 events (held / broken for each of 8 orders), switch in the settings | done 1.3.0 |
+| Y3 | Ask: what order is coming and why | done 1.3.0 |
+| Y4 | Simulation with events, self-tests | done 1.3.0 |
+| Y5 | Real days on the test save, old save, downgrade | done 1.3.0 |
+| Y6 | 5 languages, README, changelog, description, release | GitHub done; waiting for Muni's upload, then post the comment |
+| Y7 | Seven of the game's own unused events (riot, strike, gang war, raids, aid, food drive) follow orders gone wrong | done 1.3.0 |

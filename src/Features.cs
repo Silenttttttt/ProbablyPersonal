@@ -123,9 +123,10 @@ public static class Features
 
         // ---- Violence and Security ----
         S(Violence),
-        F("bulletins", () => Tr.T("Security bulletins"), () => Tr.T("Now and then Security posts an order for one to three days: no weapons except to Security, test all water, rationing, and so on. Keep it and they think better of you; break it and the people it shuts out pay extra and trust you more, but it may get back to Security. How much warning you get and what a breach costs depend on your standing. Off: no bulletins."),
+        F("bulletins", () => Tr.T("Security bulletins"), () => Tr.T("When something happens on the station, Security may post an order for one to three days: no weapons except to Security, test all water, rationing, and so on. Keep it and they think better of you; break it and the people it shuts out pay extra and trust you more, but it may get back to Security. How much warning you get and what a breach costs depend on your standing. Off: no bulletins."),
             "BulletinSellPatch", "BulletinBuyPatch", "BulletinDayPatch"),
         F("order_visits", () => Tr.T("Visits about Security's orders"), () => Tr.T("While an order is up, an officer may ask for your word on it (or sell you an exception), and someone from the corridor may ask you to sign against it. Off: orders come only as a slip.")),
+        F("order_events", () => Tr.T("Security's orders set off events"), () => Tr.T("When an order ends it leaves something behind: an event in the newspaper and calendar that moves prices, better or worse depending on whether the order held. Breaking it makes the worse one likelier. That event can bring on the next order. Off: orders end without one.")),
         F("citations", () => Tr.T("Security citations"), () => Tr.T("Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game."),
             "CitationsCrimePatch", "CitationsDayPatch"),
         F("witnesses", () => Tr.T("Crimes have witnesses; Wild's fixer works on them"), () => Tr.T("Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer clears what nobody saw as in the game, but what a witness saw stays until the witness is dealt with: each night it leans on one witness per tier, who may withdraw their statements (most of those crimes come off) or refuse and report the threat. Off: the game's fixer."),
@@ -293,7 +294,7 @@ public static class Features
                     break;
                 case "bulletins":
                     _ordersPct = cfg.Define("orders_pct", "100%", f.Section, () => Tr.T("How often Security posts orders"), Steps(0, 25, 50, 100, 200, 400),
-                        () => Tr.T("100 is an order every 4 to 8 days, 400 one almost every other day. 0 stops them right away, without a restart."));
+                        () => Tr.T("How long Security waits after an order before it answers to something new: 100 is 2 to 5 days, 50 twice that, 400 about one. 0 stops the orders right away, without a restart."));
                     break;
                 case "referrals":
                     _peoplePct = cfg.Define("new_people_pct", "100%", f.Section, () => Tr.T("How fast you meet new people"), Steps(25, 50, 75, 100, 150, 200, 400),

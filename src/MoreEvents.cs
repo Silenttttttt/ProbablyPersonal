@@ -58,7 +58,7 @@ public static class MoreEvents
         return s != null && s.storeEventManager != null && s.storeEventManager.IsEventActive(id);
     }
 
-    private static StoreEvent Make(string id, string news, string display, string desc, int duration, int importance)
+    public static StoreEvent Make(string id, string news, string display, string desc, int duration, int importance)
     {
         StoreEvent e = new StoreEvent();
         e.identifier = id;
@@ -72,7 +72,7 @@ public static class MoreEvents
         return e;
     }
 
-    private static void Price(StoreEvent e, string type, int pct)
+    public static void Price(StoreEvent e, string type, int pct)
     {
         e.negociationDatas.Add(new NegociationData(type, pct, e.newsName, e.displayName));
     }

@@ -4,8 +4,9 @@ using Newtonsoft.Json;
 
 // Security bulletins (1.0.74, reworked in 1.1.0).
 //
-// Now and then Security posts an order: one rule, for one to three days, with
-// its reason. In between there are quiet days. An order is a choice:
+// When something happens, Security posts an order: one rule, for one to three
+// days, with its reason (OrderChain: what brings it on, and what it leaves
+// behind). In between there are quiet days. An order is a choice:
 //
 //   keep it    Security standing at the end, and a favour owed: the next
 //              breach that reaches them is let go
@@ -25,8 +26,10 @@ public sealed class BulletinState
     public int CleanStreak;      // bulletin days in a row with nothing broken
     public string LastRule;
     public int Until = -1;       // last day of the order
-    public int NextDay = -1;     // the day the next one comes
-    public string Next;          // already decided (you were told a day ahead)
+    public int NextDay = -1;     // the day the next one comes; with none decided, the first day one may
+    public string Next;          // already decided
+    public bool Told;            // you were told of it a day ahead
+    public List<OrderCause> Causes = new List<OrderCause>(); // what happened lately (OrderChain)
     public string NextWhy;
     public string Why;           // what brought it on
     public int Reported;         // breaches of this order that reached Security
@@ -57,7 +60,7 @@ public static class Bulletins
     private static readonly Random Rng = ModRandom.New();
     public static BulletinState State = new BulletinState();
 
-    private static readonly string[] Rules = { "chem_ll", "water_tested", "no_arms", "bm_curfew", "rationing", "no_scav_buy", "luxury_ul", "meds_ration" };
+    public static readonly string[] Rules = { "chem_ll", "water_tested", "no_arms", "bm_curfew", "rationing", "no_scav_buy", "luxury_ul", "meds_ration" };
 
     public static string Text(string rule)
     {
@@ -104,6 +107,7 @@ public static class Bulletins
         if (State.FoodTo == null) State.FoodTo = new Dictionary<string, int>();
         if (State.MedsTo == null) State.MedsTo = new Dictionary<string, int>();
         if (State.Tested == null) State.Tested = new HashSet<int>();
+        if (State.Causes == null) State.Causes = new List<OrderCause>();
     }
 
     public static void Reset()
@@ -139,15 +143,19 @@ public static class Bulletins
         GiveSlip(State.Until > State.Day ? string.Format(Tr.T("In force until the end of day {0}."), State.Until) : Tr.T("In force today."), State.Rule, State.Why);
     }
 
-    // Why Security posted it: something that happened, or their usual reason.
-    private static string Because(string rule, string why)
+    // Why Security posted it. Orders from before 1.3.0 had a usual reason when
+    // nothing had happened: one still up keeps it.
+    public static string Because(string rule, string why)
     {
-        switch (why)
+        string reason = OrderChain.Reason(rule, why);
+        if (reason != null)
         {
-            case "shooting": return Tr.T("Reason: shots fired at a Lower Levels shop.");
-            case "breakin": return Tr.T("Reason: break-ins on the Lower Levels, and stolen goods changing hands.");
-            case "batch": return Tr.T("Reason: people taken ill from a bad batch.");
-            case "short": return Tr.T("Reason: supplies are short this week.");
+            return reason;
+        }
+
+        if (why == "short")
+        {
+            return Tr.T("Reason: supplies are short this week.");
         }
 
         switch (rule)
@@ -176,16 +184,16 @@ public static class Bulletins
 
     public static int Standing { get { return OneItem.FactionRep(StoreClient.FACTION_SECURITY); } }
 
-    // Quiet days between orders: more of them when Security trusts you.
+    // Quiet days after an order, whatever happens: more when Security trusts you.
     private static int Gap()
     {
         int rep = Standing;
-        double days = (3 + Rng.Next(4)) * (rep >= 50 ? 1.4 : rep <= -20 ? 0.6 : 1.0) * 100 / Math.Max(1, Features.OrdersPercent);
+        double days = (2 + Rng.Next(4)) * (rep >= 50 ? 1.4 : rep <= -20 ? 0.6 : 1.0) * 100 / Math.Max(1, Features.OrdersPercent);
         return Math.Max(0, (int)Math.Round(days));
     }
 
     // Each morning: settle an order that has run out, keep one that hasn't,
-    // or post the next when its day comes.
+    // or see whether something calls for the next.
     public static void OnDayStart()
     {
         if (!Features.Enabled("bulletins"))
@@ -217,8 +225,11 @@ public static class Bulletins
             return;
         }
 
+        ModSafety.Try("OrderChain.Look", OrderChain.Look);
+
         if (State.Rule != null && today <= State.Until && OrderVisits.Withdrawn())
         {
+            ModSafety.Try("OrderChain.Ended", () => OrderChain.Ended(true));
             State.LastRule = State.Rule;
             State.Rule = null;
             State.NextDay = today + Math.Max(2, Gap());
@@ -233,6 +244,7 @@ public static class Bulletins
         if (State.Rule != null)
         {
             Close();
+            ModSafety.Try("OrderChain.Ended", () => OrderChain.Ended(false));
             State.LastRule = State.Rule;
             State.Rule = null;
             State.NextDay = today + Gap();
@@ -243,14 +255,25 @@ public static class Bulletins
             State.NextDay = Math.Max(today, FirstDay);
         }
 
-        if (today >= State.NextDay)
+        if (State.Next != null && today >= State.NextDay)
         {
             Post(today);
+            return;
         }
-        else if (today == State.NextDay - 1 && State.Next == null && (Standing >= 30 || State.Warned))
+
+        string rule, why;
+        if (State.Next == null && OrderChain.Decide(today, out rule, out why))
+        {
+            State.Next = rule;
+            State.NextWhy = why;
+            State.NextDay = today + 1 + Rng.Next(2);
+            State.Told = false;
+        }
+
+        if (State.Next != null && !State.Told && today == State.NextDay - 1 && (Standing >= 30 || State.Warned))
         {
             // They trust you enough to say what's coming.
-            State.Next = Choose(out State.NextWhy);
+            State.Told = true;
             if (State.Warned)
             {
                 State.Warned = false;
@@ -264,9 +287,8 @@ public static class Bulletins
 
     private static void Post(int today)
     {
-        string why = State.NextWhy;
-        State.Rule = State.Next ?? Choose(out why);
-        State.Why = why;
+        State.Rule = State.Next;
+        State.Why = State.NextWhy;
         State.Next = null;
         State.NextWhy = null;
         State.Until = today + Rng.Next(3);
@@ -288,43 +310,6 @@ public static class Bulletins
         GiveSlip();
         News.Add(Tr.T("Security bulletin"), string.Format(Tr.T("Station Security has posted an order for Lower Levels traders: {0}"), Text(State.Rule)) + " " + Because(State.Rule, State.Why), 1);
         ModSafety.Try("Teach.orders", () => FieldManualHelper.Teach("orders", Tr.T("Security has posted an order. Keep it or break it: both have a price.")));
-    }
-
-    // Security answers to what happens on the station, and to what happened
-    // at your counter.
-    private static string Choose(out string why)
-    {
-        int today = People.Today();
-        GunpointState guns = Confiscation.State;
-        bool shots = guns != null && (guns.Kills.Exists(d => today - d <= 6) || guns.Robberies.Exists(d => today - d <= 6));
-        bool theft = BreakIn.S.Day >= 0 && today - BreakIn.S.Day <= 8;
-        bool batch = ChemBatchRiskHelper.GetInspectionShiftDays() > 0;
-        List<KeyValuePair<string, string>> pool = new List<KeyValuePair<string, string>>();
-        foreach (string rule in Rules)
-        {
-            if (rule == State.LastRule)
-            {
-                continue;
-            }
-
-            string cause = rule == "no_arms" && shots ? "shooting" : (rule == "no_scav_buy" || rule == "bm_curfew") && theft ? "breakin" : rule == "chem_ll" && batch ? "batch"
-                : rule == "rationing" && Short("FOOD") || rule == "meds_ration" && Short("MEDICAL") ? "short" : null;
-            for (int i = cause != null ? 5 : 1; i > 0; i--)
-            {
-                pool.Add(new KeyValuePair<string, string>(rule, cause));
-            }
-        }
-
-        KeyValuePair<string, string> pick = pool[Rng.Next(pool.Count)];
-        why = pick.Value;
-        return pick.Key;
-    }
-
-    // An event on the station has pushed up the price of this kind of goods.
-    private static bool Short(string type)
-    {
-        StoreStation s = StoreStation.Instance;
-        return s != null && s.storeEventManager != null && s.storeEventManager.GetActiveEvents().Exists(e => e != null && e.negociationDatas != null && e.negociationDatas.Exists(n => n != null && n.itemType == type && n.value >= 15));
     }
 
     // The order is over: what Security thinks you did.
@@ -930,6 +915,16 @@ public static class Bulletins
         {
             StoreReputation.GetStoreReputation(StoreClient.FACTION_SECURITY).SetReputation(int.Parse(rest.Substring(9)));
         }
+        else if (rest != null && rest.StartsWith("cause "))
+        {
+            // Something happened: an order may come of it from the next morning.
+            OrderChain.Happened(rest.Substring(6));
+            State.NextDay = Math.Min(State.NextDay, People.Today());
+        }
+        else if (rest == "held" || rest == "failed")
+        {
+            OrderChain.Leave(State.Rule ?? State.LastRule, rest == "held");
+        }
         else if (rest == "check")
         {
             ForceCheck = true;
@@ -945,8 +940,8 @@ public static class Bulletins
         }
 
         return "bulletin day " + State.Day + ", rule " + (State.Rule ?? "none") + " (" + Text(State.Rule ?? "") + "), broken " + State.Broken + ", clean streak " + State.CleanStreak + ", active " + Active() + ", load day " + LoadDay
-            + ", until " + State.Until + ", next " + State.NextDay + " " + State.Next + ", why " + State.Why + ", reported " + State.Reported + ", served " + State.Served + ", favours " + State.Favours
-            + ", check " + State.Check + " by " + State.Checker + " done " + State.Checked + ", tipped " + State.Tipped + ", standing " + Standing + ", pledged " + State.Pledged + ", exempt " + State.Exempt + ", signed " + State.Signed + ", officer day " + State.OfficerDay + ", paper day " + State.PaperDay;
+            + ", until " + State.Until + ", next " + State.NextDay + " " + State.Next + ", why " + State.Why + ", next why " + State.NextWhy + ", causes " + string.Join(" ", State.Causes.ConvertAll(c => c.Source + "@" + c.Start + (c.Used ? "*" : "")).ToArray()) + ", reported " + State.Reported + ", served " + State.Served + ", favours " + State.Favours
+            + ", check " + State.Check + " by " + State.Checker + " done " + State.Checked + ", tipped " + State.Tipped + ", standing " + Standing + ", pledged " + State.Pledged + ", exempt " + State.Exempt + ", signed " + State.Signed + ", officer day " + State.OfficerDay + ", paper day " + State.PaperDay + ", events " + OrderChain.DebugEvents();
     }
 }
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+**Security's orders come from events, and cause events**
+- **Something happens first.** An order used to come every few days, often with a stock reason. Now it answers something real: the harvest failed, so food is rationed; the water plant broke down, so all water must be tested; Oxymore overdoses, so no chemicals to the Lower Levels. It comes a day or two later and says why. Nothing happened, no order (after a long quiet there may be a routine one, and it says so).
+- **It can be your doing.** A shooting or a hold-up at your counter, a break-in, a bad batch, an overdose or sick patients from what you sold: each can bring an order down on every shop.
+- **Most orders leave something behind.** When one ends, an event usually follows in the newspaper and the calendar and moves prices for three days. Which one depends on whether the order held. Rationing that worked fills the shelves; rationing that collapsed ends in queues. Two for each order, 16 in all. The more you broke it, the likelier the bad one.
+- **Seven of the game's own events finally happen.** Riots, a workers' strike, a gang war, a raid on the Black Market, a raid on the Upper Levels, medical aid and a food drive are all written in the game, with their own news and prices, but nothing in it ever starts them. An order gone wrong now can.
+- **And that can bring the next order.** Ban weapons and the trade may move to the docks, so Security closes the docks, so there's fighting at the docks, so weapons are banned.
+- **Ask what's coming.** When an order is on its way, someone you ask about Security has seen the draft and tells you what it says and why.
+- "How often Security posts orders" now sets how long Security waits after an order before it answers to something new. 0 still stops them right away. The events have their own switch: "Security's orders set off events".
+
 ## 1.2.0
 **What people say about you**
 - **They repeat what you did.** Gossip used to be only good or bad. Now it's the thing itself, with a name: you held Cyrus at gunpoint, you helped Nadia and asked for nothing, you gave Mina up to Security. Whoever hears it brings it up at the counter and says who told them, and it's on their card.

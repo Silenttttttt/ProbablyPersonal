@@ -3746,3 +3746,102 @@ you owed {0} a favour and wouldn't pay	le debías un favor a {0} y no quisiste p
 Heard you owed {of} a favour and wouldn't pay. So don't ask me for one.	Dicen que le debías un favor a {of} y no quisiste pagar. Así que no me pidas uno.
 you owed them a favour and wouldn't pay	le debías un favor y no quisiste pagar
 You owed me a favour and wouldn't pay.	Me debías un favor y no quisiste pagar.
+There's an order coming, tomorrow or the day after. I've seen the draft. {0} {1}	Viene una orden, mañana o pasado. He visto el borrador. {0} {1}
+When something happens on the station, Security may post an order for one to three days: no weapons except to Security, test all water, rationing, and so on. Keep it and they think better of you; break it and the people it shuts out pay extra and trust you more, but it may get back to Security. How much warning you get and what a breach costs depend on your standing. Off: no bulletins.	Cuando pasa algo en la estación, Seguridad puede publicar una orden de uno a tres días: armas solo para Seguridad, analizar toda el agua, racionamiento, etc. Cúmplela y pensarán mejor de ti; incúmplela y quienes se quedan fuera pagan más y confían más en ti, pero puede llegar a oídos de Seguridad. Cuánto te avisan y cuánto cuesta un incumplimiento depende de tu reputación. Desactivado: sin boletines.
+Security's orders set off events	Las órdenes de Seguridad provocan eventos
+When an order ends it leaves something behind: an event in the newspaper and calendar that moves prices, better or worse depending on whether the order held. Breaking it makes the worse one likelier. That event can bring on the next order. Off: orders end without one.	Cuando una orden termina, deja algo tras de sí: un evento en el periódico y el calendario que mueve los precios, mejor o peor según si la orden se cumplió. Incumplirla hace más probable el malo. Ese evento puede traer la siguiente orden. Desactivado: las órdenes terminan sin más.
+How long Security waits after an order before it answers to something new: 100 is 2 to 5 days, 50 twice that, 400 about one. 0 stops the orders right away, without a restart.	Cuánto espera Seguridad tras una orden antes de responder a algo nuevo: 100 son de 2 a 5 días, 50 el doble, 400 más o menos uno. 0 detiene las órdenes al momento, sin reiniciar.
+Reason: the treatment plant broke down, and nobody can say what's in the pipes.	Motivo: la planta de tratamiento se averió y nadie sabe qué hay en las tuberías.
+Reason: the treatment plant is down for maintenance, and untested water is being sold.	Motivo: la planta de tratamiento está en mantenimiento y se está vendiendo agua sin analizar.
+Reason: with water rationed, people sell whatever comes out of the pipes.	Motivo: con el agua racionada, la gente vende lo que salga de las tuberías.
+Reason: the nutrifruit harvest failed.	Motivo: la cosecha de nutrifruta fracasó.
+Reason: seed was stolen from the farms, and food is running short.	Motivo: robaron semillas de las granjas y la comida empieza a faltar.
+Reason: the strike is holding up food deliveries.	Motivo: la huelga está frenando las entregas de comida.
+Reason: counterfeit medicine was found in the clinics, and the real thing is short.	Motivo: se encontraron medicinas falsificadas en las clínicas y escasean las auténticas.
+Reason: Oxymore overdoses across the station.	Motivo: sobredosis de Oxymore en toda la estación.
+Reason: a mob took the law into its own hands on the Lower Levels.	Motivo: una turba se tomó la justicia por su mano en los Niveles Inferiores.
+Reason: people armed themselves during the blackout.	Motivo: la gente se armó durante el apagón.
+Reason: a generator failed, and people are stripping the others for parts.	Motivo: falló un generador y la gente está desguazando los demás por las piezas.
+Reason: materials are going missing from the building sites.	Motivo: están desapareciendo materiales de las obras.
+Reason: scavengers emptied a storeroom that wasn't theirs.	Motivo: los residueros vaciaron un almacén que no era suyo.
+Reason: a cruise ship is in, and the Upper Levels want their luxury goods kept for them.	Motivo: ha llegado un crucero y los Niveles Superiores quieren que se les reserven sus artículos de lujo.
+Reason: the docks have been paid, and the Upper Levels complain their goods are selling out.	Motivo: han cobrado en los muelles y los Niveles Superiores se quejan de que sus productos se agotan.
+Reason: Security's evidence locker was broken into, and they expect it to be sold on.	Motivo: asaltaron el depósito de pruebas de Seguridad y esperan que se revenda lo robado.
+Reason: the sweep found stolen goods on their way to the docks.	Motivo: la redada encontró mercancía robada de camino a los muelles.
+Reason: martial law.	Motivo: ley marcial.
+Reason: weapons found at the new checkpoint.	Motivo: armas encontradas en el nuevo control.
+Reason: the crackdown on crime.	Motivo: la ofensiva contra el crimen.
+Reason: a customer was robbed at gunpoint in a Lower Levels shop.	Motivo: robaron a un cliente a punta de pistola en una tienda de los Niveles Inferiores.
+Reason: a quarrel on the Lower Levels ended with two people dead.	Motivo: una pelea en los Niveles Inferiores acabó con dos muertos.
+Reason: a Lower Levels shop was smashed up overnight.	Motivo: destrozaron una tienda de los Niveles Inferiores durante la noche.
+Reason: a Lower Levels resident died of an overdose.	Motivo: un residente de los Niveles Inferiores murió de sobredosis.
+Reason: patients were taken ill by medicine from a corridor shop.	Motivo: unos pacientes enfermaron por medicinas de una tienda del pasillo.
+Reason: banned weapons are being sold at the docks.	Motivo: las armas que las tiendas no pueden vender se están vendiendo en los muelles.
+Reason: an angry crowd at the lift to the Upper Levels.	Motivo: una multitud furiosa junto al ascensor a los Niveles Superiores.
+Reason: the fighting at the docks since the curfew.	Motivo: los enfrentamientos en los muelles desde el toque de queda.
+Reason: fights in the food queues.	Motivo: peleas en las colas de la comida.
+Reason: with the docks closed, people take whatever gets mixed down here.	Motivo: con los muelles cerrados, la gente toma cualquier cosa que se mezcle aquí abajo.
+Reason: dealers moved in where the shops stopped selling.	Motivo: los traficantes ocuparon el lugar de las tiendas que dejaron de vender.
+Reason: the clinics are using up their stock on overdoses.	Motivo: las clínicas están gastando sus reservas en sobredosis.
+Reason: the clinics are full of people who drank bad water.	Motivo: las clínicas están llenas de gente que bebió agua en mal estado.
+Reason: medicine is being bought up and sold on at the docks.	Motivo: están acaparando medicinas para revenderlas en los muelles.
+Reason: station parts are leaving through the docks.	Motivo: están saliendo piezas de la estación por los muelles.
+Reason: Upper Levels homes were robbed, and the goods sold as salvage.	Motivo: robaron en casas de los Niveles Superiores y vendieron el botín como chatarra.
+Reason: a routine check. Nothing in particular happened.	Motivo: un control de rutina. No ha pasado nada en particular.
+The order held along the lower corridors, your shop included. That will have effects of its own.	La orden se cumplió en los pasillos inferiores, también en tu tienda. Eso tendrá sus propios efectos.
+Yours wasn't the only shop that sold against the order. The station is about to feel it.	La tuya no fue la única tienda que vendió en contra de la orden. La estación está a punto de notarlo.
+Quiet nights on the Lower Levels	Noches tranquilas en los Niveles Inferiores
+Quiet Corridors	Pasillos Tranquilos
+Since Security's order on weapons, patrols report the calmest nights in months. Nobody is buying guns, and people mind their own business.	Desde la orden de Seguridad sobre las armas, las patrullas hablan de las noches más tranquilas en meses. Nadie compra armas y cada cual va a lo suyo.
+Weapons trade goes underground	La venta de armas pasa a la clandestinidad
+Guns Underground	Armas Clandestinas
+Security's order on weapons emptied the shelves, not the corridors. Guns now change hands at the docks, for a lot more money.	La orden de Seguridad sobre las armas vació los estantes, no los pasillos. Ahora cambian de manos en los muelles, por mucho más dinero.
+Smuggling dries up after curfew	El contrabando se seca tras el toque de queda
+Dry Docks	Muelles Secos
+The Black Market curfew closed the usual routes. What used to come through the docks is hard to find, and people are making do with worse.	El toque de queda del Mercado Negro cerró las rutas de siempre. Lo que llegaba por los muelles es difícil de encontrar, y la gente se conforma con cosas peores.
+Fighting at the docks	Enfrentamientos en los muelles
+Dock Fighting	Lucha en los Muelles
+Smugglers and patrols have clashed since the Black Market curfew. Residents near the docks are buying whatever will protect them.	Contrabandistas y patrullas chocan desde el toque de queda del Mercado Negro. Los vecinos de los muelles compran lo que sea que los proteja.
+Withdrawal hits the lower corridors	El síndrome de abstinencia llega a los pasillos inferiores
+Withdrawal	Abstinencia
+With shops refusing to sell chemicals, addicts are going without. Clinics are treating the shakes, and dealers name their price.	Las tiendas se niegan a vender productos químicos y los adictos se quedan sin nada. Las clínicas tratan los temblores y los traficantes ponen el precio que quieren.
+Overdoses climb in spite of order	Las sobredosis suben a pesar de la orden
+Overdoses	Sobredosis
+Security's order on chemicals was ignored in half the corridors. Clinics count more overdoses than before it.	La orden de Seguridad sobre los productos químicos se ignoró en la mitad de los pasillos. Las clínicas cuentan más sobredosis que antes.
+Lower Levels water declared safe	El agua de los Niveles Inferiores, declarada segura
+Clean Water	Agua Limpia
+After days of testing, the bad water is off the shelves. Residents have stopped hoarding, and the price is coming down.	Tras días de análisis, el agua mala ya no está en los estantes. Los vecinos han dejado de acaparar y el precio está bajando.
+Bad water puts dozens in bed	El agua mala deja a decenas en cama
+Bad Water	Agua Mala
+Shops went on selling untested water in spite of Security's order. Whole families are ill, and everyone wants medicine and filters.	Las tiendas siguieron vendiendo agua sin analizar a pesar de la orden de Seguridad. Hay familias enteras enfermas, y todos quieren medicinas y filtros.
+Food back on the shelves	Vuelve la comida a los estantes
+Food Restocked	Comida Repuesta
+Rationing did its job: there is food in every corridor again, and shops are cutting prices to move it.	El racionamiento funcionó: vuelve a haber comida en todos los pasillos, y las tiendas bajan los precios para darle salida.
+Queues and shoving over food	Colas y empujones por la comida
+Food Queues	Colas por Comida
+Rationing collapsed. Those with money bought all they could carry, and the rest are queueing for what's left.	El racionamiento fracasó. Quienes tenían dinero compraron todo lo que podían cargar, y el resto hace cola por lo que queda.
+Clinics restocked	Las clínicas reponen existencias
+Clinics Restocked	Clínicas Abastecidas
+Rationing gave the clinics time to refill their cabinets. Medical supplies are easy to find again.	El racionamiento dio tiempo a las clínicas para llenar sus armarios. Vuelve a ser fácil encontrar suministros médicos.
+Clinics run out of supplies	Las clínicas se quedan sin suministros
+Empty Clinics	Clínicas Vacías
+Medicine was bought up in spite of rationing. Clinics are turning people away, and sending them to the shops.	Acapararon las medicinas a pesar del racionamiento. Las clínicas rechazan pacientes y los mandan a las tiendas.
+Scavengers stay home, workshops run dry	Los residueros se quedan en casa y los talleres, sin material
+Scrap Shortage	Escasez de Chatarra
+With nobody allowed to buy salvage, scavengers stopped going out. Workshops are short of materials.	Como nadie puede comprar chatarra, los residueros dejaron de salir. A los talleres les faltan materiales.
+Junction boxes stripped bare	Cajas de conexiones desvalijadas
+Stripped Corridors	Pasillos Desguazados
+Salvage controls did nothing: somebody is still buying. Scavengers have pulled the cells and cables out of three more corridors.	Los controles de chatarra no sirvieron de nada: alguien sigue comprando. Los residueros han arrancado las celdas y los cables de tres pasillos más.
+"Not for the likes of us"	«No es para gente como nosotros»
+Resentment	Resentimiento
+The order that kept luxury goods for the Upper Levels has not been forgotten. The goods gather dust, and people are gathering at the lift.	Nadie ha olvidado la orden que reservó los lujos para los Niveles Superiores. Los artículos acumulan polvo y la gente se reúne junto al ascensor.
+Upper Levels finery all over the lower decks	Galas de los Niveles Superiores por todas las cubiertas inferiores
+Luxury Spree	Derroche de Lujo
+So much for the order: silk and perfume are turning up in every corridor, and some of it still has its owner's name on it.	Adiós a la orden: aparecen seda y perfume en todos los pasillos, y algunos aún llevan el nombre de su dueño.
+Reason: a shipment of illegal weapons got past the patrols.	Motivo: un cargamento de armas ilegales burló a las patrullas.
+Reason: somebody is quietly buying up weapons.	Motivo: alguien está comprando armas en silencio.
+Reason: the riots on the Lower Levels.	Motivo: los disturbios en los Niveles Inferiores.
+Reason: the workers are on strike, and food isn't getting through.	Motivo: los trabajadores están en huelga y la comida no llega.
+Reason: the gang war.	Motivo: la guerra de bandas.
+Reason: what Security found when it raided the Black Market.	Motivo: lo que Seguridad encontró al asaltar el Mercado Negro.
+Reason: goods stolen in the raid on the Upper Levels are being sold down here.	Motivo: lo robado en el asalto a los Niveles Superiores se está vendiendo aquí abajo.

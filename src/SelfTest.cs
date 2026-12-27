@@ -250,7 +250,27 @@ public static class SelfTest
         return sb.ToString();
     }
 
-    // Orders over a long run, at a Security standing: how many days have one.
+    // The station's events the way the game rolls them, for a simulated day.
+    private static void SimEvents(int day, Dictionary<string, int> cooldown)
+    {
+        List<StoreEvent> on = OrderChain.Sim;
+        on.RemoveAll(e => day >= e.startDay + e.duration);
+        int n = on.Count(e => e.startDay <= day);
+        if (day <= 5 || n >= 3 || UnityEngine.Random.Range(0, 100) >= (n == 0 ? 50 : n == 1 ? 35 : 25))
+        {
+            return;
+        }
+
+        List<StoreEventBlueprint> pool = StoreEventManager.normalEventBlueprints.Where(b => !cooldown.ContainsKey(b.identifier) || cooldown[b.identifier] <= day).ToList();
+        int roll = UnityEngine.Random.Range(0, pool.Sum(b => b.odd));
+        StoreEvent e2 = pool.First(b => (roll -= b.odd) < 0).storeEventFunc();
+        e2.startDay = day;
+        cooldown[e2.identifier] = day + e2.duration + e2.cooldown;
+        on.Add(e2);
+    }
+
+    // Orders over a long run, at a Security standing: how many days have one,
+    // what brought them on and what they left behind.
     public static string OrderSim(int days)
     {
         StoreStation station = StoreStation.Instance;
@@ -269,31 +289,59 @@ public static class SelfTest
         {
             foreach (int rep in new[] { -40, 0, 40, 70 })
             {
-                Bulletins.Reset();
-                int active = 0, orders = 0, ahead = 0, checks = 0;
-                string last = null;
-                HashSet<string> rules = new HashSet<string>();
-                for (int day = 1; day <= days; day++)
+                foreach (bool keeps in new[] { true, false })
                 {
-                    station.dayCounter = day;
-                    StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep);
-                    Bulletins.OnDayStart();
-                    if (Bulletins.State.Next != null) ahead++;
-                    string now = Bulletins.Active() ? Bulletins.State.Rule : null;
-                    if (now != null)
+                    Bulletins.Reset();
+                    OrderChain.Sim = new List<StoreEvent>();
+                    Dictionary<string, int> cooldown = new Dictionary<string, int>(), whys = new Dictionary<string, int>(), left = new Dictionary<string, int>();
+                    int active = 0, orders = 0, told = 0, chained = 0, routine = 0, lastEnd = 0, longest = 0;
+                    HashSet<string> rules = new HashSet<string>();
+                    string lastRule = null;
+                    for (int day = 1; day <= days; day++)
                     {
+                        station.dayCounter = day;
+                        StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep);
+                        foreach (StoreEvent e in OrderChain.Sim.Where(x => x.startDay == day))
+                        {
+                            string id = e.identifier.Replace("pp_order_", "");
+                            left[id] = (left.ContainsKey(id) ? left[id] : 0) + 1;
+                        }
+
+                        SimEvents(day, cooldown);
+                        bool was = Bulletins.State.Told;
+                        Bulletins.OnDayStart();
+                        if (Bulletins.State.Told && !was) told++;
+                        if (!Bulletins.Active())
+                        {
+                            longest = Math.Max(longest, day - lastEnd);
+                            continue;
+                        }
+
+                        lastEnd = day;
                         active++;
-                        if (now != last) { orders++; rules.Add(now); if (Bulletins.State.Check) checks++; }
+                        BulletinState b = Bulletins.State;
+                        if (b.Rule != lastRule)     // never the same one twice in a row
+                        {
+                            lastRule = b.Rule;
+                            orders++;
+                            rules.Add(b.Rule);
+                            whys[b.Why] = (whys.ContainsKey(b.Why) ? whys[b.Why] : 0) + 1;
+                            if (OrderChain.FromOrder(b.Why)) chained++;
+                            if (b.Why == OrderChain.Routine) routine++;
+                            if (!keeps) b.Broken = 3;
+                        }
                     }
 
-                    last = now;
+                    sb.AppendLine("standing " + rep + (keeps ? ", keeps them: " : ", breaks them: ") + orders + " orders, " + active + " of " + days + " days, " + rules.Count + " kinds, longest quiet " + longest + ", told ahead " + told
+                        + ", from an earlier order " + chained + ", routine " + routine + ", events left " + left.Values.Sum());
+                    sb.AppendLine("   why: " + string.Join(", ", whys.OrderByDescending(k => k.Value).Select(k => k.Key + " " + k.Value).ToArray()));
+                    sb.AppendLine("   left: " + string.Join(", ", left.OrderByDescending(k => k.Value).Select(k => k.Key + " " + k.Value).ToArray()));
                 }
-
-                sb.AppendLine("standing " + rep + ": " + orders + " orders, " + active + " of " + days + " days, " + rules.Count + " kinds, told ahead " + ahead + ", with a check " + checks + ", favours " + Bulletins.State.Favours);
             }
         }
         finally
         {
+            OrderChain.Sim = null;
             station.dayCounter = day0;
             StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep0);
             Bulletins.Load(snapshot);
@@ -540,6 +588,95 @@ public static class SelfTest
             {
                 sec.SetReputation(rep);
                 Bulletins.Load(was);
+            }
+        });
+        Check("orders.events", () =>
+        {
+            // Every order has things that bring it on, and leaves something
+            // that moves prices whether it held or not.
+            List<string> wrong = new List<string>();
+            int theirs = 0;
+            foreach (string rule in Bulletins.Rules)
+            {
+                if (OrderChain.CausesOf(rule) < 2) wrong.Add(rule + " has " + OrderChain.CausesOf(rule) + " causes");
+                foreach (bool held in new[] { true, false })
+                {
+                    StoreEvent e = OrderChain.After(rule, held);
+                    if (e == null || e.negociationDatas.Count == 0 || string.IsNullOrEmpty(e.newsDescription)) wrong.Add(rule + (held ? " held" : " failed"));
+                    wrong.AddRange(OrderChain.Theirs(rule, held).Where(x => x == null || x.negociationDatas.Count == 0 || string.IsNullOrEmpty(x.newsDescription)).Select(x => rule + "'s game event"));
+                    theirs += OrderChain.Theirs(rule, held).Count;
+                }
+            }
+
+            foreach (string id in OrderChain.Sources())
+            {
+                if (id.StartsWith("pp_order_") ? !Bulletins.Rules.Any(r => OrderChain.After(r, true).identifier == id || OrderChain.After(r, false).identifier == id)
+                    : id.StartsWith("pp_") && !StoreEventManager.normalEventBlueprints.Exists(b => b.identifier == id) && Features.Enabled("more_events")) wrong.Add("no event " + id);
+            }
+
+            if (wrong.Count == 0) Pass("orders.events", OrderChain.Sources().Count + " causes, 16 events left behind, or the game's own in " + theirs + " cases");
+            else Fail("orders.events", string.Join(", ", wrong.ToArray()));
+        });
+        Check("orders.chain", () =>
+        {
+            // Nothing happens: no order. Something does: an order about it
+            // within two days, and when it ends, an event.
+            if (!Features.Enabled("bulletins") || Features.OrdersPercent <= 0)
+            {
+                Pass("orders.chain", "switched off");
+                return;
+            }
+
+            StoreStation station = StoreStation.Instance;
+            Dictionary<string, string> was = new Dictionary<string, string>();
+            Bulletins.Save(was);
+            int day0 = station.dayCounter;
+            double rep = StoreReputation.GetStoreReputation("FACTION_SECURITY").GetReputationExact();
+            bool muted = Notice.Muted;
+            Notice.Muted = true;
+            try
+            {
+                int early = 0, late = 0, other = 0, left = 0;
+                for (int run = 0; run < 40; run++)
+                {
+                    Bulletins.Reset();
+                    OrderChain.Sim = new List<StoreEvent>();
+                    for (int day = 10; day < 16; day++)
+                    {
+                        station.dayCounter = day;
+                        Bulletins.OnDayStart();
+                        if (Bulletins.State.Rule != null || Bulletins.State.Next != null) early++;
+                    }
+
+                    OrderChain.Sim.Add(new StoreEvent { identifier = "water_treatment_breakdown", startDay = 16, duration = 3 });
+                    int posted = -1;
+                    for (int day = 16; day < 24; day++)
+                    {
+                        station.dayCounter = day;
+                        Bulletins.OnDayStart();
+                        if (posted < 0 && Bulletins.State.Rule != null)
+                        {
+                            posted = day;
+                            if (Bulletins.State.Rule != "water_tested" || Bulletins.Because(Bulletins.State.Rule, Bulletins.State.Why) != OrderChain.Reason("water_tested", "water_treatment_breakdown")) other++;
+                        }
+                    }
+
+                    if (posted < 17 || posted > 18) late++;
+                    if (OrderChain.Sim.Count > 1) left++;
+                }
+
+                string all = "with nothing happening " + early + ", late " + late + ", about something else " + other + ", left an event " + left + " of 40";
+                bool events = Features.Enabled("order_events");
+                if (early == 0 && late == 0 && other == 0 && (events ? left >= 20 : left == 0)) Pass("orders.chain", all);
+                else Fail("orders.chain", all);
+            }
+            finally
+            {
+                OrderChain.Sim = null;
+                station.dayCounter = day0;
+                StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep);
+                Bulletins.Load(was);
+                Notice.Muted = muted;
             }
         });
         Check("word.sent", () =>

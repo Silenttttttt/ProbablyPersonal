@@ -216,7 +216,7 @@ public static class AskAround
     private static bool SecurityNews()
     {
         BulletinState s = Bulletins.State;
-        return Bulletins.Active() || (Features.Enabled("bulletins") && Features.OrdersPercent > 0 && s.NextDay - People.Today() <= 3 && s.NextDay > People.Today());
+        return Bulletins.Active() || (Features.Enabled("bulletins") && Features.OrdersPercent > 0 && s.Next != null);
     }
 
     private static string Security()
@@ -224,7 +224,7 @@ public static class AskAround
         BulletinState s = Bulletins.State;
         if (!Bulletins.Active())
         {
-            return Tr.T("They'll post something in the next few days. The patrols always get chatty before they do.");
+            return string.Format(Tr.T("There's an order coming, tomorrow or the day after. I've seen the draft. {0} {1}"), Bulletins.Text(s.Next), Bulletins.Because(s.Next, s.NextWhy));
         }
 
         if (!s.Check)

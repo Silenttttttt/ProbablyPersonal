@@ -2799,6 +2799,7 @@ public static class People
             store.isVandalized = true;
             store.daySinceLastVandalism = 0;
             Wreck.Record("killed:" + faction);
+            OrderChain.Happened("wrecked");
             News.Add(Tr.T("Shop wrecked overnight"), Tr.T("A Lower Levels shop was smashed up overnight. Nobody is saying who did it, but everyone on the corridor knows why: ") + FactionName(faction) + Tr.T(" lost one of their own there."), 3);
             Notice.Log(Capital(FactionName(faction)) + Tr.T(" answered for their own overnight: the shutter is dented, the sign smashed and the front sprayed over. Fewer customers stop until it's cleaned, and the Janitorial Service charges more for it.") + (Aftermath.PowerOn() ? "" : Tr.T(" The shop was dark; a paid power service keeps the lights and door camera on.")), Notice.Bad);
         }

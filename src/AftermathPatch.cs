@@ -1624,6 +1624,7 @@ public static class Aftermath
             if (Rng.Next(100) < (40 + 20 * pending.Amount) / (knew ? 2 : 1))
             {
                 ModRep("FACTION_LOWER_LEVEL", knew ? -1 - pending.Amount / 2 : -2 - 2 * pending.Amount);
+                OrderChain.Happened("clinic");
                 News.Add(Tr.T("Patients sickened at Lower Levels clinic"), Tr.T("Several patients fell ill after treatment at a Lower Levels clinic. The ") + what + Tr.T(" used on them was bought from a corridor shop."), 3);
                 Notice.Log(knew
                     ? who + Tr.T(" used the ") + what + Tr.T(" on patients knowing what it was, and some got worse. The clinic takes most of the blame, but your shop is named too: Lower Levels reputation down.")
@@ -1677,6 +1678,7 @@ public static class Aftermath
                 ViolenceHeatHelper.RecordIncident();
                 AddInspectionPressure(5);
                 bool melee = Melee(pending.Aid);
+                OrderChain.Happened("quarrel");
                 News.Add(melee ? Tr.T("Lover's quarrel ends in bloodshed") : Tr.T("Lover's quarrel ends in gunfire"),
                     melee ? Tr.T("A Lower Levels resident attacked their partner's new companion last night and then turned the weapon on themselves. Security traced it to a corridor shop that sold it over the counter two days earlier.")
                           : Tr.T("A Lower Levels resident shot their partner's new companion last night and then turned the weapon on themselves. Security traced the gun to a corridor shop that sold it over the counter two days earlier."), 4);
@@ -1696,6 +1698,7 @@ public static class Aftermath
                 else if (odLover)
                 {
                     ModRep("FACTION_LOWER_LEVEL", -4);
+                    OrderChain.Happened("overdose");
                     News.Add(Tr.T("Overdose on Deck 4"), Tr.T("A heartbroken Lower Levels resident was found dead of an overdose. The medication came from a corridor shop."), 3);
                     Notice.Log(lover + Tr.T(" took everything you sold them at once and did not wake up. Lower Levels reputation down."), Notice.Bad);
                     LoverDied(pending.Aid);
