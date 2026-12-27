@@ -976,6 +976,10 @@ public static class DebugChannel
         { "augdoctor", () => { StoreClient d = StoreClientListTier.CreateLowLevelDoctor(); AugHelper.MakeDisguisedAug(d, 3); return d; } },
         { "augseller", () => { StoreClient d = StoreClientListSupplier.CreateScavMedSeller(); AugHelper.MakeDisguisedAug(d, 2); return d; } },
         { "doctor", StoreClientListTier.CreateLowLevelDoctor },
+        { "nurse", StoreClientListMinor.CreateNurse1 },
+        { "nurse2", StoreClientListMinor.CreateNurse2 },
+        { "clinicnurse", StoreClientListTier.CreateClinicNurse },
+        { "ulchef", StoreClientListTier.CreateUpperPrivateChef },
         { "chengref", StoreClientUniqueList.GrandpaChengReferral },
         { "waterbuyer", StoreClientListEvent.CreateGenericWaterBuyer },
         { "modchar", () =>

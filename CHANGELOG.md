@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.112
+- **No more nurses in evening gowns.** When every nurse, doctor and chemist portrait was already someone's, the mod dressed the next one in Upper Levels clothes. Now they wear any free lab coat, then someone you already know who does that job comes instead, and only if there's nobody do they come in plain Lower Levels clothes. An Upper Levels private chef or security contractor no longer turns up in working clothes the same way. Saves where it happened fix themselves on load, so those people come back with another face. Augs the game itself gives an Upper Levels look keep it. Thanks to FD_Stalker.
+
 ## 1.0.111
 - **Testing strips count for Security's water order.** On "All water sold must be tested today" days, water checked with a strip still broke the bulletin: the mod was listening to a strip check the game no longer uses. Strips now count like the flashlight and the AquaScan, and the test is remembered if you save and load the same day. Thanks to UNseen.
 - **A switch for the Street-Cut and Lab-Grade recipes.** Mods → Probably Personal → settings → Station and economy → "Street-Cut and Lab-Grade recipes" turns off the 14 recipes the mod adds to the Chem Finisher (after a restart). Ones you already made stay, and a finisher set to one goes back to the game's own recipe. Thanks to STEPHANVS.

@@ -113,7 +113,7 @@ public static class SelfTest
         Notice.Muted = true;
         StringBuilder sb = new StringBuilder();
         string[] kinds = { "foodseller", "medseller", "spacer", "farmer", "thief", "rebel", "infodealer", "miner", "lover", "hungry", "augmed", "augmat",
-            "surplusdealer", "doctor", "waterbuyer", "thirsty", "stamp", "blackmarket", "inventor", "iceminer" };
+            "surplusdealer", "doctor", "waterbuyer", "thirsty", "stamp", "blackmarket", "inventor", "iceminer", "nurse", "nurse2", "clinicnurse", "ulchef" };
         try
         {
             People.State.All.Clear();
@@ -135,8 +135,18 @@ public static class SelfTest
                     List<IGrouping<string, Person>> twins = met.GroupBy(p => People.HeadOf(p.Sprite)).Where(g => g.Count(p => p.Fate != People.Dead) > 1).ToList();
                     sb.AppendLine(i + " walk-ins: " + let + " let in, " + failed + " errors, " + met.Count + " people, " + twins.Count + " shared heads "
                         + string.Join("; ", twins.Take(8).Select(g => string.Join("/", g.Select(p => p.Archetype + ":" + p.Sprite + (p.Visits == 0 ? "(unmet)" : "")).ToArray())).ToArray()));
+                    List<string> wrong = People.WrongClass();
+                    sb.AppendLine("    wrong class clothes: " + wrong.Count + " " + string.Join("; ", wrong.Take(6).ToArray()));
+                    sb.AppendLine("    lab coat jobs: " + string.Join(", ", met.Where(p => People.CoatJobs.Contains(p.Archetype ?? "")).GroupBy(p => p.Sprite.TrimEnd("0123456789".ToCharArray())).Select(g => g.Key + " " + g.Count()).ToArray()));
                 }
             }
+
+            // An older save: the lab coat people it put in gowns get repaired on load.
+            List<Person> coats = People.State.All.Values.Where(p => !p.Unique && People.CoatJobs.Contains(p.Archetype ?? "")).ToList();
+            for (int i = 0; i < coats.Count && i < 8; i++) coats[i].Sprite = (People.GenderOf(coats[i]) > 0 ? "femaleUpper" : "maleUpper") + (i + 3);
+            int before = People.WrongClass().Count;
+            People.RecheckFaces();
+            sb.AppendLine("old save repair: " + before + " in the wrong clothes, " + People.WrongClass().Count + " after; now " + string.Join(", ", coats.Take(8).Select(p => p.Name + " " + p.Sprite).ToArray()));
         }
         finally
         {
