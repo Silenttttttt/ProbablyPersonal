@@ -87,6 +87,20 @@ public sealed class Person
     public int QuestionedDay = -1; // the arrest (FateDay) Security already questioned them over
     public string PleaWordFrom; // whose plea it was, when they only heard about it
     public bool PleaWordTold;   // already brought it up at the counter
+    public string SentBy;       // who sent them here (Referrals, 1.1.0)
+    public string SentWhy;
+    public int SentDay = -1;
+    public bool SentTold;       // whoever sent them has heard how it went
+    public int Sent;            // how many people they have sent you
+    public int NoSendUntil = -1; // you wronged someone they sent: they send nobody until this day
+    public int AskedDay = -1;   // day they last asked to send someone
+    public string SentNews;     // how it went for someone they sent, to bring up at the counter: good, bad
+    public string SentNewsOf;
+    public int Heard;           // what others told them about you, 3 to -3 (Gossip, 1.1.0)
+    public string HeardFrom;
+    public int HeardGoodDay = -1; // last day a deal went well for them
+    public bool HeardTold;      // brought it up at the counter
+    public bool PlainClothes;   // turned out to work for Security (Bulletins, 1.1.0)
 }
 
 public sealed class FateEvent
@@ -490,6 +504,8 @@ public static class People
         {
             p.GrudgeWhy = why;
         }
+
+        Referrals.OnWronged(p);
     }
 
     // Grudge reasons stay in English on the record (the code checks them:
@@ -1344,6 +1360,12 @@ public static class People
                 return false;
             }
 
+            if (optional && pinned == null && Gossip.KeepsAway(c, person))
+            {
+                LastRefusal = "Gossip.KeepsAway (their people avoid the shop)";
+                return false;
+            }
+
             ApplyIdentity(c, person);
             ModSafety.Try("Infection.OnAdmit", () => Infection.OnAdmit(c, person));
         }
@@ -2064,10 +2086,29 @@ public static class People
             room = false;
         }
 
+        // Someone a person you know sent: a new face, under the name you heard.
+        Sending sent = !string.IsNullOrEmpty(c.spriteName) && State.All.Count > 0 ? Referrals.Match(c, Gender(c.spriteName, null)) : null;
+        if (sent != null && HasFreeFace(c))
+        {
+            return Expected(c, prefix + ids, sent);
+        }
+
+        bool stranger = Referrals.StrangerMay();
         if (available.Count == 0)
         {
             if (room && (!faceKeyed || HasFreeFace(c)))
             {
+                // Enough new faces for now: someone you know who does this
+                // job, unless they've all been in since yesterday.
+                List<Person> known = stranger ? null : State.All.Values
+                    .Where(q => q.Archetype == c.identifier && q.Fate == Alive && !q.Unique && !q.OffScreen && !string.IsNullOrEmpty(q.Sprite) && q.LastDay < (Referrals.Crowded ? today : today - 1))
+                    .ToList();
+                if (known != null && known.Count > 0)
+                {
+                    return known[Rng.Next(known.Count)];
+                }
+
+                Referrals.Met();
                 return CreatePerson(c, prefix + ids);
             }
 
@@ -2082,22 +2123,59 @@ public static class People
                     .ToList();
                 if (sameJob.Count > 0)
                 {
-                    return sameJob[Rng.Next(sameJob.Count)];
+                    return NotToday(sameJob, today);
                 }
             }
 
             // Nobody you know does this job: a shared look beats no customer.
-            return room ? CreatePerson(c, prefix + ids) : null;
+            if (!room)
+            {
+                return null;
+            }
+
+            Referrals.Met();
+            return CreatePerson(c, prefix + ids);
         }
 
         // A new face only while the station has faces nobody wears: past
         // that, someone you already know who does this job comes instead.
-        if (room && Rng.Next(available.Count + 1) == 0 && (available.Count == 0 || HasFreeFace(c)))
+        if (room && stranger && Rng.Next(available.Count + 1) == 0 && HasFreeFace(c))
         {
+            Referrals.Met();
             return CreatePerson(c, prefix + ids);
         }
 
-        return available[Rng.Next(available.Count)];
+        return NotToday(available, today);
+    }
+
+    // Is there a face nobody wears for one more of their kind?
+    public static bool FaceLeft(Person like)
+    {
+        HashSet<string> taken = TakenFaces();
+        return FreeFace(PlainHint("female", null, like.Faction), taken) != null && FreeFace(PlainHint("male", null, like.Faction), taken) != null;
+    }
+
+    // Any of them, but not someone who was already in today if it can be helped.
+    private static Person NotToday(List<Person> people, int today)
+    {
+        List<Person> rested = people.Where(q => q.LastDay < today).ToList();
+        List<Person> from = rested.Count > 0 ? rested : people;
+        return from[Rng.Next(from.Count)];
+    }
+
+    private static Person Expected(StoreClient c, string id, Sending s)
+    {
+        try
+        {
+            Kin.Expected = State.All[s.To];
+            Person p = CreatePerson(c, id);
+            Referrals.Arrived(p, s);
+            return p;
+        }
+        finally
+        {
+            Kin.Expected = null;
+        }
     }
 
     // Counts only faces a new person would really be given (CreatePerson).
@@ -2321,6 +2399,7 @@ public static class People
         }
 
         AddTrust(p, xp);
+        ModSafety.Try("Referrals.OnTrustUp", () => { Gossip.OnTrustUp(p); Referrals.OnTrustUp(p); });
         ModSafety.Try("SellOut.OnTrade", () => SellOut.OnTrade(p, playerSold, item, value));
     }
 
@@ -4068,6 +4147,9 @@ public static class PeopleAdmitNextPatch
             Aftermath.OnAdmitted(storeClient);
             Barter.OnAdmitted(storeClient);
             Feuds.OnAdmitted(storeClient);
+            Gossip.OnAdmitted(storeClient);
+            Referrals.OnAdmitted(storeClient);
+            Bulletins.OnAdmitted(storeClient);
             GrudgePrice.OnAdmitted(storeClient);
         });
     }

@@ -65,6 +65,8 @@ public static class Features
 
         // ---- Customers ----
         S(Customers),
+        F("referrals", () => Tr.T("People send each other"), () => Tr.T("New people come at a pace instead of all at once, and many come because someone you know sent them. Win someone's trust, help them or keep your word and their family and friends turn up; wrong someone and their people stay away. How you treat whoever they sent gets back to them. Off: every new customer is a stranger until the faces run out.")),
+        F("gossip", () => Tr.T("People talk about you"), () => Tr.T("Regulars and people with a grudge tell their family, friends and coworkers about you, and whoever believes them thinks better or worse of you before you've done a thing: they spend more or less, and are less or more likely to report you. Who trusts you won't turn on hearsay, and good dealings make bad talk wear off. Off: people only judge what you did.")),
         F("one_item", () => Tr.T("One-item buyers"), () => Tr.T("Some buyers only want one thing and leave once they have it."),
             "OneItemSellablePatch", "OneItemRefusalPatch", "OneItemBuyingPatch", "OneItemTradePatch", "OneItemDonePatch"),
         F("tabs", () => Tr.T("Credit for regulars"), () => Tr.T("Regulars who trust you can buy on a tab and pay it back later, or not."),
@@ -107,22 +109,8 @@ public static class Features
             "PowerBillCanPatch", "PowerBillSupplyPatch"),
         F("caught_lying", () => Tr.T("Caught lies are personal"), () => Tr.T("A regular who catches a false label (water purity, rust, freshness, a scam on the item) trusts you less and remembers it, instead of the whole faction losing reputation. Caught twice, or by someone sharp or already angry, they hold a grudge and tell people: then the faction loses what the game would take. Off: the faction loses it every time."),
             "CaughtLyingLabelPatch", "CaughtLyingExposePatch", "CaughtLyingRepPatch"),
-        F("morgue_hold", () => Tr.T("Security waits for the morgue"), () => Tr.T("While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game."),
-            "MorgueHoldNightPatch", "MorgueHoldOfficerPatch"),
-        F("citations", () => Tr.T("Security citations"), () => Tr.T("Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game."),
-            "CitationsCrimePatch", "CitationsDayPatch"),
         F("run_epilogue", () => Tr.T("People page in the run summary"), () => Tr.T("When a run ends, the game's run summary gets a People tab: who trusted you, who still holds a grudge, who you killed (and which were augs), who went to holding on your word, and the taken still out there. Off: the game's summary only."),
             "RunEpilogueCapturePatch", "RunEpiloguePatch"),
-        F("bulletins", () => Tr.T("Daily Security bulletins"), () => Tr.T("From day 5, each morning Security posts one rule for the day (a slip on the counter and a line in the paper): no chems to the Lower Levels, test all water, no weapons except to Security, rationing, and so on. Break it and about half the time someone notices and it goes on your file. Three clean bulletin days in a row: Security standing +1. Off: no bulletins."),
-            "BulletinSellPatch", "BulletinBuyPatch", "BulletinDayPatch"),
-        F("aug_report", () => Tr.T("Security comes for augs"), () => Tr.T("Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away."),
-            "AugReportPatch", "AugReportLeftPatch", "AugReportScenePatch", "AugReportMentorPatch"),
-        F("witnesses", () => Tr.T("Crimes have witnesses; Wild's fixer works on them"), () => Tr.T("Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer clears what nobody saw as in the game, but what a witness saw stays until the witness is dealt with: each night it leans on one witness per tier, who may withdraw their statements (most of those crimes come off) or refuse and report the threat. Off: the game's fixer."),
-            "WitnessFixerPatch", "WitnessArrivePatch", "WitnessKillPatch"),
-        F("break_in", () => Tr.T("Find out who broke in"), () => Tr.T("The morning after a burglary, a corridor fixer offers to find a witness for 50 credits. Ask the witness, pay them or put the shotgun on them for a name; then, when the thief comes in, ask for your things back, threaten Security, take it at gunpoint or let it go."),
-            "BreakInStealPatch"),
-        F("sell_out", () => Tr.T("People you broke the law with can give you up"), () => Tr.T("Sell someone contraband, buy contraband or stolen goods from them, or hold them at gunpoint, and if they end up in Security holding they're questioned. A grudge or no reason to protect you and they'll likely give your name; a regular who trusts you rarely does, a loyal one almost never. What they tell goes on your Security file."),
-            "SellOutMarker"),
         F("georgio_friend", () => Tr.T("Georgio helps a friend"), () => Tr.T("When Georgio brings Serpico's letter and he trusts you (a regular who trusts you), you can ask him to feed Serpico as a friend instead of paying or calling in a Lower Levels favour. It costs some of his trust."),
             "GeorgioFavorPatch"),
         F("story_nellis", () => Tr.T("Nellis remembers Billy"), () => Tr.T("Chief Engineer Nellis adds a line about Billy, his old pipe-fitter, to his visits."),
@@ -132,6 +120,20 @@ public static class Features
 
         // ---- Violence and Security ----
         S(Violence),
+        F("bulletins", () => Tr.T("Security bulletins"), () => Tr.T("Now and then Security posts an order for one to three days: no weapons except to Security, test all water, rationing, and so on. Keep it and they think better of you; break it and the people it shuts out pay extra and trust you more, but it may get back to Security. How much warning you get and what a breach costs depend on your standing. Off: no bulletins."),
+            "BulletinSellPatch", "BulletinBuyPatch", "BulletinDayPatch"),
+        F("citations", () => Tr.T("Security citations"), () => Tr.T("Each night something went on your Security file, a citation slip lists it crime by crime. Three or more offences in a day and Security fines you a fifth of it (25 to 200 credits) from the till, and the same amount comes off your file. Off: the file fills silently, as in the game."),
+            "CitationsCrimePatch", "CitationsDayPatch"),
+        F("witnesses", () => Tr.T("Crimes have witnesses; Wild's fixer works on them"), () => Tr.T("Shoot a person at the counter and the next customer sees the body; a buyer who reports your contraband is a witness too. Wild's fixer clears what nobody saw as in the game, but what a witness saw stays until the witness is dealt with: each night it leans on one witness per tier, who may withdraw their statements (most of those crimes come off) or refuse and report the threat. Off: the game's fixer."),
+            "WitnessFixerPatch", "WitnessArrivePatch", "WitnessKillPatch"),
+        F("sell_out", () => Tr.T("People you broke the law with can give you up"), () => Tr.T("Sell someone contraband, buy contraband or stolen goods from them, or hold them at gunpoint, and if they end up in Security holding they're questioned. A grudge or no reason to protect you and they'll likely give your name; a regular who trusts you rarely does, a loyal one almost never. What they tell goes on your Security file."),
+            "SellOutMarker"),
+        F("break_in", () => Tr.T("Find out who broke in"), () => Tr.T("The morning after a burglary, a corridor fixer offers to find a witness for 50 credits. Ask the witness, pay them or put the shotgun on them for a name; then, when the thief comes in, ask for your things back, threaten Security, take it at gunpoint or let it go."),
+            "BreakInStealPatch"),
+        F("aug_report", () => Tr.T("Security comes for augs"), () => Tr.T("Calling Security on an aug works: they usually catch it (aug presence drops by half of a kill, no bounty, and a 40 credit call-out fee) and sometimes it gets away first. The shotgun is still better. The mentor's warning says so. Off: as in the game, the aug always gets away."),
+            "AugReportPatch", "AugReportLeftPatch", "AugReportScenePatch", "AugReportMentorPatch"),
+        F("morgue_hold", () => Tr.T("Security waits for the morgue"), () => Tr.T("While an autopsy is pending, that killing's charge doesn't speed up the investigation, and no sentence officer comes until the morgue has reported. Shooting a hidden aug can't end the run before the autopsy clears you. A cleared kill also comes off the record Security weighs before taking the shotgun. Off: as in the game."),
+            "MorgueHoldNightPatch", "MorgueHoldOfficerPatch"),
         F("holdups", () => Tr.T("Hold-ups at gunpoint"), () => Tr.T("Raising the shotgun opens a menu: rob them, make them pay what they owe, or let them go, with consequences. Off: the game's own holster/shoot."),
             "GunpointRaisePatch", "GunpointReactionPatch", "GunpointHolsterPatch", "GunpointOncePatchCanPickup", "GunpointNoBackOutPatch", "GunpointChoiceClickPatch", "GunpointCrimeNamePatch", "RobbedAugBountyPatch", "RobbedAugCashPatch", "RobbedAugSlipPatch", "DebtThreatenPatch"),
         F("shootings", () => Tr.T("Shooting someone has consequences"), () => Tr.T("Family, friends and factions react to a shooting at your counter, and survivors remember."),
@@ -197,12 +199,14 @@ public static class Features
     private static ConfigEntry<bool> _station;
 
     // Strength sliders (live, no restart): percent of the mod's own value.
-    private static ConfigEntry<string> _tapPct, _reportPct, _fearPct, _oneItemPct;
+    private static ConfigEntry<string> _tapPct, _reportPct, _fearPct, _oneItemPct, _ordersPct, _peoplePct;
 
     public static int TapPercent { get { return Pct(_tapPct); } }
     public static int ReportPercent { get { return Pct(_reportPct); } }
     public static int FearPercent { get { return Pct(_fearPct); } }
     public static int OneItemPercent { get { return Pct(_oneItemPct); } }
+    public static int OrdersPercent { get { return Pct(_ordersPct); } }
+    public static int NewPeoplePercent { get { return Pct(_peoplePct); } }
 
     // Dropdowns of percentages: the game's slider doesn't show its value.
     private static int Pct(ConfigEntry<string> e)
@@ -282,6 +286,14 @@ public static class Features
                 case "contraband_reports":
                     _reportPct = cfg.Define("report_pct", "100%", f.Section, () => Tr.T("How often buyers report contraband"), Steps(0, 25, 50, 75, 100, 150, 200),
                         () => Tr.T("How likely buyers are to report contraband you sold them: 100 is the mod's odds, 0 nobody talks, 200 twice as likely."));
+                    break;
+                case "bulletins":
+                    _ordersPct = cfg.Define("orders_pct", "100%", f.Section, () => Tr.T("How often Security posts orders"), Steps(0, 25, 50, 100, 200, 400),
+                        () => Tr.T("100 is an order every 4 to 8 days, 400 one almost every other day. 0 stops them right away, without a restart."));
+                    break;
+                case "referrals":
+                    _peoplePct = cfg.Define("new_people_pct", "100%", f.Section, () => Tr.T("How fast you meet new people"), Steps(25, 50, 75, 100, 150, 200, 400),
+                        () => Tr.T("The station has about 130 faces to meet. 100 is a crowd in the first 10 days, then about one new person a day; 50 makes them last twice as long."));
                     break;
                 case "fear":
                     _fearPct = cfg.Define("fear_pct", "100%", f.Section, () => Tr.T("Fear strength"), Steps(0, 25, 50, 75, 100, 150, 200),

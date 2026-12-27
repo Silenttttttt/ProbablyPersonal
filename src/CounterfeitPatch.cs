@@ -319,7 +319,7 @@ public static class FakeTrade
         }
 
         // Not everyone comes back to face it: some just keep away.
-        int avoid = p.Trait == "loyal" || p.Trait == "trusting" ? 10 : p.Trait == "broke" ? 45 : 30;
+        int avoid = p.Trait == "loyal" || p.Trait == "gullible" ? 10 : p.Trait == "broke" ? 45 : 30;
         p.FakeAvoids = Rng.Next(100) < avoid;
 
         p.GoodTrades = Math.Max(0, p.GoodTrades - 3);

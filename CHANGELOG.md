@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.0
+**People arrive through people**
+- **You meet the station slowly.** Nearly every early customer used to be someone new, and by about day 30 every face was used up. Now there's a crowd in the first ten days, then about one new person a day, so new faces last to about day 90. The rest of the time it's people you know. "How fast you meet new people" in the settings changes the pace at any time.
+- **People send people.** Win someone's trust, give them something, keep a promise, or serve them when Security says not to, and someone in their life comes within days, under the name you'd heard, and says who sent them. Regulars also ask: "My sister Nadia needs a shop she can trust. All right if I send her here?" You can say yes, only if there's something to sell, or no.
+- **It gets back to them.** Treat the person they sent well and they trust you more. Rob or cheat them and whoever vouched for you stops sending anyone. Family of someone who holds a grudge stays away, or comes warned.
+- **People talk about you.** Regulars and people with a grudge tell their family, friends and coworkers. Whoever believes them spends more or less and is less or more likely to report you, before you've done a thing. Family is believed more than a coworker, trusting people believe anything, sharp ones judge for themselves, a rival's bad word makes them like you, and a regular who trusts you won't turn on hearsay. Good dealings make bad talk wear off.
+- **Talk leads to things.** Enough bad stories and people from that part of the station avoid your shop for a few days, unless some of their own speak up for you. Enough good ones and everyone wants to see the place. Friends fall out over you. Someone you sold contraband to and then wronged may tell someone who tells Security.
+- The card on the People tab says who sent someone, how many people they've sent you, and what they've heard about you.
+- Someone you'd only heard of who has a death to settle with you now comes when the report says to expect them.
+
+**Security bulletins, reworked**
+- **Now and then, not every day.** An order lasts one to three days, then there are a few quiet days. "How often Security posts orders" in the settings goes from never to almost every other day, and never works right away, without a restart. Thanks to NekoMilo and everyone who asked.
+- **Every order has a reason,** often something that happened: a shooting at your counter, a break-in, a bad batch, a shortage.
+- **You see it before you do it.** What an order forbids says "Against Security's order" on the counter before you sell it.
+- **Breaking one is worth something.** Whoever it shuts out brings more money, pays 25% extra, trusts you more for it, and may send people. Sellers it shuts out sell for less.
+- **Who tells depends on who they are to you.** A regular who trusts you never does, nor does anyone on the wrong side of the law. A stranger might. Someone with a grudge, or whose family has one, probably will.
+- **Watch for plain clothes.** During some orders one of the strangers is Security. They ask about the rules where nobody else would, and a regular may warn you. Sell them nothing you shouldn't and Security thinks better of you.
+- **Your standing with Security counts.** In good standing you hear about an order a day ahead, the quiet lasts longer, and checks are rarer. A kept order earns +1 and a favour: the next breach they hear about is let go. Three kept in a row earns +3 and a later inspection. In bad standing orders come more often and breaches cost more.
+- The bulletins and the other Security switches moved to the Violence and Security part of the settings. They were under Character stories, where nobody looked.
+
+**Fixes**
+- People marked Trusting now get everything that trait should do. Several checks looked for it under the wrong name, so they reported you, avoided you and took apologies like anyone else.
+- Someone who turned out to be a person you'd heard of keeps their exact tie (sister, father), not just "relative".
+
 ## 1.0.112
 - **No more nurses in evening gowns.** When every nurse, doctor and chemist portrait was already someone's, the mod dressed the next one in Upper Levels clothes. Now they wear any free lab coat, then someone you already know who does that job comes instead, and only if there's nobody do they come in plain Lower Levels clothes. An Upper Levels private chef or security contractor no longer turns up in working clothes the same way. Saves where it happened fix themselves on load, so those people come back with another face. Augs the game itself gives an Upper Levels look keep it. Thanks to FD_Stalker.
 

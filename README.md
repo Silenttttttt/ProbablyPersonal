@@ -49,8 +49,9 @@ This is the complete list. Every system, every new character and every kind of n
 - **Readable notices.** Banners stay up 3–11 seconds depending on length, and every one is also written to the Nightly Report.
 
 ### New characters
-- **A cast of named regulars.** Hundreds of persistent people over a run, each with a name, face, trait and memory of you.
+- **A cast of named regulars.** Around 130 people to meet over a run, one per face, each with a name, face, trait and memory of you.
 - **People from their lives.** Relatives, partners, exes, friends, crew and rivals you only heard about in conversation can walk in as themselves.
+- **People send people.** New faces come at a pace: a crowd in the first ten days, then about one a day until around day 90 (a live setting). Many come because someone you know sent them: a regular's family, the friend of someone you helped. How you treat them gets back to whoever sent them. Regulars also ask before sending someone, and you can say no.
 - **Family who come to settle a death.** Kin of someone you killed come back for it (see Relationships).
 - **People who come back:**
   - People you gave to for free return to repay you.
@@ -108,6 +109,8 @@ Story characters the game left unfinished, or never connected, play out in order
 - **A People tab on the calendar,** next to Calendar, Nightly Report and Status. On the left, everyone you've met, with filters (tied to someone, regulars, grudges, people who owe you, the dead and jailed) and a search by name or job; the dead have a red cross, those in holding bars. Below them, people you've only heard of, shown as "?". In the middle, the web around whoever you pick, lines coloured by kind; click a face to follow their ties. Hover any face for what you know about them. Only ties you've been told about show: the walk-in banner named it, news reached you (a death, a gift, corridor talk) or the Information Dealer mentioned it.
 - **Lives change without you.** Each morning the report may carry corridor talk: two people get together, split up, fall out, make up, or settle a debt.
 - **Grudges show.** Someone holding a grudge opens with it and says why ("You held me at gunpoint and took my goods and money. I haven't forgotten."), pays 15% less for what you sell and asks 15% more for what they sell you. The People tab card says why they hold it.
+- **People talk about you.** Regulars and people with a grudge tell family, friends and coworkers about you. Whoever believes them spends more or less and is less or more likely to report you, and says who told them. Family is believed most, sharp people judge for themselves, a rival's bad word helps you, and someone who trusts you won't turn on hearsay. It fades as it travels, and good dealings undo it.
+- **Talk leads to things.** A few days of people keeping away, or everyone wanting to see the shop; friends falling out over you; someone you sold contraband to telling the wrong person.
 - **Word gets around.** Walk-ins bring up what they've heard: a recent killing at your counter, who you robbed, Security holding your shotgun, a wrecked storefront. Ties you only read about in the morning report appear in the People tab the next morning.
 
 ### Shootings and violence
@@ -229,7 +232,7 @@ Story characters the game left unfinished, or never connected, play out in order
 - **Robbing an aug first doesn't pay.** An aug at gunpoint never gives up more than 60–100% of what its bounty would be, and there's no bounty after a robbery.
 - **Caught lies are personal.** A regular who catches a false label (water below its label, rust, staleness) trusts you less and remembers it, instead of the whole faction losing reputation. Twice, or by someone sharp or already angry, they hold a grudge and tell people, and then the faction loses it.
 - **Security citations.** A nightly slip lists what went on your Security file; three or more offences in a day and you're fined on the spot (the fine comes off the file).
-- **Daily Security bulletins.** From day 5 Security posts one rule a day (no chems to the Lower Levels, test all water, weapons only to Security, rationing...). Break it and about half the time someone notices and it goes on your file; three clean days in a row earn Security standing.
+- **Security bulletins.** Now and then Security posts an order for one to three days, with its reason (no chems to the Lower Levels, test all water, weapons only to Security, rationing...). Keep it: standing, and a favour owed (one breach let go). Break it: whoever it shuts out pays 25% extra, trusts you more and may send people, but it can get back to Security, depending on who they are to you. What it forbids is marked on the counter before you sell it. One of the strangers may be Security in plain clothes. Good standing means a day's warning and longer quiet; bad standing means more orders and dearer breaches. How often is a live setting, down to never.
 - **Your Run and People pages in the run summary.** The run in numbers (trust, grudges, killings, hold-ups, reports, pleas, fines, aug presence) with the moments that stood out, and the names behind them.
 - **Security waits for the morgue.** A kill still waiting on its autopsy doesn't speed up the investigation or bring the sentence officer, and a kill the autopsy cleared comes off the record Security weighs before taking the shotgun.
 - **Security comes for augs.** Calling them on an aug at the counter works: they usually catch it (half a kill's drop in aug presence, no bounty, a 40₵ call-out fee); about one in four gets away first. The mentor's warning says so too.

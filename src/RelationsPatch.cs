@@ -188,6 +188,12 @@ public static class Kin
             q.BloodDay = -1;
             if (q.Fate == People.Alive && !string.IsNullOrEmpty(q.BloodFor) && !q.Settled)
             {
+                if (q.OffScreen)
+                {
+                    Referrals.Blood(q);
+                    continue;
+                }
+
                 FakeTrade.Bring(q, false);
             }
         }
@@ -602,16 +608,16 @@ public static class Kin
     // Most people arrive with someone in their life you have never seen: a
     // sister, an ex, a crewmate, someone they owe. Those people exist in the
     // registry off-screen and may walk in one day as themselves.
-    private static void MaybeMention(Person p, bool always = false)
+    private static Person MaybeMention(Person p, bool always = false, bool close = false)
     {
         if (Theirs(p))
         {
-            return;
+            return null;
         }
 
         if (!always && Rng.Next(100) >= 50)
         {
-            return;
+            return null;
         }
 
         int off = 0;
@@ -625,7 +631,7 @@ public static class Kin
 
         if (off >= 160)
         {
-            return;
+            return null;
         }
 
         int roll = Rng.Next(100);
@@ -636,6 +642,12 @@ public static class Kin
         {
             kind = roll < 45 ? "friend" : roll < 75 ? "crew" : "rival";
         }
+
+        if (close && !IsClose(kind))
+        {
+            kind = roll % 2 == 0 ? "friend" : "family";
+        }
+
         string surname = kind == "family" ? LastName(p.Name) : null;
         Person m = new Person
         {
@@ -647,6 +659,75 @@ public static class Kin
         };
         People.State.All[m.Id] = m;
         Connect(p, m, kind);
+        return m;
+    }
+
+    // Someone close to them you haven't heard of yet (Referrals).
+    public static Person MentionClose(Person p)
+    {
+        return LinksOf(p).Count < 6 ? MaybeMention(p, true, true) : null;
+    }
+
+    // Written characters (Billy's daughter, Leroy) only walk in as themselves.
+    public static bool Written(Person q)
+    {
+        return q.Unique || (q.Id != null && q.Id.StartsWith("o:cast:", StringComparison.Ordinal));
+    }
+
+    // Who the next new walk-in turns out to be, when someone sent them.
+    public static Person Expected;
+
+    // How likely someone you've heard of is to be the next to come: the
+    // better you stand with the people who know them, the likelier. Nobody
+    // sends their sister to a shop they hate.
+    private static int Pull(Person m)
+    {
+        int pull = 1;
+        foreach (Link link in LinksOf(m))
+        {
+            Person q;
+            if (!IsClose(link.Kind) || !People.State.All.TryGetValue(link.To, out q) || q.Fate == People.Dead)
+            {
+                continue;
+            }
+
+            if (q.Grudge && string.IsNullOrEmpty(m.BloodFor))
+            {
+                return 0;
+            }
+
+            pull += q.GoodTrades >= 6 ? 6 : q.GoodTrades >= 2 ? 2 : 0;
+        }
+
+        return pull;
+    }
+
+    // Someone this newcomer could be: heard of, same people, the gender the
+    // name says, picked by who knows them.
+    private static Person Heard(Person p)
+    {
+        if (Rng.Next(100) >= (Referrals.On ? 60 : 30))
+        {
+            return null;
+        }
+
+        int gender = People.GenderOf(p);
+        List<Person> pool = People.State.All.Values.Where(q => q.OffScreen && q.Fate == People.Alive && !Written(q) && !Referrals.Expecting(q)
+            && (q.Faction == null || q.Faction == p.Faction) && LinksOf(q).Count > 0 && People.NameGender(q.Name) == gender).ToList();
+        List<int> pull = pool.Select(q => Referrals.On ? Pull(q) : 1).ToList();
+        int total = pull.Sum();
+        if (total <= 0)
+        {
+            return null;
+        }
+
+        int at = Rng.Next(total), i = 0;
+        while ((at -= pull[i]) >= 0)
+        {
+            i++;
+        }
+
+        return pool[i];
     }
 
     // A new walk-in sometimes turns out to be someone already mentioned: the
@@ -658,30 +739,14 @@ public static class Kin
             return false;
         }
 
-        if (Rng.Next(100) >= 30)
+        Person m = Expected ?? Heard(p);
+        if (m == null)
         {
             return false;
         }
 
-        List<Person> pool = new List<Person>();
-        foreach (Person q in People.State.All.Values)
-        {
-            // Written characters (Billy's daughter, Leroy) only walk in as themselves.
-            if (q.OffScreen && q.Fate == People.Alive && !q.Unique && (q.Id == null || !q.Id.StartsWith("o:cast:", StringComparison.Ordinal))
-                && (q.Faction == null || q.Faction == p.Faction) && LinksOf(q).Count > 0)
-            {
-                pool.Add(q);
-            }
-        }
-
-        if (pool.Count == 0)
-        {
-            return false;
-        }
-
-        Person m = pool[Rng.Next(pool.Count)];
-        string first = p.Name.IndexOf(' ') > 0 ? p.Name.Substring(0, p.Name.IndexOf(' ')) : p.Name;
-        p.Name = first + " " + LastName(m.Name);
+        // They come under the name you heard.
+        p.Name = m.Name;
         foreach (Link link in LinksOf(m))
         {
             Person other;
@@ -698,7 +763,7 @@ public static class Kin
                 }
             }
 
-            LinksOf(p).Add(new Link { To = other.Id, Kind = link.Kind });
+            LinksOf(p).Add(new Link { To = other.Id, Kind = link.Kind, Role = link.Role });
             if (Known(m, other))
             {
                 Reveal(p, other);
@@ -708,7 +773,11 @@ public static class Kin
         if (!string.IsNullOrEmpty(m.BloodFor))
         {
             p.BloodFor = m.BloodFor;
+            p.Fury = m.Fury;
         }
+
+        p.Heard = m.Heard;
+        p.HeardFrom = m.HeardFrom;
 
         if (!string.IsNullOrEmpty(m.FavorFor))
         {
@@ -718,6 +787,11 @@ public static class Kin
         p.Grudge = p.Grudge || m.Grudge;
         p.GrudgeWhy = p.GrudgeWhy ?? m.GrudgeWhy;
         People.State.All.Remove(m.Id);
+        if (Expected == null)
+        {
+            Referrals.Came(p);
+        }
+
         return true;
     }
 
@@ -833,7 +907,7 @@ public static class Kin
         {
             f++;
         }
-        else if (q.Trait == "trusting")
+        else if (q.Trait == "gullible")
         {
             f--;
         }
@@ -880,7 +954,7 @@ public static class Kin
                 }
 
                 People.Hate(q, killed ? "you killed " + p.Name : what == "arrested" ? "you had " + p.Name + " arrested" : "they blame you for what happened to " + p.Name);
-                if (killed && fury == 2 && Rng.Next(100) >= 55 + (q.Trait == "loyal" ? 20 : 0) - (q.Trait == "trusting" ? 20 : 0))
+                if (killed && fury == 2 && Rng.Next(100) >= 55 + (q.Trait == "loyal" ? 20 : 0) - (q.Trait == "gullible" ? 20 : 0))
                 {
                     // Angry enough to keep away, not to come and face you.
                     q.MournUntil = Math.Max(q.MournUntil, People.Today() + 8 + Rng.Next(7));
@@ -944,6 +1018,7 @@ public static class Kin
             }
         }
 
+        Referrals.Spark(p, "trust");
         if (LinksOf(p).Count > 0)
         {
             Notice.Log(p.Name + Pron.Fill(p, Tr.T(" trusts you now and says so to the people close to {them}.")), Notice.Good);
@@ -953,6 +1028,7 @@ public static class Kin
     // A gift to someone in need reaches their family and friends.
     public static void OnGift(Person p)
     {
+        Referrals.Spark(p, "gift", 70);
         List<string> names = new List<string>();
         foreach (Link link in LinksOf(p))
         {
@@ -1091,7 +1167,7 @@ public static class Kin
         int fury = p.Fury > 0 ? p.Fury : 2;
         int n = 10 + 18 * fury;
         if (p.Trait == "loyal") n += 10;
-        if (p.Trait == "trusting" || p.Trait == "gullible") n -= 10;
+        if (p.Trait == "gullible") n -= 10;
         return Math.Max(5, Math.Min(90, n));
     }
 
@@ -1188,7 +1264,7 @@ public static class Kin
         // An apology lands only if it can be believed: not from someone who
         // robbed them first, harder with each other body at this counter.
         int otherKills = Confiscation.State != null ? Math.Max(0, Confiscation.State.Kills.Count(day => People.Today() - day <= 14) - 1) : 0;
-        int sorryOdds = robbedFirst ? 0 : Severity.For(Math.Max(0, (p.Trait == "trusting" ? 60 : p.Trait == "sharp" ? 20 : 40) - 15 * otherKills + (2 - fury) * 15));
+        int sorryOdds = robbedFirst ? 0 : Severity.For(Math.Max(0, (p.Trait == "gullible" ? 60 : p.Trait == "sharp" ? 20 : 40) - 15 * otherKills + (2 - fury) * 15));
         bool acceptsSorry = Rng.Next(100) < sorryOdds;
         PleaTalk.AddOption(ask, "ok", Tr.T("I'm sorry."),
             reply(Tr.T("I'm sorry."), acceptsSorry ? Tr.T("Sorry. You say it like it weighs something. ...I won't come back for more.") : Tr.T("Sorry? ") + (robbedFirst ? Tr.T("You robbed ") + they("{them}") + Tr.T(" first. ") : "") + Tr.T("Keep it. I'm going to Security.")),

@@ -1554,3 +1554,107 @@ Officers answering a shopkeeper's call restrained an aug at a Lower Levels count
 Today's papers	Papeles del día
 Street-Cut and Lab-Grade recipes	Recetas callejeras y de laboratorio
 The Chem Finisher gets two more recipes for each product: a cheap Street-Cut version that takes less and a Lab-Grade one that takes more and sells for more, 14 in all. Off: only the game's own recipes. Ones you already made stay.	El acabador químico recibe dos recetas más por producto: una versión rebajada callejera, barata y que gasta menos, y una de grado laboratorio que gasta más y se vende por más, 14 en total. Desactivado: solo las recetas del juego. Las que ya hiciste se quedan.
+By order of Station Security.	Por orden de la Seguridad de la Estación.
+In force until the end of day {0}.	En vigor hasta el final del día {0}.
+In force today.	En vigor hoy.
+Reason: shots fired at a Lower Levels shop.	Motivo: disparos en una tienda de los Niveles Inferiores.
+Reason: break-ins on the Lower Levels, and stolen goods changing hands.	Motivo: robos en los Niveles Inferiores y mercancía robada cambiando de manos.
+Reason: people taken ill from a bad batch.	Motivo: gente enferma por un lote en mal estado.
+Reason: supplies are short this week.	Motivo: esta semana escasean los suministros.
+Reason: overdoses in the lower corridors.	Motivo: sobredosis en los pasillos inferiores.
+Reason: contaminated water found in a corridor shop.	Motivo: agua contaminada hallada en una tienda de los pasillos.
+Reason: weapons found at a checkpoint.	Motivo: armas halladas en un control.
+Reason: smugglers seen near the docks.	Motivo: contrabandistas vistos cerca de los muelles.
+Reason: station parts are turning up as salvage.	Motivo: piezas de la estación aparecen como chatarra.
+Reason: complaints from the Upper Levels.	Motivo: quejas de los Niveles Superiores.
+Reason: a delayed supply ship.	Motivo: una nave de suministros retrasada.
+In force from tomorrow. You are told a day ahead as a trader in good standing.	En vigor desde mañana. Se te avisa un día antes por ser un comerciante de confianza.
+Station Security has posted an order for Lower Levels traders: {0}	La Seguridad de la Estación ha publicado una orden para los comerciantes de los Niveles Inferiores: {0}
+Security has posted an order. Keep it or break it: both have a price.	Seguridad ha publicado una orden. Cúmplela o sáltatela: las dos cosas tienen un precio.
+Security's order is over. They heard you broke it {0} times: expect an inspection sooner.	La orden de Seguridad ha terminado. Se enteraron de que la incumpliste {0} veces: espera una inspección antes de lo previsto.
+Security's order is over. You broke it, and as far as they know, you didn't.	La orden de Seguridad ha terminado. La incumpliste y, que ellos sepan, no lo hiciste.
+Security's order is over: the third in a row you kept. Security standing +3, and the next inspection can wait.	La orden de Seguridad ha terminado: la tercera seguida que cumples. Reputación con Seguridad +3, y la próxima inspección puede esperar.
+Security's order is over and you kept it: standing +1. They'll let a breach go if one reaches them.	La orden de Seguridad ha terminado y la cumpliste: reputación +1. Si les llega un incumplimiento, lo dejarán pasar.
+Against Security's order	Contra la orden de Seguridad
+I know about the order. Sell to me anyway and I'll pay extra.	Sé lo de la orden. Véndeme igual y te pago más.
+Everyone else turned me away today. I'll make it worth your while.	Hoy todos los demás me han echado. Haré que te valga la pena.
+Security says no. I'm asking you, not them.	Seguridad dice que no. Te lo pido a ti, no a ellos.
+Nobody will buy from me with that order up. You can have it cheap.	Nadie me compra con esa orden puesta. Te lo dejo barato.
+I have to get rid of this today. The order's killing me. Good price.	Tengo que deshacerme de esto hoy. La orden me está matando. Buen precio.
+So what's the rule on this sort of thing these days? Just asking.	¿Y cuál es la norma para este tipo de cosas ahora? Solo pregunto.
+You do know there's an order up? Not that I mind.	Sabes que hay una orden, ¿no? A mí me da igual.
+Would you get in trouble for selling to me? I'm only curious.	¿Te meterías en un lío por venderme? Es pura curiosidad.
+Security has someone going round in plain clothes. If a stranger asks you about the rules, mind what you sell them.	Seguridad tiene a alguien de paisano dando vueltas. Si un desconocido te pregunta por las normas, cuidado con lo que le vendes.
+A word to the wise: one of this week's new faces works for Security. They like to ask about the order.	Un consejo: una de las caras nuevas de esta semana trabaja para Seguridad. Les gusta preguntar por la orden.
+{0} was Security in plain clothes, checking on the order. You sold them nothing you shouldn't: standing +1.	{0} era de Seguridad, de paisano, y comprobaba la orden. No le vendiste nada que no debieras: reputación +1.
+That broke Security's order. {0} trusts you and won't say a word.	Eso incumplió la orden de Seguridad. {0} confía en ti y no dirá nada.
+That broke Security's order. Nobody seems to have noticed.	Eso incumplió la orden de Seguridad. Parece que nadie se dio cuenta.
+That broke Security's order, and they heard. They're letting it go this once.	Eso incumplió la orden de Seguridad, y se han enterado. Esta vez lo dejan pasar.
+Security heard you broke their order ("{0}") and let it go: you've kept their orders before.	Seguridad se enteró de que incumpliste su orden ("{0}") y lo dejó pasar: ya has cumplido otras órdenes.
+That customer was Security in plain clothes. It's on your file.	Ese cliente era de Seguridad, de paisano. Está en tu expediente.
+{0} was Security in plain clothes. {1} broke their order of day {2} ("{3}"): it's on your file, counted double.	{0} era de Seguridad, de paisano. {1} incumplió la orden del día {2} ("{3}"): está en tu expediente y cuenta doble.
+That broke Security's order, and someone told them. It's on your file.	Eso incumplió la orden de Seguridad, y alguien se lo contó. Está en tu expediente.
+People send each other	La gente se recomienda la tienda
+New people come at a pace instead of all at once, and many come because someone you know sent them. Win someone's trust, help them or keep your word and their family and friends turn up; wrong someone and their people stay away. How you treat whoever they sent gets back to them. Off: every new customer is a stranger until the faces run out.	La gente nueva llega poco a poco en vez de toda a la vez, y muchos vienen porque alguien que conoces los envió. Gánate la confianza de alguien, ayúdalo o cumple tu palabra y vendrán su familia y sus amigos; hazle daño a alguien y los suyos no vendrán. Cómo trates a quien te envían llega a oídos de quien lo envió. Desactivado: cada cliente nuevo es un desconocido hasta que se acaban las caras.
+People talk about you	La gente habla de ti
+Regulars and people with a grudge tell their family, friends and coworkers about you, and whoever believes them thinks better or worse of you before you've done a thing: they spend more or less, and are less or more likely to report you. Who trusts you won't turn on hearsay, and good dealings make bad talk wear off. Off: people only judge what you did.	Los clientes habituales y quienes te guardan rencor hablan de ti con su familia, amigos y compañeros, y quien les cree piensa mejor o peor de ti antes de que hagas nada: gasta más o menos, y es menos o más probable que te denuncie. Quien confía en ti no cambia por rumores, y los buenos tratos borran las malas lenguas. Desactivado: la gente solo te juzga por lo que hiciste.
+Security bulletins	Boletines de Seguridad
+Now and then Security posts an order for one to three days: no weapons except to Security, test all water, rationing, and so on. Keep it and they think better of you; break it and the people it shuts out pay extra and trust you more, but it may get back to Security. How much warning you get and what a breach costs depend on your standing. Off: no bulletins.	De vez en cuando Seguridad publica una orden de uno a tres días: armas solo para Seguridad, analizar toda el agua, racionamiento, etc. Cúmplela y pensarán mejor de ti; incúmplela y quienes se quedan fuera pagan más y confían más en ti, pero puede llegar a oídos de Seguridad. Cuánto te avisan y cuánto cuesta un incumplimiento depende de tu reputación. Desactivado: sin boletines.
+How often Security posts orders	Frecuencia de las órdenes de Seguridad
+100 is an order every 4 to 8 days, 400 one almost every other day. 0 stops them right away, without a restart.	100 es una orden cada 4 a 8 días; 400, casi cada dos días. 0 las detiene al momento, sin reiniciar.
+How fast you meet new people	Ritmo al que conoces gente nueva
+The station has about 130 faces to meet. 100 is a crowd in the first 10 days, then about one new person a day; 50 makes them last twice as long.	La estación tiene unas 130 caras por conocer. 100 es una multitud los primeros 10 días y luego más o menos una persona nueva al día; con 50 duran el doble.
+{0} told {1} what you sell under the counter, and {1} told Security. It's on your file, and an inspection may come sooner.	{0} le contó a {1} lo que vendes bajo el mostrador, y {1} se lo contó a Seguridad. Está en tu expediente, y puede que la inspección llegue antes.
+People have found something else to talk about. Customers who kept away are coming back.	La gente ya habla de otra cosa. Los clientes que no venían están volviendo.
+{0}: people are being told to keep away from your shop.	{0}: corre la voz de que no se acerquen a tu tienda.
+Too many people in {0} have the same story about you. Strangers from there will mostly keep away until day {1}, unless a few of their own come out saying otherwise.	Demasiada gente de {0} cuenta lo mismo de ti. Los desconocidos de allí casi no vendrán hasta el día {1}, a menos que unos cuantos de los suyos digan lo contrario.
+"Don't shop there"	"No compren ahí"
+A Lower Levels shopkeeper is the talk of the corridors, and not in a good way. Several residents say they are taking their business elsewhere.	Un tendero de los Niveles Inferiores está en boca de todos, y no para bien. Varios residentes dicen que comprarán en otro sitio.
+Everyone's talking about your shop.	Todo el mundo habla de tu tienda.
+Your regulars have been telling everyone. For a few days more new faces come by, and they come to spend.	Tus clientes habituales se lo han contado a todos. Durante unos días vendrán más caras nuevas, y vienen a gastar.
+The shop people recommend	La tienda que la gente recomienda
+Ask around the lower corridors where to buy and you'll hear one name more than any other. Residents say the owner treats people right.	Pregunta en los pasillos inferiores dónde comprar y oirás un nombre más que ningún otro. Los residentes dicen que allí tratan bien a la gente.
+{0} spoke up for you.	{0} dio la cara por ti.
+{0} told people what your shop is really like, and others said the same. Nobody is keeping away any more.	{0} contó cómo es tu tienda de verdad, y otros dijeron lo mismo. Ya nadie la evita.
+{0} and {1} have fallen out over you: {1} wouldn't hear a word against your shop.	{0} y {1} se han peleado por ti: {1} no quiso oír ni una palabra contra tu tienda.
+{0} was running you down to {1}, who wouldn't have it. {0} is letting the grudge go.	{0} hablaba mal de ti con {1}, que no lo consintió. {0} deja atrás el rencor.
+{0} had heard bad things about you from {1}, and has stopped believing them.	{0} había oído cosas malas de ti por {1}, y ha dejado de creerlas.
+{kin} speaks well of you. That counts for something.	{kin} habla bien de ti. Eso cuenta.
+I've been hearing good things. {kin} won't stop talking about this place.	He oído cosas buenas. {kin} no para de hablar de este sitio.
+{kin} told me about you. I'll be counting my change.	{kin} me habló de ti. Voy a contar bien el cambio.
+I've heard things about this shop. {kin} had plenty to say.	He oído cosas de esta tienda. {kin} tenía mucho que decir.
+Heard good things about you from {0}.	Oyó cosas buenas de ti por {0}.
+Heard bad things about you from {0}.	Oyó cosas malas de ti por {0}.
+Works for Security, in plain clothes.	Trabaja para Seguridad, de paisano.
+{0} told {1} you're not what they say. {1} is letting the grudge go.	{0} le dijo a {1} que no eres como cuentan. {1} deja atrás el rencor.
+{0} thanked {1} for sending {them} to your shop. {1} trusts you more for it.	{0} le agradeció a {1} la recomendación de tu tienda. {1} confía más en ti por ello.
+{0} sent {1} to you, and heard how that went. {0} trusts you less, and won't send anyone for a while.	{0} te envió a {1} y se enteró de cómo acabó. {0} confía menos en ti y no enviará a nadie durante un tiempo.
+{kin} sent me. Says you're straight with people.	Me envía {kin}. Dice que eres legal con la gente.
+My {rel} {kin} buys here. Said I should too.	Mi {rel} {kin} compra aquí. Me dijo que viniera.
+You're the one {kin} talks about. Thought I'd see for myself.	Tú eres de quien habla {kin}. Quería verlo con mis propios ojos.
+{kin} told me what you did for {them}. I wanted to see who does that.	{kin} me contó tu gesto. Quería ver quién hace algo así.
+You helped {kin} when nobody else would. That's why I'm here.	Ayudaste a {kin} cuando nadie más quiso. Por eso estoy aquí.
+{kin} says you don't let Security tell you who gets served.	{kin} dice que no dejas que Seguridad decida a quién se atiende.
+{kin} said this is the counter to come to when Security shuts the others.	{kin} dijo que hay que venir a este mostrador cuando Seguridad cierra los demás.
+I'm {me}. {kin} said you'd be expecting me.	Soy {me}. {kin} dijo que me esperabas.
+{kin} said you told {them} to send me over. So here I am.	{kin} me dijo que querías que viniera. Pues aquí estoy.
+{kin} told me not to come here. I make up my own mind.	{kin} me dijo que no viniera. Yo decido por mi cuenta.
+I've heard about you from {kin}. None of it good. Let's see.	{kin} me ha hablado de ti. Nada bueno. A ver.
+{kin} came back happy. Thanks for looking after {them}.	{kin} volvió con una sonrisa. Gracias por el buen trato.
+I hear you treated {kin} well. I'll remember that.	Me dicen que trataste bien a {kin}. Lo recordaré.
+I sent {kin} to you. I vouched for you. Never again.	Te envié a {kin}. Di la cara por ti. Nunca más.
+{kin} told me what happened here. I felt like a fool for sending {them}.	{kin} me contó lo que pasó aquí. Qué vergüenza haber recomendado esta tienda.
+{0} warned {them} about you (day {1}).	{0} le advirtió sobre ti (día {1}).
+{0} sent {them} to you (day {1}).	Viene de parte de {0} (día {1}).
+Has sent you 1 person.	Te ha enviado a 1 persona.
+Has sent you {0} people.	Te ha enviado a {0} personas.
+{0} is sending {them} your way.	Viene en camino de parte de {0}.
+My {0} {1} needs a shop {they} can trust. All right if I send {them} here?	Mi {0} {1} necesita una tienda de confianza. ¿Te parece bien si le digo que venga?
+I told my {0} {1} about you. All right if I send {them} by?	Le hablé de ti a mi {0} {1}. ¿Le digo que se pase?
+Send {them} over.	Que venga.
+Only if there's something to sell.	Solo si trae algo para vender.
+Not right now.	Ahora no.
+I will. Look after {0} for me.	Se lo diré. Cuídame bien a {0}.
+{0} always has something. I'll say to bring it along.	{0} siempre tiene algo. Le diré que lo traiga.
+Fair enough. Another time.	Está bien. Otra vez será.
+Selling them this would break Security's order.	Venderle esto incumpliría la orden de Seguridad.

@@ -112,8 +112,7 @@ public static class SelfTest
         int favor = store.wildFavor;
         Notice.Muted = true;
         StringBuilder sb = new StringBuilder();
-        string[] kinds = { "foodseller", "medseller", "spacer", "farmer", "thief", "rebel", "infodealer", "miner", "lover", "hungry", "augmed", "augmat",
-            "surplusdealer", "doctor", "waterbuyer", "thirsty", "stamp", "blackmarket", "inventor", "iceminer", "nurse", "nurse2", "clinicnurse", "ulchef" };
+        string[] kinds = DebugChannel.WalkIns;
         try
         {
             People.State.All.Clear();
@@ -156,6 +155,149 @@ public static class SelfTest
             store.playerCash = cash;
             store.wildFavor = favor;
             ModSafety.Try("SelfTest.RestoreHeader", RestoreHeader);
+        }
+
+        return sb.ToString();
+    }
+
+    // How fast you meet people over a long run: a day at a time from an empty
+    // station, with some customers coming to trust you and a few wronged.
+    public static string PeopleSim(int days, int perDay, bool kind)
+    {
+        StoreStation station = StoreStation.Instance;
+        if (!DebugChannel.Loaded() || station == null)
+        {
+            return "No game loaded: load a save first.";
+        }
+
+        Dictionary<string, string> snapshot = new Dictionary<string, string>();
+        People.Save(snapshot);
+        Aftermath.Save(snapshot);
+        Referrals.Save(snapshot);
+        Bulletins.Save(snapshot);
+        int day0 = station.dayCounter, cash = PlayerStore.Instance.playerCash, favor = PlayerStore.Instance.wildFavor;
+        Notice.Muted = true;
+        StringBuilder sb = new StringBuilder();
+        string[] kinds = DebugChannel.WalkIns;
+        System.Random rng = new System.Random(7);
+        try
+        {
+            People.State.All.Clear();
+            Referrals.Reset();
+            int failed = 0, twice = 0, visits = 0;
+            List<string> events = new List<string>();
+            for (int day = 1; day <= days; day++)
+            {
+                station.dayCounter = day;
+                string avoid = Referrals.State.Avoid;
+                int rush = Referrals.State.RushUntil, talk = Referrals.State.TalkDay;
+                Gossip.Night();
+                if (Referrals.State.Avoid != null && avoid == null) events.Add("day " + day + " avoided by " + Referrals.State.Avoid);
+                else if (Referrals.State.RushUntil != rush) events.Add("day " + day + " rush");
+                else if (Referrals.State.TalkDay != talk) events.Add("day " + day + " someone told Security");
+                Referrals.OnDay();
+                HashSet<string> today = new HashSet<string>();
+                int count = Math.Min(perDay, 2 + day / 2);
+                for (int i = 0; i < count; i++)
+                {
+                    try
+                    {
+                        StoreClient c = DebugChannel.Make(kinds[rng.Next(kinds.Length)]);
+                        if (!People.Admit(c)) continue;
+                        Person p = People.Of(c);
+                        if (p == null) continue;
+                        visits++;
+                        if (!today.Add(p.Id)) twice++;
+                        int roll = rng.Next(100);
+                        if (roll < (kind ? 1 : 12)) People.Hate(p, "you held them at gunpoint");
+                        else if (roll < (kind ? 55 : 25) && !p.Grudge)
+                        {
+                            int before = p.GoodTrades;
+                            p.GoodTrades++;
+                            if (before < 6 && p.GoodTrades >= 6) Kin.OnTrusted(p);
+                            Referrals.OnTrustUp(p);
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        failed++;
+                    }
+                }
+
+                if (day == 5 || day == 10 || day % 15 == 0)
+                {
+                    List<Person> met = People.State.All.Values.Where(p => !p.Unique && !p.OffScreen && p.Visits > 0).ToList();
+                    sb.AppendLine("day " + day + ": met " + met.Count + ", visits " + visits + ", sent " + met.Count(p => p.SentBy != null) + ", heard of " + People.State.All.Values.Count(p => p.OffScreen)
+                        + ", new last 5 days " + met.Count(p => p.FirstDay > day - 5) + ", seen once " + met.Count(p => p.Visits == 1) + ", 5+ visits " + met.Count(p => p.Visits >= 5)
+                        + ", shared heads " + met.GroupBy(p => People.HeadOf(p.Sprite)).Count(g => g.Count() > 1) + ", twice a day " + twice + ", errors " + failed + ", grudges " + met.Count(p => p.Grudge) + "; " + Referrals.Debug(null).Split(',')[0]
+                        + "; events: " + string.Join(", ", events.ToArray()) + "; heard good " + met.Count(p => p.Heard > 0) + ", heard bad " + met.Count(p => p.Heard < 0));
+                }
+            }
+        }
+        finally
+        {
+            station.dayCounter = day0;
+            Notice.Muted = false;
+            People.Load(snapshot);
+            Aftermath.Load(snapshot);
+            Referrals.Load(snapshot);
+            Bulletins.Load(snapshot);
+            PlayerStore.Instance.playerCash = cash;
+            PlayerStore.Instance.wildFavor = favor;
+            ModSafety.Try("SelfTest.RestoreHeader", RestoreHeader);
+        }
+
+        return sb.ToString();
+    }
+
+    // Orders over a long run, at a Security standing: how many days have one.
+    public static string OrderSim(int days)
+    {
+        StoreStation station = StoreStation.Instance;
+        if (!DebugChannel.Loaded() || station == null)
+        {
+            return "No game loaded: load a save first.";
+        }
+
+        Dictionary<string, string> snapshot = new Dictionary<string, string>();
+        Bulletins.Save(snapshot);
+        int day0 = station.dayCounter;
+        double rep0 = StoreReputation.GetStoreReputation("FACTION_SECURITY").GetReputationExact();
+        Notice.Muted = true;
+        StringBuilder sb = new StringBuilder();
+        try
+        {
+            foreach (int rep in new[] { -40, 0, 40, 70 })
+            {
+                Bulletins.Reset();
+                int active = 0, orders = 0, ahead = 0, checks = 0;
+                string last = null;
+                HashSet<string> rules = new HashSet<string>();
+                for (int day = 1; day <= days; day++)
+                {
+                    station.dayCounter = day;
+                    StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep);
+                    Bulletins.OnDayStart();
+                    if (Bulletins.State.Next != null) ahead++;
+                    string now = Bulletins.Active() ? Bulletins.State.Rule : null;
+                    if (now != null)
+                    {
+                        active++;
+                        if (now != last) { orders++; rules.Add(now); if (Bulletins.State.Check) checks++; }
+                    }
+
+                    last = now;
+                }
+
+                sb.AppendLine("standing " + rep + ": " + orders + " orders, " + active + " of " + days + " days, " + rules.Count + " kinds, told ahead " + ahead + ", with a check " + checks + ", favours " + Bulletins.State.Favours);
+            }
+        }
+        finally
+        {
+            station.dayCounter = day0;
+            StoreReputation.GetStoreReputation("FACTION_SECURITY").SetReputation(rep0);
+            Bulletins.Load(snapshot);
+            Notice.Muted = false;
         }
 
         return sb.ToString();
@@ -363,6 +505,104 @@ public static class SelfTest
             List<string> wrong = People.WrongClass();
             if (wrong.Count == 0) Pass("faces.class", "nobody outside the Upper Levels wears Upper Levels clothes (but the game's own few)");
             else Fail("faces.class", wrong.Count + " in Upper Levels clothes: " + string.Join(", ", wrong.Take(4).ToArray()));
+        });
+        Check("orders.telling", () =>
+        {
+            StoreClient c = new StoreClient { clientFaction = "FACTION_LOWER_LEVEL" };
+            int stranger = Bulletins.TellOdds(c, new Person { Id = "t" }), known = Bulletins.TellOdds(c, new Person { Id = "t", GoodTrades = 3 }), trusted = Bulletins.TellOdds(c, new Person { Id = "t", GoodTrades = 7 }),
+                grudge = Bulletins.TellOdds(c, new Person { Id = "t", Grudge = true }), plain = Bulletins.TellOdds(c, new Person { Id = "t", GoodTrades = 9, PlainClothes = true });
+            c.clientFaction = "FACTION_BLACK_MARKET";
+            int outlaw = Bulletins.TellOdds(c, new Person { Id = "t" });
+            string all = "grudge " + grudge + ", stranger " + stranger + ", known " + known + ", trusted " + trusted + ", outlaw " + outlaw + ", plain clothes " + plain;
+            if (grudge > stranger && stranger > known && known > 0 && trusted == 0 && outlaw == 0 && plain == 100) Pass("orders.telling", all);
+            else Fail("orders.telling", all);
+        });
+        Check("orders.kept", () =>
+        {
+            Dictionary<string, string> was = new Dictionary<string, string>();
+            Bulletins.Save(was);
+            StoreReputation sec = StoreReputation.GetStoreReputation("FACTION_SECURITY");
+            double rep = sec.GetReputationExact();
+            try
+            {
+                Bulletins.State = new BulletinState { Rule = "no_arms" };
+                Bulletins.Close();
+                bool kept = Bulletins.State.Favours == 1 && sec.GetReputationExact() > rep;
+                double after = sec.GetReputationExact();
+                Bulletins.State.Broken = 2;
+                Bulletins.State.Reported = 1;
+                Bulletins.Close();
+                bool broken = Bulletins.State.CleanStreak == 0 && Bulletins.State.Favours == 1 && sec.GetReputationExact() == after;
+                if (kept && broken) Pass("orders.kept", "a kept order earns standing and a favour, a reported one doesn't");
+                else Fail("orders.kept", "kept " + kept + ", broken " + broken);
+            }
+            finally
+            {
+                sec.SetReputation(rep);
+                Bulletins.Load(was);
+            }
+        });
+        Check("word.sent", () =>
+        {
+            if (!Referrals.On)
+            {
+                Pass("word.sent", "switched off");
+                return;
+            }
+
+            Dictionary<string, string> was = new Dictionary<string, string>();
+            People.Save(was);
+            Referrals.Save(was);
+            try
+            {
+                People.State.All.Clear();
+                Referrals.State = new ReferralState();
+                StoreClient a = DebugChannel.Make("spacer");
+                People.Admit(a);
+                Person from = People.Of(a);
+                from.GoodTrades = 7;
+                bool sent = Referrals.Spark(from, "trust");
+                Person m = People.State.All[Referrals.State.Due[0].To];
+                Referrals.State.Due[0].Due = 0;
+                Person came = null;
+                for (int i = 0; i < 40 && came == null; i++)
+                {
+                    StoreClient b = DebugChannel.Make("spacer");
+                    People.Admit(b);
+                    Person p = People.Of(b);
+                    if (p != null && p.SentBy == from.Id && p.SentWhy == "trust" && p.Name == m.Name) came = p;
+                }
+
+                bool ok = sent && came != null && came.GoodTrades > 0 && !People.State.All.ContainsKey(m.Id) && from.Sent > 0;
+                People.Hate(came, "you held them at gunpoint");
+                bool back = from.GoodTrades < 7 && from.NoSendUntil > People.Today() && !Referrals.Spark(from, "trust");
+                if (ok && back) Pass("word.sent", came.Name + " came on " + from.Name + "'s word; wronging them cost " + from.Name + "'s trust");
+                else Fail("word.sent", "sent " + sent + ", came " + (came != null) + ", ok " + ok + ", back " + back);
+            }
+            finally
+            {
+                People.Load(was);
+                Referrals.Load(was);
+            }
+        });
+        Check("gossip.belief", () =>
+        {
+            Person teller = new Person { Id = "a", Name = "Ana Test", Grudge = true, GrudgeWhy = "you killed Bo" };
+            int swayed = 0, turned = 0, rival = 0;
+            for (int i = 0; i < 200; i++)
+            {
+                Person q = new Person { Id = "b", Name = "Bea Test" }, regular = new Person { Id = "c", Name = "Cy Test", GoodTrades = 8 }, foe = new Person { Id = "d", Name = "Di Test" };
+                Gossip.Tell(teller, q, "family", -3);
+                Gossip.Tell(teller, regular, "family", -3);
+                Gossip.Tell(teller, foe, "rival", -3);
+                if (q.Heard < 0) swayed++;
+                if (regular.Heard != 0 || regular.Grudge) turned++;
+                if (foe.Heard > 0) rival++;
+            }
+
+            string all = "family believed it " + swayed + "/200, a regular turned " + turned + ", a rival warmed to you " + rival + ", still a grudge over a killing " + teller.Grudge;
+            if (swayed > 120 && swayed < 190 && turned == 0 && rival > 40 && teller.Grudge) Pass("gossip.belief", all);
+            else Fail("gossip.belief", all);
         });
         Check("names.officer", () =>
         {
@@ -856,6 +1096,9 @@ public static class SelfTest
             {
                 m.clientStack.Remove(c);
             }
+
+            // Other trades may have someone promised today as well.
+            added.RemoveAll(c => c.identifier != "scavGenericFoodSeller" && c.identifier.StartsWith("scavGeneric", StringComparison.Ordinal));
 
             Aftermath.State.FoodPromisedDay = promised;
             bool already = m.clientStack.Any(c => c != null && c.identifier == "scavGenericFoodSeller");

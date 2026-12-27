@@ -614,6 +614,14 @@ public static class Talk
             return;
         }
 
+        // Someone sent them, or someone they sent told them how it went.
+        string word = Referrals.Opener(p) ?? Gossip.Opener(p);
+        if (word != null)
+        {
+            Insert(c, new List<string> { word }, false, null);
+            return;
+        }
+
         // The lottery representative is at work, selling tickets: no family
         // errands or small talk about shopping.
         if (Rng.Next(100) >= 80 || c.identifier == "lotteryRep" || (c.identifier != null && c.identifier.StartsWith("billy", StringComparison.Ordinal)))

@@ -135,6 +135,7 @@ public static class ModDataPersistence
         Confiscation.Reset();
         RunTally.Reset();
         Bulletins.Reset();
+        Referrals.Reset();
         Slip.Reset();
     }
 
@@ -168,6 +169,7 @@ public static class ModDataPersistence
         Confiscation.Save(modData);
         RunTally.Save(modData);
         Bulletins.Save(modData);
+        Referrals.Save(modData);
         Slip.Save(modData);
     }
 
@@ -199,6 +201,7 @@ public static class ModDataPersistence
         Confiscation.Load(modData);
         RunTally.Load(modData);
         Bulletins.Load(modData);
+        ModSafety.Try("Referrals.Load", () => Referrals.Load(modData));
         ModSafety.Try("Slip.Load", () => Slip.Load(modData));
         ModSafety.Try("Bulletins.AfterLoad", Bulletins.AfterLoad);
         ModSafety.Try("OneItem.Sweep", () => OneItem.Sweep(true));

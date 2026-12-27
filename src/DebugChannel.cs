@@ -418,6 +418,24 @@ public static class DebugChannel
                 PlayerStore.Instance.storeClientManager.AddNextClient(wc);
                 return "queued " + wc.displayName + " wearing " + fk + " (mcf." + a[1] + ")";
             }
+            case "peoplesim":
+            {
+                string[] a = rest.Split(' ');
+                int d, n;
+                return SelfTest.PeopleSim(a.Length > 0 && int.TryParse(a[0], out d) ? d : 100, a.Length > 1 && int.TryParse(a[1], out n) ? n : 8, a.Length < 3 || a[2] != "cruel");
+            }
+            case "ordersim":
+                return SelfTest.OrderSim(100);
+            case "gossip":
+                return Gossip.Debug(rest);
+            case "openperson":
+            {
+                Person op = People.State.All.Values.FirstOrDefault(q => q.Name == rest);
+                if (op != null) PeopleNetwork.Open(op.Id);
+                return op != null ? "opened " + op.Name : "nobody called " + rest;
+            }
+            case "word":
+                return Referrals.Debug(rest);
             case "facesim":
             {
                 int walkins;
@@ -489,6 +507,15 @@ public static class DebugChannel
             {
                 // modsettings: open this mod's settings window (as Mods -> settings does) and list the section names.
                 LoadedMod mod = ModLoader.Mods.Find(m => m.Manifest.ID == Wild.ModId);
+                float at;
+                GameObject win = GameObject.Find("custom_window_mod_config:" + Wild.ModId);
+                if (win != null && float.TryParse(rest, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out at))
+                {
+                    // modsettings <0-1>: scroll the open window, 1 is the top.
+                    win.GetComponentInChildren<UnityEngine.UI.ScrollRect>().verticalNormalizedPosition = at;
+                    return "scrolled to " + at;
+                }
+
                 ModConfigWindow.Open(mod);
                 return "sections: " + string.Join(" | ", ModConfig.For(Wild.ModId).Sections.ToArray());
             }
@@ -946,6 +973,11 @@ public static class DebugChannel
 
         return sb.ToString();
     }
+
+    // Ordinary customers, for the simulations.
+    public static readonly string[] WalkIns =
+    { "foodseller", "medseller", "spacer", "farmer", "thief", "rebel", "infodealer", "miner", "lover", "hungry", "augmed", "augmat",
+            "surplusdealer", "doctor", "waterbuyer", "thirsty", "stamp", "blackmarket", "inventor", "iceminer", "nurse", "nurse2", "clinicnurse", "ulchef" };
 
     private static readonly Dictionary<string, Func<StoreClient>> Creators = new Dictionary<string, Func<StoreClient>>
     {

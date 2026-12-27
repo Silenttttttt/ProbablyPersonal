@@ -614,7 +614,7 @@ public static class PleaTalk
             default: return false;
         }
 
-        int pct = p != null && (p.Trait == "trusting" || p.Trait == "loyal") ? ConPct / 2 : ConPct;
+        int pct = p != null && (p.Trait == "gullible" || p.Trait == "loyal") ? ConPct / 2 : ConPct;
         if (kind == "child")
         {
             pct /= 2;
@@ -706,6 +706,7 @@ public static class PleaTalk
                         p.GoodTrades += trait == "loyal" ? 2 : 1;
                         p.Grudge = false;
                         Remember(p, "kept", null);
+                        Referrals.Spark(p, "kept", tier >= 2 ? 70 : 35);
                         if (tier >= 2)
                         {
                             foreach (Person q in Kin.Close(p))

@@ -75,7 +75,7 @@ public static class OneItem
         return Math.Max(BasePct - Swing, Math.Min(BasePct + Swing, pct));
     }
 
-    private static int FactionRep(string faction)
+    public static int FactionRep(string faction)
     {
         PlayerStore store = PlayerStore.Instance;
         if (store == null || store.storeReputations == null || string.IsNullOrEmpty(faction))

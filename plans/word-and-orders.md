@@ -1,0 +1,40 @@
+# 1.1.0: people arrive through people, and Security's orders become a choice
+
+Muni, 27/12/2026: "improve all that 10x" (slow release + referrals by standing/events) and "fully rework" the daily
+bulletins, tied to Security standing and standing with the person. Players asked how to turn them off (NekoMilo).
+
+## A. How people find you (src/Referrals.cs)
+- Newcomer budget: about 5 a day the first 10 days, then ~1 a day x mood (0.5-1.5 by regulars vs grudges). Past it, someone
+  you know with that job comes. Setting: how fast you meet new people (live). Old saves start with an empty budget.
+- Referrals: becoming a regular, a gift, a kept promise, serving someone an order shuts out, and regulars now and then ->
+  someone they know (already named in the registry) comes within days AS THEMSELVES (same name) and says who sent them.
+- Regular asks "all right if I send my sister?": send them / do they sell anything? / not right now.
+- Bad standing: people of someone with a grudge don't come, or come warned. Killing: heard-of kin come on their day.
+- It reflects back: treat the one they sent well -> trust from the sender; wrong them -> sender loses trust and stops sending.
+- Heard-of people keep their own name when they walk in; picked by standing with who knows them, not at random.
+- People card: who sent them, how many they sent.
+
+## B. Security orders (src/Bulletins.cs)
+- Not daily: an order lasts 1-3 days, then a quiet gap (3-6 days; longer with good Security standing, shorter with bad).
+  Setting: how often (0% = never, live; 400% = near daily).
+- Each has a reason, from what happened (shooting, break-in, shortage) when there is one.
+- Seen before it happens: an item that would break the order says so on the counter, with what they pay extra (+25%).
+- Serving someone it shuts out: extra money, trust, and they may send people. Risk: who reports depends on who they are to you.
+- Plain-clothes check: one stranger may be Security. They have a tell; a regular may warn you. Turning them away: standing +1.
+- Security standing: >=30 a day's notice; >=60 the first reported breach of each order is let go; keeping orders earns the same
+  favour (max 2); <=-20 charges x1.5 and more checks.
+- End of order: a line with how it went; kept = Security +1, third in a row +2 and a later inspection.
+
+| ID | Task | Status |
+|----|------|--------|
+| W1 | Referrals state, budget, roster gate, arrival, lines | done 1.1.0 |
+| W2 | Regular asks to send someone (choices) | done 1.1.0 |
+| W3 | Outcomes back to the sender; People card | done 1.1.0 |
+| W4 | Orders: cadence, reasons, standing, end summary | done 1.1.0 |
+| W5 | Orders: counter flag + premium, affected customers, trust | done 1.1.0 |
+| W6 | Plain-clothes check, tells, warnings | done 1.1.0 |
+| W7 | Settings, field manual, 5 languages | done 1.1.0 |
+| W8 | Long-run simulation of people met per day; self-tests | done 1.1.0 |
+| W9 | Real play test on the test save, save compat (old save, downgrade) | done 1.1.0 |
+| W11 | Gossip (Muni: "can people think differently of you based on what others tell them", "and can that cause events too"): src/Gossip.cs | done 1.1.0 |
+| W10 | README, changelog, Workshop description, release, reply NekoMilo | waiting for Muni's upload, then reply |

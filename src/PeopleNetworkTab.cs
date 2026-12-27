@@ -879,6 +879,18 @@ public static class PeopleNetwork
 
         // Between the two of you.
         List<string> you = new List<string>();
+        Referrals.Card(p, you);
+        string heard = Gossip.Card(p);
+        if (heard != null)
+        {
+            you.Add(heard);
+        }
+
+        if (p.PlainClothes)
+        {
+            you.Add(Tr.T("Works for Security, in plain clothes."));
+        }
+
         if (p.Favoured > 0 || p.Squeezed > 0)
         {
             List<string> deals = new List<string>();

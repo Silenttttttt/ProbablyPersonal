@@ -70,7 +70,7 @@ public static class Report
 
         if (p != null)
         {
-            if (p.GoodTrades >= 6 || (p.Trait == "loyal" && p.GoodTrades >= 2) || p.Trait == "trusting")
+            if (p.GoodTrades >= 6 || (p.Trait == "loyal" && p.GoodTrades >= 2) || p.Trait == "gullible")
             {
                 n = Math.Min(n, 5);
             }

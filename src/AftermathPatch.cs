@@ -372,7 +372,7 @@ public static class Aftermath
             shift -= 3;
         }
 
-        shift += NightShift.InspectionShift();
+        shift += NightShift.InspectionShift() + Bulletins.InspectionShift();
         return shift;
     }
 
@@ -1384,6 +1384,8 @@ public static class Aftermath
 
         ModSafety.Try("Kin.Drift", Kin.Drift);
         ModSafety.Try("Feuds.Night", Feuds.Night);
+        ModSafety.Try("Gossip.Night", Gossip.Night);
+        ModSafety.Try("Referrals.OnDay", Referrals.OnDay);
         ModSafety.Try("Kin.BloodVisits", Kin.BloodVisits);
         ModSafety.Try("Gunpoint.Settle", Gunpoint.Settle);
         ModSafety.Try("Gunpoint.SentenceWarning", Gunpoint.SentenceWarning);
@@ -2023,6 +2025,9 @@ public static class AftermathAdmitPatch
         ModSafety.Try("AftermathAdmitPatch.Postfix", () => Aftermath.OnAdmitted(storeClient));
         ModSafety.Try("Barter.OnAdmitted", () => Barter.OnAdmitted(storeClient));
         ModSafety.Try("Feuds.OnAdmitted", () => Feuds.OnAdmitted(storeClient));
+        ModSafety.Try("Gossip.OnAdmitted", () => Gossip.OnAdmitted(storeClient));
+        ModSafety.Try("Referrals.OnAdmitted", () => Referrals.OnAdmitted(storeClient));
+        ModSafety.Try("Bulletins.OnAdmitted", () => Bulletins.OnAdmitted(storeClient));
         ModSafety.Try("GrudgePrice.OnAdmitted", () => GrudgePrice.OnAdmitted(storeClient));
     }
 }
