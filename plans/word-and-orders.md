@@ -37,7 +37,7 @@ bulletins, tied to Security standing and standing with the person. Players asked
 | W8 | Long-run simulation of people met per day; self-tests | done 1.1.0 |
 | W9 | Real play test on the test save, save compat (old save, downgrade) | done 1.1.0 |
 | W11 | Gossip (Muni: "can people think differently of you based on what others tell them", "and can that cause events too"): src/Gossip.cs | done 1.1.0 |
-| W10 | README, changelog, Workshop description, release, reply NekoMilo | waiting for Muni's upload, then reply |
+| W10 | README, changelog, Workshop description, release, reply NekoMilo | done 27/12/2026: 1.2.0 live on the Workshop, comment posted (answers NekoMilo) |
 
 ## 1.2.0 (Muni, 27/12/2026: "improve it much further")
 | ID | Task | Status |
