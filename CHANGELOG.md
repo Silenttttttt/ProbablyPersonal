@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+**Reporting someone during an order**
+- **The order counts now.** With an order up, reporting a customer who wants what it forbids (guns during a weapons ban, for example) is a correct report. It used to be a wrongful one, with a fine and -8 with Security. They're held for a few days, and the first one in each order pays 50 credits and earns you one breach Security will let go. The call button says when a report will hold.
+- **A Revolution fighter shopping for guns during a weapons ban** counts for both.
+- **Dispatch knows who you're calling about.** It answers differently for the Revolution and for someone going against an order.
+- Reporting the officer in plain clothes who asks about the rules no longer gets them locked up: it's what the order asks of you, and Security likes you a little more.
+
 ## 1.3.0
 **Security's orders come from events, and cause events**
 - **Something happens first.** An order used to come every few days, often with a stock reason. Now it answers something real: the harvest failed, so food is rationed; the water plant broke down, so all water must be tested; Oxymore overdoses, so no chemicals to the Lower Levels. It comes a day or two later and says why. Nothing happened, no order (after a long quiet there may be a routine one, and it says so).

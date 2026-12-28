@@ -3845,3 +3845,16 @@ Reason: the workers are on strike, and food isn't getting through.	Motivo: los t
 Reason: the gang war.	Motivo: la guerra de bandas.
 Reason: what Security found when it raided the Black Market.	Motivo: lo que Seguridad encontró al asaltar el Mercado Negro.
 Reason: goods stolen in the raid on the Upper Levels are being sold down here.	Motivo: lo robado en el asalto a los Niveles Superiores se está vendiendo aquí abajo.
+{0} wanted what Security's order forbids, and you turned them in. If you break an order yourself, Security will let it go once.	{0} buscaba lo que prohíbe la orden de Seguridad y lo denunciaste. Si tú incumples una orden, Seguridad lo dejará pasar una vez.
+{0} was Security in plain clothes, checking on the order, and you reported them for asking. Security standing +2.	{0} era de Seguridad, de paisano, comprobaba la orden, y denunciaste sus preguntas. Reputación con Seguridad +2.
+{0} was taken in over Security's order and will be out in about {1} days.	Seguridad se llevó a {0} por incumplir su orden. Saldrá en unos {1} días.
+They want what Security's order forbids: a report will hold.	Busca lo que prohíbe la orden de Seguridad: la denuncia será válida.
+Dispatch: "...Hold on. That one's ours. We'll send someone anyway."	Despacho: "...Un momento. Esa persona es de las nuestras. Mandaremos a alguien igual."
+Dispatch: "With the order up? Hold them there."	Despacho: "¿Con la orden en vigor? Que no se vaya."
+Dispatch: "Someone didn't read the order. Unit on its way."	Despacho: "Alguien no leyó la orden. Unidad en camino."
+Dispatch: "The Revolution shopping for guns, with the order up? Hold them there."	Despacho: "¿La Revolución comprando armas con la orden en vigor? Que no se vaya."
+Dispatch: "Revolution? Keep them talking. Two units on their way."	Despacho: "¿Revolución? Dale conversación. Dos unidades en camino."
+Dispatch: "One of theirs, at your counter? Don't let them leave."	Despacho: "¿Alguien de ellos, en tu mostrador? Que no se vaya."
+The customer you reported was an officer in plain clothes, checking on the order. Security thanks you for keeping to it.	El cliente que denunciaste era de Seguridad, de paisano, y comprobaba la orden. Seguridad te agradece que la cumplas.
+ Credits has been added to your account. Security has taken in a customer trying to get round its order thanks to your assistance.	 créditos se agregaron a tu cuenta. Seguridad se llevó a un cliente que intentaba saltarse su orden gracias a tu ayuda.
+Security has taken in another customer trying to get round its order. Only the first one is paid for.	Seguridad se llevó a otro cliente que intentaba saltarse su orden. Solo se paga por el primero.

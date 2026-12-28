@@ -1008,7 +1008,25 @@ public static class People
         return sprite.StartsWith("maleRev", StringComparison.OrdinalIgnoreCase) || sprite.StartsWith("femaleRev", StringComparison.OrdinalIgnoreCase);
     }
 
+    // The customer whose report the game must take as a correct one, and why.
     public static StoreClient ReportingRebel;
+    public static string ReportingKind;
+
+    public static string ReportKind(StoreClient c)
+    {
+        if (c == null || c.isWanted)
+        {
+            return null;
+        }
+
+        Person p = Of(c);
+        return Clerk.IsClerk(c) ? (Clerk.Corrupt ? "clerk" : null)
+            : Bulletins.IsChecker(p) ? "checker"
+            : IsRebel(c) ? "rebel"
+            : FakeTrade.Reportable(p) ? "fraud"
+            : p != null && Bulletins.Breaking(c) && !c.IsSellingContraband() && !c.IsSellingStolen() ? "order"
+            : null;
+    }
 
     public static bool IsVendetta(string faction)
     {
@@ -2649,10 +2667,21 @@ public static class People
             return;
         }
 
+        if (ReportingKind == "checker")
+        {
+            Bulletins.OnCheckerTurnedIn(p);
+            return;
+        }
+
         int today = Today();
         bool rebel = IsRebel(c) && !c.isWanted;
         bool fraud = FakeTrade.Reportable(p);
-        bool guilty = c.isWanted || rebel || fraud || c.IsSellingContraband() || c.IsSellingStolen();
+        bool order = ReportingKind == "order";
+        bool guilty = c.isWanted || rebel || fraud || order || c.IsSellingContraband() || c.IsSellingStolen();
+        if (guilty && Bulletins.Breaking(c))
+        {
+            Bulletins.OnTurnedIn(p);
+        }
         if (fraud)
         {
             FakeTrade.OnFraudReported(p);
@@ -2686,6 +2715,15 @@ public static class People
             Record(today, p, c, "wrongly reported", p.Unique);
             ModRep(p.Faction, -3);
             Notice.Log(label + Pron.Fill(p, Tr.T(" was taken in on your word and will be let go in a couple of days. {They} know{s} who called it in.")), Notice.Bad);
+            return;
+        }
+
+        if (order)
+        {
+            p.ReleaseDay = today + 2 + Rng.Next(3);
+            Record(today, p, c, "arrested", false);
+            ModRep(p.Faction, -2);
+            Notice.Log(string.Format(Tr.T("{0} was taken in over Security's order and will be out in about {1} days."), label, p.ReleaseDay - today), Notice.Neutral);
             return;
         }
 
@@ -3539,7 +3577,8 @@ public static class PeopleReportPatch
                     return;
                 }
 
-                People.ReportingRebel = (People.IsRebel(__state) && !__state.isWanted) || (Clerk.IsClerk(__state) && Clerk.Corrupt) || FakeTrade.Reportable(People.Of(__state)) ? __state : null;
+                People.ReportingKind = People.ReportKind(__state);
+                People.ReportingRebel = People.ReportingKind != null ? __state : null;
             }
         }
         catch (Exception)
@@ -3553,6 +3592,7 @@ public static class PeopleReportPatch
         People.ReportingRebel = null;
         ModSafety.Try("PeopleReportPatch.Postfix", () => People.OnReported(__state));
         ModSafety.Try("PeopleReportPatch.Answer", () => SecurityAnswer.Say(__state));
+        People.ReportingKind = null;
     }
 }
 
@@ -3588,6 +3628,14 @@ public static class SecurityIgnoredTooltipPatch
             {
                 __result = Tr.T("Security ignores your calls (reputation too low)");
             }
+            else if (PlayerStore.Instance != null && PlayerStore.Instance.IsClientPresent() && StoreSecButton.Instance != null && StoreSecButton.Instance.IsClientArrestable())
+            {
+                StoreClient c = People.CurrentClient();
+                if (c != null && !c.reported && Bulletins.Breaking(c))
+                {
+                    __result += "\n" + Tr.T("They want what Security's order forbids: a report will hold.");
+                }
+            }
         }
         catch (System.Exception)
         {
@@ -3613,8 +3661,26 @@ public static class SecurityAnswer
             ? new[] { Tr.T("Dispatch: \"On our way. Good to hear from you, shopkeeper.\""), Tr.T("Dispatch: \"Units en route. Thanks for keeping your corridor clean.\""), Tr.T("Dispatch: \"We know your shop. Two minutes.\"") }
             : rep <= -30 || record
                 ? new[] { Tr.T("Dispatch: \"You? Calling us? ...Fine. Someone will come when someone comes.\""), Tr.T("Dispatch: \"Noted. Funny, your name's on our board too.\""), Tr.T("Dispatch: \"We'll send someone. Don't touch anything, and don't shoot anyone.\"") }
-                : new[] { Tr.T("Dispatch: \"Copy. Unit on its way.\""), Tr.T("Dispatch: \"Hold them there. Officers incoming.\""), Tr.T("Dispatch: \"Report logged. Stay behind the counter.\"") };
+                : About(c) ?? new[] { Tr.T("Dispatch: \"Copy. Unit on its way.\""), Tr.T("Dispatch: \"Hold them there. Officers incoming.\""), Tr.T("Dispatch: \"Report logged. Stay behind the counter.\"") };
         Notice.Toast(lines[Rng.Next(lines.Length)]);
+    }
+
+    // What they say when it matters who you're reporting.
+    private static string[] About(StoreClient c)
+    {
+        switch (People.ReportingKind)
+        {
+            case "checker":
+                return new[] { Tr.T("Dispatch: \"...Hold on. That one's ours. We'll send someone anyway.\"") };
+            case "order":
+                return new[] { Tr.T("Dispatch: \"With the order up? Hold them there.\""), Tr.T("Dispatch: \"Someone didn't read the order. Unit on its way.\"") };
+            case "rebel":
+                return Bulletins.State.Rule == "no_arms" && Bulletins.Breaking(c)
+                    ? new[] { Tr.T("Dispatch: \"The Revolution shopping for guns, with the order up? Hold them there.\"") }
+                    : new[] { Tr.T("Dispatch: \"Revolution? Keep them talking. Two units on their way.\""), Tr.T("Dispatch: \"One of theirs, at your counter? Don't let them leave.\"") };
+            default:
+                return null;
+        }
     }
 }
 
@@ -4183,7 +4249,13 @@ public static class RebelReportSlipPatch
             return;
         }
 
-        string kind = Clerk.IsClerk(storeClient) ? "clerk" : (People.IsRebel(storeClient) ? "rebel" : "fraud");
+        string kind = People.ReportingKind;
+        if (kind == "order" || kind == "checker")
+        {
+            __result = OrderSlip(kind == "checker", Bulletins.State.TurnedIn == 0);
+            return;
+        }
+
         Action original = __result;
         __result = () =>
         {
@@ -4197,6 +4269,34 @@ public static class RebelReportSlipPatch
                 SlipKind = null;
             }
         };
+    }
+
+    // Reported over the order: nobody was caught with anything, so the pay is
+    // small, and only the first of each order earns it.
+    private static Action OrderSlip(bool checker, bool first)
+    {
+        int pay = checker || !first ? 0 : StartingPerkContent.HandleReportRewardModelCitizen(StartingPerkContent.HandleReportRewardConvict(50));
+        return () => ModSafety.Try("RebelReportSlipPatch.OrderSlip", () =>
+        {
+            if (pay > 0)
+            {
+                PlayerStore.Instance.ModCash(pay, true);
+            }
+
+            if (checker || first)
+            {
+                Rep.Mod(StoreClient.FACTION_SECURITY, checker ? 2 : 1);
+            }
+
+            string title = LocHelper.GetLocalizedMechanic("mech_report_title");
+            string body = checker ? Tr.T("The customer you reported was an officer in plain clothes, checking on the order. Security thanks you for keeping to it.")
+                : first ? pay + Tr.T(" Credits has been added to your account. Security has taken in a customer trying to get round its order thanks to your assistance.")
+                : Tr.T("Security has taken in another customer trying to get round its order. Only the first one is paid for.");
+            GameItem slip = DirectoryMaster.Item("sec_slip", true);
+            slip.ModifyTag("title", (TagState t) => { t.Enable().SetString(title); }, false);
+            slip.ModifyTag("body", (TagState t) => { t.Enable().SetString(body); }, false);
+            PlayerStore.Instance.AddDirectSellingItemToTable(slip, isOwend: true);
+        });
     }
 }
 

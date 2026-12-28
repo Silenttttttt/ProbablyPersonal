@@ -46,6 +46,7 @@ public sealed class BulletinState
     public int PledgedAt;        // breaches they already knew of then
     public bool Exempt;          // you paid for an exception
     public bool Signed;          // you signed the paper
+    public int TurnedIn;         // people you reported for trying to get round this order
     public int QuietUntil = -1;  // inspections come later until this day
     public Dictionary<string, int> FoodTo = new Dictionary<string, int>(); // food sold per customer today (rationing)
     public Dictionary<string, int> MedsTo = new Dictionary<string, int>();
@@ -295,6 +296,7 @@ public static class Bulletins
         State.Broken = 0;
         State.Reported = 0;
         State.Served = 0;
+        State.TurnedIn = 0;
         State.Checker = null;
         State.Checked = false;
         State.Tipped = false;
@@ -663,6 +665,41 @@ public static class Bulletins
         }
     }
 
+    // They came for what the order forbids you to sell or buy.
+    public static bool Breaking(StoreClient c)
+    {
+        if (c == null || !Active() || c.isAug || c.isSecurity || c.clientFaction == StoreClient.FACTION_SECURITY)
+        {
+            return false;
+        }
+
+        return (c.clientIntent != StoreClient.ClientIntent.BUY && ShutsOutSeller(c)) || (c.clientIntent != StoreClient.ClientIntent.SELL && ShutsOutBuyer(c));
+    }
+
+    public static bool IsChecker(Person p)
+    {
+        return p != null && Active() && !State.Checked && State.Checker == p.Id;
+    }
+
+    // You reported them for it. The first of each order counts like keeping one.
+    public static void OnTurnedIn(Person p)
+    {
+        State.TurnedIn++;
+        if (State.TurnedIn == 1)
+        {
+            State.Favours = Math.Min(2, State.Favours + 1);
+            Notice.Log(string.Format(Tr.T("{0} wanted what Security's order forbids, and you turned them in. If you break an order yourself, Security will let it go once."), p.Name), Notice.Good);
+        }
+    }
+
+    // You reported the one in plain clothes, which is what the order asks.
+    public static void OnCheckerTurnedIn(Person p)
+    {
+        State.Checked = true;
+        p.PlainClothes = true;
+        Notice.Log(string.Format(Tr.T("{0} was Security in plain clothes, checking on the order, and you reported them for asking. Security standing +2."), p.Name), Notice.Good);
+    }
+
     private static bool Outlaw(StoreClient c)
     {
         return c.isWanted || Gossip.Outlaws(c.clientFaction);
@@ -929,18 +966,31 @@ public static class Bulletins
         {
             ForceCheck = true;
         }
+        else if (rest == "checker")
+        {
+            // The one at the counter is Security in plain clothes.
+            Person p = People.Of(People.CurrentClient());
+            State.Checker = p != null ? p.Id : null;
+            State.Checked = false;
+        }
+        else if (rest == "norecord")
+        {
+            Confiscation.State.Kills.Clear();
+            Confiscation.State.Robberies.Clear();
+            PlayerStore.Instance.secData.ResetCrime();
+        }
         else if (!string.IsNullOrEmpty(rest))
         {
             State.Day = State.Until = People.Today();
             State.Rule = rest.Trim();
-            State.Broken = State.Reported = State.Served = 0;
+            State.Broken = State.Reported = State.Served = State.TurnedIn = 0;
             State.Checker = null;
             State.Checked = State.Tipped = false;
             State.Pledged = State.Exempt = State.Signed = false;
         }
 
         return "bulletin day " + State.Day + ", rule " + (State.Rule ?? "none") + " (" + Text(State.Rule ?? "") + "), broken " + State.Broken + ", clean streak " + State.CleanStreak + ", active " + Active() + ", load day " + LoadDay
-            + ", until " + State.Until + ", next " + State.NextDay + " " + State.Next + ", why " + State.Why + ", next why " + State.NextWhy + ", causes " + string.Join(" ", State.Causes.ConvertAll(c => c.Source + "@" + c.Start + (c.Used ? "*" : "")).ToArray()) + ", reported " + State.Reported + ", served " + State.Served + ", favours " + State.Favours
+            + ", until " + State.Until + ", next " + State.NextDay + " " + State.Next + ", why " + State.Why + ", next why " + State.NextWhy + ", causes " + string.Join(" ", State.Causes.ConvertAll(c => c.Source + "@" + c.Start + (c.Used ? "*" : "")).ToArray()) + ", reported " + State.Reported + ", served " + State.Served + ", turned in " + State.TurnedIn + ", favours " + State.Favours
             + ", check " + State.Check + " by " + State.Checker + " done " + State.Checked + ", tipped " + State.Tipped + ", standing " + Standing + ", pledged " + State.Pledged + ", exempt " + State.Exempt + ", signed " + State.Signed + ", officer day " + State.OfficerDay + ", paper day " + State.PaperDay + ", events " + OrderChain.DebugEvents();
     }
 }

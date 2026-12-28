@@ -874,6 +874,16 @@ public static class DebugChannel
             case "report":
                 PlayerStore.Instance.OnCustomerReported();
                 return "reported; " + State();
+            case "sectip":
+                return StoreSecButton.Instance.GetTooltip();
+            case "secslip":
+            {
+                // secslip: open the last report slip left on the counter.
+                GameItem last = EmporiumEntry.Instance.frontInvinvElement.childItems.LastOrDefault(i => i != null && i.identifier == "sec_slip");
+                if (last == null) return "no report slip";
+                PaperUIManager.Instance.OpenCard("sec_slip", last);
+                return "opened";
+            }
             case "dismiss":
                 PlayerStore.Instance.DismissCurrentClient(true);
                 return "dismissed";

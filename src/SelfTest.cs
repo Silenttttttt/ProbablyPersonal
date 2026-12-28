@@ -565,6 +565,36 @@ public static class SelfTest
             if (grudge > stranger && stranger > known && known > 0 && trusted == 0 && outlaw == 0 && plain == 100) Pass("orders.telling", all);
             else Fail("orders.telling", all);
         });
+        Check("orders.report", () =>
+        {
+            Dictionary<string, string> was = new Dictionary<string, string>();
+            Bulletins.Save(was);
+            try
+            {
+                List<string> wrong = new List<string>();
+                Action<string, string, StoreClient.ClientIntent, string, bool> see = (rule, faction, intent, tag, expected) =>
+                {
+                    Bulletins.State = new BulletinState { Rule = rule, Day = People.Today(), Until = People.Today() };
+                    StoreClient c = new StoreClient { clientFaction = faction, clientIntent = intent };
+                    c.clientBuyingTagList = new List<string> { tag };
+                    if (Bulletins.Breaking(c) != (expected && Features.Enabled("bulletins"))) wrong.Add(rule + "/" + faction + "/" + intent + "/" + tag);
+                };
+                see("no_arms", "FACTION_REVOLUTION", StoreClient.ClientIntent.BUY, "WEAPON", true);
+                see("no_arms", "FACTION_LOWER_LEVEL", StoreClient.ClientIntent.BUY, "AMMUNITION", true);
+                see("no_arms", "FACTION_LOWER_LEVEL", StoreClient.ClientIntent.BUY, "FOOD", false);
+                see("no_arms", "FACTION_LOWER_LEVEL", StoreClient.ClientIntent.SELL, "WEAPON", false);
+                see("no_arms", StoreClient.FACTION_SECURITY, StoreClient.ClientIntent.BUY, "WEAPON", false);
+                see("chem_ll", "FACTION_LOWER_LEVEL", StoreClient.ClientIntent.BUY, "NARCOTIC", true);
+                see("bm_curfew", "FACTION_BLACK_MARKET", StoreClient.ClientIntent.SELL, "FOOD", true);
+                see("rationing", "FACTION_LOWER_LEVEL", StoreClient.ClientIntent.BUY, "FOOD", false);
+                if (wrong.Count == 0) Pass("orders.report", "a report holds against those who want what the order forbids, and nobody else");
+                else Fail("orders.report", string.Join(", ", wrong.ToArray()));
+            }
+            finally
+            {
+                Bulletins.Load(was);
+            }
+        });
         Check("orders.kept", () =>
         {
             Dictionary<string, string> was = new Dictionary<string, string>();
