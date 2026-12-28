@@ -64,5 +64,5 @@ bulletins, tied to Security standing and standing with the person. Players asked
 | Y3 | Ask: what order is coming and why | done 1.3.0 |
 | Y4 | Simulation with events, self-tests | done 1.3.0 |
 | Y5 | Real days on the test save, old save, downgrade | done 1.3.0 |
-| Y6 | 5 languages, README, changelog, description, release | GitHub done; waiting for Muni's upload, then post the comment |
+| Y6 | 5 languages, README, changelog, description, release | done: live 27/12/2026, comment posted 28/12/2026 |
 | Y7 | Seven of the game's own unused events (riot, strike, gang war, raids, aid, food drive) follow orders gone wrong | done 1.3.0 |
