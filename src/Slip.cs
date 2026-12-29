@@ -183,7 +183,8 @@ public static class Slip
         foreach (GameItem g in Held())
         {
             string t = Tag(g, "SLIP_TITLE"), b = Tag(g, "SLIP_BODY");
-            if (b == null || b.IndexOf(body, StringComparison.Ordinal) < 0 || b.StartsWith(Tr.T("Day ") + day + "\n", StringComparison.Ordinal))
+            if (b == null || b.IndexOf(body, StringComparison.Ordinal) < 0 || b.StartsWith(DayLabel(day) + "\n", StringComparison.Ordinal)
+                || b.StartsWith(Tr.T("Day ") + day + "\n", StringComparison.Ordinal)) // slips written before 1.3.2
             {
                 continue;
             }
@@ -270,10 +271,15 @@ public static class Slip
         openParts.Clear();
     }
 
+    public static string DayLabel(int day)
+    {
+        return string.Format(Tr.T("Day {0}"), day);
+    }
+
     // "Day 26" style stamp for the slip body.
     public static string Dated(string body)
     {
         StoreStation station = StoreStation.Instance;
-        return (station != null ? Tr.T("Day ") + station.dayCounter + "\n\n" : "") + body;
+        return (station != null ? DayLabel(station.dayCounter) + "\n\n" : "") + body;
     }
 }

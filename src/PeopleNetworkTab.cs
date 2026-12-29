@@ -1007,7 +1007,7 @@ public static class PeopleNetwork
             lines.Add("<b>" + Tr.T("History") + "</b>");
             foreach (FateEvent e in past)
             {
-                lines.Add(Tr.T("Day ") + e.Day + ": " + Happened(e.Kind));
+                lines.Add(Slip.DayLabel(e.Day) + ": " + Happened(e.Kind));
             }
         }
 

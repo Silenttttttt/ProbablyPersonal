@@ -1096,7 +1096,7 @@ public static class Aftermath
                     Outcome(true, null, null, 0, Vary(
                         who + Tr.T(" got a little from you. It lasted a day. {They} {are} grateful, but nothing changed."),
                         who + Tr.T(" stretched what you ") + how + Tr.T(" as far as it would go. Two days, maybe. {They} still nodded to you on the stairs."),
-                        Tr.T("What you ") + how + " " + who + Tr.T(" helped for an evening. The next morning {they} {were} back where {they} started.")), Lower, 0);
+                        Tr.T("What you {0} {1} helped for an evening. The next morning {they} {were} back where {they} started.").Replace("{0}", how).Replace("{1}", who)), Lower, 0);
                 }
                 else if (o == 1)
                 {
@@ -1109,7 +1109,7 @@ public static class Aftermath
                 else
                 {
                     Outcome(true, Tr.T("Family back on its feet"), Tr.T("A Lower Levels family that ran out of everything says a corridor shop ") + how + Tr.T(" them enough to get through the month."), 3,
-                        Vary(Tr.T("You ") + how + " " + who + Tr.T(" enough to actually get through it, and {they} {are} telling everyone. Lower Levels reputation up."),
+                        Vary(Tr.T("You {0} {1} enough to actually get through it, and {they} {are} telling everyone. Lower Levels reputation up.").Replace("{0}", how).Replace("{1}", who),
                             who + Tr.T(" made it through the month on what you ") + how + Tr.T(". {They} said the corridor owes you one, and the corridor seems to agree. Lower Levels reputation up."),
                             Tr.T("Because of you, ") + who + Tr.T(" didn't have to choose between rent and food this month. Word like that travels. Lower Levels reputation up.")), Lower, tier >= 3 ? 5 : 3);
                 }

@@ -3995,6 +3995,10 @@ public static class PeopleHeaderPatch
         sub.alignment = TMPro.TextAlignmentOptions.Top;
         sub.margin = UnityEngine.Vector4.zero;
         sub.fontSize = nameBase * 0.8f;
+        // The Chinese and Korean fonts leave much more space between lines,
+        // which pushed the second one onto the section bar.
+        string lang = Tr.Language ?? "";
+        sub.lineSpacing = lang.StartsWith("zh", StringComparison.Ordinal) || lang.StartsWith("ko", StringComparison.Ordinal) ? -30f : 0f;
         // Measure at the width the details will really get: the tablet can be
         // shown smaller, and text measured wider than it renders wraps into
         // more lines than planned and runs under the section bar.

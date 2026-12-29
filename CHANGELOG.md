@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.2
+**Simplified Chinese, revised by Max Rock**
+- **Nearly every line is rewritten** by a Simplified Chinese player, so it reads more naturally. Security, the augs and Wild now have the same names as in the game everywhere, instead of a mix.
+- Sentences the mod builds around a name or a number were checked one by one, and the ones that came out in the wrong order in Chinese are fixed.
+- The notice for a debt collected at gunpoint had one untranslated word, in every language.
+- Slips are dated properly in Chinese (第46天, it was only 第46) and in Korean.
+- The line under a customer's name no longer touches the bar below it in Chinese and Korean.
+
 ## 1.3.1
 **Reporting someone during an order**
 - **The order counts now.** With an order up, reporting a customer who wants what it forbids (guns during a weapons ban, for example) is a correct report. It used to be a wrongful one, with a fine and -8 with Security. They're held for a few days, and the first one in each order pays 50 credits and earns you one breach Security will let go. The call button says when a report will hold.

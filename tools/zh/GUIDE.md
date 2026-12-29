@@ -15,4 +15,6 @@ Rules
   Aug Scanner 改造体扫描仪, Credits 信用点, Appraiser Board 鉴定委员会, Trade Board 贸易委员会,
   Wild 王尔德, Oxymore 奥克西莫, Naloxgone 纳洛通, Dream Dust 梦尘, Basewater 基础水, Nutrifruit 营养果,
   station 空间站, shotgun 霰弹枪, Landlord 房东, rent 租金, reputation 声望, contraband 违禁品,
-  inspection 盘查, Mentor 导师, Business Permit 营业许可证, Information Dealer 情报贩子.
+  inspection 检查 (the game uses 盘查 too), Mentor 导师, Business Permit 营业许可证, Information Dealer 情报贩子.
+- `Localization/zh.csv` was revised by Max Rock (1.3.2). `out/ZZ_revised.tsv` holds that text and wins over the older
+  files. `{their}`/`{theirs}` already end in 的: never write `{their}的`.

@@ -111,7 +111,7 @@ public static class DebtCollect
             News.Add(Tr.T("Shopkeeper pulls a shotgun over a debt"), People.Describe(p) + Tr.T(" says a Lower Levels shopkeeper aimed a shotgun at ") + Pron.Fill(p, "{them}") + Tr.T(" over money owed. Neighbours are divided: some say debts are debts."), 2);
             Slip.Give(Tr.T("Debt collected"), Slip.Dated(p.Name + Tr.T(" paid ") + paid + Tr.T("₵ at gunpoint.") + (paid < owed ? Tr.T(" It was all ") + Pron.Fill(p, Tr.T("{they} had.")) : "") + Left(p)));
             Notice.Post(p.Name + Tr.T(" paid ") + paid + Tr.T("₵ at gunpoint."),
-                paid + Tr.T("₵ collected") + (paid < owed ? " of " + owed + Tr.T("₵, the rest still owed") : "") + ". " + Pron.Fill(p, Tr.T("{They} won't forget it, and the corridor will hear.")) + (c.clientFaction == "FACTION_LOWER_LEVEL" ? Tr.T(" Lower Levels reputation -2.") : ""),
+                paid + Tr.T("₵ collected") + (paid < owed ? Tr.T(" of ") + owed + Tr.T("₵, the rest still owed") : "") + ". " + Pron.Fill(p, Tr.T("{They} won't forget it, and the corridor will hear.")) + (c.clientFaction == "FACTION_LOWER_LEVEL" ? Tr.T(" Lower Levels reputation -2.") : ""),
                 Notice.Neutral);
         };
         return paid < owed ? Tr.T("Okay! Okay! Take it, it's all I have!") : Tr.T("Okay! Okay! Here, ") + paid + Tr.T("₵. Take it!");
