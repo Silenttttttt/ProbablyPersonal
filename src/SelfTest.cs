@@ -355,6 +355,26 @@ public static class SelfTest
     // time; only Dialogue pools skip a repeat.
     private static void Lines()
     {
+        Check("batches.odds", () =>
+        {
+            // Every cook can reach street standard and every cook can miss it; a better hand does it more often.
+            var share = new List<int>();
+            foreach (int hand in new[] { 0, 50, 99 })
+            {
+                int street = 0;
+                for (int i = 0; i < 4000; i++)
+                {
+                    int min = 60, max = 80;
+                    SellerBatches.Narrow(SellerBatches.Roll(hand), (i % 100) / 99.0, ref min, ref max);
+                    street += min >= ChemicalProductHelper.STREET_STANDARD_GRADE ? 1 : 0;
+                }
+
+                share.Add(street / 40);
+            }
+
+            string d = "street or better: sloppy " + share[0] + "%, ordinary " + share[1] + "%, careful " + share[2] + "%";
+            if (share[0] >= 40 && share[0] < share[1] && share[1] < share[2] && share[2] < 100) Pass("batches.odds", d); else Fail("batches.odds", d);
+        });
         Check("lines.water", () =>
         {
             LocalizedLines w = WaterFeatureHelper.WATER_DISPLAY_LOCALIZED;

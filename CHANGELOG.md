@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+**Every batch is a roll now**
+- **A bad cook isn't always bad.** A sloppy chemist was below street standard every single time, so if that was your regular one you never saw a decent batch. Who cooked it now sets the odds for each batch: a sloppy cook reaches street standard about half the time, most cooks about 84%, a careful one about 94%. Any of them can turn out something close to pure, or ruin it.
+- What a seller brings of one product on a visit is one batch, so the packs are within a few points of each other. Thanks to STEPHANVS.
+
 ## 1.3.2
 **Simplified Chinese, revised by Max Rock**
 - **Nearly every line is rewritten** by a Simplified Chinese player, so it reads more naturally. Security, the augs and Wild now have the same names as in the game everywhere, instead of a mix.

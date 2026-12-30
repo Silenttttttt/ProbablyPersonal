@@ -859,7 +859,7 @@ public static class DebugChannel
             case "savenow":
                 return AutosaveHelper.BeginManualSave() ?? "saving";
             case "purity":
-                return string.Join(", ", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i != null).Select(i => i.identifier + " " + (int)Math.Round(ChemicalProductHelper.GetPurity(i))).ToArray()) + " | shift " + SellerBatches.Shift(PlayerStore.Instance.currentClientInstance?.GetClientBlueprint());
+                return string.Join(", ", EmporiumEntry.Instance.frontInvinvElement.childItems.Where(i => i != null).Select(i => i.identifier + " " + (int)Math.Round(ChemicalProductHelper.GetPurity(i))).ToArray()) + " | " + SellerBatches.Describe();
             case "gameloc":
                 return string.Join(" | ", rest.Split(' ').Select(k => k + "=" + LocHelper.GetLocalizedDialogue(k)).ToArray());
             case "teach":
@@ -1027,6 +1027,8 @@ public static class DebugChannel
         { "sickchild", StoreClientListTier.CreateSickChildCaretaker },
         { "infodealer", StoreClientListInformation.CreateShadyCustomer },
         { "miner", StoreClientList.CreateMiner },
+        { "chemist", StoreClientList.CreateLowerLevelChemist },
+        { "pharmacist", StoreClientList.CreateRareLowerLevelChemist },
         { "lover", StoreClientListMinor.CreateLover },
         { "addict", StoreClientListTierSubstance.CreateDesperateAddict },
         { "hungry", StoreClientListTier.CreateHungrySpacer },
