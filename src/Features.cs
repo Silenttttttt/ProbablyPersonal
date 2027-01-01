@@ -166,6 +166,8 @@ public static class Features
             "ExchangeWarningPatch"),
         F("trade_rows", () => Tr.T("Price changes on every trade row"), () => Tr.T("Each item in the trade list shows what changes its price, not only the one you open."),
             "TradeRowPatch"),
+        F("reading_time", () => Tr.T("Time to read what people say"), () => Tr.T("With the typewriter effect off, a line stays up for as long as it takes to read, at your dialogue speed, and the last thing a customer says isn't taken away when the trade opens. Click to move on sooner. Off: every line gets the same few seconds and the last one about one, as in the game."),
+            "ReadingTimeCounterPatch", "ReadingTimePhonePatch", "ReadingTimePausePatch", "ReadingTimeEndPatch", "ReadingTimeHidePatch", "ReadingTimeFinishPatch", "ReadingTimeClickPatch", "ReadingTimeLeavePatch"),
         F("line_repeats", () => Tr.T("No repeated lines back to back"), () => Tr.T("Two visitors in a row never open with the same line from the game's pools."),
             "LineRepeatPatch"),
         F("night_report", () => Tr.T("Readable morning report"), () => Tr.T("Morning report lines wrap at a readable size, and repeated lines are merged."),

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.4
+**Time to read what people say**
+- **The last thing a customer says no longer disappears after a second.** With the typewriter effect off, the game takes the last line away 1.1 seconds after it appears, because that's when the trade opens, and that's usually where the mod's own lines go. The trade opens as before, but the line stays until you've had time to read it.
+- **Long lines stay longer.** With the typewriter off the game gives every line the same few seconds, whatever its length. Now it depends on how much there is to read, and still follows your dialogue speed. A click moves on sooner, as always.
+- **Visitors who only came to talk** stay until you've read their goodbye, instead of walking off after the same 1.1 seconds.
+- Nothing changes with the typewriter on. New switch in the mod's settings (Interface). Thanks to FD_Stalker.
+
 ## 1.3.3
 **Every batch is a roll now**
 - **A bad cook isn't always bad.** A sloppy chemist was below street standard every single time, so if that was your regular one you never saw a decent batch. Who cooked it now sets the odds for each batch: a sloppy cook reaches street standard about half the time, most cooks about 84%, a careful one about 94%. Any of them can turn out something close to pure, or ruin it.

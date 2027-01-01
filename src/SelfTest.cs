@@ -355,6 +355,14 @@ public static class SelfTest
     // time; only Dialogue pools skip a repeat.
     private static void Lines()
     {
+        Check("lines.reading", () =>
+        {
+            // Long lines stay longer, short ones as in the game, tags don't count, Chinese counts double.
+            float shortOne = ReadingTime.Seconds("Hi."), line = ReadingTime.Seconds("This place still smells of solder and bad coffee."),
+                tagged = ReadingTime.Seconds("<color=#ff0000>This place still smells of solder and bad coffee.</color>"), zh = ReadingTime.Seconds("这地方还是一股焊锡和劣质咖啡的味道，一点都没有变，你也还是老样子。");
+            string d = shortOne + "s, " + line + "s, tagged " + tagged + "s, Chinese " + zh + "s";
+            if (shortOne < 3f && line > 4f && line < 5f && tagged == line && zh > 4f && ReadingTime.Seconds(new string('a', 900)) <= 12f) Pass("lines.reading", d); else Fail("lines.reading", d);
+        });
         Check("batches.odds", () =>
         {
             // Every cook can reach street standard and every cook can miss it; a better hand does it more often.

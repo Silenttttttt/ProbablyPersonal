@@ -136,6 +136,12 @@ public static class DebugChannel
                 return State();
             case "dialog":
                 return DialogNow();
+            case "typewriter":
+                EmporiumOption.Instance.enableTypewriterEffect = rest == "on"; // in memory only
+                return "typewriter " + rest + ", dialogue speed " + EmporiumOption.Instance.dialogSpeed + ", auto advance " + EmporiumOption.Instance.autoNextDialog;
+            case "linetimes":
+                // linetimes [game|mod]: how long each line at the counter was on screen, in game seconds, since the last call.
+                return LineTimes(rest);
             case "ui":
                 return ListUi(rest);
             case "click":
@@ -986,6 +992,49 @@ public static class DebugChannel
         return sb.ToString();
     }
 
+    private static readonly List<string> Times = new List<string>();
+    private static bool _timing;
+
+    private static string LineTimes(string rest)
+    {
+        if (rest == "game" || rest == "mod")
+        {
+            ReadingTime.DebugOff = rest == "game";
+        }
+
+        _timing = true;
+        string all = string.Join("\n", Times.ToArray());
+        Times.Clear();
+        return "timing (" + (ReadingTime.DebugOff ? "game" : "mod") + ")\n" + all;
+    }
+
+    private static string _line;
+    private static float _since;
+
+    public static void TimeLine()
+    {
+        if (!_timing)
+        {
+            return;
+        }
+
+        DialogUIManager ui = DialogUIManager.Instance;
+        TextBubble b = ui == null ? null : new[] { ui.clientBubble, ui.playerBubble, ui.secBubble }.FirstOrDefault(x => x != null && x.gameObject.activeInHierarchy);
+        string now = b != null ? b.textfield.text : null;
+        if (now == _line)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(_line))
+        {
+            Times.Add((Time.time - _since).ToString("0.0") + "s " + _line.Length + " letters: " + _line);
+        }
+
+        _line = now;
+        _since = Time.time;
+    }
+
     private static string DialogNow()
     {
         Dialogue d = DialogUIManager.Instance != null ? DialogUIManager.Instance.GetCurrentDialog() : null;
@@ -1268,6 +1317,7 @@ public class DebugChannelPump : MonoBehaviour
 
     private void Update()
     {
+        DebugChannel.TimeLine();
         if (PendingShot != null)
         {
             string shot = PendingShot;
