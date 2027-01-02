@@ -383,6 +383,29 @@ public static class SelfTest
             string d = "street or better: sloppy " + share[0] + "%, ordinary " + share[1] + "%, careful " + share[2] + "%";
             if (share[0] >= 40 && share[0] < share[1] && share[1] < share[2] && share[2] < 100) Pass("batches.odds", d); else Fail("batches.odds", d);
         });
+        Check("scrap.finds", () =>
+        {
+            // Roll the scrap without its junk, and the mod's own tables on their own: only real finds, and no Passenger Cabin.
+            var bad = new SortedSet<string>();
+            int own = 0;
+            Action<string> see = id => { if (!ArtCheck.Exists(id) || id == "junk" || id == "revived_passenger_cabin") bad.Add(id ?? "nothing"); };
+            for (int i = 0; i < 3000; i++)
+            {
+                see(LootRegistry.RollGroup(TableGroupMaster.dumpingGroundTG, t => t == "junkTable" ? 0f : 1f));
+            }
+
+            foreach (LootEntry t in LootRegistry.GetGroupEntries(TableGroupMaster.dumpingGroundTG).Where(e => e.id.StartsWith("moreconsequences_", StringComparison.Ordinal)))
+            {
+                own++;
+                for (int i = 0; i < 300; i++) see(LootRegistry.Roll(t.id));
+            }
+
+            GameItem cabin = DirectoryMaster.Create<GameItem>("revived_passenger_cabin");
+            string kept = cabin != null ? cabin.name : null;
+            if (cabin != null) cabin.Destroy();
+            string d = own + " table(s) of the mod's, not real finds: " + (bad.Count == 0 ? "none" : string.Join(", ", bad)) + "; a cabin in a save still loads: " + (kept ?? "no");
+            if (bad.Count == 0 && kept != null) Pass("scrap.finds", d); else Fail("scrap.finds", d);
+        });
         Check("lines.water", () =>
         {
             LocalizedLines w = WaterFeatureHelper.WATER_DISPLAY_LOCALIZED;

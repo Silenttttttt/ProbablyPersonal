@@ -342,7 +342,7 @@ Story characters the game left unfinished, or never connected, play out in order
 - **The 11 cut characters** (listed under New characters) show up as a rare extra visitor: 4% a day from day 5, at least 5 days apart.
   - Criminal ones come more when Security is lax or after shootings, Security-linked ones during crackdowns.
   - Some keep patterns: Billy comes 2–3 days running then vanishes for weeks, some come on fixed weekdays, and others come more after good trades or less after a shooting.
-- **Cut items** turn up in dumping-ground scrap pulls: a passenger cabin and a few other cut goods. About 80 are wired in, but only the ones with finished art in your game version are used (6 in 1.0.1.5; organs are left out until the game releases them); spaceship parts, gun receivers, the two cut guns, the intel reports and the cut medical pouches have no art yet, so they stay out instead of showing up as blank placeholders.
+- **Cut items** are wired into the dumping-ground scrap pulls, about 80 of them, but only ones with finished art in your game version are used, so blank placeholders never turn up. In the current version (1.0.1.5) none qualify: the spaceship parts, gun receivers, cut guns, intel reports and medical pouches have no art yet, organs wait for the game to release them, and the Passenger Cabin was taken out because nothing uses it.
 
 ### Portraits
 - **83 extra customer faces** made from the game's own art (heads and bodies recombined, with hair, skin and clothes recoloured), including new scientists, medics and engineers so the lab-coat and engineering jobs don't keep sending the same one or two people. They're mixed into the random face pools, and each has an aug version with the game's own implant for when a person is taken.

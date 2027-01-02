@@ -332,7 +332,10 @@ public static class RevivedLoreAndScrapHelper
         // comment above.
         AddFromPrivateMethod(directory, "revived_nav_system", "NavigationSystem", CuriosityWeight, entries);
         AddFromPrivateMethod(directory, "revived_propulsion_system", "PropulsionSystem", CuriosityWeight, entries);
-        AddFromPrivateMethod(directory, "revived_passenger_cabin", "PassengerCabin", CuriosityWeight, entries);
+        // Registered so cabins already in a save still load, but never found
+        // (weight 0): it does nothing, and it has the same picture as the
+        // real Storage Bay, so players kept asking what it was.
+        AddFromPrivateMethod(directory, "revived_passenger_cabin", "PassengerCabin", 0f, entries);
         AddFromPrivateMethod(directory, "revived_armored_hull_system", "ArmoredHullSystem", CuriosityWeight, entries);
         AddFromPrivateMethod(directory, "revived_hull_repair_system", "HullRepairSystem", CuriosityWeight, entries);
         AddFromPrivateMethod(directory, "revived_mining_drill_system", "MiningDrillSystem", CuriosityWeight, entries);
@@ -453,7 +456,10 @@ public static class RevivedLoreAndScrapHelper
 
         if (added)
         {
-            entries.Add(new LootEntry(itemId, weight));
+            if (weight > 0f)
+            {
+                entries.Add(new LootEntry(itemId, weight));
+            }
         }
         else
         {

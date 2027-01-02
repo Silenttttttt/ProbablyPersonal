@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.5
+**No more Passenger Cabins in the scrap**
+- **The Passenger Cabin is no longer found.** It's an unfinished ship part from the game's files that nothing uses, and it has the same picture as the real Storage Bay, so it looked like storage you couldn't put anything in. One you already have stays, and you can sell it.
+- **Some scrap finds were always junk.** The mod's other list of cut items only held armor plates the game has since removed, so every find from it turned into junk. You now get one of the game's own finds instead. Thanks to Reedtanguerra.
+
 ## 1.3.4
 **Time to read what people say**
 - **The last thing a customer says no longer disappears after a second.** With the typewriter effect off, the game takes the last line away 1.1 seconds after it appears, because that's when the trade opens, and that's usually where the mod's own lines go. The trade opens as before, but the line stays until you've had time to read it.

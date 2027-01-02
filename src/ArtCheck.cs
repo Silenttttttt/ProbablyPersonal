@@ -89,6 +89,13 @@ public static class ArtCheck
                 {
                     ctx.itemId = ModHelper.RollLootTable(ctx.tableId);
                 }
+
+                // Nothing in that table is in the game any more: give one of
+                // the game's own finds. Not junk, since some piles promise none.
+                if (!Exists(ctx.itemId))
+                {
+                    ctx.itemId = LootRegistry.RollGroup(TableGroupMaster.dumpingGroundTG, t => t == "junkTable" || t.StartsWith("moreconsequences_", StringComparison.Ordinal) ? 0f : 1f);
+                }
             }
             finally
             {
